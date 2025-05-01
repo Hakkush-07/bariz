@@ -1,0 +1,803 @@
+\documentclass[12pt]{scrartcl}
+\usepackage{hakan}
+\usepackage{asymptote}
+
+\title{2025 Balkan Takım Kampı}
+\date{24 Nisan 2025, Ankara}
+
+\begin{document}
+
+\maketitle
+
+Geometride sık karşılaşılan lemmalar ile çözülen sorular.
+
+\begin{lemma*}[Pascal]
+    $A,B,C,D,E,F$ bir çember üzerindeki noktalar. $X=AB\cap DE$, $Y=BC\cap EF$, $Z=CD\cap FA$ ise $X,Y,Z$ doğrusaldır.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(10cm);
+            pair A = dir(20), B = dir(50), C = dir(110), D = dir(160), E = dir(200), F = dir(290);
+            pair X = extension(A, B, D, E);
+            pair Y = extension(B, C, E, F);
+            pair Z = extension(C, D, F, A);
+            draw(unitcircle);
+            draw(E -- X -- A, blue);
+            draw(B -- Y -- F, red);
+            draw(D -- Z -- F, green);
+            draw(Y -- Z, dashed);
+            dot("$A$", A, dir(0));
+            dot("$B$", B, dir(50));
+            dot("$C$", C, dir(90));
+            dot("$D$", D, dir(180));
+            dot("$E$", E, dir(230));
+            dot("$F$", F, dir(270));
+            dot("$X$", X, dir(90));
+            dot("$Y$", Y, dir(90));
+            dot("$Z$", Z, dir(90));
+        \end{asy}
+    \end{center}
+\end{lemma*}
+
+\begin{proof}
+    Menelaus ile ispatlanabilir. Başka bir ispat yolu ise şöyledir. $YBE$ üçgeninin çevrel çemberi, $BA$ ve $DE$ doğrularını ikinci kez $K$ ve $L$ de kessin. Reim teoreminden $ADZ$ ve $KLY$ üçgenlerinin kenarları birbirine paralel olur. Yani bu iki üçgeni birbirine götüren bir homoteti merkezi vardır ve bu merkez $AK\cap DL\cap YZ=X$ olur.
+\end{proof}
+
+\begin{problem}[\href{https://artofproblemsolving.com/community/c6h1215108p6043311}{Çin TST 2016}]
+    Bir $ABCD$ dörtgeninde köşegenler $P$ noktasında kesişiyor. Bir çember, $AB,BC,CD,DA$ kenarlarının uzantılarına sırasıyla $X,Y,Z,T$ noktalarında teğettir. $\angle PXT=\angle PYZ$ olduğunu gösterin.
+\end{problem}
+
+\begin{answer*}
+    $XXTZZY$ için Pascal uygularsak $A$, $XT\cap YZ$, $XY\cap ZT$ doğrusal olur. $YYXTTZ$ için Pascal uygularsak $C$, $XT\cap YZ$, $XY\cap ZT$ doğrusal olur. Yani $XT\cap YZ$ noktası $AC$ üzerinde bulunur. Benzer şekilde $XXTYYZ$ ve $TTXZZY$ için Pascal uygularsak $XT\cap YZ$ noktası $BD$ üzerinde bulunur. Yani $XT\cap YZ=P$ olur. Çemberde açılardan istenilen açı eşitliği elde edilir.
+
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(9cm);
+            pair O = origin;
+            pair X = dir(-90);
+            pair T = dir(210);
+            pair Y = dir(165);
+            pair Z = T/Y*(-X);
+            pair A = conj(2/(X+Z));
+            pair B = conj(2/(Y+X));
+            pair C = conj(2/(Y+T));
+            pair D = conj(2/(T+Z));
+            pair P = extension(A, C, B, D);
+
+            draw(unitcircle, blue);
+            draw(Z -- A -- X ^^ Y -- B ^^ T -- D);
+            draw(B -- D ^^ A -- C);
+            dot("$A$", A, dir(270));
+            dot("$B$", B, dir(270));
+            dot("$C$", C, dir(0));
+            dot("$D$", D, dir(120));
+            dot("$X$", X, dir(270));
+            dot("$Y$", Y, dir(180));
+            dot("$Z$", Z, dir(120));
+            dot("$T$", T, dir(220));
+            dot("$P$", P, dir(120));
+        \end{asy}
+    \end{center}
+
+\end{answer*}
+
+\begin{lemma*}[Simson]
+    $A,B,C,D$ bir çember üzerindeki noktalar. $D$ noktasından $ABC$ üçgeninin kenarlarına inilen dikme ayakları doğrusaldır.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(8cm);
+            pair A = dir(110), B = dir(210), C = dir(330), D = dir(170);
+            pair X = foot(D, A, B);
+            pair Y = foot(D, B, C);
+            pair Z = foot(D, C, A);
+            draw(unitcircle);
+            draw(A -- B -- C -- A);
+            draw(Y -- Z, blue+dashed);
+            draw(X -- D -- Y ^^ D -- Z, red);
+            draw(Y -- B);
+            dot("$A$", A, dir(110));
+            dot("$B$", B, dir(270));
+            dot("$C$", C, dir(330));
+            dot("$D$", D, dir(170));
+            dot("$X$", X, dir(120));
+            dot("$Y$", Y, dir(240));
+            dot("$Z$", Z, dir(70));
+        \end{asy}
+    \end{center}
+\end{lemma*}
+
+\begin{proof}
+    $\angle DXY+\angle AXZ=\angle DBY+\angle ADZ=(180-\angle DBC)+(90-\angle DAC)=270-180=90$
+\end{proof}
+
+\begin{problem}[\href{https://artofproblemsolving.com/community/c6h272540p1475757}{Romanya TST 2009}]
+    $\omega$ çemberi üzerinde $A,B,C,D$ noktaları ve düzlemde bir $E$ noktası verilmiştir. $E\in\omega\iff d(E,AB)\cdot d(E,CD)=d(E,AC)\cdot d(E,BD)=d(E,AD)\cdot d(E,BC)$ olduğunu gösterin.
+\end{problem}
+
+\begin{answer*}
+    $E$ noktasından $AB$, $CD$, $AD$, $BC$, $AC$, $BD$ kenarlarına inilen dikmelerin ayakları sırasıyla $X,Y,Z,W,P,Q$ olsun. $E\in\omega$ ise açılardan $EYW$ ve $EZX$ spiral benzer olur, ve bu durumda $EX\cdot EY=EZ\cdot EW$ olur. Benzer şekilde diğer kenar eşitlikleri de elde edilir. Eğer kenar eşitlikleri varsa $ABCD$ nin çembersel olmasından gelen açı eşitliklerinden $\angle YEW=\angle ZEX$ olacağı için ve $EX\cdot EY=EZ\cdot EW$ olduğu için $EYW$ ve $EZX$ spiral benzer olur, ve açılardan $E\in\omega$ gelir.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(9cm);
+            pair A = dir(0), B = dir(50), C = dir(120), D = dir(210), E = dir(280);
+            pair X = foot(E, A, B);
+            pair Y = foot(E, C, D);
+            pair P = foot(E, A, D);
+            pair Q = foot(E, B, C);
+            pair Z = foot(E, A, C);
+            pair W = foot(E, B, D);
+
+            draw(unitcircle);
+            draw(A -- B -- C -- D -- A -- C ^^ B -- D);
+            draw(X -- E -- Y ^^ P -- E -- Q ^^ Z -- E -- W, red);
+            draw(A -- X ^^ Y -- D);
+
+            dot("$A$", A, dir(0));
+            dot("$B$", B, dir(50));
+            dot("$C$", C, dir(120));
+            dot("$D$", D, dir(210));
+            dot("$E$", E, dir(280));
+            dot("$X$", X, dir(280));
+            dot("$Y$", Y, dir(280));
+            dot("$P$", P, dir(90));
+            dot("$Q$", Q, dir(90));
+            dot("$Z$", Z, dir(120));
+            dot("$W$", W, dir(90));
+        \end{asy}
+    \end{center}
+\end{answer*}
+
+\begin{lemma*}[Spiral]
+    $A$ ve $B$ noktalarını sırasıyla $C$ ve $D$ noktalarına götüren spiral homotetitinin merkezi $E=AB\cap CD$ olmak üzere, $(EAC)$ ve $(EBD)$ çemberlerinin ikinci kesişim noktasıdır.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(9cm);
+            pair A = (-1.5, 0), B = (3, 3.5), C = (0, 3), D = (4.5, 1);
+            pair E = extension(A, B, C, D);
+            pair O = intersectionpoints(circumcircle(E, A, C), circumcircle(E, B, D))[1];
+            draw(circumcircle(E, A, C), dashed);
+            draw(circumcircle(E, B, D), dashed);
+            draw(A -- B ^^ C -- D, blue);
+            draw(A -- O -- B, red);
+            draw(C -- O -- D, green);
+            dot("$A$", A, dir(240));
+            dot("$B$", B, dir(50));
+            dot("$C$", C, dir(90));
+            dot("$D$", D, dir(300));
+            dot("$E$", E, dir(90));
+            dot("$O$", O, dir(270));
+        \end{asy}
+    \end{center}
+\end{lemma*}
+
+\begin{proof}
+    Çemberde açılardan $\triangle OAB\sim \triangle OCD$ gelir.
+\end{proof}
+
+\begin{problem}[\href{https://artofproblemsolving.com/community/c6h155713p875036}{IMO SL 2006}]
+    Bir $ABC$ üçgeninin sırasıyla $BC$, $AC$, $AB$ kenarları üzerinde $A_1$, $B_1$, $C_1$ noktaları alınmıştır. $AB_1C_1$, $BA_1C_1$, $CA_1B_1$ üçgenlerinin çevrel çemberleri $ABC$ üçgeninin çevrel çemberini ikinci kez $A_2,B_2,C_2$ noktalarında kesiyor. $A_3$ noktası $A_1$ in $BC$ nin orta noktasına göre simetriğidir, $B_3$ ve $C_3$ benzer şekilde alınıyor. $\triangle A_2B_2C_2\sim\triangle A_3B_3C_3$ olduğunu gösterin. 
+\end{problem}
+
+\begin{answer*}
+    $A_2$ noktası, $B$ noktasını $C$ noktasına ve $C_1$ noktasını $B_1$ noktasına götüren spiral homoteti merkezidir. Bu yüzden $\frac{A_{2}B}{A_{2}C}= \frac{BC_{1}}{CB_{1}}= \frac{AC_{3}}{AB_{3}}$ olur ve $\triangle A_2BC\sim\triangle AC_3B_3$ olur. $\angle A_2B_2C_2=\angle AB_2B-\angle C_2B_2B=(180-\angle A_2CB)-\angle BAC_2=180-AB_3C_3-\angle A_3B_3C=\angle A_3B_3C_3$ olduğu için soru biter.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(8cm);
+            pair A = dir(110), B = dir(210), C = dir(330);
+            real a = 0.4, b = 0.7, c = 0.8;
+            pair A_1 = a * B + (1 - a) * C;
+            pair B_1 = b * C + (1 - b) * A;
+            pair C_1 = c * A + (1 - c) * B;
+            path w = circumcircle(A, B, C);
+            pair A_2 = intersectionpoints(w, circumcircle(A, B_1, C_1))[0];
+            pair B_2 = intersectionpoints(w, circumcircle(A_1, B, C_1))[0];
+            pair C_2 = intersectionpoints(w, circumcircle(A_1, B_1, C))[0];
+            pair A_3 = a * C + (1 - a) * B;
+            pair B_3 = b * A + (1 - b) * C;
+            pair C_3 = c * B + (1 - c) * A;
+            draw(A -- B -- C -- A);
+            draw(unitcircle);
+            draw(circumcircle(A, B_1, C_1) ^^ circumcircle(A_1, B, C_1) ^^ circumcircle(A_1, B_1, C), dashed+blue);
+            draw(A_2 -- B_2 -- C_2, red);
+            draw(A_3 -- B_3 -- C_3, green);
+            dot("$A$", A, dir(110));
+            dot("$B$", B, dir(270));
+            dot("$C$", C, dir(330));
+            dot("$A_1$", A_1, dir(270));
+            dot("$B_1$", B_1, dir(90));
+            dot("$C_1$", C_1, dir(150));
+            dot("$A_2$", A_2, dir(0));
+            dot("$B_2$", B_2, dir(170));
+            dot("$C_2$", C_2, dir(330));
+            dot("$A_3$", A_3, dir(270));
+            dot("$B_3$", B_3, dir(70));
+            dot("$C_3$", C_3, dir(130));
+        \end{asy}
+    \end{center}
+\end{answer*}
+
+\begin{problem}[\href{https://artofproblemsolving.com/community/c6h1826998p12222151}{Rusya 2019}]
+    Bir $ABC$ üçgeninde $B$ ve $C$ den geçen bir çember $AB$ ve $AC$ kenarlarını sırasıyla $D$ ve $E$ de kesiyor. $ABC$ ve $ADE$ üçgenlerinin çevrel çemberleri $P$ de kesişiyor. $BE$ ve $CD$ doğruları $S$ de kesişiyor. $S$ noktasının $AB$ ve $AC$ ye göre simetrikleri sırasıyla $Q$ ve $R$ ise, $PQRA$ nin çembersel olduğunu gösterin.
+\end{problem}
+
+\begin{answer*}
+    $P$ noktası, $B$ noktasını $C$ noktasına ve $D$ noktasını $E$ noktasına götüren spiral homotetinin merkezidir. $\triangle QDB\sim \triangle SDB\sim\triangle SEC$ olduğu için bu spiral homoteti $Q$ noktasını $S$ noktasına götürür, ve benzer şekilde $S$ noktasını $R$ noktasına götürür. $\angle QPR=\angle QPS+\angle SPR=\angle DPE+\angle DPE=2\angle DPE=2\angle BAC=\angle QAR$ olduğu için $P,Q,R,A$ çembersel olur.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(8cm);
+            pair A = dir(110), B = dir(210), C = dir(330);
+            real x = 0.2;
+            pair D = x * A + (1 - x) * B;
+            pair E = intersectionpoints(circumcircle(B, C, D), A -- C)[1];
+            pair P = intersectionpoints(circumcircle(A, B, C), circumcircle(A, D, E))[1];
+            pair S = extension(B, E, C, D);
+            pair Q = 2 * foot(S, A, B) - S;
+            pair R = 2 * foot(S, A, C) - S;
+            draw(A -- B -- C -- A);
+            draw(unitcircle);
+            draw(circumcircle(A, D, E), blue);
+            draw(B -- E ^^ C -- D);
+            draw(Q -- S -- R, red);
+            dot("$A$", A, dir(110));
+            dot("$B$", B, dir(210));
+            dot("$C$", C, dir(330));
+            dot("$D$", D, dir(190));
+            dot("$E$", E, dir(0));
+            dot("$P$", P, dir(140));
+            dot("$S$", S, dir(90));
+            dot("$Q$", Q, dir(220));
+            dot("$R$", R, dir(70));
+        \end{asy}
+    \end{center}
+\end{answer*}
+
+\begin{lemma*}[MHKA' doğrusal]
+    Bir $ABC$ üçgeninde $H$ noktası diklik merkezi, $D,E,F$ yükseklik ayaklarıdır. $M$ noktası $BC$ nin orta noktası, ve $A'$ noktası $ABC$ nin çevrel çemberinde $A$ nın karşısındaki noktadır. $ABC$ ve $AEF$ üçgenlerinin çevrel çemberleri ikinci kez $K$ noktasında kesişiyor. $HBA'C$ bir paralelkenardır ve $K,H,M,A'$ doğrusaldır.
+
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(8cm);
+            pair A = dir(110), B = dir(210), C = dir(330);
+            pair M = (B + C) / 2;
+            pair Ax = -A;
+            pair H = orthocenter(A, B, C);
+            pair D = foot(A, B, C);
+            pair E = foot(B, A, C);
+            pair F = foot(C, A, B);
+            pair K = intersectionpoints(circumcircle(A, B, C), circumcircle(A, E, F))[1];
+            draw(unitcircle);
+            draw(A -- B -- C -- A);
+            draw(K -- Ax, dashed+blue);
+            draw(B -- H -- C -- Ax -- B, red);
+            draw(A -- D ^^ E -- H -- F);
+            draw(circumcircle(A, E, F), dashed);
+            dot("$A$", A, dir(110));
+            dot("$B$", B, dir(270));
+            dot("$C$", C, dir(330));
+            dot("$E$", E, dir(50));
+            dot("$F$", F, dir(180));
+            dot("$M$", M, dir(230));
+            dot("$H$", H, dir(250));
+            dot("$A'$", Ax, dir(270));
+            dot("$K$", K, dir(130));
+        \end{asy}
+    \end{center}
+\end{lemma*}
+
+\begin{lemma*}[Harmonik Orta Nokta]
+    $(A,B;C,D)=-1$ olan $A$, $B$, $C$, $D$ noktaları, düzlemde bir $E$ noktası, ve $l\parallel CE$ olan ve $A$ noktasından geçen bir $l$ doğrusu için, $BE\cap l=F$ ve $DE\cap l=M$ ise, $M$ noktası $AF$ nin orta noktasıdır.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(10cm);
+            pair A = dir(110), B = dir(210), C = dir(330);
+            pair H = orthocenter(A, B, C);
+            pair X = (A + H) / 2;
+            pair D = extension(A, B, X, X + B - C);
+            pair E = extension(A, C, X, X - B + C);
+            pair F = 2 * foot(H, B, C) - H;
+            pair K = intersectionpoint(circumcircle(A, B, C), (2 * D - F) -- D);
+            pair L = intersectionpoint(circumcircle(K, D, H), (5 * A - 4 * B) -- A);
+            pair M = (B + C) / 2;
+            pair N = (A + B) / 2;
+            pair T = intersectionpoint(circumcircle(A, B, C), (5 * H - 4 * N) -- H);
+
+            draw(B -- L);
+            draw(D -- E);
+            draw(B -- C);
+            draw(A -- C, dashed+blue);
+            draw(L -- M, dashed+blue);
+            dot("$B$", A, dir(110));
+            dot("$A$", B, dir(220));
+            dot("$F$", C, dir(330));
+            dot("$C$", D, dir(180));
+            dot("$E$", E, dir(40));
+            dot("$D$", L, dir(140));
+            dot("$M$", M, dir(270));
+        \end{asy}
+    \end{center}
+    Ayrıca, $(A,B;C,D)$ olan $A$, $B$, $C$, $D$ noktaları için, $M$ noktası $AB$ nin orta noktası ise $MA^2=MC\cdot MD$ olur.
+\end{lemma*}
+
+\begin{problem}[\href{https://artofproblemsolving.com/community/c6h3514559p34112476}{IGMO 2025}]
+    Bir $ABC$ üçgeninin çevrel çemberi $\omega$ ve diklik merkezi $H$ dir. $AH$ nın orta dikmesi $AB$ ve $AC$ yi sırasıyla $D$ ve $E$ de kesiyor. $AH$ doğrusu $\omega$ yı ikinci kez $F$ de, $FD$ doğrusu $\omega$ yi ikinci kez $K$ de kesiyor. $KDH$ üçgeninin çevrel çemberi $AB$ yi ikinci kez $L$ de kesiyor. $LE$ doğrusunun $BC$ nin orta noktasından geçtiğini gösterin.
+\end{problem}
+
+\begin{answer*}
+    $CH$ çaplı çember ile $ABC$ üçgeninin çevrel çemberi ikinci kez $T$ de kesişsin. $BC$ ve $AB$ nin orta noktaları sırasıyla $M$ ve $N$ olsun. Lemmadan dolayı $T,H,N$ doğrusaldır ve $NH\cdot NT=NA^2$ gelir. Açılardan $HD\perp CF$ olur. $\angle HDF=90-\angle CFD=90-\angle CTK=\angle KTH$ olduğu için $T$ noktası da $(HDM)$ çemberinin üzerindedir. Çemberde kuvvetten $NH\cdot NT=ND\cdot NL$ olur. $AB$ doğrusu üzerinde $D$ ve $L$ noktaları $ND\cdot NL=NA^2$ olduğu için $(A,B;D,L)=-1$ olur. $E$ noktasından $BC$ doğrusuna çekersek $(C,B;\infty,EL\cap BC)=-1$ olur. Yani $EL\cap BC=M$ dir.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(10cm);
+            pair A = dir(110), B = dir(210), C = dir(330);
+            pair H = orthocenter(A, B, C);
+            pair X = (A + H) / 2;
+            pair D = extension(A, B, X, X + B - C);
+            pair E = extension(A, C, X, X - B + C);
+            pair F = 2 * foot(H, B, C) - H;
+            pair K = intersectionpoint(circumcircle(A, B, C), (2 * D - F) -- D);
+            pair L = intersectionpoint(circumcircle(K, D, H), (5 * A - 4 * B) -- A);
+            pair M = (B + C) / 2;
+            pair N = (A + B) / 2;
+            pair T = intersectionpoint(circumcircle(A, B, C), (5 * H - 4 * N) -- H);
+            
+            draw(unitcircle);
+            draw(A -- B -- C -- A);
+            draw(L -- A);
+            draw(L -- M, blue+dashed);
+            draw(arc(circumcenter(K, D, H), circumradius(K, D, H), 120, 250), dashed);
+            draw(A -- F -- K);
+            draw(D -- E, red);
+            draw(T -- N, green);
+            dot("$A$", A, dir(110));
+            dot("$B$", B, dir(220));
+            dot("$C$", C, dir(330));
+            dot("$H$", H, dir(40));
+            dot("$D$", D, dir(180));
+            dot("$E$", E, dir(40));
+            dot("$F$", F, dir(270));
+            dot("$K$", K, dir(130));
+            dot("$L$", L, dir(140));
+            dot("$M$", M, dir(270));
+            dot("$N$", N, dir(180));
+            dot("$T$", T, dir(280));
+        \end{asy}
+    \end{center}
+\end{answer*}
+
+\begin{lemma*}[Brokard/Brocard]
+    Çembersel bir $ABCD$ dörtgeninde $E=AB\cap CD$, $F=AD\cap BC$, $G=AC\cap BD$ ise $EFG$ üçgeninin diklik merkezi $O$ dur. $EFG$ üçgeninde her köşenin çembere göre poları karşı kenardır.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(10cm);
+            pair A = dir(140), B = dir(210), C = dir(330), D = dir(80);
+            pair E = extension(A, B, C, D), F = extension(A, D, B, C), G = extension(A, C, B, D);
+            pair O = origin;
+            
+            draw(unitcircle);
+            draw(A -- B -- C -- D -- A);
+            draw(B -- F -- A -- E -- D -- B ^^ A -- C);
+            draw(E -- G -- F -- E, blue);
+            dot("$O$", O, dir(270));
+            dot("$A$", A, dir(120));
+            dot("$B$", B, dir(220));
+            dot("$C$", C, dir(330));
+            dot("$D$", D, dir(70));
+            dot("$E$", E, dir(40));
+            dot("$F$", F, dir(270));
+            dot("$G$", G, dir(0));
+        \end{asy}
+    \end{center}
+\end{lemma*}
+
+\begin{proof}
+    $EG$ doğrusu $AD$ ve $BC$ yi sırasıyla $X$ ve $Y$ de kessin. $(F,X;A,D)\overset{E}{=}(F,Y;B,C)\overset{G}{=}(F,Y;D,A)$ olduğu için $(F,X;A,D)$ harmonik olur. Yani $XY$ doğrusu $F$ noktasının polarıdır. Benzer şekilde $EFG$ üçgeninin diğer kenarları da köşelerinin poları olur. Bir nokta ile çemberin merkezini birleştiren doğru polara dik olur.
+\end{proof}
+
+\begin{problem}[\href{https://artofproblemsolving.com/community/c6h3524491p34235906}{Sharygin 2025}]
+    Bir $ABC$ üçgeninin diklik merkezi $H$ dir. $M$ ve $N$ noktaları sırasıyla $BC$ ve $AH$ nin orta noktalarıdır. $N$ den $MH$ ye inilen dik $BC$ yi $A'$ de kesiyor. $B'$ ve $C'$ noktaları da benzer şekilde tanımlanıyor. $A',B',C'$ doğrusaldır gösterin.
+\end{problem}
+
+\begin{answer*}
+    $N$ den $MH$ ye inilen dikme ayağı $K$, ve $A$ dan $BC$ ye inilen dikme ayağı $D$ olsun. $ABC$ üçgeninin 9 nokta çemberi $N$, $D$, $M$, $K$ noktalarından geçer. $A'=NK\cap MD$ ve $H=ND\cap KM$ olduğu için Brokard teoreminden dolayı $H$ nin poları $A'$ noktasından geçer. Benzer şekilde $H$ nin poları $B'$ ve $C'$ noktalarından da geçtiği için $A',B',C'$ doğrusaldır.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(7cm);
+            pair A = dir(120), B = dir(210), C = dir(330);
+            pair H = orthocenter(A, B, C);
+            pair D = foot(A, B, C);
+            pair M = (B + C) / 2;
+            pair N = (A + H) / 2;
+            pair K = foot(N, M, H);
+            pair Ax = extension(N, K, B, C);
+            
+            draw(unitcircle);
+            draw(A -- B -- C -- A);
+            draw(M -- H -- A);
+            draw(A -- Ax);
+            draw(B -- Ax -- N ^^ K -- H -- D);
+            draw(circumcircle(N, D, M), blue);
+
+            dot("$A$", A, dir(110));
+            dot("$B$", B, dir(220));
+            dot("$C$", C, dir(330));
+            dot("$D$", D, dir(270));
+            dot("$H$", H, dir(40));
+            dot("$M$", M, dir(270));
+            dot("$N$", N, dir(70));
+            dot("$K$", K, dir(130));
+            dot("$A'$", Ax, dir(270));
+        \end{asy}
+    \end{center}
+\end{answer*}
+
+\begin{lemma*}[İç teğet çember lemmaları]
+    Bir $ABC$ üçgeninin $I$ merkezli iç teğet çemberi kenarlara $D,E,F$ noktalarında teğettir. $M$ noktası $BC$ kenarının orta noktasıdır. $A$ köşesinin karşısındaki dış teğet çember $BC$ kenarına $X$ de teğettir. İç teğet çemberde $DD'$ çaptır. Bu durumda $A,D',X$ doğrusaldır ve $MA,EF,DI$ doğruları noktadaştır.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(7cm);
+            pair A = dir(120), B = dir(210), C = dir(330);
+            pair I = incenter(A, B, C);
+            pair D = foot(I, B, C), E = foot(I, A, C), F = foot(I, A, B);
+            pair M = (B + C) / 2;
+            pair Dx = 2 * I - D;
+            pair X = 2 * M - D;
+            
+            draw(unitcircle);
+            draw(A -- B -- C -- A);
+            draw(incircle(A, B, C));
+            draw(M -- A -- X ^^ E -- F ^^ D -- Dx);
+
+            dot("$A$", A, dir(110));
+            dot("$B$", B, dir(220));
+            dot("$C$", C, dir(330));
+            dot("$D$", D, dir(270));
+            dot("$E$", E, dir(40));
+            dot("$F$", F, dir(130));
+            dot("$I$", I, dir(180));
+            dot("$M$", M, dir(270));
+            dot("$D'$", Dx, dir(70));
+            dot("$X$", X, dir(270));
+        \end{asy}
+    \end{center}
+\end{lemma*}
+
+\begin{proof}
+    $A,D',X$ doğrusallığı için $A$ merkezli iç teğet çemberi dış teğete götüren homoteti $D'$ noktasını $X$ e götürür. $DI\cap EF=S$ olsun. $S$ den $BC$ ye çizilen paralel $AB$ ve $AC$ yi sırasıyla $U$ ve $V$ de kessin. $AUV$ üçgeninde $I$ dan inilen dikme ayakları $E,S,F$ olduğu ve bu noktalar doğrusal olduğu için Simson doğrusundan $AUVI$ çembersel olur. $AI$ açıortay olduğu için $IU=IV$ ve $SU=SV$ olur. Bu da $A,S,M$ nin doğrusal olduğu anlamına gelir.
+\end{proof}
+
+\begin{lemma*}[Iran Lemma]
+    Bir $ABC$ üçgeninin $I$ merkezli iç teğet çemberi kenarlara $D,E,F$ noktalarında teğettir. Kenarların orta noktaları $M,N,K$ dır. Bu durumda $BI$, $MN$, $EF$ doğruları noktadaş olur ve bu nokta $BC$ çaplı çember üzerindedir.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(10cm);
+            pair A = dir(120), B = dir(210), C = dir(330);
+            pair I = incenter(A, B, C);
+            pair D = foot(I, B, C), E = foot(I, A, C), F = foot(I, A, B);
+            pair M = (B + C) / 2, N = (A + C) / 2, K = (A + B) / 2;
+            pair T = extension(B, I, E, F);
+            
+            draw(unitcircle);
+            draw(A -- B -- C -- A);
+            draw(incircle(A, B, C));
+            draw(F -- T -- B ^^ C -- T -- M);
+
+            dot("$A$", A, dir(110));
+            dot("$B$", B, dir(220));
+            dot("$C$", C, dir(330));
+            dot("$D$", D, dir(270));
+            dot("$E$", E, dir(70));
+            dot("$F$", F, dir(130));
+            dot("$I$", I, dir(160));
+            dot("$M$", M, dir(270));
+            dot("$N$", N, dir(40));
+            dot("$K$", K, dir(130));
+            dot("$T$", T, dir(90));
+        \end{asy}
+    \end{center}
+\end{lemma*}
+
+\begin{proof}
+    $T=BI\cap EF$ olsun. $\angle ETI=\angle AFE-\angle ABI=\angle ICB=\angle ICE$ olduğu için $T,E,I,C$ çembersel olur ve $\angle ITC=\angle IEC=90^\circ$ gelir. $BTC$ dik üçgen olduğu için $MB=MC=MT$ olur ve $\angle TMC=2\angle TBC=\angle ABC$ olacağı için $TM\parallel AB$ gelir.
+\end{proof}
+
+\begin{lemma*}[Shooting Lemma ve v2]
+    Bir çemberin $AB$ kirişine $K$ da ve çembere $S$ de teğet olan başka bir çember çiziliyor. $AB$ yayının orta noktası $M$ ise $M,K,S$ doğrusaldır.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(8cm);
+            real r = 0.2;
+            pair S = dir(70);
+            pair O = (0, 0);
+            pair Ox = O * r + S * (1-r);
+            pair K = Ox - (0, r);
+            pair A = intersectionpoint(unitcircle, K -- (K - (2, 0)));
+            pair B = intersectionpoint(unitcircle, K -- (K + (2, 0)));
+            pair M = (0, -1);
+            
+            draw(unitcircle);
+            draw(circle(Ox, r));
+            draw(A -- B);
+            draw(M -- K -- S, dashed+blue);
+
+            dot("$A$", A, dir(130));
+            dot("$B$", B, dir(50));
+            dot("$O$", O, dir(330));
+            dot("$M$", M, dir(270));
+            dot("$K$", K, dir(300));
+            dot("$S$", S, dir(60));
+        \end{asy}
+    \end{center}
+    Bir $ABC$ üçgeninde $BC$ üzerinde bir $D$ noktası alınıyor. $BC$ ye, $AD$ ye, ve üçgenin çevrel çemberine sırasıyla $E,F,T$ noktalarında teğet olan bir çember çiziliyor. $I$ noktası $ABC$ nin iç teğet merkezi ise, $E,F,I$ doğrusaldır.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(8cm);
+            pair A = dir(120), B = dir(210), C = dir(330);
+            pair I = incenter(A, B, C);
+            real r = 0.65;
+            pair D = r * B + (1-r) * C;
+            pair J = incenter(A, D, C);
+            pair E = extension(I, foot(I, D, J), D, C);
+            pair F = extension(I, foot(I, D, J), D, A);
+            pair K = extension(E, E + (0, 1), D, J);
+            pair O = (0, 0);
+            pair T = intersectionpoint(unitcircle, O -- (3 * K - 2 * O));
+            
+            draw(unitcircle);
+            draw(A -- B -- C -- A -- D);
+            draw(circumcircle(E, F, 2 * K - E), red);
+            draw(E -- F, blue);
+
+            dot("$A$", A, dir(110));
+            dot("$B$", B, dir(220));
+            dot("$C$", C, dir(330));
+            dot("$D$", D, dir(270));
+            dot("$I$", I, dir(70));
+            dot("$E$", E, dir(270));
+            dot("$F$", F, dir(180));
+            dot("$T$", T, dir(60));
+        \end{asy}
+    \end{center}
+\end{lemma*}
+
+\begin{proof}
+    Shooting lemmanın ispatı: $M$ den geçen ve üzerinde bulunduğu çembere teğet olan doğru $AB$ ye paraleldir. $S$ merkezli bir homoteti çemberleri birbirine götüreceği için $K$ ve $M$ noktalarını da birbirine götürür. Diğer lemmanın ispatı: $BC$ yayının orta noktası $M$ olsun. $A,I,M$ ve, Shooting lemmadan $T,E,M$ doğrusaldır. Bu iki çemberdeki $TE$ ve $TM$ yayları eşit olduğu için $\angle TAM=\angle TFE$ olur, yani $ATIF$ çemberseldir. $\angle TFI=\angle TAM$ olur ve $\angle TFI=\angle TFE$ olduğu için $F,I,E$ doğrusaldır.
+\end{proof}
+
+\begin{problem}[\href{https://artofproblemsolving.com/community/c6h2471526p20689499}{Sharygin 2021}]
+    Bir $ABC$ üçgeninin içteğet çemberi $\omega$ ve $BC$ kenarının orta noktası $M$ dir. $\omega$ çemberi $BC$ ye $T$ de teğettir ve $AT$ ile ikinci kez $S$ de kesişir. $MA$, $BC$ ve $\omega$ ya $S$ de teğet olan doğru ile oluşturulan üçgenin içteğet çemberinin $ABC$ nin çevrel çemberine teğet olduğunu gösterin.
+\end{problem}
+
+\begin{answer*}
+    $I$ merkezli $\omega$ çemberine $S$ de teğet olan doğru $BC$ ve $MA$ ile sırasıyla $X$ ve $Y$ kesişsin. Lemmadan dolayı $I$ noktasının, $XYM$ nin iç teğet çemberinin $MX$ ve $MY$ ye değdiği noktalardan geçen doğrunun üzerinde olduğu göstermek yeterlidir. $IX$ doğrusu $XYM$ üçgeninde $X$ açısının açıortayı olduğu için Iran lemmadan dolayı $I$ nın $YX$ ve $YM$ kenarlarının orta noktalarından geçen doğru üzerinde olduğunu göstermek yeterlidir. $T$ nin $\omega$ çemberinde karşısındaki nokta $T'$ olsun. $IT=IT'$ olduğu için $YT'\parallel BC$ olduğunu göstermek yeterlidir. $A$ köşesinin karşısındaki dış teğet çemberin $BC$ ye teğet olduğu nokta $K$ olsun. Lemmadan dolayı $A,T',K$ doğrusaldır, bu doğru $\omega$ ile ikinci kez $L$ de kesişsin. $\angle TLK=90^\circ$ olduğu için $MT=MK=ML$ olur ve $ML$ doğrusu $\omega$ çemberine teğet olur. Son olarak $TSSLT'T'$ için Pascal teoremi uygularsak $A,SS\cap T'T',SL\cap TT'$ doğrusal gelir, ve $TTSLLT'$ için uygularsak $M,A,SL\cap TT'$ doğrusal gelir. Bu durumda $SS\cap T'T'=Y$ olmalıdır.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(14cm);
+            pair A = dir(120), B = dir(210), C = dir(330);
+            pair M = (B + C) / 2;
+            pair I = incenter(A, B, C);
+            pair T = foot(I, B, C);
+            pair S = intersectionpoint(incircle(A, B, C), A -- T);
+            pair X = extension(B, C, I, foot(I, S, T));
+            pair Y = extension(M, A, X, S);
+            pair K = 2 * M - T;
+            pair Tx = 2 * I - T;
+            pair L = intersectionpoints(K -- A, incircle(A, B, C))[0];
+            
+            draw(unitcircle);
+            draw(A -- B -- C -- A);
+            draw(incircle(A, B, C));
+            draw(M -- A ^^ Y -- X -- B);
+            draw(incircle(X, Y, M), blue);
+            draw(A -- Tx -- K, red);
+            draw(M -- L, green);
+
+            dot("$A$", A, dir(110));
+            dot("$B$", B, dir(220));
+            dot("$C$", C, dir(330));
+            dot("$T$", T, dir(270));
+            dot("$I$", I, dir(160));
+            dot("$M$", M, dir(270));
+            dot("$S$", S, dir(130));
+            dot("$X$", X, dir(220));
+            dot("$Y$", Y, dir(80));
+            dot("$T'$", Tx, dir(40));
+            dot("$K$", K, dir(270));
+            dot("$L$", L, dir(40));
+        \end{asy}
+    \end{center}
+\end{answer*}
+
+\begin{lemma*}
+    Bir $\omega$ çemberi ve düzlemde bir $A$ noktası verilmiştir. $A$ nın $\omega$ ya göre poları üzerinde bir $B$ noktası alınıyor. $AB$ çaplı çember ile $\omega$ dik kesişir.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(8cm);
+            pair O = (0, 0);
+            real r = 2.3;
+            pair A = (-r, 0);
+            pair S = (-1/r, 0);
+            pair X = intersectionpoint(unitcircle, S -- (S + (0, 1)));
+            pair Y = intersectionpoint(unitcircle, S -- (S - (0, 1)));
+            real k = -0.6;
+            pair B = X * k + Y * (1-k);
+            pair C = intersectionpoints(unitcircle, circumcircle(A, B, S))[0];
+            real u = 0.3;
+            pair O2 = (A + B) / 2;
+            pair C1 = C + u * (rotate(90, C) * O - C);
+            pair C2 = C + u * (rotate(270, C) * O - C);
+            pair C3 = C + u * (rotate(90, C) * O2 - C);
+            pair C4 = C + u * (rotate(270, C) * O2 - C);
+
+            draw(unitcircle);
+            draw(X -- B);
+            draw(C1 -- C2, red);
+            draw(C3 -- C4, blue);
+            draw(A -- C -- B);
+            draw(O -- C);
+
+            dot("$A$", A, dir(110));
+            dot("$B$", B, dir(220));
+            dot("$O$", O, dir(330));
+            dot("$S$", S, dir(130));
+            dot("$X$", X, dir(90));
+            dot("$Y$", Y, dir(200));
+            dot("$C$", C, dir(200));
+        \end{asy}
+    \end{center}
+\end{lemma*}
+
+\begin{proof}
+    $A$ dan $\omega$ ya çizilen teğetler $X$ ve $Y$ noktasında teğet olsun. $AB$ çaplı çemberin $\omega$ ile kesiştiği noktaların birini alalım, $C$ olsun. $OC$ nin $AB$ çaplı çembere teğet olduğunu göstermeliyiz. $XY$ nin orta noktası $S$ olsun. $OC^2=OS\cdot OA$ olduğu için $\angle OCA=\angle OSC$ olur. $\angle ABC=\angle ASC$ olduğu için $OC$ doğrusu $(ABCS)$ çemberine teğettir.
+\end{proof}
+
+\begin{problem}[\href{https://artofproblemsolving.com/community/c6h1113644p5087419}{Tayvan TST 2015}]
+    Bir $ABC$ üçgeninde $I$ merkezli içteğet çember $AB$ ve $AC$ kenarlarına $F$ ve $E$ de teğettir. $AEF$ üçgeninin çevrel çemberine $E$ ve $F$ de teğet olan doğrular $S$ de kesişiyor. $EF$ ve $BC$ doğruları $T$ de kesişiyor. $ST$ çaplı çember ile $BIC$ üçgeninin 9 nokta çemberinin dik kesiştiğini gösterin.
+\end{problem}
+
+\begin{answer*}
+    $EF$ doğrusu $BI$ ve $CI$ ile sırasıyla $X$ ve $Y$ de kesişsin. $BC$ kenarının orta noktası $M$ olsun. Iran lemmadan dolayı $BIC$ üçgeninde diklik ayakları $X$ ve $Y$ olur, ve 9 nokta çemberi $(DMXY)$ olur. $S$ noktasının $T$ noktasının bu çembere göre poları üzerinde olduğunu göstermeliyiz. Lemmadan dolayı $MA$, $EF$, ve $DI$ noktadaş, bu noktaya $K$ diyelim. $EF$ nin orta noktası $N$ olsun, $A,N,I,S$ doğrusaldır ve $(A,I;N,S)$ harmonik olur. Bu harmonikliği $K$ noktasından $BC$ kenarına çekersek, $L=KS\cap BC$ olmak üzere, $(T,L;M,D)$ harmonik gelir. Yani $L$ noktası $T$ nin poları üzerindedir. $(T,D;B,C)$ harmonikliğini $I$ noktasından $EF$ doğrusuna çekersek $T,K;X,Y$ harmonik olur ve $K$ noktası $T$ nın poları üzerinde olduğunu bulunur. Sonuç olarak $T$ noktasının poları $KL$ doğrusudur ve $S$ noktası da bu doğrunun üzerinde olduğu için soru biter.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(12cm);
+            pair A = dir(130), B = dir(220), C = dir(320);
+            pair I = incenter(A, B, C);
+            pair D = foot(I, B, C), E = foot(I, A, C), F = foot(I, A, B);
+            pair S = extension(E, rotate(90, E) * ((A + I) / 2), F, rotate(270, F) * ((A + I) / 2));
+            pair T = extension(B, C, E, F);
+            pair X = extension(E, F, B, I);
+            pair Y = extension(E, F, C, I);
+            pair M = (B + C) / 2;
+            pair K = extension(A, M, E, F);
+            pair N = (E + F) / 2;
+            
+            draw(unitcircle);
+            draw(A -- B -- C -- A);
+            draw(incircle(A, B, C));
+            draw(E -- T -- B);
+            draw(circumcircle(D, X, Y), blue);
+            draw(Y -- C ^^ X -- B);
+            draw(F -- S -- E, orange);
+            draw(M -- A ^^ K -- D);
+            draw(A -- S, dashed+green);
+
+            dot("$A$", A, dir(110));
+            dot("$B$", B, dir(220));
+            dot("$C$", C, dir(330));
+            dot("$D$", D, dir(270));
+            dot("$E$", E, dir(270));
+            dot("$F$", F, dir(130));
+            dot("$I$", I, dir(200));
+            dot("$S$", S, dir(270));
+            dot("$T$", T, dir(90));
+            dot("$X$", X, dir(90));
+            dot("$Y$", Y, dir(90));
+            dot("$M$", M, dir(270));
+            dot("$K$", K, dir(60));
+            dot("$N$", N, dir(90));
+        \end{asy}
+    \end{center}
+\end{answer*}
+
+\begin{lemma*}[$N$ nin birkaç özelliği]
+    Bir $ABC$ üçgeninin 9 nokta çemberinin merkezi $N$ olsun. Diklik merkezi $H$ ve çevrel merkezi $O$ ise, $N$ noktası $OH$ ın orta noktasıdır. $A$ noktasının $N$ ye göre simetriği ile, $O$ noktasının $BC$ ye göre simetriği aynı noktalardır. Bu noktaya $K$ dersek, $AHKO$ paralelkenar olur.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(9cm);
+            pair A = dir(120), B = dir(215), C = dir(325);
+            pair O = (0, 0);
+            pair H = orthocenter(A, B, C);
+            pair M = (B + C) / 2, N = (A + C) / 2, K = (A + B) / 2;
+            pair Nx = (H + O) / 2;
+            pair T = 2 * Nx - A;
+            
+            draw(unitcircle);
+            draw(A -- B -- C -- A);
+            draw(circumcircle(M, N, K), blue);
+            draw(O -- H, red);
+            draw(A -- T -- O, green);
+
+            dot("$A$", A, dir(110));
+            dot("$B$", B, dir(220));
+            dot("$C$", C, dir(330));
+            dot("$H$", H, dir(90));
+            dot("$O$", O, dir(90));
+            dot("$N$", Nx, dir(90));
+            dot("$K$", T, dir(270));
+        \end{asy}
+    \end{center}
+\end{lemma*}
+
+\begin{proof}
+    $K'$ noktası $O$ nun $BC$ ye göre simetriği olsun. $M$ noktası $BC$ nin orta noktası olsun. $OK'=2OM=AH$ olduğu için $AHK'O$ paralelkenar olur ve $HN=ON$ olduğu için $N$ noktası bu paralelkenarda köşegenlerin kesişim noktası olur.
+\end{proof}
+
+\begin{problem}[\href{https://artofproblemsolving.com/community/c6h3489017p33854567}{Kiev MO 2025}]
+    Bir $ABC$ üçgeninin 9 nokta çemberinin merkezi $N$, çevrel merkezi $O$ dur. $AB$ ve $AC$ üzerinde $P$ ve $Q$ noktaları, $PQ$ nun orta noktası $N$ olacak şekilde alınıyor. $OP$ ışını üzerinde $P$ den ötede $X$ noktası $PX=AQ$ olacak şekilde, ve $OQ$ ışını üzerinde $Q$ dan ötede $Y$ noktası $QY=AP$ olacak şekilde alınıyor. $BC$ ve $XY$ nin orta noktalarından geçen doğrunun $N$ den de geçtiğini gösterin.
+\end{problem}
+
+\begin{answer*}
+    $K$ noktası $O$ nun $BC$ ye göre simetriği olsun. $AHKO$ paralelkenardır. $N$ noktası $PQ$ nun orta noktası olduğu için $APKQ$ da bir paralelkenardır. $K$ noktası $BHC$ üçgeninin çevrel çemberinin merkezidir çünkü bu çember ile $ABC$ nin çevrel çemberi $BC$ ye göre simetriktir. $P$ nin $AB$ nin orta noktasına göre simetriği $P'$ olsun. $OPP'$ ikizkenar üçgendir. $PP'$ ve $OK$ nın orta noktalarını birleştiren doğru $AC$ ye ve dolayısıyla $PK$ ya paralel olduğu için $OP'$ de bunlara paraleldir. $\angle OP'P=\angle BAC=\angle OPP'$ olduğu için $X$ noktası aslında $K$ nın $AB$ ye göre yansımasıdır. Benzer şekilde $Y$ de $K$ nın $AC$ ye göre yansımasıdır. Sorudan istenileni, noktaları $O$ merkezli koordinat düzleminde vektorler şeklinde düşünerek bitirelim. Soruda doğrusallığı istenilen noktaları $O$ ya göre 2 oranla büyütürsek, $H$, $K$, ve $OXYT$ paralelkenar olacak şekilde alınan $T$ noktalarının doğrusallığı gösterilmesi gerekir. $\vec{T}=\vec{X}+\vec{Y}$. $(BHC)$ çemberi $AB$ ve $AC$ ile $U$ ve $V$ de kesişsin. $KBXU$ ve $KCYV$ paralelkenardır, yani $\vec{X}+\vec{K}=\vec{B}+\vec{U}$ ve $\vec{Y}+\vec{K}=\vec{C}+\vec{V}$ olur. Bu durumda $\vec{T}=\vec{B}+\vec{C}+\vec{U}+\vec{V}-2\vec{K}$ olur. $OBKC$ paralelkenar olduğu için $\vec{K}=\vec{B}+\vec{C}$ olur, yani $\vec{T}=\vec{U}+\vec{V}-\vec{K}$. Açılardan $HU=HV$ bulunacağı için $H$ noktası $UV$ nin orta dikmesi üzerindedir. $K$ noktası çemberin merkezi olduğu için $UV$ nin orta dikmesi üzerindedir. $\vec{T}=\vec{U}+\vec{V}-\vec{K}$ noktası da $TUKV$ paralelkenar olacak şekilde olan nokta olduğu için ve $KU=KV$ olduğu için o da $UV$ nin orta dikmesi üzerindedir. Yani $H,K,T$ doğrusal olur.
+    \begin{center}
+        \begin{asy}
+            import olympiad;
+            size(10cm);
+            pair A = dir(120), B = dir(215), C = dir(325);
+            pair H = orthocenter(A, B, C);
+            pair O = (0, 0);
+            pair N = H * 0.5;
+            pair K = H + O - A;
+            pair P = extension(A, B, K, K + A - C);
+            pair Q = extension(A, C, K, K + A - B);
+            pair U = 2 * foot(K, A, B) - B;
+            pair V = 2 * foot(K, A, C) - C;
+            pair X = 2 * foot(K, A, B) - K;
+            pair Y = 2 * foot(K, A, C) - K;
+            pair Px = A + B - P;
+            
+            draw(unitcircle);
+            draw(A -- B -- C -- A);
+            draw(A -- H -- K -- O -- A, green);
+            draw(P -- K -- Q, blue);
+            draw(circumcircle(B, H, C), red);
+            draw(U -- B ^^ V -- C);
+            draw(X -- P ^^ Y -- Q, blue);
+            draw(P -- O -- Q, cyan);
+            draw(O -- Px, cyan);
+
+            dot("$A$", A, dir(110));
+            dot("$B$", B, dir(220));
+            dot("$C$", C, dir(330));
+            dot("$H$", H, dir(90));
+            dot("$O$", O, dir(90));
+            dot("$N$", N, dir(90));
+            dot("$K$", K, dir(270));
+            dot("$P$", P, dir(130));
+            dot("$Q$", Q, dir(90));
+            dot("$U$", U, dir(180));
+            dot("$V$", V, dir(90));
+            dot("$X$", X, dir(90));
+            dot("$Y$", Y, dir(90));
+            dot("$P'$", Px, dir(130));
+        \end{asy}
+    \end{center}
+\end{answer*}
+
+\end{document}

@@ -1,0 +1,157 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx,amsmath,amsfonts,amssymb,amsthm,latexsym,geometry,color,asymptote,hyperref}
+\geometry{a4paper,total={500pt,750pt}}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg}
+\setcounter{secnumdepth}{0}
+\linespread{1.0}
+\pagestyle{empty}
+
+\begin{document}
+\textbf{Sorular}
+\paragraph{1.} $ABC$ üçgeninde iç teğet çember $BC$, $AC$, $AB$ kenarlarına sırasıyla $D$, $E$, $F$ noktalarında teğettir. $X$, $Y$, $P$, $Q$ noktaları sırasıyla $BD$, $CD$, $BF$, $CE$ doğru parçalarının orta noktalarıdır. $XP$ ve $YQ$ doğrularının $BC$ kenarının orta dikmesi üzerinde kesiştiğini gösterin. 
+\paragraph{2.} Dar açılı bir $ABC$ üçgeninde $B$ açısı $C$ açısından büyüktür. $M$ noktası $BC$ kenarının orta noktasıdır. $E$ ve $F$ noktaları sırasıyla $B$ den ve $C$ den geçen yükseklik ayaklarıdır. $K$ ve $L$ noktaları sırasıyla $ME$ ve $MF$ nin orta noktalarıdır. $KL$ doğrusu üzerinde $TA\parallel BC$ olacak şekilde bir $T$ noktası alınıyor. $TA=TM$ olduğunu gösterin.
+\paragraph{3.} Dar açılı bir $ABC$ üçgeninde, $M$ noktası $BC$ kenarının orta noktası ve $H$ noktası da diklik merkezidir. $E$ ve $F$ noktaları sırasıyla $B$ den ve $C$ den geçen yükseklik ayaklarıdır. $EF$ doğrusu üzerinde, $A$ ve $X$ noktaları $MH$ doğrusunun farklı tarafında kalacak ve $\angle XMH=\angle HAM$ olacak şekilde bir $X$ noktası alınıyor. $AH$ doğrusunun $MX$ doğru parçasını ortaladığını gösterin.
+\paragraph{4.} Dar açılı bir $ABC$ üçgeninde, $M$ noktası $BC$ kenarının orta noktası ve $D$, $E$, $F$ noktaları sırasıyla $A$, $B$, $C$ köşelerinden geçen yükseklik ayaklarıdır. $DE$ üzerinden $AP\perp AB$ olacak şekilde bir $P$ noktası ve $DF$ üzerinde $AQ\perp AC$ olacak şekilde bir $Q$ noktası alınıyor. $PQ$ ve $BC$ doğruları $T$ noktasında kesişiyorsa, $\angle MAT=90$ olduğunu gösterin.
+\newpage
+\textbf{Çözümler}
+Çözümlerde, $(X,0)$ notasyonu, $X$ noktası merkezli $0$ yarıçaplı dejenere çemberi ifade ediyor.
+\paragraph{1.} $(B,0)$, $(C,0)$ ve içteğet çemberin ikişerli kuvvet eksenleri noktadaştır. $PF^2=PB^2$ ve $XD^2=XB^2$ olduğu için $P$ ve $X$ noktaları $(B,0)$ çemberiyle $(DEF)$ çemberinin kuvvet ekseni üzerindedir. Yani bu iki çemberin kuvvet ekseni $PX$ doğrusudur. Benzer şekilde $(C,0)$ çemberiyle $(DEF)$ çemberinin kuvvet ekseni $QY$ doğrusudur. $(B,0)$ ve $(C,0)$ çemberlerinin kuvvet ekseni $BC$ kenarının orta dikmesi olduğu için ispat tamamlanır.
+\begin{center}
+\begin{asy}
+size(10cm);
+defaultpen(fontsize(10pt));
+import olympiad;
+
+pair A = dir(120), B = dir(210), C = dir(330);
+pair I = incenter(A, B, C);
+pair D = foot(I, B, C);
+pair E = foot(I, A, C);
+pair F = foot(I, A, B);
+pair X = (B + D) / 2;
+pair Y = (C + D) / 2;
+pair P = (B + F) / 2;
+pair Q = (C + E) / 2;
+pair T = extension(X, P, Y, Q);
+pair M = foot(T, B, C);
+
+draw(A -- B -- C -- cycle);
+draw(P -- T -- Q ^^ M -- T);
+draw(circumcircle(D, E, F));
+dot("$A$", A, dir(120));
+dot("$B$", B, dir(210));
+dot("$C$", C, dir(330));
+dot("$D$", D, dir(270));
+dot("$E$", E, dir(60));
+dot("$F$", F, dir(140));
+dot("$X$", X, dir(240));
+dot("$Y$", Y, dir(300));
+dot("$P$", P, dir(140));
+dot("$Q$", Q, dir(60));
+dot("$T$", T, dir(270));
+dot("$M$", M, dir(60));
+\end{asy}
+\end{center}
+\paragraph{2.} Açılardan $TA$, $ME$, $MF$ doğruları $AEF$ üçgeninin çevrel çemberine teğettir. $KE^2=KM^2$ ve $LF^2=LM^2$ olduğu için $KL$ doğrusu $(AEF)$ ve $(M,0)$ çemberlerinin kuvvet eksenidir. $T$ noktası da kuvvet ekseni üzerinde olduğu için $TA^2=TM^2$ olur.
+\begin{center}
+\begin{asy}
+size(10cm);
+defaultpen(fontsize(10pt));
+import olympiad;
+
+pair A = dir(120), B = dir(210), C = dir(330);
+pair E = foot(B, A, C);
+pair F = foot(C, A, B);
+pair M = (B + C) / 2;
+pair K = (M + E) / 2;
+pair L = (M + F) / 2;
+pair T = extension(K, L, A, A + (1, 0));
+
+draw(A -- B -- C -- cycle);
+draw(A -- T -- M);
+draw(F -- M -- E);
+draw(T -- L);
+draw(circumcircle(A, E, F));
+dot("$A$", A, dir(120));
+dot("$B$", B, dir(210));
+dot("$C$", C, dir(330));
+dot("$E$", E, dir(40));
+dot("$F$", F, dir(200));
+dot("$K$", K, dir(340));
+dot("$L$", L, dir(200));
+dot("$T$", T, dir(0));
+dot("$M$", M, dir(270));
+\end{asy}
+\end{center}
+\newpage
+\paragraph{3.} $AH$ ve $XM$ doğruları $K$ noktasında kesişsin. Sorudaki açı eşitliğinden dolayı $\triangle KMH\sim\triangle KAM$. Yani $KM^2=KH\cdot KA$. Bunun anlamı $K$ noktasının $(M,0)$ çemberine göre kuvveti, $AEF$ çemberine göre kuvvetine eşittir. Açılardan $ME$ ve $MF$ doğruları $(AEF)$ çemberine teğettir. Dolayısıyla $ME$ ve $MF$ nin orta noktalarına $U$ ve $V$ dersek, bu iki nokta da $(M,0)$ ve $(AEF)$ çemberlerinin kuvvet ekseni üzerinde yer alır. Yani $K,U,V$ doğrusaldır. $UV\parallel EF$ olduğu için Tales ile $KM=KX$ olduğu bulunur.
+\begin{center}
+\begin{asy}
+size(10cm);
+defaultpen(fontsize(10pt));
+import olympiad;
+
+pair A = dir(120), B = dir(210), C = dir(330);
+pair E = foot(B, A, C);
+pair F = foot(C, A, B);
+pair M = (B + C) / 2;
+pair H = extension(B, E, C, F);
+pair EE = (M + E) / 2;
+pair FF = (M + F) / 2;
+pair Y = extension(EE, FF, A, H);
+pair X = extension(M, Y, E, F);
+
+draw(A -- B -- C -- cycle);
+draw(B -- E ^^ C -- F);
+draw(M -- H -- A -- M -- X -- E);
+draw(circumcircle(A, E, F));
+dot("$A$", A, dir(120));
+dot("$B$", B, dir(210));
+dot("$C$", C, dir(330));
+dot("$E$", E, dir(40));
+dot("$F$", F, dir(100));
+dot("$H$", H, dir(120));
+dot("$X$", X, dir(200));
+dot("$M$", M, dir(270));
+\end{asy}
+\end{center}
+\paragraph{4.} $\angle ADE=90-\angle A=\angle PAE$ olduğu için $\triangle PAE\sim\triangle PDA$ ve bundan dolayı $PA^2=PD\cdot PE$ olur. Bu da $P$ noktasının $(A,0)$ çemberine ve 9-nokta çemberi olan $(DEFM)$ çemberine kuvvetlerinin eşit olduğu anlamına gelir. Benzer şekilde $Q$ noktası için de aynısı geçerli olduğu için bu iki çemberin kuvvet ekseni $PQ$ doğrusu olur. $T$ noktası da bu doğru üzerinde olduğu için bu iki çembere olan kuvvetleri eşittir: $TA^2=TD\cdot TM$.\\
+$TAM$ üçgeninde Öklidden dolayı $\angle TAM=90$ olur. 
+\begin{center}
+\begin{asy}
+size(14cm);
+defaultpen(fontsize(10pt));
+import olympiad;
+
+pair A = dir(120), B = dir(210), C = dir(330);
+pair D = foot(A, B, C);
+pair E = foot(B, A, C);
+pair F = foot(C, A, B);
+pair M = (B + C) / 2;
+pair U = rotate(90, A) * B;
+pair V = rotate(270, A) * C;
+pair P = extension(D, E, A, U);
+pair Q = extension(D, F, A, V);
+pair T = extension(P, Q, B, C);
+
+draw(A -- B -- C -- cycle);
+draw(A -- D ^^ B -- E ^^ C -- F);
+draw(A -- P -- D -- Q -- A);
+draw(P -- T -- B);
+draw(circumcircle(D, E, F));
+dot("$A$", A, dir(120));
+dot("$B$", B, dir(210));
+dot("$C$", C, dir(330));
+dot("$D$", D, dir(270));
+dot("$E$", E, dir(20));
+dot("$F$", F, dir(160));
+dot("$M$", M, dir(270));
+dot("$P$", P, dir(60));
+dot("$Q$", Q, dir(120));
+dot("$T$", T, dir(270));
+\end{asy}
+\end{center}
+\newpage
+\paragraph{5.}  Dar açılı bir $ABC$ üçgeninde $B$ açısı $C$ açısından büyüktür. $M$ noktası $BC$ kenarının orta noktasıdır. $E$ ve $F$ noktaları sırasıyla $B$ den ve $C$ den geçen yükseklik ayaklarıdır. $A$ dan $ABC$ üçgeninin çevrel çemberine çizilen teğet $BC$ doğrusunu $P$ noktasında kesiyor. $A$ dan $BC$ ye çizilen paralel ve $EF$ doğrusu $Q$ noktasında kesişiyor. $MA\perp PQ$ olduğunu gösterin.
+\paragraph{6.} Çevre uzunluğu $4$ olan bir $ABC$ üçgeninde $AB$ ve $AC$ ışınları üzerinde $AX=AY=1$ olacak şekilde $X$ ve $Y$ noktaları alınıyor. $BC$ ve $XY$ doğruları $M$ noktasında kesişiyor. $ABM$ \textbf{veya} $ACM$ üçgeninin çevresinin 2 olduğunu gösterin.
+\end{document}
