@@ -1,4 +1,5 @@
-from flask import Flask, render_template, redirect, url_for, request
+from flask import Flask, render_template, redirect, url_for, request, send_file
+from os import listdir
 
 class Camp:
     count = 0
@@ -21,82 +22,53 @@ class Camp:
 class Lecture:
     count = 0
     dct = {}
-    def __init__(self, name, lecturer=None, date=None, id=None, materials=None):
+    def __init__(self, name, lecturer=None, date=None, id=None, pdfs=None, source=None):
         self.id = id if id else "lecture" + str(Lecture.count)
         Lecture.dct[self.id] = self
         Lecture.count += 1
         self.name = name
         self.lecturer = lecturer if lecturer else "Unknown"
         self.date = date if date else "Unknown"
-        self.materials = materials if materials else []
+        self.pdfs = pdfs if pdfs else []
+        self.source = source
 
     @staticmethod
     def find_by_id(id):
         return Lecture.dct[id]
-    
-    def add_materials(self, *materials):
-        self.materials.extend(materials)
-    
-class Material:
-    count = 0
-    dct = {}
-    def __init__(self, name, type_and_filename, id=None):
-        self.id = id if id else "material" + str(Material.count)
-        Material.dct[self.id] = self
-        Material.count += 1
-        self.name = name
-        self.type, self.filename = type_and_filename
-    
-    @staticmethod
-    def find_by_id(id):
-        return Material.dct[id]
 
 camps = [
     Camp("2025 Balkan Takım Kampı", id="2025-balkan-takim-kampi", dates="20-24 Nisan 2025", lectures=[
-        Lecture("Geometri Lemmaları", lecturer="Hakan Karakuş", date="24 Nisan 2025", materials=[
-            Material("Ders", type_and_filename=("pdf", "2025-balkan-takim-kampi.pdf")),
-            Material("Tex", type_and_filename=("tex", "2025-balkan-takim-kampi.tex")),
-            Material("Sorular", type_and_filename=("pdf", "2025-balkan-takim-kampi-sorular.pdf")),
-        ])
+        Lecture("Geometri Lemmaları", lecturer="Hakan Karakuş", date="24 Nisan 2025", pdfs=[
+            "2025-balkan-takim-kampi.pdf",
+            "2025-balkan-takim-kampi-sorular.pdf",
+        ], source="2025-balkan-takim-kampi.tex")
     ]),
     Camp("2025 EGMO Takım Kampı", id="2025-egmo-takim-kampi", dates="5-10 Nisan", lectures=[
-        Lecture("Geometri Lemmalar", lecturer="Hakan Karakuş", date="6 Nisan 2025", materials=[
-            Material("Ders", type_and_filename=("pdf", "2025-egmo-takim-kampi.pdf")),
-            Material("Tex", type_and_filename=("tex", "2025-egmo-takim-kampi.tex")),
-        ])
+        Lecture("Geometri Lemmalar", lecturer="Hakan Karakuş", date="6 Nisan 2025", pdfs=[
+            "2025-egmo-takim-kampi.pdf",
+        ], source="2025-egmo-takim-kampi.tex")
     ]),
     Camp("2025 EGMO Takım Kampı Online", id="2025-egmo-takim-kampi-online", dates="20-28 Mart 2025", lectures=[
-        Lecture("Geometri Lemmalar", lecturer="Hakan Karakuş", date="22 Mart 2025", materials=[
-            Material("Ders", type_and_filename=("pdf", "2025-egmo-takim-kampi-online.pdf")),
-            Material("Sorular", type_and_filename=("pdf", "2025-egmo-takim-kampi-online-sorular.pdf")),
-            Material("Sorular Tex", type_and_filename=("tex", "2025-egmo-takim-kampi-online-sorular.tex")),
-        ])
+        Lecture("Geometri Lemmalar", lecturer="Hakan Karakuş", date="22 Mart 2025", pdfs=[
+            "2025-egmo-takim-kampi-online.pdf",
+            "2025-egmo-takim-kampi-online-sorular.pdf",
+        ], source="2025-egmo-takim-kampi-online-sorular.tex")
     ]),
     Camp("2025 Kış Kampı", id="2025-kis-kampi", dates="26 Ocak - 7 Şubat 2025", lectures=[
-        Lecture("Geometri Büyük", lecturer="Hakan Karakuş", date="30-31 Ocak 2025", materials=[
-            Material("Ders", type_and_filename=("pdf", "2025-kis-kampi-buyuk.pdf")),
-            Material("Tex", type_and_filename=("tex", "2025-kis-kampi-buyuk.tex")),
-        ]),
-        Lecture("Geometri Küçük - Çemberde Açı ve Kuvvet", lecturer="Hakan Karakuş", date="29-30 Ocak 2025", materials=[
-            Material("Ders", type_and_filename=("pdf", "2025-kis-kampi-kucuk.pdf")),
-            Material("Tex", type_and_filename=("tex", "2025-kis-kampi-kucuk.tex")),
-        ]),
-        Lecture("Geometri Küçük - Degenerate", lecturer="Hakan Karakuş", date="2 Şubat 2025", materials=[
-            Material("Ders", type_and_filename=("pdf", "2025-kis-kampi-kucuk-degenerate.pdf")),
-            Material("Tex", type_and_filename=("tex", "2025-kis-kampi-kucuk-degenerate.tex")),
-        ]),
-        Lecture("Ders Programı", materials=[
-            Material("Lise", type_and_filename=("pdf", "2025-kis-kampi-program-lise.pdf")),
-            Material("Ortaokul", type_and_filename=("pdf", "2025-kis-kampi-program-ortaokul.pdf")),
+        Lecture("Geometri Büyük", lecturer="Hakan Karakuş", date="30-31 Ocak 2025", pdfs=[
+            "2025-kis-kampi-buyuk.pdf",
+        ], source="2025-kis-kampi-buyuk.tex"),
+        Lecture("Geometri Küçük - Çemberde Açı ve Kuvvet", lecturer="Hakan Karakuş", date="29-30 Ocak 2025", pdfs=[
+            "2025-kis-kampi-kucuk.pdf"
+        ], source="2025-kis-kampi-kucuk.tex"),
+        Lecture("Geometri Küçük - Degenerate", lecturer="Hakan Karakuş", date="2 Şubat 2025", pdfs=[
+            "2025-kis-kampi-kucuk-degenerate.pdf",
+        ], source="2025-kis-kampi-kucuk-degenerate.tex"),
+        Lecture("Ders Programı", pdfs=[
+            "2025-kis-kampi-program-lise.pdf",
+            "2025-kis-kampi-program-ortaokul.pdf",
         ])
     ]),
-]
-
-other = [
-    Material("hakan.sty", type_and_filename=("tex", "hakan.sty")),
-    Material("olympiad.asy", type_and_filename=("tex", "olympiad.asy")),
-    Material("cse5.asy", type_and_filename=("tex", "cse5.asy")),
-    Material("latexmkrc LaTeX Make Run Config File", type_and_filename=("tex", "latexmkrc")),
 ]
 
 app = Flask(__name__)
@@ -115,7 +87,7 @@ def news():
 
 @app.route("/other")
 def other_page():
-    return render_template("other.html", title="Diğer", others=other)
+    return render_template("other.html", title="Diğer", others=[])
 
 @app.route("/camps")
 def camps_page():
@@ -129,9 +101,11 @@ def camp_page(camp_id: str):
 def lecture_page(lecture_id: str):
     return render_template("lecture.html", title="Ders", lecture=Lecture.find_by_id(lecture_id))
 
-@app.route("/material/<material_id>")
-def material_page(material_id: str):
-    return render_template("material.html", title="Materyal", material=Material.find_by_id(material_id))
+@app.route("/pdf/<pdf_name>")
+def pdf_page(pdf_name: str):
+    if pdf_name in listdir("static/files") and pdf_name.endswith(".pdf"):
+        return send_file(f"static/files/{pdf_name}", download_name=f"{pdf_name}.pdf")
+    return render_template("error.html", error_message="This file does not exist")
 
 @app.route("/upload", methods=["GET", "POST"])
 def upload():

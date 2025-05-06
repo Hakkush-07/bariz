@@ -4,17 +4,26 @@
 
 <h2>{{ lecture.name }}</h2>
 
-{% for material in lecture.materials %}
+{% for pdf in lecture.pdfs %}
 
 <article class="media content-section">
     <div class="media-body">
-        <h2><a class="article-title" href="/material/{{ material.id }}">{{ material.name }}</a></h2>
-        {% if material.type %}
-        <small class="text-muted">{{ material.type }}</small>
-        {% endif %}
+        <h2><a class="article-title" href="/pdf/{{ pdf }}">{{ pdf }}</a></h2>
+        <small class="text-muted">pdf</small>
     </div>
 </article>
 
 {% endfor %}
+
+{% if lecture.source %}
+
+<article class="media content-section">
+    <div class="media-body">
+        <h2><a class="article-title" href="{{ url_for('static', filename='files/'+lecture.source) }}">{{ lecture.source }}</a></h2>
+        <small class="text-muted">source/tex</small>
+    </div>
+</article>
+
+{% endif %}
 
 {% endblock content %}
