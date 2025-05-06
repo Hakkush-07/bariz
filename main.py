@@ -1,5 +1,16 @@
-from flask import Flask, render_template, redirect, url_for, request, send_file
-from os import listdir
+from flask import Flask, make_response, render_template, redirect, url_for, request, send_file
+from os import listdir, getenv
+import boto3
+from botocore.client import Config
+from dotenv import load_dotenv
+
+load_dotenv(".env")
+
+s3 = boto3.client(
+    "s3",
+    aws_access_key_id=getenv("AWS_ACCESS_KEY"),
+    aws_secret_access_key=getenv("AWS_SECRET_ACCESS_KEY")
+)
 
 class Camp:
     count = 0
@@ -103,13 +114,31 @@ def lecture_page(lecture_id: str):
 
 @app.route("/pdf/<pdf_name>")
 def pdf_page(pdf_name: str):
-    if pdf_name in listdir("static/files") and pdf_name.endswith(".pdf"):
-        return send_file(f"static/files/{pdf_name}", download_name=f"{pdf_name}.pdf")
-    return render_template("error.html", error_message="This file does not exist")
+    # if pdf_name in listdir("static/files") and pdf_name.endswith(".pdf"):
+    #     return send_file(f"static/files/{pdf_name}", download_name=f"{pdf_name}.pdf")
+    # return render_template("error.html", error_message="This file does not exist")
+    try:
+        pdf = s3.get_object(Bucket=getenv("AWS_BUCKET_NAME"), Key=pdf_name)
+        response = make_response(pdf["Body"].read())
+        response.headers["Content-Type"] = "application/pdf"
+        return response
+    except:
+        return render_template("error.html", error_message="This file does not exist")
+
+@app.route("/source/<source_name>")
+def source_page(source_name: str):
+    try:
+        source = s3.get_object(Bucket=getenv("AWS_BUCKET_NAME"), Key=source_name)
+        return send_file(source, download_name=source_name)
+    except:
+        return render_template("error.html", error_message="This file does not exist")
 
 @app.route("/upload", methods=["GET", "POST"])
 def upload():
     if request.method == "GET":
-        return render_template("error.html", error_message="This page does not exist")
+        return render_template("upload.html", title="Yükle")
     elif request.method == "POST":
-        return render_template("error.html", error_message="This page does not exist")
+        file = request.files["file"]
+        s3.upload_fileobj(file, getenv("AWS_BUCKET_NAME"), file.filename)
+        return redirect("/")
+        # return render_template("error.html", error_message=f"{file.filename}")
