@@ -1,0 +1,134 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="content-section">
+    <form action="{{ url_for('search') }}" method="post">
+        <fieldset class="form-group">
+            <legend class="border-bottom mb-4">
+                Search
+            </legend>
+            <label><b>Post Text Keyword</b></label><br>
+            <div class="form-group">
+                <label>Include</label>
+                <input type="text" class="form-control" id="post_text_1" name="post_text_1" value="{{ '' if empty else values.post_text_1 }}">
+                <br>
+                <input type="text" class="form-control" id="post_text_2" name="post_text_2" value="{{ '' if empty else values.post_text_2 }}">
+                <br>
+                <input type="text" class="form-control" id="post_text_3" name="post_text_3" value="{{ '' if empty else values.post_text_3 }}">
+                <label>Include Or</label>
+                <div class="row">
+                    <div class="col">
+                        <input type="text" class="form-control" id="post_text_4" name="post_text_4" value="{{ '' if empty else values.post_text_4 }}">
+                    </div>
+                    <div class="col">
+                        <input type="text" class="form-control" id="post_text_5" name="post_text_5" value="{{ '' if empty else values.post_text_5 }}">
+                    </div>
+                </div>
+                <label>Include Regex (Use "." after special regex symbols, use "\.." for regex ".", for example "\frac{\..+.}{[.xyz].}" would match a_1/y)</label>
+                <input type="text" class="form-control" id="post_text_7" name="post_text_7" value="{{ '' if empty else values.post_text_7 }}">
+                <label>Exclude</label>
+                <input type="text" class="form-control" id="post_text_6" name="post_text_6" value="{{ '' if empty else values.post_text_6 }}">
+            </div>
+            <label><b>Tags</b></label><br>
+            <div class="row">
+                <div class="col">
+                    <label>Include</label>
+                    <input type="text" class="form-control" id="tag_1" name="tag_1" value="{{ '' if empty else values.tag_1 }}">
+                </div>
+                <div class="col">
+                    <label>Include</label>
+                    <input type="text" class="form-control" id="tag_2" name="tag_2" value="{{ '' if empty else values.tag_2 }}">
+                </div>
+                <div class="col">
+                    <label>Exclude</label>
+                    <input type="text" class="form-control" id="tag_3" name="tag_3" value="{{ '' if empty else values.tag_3 }}">
+                </div>
+            </div>
+            <br>
+            <label><b>Source</b></label><br>
+            <div class="row">
+                <div class="col">
+                    <label>Include</label>
+                    <input type="text" class="form-control" id="source_1" name="source_1" value="{{ '' if empty else values.source_1 }}">
+                </div>
+                <div class="col">
+                    <label>Include</label>
+                    <input type="text" class="form-control" id="source_2" name="source_2" value="{{ '' if empty else values.source_2 }}">
+                </div>
+                <div class="col">
+                    <label>Exclude</label>
+                    <input type="text" class="form-control" id="source_3" name="source_3" value="{{ '' if empty else values.source_3 }}">
+                </div>
+            </div>
+            <br>
+            <div class="form-check">
+                {% if not empty and values.question %}
+                <input class="form-check-input" type="checkbox" id="question" name="question" checked>
+                {% else %}
+                <input class="form-check-input" type="checkbox" id="question" name="question">
+                {% endif %}
+                <label class="form-check-label" for="question">
+                    Search only in the problem statements
+                </label>
+            </div>
+            <div class="form-check">
+                {% if not empty and values.random %}
+                <input class="form-check-input" type="checkbox" id="random" name="random" checked>
+                {% else %}
+                <input class="form-check-input" type="checkbox" id="random" name="random">
+                {% endif %}
+                <label class="form-check-label" for="random">
+                    Bring random question
+                </label>
+            </div>
+        </fieldset>
+        <div class="form-group">
+            <input type="submit" name="button" value="Search" class="btn btn-outline-primary">
+            <input type="submit" name="button" value="Clear" class="btn btn-outline-secondary">
+        </div>
+    </form>
+</div>
+
+{% if show %}
+
+{{ count }} results are found.
+
+{% for result in results %}
+
+<article class="media content-section">
+    <div class="media-body">
+        <div class="flex justify-between">
+            <div class="row">
+                <div class="col-md-auto">
+                    <a href="/{{ result.id }}" class="btn btn-primary">Problem</a>
+                </div>
+                <div class="col-md-auto">
+                    <p><b>Source:</b> {{ result.source }}</p>
+                </div>
+                <div class="col-md-auto">
+                    <p><b>Tags:</b> {{ ', '.join(result.tags) }}</p>
+                </div>
+                <div class="col-md-auto">
+                    <p><b>Occurrences:</b>
+                        {% if result.sources|length == 1 %}
+                            {{ result.sources[0].contest }}
+                        {% elif result.sources|length > 1 %}
+                            {{ result.sources[0].contest }}
+                            and {{ result.sources|length - 1 }} more.
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="media-body">
+            <p class="article-content math display">{{ result.text }}</p>
+        </div>
+    </div>
+</article>
+
+{% endfor %}
+
+{% endif %}
+
+{% endblock content %}
