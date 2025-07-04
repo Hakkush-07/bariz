@@ -1,0 +1,183 @@
+{
+    "source": "ELMO Shortlist 2023 C4",
+    "tags": [
+        "Elmo",
+        "combinatorics",
+        "combinatorial geometry"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "TheUltimate123",
+                "id": 265663
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jun 29, 2023, 4:34 AM",
+                "year": 2023,
+                "month": 6,
+                "day": 29,
+                "hour": 4,
+                "minute": 34,
+                "formatted": "29.06.2023 04:34"
+            },
+            "text": "Let \\(n\\) be a positive integer and consider an \\(n\\times n\\) square grid. For \\(1\\le k\\le n\\), a python of length \\(k\\) is a snake that occupies \\(k\\) consecutive cells in a single row, and no other cells. Similarly, an anaconda of length \\(k\\) is a snake that occupies \\(k\\) consecutive cells in a single column, and no other cells.\n\nThe grid contains at least one python or anaconda, and it satisfies the following properties:\n\nNo cell is occupied by multiple snakes.\nIf a cell in the grid is immediately to the left or immediately to the right of a python, then that cell must be occupied by an anaconda.\nIf a cell in the grid is immediately to above or immediately below an anaconda, then that cell must be occupied by a python.\n\n\nProve that the sum of the squares of the lengths of the snakes is at least \\(n^2\\).\n\nProposed by Linus Tang"
+        },
+        {
+            "author": {
+                "name": "dzy47",
+                "id": 701337
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jun 30, 2023, 4:24 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 30,
+                "hour": 16,
+                "minute": 24,
+                "formatted": "30.06.2023 16:24"
+            },
+            "text": "It sounds quite weird to calculate these squares, maybe we need to consider about pairs of cells. Anyway, can anyone pose a solution?"
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jul 1, 2023, 5:03 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 1,
+                "hour": 17,
+                "minute": 3,
+                "formatted": "01.07.2023 17:03"
+            },
+            "text": "Might be wrong. Not sure if k is fixed[hide]The full solution I have to this problem is full of details and edge cases, so I skim over them. If you want to follow along a picture is strongly recommended.\n\nLet $m=\\lceil n/k \\rceil$. Put the grid in the coordinate plane with bottom left corner at the origin, and draw the lines $x=k,x=2k,\\ldots,x=(m-1)k$ and $y=k,y=2k,\\ldots,y=(m-1)k$, splitting the grid into $m^2$ rectangles. Assign a charge to every rectangle: $1$ for every snake completely inside, $0.5$ for every snake partially inside.\n\nFirst, I claim that every rectangle has charge at least $0.5$, i.e. no rectangle is empty, with the possible exception of the \"small\" square that's $(n-(m-1)k) \\times (n-(m-1)k)$ in the corner, unless $k \\mid n$ (in which case the square is just as large as everything else). The idea is to prove that if some rectangle has some snakes in it (possibly partially) then any rectangle sharing a border of length $k$ with it also has snakes in it.\n\nWLOG, suppose otherwise let the first rectangle be below the second rectangle. Then consider the topmost python in the first rectangle, which must exist since if we have an anaconda there then there's a python either in the first or second rectangle. If the topmost python isn't fully contained in the first rectangle then we either find that some anaconda stretches into the second rectangle, or that there exists some python above it, either inside the second rectangle or the first, which are both contradictions. On the other hand, if the topmost python is fully contained, then take some horizontally adjacent rectangle to the first, WLOG on the right, which must contain an anaconda in its leftmost column. This anaconda must either have an adjacent python extending into the second rectangle at the end, have a python extending into the first rectangle above the topmost python, or have a python fully contained in the same rectangle. The first two cases are obvious contradictions, and in the third case the python has an anaconda on the rightmost column of the first rectangle that extends into the second.\n\nNow the idea is to show that all these rectangles have charge at least $1$. For the $k \\times k$ rectangles this is obvious, since if there's a snake partially inside then there must be another. The issue is that this will break for our $(n-(m-1)k) \\times k$ rectangles along the edge (not when $k \\mid n$), since we could run into a wall. This can be dealt with by essentially moving the charge over to the $k \\times k$ rectangle adjacent to it: if an $(n-(m-1)k) \\times k$ rectangle, say on the top edge of the grid, has charge only $0.5$, then the adjacent rectangle must have some python. If this python isn't fully contained inside the $k \\times k$ then there must be an anaconda partially (or fully) in it too (not the one also in the $(n-(m-1)k) \\times k$), so the charge of the $k \\times k$ rectangle is at least $1.5$. Otherwise, if the python is fully contained, the conclusion is immediate.\n\nThere's one more edge case, which occurs when we look at the two $(n-(m-1)k) \\times k$ rectangles adjacent to the $(n-(m-1)k) \\times (n-(m-1)k)$ corner piece. If at most one of these has charge $0.5$ we are done by the same argument, but if both have charge $0.5$ then we want to prove that the $k \\times k$ square bordering them both must have charge at least $2$. But this is immediate if the two snakes in the $(n-(m-1)k) \\times k$ rectangles don't overlap, because then each must have another snake touching it for a total of $4$ snakes at least partially inside the $k \\times k$ rectangle. But if they do overlap, we still need at least one snake adjacent, and if it's fully inside, then we're done, otherwise that adjacent snake produces at least one more snake adjacent to the \"adjacent snake\" itself (or lies in an $(n-(m-1)k) \\times k$ rectangle, which contradicts our assumption).\n\nNow we have to show that if $n \\nmid k$ then we can distribute the charge of $1$ that should be in the $(n-(m-1)k) \\times (n-(m-1)k)$ corner square somewhere. Most of the time we can actually show that the top right four rectangles will hold charge at least $4$ in a very similar way to what we did for our \"last edge case\", so we're done. However, there is a case where:\n\nThe top rightmost small square is empty\nThe two rectangles adjacent to it have charge $0.5$, and their snakes share some positive perimeter in the $k \\times k$ square\nThe snake (WLOG a python) that must be adjacent to the aforementioned snakes is fully contained in the $k \\times k$ square\nThis snake requires an anaconda adjacent to it, which is partially contained in one of the two $(n-(m-1)k) \\times k$ rectangles but not completely\n\nIn this case we only get a charge of $3.5$. But note that the snake mentioned in the third bullet point requires an anaconda along the rightmost column of the $k \\times k$ square to the left of the four rectangles we are considering (which exists because otherwise we wouldn't be able to fit the anaconda in the fourth bullet point). If this anaconda is partially contained in the $(n-(m-1)k) \\times k$ rectangle above the left $k \\times k$ square then we find that the six rectangles we mentioned have charge at least $6.5$, since this anaconda cannot touch the top of the grid. Otherwise, the four original rectangles and the left $k \\times k$ square together have a charge of at least $5$, since the anaconda contributes at least $0.5$ and there's also a python on top of it that's fully contained in the two $k \\times k$ squares we consider.\n\nPutting everything together, we find that the total charge is at least $m^2$. But the total charge is exactly the number of snakes there are, so there are at least $m^2$ snakes and the sum of their squared lengths is thus at least $m^2k^2 \\geq n^2$, as desired. $\\blacksquare$[/hide]"
+        },
+        {
+            "author": {
+                "name": "DottedCaculator",
+                "id": 350053
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jul 2, 2023, 12:46 AM",
+                "year": 2023,
+                "month": 7,
+                "day": 2,
+                "hour": 0,
+                "minute": 46,
+                "formatted": "02.07.2023 00:46"
+            },
+            "text": "$k$ is not fixed."
+        },
+        {
+            "author": {
+                "name": "dgrozev",
+                "id": 96532
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Nov 10, 2023, 4:31 PM",
+                "year": 2023,
+                "month": 11,
+                "day": 10,
+                "hour": 16,
+                "minute": 31,
+                "formatted": "10.11.2023 16:31"
+            },
+            "text": "Here it is a possible approach. Maybe the implementation could be simplified somehow."
+        },
+        {
+            "author": {
+                "name": "GuvercinciHoca",
+                "id": 713747
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Mar 23, 2024, 4:28 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 23,
+                "hour": 16,
+                "minute": 28,
+                "formatted": "23.03.2024 16:28"
+            },
+            "text": "BUMP for a nicer solution"
+        },
+        {
+            "author": {
+                "name": "Number1048576",
+                "id": 513543
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jun 22, 2024, 11:54 PM",
+                "year": 2024,
+                "month": 6,
+                "day": 22,
+                "hour": 23,
+                "minute": 54,
+                "formatted": "22.06.2024 23:54"
+            },
+            "text": "sketch of inductive argument[hide]Call any valid configuration \\emph{poisonous}. Call a snake which touches an outer edge of the grid but is not parallel to that edge \\emph{hurt}.\nWe will prove by induction on $n$ that in any poisonous configuration the sum of the lengths of the hurt snakes touching each side is at least $2n$.\nConsider a $n+2 \\times n+2$ grid $G$, and the $n \\times n$ grid $H$ formed by removing the outer edges of $G$.\nWe now apply the following operation to snakes parallel to an outside edge of the grid and on the outside edge of the grid (call such snakes \\emph{lazy}):\nif they are not in a corner or in a square adjacent to a corner, move them in by one space (possibly merging them with any snakes which they would overlap with). If they are one space away from the corner, move them in by one space but delete the part of that snake which moved to a corner of $H$. If they are in a corner move them up one space and delete the part of that snake moving from a corner of $G$. The resulting configuration in $H$ is poisonous. Hence, the sum of hurt snakes colliding with each edge is at least $2n$. However, note that any hurt snake has to be hurt in $G$ as well. However, note that every valid configuration either has a snake taking up an entire row or column or hurt snakes for every outside edge.\nIn the first case we are done as we would then get a snake taking up a whole row. In the second case we are also done, as the sum is at least $2n+4 = 2(n+2)$.\nNow, another induction finishes.[/hide]"
+        },
+        {
+            "author": {
+                "name": "c7h5n3o6_tnt",
+                "id": 986208
+            },
+            "post_number": 8,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/d/4/ee730ed706e5c4ec20a0e9f559b910e5ea6f18.png",
+                    "name": "1.png"
+                }
+            ],
+            "date": {
+                "str": "Jul 14, 2024, 11:58 AM",
+                "year": 2024,
+                "month": 7,
+                "day": 14,
+                "hour": 11,
+                "minute": 58,
+                "formatted": "14.07.2024 11:58"
+            },
+            "text": "I'm sorry, but I have diffuculty understanding any of the solution above.\nIn Picture 1, I present a construction for $n=6$ where sum of the squares of the lengths is exactly $n^2$, and it is quite simple to generalize the construction to all even $n$.\n\nHowever, for Number1048576's solution,\n\nNumber1048576 wrote:\nIn any poisonous configuration the sum of the lengths of the hurt snakes touching each side is at least $2n$.\n\nIf this is a key step in the proof process, I have no idea what to do next.\n\n\nFor dgrozev's solution, if my understanding is correct,\n\ndgrozev wrote:\nWe call a python bad if its both horizontal sides are propped by only one anaconda and no other snake or the frame of the big square touches them. The same goes for an anacoda.\n\nall the snakes in my construction are bad.\nSo the following inequality (dgrozev says that it is for the second case \"both $p$ and $a$ are bad\")\n$$\\Delta a\\cdot\\Delta p\\leqslant \\frac12 a^2+\\frac12 p^2-S(p)\\qquad (6)$$holds, but I don't think the next inequality\n$$\\sum_{R\\in\\mathcal R}S(R)=\\sum_{p,a}\\Delta p\\Delta a\\leqslant\\frac{1}{2}\\sum_{a} \\sum_{\\Delta a\\in a}\\Delta a^2 + \\frac{1}{2}\\sum_{p} \\sum_{\\Delta p\\in p}\\Delta p^2- \\sum_{p\\text{ is bad}} S(p) -\\sum_{a \\text{ is bad}} S(a)$$holds. ($4\\times6\\not\\leqslant2\\left(\\frac12\\times2\\times(2^2+3^2)\\right)-4\\times3$)\nBecause $\\sum_{p,a}\\frac12 a^2+\\frac12 p^2\\leqslant\\frac{1}{2}\\sum_{a} \\sum_{\\Delta a\\in a}\\Delta a^2 + \\frac{1}{2}\\sum_{p} \\sum_{\\Delta p\\in p}\\Delta p^2$ isn't always correct.\n(However, I still believe that this method has great potential and can be moidified to a correct solution.)\nIf my comprehension is wrong somewhere, please point it out, I would be grateful.\n\n(To make it worse, the .pdf file in the official website doesn't have a soltion for this problem. I don't know why.)"
+        },
+        {
+            "author": {
+                "name": "BlizzardWizard",
+                "id": 350576
+            },
+            "post_number": 9,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/3/9/f6385a5067c285da133eaa9b6565b14da68350.pdf",
+                    "name": "Gridlocked_Snakes_Solution.pdf (224kb)"
+                }
+            ],
+            "date": {
+                "str": "Jul 28, 2024, 6:32 AM",
+                "year": 2024,
+                "month": 7,
+                "day": 28,
+                "hour": 6,
+                "minute": 32,
+                "formatted": "28.07.2024 06:32"
+            },
+            "text": "Here's the badly LaTeX'd solution that I submitted to the longlist back in 2023."
+        }
+    ]
+}

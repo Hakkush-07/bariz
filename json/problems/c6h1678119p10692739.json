@@ -1,0 +1,101 @@
+{
+    "source": "Ukrainian mathematical olympiad 2018 10.7 and 11.7",
+    "tags": [
+        "number theory",
+        "GCD",
+        "greatest common divisor"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "Mindstormer",
+                "id": 291114
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 22, 2018, 9:42 PM",
+                "year": 2018,
+                "month": 7,
+                "day": 22,
+                "hour": 21,
+                "minute": 42,
+                "formatted": "22.07.2018 21:42"
+            },
+            "text": "Given $N$ positive integers such that the greatest common divisors of all nonempty subsets of them are pairwise distinct. What is the smallest number of prime factors of the product of all $N$ numbers?\n\n Proposed by Aleksandr Golovanov "
+        },
+        {
+            "author": {
+                "name": "Loppukilpailija",
+                "id": 328030
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 22, 2018, 11:28 PM",
+                "year": 2018,
+                "month": 7,
+                "day": 22,
+                "hour": 23,
+                "minute": 28,
+                "formatted": "22.07.2018 23:28"
+            },
+            "text": "I assume that we don't care about the $\\gcd$ of an empty set. In this case, the answer is $N$\u00a0for all $N \\ge 2$, and $0$ for $N = 1$ (just pick our number to be $1$).\n\nFor $N \\ge 2$, assume that there is a solution with $N - 1$ prime factors. Let these be $p_1, p_2, \\ldots p_{N-1}$. Let our numbers be $a_1, a_2, \\ldots a_n$. We will now build a set $S$\u00a0as follows:\n\nfor each $i = 1, 2, \\ldots N -1$, we pick any integer $a_j$ satisfying the following conditions:\n\n$a_j$ does not belong to $S$.\n$v_{p_i}(a_j)$ is minimal of those $a_k$ not belonging to $S$.\n\nWe add this $a_j$ to $S$.\n\nBy the end of this algorithm we have $|S| = N-1$. Let the elements of $S$\u00a0be $s_1, s_2, \\ldots$, and let $s$\u00a0be the number not in $S$. Now it is easy to see that\n\n$$\\gcd(s_1, s_2, \\ldots s_{N-1}) = \\gcd(s_1, s_2, \\ldots s_{N-1}, s)$$\ncontradicting the fact that all the gcds are distinct.\n\nNow we are left with a construction with $N$ prime factors. This is easy: let $P$ be the product of the first $N$ primes, and let\n\n$$a_i = \\frac{P}{p_i}$$\nfor all $1 \\le i \\le N$, where $p_i$ is the $i$th prime. We can think of each number as a binary string of $N$\u00a0bits, with $1$ everywhere except in the $i$th place. Now the gcd of two or more numbers is just the AND of the strings, which is clearly unique."
+        },
+        {
+            "author": {
+                "name": "Mindstormer",
+                "id": 291114
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jul 22, 2018, 11:31 PM",
+                "year": 2018,
+                "month": 7,
+                "day": 22,
+                "hour": 23,
+                "minute": 31,
+                "formatted": "22.07.2018 23:31"
+            },
+            "text": "@above thanks, added nonemptiness of subsets"
+        },
+        {
+            "author": {
+                "name": "qwerty414",
+                "id": 32645
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jul 23, 2018, 4:22 PM",
+                "year": 2018,
+                "month": 7,
+                "day": 23,
+                "hour": 16,
+                "minute": 22,
+                "formatted": "23.07.2018 16:22"
+            },
+            "text": "In fact if we let the set be $S$, we only need that $gcd(S) \\neq gcd(S-{a_i})$ for each i; this guarantees the existence of a prime $p_i$ such that\n$$v_{p_i} ( a_i ) < v_{p_i} (a_j )$$for all $j \\neq i$. Clearly these $p_i$ are distinct and we are done."
+        },
+        {
+            "author": {
+                "name": "CrazyInMath",
+                "id": 694150
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Oct 16, 2023, 4:16 AM",
+                "year": 2023,
+                "month": 10,
+                "day": 16,
+                "hour": 4,
+                "minute": 16,
+                "formatted": "16.10.2023 04:16"
+            },
+            "text": "We claim that the answer is $N$.\n\nFirst, we prove the bound. Assume that there are $N-1$ primes factors. Let them be $p_1,p_2,\\cdots, p_{N-1}$.\nLet $a_i=\\prod_{j=1}^{N-1} p_j^{x_{i,j}}$ for each $i$.\nLet $f(j)=min\\{v_{p_j}(a_1),v_{p_j}(a_2),\\cdots,v_{p_j}(a_{N-1})\\}$ and let $g(j)$ be the corresponding $i$ for each $j$ (that is, if $f(j)=v_{p_j}(a_i)$ then $g(j)=i$, if there are multiple $i$ satisfying, then take the smallest one.)\nNow we see that $\\gcd(a_{g(1)},a_{g(2)},\\cdots, a_{g(N-1)})=p_1^{f(1)}p_2^{f(2)}\\cdots p_{N-1}^{f(N-1)}=\\gcd(a_1,a_2,\\cdots,a_N)$\nThis gives a contradiction, so $N-1$ prime factors is impossible.\n\nThe construction for $N$ is just $a_i=\\prod_{j\\neq i} p_j$."
+        }
+    ]
+}

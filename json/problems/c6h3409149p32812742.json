@@ -1,0 +1,117 @@
+{
+    "source": "Cono Sur 2024",
+    "tags": [
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "mijail",
+                "id": 338783
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Sep 28, 2024, 10:00 PM",
+                "year": 2024,
+                "month": 9,
+                "day": 28,
+                "hour": 22,
+                "minute": 0,
+                "formatted": "28.09.2024 22:00"
+            },
+            "text": "On a board of $8 \\times 8$ exists $64$ kings, all initially placed in different squares. Alnardo and Bernaldo play alternately, with Arnaldo starting. On each move, one of the two players chooses a king and can move it one square to the right, one square up, or one square up to the right. In the event that a king is moved to an occupied square, both kings are removed from the game. The player who can remove two of the last kings or leave one last king in the upper right corner wins the game. Which of the two players can ensure victory?"
+        },
+        {
+            "author": {
+                "name": "mijail",
+                "id": 338783
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Sep 29, 2024, 6:02 PM",
+                "year": 2024,
+                "month": 9,
+                "day": 29,
+                "hour": 18,
+                "minute": 2,
+                "formatted": "29.09.2024 18:02"
+            },
+            "text": "solution[hide]Solved with Enigma714.\nBernaldo wins, let's see his strategy:\n\n\n\n\nFirst divide the squares of the board with the numbers $1,2,3,4$ as in the above figure, then consider at all times the associated quadruple $(x_1,x_2,x_3,x_4)$ where each $x_i \\in \\{0,1\\}$ represents the parity of the number of kings that are in the squares with numbers $i$, at the beginning Arnaldo is in the quadruple $(0,0,0,0)$, note that after each move the parity of exactly two entries of the quadruple changes.\n\nNow if you choose any two different numbers $A,B \\in \\{1,2,3,4\\}$ it always holds that one (e.g. A) of those numbers holds that any square with that number can go to a square with the other number (resp. B), the verification of this can be done manually or see the guide graph.\nguide graph\n\n\n\nSo every time Arnaldo changes the quadruple to one with two 1 inputs and two 0 inputs, Bernaldo could bring this quadruple back to $(0,0,0,0)$ ensuring that Bernaldo cannot lose.[/hide]"
+        },
+        {
+            "author": {
+                "name": "alexgsi",
+                "id": 1020235
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Oct 2, 2024, 1:05 AM",
+                "year": 2024,
+                "month": 10,
+                "day": 2,
+                "hour": 1,
+                "minute": 5,
+                "formatted": "02.10.2024 01:05"
+            },
+            "text": "   "
+        },
+        {
+            "author": {
+                "name": "mirza5",
+                "id": 1060594
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Nov 3, 2024, 4:48 PM",
+                "year": 2024,
+                "month": 11,
+                "day": 3,
+                "hour": 16,
+                "minute": 48,
+                "formatted": "03.11.2024 16:48"
+            },
+            "text": "Fake solve noob???"
+        },
+        {
+            "author": {
+                "name": "mirza5",
+                "id": 1060594
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Nov 3, 2024, 4:50 PM",
+                "year": 2024,
+                "month": 11,
+                "day": 3,
+                "hour": 16,
+                "minute": 50,
+                "formatted": "03.11.2024 16:50"
+            },
+            "text": "Symmtery?"
+        },
+        {
+            "author": {
+                "name": "Nguyen",
+                "id": 165619
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Dec 30, 2024, 5:42 PM",
+                "year": 2024,
+                "month": 12,
+                "day": 30,
+                "hour": 17,
+                "minute": 42,
+                "formatted": "30.12.2024 17:42"
+            },
+            "text": "Since the parity of the amount of kings is invariant, the game must end with removing two last kings, \"leave one last king in the upper right corner\" seems meaningless. But it makes sense if I want to determine the winner at any position.\n\nFirst, we notice that, if we can change the rule such that no king is removed, and multiple kings can be in one square, the player who moves all kings to the upper right corner wins, the winning player does not change. This is because if a player wins in the original rule, in the new rule, if his opponent moves a king that would have been removed in the original rule, he can move the king that would have been removed together with that king to the same square.\n\nAs such, the board can be split into multiple boards, with each board holding one king. Since the moves of the kings are irreversible, it's easy to think about the Sprague-Grundy theorem. The SG value of each square is the mex of the SG values of the squares that can be reached from it, which is 1 less than the value in the table posted by mijail.\n\n1 0 1 0 1 0 1 0\n2 3 2 3 2 3 2 1\n1 0 1 0 1 0 3 0\n2 3 2 3 2 1 2 1\n1 0 1 0 3 0 3 0\n2 3 2 1 2 1 2 1\n1 0 3 0 3 0 3 0\n2 1 2 1 2 1 2 1\n\nA position is a second player win iff the XOR of the SG values of the kings equals 0. Since the SG values are at most 3, the second player wins iff the amount of kings in the squares with SG value 1, 2 and 3 have the same parity."
+        }
+    ]
+}

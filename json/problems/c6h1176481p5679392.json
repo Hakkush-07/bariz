@@ -1,0 +1,771 @@
+{
+    "source": "USA December TST for 57th IMO 2016, Problem 3",
+    "tags": [
+        "number theory",
+        "greatest common divisor",
+        "modular arithmetic",
+        "USA TST",
+        "December TST",
+        "TST",
+        "Integer Polynomial"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Dec 21, 2015, 6:20 PM",
+                "year": 2015,
+                "month": 12,
+                "day": 21,
+                "hour": 18,
+                "minute": 20,
+                "formatted": "21.12.2015 18:20"
+            },
+            "text": "Let $p$ be a prime number.  Let $\\mathbb F_p$ denote the integers modulo $p$, and let $\\mathbb F_p[x]$ be the set of polynomials with coefficients in $\\mathbb F_p$.  Define $\\Psi : \\mathbb F_p[x] \\to \\mathbb F_p[x]$ by \\[ \\Psi\\left( \\sum_{i=0}^n a_i x^i \\right) = \\sum_{i=0}^n a_i x^{p^i}. \\]Prove that for nonzero polynomials $F,G \\in \\mathbb F_p[x]$, \\[ \\Psi(\\gcd(F,G)) = \\gcd(\\Psi(F), \\Psi(G)). \\]Here, a polynomial $Q$ divides $P$ if there exists $R \\in \\mathbb F_p[x]$ such that $P(x) - Q(x) R(x)$ is the polynomial with all coefficients $0$ (with all addition and multiplication in the coefficients taken modulo $p$), and the gcd of two polynomials is the highest degree polynomial with leading coefficient $1$ which divides both of them.  A non-zero polynomial is a polynomial with not all coefficients $0$.  As an example of multiplication, $(x+1)(x+2)(x+3) = x^3+x^2+x+1$ in $\\mathbb F_5[x]$.\n\nProposed by Mark Sellke"
+        },
+        {
+            "author": {
+                "name": "ABCDE",
+                "id": 142393
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Dec 21, 2015, 6:37 PM",
+                "year": 2015,
+                "month": 12,
+                "day": 21,
+                "hour": 18,
+                "minute": 37,
+                "formatted": "21.12.2015 18:37"
+            },
+            "text": "Here's a pretty unique solution I found after the test\n\nSolution[hide]Lemma 1: Let $\\omega$ be an algebraic integer such that its minimal polynomial has degree $n$. Then, $\\omega,\\omega^p,\\omega^{p^2},\\ldots,\\omega^{p^{n-1}}$ are the roots of its minimal polynomial.\n\nProofLet the minimal polynomial of $\\omega$ be $P(x)=a_nx^n+a_{n-1}x^{n-1}+\\ldots+a_1x+a_0$. Then, note that $P\\left(\\omega^{p^m}\\right)=a_n\\omega^{np^m}+a_{n-1}\\omega^{(n-1)p^m}+\\ldots+a_1\\omega^{p^m}+a_0=(a_n\\omega^n+a_{n-1}\\omega^{n-1}+\\ldots+a_1\\omega+a_0)^{p^m}=0$ because $(a+b)^p=a^p+b^p$ in $\\mathbb{F}_p$.\n\nFurthermore, the numbers $\\omega,\\omega^p,\\omega^{p^2},\\ldots,\\omega^{p^n}$ are all distinct. If we had $\\omega^{p^i}=\\omega^{p^j}$ with $m>i>j\\geq0$, then $\\omega^{p^{i-j}}=\\omega$, which implies that $\\omega$ is an element of $\\mathbb{F}_{p^{i-j}}$, a contradiction since the splitting field of $\\omega$ is $\\mathbb{F}_{p^n}$.\n\nGiven an irreducible polynomial $P$ with degree $n$, let its roots be $a_1,a_2,\\ldots,a_n$, where $a_{i+1}=a_i^p$ and $a_{i+n}=a_i$ for all $i$. Define the sequence $\\{a_i\\}$ as the root sequence of $P$.\n\nLemma 2: An irreducible polynomial divides $\\Psi(F)$ if and only if its root sequence satisfies the linear recursion with characteristic polynomial $F$.\n\nProofLet the root sequence be $a_1,a_2,\\ldots$ and let $F(x)=f_0+f_1x+f_2x^2+\\ldots+f_kx^k$. We have that $a_i$ is a root of $\\Psi(F)$ if and only if $\\Psi(F)(a_i)=f_0a_i+f_1a_i^p+f_2a_i^{p^2}+\\ldots+f_ka_i^{p^k}=0$. Since $a_{i}^{p^m}=a_{i+m}$ by Lemma 1, this is equivalent to $f_0a_i+f_1a_{i+1}+f_2a_{i+2}+\\ldots+f_ka_{i+k}=0$. This is the linear recurrence with characteristic polynomial $P$, so the lemma is proven.\n\nBy Lemma 2, an irreducible polynomial divides both $\\Psi(F)$ and $\\Psi(G)$ if and only if its root sequence satisfies both the linear recurrence with characteristic polynomial $F$ and the linear recurrence with characteristic polynomial $G$. It is well known that a sequence satisfies both of these recurrences if and only if it satisfies the linear recurrence with characteristic polynomial $\\gcd(F,G)$. This is equivalent to the polynomial dividing $\\Psi(\\gcd(F,G))$ by Lemma 2, so we are done.[/hide]"
+        },
+        {
+            "author": {
+                "name": "DrMath",
+                "id": 195619
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Dec 21, 2015, 6:49 PM",
+                "year": 2015,
+                "month": 12,
+                "day": 21,
+                "hour": 18,
+                "minute": 49,
+                "formatted": "21.12.2015 18:49"
+            },
+            "text": "Hello, me and ABCDE seem to be in discontent over the more beautiful solution. I post my solution:\n\nSolution[hide]Let $F=\\sum_{j=0}^n a_jx^j$. Since $a_j^p=a_j$ and $(a+b)^p=a^p+b^p$, note that $$\\Psi (F\\cdot x)=\\Psi\\left(\\sum_{j=1}^{n+1} a_jx^j\\right)=\\sum_{j=1}^{n+1} a_jx^{p^{j+1}}=\\sum_{j=0}^n (a_jx^{p^j})^p=\\Psi (F)^p$$We also have $\\Psi (F+G)=\\Psi (F)+\\Psi (G)$ - again this is just $(a+b)^p=a^p+b^p$.\n\nDefine a reduce on $(F, G)$ on monic $F, G$ distinct in $\\mathbb{F}_p[x]$ to be this operation:\n1) WLOG $\\deg F\\le \\deg G$. Let $\\deg G - \\deg F = c$.\n2) Replace the pair $(F, G)$ with $(F, G-x^c\\cdot F)$.\n3) Divide out the leading coefficient (so that both polynomials are monic).\n\nDefine the $\\Psi$ pair of two polynomials $F, G$ to be $(\\Psi (F), \\Psi (G))$. Note that a reduce on $(F, G)$ sends its $\\Psi$ pair $(\\Psi (F), \\Psi (G))$ to $(\\Psi (F), \\Psi (G)-\\Psi (F)^{p^c})$. Thus a reduce on $(F, G)$ preserves both $\\gcd (F, G)$ and $\\gcd(\\Psi (F), \\Psi (G))$; i.e. this quanitity is an invariant. On the other hand, such a process must eventually terminate at the pair $(D, D)$ where $D=\\gcd(F, G)$. Thus it follows that $\\gcd(\\Psi (F), \\Psi (G))=\\Psi (D)=\\Psi (\\gcd(F, G))$, as desired.[/hide]"
+        },
+        {
+            "author": {
+                "name": "djmathman",
+                "id": 102024
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Dec 21, 2015, 6:53 PM",
+                "year": 2015,
+                "month": 12,
+                "day": 21,
+                "hour": 18,
+                "minute": 53,
+                "formatted": "21.12.2015 18:53"
+            },
+            "text": "^^ So basically this reduction mechanism is[hide]a generalization of Euclidean Algorithm that works out so that both quantities essentially follow each other around move by move?[/hide]\n\nDang, that's pretty nice.\n\n(Sorry ABCDE  )"
+        },
+        {
+            "author": {
+                "name": "62861",
+                "id": 62861
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Dec 22, 2015, 6:09 AM",
+                "year": 2015,
+                "month": 12,
+                "day": 22,
+                "hour": 6,
+                "minute": 9,
+                "formatted": "22.12.2015 06:09"
+            },
+            "text": "Solution I found during the test[hide]We see that $\\Psi(1)=x$, $\\Psi(P+Q)=\\Psi(P)+\\Psi(Q)$, and $\\Psi(xP)=\\Psi(P)^p$ for all $P,Q\\in\\mathbb{F}_p[x]$ and that these properties uniquely characterize $\\Psi$.\n\nNow, observe that if $P|Q$, then there exists $R$ with $Q=PR$ which implies that (denoting $R(x)=r_kx^k+r_{k-1}x^{k-1}+\\cdots+r_0$)\n\\[\\Psi(Q)=\\Psi\\left(P\\sum_{i=0}^{k}r_ix^i\\right)=\\sum_{i=0}^{k}\\Psi(Pr_ix^i)=\\sum_{i=0}^{k}r_i\\Psi(P)^{p^i}\\equiv0\\pmod{\\Psi(P)}\\]since $p^i\\geq1$ for all $i\\geq0$. Thus, since $\\gcd(F,G)|F,G$, we see that $\\Psi(\\gcd(F,G))|\\Psi(F),\\Psi(G)$, so $\\Psi(\\gcd(F,G))|\\gcd(\\Psi(F),\\Psi(G))$.\n\nNow, observe that for all $F,G\\in\\mathbb{F}_p[x]$, there exist $A,B\\in\\mathbb{F}_p[x]$ satisfying\n\\[AF+BG=\\gcd(F,G).\\]Taking $\\Psi$ of both sides,\n\\[\\Psi(AF)+\\Psi(BG)=\\Psi(\\gcd(F,G)),\\]Now, $\\gcd(\\Psi(F),\\Psi(G))|\\Psi(F)|\\Psi(AF)$ and $\\gcd(\\Psi(F),\\Psi(G))|\\Psi(G)|\\Psi(BG)$, so $\\gcd(\\Psi(F),\\Psi(G))$ divides their sum $\\Psi(\\gcd(F,G))$.\n\nSince $\\Psi(\\gcd(F,G))$ and $\\gcd(\\Psi(F),\\Psi(G))$ both divide each other and are both monic, they are equal.[/hide]"
+        },
+        {
+            "author": {
+                "name": "pi37",
+                "id": 80125
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Dec 22, 2015, 6:28 AM",
+                "year": 2015,
+                "month": 12,
+                "day": 22,
+                "hour": 6,
+                "minute": 28,
+                "formatted": "22.12.2015 06:28"
+            },
+            "text": "CantonMathGuy's solution above is how I and how I believe most people solved it.\n\nAnother solution along similar lines someone showed me[hide]We prove that not only $P\\mid Q$ implies $\\Psi(P)\\mid \\Psi(Q)$, but also that the converse holds as well. This implies that $\\Psi$ is not only a poset homomorphism, but a poset isomorphism, which directly gives us the gcd statement. In fact, if the gcd statement is true, then $\\Psi$ must be an isomorphism, which follows from plugging in some $F,G$ with $F\\mid G$ or $\\Psi(F)\\mid \\Psi(G)$.\n\nOther people have proved the only if direction, so let's prove the if direction. Suppose $\\Psi(P)\\mid \\Psi(Q)$, and $Q=PA+B$ for $\\deg B<\\deg P$. Then $\\Psi(Q)=\\Psi(PA)+\\Psi(B)$, but as $\\Psi(P)\\mid \\Psi(PA)$ and $\\Psi(P)\\mid \\Psi(Q)$, we get that $\\Psi(P)\\mid \\Psi(B)$. But $\\deg B<\\deg P$, so $\\deg \\Psi(B)<\\deg \\Psi(P)$, and $\\Psi(B)=0$, implying $B=0$ as well.[/hide]\nEDIT: This is wrong, as brian22 points out. Refer to CantonMathGuy's solution instead."
+        },
+        {
+            "author": {
+                "name": "brian22",
+                "id": 147732
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Dec 22, 2015, 7:50 AM",
+                "year": 2015,
+                "month": 12,
+                "day": 22,
+                "hour": 7,
+                "minute": 50,
+                "formatted": "22.12.2015 07:50"
+            },
+            "text": "@above[hide]What if $\\gcd(\\psi(F),\\psi(G)) \\notin $ the image of $\\psi$? There's nothing in the definition of gcd that requires it to be in the image of $\\psi$ when both arguments are in $\\psi$.[/hide]\n\nAnother proof of P | Q implies psi(P) | psi(Q) (courtesy of zacchro and me)[hide]OK how has nobody else on this topic realized this:\n\n$\\psi$ is a ring isomorphism from $\\mathbb{F}_p[x] \\to \\psi(\\mathbb{F}_p[x])$ (the second one is the image of $\\psi$) which takes addition to addition and multiplication to composition. In simpler terms, $\\psi$ changes multiplication into composition.\n\nThe proof for addition $\\to$ addition is trivial. For multiplication $\\to$ composition, consider $\\psi(PQ)$, where $P = \\sum_{i=0}^{m} a_i x^i$, $Q = \\sum_{i=0}^{n} b_i x^i$. Then $PQ = \\sum_{i=0}^{m+n} \\sum_{j=0}^{i} a_j b_{i-j} x^i$, so $\\psi(PQ) = \\sum_{i=0}^{m} \\sum_{j=0}^{n} a_i b_j x^{p^{i+j}}$. On the other hand, $\\psi(P) \\circ \\psi(Q) = \\sum_{i=0}^{m} a_i  \\left(\\sum_{j=0}^{n} b_j x^{p^j} \\right)^{p^i}$; by some simple inductive arguments with $(a+b)^p = a^p+b^p$, a well-known identity, we get that this is equal to $\\sum_{i=0}^{m} a_i \\sum_{j=0}^{n} b_j x^{p^j p^i} = \\sum_{i=0}^{m} \\sum_{j=0}^{n} a_i b_j x^{p^{i+j}}$, as desired.\n\nWith this isomorphism in mind, we simply note that by the definition of $\\psi$, $x \\mid \\psi(P)$ for any $P \\in \\mathbb{F}_p[x]$; thus if we have $Q = PR$ for some $P,Q,R \\in \\mathbb{F}_p[x]$, $x \\mid \\psi(R)$, so $x \\circ \\psi(P) \\mid \\psi(R) \\circ \\psi(P) \\implies \\psi(P) \\mid \\psi(RP) = \\psi(Q)$; thus $P \\mid Q \\implies \\psi(P) \\mid \\psi(Q)$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "MathPanda1",
+                "id": 223099
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Dec 24, 2015, 5:01 AM",
+                "year": 2015,
+                "month": 12,
+                "day": 24,
+                "hour": 5,
+                "minute": 1,
+                "formatted": "24.12.2015 05:01"
+            },
+            "text": "\n\nCantonMathGuy wrote:\n\\[\\Psi(Q)=\\Psi\\left(P\\sum_{i=0}^{k}r_ix^i\\right)=\\sum_{i=0}^{k}\\Psi(Pr_ix^i)=\\sum_{i=0}^{k}r_i\\Psi(P)^{p^i}\\equiv0\\pmod{\\Psi(P)}\\]\n\n\nSorry if this sounds stupid, but isn't $\\Psi : \\mathbb F_p[x] \\to \\mathbb F_p[x]$? So why is $\\Psi\\left(P\\sum_{i=0}^{k}r_ix^i\\right)=\\sum_{i=0}^{k}\\Psi(Pr_ix^i))=\\sum_{i=0}^{k}r_i\\Psi(P)^{p^i}$ true, since you might have to first reduce the coefficients in the expression in $\\Psi$ by $\\pmod p$ before you can change and evaluate the expression? Thanks."
+        },
+        {
+            "author": {
+                "name": "MathPanda1",
+                "id": 223099
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Dec 24, 2015, 6:04 AM",
+                "year": 2015,
+                "month": 12,
+                "day": 24,
+                "hour": 6,
+                "minute": 4,
+                "formatted": "24.12.2015 06:04"
+            },
+            "text": "To be more clear, I mean:\nIf $P=\\sum_{i=0}^{k}p_ix^i$, then $\\Psi(Pr_ix^i)$ will have coefficients $p_jr_i$, which could be greater than $p$, so we would need to subtract some number of $p$'s, giving $p_jr_i-mp$, giving $\\sum_{i=0}^{k} (p_jr_i-mp)x^{something} = \\sum_{i=0}^{k} r_i\\Psi(P)^{p^i} - something$, which may not be $0 \\pmod \\Psi(P)$.\n$\\sum_{i=0}^{k}r_i\\Psi(P)^{p^i}$ could have coefficients greater than $p$, so you would have to first reduce the coefficients by $\\pmod p$ before you can say that it is $0 \\pmod \\Psi(P)$, right? But reducing the coefficients by $\\pmod p$ could make it no longer divisible by $\\Psi(P)$ as you sort of changed the expression and coefficients."
+        },
+        {
+            "author": {
+                "name": "ABCDE",
+                "id": 142393
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Dec 24, 2015, 6:43 AM",
+                "year": 2015,
+                "month": 12,
+                "day": 24,
+                "hour": 6,
+                "minute": 43,
+                "formatted": "24.12.2015 06:43"
+            },
+            "text": "In $\\mathbb{F}_{p}[x]$ we say that $F(x)\\mid G(x)$ if there exists a polynomial $Q(x)$ such that $F(x)\\equiv G(x)Q(x)\\pmod{p}$. Reduction doesn't affect anything, because in $\\mathbb{F}_p[x]$ the polynomials $P(x)$ and $P(x)+pQ(x)$ are the same."
+        },
+        {
+            "author": {
+                "name": "MathPanda1",
+                "id": 223099
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Dec 24, 2015, 8:54 PM",
+                "year": 2015,
+                "month": 12,
+                "day": 24,
+                "hour": 20,
+                "minute": 54,
+                "formatted": "24.12.2015 20:54"
+            },
+            "text": "So just confirming, $x^3+x^2+x+1$ is divisible by $x+3$ in $\\mathbb{F}_{5}[x]$ since $x^3+x^2+x+1 \\equiv (x+1)(x+2)(x+3) \\pmod 5$?"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Dec 24, 2015, 9:54 PM",
+                "year": 2015,
+                "month": 12,
+                "day": 24,
+                "hour": 21,
+                "minute": 54,
+                "formatted": "24.12.2015 21:54"
+            },
+            "text": "\n\nMathPanda1 wrote:\nSo just confirming, $x^3+x^2+x+1$ is divisible by $x+3$ in $\\mathbb{F}_{5}[x]$ since $x^3+x^2+x+1 \\equiv (x+1)(x+2)(x+3) \\pmod 5$?\n\n\nThat is correct. "
+        },
+        {
+            "author": {
+                "name": "rkm0959",
+                "id": 222968
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Mar 17, 2016, 7:36 AM",
+                "year": 2016,
+                "month": 3,
+                "day": 17,
+                "hour": 7,
+                "minute": 36,
+                "formatted": "17.03.2016 07:36"
+            },
+            "text": "Fun problem  I hope the solution below is okay.\nClaim 1. $\\Psi (F+G) = \\Psi (F) + \\Psi (G)$ and $\\Psi(cF) = c\\Psi(F)$ for integer $c$.\nThis follows from definition of $\\Psi$ - easy.\n\nClaim 2. $\\Psi (Fx^k) = \\Psi(F)^{p^k}$ for all $k \\in \\mathbb{N}$.\nWe go by induction. Let $F = \\sum_{i=0}^n a_ix^i$. First we prove the statement for $ik1$.\n$$\\Psi( Fx) = \\Psi ( \\sum_{i=1}^{n+1} a_{i-1}x^i) = \\sum_{i=1}^{n+1} a_{i-1}x^{p^i} = (\\sum_{i=1}^{n+1} a_{i-1}x^{p^{i-1}})^p = (\\sum_{i=0}^n a_ix^{p^i})^p = \\Psi(F)^p$$as required. Now if the result holds for $k$, then $$\\Psi(Fx^{k+1}) = \\Psi(Fx^k)^p = \\Psi(F)^{p^{k+1}}$$so the result holds for $k+1$ as well, finishing the induction.\n\nClaim 3. $Q|P \\implies \\Psi(Q)|\\Psi(P)$.\nDenote $P=QR$, and let $R = \\sum_{i=0}^n a_ix^i$.\nNow $$\\Psi(P) = \\Psi(QR) = \\Psi(Q\\sum_{i=0}^n a_ix^i) = \\sum_{i=0}^n a_i \\Psi(Qx^i) = \\sum_{i=0}^n a_i \\Psi(Q)^{p^i} \\equiv 0 \\pmod{\\Psi(Q)}$$which gives us that $Q|P \\implies \\Psi(Q)|\\Psi(P)$ as required.\n\nNow for the main proof.\nWe show that $\\Psi(\\text{gcd}(F,G))|\\text{gcd}(\\Psi(F),\\Psi(G))$ and $\\text{gcd}(\\Psi(F),\\Psi(G))|\\Psi(\\text{gcd}(F,G))$.\n\nFirst, we show that $\\Psi(\\text{gcd}(F,G))|\\text{gcd}(\\Psi(F),\\Psi(G))$.\nSince $\\Psi(\\text{gcd}(F,G))| \\Psi(F)$ and $\\Psi(\\text{gcd}(F,G)) | \\Psi(G)$, the result follows.\n\nSecond, we show that $\\text{gcd}(\\Psi(F),\\Psi(G))|\\Psi(\\text{gcd}(F,G))$.\nTake $A, B \\in \\mathbb F_p[x]$ such that $AF+BG = \\text{gcd}(F,G)$.\nNow $\\text{gcd}(\\Psi(F),\\Psi(G))|\\Psi(F) | \\Psi(AF)$ and $\\text{gcd}(\\Psi(F),\\Psi(G))|\\Psi(G)|\\Psi(BG)$.\nThis gives us $\\text{gcd}(\\Psi(F),\\Psi(G))|\\Psi(AF+BG) = \\Psi(\\text{gcd}(F,G))$ as required.\n\nThese two relations are enough to claim that $\\Psi(\\gcd(F,G)) = \\gcd(\\Psi(F), \\Psi(G))$, so we are done. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "62861",
+                "id": 62861
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Mar 17, 2016, 7:43 AM",
+                "year": 2016,
+                "month": 3,
+                "day": 17,
+                "hour": 7,
+                "minute": 43,
+                "formatted": "17.03.2016 07:43"
+            },
+            "text": "@above: Wow our proofs are really similar - you even use the same variable names "
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "May 31, 2016, 6:33 PM",
+                "year": 2016,
+                "month": 5,
+                "day": 31,
+                "hour": 18,
+                "minute": 33,
+                "formatted": "31.05.2016 18:33"
+            },
+            "text": "\n\npi37 wrote:\nThis implies that $\\Psi$ is not only a poset homomorphism, but a poset isomorphism, which directly gives us the gcd statement.\n\nI think you also need to show that the image of $\\Psi$ is closed under g.c.d. for this to work. Fortunately, not hard either. "
+        },
+        {
+            "author": {
+                "name": "AMN300",
+                "id": 201484
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Jul 31, 2016, 4:21 AM",
+                "year": 2016,
+                "month": 7,
+                "day": 31,
+                "hour": 4,
+                "minute": 21,
+                "formatted": "31.07.2016 04:21"
+            },
+            "text": "Doesn't seem too bad for a 3/6? My solution isn't super nice like some of the others on this thread but it is the easiest to find imho\n\nSolution[hide]First, observe that for $P, Q \\in \\mathbb F_p[x]$, $\\Psi(P+Q)=\\Psi(P)+\\Psi(Q)$ and $\\Psi(cF)=c\\Psi(F)$ for $c \\in \\mathbb F_p$. This can be easily checked through the definition of $\\Psi$.\n\nConsider some $P \\in \\mathbb F_p[x]$ and write $P=\\sum_{i=0}^{\\deg P} p_ix^i$. Then\n\\[ \\Psi \\left(\\sum_{i=0}^{\\deg P} p_ix^{i+1}\\right)=\\sum_{i=0}^{\\deg P} p_ix^{p^{i+1}}=\\left(\\sum_{i=0}^{\\deg P} p_ix^{p^i}\\right)^p \\]Because $\\dbinom{p}{k} \\equiv 0\\pmod{p}$.\nso by induction\n\\[ \\Psi(x^kP)=\\Psi(x^{k-1}P)^p=\\Psi(P)^{p \\cdot p^{k-1}}=\\Psi(P)^{p^k} \\]\nLemma: if $C|D$ for $C, D \\in \\mathbb F_p[x]$, then $\\Psi(C)|\\Psi(D)$. Write $D=QC$ for $Q \\in \\mathbb F_p[x]$. Then\n\\[ \\Psi(D)=\\Psi(QC)=\\Psi \\left(\\sum_{i=0}^{\\deg Q} q_ix^iC \\right)=\\sum_{i=0}^{\\deg Q} q_i\\Psi(x^iC)=\\sum_{i=0}^{\\deg Q} q_i\\Psi(C)^{p^i} \\]So $\\Psi(C)|\\Psi(D)$.\n\nNow we have $\\gcd(F, G)|F$ and $\\gcd(F, G)|G$. Therefore $\\Psi(\\gcd(F, G))|\\Psi(F)$ and $\\Psi(\\gcd(F, G))|\\Psi(G)$. By definition of $\\gcd$ it follows that $\\Psi(\\gcd(F, G))|\\gcd(\\Psi(F), \\Psi(G))$.\n\nHowever because $\\mathbb F_p$ is a field, $\\mathbb F_p[x]$ is a Euclidean Domain. So there exist $A, B \\in \\mathbb F_p[x]$ such that $\\gcd(F, G)=AF+BG$. It follows that $\\Psi(\\gcd(F, G))=\\Psi(AF)+\\Psi(BG)$. By our Lemma $\\Psi(F)|\\Psi(AF)$ and $\\Psi(G)|\\Psi(BG)$ so $\\gcd(\\Psi(F), \\Psi(G))|\\Psi(AF)$ and $\\gcd(\\Psi(F), \\Psi(G))|\\Psi(BG)$. Thus $\\gcd(\\Psi(F), \\Psi(G))|\\Psi(\\gcd(F, G))$. The result follows.[/hide]\n\nAs a side note, was this problem motivated by the Frobenius Endomorphism?"
+        },
+        {
+            "author": {
+                "name": "62861",
+                "id": 62861
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Jul 31, 2016, 4:25 AM",
+                "year": 2016,
+                "month": 7,
+                "day": 31,
+                "hour": 4,
+                "minute": 25,
+                "formatted": "31.07.2016 04:25"
+            },
+            "text": "@above: Many people (including me) felt that this was the easiest problem on December TST."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Jul 31, 2016, 7:13 AM",
+                "year": 2016,
+                "month": 7,
+                "day": 31,
+                "hour": 7,
+                "minute": 13,
+                "formatted": "31.07.2016 07:13"
+            },
+            "text": "\n\nCantonMathGuy wrote:\n@above: Many people (including me) felt that this was the easiest problem on December TST.\n\n\nNoted. I'll make sure P3 is harder next time. \n\nJokes aside: I was generally of the impression that all three problems on this December TST were of comparable difficulty (all medium-easy). I personally voted this one as a bit harder than P1 or P2, but not by much."
+        },
+        {
+            "author": {
+                "name": "randomusername",
+                "id": 186353
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Sep 20, 2016, 7:15 PM",
+                "year": 2016,
+                "month": 9,
+                "day": 20,
+                "hour": 19,
+                "minute": 15,
+                "formatted": "20.09.2016 19:15"
+            },
+            "text": "An ounce of linear algebra[hide]Define the (well-known to be) linear map $T:\\mathbb{F}_p[x]\\to \\mathbb{F}_p[x]$ by $T(P(x))=P(x)^p$, and let $T^0:=\\text{id}$, $T_{k+1}=T_k\\circ T$ ($k\\ge 0$).\n\nFor any polynomial $F(x)=\\sum a_kx^k$, define the linear map $\\Phi(F)=\\sum a_k T^k$. Moreover, for any $P\\in \\mathbb{F}_p[x]$ and $S:\\mathbb{F}_p[x]\\to \\mathbb{F}_p[x]$, define the polynomial $\\text{Ev}_P S:=S(P)$. Say that $P\\sim Q$ if they are constant multiples of each other.\n\nNote that $\\Phi$ and $\\text{Ev}_P$ are both linear maps, and $\\Phi(F\\cdot G)=\\Phi(F)\\circ \\Phi(G)$ (trivial if $F(x)=x^k$ because $T^k$ is linear, and for $F(x)=\\sum x^k$, it is a linear combination of these trivial statements). It follows that\n\\[\n\\text{Ev}_P\\Phi(F\\cdot G)=\\Phi(F)\\big(\\text{Ev}_P\\Phi(G)\\big).\\eqno(1)\n\\]Moreover, we will finish off by using the fact $(2)$ that $F$ divides $\\text{Ev}_F(\\Phi(G))$ for any $F,G\\in\\mathbb{F}_p[x]$, which is clear from definition.\n\n$ $\n\nI will prove that for any $P,F,G\\in \\mathbb{F}_p[x]$, we have\n\\[\n\\text{Ev}_P \\Phi(\\gcd(F,G))\\sim\\gcd\\Big(\\text{Ev}_P\\Phi(F),\\text{Ev}_P\\Phi(G)\\Big).\\eqno(3)\n\\]The problem statement is a special case of this, as $\\Psi(F)=\\text{Ev}_x\\Phi(F)$. Then, the two sides are equal, as the leading coefficients equate.\n\nPutting $\\gcd(F,G)=D$, and $F=DA$, $G=DB$, we can use $(1)$ to make $(3)$ become\n\\[\n\\text{Ev}_P\\Phi(D)\\sim\\gcd\\Big(\\Phi(A)\\big(\\text{Ev}_P\\Phi(D)\\big),\\Phi(B)\\big(\\text{Ev}_P\\Phi(D)\\big)\\Big),\n\\]so if we let $H=\\text{Ev}_P\\Phi(D)$, it remains to show\n\\[\nH\\sim \\gcd(\\text{Ev}_H\\Phi(A),\\text{Ev}_H\\Phi(B)),\\eqno(4)\n\\]where $1=U\\cdot A+V\\cdot B$ by B\u00e9zout for some $U,V\\in\\mathbb{F}_p[x]$.\n\nHere, $(2)$ immediately shows that the LHS of $(4)$ divides its RHS. In fact, $(2)$ also tells us that $\\text{Ev}_H\\Phi(A)$ divides\n\\[\n\\Phi(U)(\\text{Ev}_H(\\Phi(A)))=\\text{Ev}_H(\\Phi(U)\\circ \\Phi(A))=\\text{Ev}_H(\\Phi(U\\cdot A)),\n\\]and from this and the similar relation for $B$, we extract that $\\gcd(\\text{Ev}_H\\Phi(A),\\text{Ev}_H\\Phi(B))$ divides\n\\[\n\\text{Ev}_H(\\Phi(U\\cdot A))+\\text{Ev}_H(\\Phi(V\\cdot B))=\\text{Ev}_H(\\Phi(U\\cdot A+V\\cdot B))=\\text{Ev}_H(\\Phi(1))=\\text{Ev}_H(\\text{id})=H,\n\\]so the RHS divides the LHS as well. This establishes $(4)$, and so $(3)$ is proven, and we are done.[/hide]"
+        },
+        {
+            "author": {
+                "name": "randomusername",
+                "id": 186353
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "Sep 20, 2016, 8:14 PM",
+                "year": 2016,
+                "month": 9,
+                "day": 20,
+                "hour": 20,
+                "minute": 14,
+                "formatted": "20.09.2016 20:14"
+            },
+            "text": "By the way, it seems that the easier part of my solution is the same as brian22's idea. Also, it appears to be a deeper interpretation of CantonMathGuy's solution. But at least it's linear algebra! "
+        },
+        {
+            "author": {
+                "name": "tenplusten",
+                "id": 288210
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Sep 22, 2017, 6:22 PM",
+                "year": 2017,
+                "month": 9,
+                "day": 22,
+                "hour": 18,
+                "minute": 22,
+                "formatted": "22.09.2017 18:22"
+            },
+            "text": "Does anyone know any article (and can you send me please?) about linear algebra?\nIt seems this is going to be important topic in olympiad.\nThanks!!!"
+        },
+        {
+            "author": {
+                "name": "TomMarvoloRiddle",
+                "id": 355882
+            },
+            "post_number": 25,
+            "attachments": [],
+            "date": {
+                "str": "Sep 22, 2017, 9:52 PM",
+                "year": 2017,
+                "month": 9,
+                "day": 22,
+                "hour": 21,
+                "minute": 52,
+                "formatted": "22.09.2017 21:52"
+            },
+            "text": "\n\ntenplusten wrote:\nDoes anyone know any article (and can you send me please?) about linear algebra?\nIt seems this is going to be important topic in olympiad.\nThanks!!!\n\n\nI think you can do good in Olympiad without knowing linear algebra."
+        },
+        {
+            "author": {
+                "name": "tenplusten",
+                "id": 288210
+            },
+            "post_number": 26,
+            "attachments": [],
+            "date": {
+                "str": "Sep 23, 2017, 12:23 PM",
+                "year": 2017,
+                "month": 9,
+                "day": 23,
+                "hour": 12,
+                "minute": 23,
+                "formatted": "23.09.2017 12:23"
+            },
+            "text": "\n\nTomMarvoloRiddle wrote:\n\ntenplusten wrote:\nDoes anyone know any article (and can you send me please?) about linear algebra?\nIt seems this is going to be important topic in olympiad.\nThanks!!!\n\n\nI think you can do good in Olympiad without knowing linear algebra.\n\n\nMaybe...\nBut I want to learn it ...\nAnyone can help me?"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 27,
+            "attachments": [],
+            "date": {
+                "str": "Sep 24, 2017, 12:20 AM",
+                "year": 2017,
+                "month": 9,
+                "day": 24,
+                "hour": 0,
+                "minute": 20,
+                "formatted": "24.09.2017 00:20"
+            },
+            "text": "\n\ntenplusten wrote:\nDoes anyone know any article (and can you send me please?) about linear algebra?\nIt seems this is going to be important topic in olympiad.\nThanks!!!\n\n\nIn terms of textbooks, I have heard good things about Linear Algebra Done Right. Most linear algebra textbooks are pretty bad though.\n\nPart II of my Napkin also covers linear algebra briefly."
+        },
+        {
+            "author": {
+                "name": "MathStudent2002",
+                "id": 170877
+            },
+            "post_number": 28,
+            "attachments": [],
+            "date": {
+                "str": "Dec 28, 2018, 10:40 PM",
+                "year": 2018,
+                "month": 12,
+                "day": 28,
+                "hour": 22,
+                "minute": 40,
+                "formatted": "28.12.2018 22:40"
+            },
+            "text": "Can someone check this?\n\nClearly $\\Psi$ is linear. Now, note that if $A = \\sum a_ix^i \\in \\mathbb F_p[x]$, and $B = x^k$, \\[\n\\Psi(AB) = \\Psi\\left(\\sum a_ix^{i+k}\\right) = \\sum a_ix^{p^{i+k}} = \\left(\\sum a_ix^{p^i}\\right)^{p^k},\n\\]so $\\Psi(AB) = \\Psi(B) \\circ \\Psi(A)$ by linearity. Similarly this equals $\\Psi(A)\\circ \\Psi(B)$. We have the following lemma:\n\nLemma: Let $P,Q$ be polynomials with $\\gcd(P,Q) = R$. Then, $\\gcd(P(A), Q(A)) = R(A)$.\n\nProof: Dividing $P,Q$ by $R$ it suffices to show this for the case $R = 1$. Then $P,Q$ do not have common roots (in $\\overline{\\mathbb F_p}$); we wish to show $P(A), Q(A)$ do not either. Indeed, if they did have some common root $\\alpha$ then $A(\\alpha)$ would be a common root of $P,Q$, contradiction. $\\Box$\n\nNow, let $H = \\gcd(F,G)$, $F = HF'$, $G = HG'$. Then, $\\Psi(F) = \\Psi(HF') = \\Psi(F')\\circ \\Psi(H)$, and $\\Psi(G) = \\Psi(G')\\circ \\Psi(H)$. Now, we see that $\\gcd(\\Psi(F), \\Psi(G)) = \\gcd(\\Psi(F'), \\Psi(G'))\\circ \\Psi(H)$. Thus it suffices to show that for $\\gcd(F',G') = 1$, $\\gcd(\\Psi(F'),\\Psi(G')) = x$. Clearly $x$ divides both $\\Psi(F')$ and $\\Psi(G')$. By B\u00e9zout there exist $A,B$ with $AF'+BG' = 1$. Taking $\\Psi$ of both sides we have \\[\n\\Psi(A)\\circ \\Psi(F') + \\Psi(B)\\circ \\Psi(G') = x.\n\\]Now, let $H' = \\gcd(\\Psi(F'), \\Psi(G'))$, and we have $H'\\mid \\Psi(F')\\mid \\Psi(A)\\circ \\Psi(F')$ and $H'\\mid \\Psi(B)\\circ\\Psi(G')$, so $H\\mid x$ as well; thus $H' = x$ and we are done. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "yayups",
+                "id": 177841
+            },
+            "post_number": 30,
+            "attachments": [],
+            "date": {
+                "str": "Feb 24, 2019, 10:58 AM",
+                "year": 2019,
+                "month": 2,
+                "day": 24,
+                "hour": 10,
+                "minute": 58,
+                "formatted": "24.02.2019 10:58"
+            },
+            "text": "Let $\\Phi:\\mathbb{F}_p[X]\\to\\mathbb{F}_p[Y]$ be given by\n\\[\\Phi\\left(\\sum_{i=0}^n a_iX^i\\right) = \\sum_{i=0}^n a_iY^{1+p+p^2+\\cdots+p^{i-1}}.\\]For example, $\\Phi(X^2+X+1)=Y^{p+1}+Y+1$. Note that\n\\[\\Psi(F)(X)=X\\Phi(F)(X^{p-1}).\\]The crux of the solution is lemma 2 below, but we need lemma 1 as a prerequisite..\n\nLemma 1: Suppose $P\\in\\mathbb{F}_p[Y]$. Then $P(Y^{p^k})=P(Y)^{p^k}$.\n\nProof of Lemma 1: It's clear we can show the lemma for $k=1$, and the other $k$ follow by repition of the $k=1$ case. This is the lemma that utilizes the fact that we are working mod $p$. Suppose\n\\[P(Y)=\\sum_{i=0}^np_iY^i.\\]Then,\n\\[P(Y)^p=\\sum_{a_0+\\cdots+a_n=r}\\frac{p!}{a_0!a_1!\\cdots a_n!}p_{a_0}\\cdots p_{a_n}Y^p.\\]But if at least two of $a_0,\\ldots,a_n$ are nonzero, then $\\frac{p!}{a_0!a_1!\\cdots a_n!}\\equiv 0\\pmod{p}$, so the lemma is proved. $\\blacksquare$\n\nLemma 2: Suppose $A,F\\in\\mathbb{F}_p[X]$. There exists a polynomial $\\bar{A}\\in\\mathbb{F}_p[Y]$ such that\n\\[\\Phi(A\\cdot F)=\\bar{A}\\cdot\\Phi(F).\\]\nProof of Lemma 2: For brevity, let $\\bar{F}=\\Phi(F)$. Suppose\n\\[A(X)=\\sum_{i=0}^na_iX^i\\]and\n\\[F(X)=\\sum_{i=0}^mf_iX^i.\\]Let\n\\[\\bar{A}(Y):=\\sum_{i=0}^n a_iY^{1+p+\\cdots+p^{i-1}}\\bar{F}(Y)^{p^i-1}.\\]Then, we have that\n\\begin{align*}\n\\bar{A}(Y)\\bar{F}(Y)&=\\sum_{i=0}^n a_i Y^{1+p+\\cdots+p^{i-1}}\\bar{F}(Y)^{p^i} \\\\\n&= \\sum_{i=0}^n a_i Y^{1+p+\\cdots+p^{i-1}}\\bar{F}(Y^{p^i}) \\\\\n&= \\sum_{i=0}^n a_i Y^{1+p+\\cdots+p^{i-1}}\\sum_{j=0}^m f_j Y^{(1+p+\\cdots+p^{i-1})p^j} \\\\\n&= \\sum_{i=0}^n\\sum_{j=0}^m a_if_j Y^{1+p+\\cdots+p^{i+j-1}} \\\\\n&= \\Phi(A\\cdot F)(Y),\n\\end{align*}as desired. $\\blacksquare$\n\nSuppose $\\gcd(F,G)=H$. We see that $\\Phi(H)\\mid\\Phi(F)$ by lemma 2, so $\\Psi(H)\\mid\\Psi(F)$, and similarly $\\Psi(H)\\mid\\Psi(G)$. Therefore, $\\Psi(H)\\mid\\gcd(\\Psi(F),\\Psi(G))$. If we showed that there were $A',B'\\in\\mathbb{F}_P[X]$ so that\n\\[\\Psi(H)=A'\\Psi(F)+B'\\Psi(G),\\]then we'd be done (because this would imply $\\gcd(\\Psi(F),\\Psi(G))\\mid\\Psi(H)$, and we already have $\\Psi(H)\\mid\\gcd(\\Psi(F),\\Psi(G))$).\n\nSuppose $H(X)=A(X)F(X)+B(X)G(X)$. Then, construct $\\bar{A},\\bar{B}\\in\\mathbb{F}_p[Y]$ according to lemma 2. Thus,\n\\[\\Phi(H)=\\Phi(A\\cdot F)+\\Phi(B\\cdot G)=\\bar{A}\\cdot\\Phi(F)+\\bar{B}\\cdot\\Phi(G).\\]Let $A'(X)=\\bar{A}(X^{p-1})$ and $B'(X)=\\bar{B}(X^{p-1})$. Thus,\n\\[\\Psi(H)(X)=X\\Phi(H)(X^{p-1})=A'(X)\\Psi(F)(X)+B'(X)\\Psi(G)(X),\\]so $\\gcd(\\Psi(F),\\Psi(G))=\\Psi(H)$, as desired. $\\square$"
+        },
+        {
+            "author": {
+                "name": "math_pi_rate",
+                "id": 414304
+            },
+            "post_number": 31,
+            "attachments": [],
+            "date": {
+                "str": "Feb 28, 2019, 4:15 PM",
+                "year": 2019,
+                "month": 2,
+                "day": 28,
+                "hour": 16,
+                "minute": 15,
+                "formatted": "28.02.2019 16:15"
+            },
+            "text": "Even though I love geometry, I found this problem to be the easiest USA TST P3 that I have tried till now. Weird . Anyway, I'll provide my solution (which I guess is nothing new for this forum, but still ): I don't like $F$ and $G$ so I'll use $P$ and $Q$. First of all a trivial observation (proof's not included obviously)-\n\nOBSERVATION $\\Psi(P+Q)=\\Psi(P)+\\Psi(Q)$. In particular, $\\Psi(aP)=a\\Psi(P)$, where $a \\in \\mathbb{Z}$.\n\nNow, for some serious claims, which will help us conquer the problem. But before that a well-known lemma which we'll require later on-\n\nLEMMA Let $a_1,a_2, \\dots ,a_n$ be $n$ integers and $p$ be a prime. Then $$(a_1+a_2+ \\dots +a_n)^p \\equiv a_1^p+a_2^p+ \\dots +a_n^p \\pmod{p}$$\nProof of Lemma The proof proceeds by induction on $n$. For $n=2$, we just need to apply binomial theorem on the LHS, and use the fact that $p \\mid \\binom{p}{i}$ for $i \\in \\{1,2, \\dots ,p-1\\}$. Then the inductive step is fairly simple to use. $\\Box$\n\nCLAIM 1 $\\Psi(P) \\mid \\Psi(Px^m)$ for all $m \\in \\mathbb{Z}^+$.\n\nProof of Claim 1 Let $P(x)=a_0+a_1x+ \\dots +a_nx^n$. Then $$\\Psi(Px^m)=\\Psi(a_0x^m+a_1x^{m+1}+ \\dots +a_nx^{m+n})=a_0x^{p^m}+a_1x^{p^{m+1}}+ \\dots +a_mx^{p^{m+n}}$$Now, By Fermat's Little Theorem, and using the fact that $\\gcd(a_i,p)=1$ for all $i \\in \\{0,1, \\dots ,n\\}$ as $a_i \\in \\mathbb{F}_p$, we have that $$a_i \\equiv a_i^{p^m} \\pmod{p} \\quad \\forall i \\in \\{0,1, \\dots ,n\\}$$Using the above equality, and working in $\\mathbb{F}_p$, we have $$\\Psi(Px^m)=\\sum_{i=0}^n \\left(a_ix^{p^i} \\right)^{p^m} \\overset{\\text{LEMMA}}{\\Longrightarrow} \\Psi(Px^m)=\\left(\\sum_{i=0}^n a_ix^{p^i} \\right)^{p^m}=(\\Psi(P))^{p^m} \\Rightarrow \\Psi(P) \\mid \\Psi(Px^m) \\quad \\Box$$\nCLAIM 2 (Key Claim) $\\Psi(P) \\mid \\Psi(PQ)$ for all $P,Q \\in \\mathbb F_p[x]$.\n\nProof of Claim 2 Let $Q(x)=b_0+b_1x+ \\dots +b_kx^k$. Then using our initial observation, we have $$\\Psi(PQ)=\\Psi(b_0P+b_1xP+ \\dots +b_kx^kP)=b_0\\Psi(P)+b_1 \\Psi(Px)+ \\dots b_k \\Psi(Px^k) \\overset{\\text{CLAIM 1}}{\\Longrightarrow} \\Psi(P) \\mid \\Psi(PQ) \\quad \\Box$$\n\nReturn to the problem at hand. Let $\\gcd(P,Q)=R$. Then, by Claim 2, $\\Psi(R) \\mid \\Psi(P)$ and $\\Psi(R) \\mid \\Psi(Q)$, which together gives that $\\Psi(R) \\mid \\gcd(\\Psi(P),\\Psi(Q))$.\n\nNow, By Bezout's Identity, we can write $R=AP+BQ$ for polynomials $A,B \\in \\mathbb F_p[x]$. Then, using our observation once again, we get that $$\\Psi(R)=\\Psi(AP+BQ)=\\Psi(AP)+\\Psi(BQ) \\overset{\\text{CLAIM 2}}{\\Longrightarrow} \\Psi(R)=C\\Psi(P)+D\\Psi(Q) \\text{ for some polynomials } C,D \\in \\mathbb F_p[x]$$But this means (again by Bezout's Identity) that $\\gcd(\\Psi(P),\\Psi(Q)) \\mid \\Psi(R)$. Thus, we have $$\\gcd(\\Psi(P),\\Psi(Q))=\\Psi(R)=\\Psi(\\gcd(P,Q)) \\quad \\blacksquare$$"
+        },
+        {
+            "author": {
+                "name": "Vrangr",
+                "id": 367931
+            },
+            "post_number": 32,
+            "attachments": [],
+            "date": {
+                "str": "May 4, 2019, 1:30 PM",
+                "year": 2019,
+                "month": 5,
+                "day": 4,
+                "hour": 13,
+                "minute": 30,
+                "formatted": "04.05.2019 13:30"
+            },
+            "text": "Claim 1: $\\left(\\sum_{i = 1}^n a_i\\right)^p = \\sum_{i = 1}^n a_i^p$ for $a_i \\in \\mathbb{F}_p[x]$.\nProof. $p \\left| \\binom{p}{k}\\right.$ for all $1 \\le k < p$ since no number in the denominator is divisible by $p$.\n\\begin{align*}\n\\left(\\sum_{i = i}^n a_i\\right)^p = \\left(a_n + \\sum_{i = 1}^{n - 1} a_i\\right)^p &= a_n^p + \\sum_{k = 1}^{p - 1} \\binom{p}{k} a_n^k \\left(\\sum_{i = 1} a_i\\right)^{p - k} + \\left(\\sum_{i = 1}^{n - 1} a_i\\right)^{p}\\\\\n&=  a_n^p + \\left(\\sum_{i = 1}^{n-1} a_i\\right)^{p} = \\cdots = \\sum_{i = 1}^n a_i^p\\qquad\\qquad\\qquad\\square\n\\end{align*}\nLet $\\circ$ refer to composition of functions.\nLet $\\mathbb{S}$ be the image of $\\mathbb{F}_p[x]$ under $\\Psi$.\n\nClaim 2: $(\\mathbb{S}, +, \\circ)$ is a ring.\nProof. Clearly $S$ is closed under addition.\nLet $P(x) = \\sum_{i=1}^m a_i x^{p^i}$ and $Q(x) = \\sum_{i=1}^n b_i x^{p^i}$\n\\[(Q(x))^{p^j} = \\left(\\sum_{i=1}^n b_i x^{p^i}\\right)^{p^j} = \\left(\\sum_{i=1}^n b_i^{p} x^{p^{i + 1}}\\right)^{p^{j - 1}} = \\left(\\sum_{i=1}^n b_i x^{p^{i + 1}}\\right)^{p^{j - 1}} = \\cdots = \\sum_{i=1}^n b_i x^{p^{i + j}} \\]\\[(P\\circ Q)(x) = P(Q(x)) = \\sum_{j = 1}^m a_j (Q(x))^{p^j} = \\sum_{j = 1}^m \\sum_{i=1}^n a_j b_i x^{p^{i + j}} \\in \\mathbb{S}\\]Thus $\\mathbb{S}$ is closed under composition.\nClearly both the identities are present in $\\mathbb{S}$ and additive inverse is present in $\\mathbb{S}$.\nThus, $(\\mathbb{S}, +, \\circ)$ is a ring. $\\square$\nIt's well-known that $(\\mathbb{F}_p[x], +, \\times)$ is a ring.\n\nWe'll call the rings $\\mathbb{S}$ and $\\mathbb{F}_p[x]$.\n\nClaim 3: $\\mathbb{F}_p[x] \\cong \\mathbb{S}$ with $\\Psi$ as the isomorphism.\nProof. It's trivial to prove that $\\Psi$ distributes over $+$ and is bijective.\nMultiplicative identity of $\\mathbb{F}_p[x]$ is $1$ and that of $S$ is $P(x) = x$. So clearly $\\Psi(1) = x$.\nNow from the proof of claim 2 we know that for $P(x) = \\sum_{i = 1}^m a_i x^{i}$ and $Q(x) = \\sum_{i=1}^n b_i x^{i}$,\n\\[(\\Psi (P) \\circ \\Psi (Q))(x) = \\sum_{i = 1}^m \\sum_{j =1}^n a_i b_j x^{p^{i + j}} = \\Psi\\left(\\sum_{i = 1}^m \\sum_{j =1}^n a_i b_j x^{i + j}\\right) = \\Psi\\left(P(x) \\times Q(x)\\right).\\]Thus, $\\Psi$ is an isomorphism from $\\mathbb{F}_p[x] \\to \\mathbb{S}$. $\\square$\n\nClaim 4: If $P, Q \\in \\mathbb{F}_p[x]$ such that $Q | P$, then $\\Psi(Q) | \\Psi(P)$.\nProof. Let $P = QR$. Since $x | T(x)$ for all $T \\in \\mathbb{S}$, replacing $T$ with $\\Psi(R)$ and $x$ with $\\Psi(Q)$.\n\\[\\Psi(Q) | \\Psi R (\\Psi Q) =  (\\Psi R) \\circ (\\Psi Q) = \\Psi(RQ) = \\Psi(P).\\qquad \\square\\]\nClaim 5: $\\Psi(\\gcd(P, Q)) | \\gcd(\\Psi(P), \\Psi(Q))$ for all $P, Q \\in \\mathbb{F}_p[x]$.\nProof. \\[\\left.\\begin{cases} \\gcd(P, Q) | P \\\\\\gcd(P, Q) | Q \\end{cases}\\hspace{-1em}\\right\\} \\implies \\left.\\begin{cases} \\Psi(\\gcd(P, Q)) | \\Psi(P) \\\\\\Psi(\\gcd(P, Q)) | \\Psi(Q) \\end{cases}\\hspace{-1em}\\right\\} \\implies \\Psi(\\gcd(P, Q)) | \\gcd(\\Psi(P), \\Psi(Q)) \\qquad\\square\\]\nClaim 6: $\\gcd(\\Psi(P), \\Psi(Q)) | \\Psi(\\gcd(P, Q))$ for all $P, Q \\in \\mathbb{F}_p[x]$.\nProof. Let $\\gcd(P, Q) = PX +  QY$ for $X, Y \\in \\mathbb{F}_p[x]$ by Bezout's Identity for polynomials.\nNow,\n\\[\\Psi(\\gcd(P, Q))  = \\Psi(PX + QY) = \\Psi(PX) + \\Psi(QY)\\]Since $P|PX$ and $Q|QY$, $\\Psi(P)|\\Psi(PX)$ and $\\Psi(Q)|\\Psi(QY)$.\nTherefore\n\\[\\gcd(\\Psi(P), \\Psi(Q))| \\Psi(PX) + \\Psi(QY)\\]as desired. $\\square$\n\nCombining claim 5 and 6, we get the desired result,\n\\[\\gcd(\\Psi(P), \\Psi(Q)) = \\Psi(\\gcd(P, Q))\\]for all $P, Q \\in \\mathbb{F}_p[x]$."
+        },
+        {
+            "author": {
+                "name": "rocketscience",
+                "id": 150798
+            },
+            "post_number": 35,
+            "attachments": [],
+            "date": {
+                "str": "Sep 13, 2019, 6:20 AM",
+                "year": 2019,
+                "month": 9,
+                "day": 13,
+                "hour": 6,
+                "minute": 20,
+                "formatted": "13.09.2019 06:20"
+            },
+            "text": "For an $A \\in \\mathbb{F}_p[x]$, let $f_A(x)$ denote the polynomial $\\Psi(A)$. Observe that $\\Psi(kA) = k\\Psi(A)$ for a constant $k$ and $\\Psi(A+B) = \\Psi(A) + \\Psi(B).$\n\nLemma: $f_{AB}(x) = f_A(f_B(x))$.\nProof[hide]We'll first prove it for $A(x) = x^k$, for which $f_A(x) = x^{p^k}$. Then if $B(x) = \\sum b_ix^i$ we have\n\\[f_{x^kB} = \\Psi \\left( \\sum b_ix^{i+k} \\right) = \\sum \\left(b_ix^{p^i} \\right)^{p^k}= \\left( \\sum b_ix^{p^i} \\right)^{p^k} = f_{x^k}(f_B(x)),\\]as desired. Now consider the general case $A(x) = \\sum a_ix^i$ and write\n\\begin{align*}\nf_{AB} &= \\Psi \\left( \\left(\\sum a_ix^i \\right) B(x)\\right)\\\\\n&=\\sum a_i\\Psi \\left( x^i  B(x)\\right)\\\\\n&=\\sum a_i(f_B(x))^{p^i} \\\\\n&=f_A(f_B(x)),\n\\end{align*}as desired.[/hide]\n\nLemma: Let $d(x)$ be a monic polynomial. Then for relatively prime polynomials $A, B$ we have\n\\[\\gcd(f_A(d), f_B(d)) = d. \\]Proof[hide]We strong induct on $\\deg A + \\deg B$. If $A$ and $B$ are both constant, then this is clear. The inductive step proceeds as follows: WLOG $\\deg A - \\deg B = k \\ge 0$. As $\\gcd(A-x^kB, B) = \\gcd(A, B)=1$, by hypothesis we have\n\\[\\gcd(f_{A-x^kB}(d), f_B(d)) =d.\\]But we also have\n\\begin{align*}\n\\gcd(f_{A-x^kB}(d), f_B(d)) &= \\gcd(f_{A}(d)-f_{x^kB}(d), f_B(d))\\\\\n&=\\gcd(f_{A}(d)-f_B(d)^{p^k}, f_B(d))\\\\\n&=\\gcd(f_A(d), f_B(d))\n\\end{align*}so the induction is complete.[/hide]\n\nTo finish, let $d = \\gcd(F, G)$ and write $\\gcd(\\Psi(F), \\Psi(G)) = \\gcd( f_{F/d}(f_d), f_{G/d}(f_d))$ by the first lemma. Then apply the second lemma to get that this $\\gcd$ is just $f_d=\\Psi(\\gcd(F, G))$. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "TheUltimate123",
+                "id": 265663
+            },
+            "post_number": 36,
+            "attachments": [],
+            "date": {
+                "str": "Feb 25, 2020, 10:42 AM",
+                "year": 2020,
+                "month": 2,
+                "day": 25,
+                "hour": 10,
+                "minute": 42,
+                "formatted": "25.02.2020 10:42"
+            },
+            "text": "Note that $\\Psi(P+Q)=\\Psi(P)+\\Psi(Q)$ and $\\Psi(kP)=k\\Psi(P)$.\n\n\nLemma:     For $P\\in\\mathbb F_p[x]$ and $k\\in\\mathbb Z$, we have $\\Psi(Px^k)=\\Psi(P)^{p^k}$.\n\nProof.     Let $\\textstyle P(x)=\\sum_{i=0}^na_ix^i$. Write \\[\\Psi(Px^k)=\\Psi\\left(\\sum_{i=0}^na_ix^{i+k}\\right)=\\sum_{i=0}^na_i\\left(x^{p^i}\\right)^{p^k}=\\left(\\sum_{i=0}^na_ix^{p^i}\\right)^{p^k}=\\Psi(P)^{p^k},\\]where the third equality is by Frobenius. $\\blacksquare$\n\n\nLemma:     For $P,Q\\in\\mathbb F_p[x]$, if $P\\mid Q$, then $\\Psi(P)\\mid\\Psi(Q)$.\n\nProof.     Let $Q=PR$ and $\\textstyle R=\\sum_{i=0}^na_ix^i$. Then \\[\\Psi(Q)=\\Psi\\left(P\\sum_{i=0}^na_ix^i\\right)=\\sum_{i=0}^na_i\\Psi(Px^i)=\\sum_{i=0}^na_i\\Psi(P)^{p^i},\\]which is divisible by $\\Psi(P)$. $\\blacksquare$\n\n\nLet $H=\\gcd(F,G)$ and $I=\\gcd(\\Psi(F),\\Psi(G))$, so it suffices to prove $\\Psi(H)=I$. Note the following:\n\nBy the above lemma, we have $\\Psi(H)\\mid\\Psi(F)$ and $\\Psi(H)\\mid\\Psi(G)$, so $\\Psi(H)\\mid I$.\nLet $H=AF+BG$ for $A,B\\in\\mathbb F_p[x]$ by B\\'ezout's lemma. We have $I\\mid\\Psi(F)\\mid\\Psi(AF)$ and $I\\mid\\Psi(G)\\mid\\Psi(BG)$, so $I\\mid\\Psi(AF)+\\Psi(BG)=\\Psi(H)$.\n\nThe conclusion follows."
+        },
+        {
+            "author": {
+                "name": "niksic",
+                "id": 415674
+            },
+            "post_number": 37,
+            "attachments": [],
+            "date": {
+                "str": "Jun 13, 2020, 6:50 PM",
+                "year": 2020,
+                "month": 6,
+                "day": 13,
+                "hour": 18,
+                "minute": 50,
+                "formatted": "13.06.2020 18:50"
+            },
+            "text": "Take some three polynomials $P(x)=\\sum_{i=0}^{\\infty}a_ix^i$, $Q(x)=\\sum_{i=0}^{\\infty}b_ix^i$ and $R(x)=\\sum_{i=0}^{\\infty}c_ix^i$, where coefficients are zero if large enough for simplicity\n\nWe have $\\Psi(PQ) = \\Psi(\\sum_{i=0}^{\\infty}\\sum_{j=0}^{\\infty}a_ib_jx^{i+j}) = \\sum_{i=0}^{\\infty}\\sum_{j=0}^{\\infty}a_ib_jx^{p^{i+j}}$, now notice $\\Psi(P+Q)=\\Psi(P)+\\Psi(Q)$ and the main claim:\n$$gcd(\\Psi(PQ), \\Psi(PR)) = gcd(\\sum_{i=0}^{\\infty}\\sum_{j=0}^{\\infty}a_ib_jx^{p^{i+j}}, \\sum_{i=0}^{\\infty}\\sum_{j=0}^{\\infty}a_ic_jx^{p^{i+j}}) =$$$$= gcd(\\sum_{i=0}^{\\infty}\\sum_{j=0}^{\\infty}a_i(b_j-c_j)x^{p^{i+j}}, \\sum_{i=0}^{\\infty}\\sum_{j=0}^{\\infty}a_ic_jx^{p^{i+j}}) = gcd(\\Psi(P(Q-R)), \\Psi(PR))$$\nThis follows from $gcd(X,Y)=gcd(X-Y,Y)$, the standard number theory lemma but for polynomials. Now, assume $F=PQ$, $G=PR$ and $gcd(Q,R)=1$ and $gcd(F,G)=P$. Keep repeating the main result above, $gcd(\\Psi(PQ), \\Psi(PR))=gcd(\\Psi(P(Q-R)), \\Psi(PR))$, and by the Euclidian algorithm we arrive at $gcd(\\Psi(F),\\Psi(G)) = gcd(\\Psi(P), \\Psi(0)) = \\Psi(P) = \\Psi(gcd(F,G)) \\implies gcd(\\Psi(F),\\Psi(G)) = \\Psi(gcd(F,G))$, which we wanted to prove $\\blacksquare$\n\nEDIT: Am I mistaken or does this method generalize from $\\mathbb{F}_p[x]$ to $\\mathbb{Z}[x]$?"
+        },
+        {
+            "author": {
+                "name": "william122",
+                "id": 218650
+            },
+            "post_number": 38,
+            "attachments": [],
+            "date": {
+                "str": "Jun 15, 2020, 6:55 PM",
+                "year": 2020,
+                "month": 6,
+                "day": 15,
+                "hour": 18,
+                "minute": 55,
+                "formatted": "15.06.2020 18:55"
+            },
+            "text": "First, we claim that $a_1^p+a_2^p+\\ldots +a_n^p$ leaves a remainder with all terms divisible by $p$ when divided by $a_1+\\ldots +a_n$. We prove this with induction on $n$. For $n=2$, the claim is trivial as $a_1+a_2|a_1^p+a_2^p$. Now, suppose the claim is true for $n-1$. Now, $$a_1^p+a_2^p+\\ldots+a_n^p=(a_1^p+\\ldots + a_{n-2}^p+(a_{n-1}+a_n)^p)-\\sum_{i=1}^{p-1}a_{n-1}^ia_n^{p-i}\\binom{p}{i}$$For the first term, we are guaranteed a remainder divisible by $p$ by induction. On the other hand, for the latter term, $\\binom{p}{i}$ is always divisible by $p$, so of course, subtracting it will preserve the fact that the remainder has all coefficients divisible by $p$, as desired.\n\nNow, note that if $P(x)=a_nx^n+a_{n-1}x^{n-1}+\\ldots + a_0$, then $\\Psi(P(x))=a_nx^{p^n}+\\ldots +a_0x^{p^0}$ and $\\Psi(xP(x))=\\left(a_nx^{p^n}\\right)^p+\\ldots +\\left(a_0x^{p^0}\\right)^p$ as $a^p\\equiv a\\pmod p$. Now, using our claims, the remainder when $\\Psi(xP(x))$ is divided by $\\Psi(P(x))$ has all terms divisible by $p$, and since we are working in $\\mathbb{F}_p$, this means $\\Psi(P(x))|\\Psi(xP(x))$. Using induction, this gives $\\Psi(P(x))|\\Psi(x^kP(x))$, and since $\\Psi$ is additive, we get $\\Psi(P(x))|\\Psi(Q(x))$ whenver $P|Q$.\n\nTo finish, we just use the Euclidean Algorithm. We have that $\\gcd(\\Psi(P(x)),\\Psi(Q(x)))=\\gcd(\\Psi(P(x)),\\Psi(Q(x)-R(x)P(x)))$ by properties of $\\gcd$, additivity of $\\Psi$, and the fact that $\\Psi(P(x))|\\Psi(P(x)R(x))$, so applying normal Euclidean algorithm gives $$\\gcd(\\Psi(P(x)),\\Psi(Q(x)))=\\gcd(\\Psi(\\gcd(P(x),Q(x))),\\Psi(\\gcd(P(x),Q(x))))=\\Psi(\\gcd(P(x),Q(x)))$$as desired."
+        },
+        {
+            "author": {
+                "name": "Idio-logy",
+                "id": 433534
+            },
+            "post_number": 39,
+            "attachments": [],
+            "date": {
+                "str": "Nov 28, 2020, 10:24 AM",
+                "year": 2020,
+                "month": 11,
+                "day": 28,
+                "hour": 10,
+                "minute": 24,
+                "formatted": "28.11.2020 10:24"
+            },
+            "text": "This is essentially the same idea as brian22's solution, but phrased differently. We define a notation $[a_0, a_1, a_2, \\dots, a_n]$ recursively such that\n\\[[a_0,a_1,\\dots,a_n] = a_0 + [a_1,\\dots,a_n]^p.\\]Then we can prove by induction (using a property of Frobenius endomorphism) that\n\\[[a_0x, a_1x,\\dots, a_nx] = \\Psi(a_0 + a_1x+\\dots +a_nx^n).\\]Notice also that $[a_0,\\dots,a_n] + [b_0,\\dots,b_n] = [a_0+b_0,\\dots, a_n+b_n]$ and $c[a_0,\\dots,a_n] = [ca_0,\\dots,ca_n]$ for any $c\\in \\mathbb{F}_p$.\n\nClaim. If $a(x) \\mid f(x)$, then $\\Psi(a(x)) \\mid \\Psi(f(x)).$\n\nProof. Let $a(x) = a_0 + a_1x+ \\dots +a_nx^n$ and $f(x) = a(x)b(x)$ where $b(x) = b_0 + b_1x + \\dots + b_m x^m$. Write $A = [a_0, a_1, \\dots, a_n] = \\Psi(a(x))$, then it suffices for us to prove that\n\\[\\Psi(f(x)) = [b_0A, b_1A, \\dots, b_mA].\\]This can be easily shown by expanding out the entire thing. $\\square$\n\nBack to the original problem, we use the Euclidean algorithm. Suppose WLOG that $G(x) = F(x)\\cdot Q(x) + R(x)$ where $\\deg R < \\deg F$, and assume the problem is true for the pair $(R,F)$. Our notation implies $\\Psi$ is linear, so\n\\[\\gcd(\\Psi(F), \\Psi(G)) = \\gcd(\\Psi(F), \\Psi(R) + \\Psi(F\\cdot Q)) = \\gcd(\\Psi(F), \\Psi(R)) = \\Psi(\\gcd(F,R)) = \\Psi(\\gcd(F,G))\\]as desired."
+        },
+        {
+            "author": {
+                "name": "pi271828",
+                "id": 518400
+            },
+            "post_number": 40,
+            "attachments": [],
+            "date": {
+                "str": "Nov 30, 2022, 5:32 PM",
+                "year": 2022,
+                "month": 11,
+                "day": 30,
+                "hour": 17,
+                "minute": 32,
+                "formatted": "30.11.2022 17:32"
+            },
+            "text": "Claim: $\\Psi(F) | \\Psi(G)$ iff $F | G$. We can split this claim into two parts, proving that $\\Psi(F) | \\Psi(G) \\implies F | G$, and $F | G \\implies \\Psi(F) | \\Psi(G)$. Notice that this claim is enough to complete the problem.\n\nFor the first part, notice that you can use the fact that $P(A+B) = P(A)+P(B)$ to split the polynomials into monomials.\n\nFor the second part, FTSOC, we let $F = GA + R$ where $R$ is a nonzero polynomial with $\\deg R < \\deg P$. This implies that $\\Psi(Q) = \\Psi(PA) + \\Psi(R)$. $\\Psi(PA) \\equiv 0 \\pmod \\Psi(P)$, so therefore $\\Psi(P)|\\Psi(R)$. Since $\\deg R < \\deg P$, $R \\equiv 0$, therefore implying the result. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "Inconsistent",
+                "id": 478350
+            },
+            "post_number": 41,
+            "attachments": [],
+            "date": {
+                "str": "Dec 24, 2022, 2:41 AM",
+                "year": 2022,
+                "month": 12,
+                "day": 24,
+                "hour": 2,
+                "minute": 41,
+                "formatted": "24.12.2022 02:41"
+            },
+            "text": "Just brute force by inventing your own EA. Let $[F, G]$ denote the statement that the desired condition holds for $F, G$.\n\nFirst: $\\Psi$ is linear so $[F, G] \\leftrightarrow [F-kG, G]$\nNext: By substitution, $[F, G] \\leftrightarrow [xF, xG]$\nNext: By symmetry, $[F, G] \\leftrightarrow [G, F]$\nFinally: I claim $[xF, G] \\leftrightarrow [F, G]$ if $x \\nmid G$.\n\nThis is because $\\Psi(xF)(x) = \\Psi(F)(x^p) = \\Psi(F)^p$, so it suffices to show $\\gcd(\\Psi(F)^p, \\Psi(G)) = \\gcd(\\Psi(F), \\Psi(G))$. This follows immediately from the claim that $\\Psi(G)$ has no double roots for arbitrary $G$. This is because given $\\alpha$ a root of $\\Psi(G)$, $\\Psi(G)' = G(0)$ which must be nonzero by assumption, finishing.\n\nNow, these operations together compose the backward Euclidean algorithm, which cancels the constant term and divides out factors of $x$ until the degree is minimal, finishing."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 42,
+            "attachments": [],
+            "date": {
+                "str": "Feb 2, 2023, 6:35 PM",
+                "year": 2023,
+                "month": 2,
+                "day": 2,
+                "hour": 18,
+                "minute": 35,
+                "formatted": "02.02.2023 18:35"
+            },
+            "text": "Really nice.\n\nWe have the three following key properties:\n\n$\\Psi(f+g)=\\Psi(f)+\\Psi(g)$. This is obvious.\n$c\\Psi(f)=\\Psi(cf)$, where $c \\in \\mathbb{F}_p$. This is clear because $c^p=c$ in $\\mathbb{F}_p$.\n$\\Psi(f)^p=\\Psi(\\mathrm{id}\\cdot f)$ (as a polynomial equality). This is because if $f(x)=a_nx^n+\\cdots+a_0$, then both sides are equal to $a_nx^{p^{n+1}}+\\cdots+a_0x^{p^1}$, since for any $a \\in \\mathbb{F}_p[x]$ we have $a(x^p)=a(x)^p$.\n\n\nNow we will essentially apply the Euclidean algorithm to $\\Psi(\\gcd(F,G))$ and essentially show that the same thing works on $\\gcd(\\Psi(F),\\Psi(G))$. Indeed, WLOG let $\\deg F>\\deg G$ select $c \\in \\mathbb{F}_p$ and $k\\in \\mathbb{Z}_{\\geq 0}$ such that\n$$\\deg F-cx^kG < \\deg F,$$so\n$$\\Psi(\\gcd(F(x),G(x)))=\\Psi(\\gcd(F(x)-cx^kG(x),G(x)))$$Likewise, we have\n$$\\gcd(\\Psi(F(x)),\\Psi(G(x)))=\\gcd(\\Psi(F(x))-c\\Psi(G(x))^{p^k},\\Psi(G(x)))=\\gcd(\\Psi(F(x)-cx^kG(x)),\\Psi(G(x))).$$Thus by repeatedly doing this (which is just the Euclidean algorithm on $F$ and $G$), we reduce $\\Psi(\\gcd(F,G))$ to $\\Psi(\\gcd(H,H))=\\Psi(H)$ where $H=\\gcd(F,G)$. The same sequence of operations reduce $\\gcd(\\Psi(F),\\Psi(G))$ to $\\gcd(\\Psi(H),\\Psi(H))$, which clearly equals $\\Psi(H)$ as well. Thus we are done. $\\blacksquare$\n\n\nRemark: My initial solution to this was a bit different. Similarly to the third key property we may prove the more general statement that $\\Psi(fg)=\\Psi(f)(\\Psi(g))$ (if $f \\equiv \\mathrm{id}$ we obtain the third key property). Then if $F \\equiv ab$ and $G \\equiv ac$ where $b \\perp c$, we want to prove that $\\Psi(a)=\\gcd(\\Psi(ab),\\Psi(ac))=\\gcd(\\Psi(b)(\\Psi(a)),\\Psi(c)(\\Psi(a)))$. From here the solution basically remains the same. The \"necessity\" of the third property or its generalization come from a need to find some property of $\\Psi$ which will connect it with $\\gcd$.\nIt's a bit unclear how the third property actually relates to $\\gcd$, but in its general form it seems much clearer, since $\\gcd$ is certainly related to products of polynomials. Indeed, from the general form it is essentially immediate that at the very least we have $\\Psi(a) \\mid \\gcd(\\Psi(b)(\\Psi(a)),\\Psi(c)(\\Psi(a)))$, which indicates that this route should be pushed further."
+        },
+        {
+            "author": {
+                "name": "Leo.Euler",
+                "id": 565875
+            },
+            "post_number": 43,
+            "attachments": [],
+            "date": {
+                "str": "Jul 27, 2023, 8:30 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 27,
+                "hour": 20,
+                "minute": 30,
+                "formatted": "27.07.2023 20:30"
+            },
+            "text": "Neat problem, the key idea is to inductively show that all pairs $(F(x), G(x))$ in $\\mathbb{F}_p[x]^2$ work. For $(F, G) \\in \\mathbb{F}_p[x]^2$, let \\[ \\alpha(F, G) = \\begin{cases} 1 & (F, G) \\ \\text{works} \\\\ 0 & (F, G) \\ \\text{does not work}. \\end{cases} \\]We say that $(F, G) \\sim (H, K)$ if $\\alpha(F, G)=1$ implies $\\alpha(H, K)=1$.\n\nLemma: [Symmetry] We have $(F, G) \\sim (G, F)$. Proof. Note that $\\gcd(F, G)$ is symmetric with respect to $F, G$, so we are done. \n\nThe above lemma completes the proof of the fact that $\\sim$ is an equivalence relation.\n\nLemma: [Euclidean algorithm] We have $(F, G) \\sim (F-G, G)$, $(F, G) \\sim (F+G, G)$.\nProof. This holds due to the linearity property of $\\Psi$. \n\nLemma: [Factoring monomials] We have $(F, G) \\sim (xF, xG)$.\nProof. By definition, it can be easily seen that \\begin{align*} \\Psi(xF(x)) &= F(x^p) \\\\ &= F(x)^p , \\end{align*}from which the lemma follows (this is by the use of $\\gcd$ on $p$th powers of polynomials). \n\nNow onto the hardest one.\n\nLemma: [Factoring monomials from one term] If $x \\nmid G$, then $(F, G) \\sim (xF, G)$.\nProof. As in the proof of the prior lemma, $\\Psi(xF(x)) = \\Psi(F)^p$. Note that $\\Psi(G)'(x)=G(0)$ for all $x$ must be nonzero, so $\\Psi(G)$ must have no double root. Thus, $\\gcd(\\Psi(F)^p, \\Psi(G)) = \\gcd(\\Psi(F), \\Psi(G))$, and we are done from our first observation. \n\nUsing the above lemmas, we can inductively show that $\\alpha(F, G)=1$ for all $F, G$ by following an algorithm similar to that of the Euclidean Algorithm. We are done. "
+        },
+        {
+            "author": {
+                "name": "HamstPan38825",
+                "id": 560465
+            },
+            "post_number": 44,
+            "attachments": [],
+            "date": {
+                "str": "Oct 21, 2023, 9:01 PM",
+                "year": 2023,
+                "month": 10,
+                "day": 21,
+                "hour": 21,
+                "minute": 1,
+                "formatted": "21.10.2023 21:01"
+            },
+            "text": "The key is to offer the following characterization of $\\Psi$ multiplicatively.\n\nClaim. We have $\\Psi(fg) = \\Psi(f) \\circ \\Psi(g)$.\n\nProof. It suffices to prove the monomial case $$\\Psi(x^n f(x)) = \\Psi(f(x))^{p^n}$$because $\\Psi$ is additive. To see this, set $f(x) = pg(x) + h(x)$ in $\\mathbb Z$ and apply the binomial theorem. $\\blacksquare$\n\nNow we obviously have $\\Psi(\\gcd(f, g)) \\mid \\gcd(\\Psi(f), \\Psi(g))$ because if $f \\mid g$, then $\\Psi(f)\\mid \\Psi(g)$. (This is because in the above expression, $\\Psi$ has no constant term.) To show the other direction, use Bezout's lemma: there exists polynomials $a, b$ such that $$af+bg = \\gcd(f, g).$$Taking $\\Psi$ of both sides, $$\\Psi(f) \\circ \\Psi(a) + \\Psi(g) \\circ \\Psi(b) = \\Psi(\\gcd(f, g)).$$On the other hand, $\\gcd(\\Psi(f), \\Psi(g))$ divides both terms on the LHS, so it divides the RHS too.\n\nThus $\\Psi(\\gcd(f, g)) =\\gcd(\\Psi(f), \\Psi(g))$, as needed."
+        },
+        {
+            "author": {
+                "name": "Shreyasharma",
+                "id": 785179
+            },
+            "post_number": 45,
+            "attachments": [],
+            "date": {
+                "str": "Apr 3, 2024, 8:42 PM",
+                "year": 2024,
+                "month": 4,
+                "day": 3,
+                "hour": 20,
+                "minute": 42,
+                "formatted": "03.04.2024 20:42"
+            },
+            "text": "\n\nNapkin wrote:\n(USA Team Selection Test 2016) Let $\\mathbb{F}_p$ denote the integers modulo a fixed prime $p$. Define $\\Psi \\colon \\mathbb{F}_p[x] \\mapsto \\mathbb{F}_p[x]$ by,\n\\begin{align*}\n    \\Psi\\left(\\sum_{i = 0}^n a_ix^i\\right) = \\sum_{i = 0}^n a_ix^{p^i}\n\\end{align*}Denote by $S$ the image of $\\Psi$. Show that,\n\n$S$ is a ring with addition given by polynomial addition, and multiplication given by \\textit{function composition}.\nProve that $\\Psi \\colon \\mathbb{F}_p[x] \\mapsto S$ is then a ring isomorphism.\n\n\n\nWe begin by characterizing $S$; Take two arbitrary elements in $S$:\n\\begin{align*}\n    A = \\sum_{i= 0}^{n} a_ix^{p^i}\\\\\n    B = \\sum_{i = 0}^n b_ix^{p_i}\n\\end{align*}with some $a_i$ and $b_i$ possibly $0$.\n\nClaim: $S$ is closed under addition.\nProof. Simply note that,\n\\begin{align*}\n    A + B = \\sum_{i = 0}^n (a_i + b_i)x^{p^i} = \\sum_{i = 0}^n (a_i + b_i \\bmod{p})x^{p^i} \\in S\n\\end{align*}Also, there is an additive identity, namely the $0$ polynomial. $\\square$\n\nClaim: $S$ obeys multiplication given by function composition.\nProof. We first demonstrate $S$ obeys exponentiation by powers of $p$. Then we wish to show that,\n\\begin{align*}\n    \\left( \\sum_{i = 0}^n a_ix^{p^i} \\right)^p  &\\in S\\\\\n\\end{align*}We are working with something of the form $(y_1 + y_2 + \\dots + y_n)^p \\equiv 0 \\bmod{p}$. Note that lower order terms not of the form $y_i^{p}$ die modulo $p$; to see this say that some term in our expansion is of the form,\n\\begin{align*}\n    \\prod_{i = 0}^k y_i^{e_i}\n\\end{align*}where we without loss of generality assume that the $k$ variables are $y_1$, $y_2$, and so on. The coefficient of this term is then,\n\\begin{align*}\n    \\binom{p}{e_1} \\cdot \\binom{p - e_1}{e_2} \\dots\n\\end{align*}Clearly $p$ divides this coefficient, given that $e_1 < p$, thus proving that these terms vanish. This in turn proves that $S$ behaves well under exponentiation by $p$ and in fact that,\n\\begin{align*}\n        \\left( \\sum_{i = 0}^n a_ix^{p^i} \\right)^{p^t}  &\\in S\\\\\n\\end{align*}lies in $S$ for any $t$, by induction. Now to see that $S$ obeys function composition, simply take $A, B \\in S$ and note,\n\\begin{align*}\n    A \\circ B = \\sum_{i = 0}^n a_iB^{p^i} \\in S\n\\end{align*}which is clearly in $S$ as $S$ is closed under exponentiation by powers of $p$ and addition. Moreover it clearly has identity element $x$, is associative, and distributes over addition. $\\square$\n\nTherefore $S = (S, + , \\circ)$ is a ring, finishing the first bullet.\n\nFor the second bullet we wish to show that $\\Psi \\colon \\mathbb{F}_p[x] \\mapsto S$ is a ring isomorphism. Thus we wish to show $\\Psi$ is a bijective map satisfying,\n\n$\\Psi(x + y) = \\Psi(x) + \\Psi(y)$\n$\\Psi(x \\times y) = \\Psi(x) \\circ \\Psi(y)$\n$\\Psi(1) = x$\n\nThe first and last bullets follow easily from the definition of $\\Psi$, and so does the bijectivity of the map. It remains to verify the second bullet; namely we wish to show,\n\\begin{align*}\n    \\Psi(AB) = \\Psi(A) \\circ \\Psi(B)\n\\end{align*}The right hand side clearly is just,\n\\begin{align*}\n    \\sum_{i = 0}^n a_iB^{p^i} &= \\sum_{i = 0}^n \\left( a_i\\left(\\sum_{j = 0}^n b_jx^{p^{j + 1}} \\right) \\right)\\\\\n    &= \\sum_{i = 0}^n \\left(\\sum_{j = 0}^n a_ib_jx^{p^{i + j}} \\right)\n\\end{align*}whereas we may observe the left hand side is,\n\\begin{align*}\n    \\Psi\\left(\\sum_{i = 0}^n a_ix^i \\cdot B \\right) &= \\sum_{i = 0}^n \\Psi(a_ix^i \\cdot B)\\\\\n    &= \\sum_{i = 0}^n a_i \\Psi\\left(\\sum_{j = 0}^n b_jx^{i + j}\\right)\\\\\n    &= \\sum_{i = 0}^n \\left(\\sum_{j = 0}^n a_ib_jx^{p^{i + j}} \\right)\n\\end{align*}which are clearly equal. This finishes the problem.\n\nRemarks: Oops I got braindead and needed help on the last part (which was supposed to be easy   )."
+        },
+        {
+            "author": {
+                "name": "KevinYang2.71",
+                "id": 583952
+            },
+            "post_number": 46,
+            "attachments": [],
+            "date": {
+                "str": "May 10, 2024, 7:17 AM",
+                "year": 2024,
+                "month": 5,
+                "day": 10,
+                "hour": 7,
+                "minute": 17,
+                "formatted": "10.05.2024 07:17"
+            },
+            "text": "Let $\\mathbb{N}$ denote the set of natural numbers, including $0$. Let $R$ be the ring consisting of the set of $\\mathbb{F}_p$-polynomials\n\\[\n\\left\\{a_n x^{p^n}+a_{n-1} x^{p^{n-1}}+\\cdots+a_1 x^p+a_0x\\mid n\\in\\mathbb{N};a_0,\\ldots,a_n\\in\\mathbb{F}_p\\right\\},\n\\]with addition $+$ and multiplication $\\circ$ (function composition). It is easy to check that $R$ is a ring with additive identity $0$ and multiplicative identity $x$. Let $\\overline{\\mathbb{F}_p}$ denote the algebraic closure of $\\mathbb{F}_p$.\n\nLemma 1. $\\mathbb{F}_p[x]$ is isomorphic to $R$ with isomorphism $\\Psi$.\n\nProof. We first prove that $\\Psi:\\mathbb{F}_p[x]\\rightarrow R$ is a homomorphism:\n\n$\\Psi(f+g)=\\Psi(f)+\\Psi(g)$ is trivial.\nWe have $\\Psi(x^\\alpha x^\\beta)=x^{p^{\\alpha+\\beta}}=\\left(x^{p^\\alpha}\\right)^{p^\\beta}=\\Psi(x^\\alpha)\\circ\\Psi(x^\\beta)$. Clearly we also have $\\Psi(cx^\\alpha)=c\\Psi(x^\\alpha)$ for any constant $c$. It follows that $\\Psi(fg)=\\Psi(f)\\Psi(g)$.\n$\\Psi(1)=x$ is trivial.\n\nClearly $\\ker\\Psi=\\{1\\}$ and $\\Psi$ is surjective so $\\Psi$ is an isomorphism. $\\square$\n\nLet $\\overline{R}\\supseteq R$ be the ring consisting of the set of $\\overline{\\mathbb{F}_p}$-polynomials\n\\[\n\\left\\{a_n x^{p^n}+a_{n-1} x^{p^{n-1}}+\\cdots+a_1 x^p+a_0x\\mid n\\in\\mathbb{N};a_0,\\ldots,a_n\\in\\overline{\\mathbb{F}_p}\\right\\},\n\\]with addition $+$ and multiplication $\\circ$. Let $\\tilde{\\Psi}:\\overline{\\mathbb{F}_p}[x]\\rightarrow\\overline{R}$ be the extension of $\\Psi$ given by\n\\[\n\\sum_{i=0}^n a_i x^i\\mapsto\\sum_{i=0}^n a_i x^{p^i}.\n\\]By the same argument as Lemma 1, $\\tilde{\\Psi}$ is an isomorphism.\n\nLemma 2. For $f\\in\\overline{R}$ and all $a,b\\in\\overline{\\mathbb{F}_p}$ and $c\\in\\mathbb{F}_p$, we have\n\n$f(a+b)=f(a)+f(b)$,\n$f(ca)=cf(a)$.\n\nProof. The first part follows directly from freshman's dream. For the second part, note that $c^{p^\\alpha}=c$ for all $a\\in\\mathbb{N}$ by FlT. The result immediately follows. $\\square$\n\nLemma 3. All $f\\in\\overline{R}$ (viewed as a polynomial in $\\overline{\\mathbb{F}_p}[x]$) is separable.\n\nProof. The formal derivative of $f$ is equal to the coefficient of $x$ in $f$, which is in $\\overline{\\mathbb{F}_p}$. Thus the formal derivative of $f$ is relatively prime with $f$ so $f$ is separable. $\\square$\n\nFor $f\\in\\overline{R}$, let\n\\[\nZ(f):=\\{r\\in\\overline{\\mathbb{F}_p}\\mid f(r)=0\\}\n\\]denote the set of roots of $f$. By Lemma 3, all the roots of $f$ have multiplicity $1$. It follows that\n\\[\nf(x)=\\prod_{r\\in Z(f)}(x-r).\n\\]Lemma 4. For all $f\\in\\overline{R}$, $Z(f)$ forms a vector space over $\\mathbb{F}_p$, with addition and multiplication the same as that of $\\overline{\\mathbb{F}_p}$.\n\nProof. We first prove that $Z(f)\\subseteq\\overline{\\mathbb{F}_p}$ is an abelian group:\n\nIf $r_1,r_2\\in Z(f)$, then $f(r_1+r_2)=f(r_1)+f(r_2)=0$ by Lemma 2 so $r_1+r_2\\in Z(f)$.\n$Z(f)$ is commutative because the additive group of $\\overline{\\mathbb{F}_p}$ is abelian.\n$f(0)=0$ because $f$ has no constant term. Thus $0\\in Z(f)$.\nIf $r\\in Z(f)$, then $f(-r)=-f(r)=0$ by Lemma 2 so $-r\\in Z(f)$.\n\nFor all $c\\in\\mathbb{F}_p$ and $r\\in Z(f)$, we have $f(cr)=cf(r)=0$ by Lemma 2 so $cr\\in Z(f)$. Thus $Z(f)$ is a vector space over $\\mathbb{F}_p$. $\\square$\n\nFrom now on, \"$=$\" will denote equality up to multiplication by a unit of $\\overline{\\mathbb{F}_p}[x]$.\n\nLemma 5. If $F,G\\in\\overline{R},H\\in\\overline{\\mathbb{F}_p}[x]$ and $F(x)=H(G(x))$, then $H\\in\\overline{R}$.\n\nProof. Assume for the sake of contradiction $H\\not\\in\\overline{R}$. Then $H$ has a $cx^\\alpha$ term where $\\alpha$ is not a power of $p$. Take the minimum such $\\alpha$. Let\n\\[\nG(x)=:a_nx^{p^n}+a_{n-1}x^{p^{n-1}}+\\cdots+a_0x.\n\\]Clearly the $x^\\alpha$ term of $H(G(x))$ appears only in $c(G(x))^\\alpha$, so it has coefficient $ca_0^\\alpha\\neq 0$. This implies that $F$ has an $x^\\alpha$ term, a contradiction. $\\square$\n\nLemma 6. For nonzero polynomials $F,G\\in\\overline{\\mathbb{F}_p}[x]$, we have $G\\mid F$ if and only if $\\tilde{\\Psi}(G)\\mid\\tilde{\\Psi}(F)$.\n\nProof. Suppose $F=HG$ for some $H\\in\\overline{\\mathbb{F}_p}[x]$. Then $\\tilde{\\Psi}(F)=\\tilde{\\Psi}(H)\\circ\\tilde{\\Psi}(G)$. Since $\\tilde{\\Psi}(H)$ has no constant term, it follows that $\\tilde{\\Psi}(G)\\mid\\tilde{\\Psi}(F)$.\n\nNow let $P:=\\tilde{\\Psi}(F)$ and $Q:=\\tilde{\\Psi}(G)$, and suppose $Q\\mid P$. Then $Z(Q)$ is a subspace of $Z(P)$. Let $\\alpha:=\\dim Z(P)$ and $\\beta:=\\dim Z(Q)$. Let $e_1,\\ldots,e_\\beta$ be a basis for $Z(Q)$ and extend it to a basis $e_1,\\ldots,e_\\alpha$ for $Z(P)$. We have\n\\begin{align*}\nP(x)&=\\prod_{r\\in Z(P)}(x-r)\\\\\n&=\\prod_{c_1,\\ldots,c_\\alpha\\in\\mathbb{F}_p}\\left(x-\\sum_{i=1}^\\alpha c_ie_i\\right)\\\\\n&=\\prod_{c_{\\beta+1},\\ldots,c_\\alpha\\in\\mathbb{F}_p}\\prod_{c_1,\\ldots,c_\\beta\\in\\mathbb{F}_p}\\left(\\left(x-\\sum_{i=\\beta+1}^\\alpha c_ie_i\\right)-\\sum_{j=1}^\\beta c_je_j\\right)\\\\\n&=\\prod_{c_{\\beta+1},\\ldots,c_\\alpha\\in\\mathbb{F}_p}Q\\left(x-\\sum_{i=\\beta+1}^\\alpha c_ie_i\\right)\\\\\n&=\\prod_{c_{\\beta+1},\\ldots,c_\\alpha\\in\\mathbb{F}_p}\\left(Q(x)-\\sum_{i=\\beta+1}^\\alpha c_i Q(e_i)\\right)\\\\\n&=A(Q(x))\n\\end{align*}where\n\\[\nA(x):=\\prod_{c_{\\beta+1},\\ldots,c_\\alpha\\in\\mathbb{F}_p}\\left(x-\\sum_{i=\\beta+1}^\\alpha c_i Q(e_i)\\right).\n\\]By Lemma 5, $A\\in\\overline{R}$ so $P=A\\circ Q$. It follows that $F=\\tilde{\\Psi}^{-1}(A)\\cdot G$ so $G\\mid F$, as desired. $\\square$\n\nLemma 7. Let $\\mathbb{F}$ be an algebraic extension of $\\mathbb{F}_p$. For nonzero polynomials $F,G\\in\\mathbb{F}[x]$, we have $G\\mid F$ if and only if $\\tilde{\\Psi}(G)\\mid\\tilde{\\Psi}(F)$ (where divisibility is taken in $\\mathbb{F}[x]$).\n\nProof. Since $\\mathbb{F}$ is an algebraic extension, it is a subfield of $\\overline{\\mathbb{F}_p}$. Suppose $F=HG$ for some $H\\in\\mathbb{F}[x]$. Then $\\tilde{\\Psi}(F)=\\tilde{\\Psi}(H)\\circ\\tilde{\\Psi}(G)$. Since $\\tilde{\\Psi}(H)$ has no constant term, it follows that $\\tilde{\\Psi}(G)\\mid\\tilde{\\Psi}(F)$.\n\nIf $\\tilde{\\Psi}(G)\\mid\\tilde{\\Psi}(F)$, by Lemma 6 we have $F=GH$ for some $H\\in\\overline{\\mathbb{F}_p}[x]$. Let\n\\begin{align*}\nF(x)&=:a_\\alpha x^\\alpha+\\cdots+a_0\\\\\nG(x)&=:b_\\beta x^\\beta+\\cdots+b_0\\\\\nH(x)&=:c_\\gamma x^\\gamma+\\cdots+c_0.\n\\end{align*}Then $a_0=b_0c_0$ so $c_0\\in\\mathbb{F}$. Assume we already have $c_0,\\ldots,c_i\\in\\mathbb{F}$. Then\n\\[\nb_{i+1}c_0+b_ic_1+\\cdots+b_1c_i+b_0c_{i+1}=a_{i+1}\\in\\mathbb{F}\n\\](where we set $b_{\\beta+1},\\ldots$ equal to $0$) so $c_{i+1}\\in\\mathbb{F}$. Thus $H\\in\\mathbb{F}[x]$ as desired. $\\square$\n\nLet $K$ be an algebraic extension of $\\mathbb{F}_p$ (for the problem just take $K:=\\mathbb{F}_p$). Fix $F,G\\in K[x]$ and let $H_1:=\\gcd(F,G)$ ($K[x]$ is a Euclidean domain because $K$ is a field). By Lemma 7, $\\tilde{\\Psi}(H_1)\\mid\\tilde{\\Psi}(F)$ and $\\tilde{\\Psi}(H_1)\\mid\\tilde{\\Psi}(G)$ so\n\\[\n\\tilde{\\Psi}(H_1)\\mid\\gcd(\\tilde{\\Psi}(F),\\tilde{\\Psi}(G)).\n\\]Let $H_2:=\\gcd(\\tilde{\\Psi}(F),\\tilde{\\Psi}(G))$. By Lemma 7, $\\tilde{\\Psi}^{-1}(H_2)\\mid F$ and $\\tilde{\\Psi}^{-1}(H_2)\\mid G$ so\n\\[\n\\tilde{\\Psi}^{-1}(H_2)\\mid\\gcd(F,G).\n\\]It follows that $H_2\\mid\\tilde{\\Psi}(H_1)$ and $\\tilde{\\Psi}(H_1)\\mid H_2$ so $H_2=\\tilde{\\Psi}(H_1)$, as desired. $\\square$"
+        },
+        {
+            "author": {
+                "name": "john0512",
+                "id": 522745
+            },
+            "post_number": 47,
+            "attachments": [],
+            "date": {
+                "str": "Oct 23, 2024, 1:11 AM",
+                "year": 2024,
+                "month": 10,
+                "day": 23,
+                "hour": 1,
+                "minute": 11,
+                "formatted": "23.10.2024 01:11"
+            },
+            "text": "All statements made in this solution are in $\\mathbb F_p$.\n\nRun two Euclidean algorithms in parallel!\n\nRitwin writes two polynomials in $\\mathbb F_p$, $B$ and $C$, on a whiteboard. Ivy writes $\\Psi(B)$ and $\\Psi(C)$ on the whiteboard. In each step, they select a nonnegative integer $k$, and say Ritwin has $(R_1,R_2)$ and Ivy has $(I_1,I_2)$ written respectively. Then, Ritwin replaces $R_2$ with $R_2-x^kR_1$ (either that or replace $R_1$ with $R_1-x^kR_2$), and Ivy replaces $I_2$ with $I_2-I_1^{p^k}$, (or other way, but using the same index as Ritwin).\n\nClaim: During every step of this process, we always have $I_1=\\Psi(R_1)$ and $I_2=\\Psi(R_2)$. Use induction. This is clearly true at the start. Note that\n$$\\Psi(R_2-x^kR_1)=\\Psi(R_2)-\\Psi(x^kR_1)=I_2-\\Psi(x^kR_1).$$Now, we wish to show that $\\Psi(x^kR_1)=\\Psi(R_1)^{p^k}$, to show that Ivy's new polynomial is still the $\\Psi$ of Ritwin's new polynomial. However, if we shift all the exponents of $x$ up by $k$ before applying $\\Psi$, it multiplies every exponent later by $p^k$ due to the definition of $\\Psi$. However, on the RHS, raising the result of $\\Phi(R_1)$ to the power of $p^k$ is also equivalent to multiplying every exponent by $p^k$ as we are working in $\\mathbb F_p$ (Freshman's dream!), so we have shown the claim.\n\nHave Ritwin perform the Euclidean algorithm on $B$ and $C$ until one of his polynomials is $0$. Then, suppose he ends with $(0,G)$. By the above claim, Ivy ends with $(0,\\Phi(G))$. However, note that because $$I_1\\mid I_1^{p^k},$$Ivy is also performing a Euclidean algorithm, which means from Ivy's process that\n$$\\gcd(\\Phi(B),\\Phi(C))=\\Phi(G)$$and we are done!\n\nRemark: The way found this solution was like this. First, I realized that we can freely subtract constant multiples of $B$ from $C$ because $\\Psi$ is an additive function so the Euclidean algorithm is automatically being handled there. However, this alone isn't enough, as eventually in the algorithm, once the degrees are different, we must start subtracting multiples of $x^k$. So first, I just experimented with trying to replace $C$ with $C-xB$. When this is done, on the other side, $\\gcd(\\Psi(B),\\Psi(C))$ becomes $\\gcd(\\Psi(B),\\Psi(C-xB))=\\gcd(\\Psi(B),\\Psi(C)-\\Psi(xB)).$ In order for this to be a legal Euclidean algorithm move, we must have $\\Psi(B)\\mid \\Psi(xB)$.  After a bit of playing around however, I realized that $\\Psi(xB)$ is just $\\Psi(B)^p$, and then I realized this generalized to higher powers of $x$ as well and solved the problem. Finally, I phrased the solution this way to hopefully be easier to understand, and also of course as a tribute to some friends from MOP "
+        },
+        {
+            "author": {
+                "name": "kotmhn",
+                "id": 1107138
+            },
+            "post_number": 48,
+            "attachments": [],
+            "date": {
+                "str": "Dec 12, 2024, 9:25 AM",
+                "year": 2024,
+                "month": 12,
+                "day": 12,
+                "hour": 9,
+                "minute": 25,
+                "formatted": "12.12.2024 09:25"
+            },
+            "text": "Cool question, though i believe was a bit on the easier side for a p3.\nAs in i was able to get it in 2ish hours .\nAnd if you know grp theory its even easier."
+        }
+    ]
+}

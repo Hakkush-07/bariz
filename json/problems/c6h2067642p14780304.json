@@ -1,0 +1,431 @@
+{
+    "source": "2020 EGMO P6",
+    "tags": [
+        "EGMO 2020",
+        "Sequence",
+        "Perfect Squares",
+        "EGMO"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "alifenix-",
+                "id": 270887
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2020, 1:02 AM",
+                "year": 2020,
+                "month": 4,
+                "day": 19,
+                "hour": 1,
+                "minute": 2,
+                "formatted": "19.04.2020 01:02"
+            },
+            "text": "Let $m > 1$ be an integer.  A sequence $a_1, a_2, a_3, \\ldots$ is defined by $a_1 = a_2 = 1$, $a_3 = 4$, and for all $n \\ge 4$, $$a_n = m(a_{n - 1} + a_{n - 2}) - a_{n - 3}.$$\nDetermine all integers $m$ such that every term of the sequence is a square."
+        },
+        {
+            "author": {
+                "name": "a1267ab",
+                "id": 175246
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2020, 1:37 AM",
+                "year": 2020,
+                "month": 4,
+                "day": 19,
+                "hour": 1,
+                "minute": 37,
+                "formatted": "19.04.2020 01:37"
+            },
+            "text": "We have $a_4=5m-1, a_6=5m^3+8m^2-2m-4$. Then $4a_4a_6$ should be a perfect square, but for $m > 10$ we have\n\\[(10m^2+7m-7)^2 < 4a_4a_6 < (10m^2+7m-6)^2.\\]We are left to check $2\\leq m\\leq 10$. Only $m=2, 10$ make $a_4$ a perfect square. We claim that both of these cases work. For $m=2$, we have $a_n=b_n^2$ where\n\\begin{align*}\nb_1 &=b_2=1, \\\\\nb_n &= b_{n-1}+b_{n-2}\n\\end{align*}(the Fibonacci numbers) and for $m=10$, we have $a_n=b_n^2$ where\n\\begin{align*}\nb_1 &=-1, \\quad b_2=1, \\\\\nb_n &=3b_{n-1}+b_{n-2}.\n\\end{align*}An easy way to prove this is to verify that both sides satisfy linear recurrences with the same characteristic polynomial and then check that the first three terms agree. Details[hide]The characteristic polynomial of $\\{a_n\\}$ is $(x+1)(x^2-(m+1)x+1)$, so $a_n=c_1r_1^n+c_2r_2^n+c_3(-1)^n$ where $r_1+r_2=m+1,\\, r_1r_2=1$. Meanwhile, the sequence $\\{b_n\\}$ with characteristic polynomial $x^2-tx-1$ takes the form $b_n=c_4s_1^n+c_5s_2^n$ with $s_1+s_2=t, \\, s_1s_2=-1$. Then $b_n^2=c_4^2s_1^{2n}+c_5^2s_2^{2n}+2c_4c_5(-1)^n$. It turns out that $\\{r_1, r_2\\}=\\{s_1^2, s_2^2\\}$ in these cases (this is equivalent to $m=t^2+1$) so if $a_n$ and $b_n^2$ agree for three consecutive terms, they always agree. After observing that $(b_1, b_2, b_3)=(1, 1, 2)$ in the first case and $(b_1, b_2, b_3)=(-1, 1, 2)$ in the second case, we are done.[/hide]"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2020, 2:45 AM",
+                "year": 2020,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 45,
+                "formatted": "19.04.2020 02:45"
+            },
+            "text": "Feel silly posting this since same method but uglier \n\nThe answer is $m=2$ and $m=10$. The verification they work is left as an exercise. Now compute the first several terms: \\begin{align*} \ta_1 &= 1 \\\\ \ta_2 &= 1 \\\\ \ta_3 &= 4 \\\\ \ta_4 &= 5m-1 \\\\ \ta_5 &= 5m^2+3m-1 \\\\ \ta_6 &= 5m^3+8m^2-2m-4. \\end{align*}\nWe will now prove:\n\nClaim:  \tIf $a_4 \\cdot a_6$ is a square then $m \\in \\{2,10\\}$.\n\nProof.  \tA computation gives \t\\begin{align*} \t\t16 a_4 a_6 \t\t&= 400 m^4 + 560 m^3 - 288 m^2 - 288 m + 64 \\\\ \t\t&= \\left(20m^2+14m-\\frac{121}{10} \\right)^2 \t\t\t+ \\frac{508}{10}m - \\frac{8241}{100}. \t\\end{align*}Let $A = 200m^2+140m-121 \\equiv -1 \\pmod{20}$. \tThen $42A+441 > 5080m-8241$ for all $m$ and hence \t\\[ A^2 < \\underbrace{A^2+5080m-8241}_{=1600a_3a_5} < (A+21)^2. \\]But the inner term is the square of a multiple of $20$ \tso it must equal $(A+1)^2$. \tThus, we have \t\\[ 2(\\underbrace{200m^2+140m-121}_{=A})+1 = 5080m-8241 \\implies m \\in \\{2,10\\} \\]as desired. $\\blacksquare$\n\nRemark:  \tIn general, if $f(x) \\in {\\mathbb Z}[x]$ has even degree \tand the leading coefficient is a square, \tthen $f(x)$ should be a square finitely often \t(unless $f$ is itself the square of a polynomial). \tThe proof proceeds along the same lines, \tby bounding $f$ between two squares. \tSee China TST 2001 for example \twhich asked students to determine all $x$ for which \t\\[ f(x) = x^6 + 15x^5 + 85x^4 + 225x^3 + 274x^2 + 120x + 1 \\]was equal to a perfect square."
+        },
+        {
+            "author": {
+                "name": "biomathematics",
+                "id": 185850
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2020, 9:06 AM",
+                "year": 2020,
+                "month": 4,
+                "day": 19,
+                "hour": 9,
+                "minute": 6,
+                "formatted": "19.04.2020 09:06"
+            },
+            "text": "\n\na1267ab wrote:\nFor $m=2$, we have $a_n=b_n^2$ where\n\\begin{align*}\nb_1 &=b_2=1, \\\\\nb_n &= b_{n-1}+b_{n-2}\n\\end{align*}(the Fibonacci numbers) and for $m=10$, we have $a_n=b_n^2$ where\n\\begin{align*}\nb_1 &=-1, \\quad b_2=1, \\\\\nb_n &=3b_{n-1}+b_{n-2}.\n\\end{align*}An easy way to prove this is to verify that both sides satisfy linear recurrences with the same characteristic polynomial and then check that the first three terms agree. Details[hide]The characteristic polynomial of $\\{a_n\\}$ is $(x+1)(x^2-(m+1)x+1)$, so $a_n=c_1r_1^n+c_2r_2^n+c_3(-1)^n$ where $r_1+r_2=m+1,\\, r_1r_2=1$. Meanwhile, the sequence $\\{b_n\\}$ with characteristic polynomial $x^2-tx-1$ takes the form $b_n=c_4s_1^n+c_5s_2^n$ with $s_1+s_2=t, \\, s_1s_2=-1$. Then $b_n^2=c_4^2s_1^{2n}+c_5^2s_2^{2n}+2c_4c_5(-1)^n$. It turns out that $\\{r_1, r_2\\}=\\{s_1^2, s_2^2\\}$ in these cases (this is equivalent to $m=t^2+1$) so if $a_n$ and $b_n^2$ agree for three consecutive terms, they always agree. After observing that $(b_1, b_2, b_3)=(1, 1, 2)$ in the first case and $(b_1, b_2, b_3)=(-1, 1, 2)$ in the second case, we are done.[/hide]\n\n\nJust for a quicker finish, note that for $m=2$,\n\n$$2(b_{n-1}^2+b_{n-2}^2)-b_{n-3}^2 = (b_{n-1}+b_{n-2})^2+(b_{n-1}-b_{n-2})^2-b_{n-3}^2 = b_n^2+b_{n-3}^2-b_{n-3}^2=b_n^2$$\nand for $m=10$,\n\n$$10(b_{n-1}^2+b_{n-2}^2)-b_{n-3}^2 = (3b_{n-1}+b_{n-2})^2+(b_{n-1}-3b_{n-2})^2-b_{n-3}^2 = b_n^2+b_{n-3}^2-b_{n-3}^2=b_n^2$$"
+        },
+        {
+            "author": {
+                "name": "MathsLion",
+                "id": 408889
+            },
+            "post_number": 5,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/c/7/4c3873043d723c51aaefb7f0c8dd8a998cb1aa.png",
+                    "name": "EGMO_P6_2020.PNG"
+                }
+            ],
+            "date": {
+                "str": "Apr 19, 2020, 11:28 AM",
+                "year": 2020,
+                "month": 4,
+                "day": 19,
+                "hour": 11,
+                "minute": 28,
+                "formatted": "19.04.2020 11:28"
+            },
+            "text": "I have a different solution"
+        },
+        {
+            "author": {
+                "name": "Kimchiks926",
+                "id": 526393
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2020, 2:39 PM",
+                "year": 2020,
+                "month": 4,
+                "day": 19,
+                "hour": 14,
+                "minute": 39,
+                "formatted": "19.04.2020 14:39"
+            },
+            "text": "Note that $a_4=5m-1$, $a_5=5m^2+3m-1$, $a_6=5m^3+8m^2-2m-4$ and they all must be a perfect squares, therefore $4a_{4}a_{6}=4(5m-1)(5m^3+8m^2-2m-4)=100m^4+140m^3-72m^2-72m+16$ also must be a perfect square. Note that:\n$(10m^2+ 7m - 7)^2< 4a_{4}a_{6}<(10m^2+7m - 4)^2$ for all positive integers $m$\nWe conclude that $4a_{4}a_{6}=(10m^2+7m-6)^2$ or $(10m^2+7m-5 )^2$. In the second case we does not have any integer solutions, but in the first case we obtain solutions $m=2$, $m=10$.\nIf $m=2$, then we can easily prove that by induction that $a_{n}=F_{n}^2$, where $F_n$ is Fibonacci number.\nIf $m=10$, then we can easily prove by induction that $a_{n+2}=(\\sqrt a_{n} + 3\\sqrt a_{n+1})^2$"
+        },
+        {
+            "author": {
+                "name": "Orestis_Lignos",
+                "id": 417508
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Apr 20, 2020, 1:05 PM",
+                "year": 2020,
+                "month": 4,
+                "day": 20,
+                "hour": 13,
+                "minute": 5,
+                "formatted": "20.04.2020 13:05"
+            },
+            "text": "\n\nv_Enhance wrote:\nRemark:  \tIn general, if $f(x) \\in {\\mathbb Z}[x]$ has even degree \tand the leading coefficient is a square, \tthen $f(x)$ should be a square finitely often \t(unless $f$ is itself the square of a polynomial). \tThe proof proceeds along the same lines, \tby bounding $f$ between two squares. \tSee China TST 2001 for example \twhich asked students to determine all $x$ for which \t\\[ f(x) = x^6 + 15x^5 + 85x^4 + 225x^3 + 274x^2 + 120x + 1 \\]was equal to a perfect square.\n\n\nI cannot see it at the China TST 2001 collection  "
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Apr 20, 2020, 1:59 PM",
+                "year": 2020,
+                "month": 4,
+                "day": 20,
+                "hour": 13,
+                "minute": 59,
+                "formatted": "20.04.2020 13:59"
+            },
+            "text": "I'm not sure it's posted on AoPS."
+        },
+        {
+            "author": {
+                "name": "Orestis_Lignos",
+                "id": 417508
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Apr 20, 2020, 2:02 PM",
+                "year": 2020,
+                "month": 4,
+                "day": 20,
+                "hour": 14,
+                "minute": 2,
+                "formatted": "20.04.2020 14:02"
+            },
+            "text": "Could you then tell me where I can find this problem?\n\nThanks.  "
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Apr 20, 2020, 2:07 PM",
+                "year": 2020,
+                "month": 4,
+                "day": 20,
+                "hour": 14,
+                "minute": 7,
+                "formatted": "20.04.2020 14:07"
+            },
+            "text": "Well, the thing I wrote is the problem statement  I heard about this problem second-hand in high school about eight years ago, so I don't have a source."
+        },
+        {
+            "author": {
+                "name": "square_root_of_3",
+                "id": 331888
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Apr 21, 2020, 12:21 AM",
+                "year": 2020,
+                "month": 4,
+                "day": 21,
+                "hour": 0,
+                "minute": 21,
+                "formatted": "21.04.2020 00:21"
+            },
+            "text": "Suppose a prime number $p>3$ divides $m-1$. Taking the reccurence modulo $p$, we get $$a_n=a_{n-1}+a_{n-2}-a_{n-3}.$$We can solve this difference equation in any standard way, and we obtain $a_{2n+1}=3n+1$ (well technically the equality is mod $p$, but it still works). Now, there exists a positive integer $n$ such that $3n+1$ is not a quadratic residue mod $p$, which is a contradiction. Therefore, $m-1$ is only divisible by $2$ and $3$.\n\nSuppose $m-1$ is divisible by $4$. Consider the equation modulo $4$. We get $a_4=4+1-1=0$, $a_5=4+4-1=3$, but $3$ is not a square modulo $4$, therefore $m-1$ is not divisible by $4$.\nLet $m=2^a3^b+1$ for $a, b \\geqslant 0$, $a<2$. Then $a_4=5(2^a3^b+1)-1=5\\cdot2^a3^b+4$. If $a=1$, then $a_4=2$ modulo $4$, so $a=0$. $$5\\cdot3^b+4=x^2 \\iff 5\\cdot3^b=(x-2)(x+2),$$and since $x-2$ and $x+2$ are coprime, we have either $x-2=3^b$, $x+2=5$ $\\implies b=0$, or $x-2=5$, $x+2=3^b$ $\\implies b=2$.\n\nNow to prove that $m=2$ and $m=10$ are solutions, we guess (from initial terms) the  two-term difference equation which the square roots of the original sequence satisfy. Let $a_n=b_n^2$. We can then prove by induction that if $m=2$, then $b_n=b_{n-1}+b_{n-2}$, and if $m=10$, then $b_n=3b_{n-1}+b_{n-2}$. Therefore, the solution set is $\\{2,10\\}$."
+        },
+        {
+            "author": {
+                "name": "parmenides51",
+                "id": 167643
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Apr 21, 2020, 1:02 AM",
+                "year": 2020,
+                "month": 4,
+                "day": 21,
+                "hour": 1,
+                "minute": 2,
+                "formatted": "21.04.2020 01:02"
+            },
+            "text": "\n\nOrestis_Lignos wrote:\n\n\nv_Enhance wrote:\nRemark:  \tIn general, if $f(x) \\in {\\mathbb Z}[x]$ has even degree \tand the leading coefficient is a square, \tthen $f(x)$ should be a square finitely often \t(unless $f$ is itself the square of a polynomial). \tThe proof proceeds along the same lines, \tby bounding $f$ between two squares. \tSee China TST 2001 for example \twhich asked students to determine all $x$ for which \t\\[ f(x) = x^6 + 15x^5 + 85x^4 + 225x^3 + 274x^2 + 120x + 1 \\]was equal to a perfect square.\n\n\nI cannot see it at the China TST 2001 collection  \n\n\nv_Enhance wrote:\nI'm not sure it's posted on AoPS.\n\n\nOrestis_Lignos wrote:\nCould you then tell me where I can find this problem?\n\nThanks.  \n\n\nv_Enhance wrote:\nWell, the thing I wrote is the problem statement  I heard about this problem second-hand in high school about eight years ago, so I don't have a source.\n\nhere it is , indeed in China TST 2001, in (A) as problem 3\nnot all of China TST 2001 are posted in aops, here  they are in Chinese"
+        },
+        {
+            "author": {
+                "name": "Th3Numb3rThr33",
+                "id": 224551
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Apr 21, 2020, 1:48 AM",
+                "year": 2020,
+                "month": 4,
+                "day": 21,
+                "hour": 1,
+                "minute": 48,
+                "formatted": "21.04.2020 01:48"
+            },
+            "text": "Finally, (again) posting for storage; solved with TheUltimate123.\n\nThe answer is $m=2$ and $m=10$. Both solutions can be verified as follows.\n\nFor $m=2$, note the sequence $a_n = b_n^2$, where $b_1 = b_2 = 1$ and $b_n = b_{n-1} + b_{n-2}$ for $n \\geq 3$.\nFor $m=10$, note the sequence $a_n = c_n^2$, where $c_1 = -1$, $c_2 = 1$, and $c_n = 3c_{n-1} + c_{n-2}$ for $n \\geq 3$.\n\nWe now show uniqueness. First, calculate $(a_4, a_6) = (5m-1, 5m^3 + 8m^2 - 2m - 4)$. We then proceed to the following claim.\n\nClaim. The product $4a_4a_6$ is a square only if $m \\leq 10$.\n\nProof. Compute the product\n\\[4a_4a_6 = 100m^4 + 140m^3 - 72m^2 - 72m + 16.\\]Now note that\n\\[(10m^2 + 7m - 7)^2 < 100m^4 + 140m^3 - 72m^2 - 72m + 16 < (10m^2 + 7m - 6)^2\\]for all $m > 10$, so the middle quantity cannot be a square as desired. $\\square$\n\nFinally, verify that $5m-1$ is not a square for any $m < 10$ and $m \\neq 2, 10$. Thus, the only solutions are $2$ and $10$, as desired."
+        },
+        {
+            "author": {
+                "name": "Idio-logy",
+                "id": 433534
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Apr 22, 2020, 7:36 AM",
+                "year": 2020,
+                "month": 4,
+                "day": 22,
+                "hour": 7,
+                "minute": 36,
+                "formatted": "22.04.2020 07:36"
+            },
+            "text": "Here's a non-computational solution[hide]The only answers are 2 and 10.\n\nFirst suppose $m\\neq 2$. Take the recurrence modulo $(m-1)$, then we find that the sequence goes $$1, 1, 4, 4, 7, 7, 10, 10, \\dots$$i.e. all positive integers that are 1 mod 3. If there exists odd prime $p\\mid (m-1)$ such that $p\\neq 3$, then the sequence covers all residues modulo $p$ and surely can't be all squares mod $p$. For the same reason, we can't have $4\\mid (m-1)$. So we're left with $m=3^n+1$ or $2\\cdot 3^n+1$ for $n\\ge 0$.\n\nBy the recursion, $a_4 = 5m-1$ is a square $k^2$. If $m=2\\cdot 3^n+1$ then $10\\cdot 3^n = (k+2)(k-2)$, and because $\\gcd(k+2,k-2) \\mid 4$, there are no solutions to this equation. If $m=3^n+1$ then $5\\cdot 3^n = (k+2)(k-2)$, and we discover one more possible solution $m=3^2+1=10$.\n\nTo finish we will prove that $m=2,10$ both work. If $m=2$ one can prove by induction that $a_n=F_n^2$, where $F_1=F_2=1$ and $F_{n+2}=F_{n+1}+F_n$. Indeed,\n\\begin{align*}\nF_{n+3}^2 \n&= (F_{n+2}+F_{n+1})^2\\\\\n&= F_{n+2}^2+F_{n+1}^2 + 2F_{n+2}F_{n+1}\\\\\n&= 2(F_{n+2}^2+F_{n+1}^2) - (F_{n+2}-F_{n+1})F_n\\\\\n&= 2(F_{n+2}^2+F_{n+1}^2) - F_n^2.\n\\end{align*}If $m=10$, similarly we have $a_n=G_n^2$, where $G_1=G_2=1$ and $G_{n+2}=3G_{n+1}+G_n$:\n\\begin{align*}\nG_{n+3}^2 \n&= (3G_{n+2}+G_{n+1})^2\\\\\n&= 9G_{n+2}^2+G_{n+1}^2 + 6G_{n+2}G_{n+1}\\\\\n&= 10(G_{n+2}^2+G_{n+1}^2) - (G_{n+2}-3G_{n+1})G_n\\\\\n&= 10(G_{n+2}^2+G_{n+1}^2) - G_n^2.\n\\end{align*}[/hide]"
+        },
+        {
+            "author": {
+                "name": "Sohil_Doshi",
+                "id": 469091
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2020, 11:02 AM",
+                "year": 2020,
+                "month": 5,
+                "day": 2,
+                "hour": 11,
+                "minute": 2,
+                "formatted": "02.05.2020 11:02"
+            },
+            "text": "I claim that the only values of $m$ are $2$ and $10$.\n\nWe will prove that these values work\n\nFor $m = 10$, we can start by listing a few values of $a_n$\n\n$a_1 = a_2 = 1$\n$a_3 = 4$\n$a_4 = 49$\n$a_5 = 529$\n$a_6 = 5776$\n\nObserve that if $\\sqrt{a_n} = p_n$ and $p_1 = -1$ and $p_2 = 1$ then $p_n = 3p_{n-1} + p_{n-2}$ for all $n$ $\\geq 3$\n\nSimilarly for $m = 2$, observe that if $\\sqrt{a_n} = q_n$ and $q_1 = 1$ and $q_2 = 1$ then $q_n = q_{n-1} + q_{n-2}$ for all $n$ $\\geq 3$\n\nNow we prove that no other values of $n$ work\n\nObserve that $$(a_3)(a_4)(a_6) = 100m^4 + 140m^3 - 72m^2 - 72m + 4$$\nAlso observe that $$(10m^2 + 7m - 7)^2 < (a_3)(a_4)(a_6) < (10m^2 + 7m - 6)^2$$for all $m > 10$.\n\nNow we know that $m$ has to be less than or equal to $10$ and we can do a manual check to see that only the values $m = 2, 10$ work."
+        },
+        {
+            "author": {
+                "name": "Pathological",
+                "id": 426228
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Jun 15, 2020, 3:25 AM",
+                "year": 2020,
+                "month": 6,
+                "day": 15,
+                "hour": 3,
+                "minute": 25,
+                "formatted": "15.06.2020 03:25"
+            },
+            "text": "I think this works?\n\nSolution[hide]Suppose $m$ is an integer satisfying the desired condition. It's evident that $m < 2$ cannot work, so suppose from now on that $m \\ge 2.$\n\nWrite $t = \\frac{ \\sqrt{m-1} + \\sqrt{m+3} }{2}$ and $\\alpha = t^2 = m+1 + \\sqrt{(m+1)^2 - 4}.$ The roots of the characteristic polynomial of the recurrence in question are $-1, \\alpha, $ and $\\frac{1}{\\alpha}$ and so we can find real numbers $r_1, r_2, r_3$ such that $a_n = r_1 (-1)^n + r_2 \\alpha^n + r_3 \\alpha^{-n}$ for all positive integers $n.$ Because $m > 10$ we can easily see that $r_2$ is nonzero.\n\nFor all $n \\in \\mathbb{N}$, write $b_n = \\sqrt{a_n}.$\n\nObserve that for $\\varepsilon = \\frac{1}{100 \\cdot m^{10}}$, there exists some positive integer $C \\in \\mathbb{N}$ so that for all $n > C$, $|b_n - t^n \\sqrt{r_2}| < \\varepsilon.$\n\nObserve that $t^n \\sqrt{r_2} = \\sqrt{m-1} \\cdot t^{n-1} \\sqrt{r_2} + t^{n-2} \\sqrt{r_2}$ for all $n \\ge C$, and so we have that for all $n \\ge C$, $b_n$ is the closest integer to $\\sqrt{m-1} \\cdot b_{n-1} + b_{n-2}.$\n\nFurthermore, from our definition of $\\varepsilon$, we know that $b_n$ is within $\\frac1{10 m^5}$ of $\\sqrt{m-1} \\cdot b_{n-1} + b_{n-2}$.\n\nObserve that for all $i > C + 100$, $b_{i+3}$ is the nearest integer to $\\sqrt{m-1} \\cdot b_{i+2} + b_{i+1}$, which is within $\\frac14$ of $\\sqrt{m-1} (\\sqrt{m-1} \\cdot b_{i+1} + b_i) + b_{i+1} = (m-1) b_{i+1} + \\sqrt{m-1} \\cdot b_i + b_{i+1}$, which in turn is within $\\frac14$ of $(m-1) b_{i+1} + b_{i+1} - b_{i-1} + b_{i+1} = (m+1) b_{i+1} - b_{i-1}.$\n\nIn other words, $b_{i+3} = (m+1) b_{i+1} - b_{i-1}$ for all sufficiently large $i.$ This means that we can find two real numbers $u_1$ and $u_2$ such that $b_{2k} = u_1 \\alpha^{2k} + u_2 \\alpha^{-2k}$ for all sufficiently large positive integers $k.$ This means that $a_{2k} = u_1^2 t^{2k} + u_2^2 t^{-2k} + 2u_1u_2$ for all sufficiently large positive integers $k.$\n\nHowever, the only way that this can hold is if we have $r_1 = 2u_1u_2, r_2 = u_1^2$ and $r_3 = u_2^2.$\n\nFrom this, we conclude that:\n\n$$u_1 \\alpha + u_2 \\alpha^{-1} = \\pm 1,$$\n$$u_1 \\alpha^3 + u_2 \\alpha^{-3} = \\pm 2,$$\nand\n\n$$u_1 \\alpha^5 + u_2 \\alpha^{-5} = \\pm \\sqrt{a_5} = \\pm \\sqrt{5m^2 + 3m - 1}.$$\nIn view of $u_1 \\alpha^5 + u_2 \\alpha^{-5} = (m+1) (u_1 \\alpha^3 + u_2 \\alpha^{-3}) - (u_1 \\alpha + u_2 \\alpha^{-1}),$ we find:\n\n$$\\sqrt{5m^2 + 3m-1} \\in \\{2m-1, 2m+1, -2m-1, -2m+1\\}.$$\nThis easily yields $m \\in \\{2, 10\\}$, and we can easily show that $m = 2$ and $m = 10$ both work as others have done.\n\n$\\square$[/hide]"
+        },
+        {
+            "author": {
+                "name": "MetHodZhang",
+                "id": 567436
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Apr 12, 2021, 2:45 PM",
+                "year": 2021,
+                "month": 4,
+                "day": 12,
+                "hour": 14,
+                "minute": 45,
+                "formatted": "12.04.2021 14:45"
+            },
+            "text": "\n\nIdio-logy wrote:\nHere's a non-computational solution[hide]The only answers are 2 and 10.\n\nFirst suppose $m\\neq 2$. Take the recurrence modulo $(m-1)$, then we find that the sequence goes $$1, 1, 4, 4, 7, 7, 10, 10, \\dots$$i.e. all positive integers that are 1 mod 3. If there exists odd prime $p\\mid (m-1)$ such that $p\\neq 3$, then the sequence covers all residues modulo $p$ and surely can't be all squares mod $p$. For the same reason, we can't have $4\\mid (m-1)$. So we're left with $m=3^n+1$ or $2\\cdot 3^n+1$ for $n\\ge 0$.\n\nBy the recursion, $a_4 = 5m-1$ is a square $k^2$. If $m=2\\cdot 3^n+1$ then $10\\cdot 3^n = (k+2)(k-2)$, and because $\\gcd(k+2,k-2) \\mid 4$, there are no solutions to this equation. If $m=3^n+1$ then $5\\cdot 3^n = (k+2)(k-2)$, and we discover one more possible solution $m=3^2+1=10$.\n\nTo finish we will prove that $m=2,10$ both work. If $m=2$ one can prove by induction that $a_n=F_n^2$, where $F_1=F_2=1$ and $F_{n+2}=F_{n+1}+F_n$. Indeed,\n\\begin{align*}\nF_{n+3}^2 \n&= (F_{n+2}+F_{n+1})^2\\\\\n&= F_{n+2}^2+F_{n+1}^2 + 2F_{n+2}F_{n+1}\\\\\n&= 2(F_{n+2}^2+F_{n+1}^2) - (F_{n+2}-F_{n+1})F_n\\\\\n&= 2(F_{n+2}^2+F_{n+1}^2) - F_n^2.\n\\end{align*}If $m=10$, similarly we have $a_n=G_n^2$, where $G_1=G_2=1$ and $G_{n+2}=3G_{n+1}+G_n$:\n\\begin{align*}\nG_{n+3}^2 \n&= (3G_{n+2}+G_{n+1})^2\\\\\n&= 9G_{n+2}^2+G_{n+1}^2 + 6G_{n+2}G_{n+1}\\\\\n&= 10(G_{n+2}^2+G_{n+1}^2) - (G_{n+2}-3G_{n+1})G_n\\\\\n&= 10(G_{n+2}^2+G_{n+1}^2) - G_n^2.\n\\end{align*}[/hide]\n\n\nHello, but I think that it's $G_{n+2}=3G_{n+1}-G_n$ "
+        },
+        {
+            "author": {
+                "name": "nguyenvuthanhha",
+                "id": 43536
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Aug 25, 2021, 10:58 AM",
+                "year": 2021,
+                "month": 8,
+                "day": 25,
+                "hour": 10,
+                "minute": 58,
+                "formatted": "25.08.2021 10:58"
+            },
+            "text": "\n\nPathological wrote:\nObserve that $t^n \\sqrt{r_2} = \\sqrt{m-1} \\cdot t^{n-1} \\sqrt{r_2} + t^{n-2} \\sqrt{r_2}$ for all $n \\ge C$,\n\n\nHello, I don't understand this line.\n\nIt is equivalent to: $ t^2 = \\sqrt{m-1} \\cdot t + 1$, which is not correct"
+        },
+        {
+            "author": {
+                "name": "megarnie",
+                "id": 663515
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Dec 31, 2021, 10:20 PM",
+                "year": 2021,
+                "month": 12,
+                "day": 31,
+                "hour": 22,
+                "minute": 20,
+                "formatted": "31.12.2021 22:20"
+            },
+            "text": "We have\n\n$a_1=1$.\n\n$a_2=1$.\n\n$a_3=4$.\n\n$a_4=5m-1$.\n\n$a_5=5m^2+3m-1$.\n\n$a_6=5m^3+8m^2-2m-4$.\n\nConsider the value $b=4\\cdot a_4\\cdot a_6$, which must be a perfect square.\n\nWe have \\[b=4\\cdot (5m-1)(5m^3+8m^2-2m-4)=4\\cdot (25m^4+40m^3-10m^2-20m-5m^3-8m^2+2m+4)=4\\cdot (25m^4+35m^3-18m^2-18m+4)=100m^4+140m^3-72m^2-72m+16.\\]\nNote \\[(10m^2+7m-7)^2=100m^4+140m^3-91m^2-98m+49\\]and \\[(10m^2+7m-6)^2=100m^4+140m^3-71m^2-84m+36.\\]\nSo we either need $b\\le (10m^2+7m-7)^2$ or $b\\ge (10m^2+7m-6)^2$.\n\nCase 1: $b\\le (10m^2+7m-7)^2$.\nThen \\[100m^4+140m^3-72m^2-72m+16\\le 100m^4+140m^3-91m^2-98m+49\\implies -72m^2-72m+16\\le -91m^2-98m+49\\implies 19m^2+26m-33\\le0,\\]which is not true for any positive integer $m$.\n\nCase 2: $b\\ge (10m^2+7m-6)^2$.\nThen \\[100m^4+140m^3-72m^2-72m+16\\ge 100m^4+140m^3-71m^2-84m+36\\implies -72m^2-72m+16\\ge -71m^2-84m+36\\implies m^2-12m+20=(m-10)(m-2)\\le 0\\]\nThis is only true when $2\\le m\\le 10$.\n\n\nNow we will show that $3\\le m\\le 9$ doesn't work.\n\nFor $m=3$, $5m-1=14$, not a perfect square.\n\nFor $m=4$, $5m-1=19$, not a perfect square.\n\nFor $m=5$, $5m-1=24$, not a perfect square.\n\nFor $m=6$, $5m-1=29$, not a perfect square.\n\nFor $m=7$, $5m-1=34$, not a perfect square.\n\nFor $m=8$, $5m-1=39$, not a perfect square.\n\nFor $m=9$, $5m-1=44$, not a perfect square.\n\n\n\nThus, it suffices to show that $\\boxed{m=2}$ and $\\boxed{m=10}$ work.\n\nFirst, we will show for $m=2$. We claim that $a_n=F_n^2$, where $F_n$ is the $n$th Fibonacci number.\nWe will show this by induction. Base cases are $a_1,a_2,a_3,a_4$. Suppose it is true for $a_{n-1}, a_{n-2}, a_{n-3}$. Then we have \\[a_n=2F_{n-1}^2+2F_{n-2}^2-F_{n-3}^2=2F_{n-1}^2+2F_{n-2}^2-(F_{n-1}-F_{n-2})^2=F_{n-1}^2+F_{n-2}^2+2F_{n-1}F_{n-2}=(F_{n-1}+F_{n-2})^2=F_n^2,\\]which completes the induction.\n\nNow we will show for $m=10$.\n\nConsider the first few terms of the sequence, $-1^2, 1^2, 2^2, 7^2, 23^2, 76^2$. We claim $a_n=b_n^2$, where $b_n$ is the sequence with $b_1=-1$, $b_2=1$, and for $n\\ge 3$, $b_n=3b_{n-1}+b_{n-2}$.\nWe will show this by induction (base cases, $a_1,a_2,a_3,a_4,a_5,a_6$). Suppose it's true for $a_{n-1}$, $a_{n-2}$, and for $a_{n-3}$. Then \\[a_n=10b_{n-1}^2+10b_{n-2}^2-b_{n-3}^2=10b_{n-1}^2+10b_{n-2}^2-(b_{n-1}-3b_{n-2})^2=9b_{n-1}^2+b_{n-2}^2+6b_{n-1}b_{n-2}=(3b_{n-1}+b_{n-2})^2=b_n^2,\\]which completes the induction."
+        },
+        {
+            "author": {
+                "name": "CANBANKAN",
+                "id": 426410
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Jan 18, 2022, 7:46 AM",
+                "year": 2022,
+                "month": 1,
+                "day": 18,
+                "hour": 7,
+                "minute": 46,
+                "formatted": "18.01.2022 07:46"
+            },
+            "text": "Sketch of another sol?[hide]The characteristic polynomial is $x^3-mx^2-mx+1=(x+1)(x^2-x+1)-(x+1)(mx)=(x+1)(x^2-(m+1)x+1)$\n\nLet $n=m+1$\n\nIts roots are $-1, \\alpha, \\beta$ where $\\alpha=\\frac{n+\\sqrt{n^2-4}}{2}$ and $\\beta=\\frac{1}{\\alpha}=\\overline{\\alpha}$\n\nWe know that $a_n=c_1(-1)^n+c_2\\alpha^n+c_3\\beta^n$. We wish to find $c_1,c_2,c_3$. Shift the sequence left by 1 (i.e. $a_0=a_1=1, a_2=4$)\n\nWe have\n\n$$1=c_1+c_2+c_3$$\n$$1=-c_1+\\alpha c_2+\\beta c_3$$\n$$4=c_1+\\alpha^2 c_2+\\beta^2 c_3$$\nSolving, we have $c_2=\\frac{5\\alpha-2}{(\\alpha+1)(\\alpha^2-1)}$ and $c_3=\\frac{5\\beta-2}{(\\beta+1)(\\beta^2-1)}, c_1=\\frac{-\\alpha^2+5\\alpha-1}{(\\alpha+1)^2}$\n\nUsing $\\alpha^2=n\\alpha-1$, we have $-\\alpha^2+5\\alpha-1 = (1-n\\alpha)+(5\\alpha-1)=(5-n)\\alpha$, $(\\alpha+1)^2 = (n+2)\\alpha$,\n\nSimplifying everything, we have\n\n$c_2=\\frac{1}{n+2} \\cdot \\frac{5\\alpha-2}{((n-1)\\alpha-1)}, c_3=\\frac{1}{n+2} \\frac{5\\beta-2}{((n-1)\\beta-1)}, c_1=\\frac{5-n}{n+2}$\n\nFor all integers $k$, there exists another integer $t$ such that\n\n$$(n+2)t_k^2 =  \\frac{5\\alpha-2}{((n-1)\\alpha-1)} \\alpha^k + \\frac{5\\beta-2}{((n-1)\\beta-1)} \\beta^k + (5-n)(-1)^k$$\n\nNote $ \\frac{5\\alpha-2}{((n-1)\\alpha-1)} \\alpha^k, \\frac{5\\beta-2}{((n-1)\\beta-1)} \\beta^k$ are conjugates of each other in $\\mathbb{Q}[\\sqrt{n^2-4}]$, with product $\\frac{5\\alpha-2}{((n-1)\\alpha-1)}\\frac{5\\beta-2}{((n-1)\\beta-1)}$. Their product is actually $\\frac{10n-29}{n-2}$, which is a rational.\n\nConsider the number $\\frac{5\\alpha-2}{((n-1)\\alpha-1)} \\alpha^k + \\frac{5\\beta-2}{((n-1)\\beta-1)} \\beta^k + 2\\frac{10n-29}{n-2}(-1)^k=(\\sqrt{\\frac{5\\alpha-2}{((n-1)\\alpha-1)} \\alpha^k} \\pm \\sqrt{\\frac{5\\beta-2}{((n-1)\\beta-1)} \\beta^k})^2$ for an appropriate choice of + or -. We know this guy is rational because $\\frac{5\\alpha-2}{((n-1)\\alpha-1)} \\alpha^k + \\frac{5\\beta-2}{((n-1)\\beta-1)} \\beta^k + (5-n)(-1)^k$ is $n+2$ times a square. Now, if we expand $\\frac{5\\alpha-2}{((n-1)\\alpha-1)} \\alpha^k$ in $\\mathbb{Q}[\\sqrt{n^2-4}]$ as $x+y\\sqrt{n^2-4}$ such that $x^2+y^2(n^2-4)$ and $xy$ are the coefficients of $1, \\sqrt{n^2-4}$ in the expansion of $\\frac{5\\alpha-2}{((n-1)\\alpha-1)} \\alpha^k$ (which are in $\\mathbb{Q}$!!), we can see that $\\frac{5\\beta-2}{((n-1)\\beta-1)} \\beta^k$ must also expand as $(x-y\\sqrt{n^2-4})^2$. The square of sum or difference of $x-y\\sqrt{n^2-4}$ and $x+y\\sqrt{n^2-4}$ is rational, so $x^2$ or $y^2$ is rational, which usually doesn't happen when we have $x^2+(n^2-4)y^2=A, xy=B$.\n\nNow I think some form of bashing implies $n\\in \\{3,11\\}$, but I am too lazy to finish the details.\n\n(Interestingly, in these cases, $(5-n)^2=4\\frac{10n-29}{n-2}$. )[/hide]\nRemark: I also solved the problem with bounding something between two squares, but I realized this is a very interesting way of looking at this problem. I am surprised if bashing small terms is really the intended sol."
+        },
+        {
+            "author": {
+                "name": "starchan",
+                "id": 454455
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "Nov 27, 2022, 7:53 PM",
+                "year": 2022,
+                "month": 11,
+                "day": 27,
+                "hour": 19,
+                "minute": 53,
+                "formatted": "27.11.2022 19:53"
+            },
+            "text": "sketch of a slightly less computationally intensive solution[hide]The idea is extending the sequence in the negative direction! When we solve the recurrence we obtain something like $a_n = a \\alpha^n + b \\beta^n + c(-1)^n$ where $a, b, c \\in \\mathbb{Q}$ and $\\alpha, \\beta$ are roots of the quadratic $x^2-(m+1)x+1$. Notice that this also holds for negative exponents $n$. The idea is to fix a large enough prime $p$ so that $a, b, c, \\alpha, \\beta$ are all valid elements of the extension $\\mathbb{F}_{p^2}$ of $\\mathbb{F}_p$. Now observe that $a_n \\bmod p$ is periodic modulo $p^2$ which yields that $a_{-u} \\equiv a_{kp^2-u} \\pmod p$ for large enough $k$ and then we have that $a_{-u}$ is a quadratic residue modulo all large primes and so these terms are perfect squares as well! Now observe that $a_{0} = 2m-4, a_{-2} = 2m^3-m^2-5m-1$ and so $a_0 \\cdot a_{-2}$ is also a perfect square and then a similar bounding trick works and yields $m \\in \\{2, 10\\}$. Showing that these work is an easy task, which has already been shown above.[/hide]"
+        },
+        {
+            "author": {
+                "name": "asdf334",
+                "id": 417382
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Dec 1, 2023, 6:09 PM",
+                "year": 2023,
+                "month": 12,
+                "day": 1,
+                "hour": 18,
+                "minute": 9,
+                "formatted": "01.12.2023 18:09"
+            },
+            "text": "Welp it looks like I overcomplicated this. Need to try bounding at all times. Here's a sketch:\n\nIf we take $\\pmod {m-1}$ then all values $1,4,7,\\dots$ are QRs, hence for $m\\neq 2$ we should get $m\\equiv 1\\pmod 3$. (After eliminating $m=3$.)\nNow it follows that there exist (by Pigeonhole) exactly two solutions to\n\\[x^2\\equiv r\\pmod {3k}\\]for $m=3k+1$ and $r\\neq 0\\pmod 3$. Some divisibility analysis (CRT) gives $3k\\in \\{3^d,2\\cdot 3^d\\}$. The point now is that by DoS:\n\\[5(3k+1)-1=x^2\\implies 15k=x^2-4=(x-2)(x+2)\\]and in both cases we find $d\\le 2$ as $x\\ge 3^d-2$. Hence only $3,6,9,18$ can be possible values for $3k$, and only $3k=9\\implies m=10$ works. Now induction proves that the answers are $m\\in \\{2,10\\}$."
+        },
+        {
+            "author": {
+                "name": "Leo.Euler",
+                "id": 565875
+            },
+            "post_number": 25,
+            "attachments": [],
+            "date": {
+                "str": "Feb 9, 2024, 1:21 AM",
+                "year": 2024,
+                "month": 2,
+                "day": 9,
+                "hour": 1,
+                "minute": 21,
+                "formatted": "09.02.2024 01:21"
+            },
+            "text": "First, taking mod $m-1$, we obtain the sequence $1, 1, 4, 4, 7, 7, \\dots$. Since all terms of the sequence are perfect squares, this means that \\[ \\frac{m-1}{3^{\\nu_3(m-1)}} \\in \\{1, 2\\}, \\]since $1$ and $2$ are the only moduli under which all residues are QRs. Note that for some integer $a$, \\[ 5m-1 = a^2, \\]or equivalently, \\[ 5(m-1) = (a-2)(a+2). \\]Since $m-1$ is either $3^k$ or $2 \\cdot 3^k$ for some integer $k$, it follows by casework on the ternary representations of $a-2$ and $a+2$ that either $m=2$ or $m=10$. We will show that both $m=2$ and $m=10$ work.\n\nCase 1, $\\color{blue} m=2$: By induction, it can be shown that $a_n=F_n^2$, where $F_n$ is the $n$th Fibonacci number.\n\nCase 2, $\\color{blue} m=10$: By induction, it can be shown that $a_n=T_n^2$, where $T_n$ is the $n$th term of the sequence defined by $T_n=3T_{n-1}+T_{n-2}$ for $n \\ge 4$.\n\nWe conclude."
+        }
+    ]
+}

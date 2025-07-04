@@ -1,0 +1,45 @@
+{
+    "source": "MEMO 2023 T4",
+    "tags": [
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "a_507_bc",
+                "id": 788312
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Aug 25, 2023, 10:45 AM",
+                "year": 2023,
+                "month": 8,
+                "day": 25,
+                "hour": 10,
+                "minute": 45,
+                "formatted": "25.08.2023 10:45"
+            },
+            "text": "Let $c \\geq 4$ be an even integer. In some football league, each team has a home uniform and anaway uniform. Every home uniform is coloured in two different colours, and every away uniformis coloured in one colour. A team\u2019s away uniform cannot be coloured in one of the colours fromthe home uniform. There are at most $c$ distinct colours on all of the uniforms. If two teams havethe same two colours on their home uniforms, then they have different colours on their away uniforms. We say a pair of uniforms is clashing if some colour appears on both of them. Suppose that for every team $X$ in the league, there is no team $Y$ in the league such that the home uniform of $X$ is clashing with both uniforms of $Y$. Determine the maximum possible number of teams in the league."
+        },
+        {
+            "author": {
+                "name": "sn6dh",
+                "id": 601424
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Aug 25, 2023, 2:31 PM",
+                "year": 2023,
+                "month": 8,
+                "day": 25,
+                "hour": 14,
+                "minute": 31,
+                "formatted": "25.08.2023 14:31"
+            },
+            "text": "Claim: The problem is equivalent to the following:\nLet $G$ be a graph with $c$ vertices, what is maximum the number of $\\{u, v, w\\}\\subseteq V(G)$ such that exactly $2$ of $uv, vw, wu$ are in $E(G)$.\n\nProof[hide]Let's construct a graph $G$, where each vertex represent a color, and $\\{u, v\\}\\in E(G)\\iff$ there does not exist a team whose home uniform is colored by $u, v$.\nOne can observe that for any $3$ colors, there is at most one team whose $2$ uniforms are colored in the $3$ colors.\n$\\Rightarrow$ each set of $3$ vertices of $G$ can represent at most one team.\nIf $\\{u, v, w\\}$ represents a team, WLOG suppose that $u$ is on the away uniform.\nSince $v, w$ are on the home uniform, by the definition of $G$, $vw\\notin E(G)$.\n$u, v$ can't be on a home uniform of another team, otherwise that home uniform clash with both uniforms of the current team.\n$\\Rightarrow uv\\in E(G)$.\nSimilarly, $uw\\in E(G)$.\n$\\therefore$ if $\\{u, v, w\\}$ can represents a team, then exactly $2$ of $uv, vw, wu$ are in $E(G)$.\n\nOn the other hand, one can see that if we let each $\\{u, v, w\\}$ where exactly $2$ of $uv, vw, wu$ are in $E(G)$ represent a team, then no teams will violate the rules of this problem.[/hide]\n\nLemma: let $G$ be a graph with $n$ vertices and $m$ edges, the number of $\\{u, v, w\\}$ such that exactly $2$ of $uv, vw, wu$ are in $E(G)$ is at most $\\begin{cases}mn-m-\\frac{2m^2}n\\text{, if }m\\geq\\frac{n^2}4\\\\m(\\frac12n-1)\\text{, if }m\\leq\\frac{n^2}4\\end{cases}$.\nProof[hide]Let $A=$ the number of $(u, \\{v, w\\})$ s.t. $uv, uw\\in E(G)$, $B=$ the number of $(u, \\{v, w\\})$ s.t. $uv, vw, u\\in E(G)$.\nThe answer $=A-B$.\nLet $u, v$ be two adjacent vertices, then the number of triangles (suppose is $f(u, v)$) that contains $u, v$ is the number of common neighbors of $u, v$.\n$\\Rightarrow f(u, v)\\geq(\\deg(u)-1)+(\\deg(v)-1)-(n-2)=\\deg(u)+\\deg(v)-n$.\n$\\Rightarrow B=\\sum_{uv\\in E}f(u, v)\\geq\\sum_{uv\\in E}(\\deg(u)+\\deg(v)-n)=-mn+\\sum_{v\\in V}\\deg(v)^2$ ($\\because v$ will be counted for $\\deg(v)$ times)\n$A=\\sum_{v\\in V}\\binom{\\deg(v)}2=\\frac12\\sum_{v\\in V}(\\deg(v)^2-\\deg(v))$.\n$\\Rightarrow A-B\\leq mn-\\frac12\\sum_{v\\in V}(\\deg(v)^2+\\deg(v))\\leq mn-m-\\frac12\\sum_{v\\in V}\\deg(v)^2\\overset{\\text{Cauchy inequality}}\\leq mn-m-\\frac1{2n}(2m)^2=mn-m-\\frac{2m^2}n$.\nAlso, $A-B\\leq A-\\frac B2\\leq\\frac12mn-\\frac12\\sum_{v\\in V}\\deg(v)=m(\\frac12n-1)$.\nSince, $m(\\frac12n-1)\\geq mn-m-\\frac{2m^2}n\\iff\\frac12mn\\leq\\frac{2m^2}n\\iff m\\geq\\frac{n^2}4$, this proves the lemma.[/hide]\n\nIn the lemma, the bound is maximized when $|m-\\frac{n-1}{\\frac4n}|=|m-\\frac{n^2}4+\\frac n4|$ is minimized or $m(\\frac12n-1)$ is maximized.\n$\\therefore$ the bound is maximized when $m=\\lfloor\\frac{n^2}4\\rfloor=\\lfloor\\frac n2\\rfloor\\lceil\\frac n2\\rceil$, which can be reached by $G=K_{\\lfloor\\frac n2\\rfloor, \\lceil\\frac n2\\rceil}$ (or by numbering the $c$ colors from $1$ to $c$, and each team choose two odd (or even) colors to put on its home uniforms and one even (or odd) color to put on its away uniform).\n$\\therefore$ the answer is $c\\lfloor\\frac{c^2}4\\rfloor$."
+        }
+    ]
+}

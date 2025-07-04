@@ -1,0 +1,139 @@
+{
+    "source": "K\u00fcrsch\u00e1k 2017 Problem 3",
+    "tags": [
+        "latin square",
+        "sudoku",
+        "combinatorics",
+        "table",
+        "permutation"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "jatekos101",
+                "id": 259914
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Oct 7, 2017, 12:27 AM",
+                "year": 2017,
+                "month": 10,
+                "day": 7,
+                "hour": 0,
+                "minute": 27,
+                "formatted": "07.10.2017 00:27"
+            },
+            "text": "An $n$ by $n$ table has an integer in each cell, such that no two cells within a row share the same number. Prove that it is possible to permute the elements within each row to obtain a table that has $n$ distinct numbers in each column."
+        },
+        {
+            "author": {
+                "name": "ThE-dArK-lOrD",
+                "id": 243405
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Oct 7, 2017, 11:18 PM",
+                "year": 2017,
+                "month": 10,
+                "day": 7,
+                "hour": 23,
+                "minute": 18,
+                "formatted": "07.10.2017 23:18"
+            },
+            "text": "Hmm, I'm sure I've seen this problem before but I remember I can't solve it  at that time "
+        },
+        {
+            "author": {
+                "name": "CZRorz",
+                "id": 374673
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Oct 9, 2017, 4:21 PM",
+                "year": 2017,
+                "month": 10,
+                "day": 9,
+                "hour": 16,
+                "minute": 21,
+                "formatted": "09.10.2017 16:21"
+            },
+            "text": "see Dinitz's Theorem"
+        },
+        {
+            "author": {
+                "name": "Mr.Techworm",
+                "id": 337928
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Oct 9, 2017, 7:06 PM",
+                "year": 2017,
+                "month": 10,
+                "day": 9,
+                "hour": 19,
+                "minute": 6,
+                "formatted": "09.10.2017 19:06"
+            },
+            "text": "Where can I find it ?"
+        },
+        {
+            "author": {
+                "name": "me9hanics",
+                "id": 362975
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Oct 9, 2017, 11:49 PM",
+                "year": 2017,
+                "month": 10,
+                "day": 9,
+                "hour": 23,
+                "minute": 49,
+                "formatted": "09.10.2017 23:49"
+            },
+            "text": "I solved it in the exam, it took about 2 hours fully. No, I never heard of this problem before. I first noticed that basically it should be somehow traced back to Hall's Marriage Theorem (which I worked with for half a month after a math camp and managed to find a fully own proof, I randomly noticed that a statement like this should be true if another exercise was true so I looked it up and found this theorem), the question was how to manage to pair up the two problems. The solution was roughly this: we try to go row by row and try to permute the numbers in a proper way, we'll show that for each row it is possible, no matter how we arranged the numbers above. Permute the first row's numbers in a random way. Going from up to down in the rows, assume the $k$-th row can't be properly filled, we have a look at it. Draw a a bipartite graph such that one part is the numbers in the $k$-th row and the other part is the cells in the $k$-th row. We connect the numbers with the cells for which they can be placed in (which depends on the $k-1$ rows above, if for example one of the rows contained a number in the $t$-th column above, then we can't place that in the cell in the $t$-th column and $k$-th row). Now, we know Hall's Marriage Theorem so we assume that there are some $m$ amount of numbers that are only connected to $l$ amount of cells and that $m>l$. We note and proof the following statements:\n\n-a number is connected to at least $n-(k-1)$ cells\n-a cell is connected to at least $n-(k-1)$ numbers\n-if a cell is connected to more than $n-(k-1)$ numbers then it is connected to a number which didn't appear in all the rows above (it's possible that it appeared in some, but not all)\n\nWith these, to show that our statement that $m>l$ is false, we do the following moves:\n\n-Search for cells that have more than $n-(k-1)$ edges. By the statement that it is connected to at least one number that didn't appear in all the rows above, we're basically saying that it is connected to a number that also has more than $n-(k-1)$ edges. Delete that connection.\nIf the cell still has more than $n-(k-1)$ edges then it's still connected to a number that has more than $n-(k-1)$ edges, delete that too.\nKeep doing till we get that the cell has exactly $n-(k-1)$ connections.\n\nOne thing to notice, we know that each cell is connected to at least $n-(k-1)$ numbers so after this algorithm, we will have exactly $n-(k-1)$ edges for all cells.\n\nOther thing to notice, when we take away an edge, we won't make any number have less than $n-(k-1)$ edges. That is because we always take away 1 edge from a number that has more than $n-(k-1)$ edges.\n\nThe last thing to mention is that because at the start we had at least $n-(k-1)$ edges at all numbers, we'll still have atleast $n-(k-1)$ edges at all numbers.\n\nNow, counting all the edges, (denote it $S$), we first get that $S=l*(n-(k-1))$, and second off that $S\\geq m*(n-(k-1))$, from which $l*(n-(k-1))\\geq m*(n-(k-1))$, and from this we get that $l\\geq m$, which is contradiction.\n\n(If you look closely, we can leave the Reductio ab absurdum and just directly prove the same way that for any $m$ amount of numbers, there are at least $m$ amount of cells.)\n\nBut because of this, we can use Hall's Marriage Theorem to make sure we'll get a proper solution for the $k$-th row. Keep going till you get to the last row then you're done.\n\n(Look up the theorem on YT, although my proof is just simple contradiction with an easy algorithm. I also wrote my proof on the theorem on he exam paper for like 30 minutes.)\n\nI also had other ideas on proving it with tracing it back to a special Latin square, but it had quite a few holes in it (with unproven known theorems, that I knew were true but didn't know the proof to it, and I think there was a not totally true statement I wrote too). I don't think I'll get much on that, but that's a shame because I spent a good time on the second solution too instead of solving the 2nd problem. I also messed up in the first problem, I misunderstood the question, I still got that the centroid will be the solution but instead of $p(Z)=1/4$ I got $p(Z)=1$.. If I didn't mess that up then I'd prob. race for 1st or 2nd place, nevermind now"
+        },
+        {
+            "author": {
+                "name": "ThE-dArK-lOrD",
+                "id": 243405
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Mar 28, 2018, 8:50 PM",
+                "year": 2018,
+                "month": 3,
+                "day": 28,
+                "hour": 20,
+                "minute": 50,
+                "formatted": "28.03.2018 20:50"
+            },
+            "text": "Unfortunately, a significant detail in the above solution is wrong, i.e. the statement:\n\nmisinnyo wrote:\n-if a cell is connected to more than $n-(k-1)$ numbers then it is connected to a number which didn't appear in all the rows above (it's possible that it appeared in some, but not all)\n\nis not true, and this failed the whole argument after that. At least for me, it seem to can't be fixed.\n\nFor the proof of Dinitz conjecture, which was first proved by Fred Galvin in 1994, I suggest reading this paper which clearly explain it."
+        },
+        {
+            "author": {
+                "name": "CBMaster",
+                "id": 1112123
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 10:20 AM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 10,
+                "minute": 20,
+                "formatted": "17.07.2024 10:20"
+            },
+            "text": "Official Solution (In Hungarian)"
+        }
+    ]
+}

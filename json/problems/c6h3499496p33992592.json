@@ -1,0 +1,225 @@
+{
+    "source": "RMM 2025 P3",
+    "tags": [
+        "algebra"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "a_507_bc",
+                "id": 788312
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Feb 13, 2025, 12:29 AM",
+                "year": 2025,
+                "month": 2,
+                "day": 13,
+                "hour": 0,
+                "minute": 29,
+                "formatted": "13.02.2025 00:29"
+            },
+            "text": "Fix an integer $n \\geq 3$. Determine the smallest positive integer $k$ satisfying the following condition:\n\nFor any tree $T$ with vertices $v_1, v_2, \\dots, v_n$ and any pairwise distinct complex numbers $z_1, z_2, \\dots, z_n$, there is a polynomial $P(X, Y)$ with complex coefficients of total degree at most $k$ such that for all $i \\neq j$ satisfying $1 \\leq i, j \\leq n$, we have $P(z_i, z_j) = 0$ if and only if there is an edge in $T$ joining $v_i$ to $v_j$.\n\nNote, for example, that the total degree of the polynomial\n$$\n9X^3Y^4 + XY^5 + X^6 - 2\n$$is 7 because $7 = 3 + 4$.\n\nProposed by Andrei Chiri\u021b\u0103, Romania"
+        },
+        {
+            "author": {
+                "name": "DottedCaculator",
+                "id": 350053
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Feb 13, 2025, 12:44 AM",
+                "year": 2025,
+                "month": 2,
+                "day": 13,
+                "hour": 0,
+                "minute": 44,
+                "formatted": "13.02.2025 00:44"
+            },
+            "text": "Let the edges of the tree be $(v_{i_1},v_{j_1})$, $(v_{i_2},v_{j_2})$, $\\ldots$, $(v_{i_{n-1}},v_{j_{n-1}})$.\n\nWe claim $k=n-1$.\n\nIf $\\omega$ is a positive $n$th root of unity, then let $z_m=\\omega^{m-1}$, and let the tree have edges $(v_m,v_{m+1})$ for $1\\leq m\\leq n-1$. Then, $P(x,\\omega x)=0$ for $x=1$, $\\omega$, $\\ldots$, $\\omega^{n-2}$, but $P(\\omega^{n-1},\\omega^n)=P(z_n,z_1)\\neq0$. Therefore, $P(x,\\omega x)$ has at least $n-1$ roots, so it has degree at least $n-1$ as a polynomial in $x$ as it is nonconstant. This implies $\\deg P\\geq n-1$, so $k\\geq n-1$.\n\nNow, we show $k=n-1$ is achievable. For each edge $(v_{i_a},v_{j_a})$, there are two corresponding solutions $P(z_{i_a},z_{j_a})=0$ and $P(z_{j_a},z_{i_a})=0$. For $1\\leq m\\leq2n-2$, let all of these solutions be $(z_{c_m},z_{d_m})=Z_m$. Let $S$ be the set of all matchings of all the elements of $\\{Z_1,\\ldots,Z_{2n-2}\\}$. Let $C_A$ for $A\\in S$ be constants that we will choose later. We claim\n$$P(x,y)=\\sum_{A\\in S}C_A\\prod_{\\{(z_a,z_b),(z_c,z_d)\\}\\in A}(x(z_b-z_d)-y(z_a-z_c)+z_az_d-z_bz_c)$$works.\n\nIf $T$ has an edge $v_i$ to $v_j$, then for all $A\\in S$, some element of $A$ contains $(z_i,z_j)$, making the product zero. Then, $P(z_i,z_j)=0$.\n\nWe claim if there is no edge from $v_i$ to $v_j$, then not all terms of $P(z_i,z_j)$ are zero.\n\nLet pairs denote the pairs $Z_m=(z_{c_m},z_{d_m})$.\n\nSuppose for all $A\\in S$, we have $$\\prod_{\\{(z_a,z_b),(z_c,z_d)\\}\\in A}(z_i(z_b-z_d)-z_j(z_a-z_c)+z_az_d-z_bz_c)=0.$$Then, for some $\\{(z_a,z_b),(z_c,z_d)\\}\\in A$, the expression is $0$. This is equivalent to $$(z_i-z_a)(z_j-z_d)=(z_i-z_c)(z_j-z_b),$$so $f_{ij}(a,b)=(z_i-z_a,z_j-z_b)$ and $f_{ij}(c,d)=(z_i-z_c,z_j-z_d)$ are proportional, meaning there exists $C$ such that $C(z_i-z_a)=z_i-z_c$ and $C(z_j-z_b)=z_j-z_d$ as none of the tuples are $(0,0)$. In particular, this forms an equivalence relation. Therefore, if this is true for all $A\\in S$, then every matching must have some two equivalent pairs together. Since $f_{ij}(a,b_1)\\equiv f_{ij}(a,b_2)$ if and only if $b_1=b_2$, each class has at most $n$ pairs. If a class has $n$ pairs, then it must include tuples $f_{ij}(I,j')$ and $f_{ij}(i',j)$ for some $i'$ and $j'$. However, this means $(0,z_j-z_{j'})$ and $(z_i-z_{i'},0)$ are proportional, impossible as $j'\\neq j$ and $i'\\neq i$. Therefore, each class has at most $n-1$ pairs. Now, let the $2n-2$ pairs be listed $t_1$, $t_2$, $\\ldots$, $t_{2n-2}$ such that all equivalent pairs are consecutive. Then, $(t_1,t_n)$, $(t_2,t_{n+1})$, $\\ldots$, $(t_{n-1},t_{2n-2})$ forms a matching with no equivalent pairs, contradiction.\n\nTherefore, at least one term in $P(z_i,z_j)$ is nonzero if there is no edge $v_i$ to $v_j$ in $T$.\n\nNow, pick all $C_A$ independently and uniformly at random from $[0,1]$. The probability $P(z_i,z_j)=0$ if $(v_i,v_j)$ is not an edge is zero as at least one term is nonzero. Adding over all $1\\leq i\\neq j\\leq n$ gives probability $0$ that any such $P(z_i,z_j0=0$. Therefore, there exists a choice of $C_A$ such that $P(z_I,z_j)=0$ if and only if $(v_i,v_j)$ is an edge.\n\nAs $|A|=n-1$ and every term in the product is linear, $P$ is the sum of degree $n-1$ terms, so $\\deg P=n-1$, which means $k\\leq n-1$.\n\nTherefore, $\\boxed{k=n-1}$."
+        },
+        {
+            "author": {
+                "name": "oVlad",
+                "id": 738252
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Feb 13, 2025, 1:02 AM",
+                "year": 2025,
+                "month": 2,
+                "day": 13,
+                "hour": 1,
+                "minute": 2,
+                "formatted": "13.02.2025 01:02"
+            },
+            "text": "Proposed by Andrei Chiri\u021b\u0103, from Romania! :)"
+        },
+        {
+            "author": {
+                "name": "golue3120",
+                "id": 1073156
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Feb 13, 2025, 1:13 AM",
+                "year": 2025,
+                "month": 2,
+                "day": 13,
+                "hour": 1,
+                "minute": 13,
+                "formatted": "13.02.2025 01:13"
+            },
+            "text": "Remind me to never cook again.\n\nstuff[hide]The answer is $\\boxed{n-1}$.\n\nFor the lower bound, let $\\omega$ be a primitive $n$th root of unity. Consider the path graph with $v_i$ connected to $v_{i+1}$, and with $z_i=\\omega^i$. Then note that $(z_i,z_{i+1})$ and $(z_n,z_1)$ are collinear along $y=\\omega x$. Then $P(x,\\omega x)$ vanishes at the $n-1$ points $x\\in\\{\\omega^1,\\omega^2,\\dots,\\omega^{n-1}\\}$, but it is not identically zero because it does not vanish at $x=1$. Thus $P$ has degree at least $n-1$.\n\nNow we turn to the upper bound. Consider the pencil of degree-$n$ curves spanned by $\\textstyle\\prod_{i=1}^n(x-z_i)=0$ and $\\textstyle\\prod_{i=1}^n(y-z_i)=0$. There is no curve contained in both and there is no common singular point, so by Bertini's theorem a generic linear combination of them is smooth.\n\nLet $\\mathcal C$ be such a linear combination. Let $H$ be the divisor cut out by a line $f(x,y)=0$. The mapping\n\\[\\mathfrak N: F(x,y)=0\\longmapsto \\left.\\frac{F(x,y)}{f(x,y)^d}\\right|_{\\mathcal C}\\]maps degree $d$ curves into the space of rational functions on $\\mathcal C$ with divisor $\\ge -dH$. Using Max Noether's Fundamental Theorem, it can be shown that this is surjective.\n\nLet $L(D)$ for a divisor $D$ denote the space of rational functions on $\\mathcal C$ with divisor $\\ge -D$, and let $\\ell(D)$ denote its dimension. The canonical divisor of $\\mathcal C$ is $(n-3)H$ by the adjunction formula, and the genus of $\\mathcal C$ is $\\textstyle g=\\frac{(n-1)(n-2)}{2}$. Let $Q$ be the sum of all points $(z_i,z_j)$ where $v_i$ is connected to $v_j$, and let $P$ be a point $(z_i,z_j)$ where $v_i$ and $v_j$ are not connected. By Riemann-Roch, we have\n\\begin{align*}\n    \\ell((n-1)H-Q)-\\ell(Q-2H)&=\\deg((n-1)H-Q)-g+1\\\\\n    \\ell((n-1)H-Q-P)-\\ell(P+Q-2H)&=\\deg((n-1)H-Q-P)-g+1.\n\\end{align*}\nSince $\\deg(Q)=2n-2$ and $\\deg(H)=d$, we have $\\deg(Q-2H)=-2$ and $\\deg(P+Q-2H)=-1$. Hence $\\ell(Q-2H)=\\ell(P+Q-2H)=0$. Thus, we have\n\\begin{align*}\n    \\ell((n-1)H-Q)&=\\frac{n(n-3)}{2}+2\\\\\n    \\ell((n-1)H-Q-P)&=\\frac{n(n-3)}{2}+1.\n\\end{align*}\nThus, if $n\\ge 3$, $L((n-1)H-Q)$ is nontrivial and has strictly greater dimension than $L((n-1)H-Q-P)$ for any point $P$. Thus we can pick a rational function $f\\in L((n-1)H-Q)$ that is not in any of the finitely many spaces $L((n-1)H-Q-P)$ where $P=(z_i,z_j)$ and $v_i$ and $v_j$ are not adjacent. The preimage under $\\mathfrak N$ is a curve of degree $n-1$ that passes through $(z_i,z_j)$ for $i\\neq j$ if and only if $v_i$ and $v_j$ are adjacent.[/hide]"
+        },
+        {
+            "author": {
+                "name": "peace09",
+                "id": 529392
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Feb 13, 2025, 3:20 AM",
+                "year": 2025,
+                "month": 2,
+                "day": 13,
+                "hour": 3,
+                "minute": 20,
+                "formatted": "13.02.2025 03:20"
+            },
+            "text": "Spent 4.5 hours on the bound and got swept \n\n@3above: What was your motivation for linearly combining the products with randomly sampled weights? I thought that surely the content of the problem would be to carefully construct one particular product that only vanishes on the edges, since the sum of multiple nonzero numbers can still vanish. Or is it simply false that such a product even exists in the first place?\n\nFor reference, here's my thought process: since I've never worked with multivariate polynomials before, I spent a long time trying to construct a global \"marker\" that would vanish if and only if $x=z_i$ and $y=z_j$. My trouble was that null product is an or gate rather than an and gate, e.g. $(x-z_i)(y-z_j)$ wouldn't work, and since we're working over $\\mathbb{C}$ we can't exploit any sort of bound, e.g. $(x-z_i)^2+(y-z_j)^2$. However I soon realized that we only need the marker to locally distinguish over $i,j\\in[n]^2$, and so by what I suppose is a \"random sampling\" (or simply a dimensionality check), there exist weights $a_{i,j},b_{i,j}\\in\\mathbb{C}$ such that the value $c_{i,j}:=a_{i,j}z_i+b_{i,j}z_j$ is unique across $[n]^2$. Hence, multiplying over all $e_{i,j}\\in G$, we attain the following bound for $k\\le2n-2$,\n\\[P(x,y):=\\prod_{e_{i,j}\\in G}(a_{i,j}x+b_{i,j}y-c_{i,j}).\\]It's pretty clear the above is suboptimal: we're wasting a lot of degrees of freedom by sampling two variables $a,b$ only to ensure uniqueness, and surely there is a way to \"share\" markers between pairs $(i,j)$. In fact, it is easy for two pairs $(i,j)$ and $(k,\\ell)$ to share a marker, and intuitively that is optimal by linear algebra or something:\n\\[az_{i_1}+bz_{j_1}=az_{i_2}+bz_{j_2}=az_{i_3}+bz_{j_3}\\iff\\det\\begin{bmatrix}1&1&1\\\\z_{i_1}&z_{i_2}&z_{i_3}\\\\z_{j_1}&z_{j_2}&z_{j_3}\\end{bmatrix}=0,\\]which intuitively shouldn't happen often. So I claimed that for every $(i,j)$, there exists a $(k,\\ell)$ such that their shared linear combination is unique between them, and in fact that we can pair these up into $n-1$ pairs. How does it even come into your mind to instead consider each pair $(i,j)$ which isn't in $G$ and showing that it can't share markers with all pairs of edges across all possible matchings?\n\n@above: I don't know if your solution explains it, but why are linear markers optimal? Towards the end I started to go delusional and started to cite some Brill-Noether $\\tfrac{(d+1)(d+2)}{2}$ nonsense, which is definitely incorrect but at least intuitively seems better than linear markers. In particular with a linear marker $ax+by-c$, you can interpolate through only $2$ pairs (so the marker is locally unique on those pairs); but since a degree $d$ marker has $\\tfrac{(d+1)(d+2)}{2}$ coefficients and so that many degrees of freedom, can't it interpolate through $\\mathcal{O}(\\tfrac{d^2}{2})$ pairs, which is much more efficient? Is there something inherent about the linear markers that ensures local uniqueness that higher degree markers cannot?"
+        },
+        {
+            "author": {
+                "name": "atdaotlohbh",
+                "id": 1120456
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Feb 14, 2025, 12:43 PM",
+                "year": 2025,
+                "month": 2,
+                "day": 14,
+                "hour": 12,
+                "minute": 43,
+                "formatted": "14.02.2025 12:43"
+            },
+            "text": "On the contest I was only able to provide an upper bound for $n$, but with the slightest of changes it becomes a bound for $n-1$. Here it is:\nConsider set $S$ of polynomials that vanish on edges. If all directed not-edges not vanish at least once, we can surely take a linear combination of polynomials in $S$ that vanishes exactly on edges. Hence further we suppose that all polynomials in $S$ vanish on some directed not-edge. Add this directed not-edge to $T$.\nInterpolation fact: there exists a polynomial $P(x,y)$ of total degree at most $n-1$ with any values at points $(x_1,y_{11}),(x_1,y_{12}),\\ldots,(x_1,y_{1n}),(x_2,y_{21},\\ldots,(x_2,y_{2,n-1}),\\ldots,(x_n,y_{n1})$ for any pairwise different $x_i$. (to prove just do induction on $n$).\nNow our idea is to somehow make all edges of $T$ be among the points of interpolation, then we can choose where it should be 0 and where it is non-zero. Draw an arrow from $z_i$ to $z_j$ if $(z_i,z_j)$ is a point of interpolation. Then by interpolation fact we are allowed to draw from vertices $1,2,\\ldots,n$ arrows in some order. Our goal is for initial edges of $T$ to have arrows in both directions and for the new edge in one correct direction. Notice that the added edge lies in the only cycle in the graph.\nLemma. it is possible to draw arrows in the way described above\nWe prove it by induction on $n$. If there is a leaf, take the deepest one, consider its parent $A$. Let $A_1,\\ldots,A_k$ be all leaf-children of $A$. Then draw all $n$ arrows from $A$ and $1,\\ldots,k$ arrows from $A_1,\\ldots,A_k$. Now we can remove $A,A_1,\\ldots,A_k$ from the graph and proceed by induction hypothesis.\nIf there are no leafs, we are left with a cycle. Let $XY$ be the only directed edge. Draw one arrow from $Y$ and $2,\\ldots,n$ from other vertices - done.\n\nOn the contest I used the weaker form of interpolation, where you take $(z_1,z_1),\\ldots,(z_1,z_n),(z_2,z_1),(z_2,z_2),\\ldots,(z_2,z_{n-1}),\\ldots,(z_n,z_1)$, and hence for the cycle we can only state the bound for degree $n$. But the coordinators turned on the strict mode and said that interpolation facts for two variables are not obvious(may I remind you that it is RMM and they were shown the sketch of the proof in scratch papers), and they lack a lot of details(may I remind you that they can't read a word in my paper and themselves asked to hand them a translation of the main facts and ideas not necessarily word by word, and after a translation word by word of the main facts and ideas of proofs, with only the order of them being changed, they claim that the translation does not coincide with the paper. And also usually on olympiads like IMO people get almost full points when writing a solution in rush which can not be really restored without the author). For a long time they couldn't just admit the fact that a solution where $P$ is not symmetric might exist. I wrote that coefficients for merging exist which can be easily proven by induction, and they started arguing that they need the induction to be written explicitly, although in the official solution they aren't even fcking bothered by the need to prove merging, they literally just say that merging is possible. And the same proof as for merging has appeared in my paper but in the part which is not needed for the solution, hence they never read it. In the result I didn't even get half of the points for the upper bound(and every person I know who read it agreed that it deserves only a deduction of one point)! When it is literally done if you replace weak interpolation by strong interpolation! Sorry for that childish drama-queen angry reaction, but had to write it somewhere.  "
+        },
+        {
+            "author": {
+                "name": "DottedCaculator",
+                "id": 350053
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Friday at 9:09 PM",
+                "year": 2025,
+                "month": 2,
+                "day": 16,
+                "hour": 20,
+                "minute": 27,
+                "formatted": "16.02.2025 20:27"
+            },
+            "text": "(quotes slightly out of order)\n\npeace09 wrote:\n@3above: What was your motivation for linearly combining the products with randomly sampled weights? I thought that surely the content of the problem would be to carefully construct one particular product that only vanishes on the edges, since the sum of multiple nonzero numbers can still vanish. Or is it simply false that such a product even exists in the first place?\n\n\nConsider the $n=4$ case, with a line graph. If you're trying to make an explicit construction like $n=1,2,3$, you'll find that $(x+y-(z_1+z_2))(x+y-(z_2+z_3))(x+y-(z_3+z_4))$ almost works, except when $z_2+z_3=z_1+z_4$. Any other such explicit constructions involving only products seem to have some degenerate case where it does not work.\n\npeace09 wrote:\nHowever I soon realized that we only need the marker to locally distinguish over $i,j\\in[n]^2$, and so by what I suppose is a \"random sampling\" (or simply a dimensionality check), there exist weights $a_{i,j},b_{i,j}\\in\\mathbb{C}$ such that the value $c_{i,j}:=a_{i,j}z_i+b_{i,j}z_j$ is unique across $[n]^2$. Hence, multiplying over all $e_{i,j}\\in G$, we attain the following bound for $k\\le2n-2$,\n\\[P(x,y):=\\prod_{e_{i,j}\\in G}(a_{i,j}x+b_{i,j}y-c_{i,j}).\\]\n\n\nFor visualization, let the complex numbers be $1$, $2$, $\\ldots$, $n$, so you're trying to find a polynomial which is zero on some points in the square from $(1,1)$ to $(n,n)$. I first had this construction, which is drawing diagonal lines through the grid. To reach the lower bound of $n-1$, instead of each line having one point, each line must have two points.\n\nIf you're only trying to have one product, this seems like a very difficult geometry problem, but in $\\mathbb C^2$, which seems horrible. Although it's true that the sum of nonzero numbers can be zero, this feels very unlikely to happen. Intuitively, it feels like some choice of weights should definitely be able to make all of them nonzero. The random variables are just an easy way to make this easy to make rigorous.\n\npeace09 wrote:\nFor reference, here's my thought process: since I've never worked with multivariate polynomials before, I spent a long time trying to construct a global \"marker\" that would vanish if and only if $x=z_i$ and $y=z_j$. My trouble was that null product is an or gate rather than an and gate, e.g. $(x-z_i)(y-z_j)$ wouldn't work, and since we're working over $\\mathbb{C}$ we can't exploit any sort of bound, e.g. $(x-z_i)^2+(y-z_j)^2$.\n\n\nAddition basically acts like an and gate that fails with a very small probability.\n\n\npeace09 wrote:\nIt's pretty clear the above is suboptimal: we're wasting a lot of degrees of freedom by sampling two variables $a,b$ only to ensure uniqueness, and surely there is a way to \"share\" markers between pairs $(i,j)$. In fact, it is easy for two pairs $(i,j)$ and $(k,\\ell)$ to share a marker, and intuitively that is optimal by linear algebra or something:\n\\[az_{i_1}+bz_{j_1}=az_{i_2}+bz_{j_2}=az_{i_3}+bz_{j_3}\\iff\\det\\begin{bmatrix}1&1&1\\\\z_{i_1}&z_{i_2}&z_{i_3}\\\\z_{j_1}&z_{j_2}&z_{j_3}\\end{bmatrix}=0,\\]which intuitively shouldn't happen often. So I claimed that for every $(i,j)$, there exists a $(k,\\ell)$ such that their shared linear combination is unique between them, and in fact that we can pair these up into $n-1$ pairs. How does it even come into your mind to instead consider each pair $(i,j)$ which isn't in $G$ and showing that it can't share markers with all pairs of edges across all possible matchings?\n\n\nThe main motivation comes from the and gate observation earlier. My first construction with this idea took only horizontal and vertical lines, but only using horizontal and vertical lines does not seem enough. However, the and gate observation means that you can take the and of all possible matchings, and a point needs to be on all of the lines to be a zero. Now, the visualization is very helpful to try to prove this fact."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Yesterday at 1:00 AM",
+                "year": 2025,
+                "month": 2,
+                "day": 15,
+                "hour": 1,
+                "minute": 0,
+                "formatted": "15.02.2025 01:00"
+            },
+            "text": "This solution is wrong right now, I'll fix it in a bit[hide]The answer is $k=n-1$.\n\nBound: Let $\\omega=e^{2\\pi i/n}$. Consider a path $v_1-\\cdots-v_n$ and let $z_j=\\omega^j$. Then $P(x,\\omega x)$ vanishes when $x=\\omega^j$ for all $1 \\leq j \\leq n-1$ but not when $j=n$, so it has degree at least $n-1$.\n\nConstruction: First shift (by replacing $P$ with $P(x-t,y-t)$) so that all products of the form $z_iz_j$ are pairwise distinct: this is possible because for any $\\{a,b\\} \\neq \\{c,d\\}$ there is exactly one value of $t$ such that $(a+t)(b+t)=(c+t)(d+t)$. Now, we restrict $P$ to be symmetric, so it may be written as a polynomial in $x+y:=s$ and $xy:=p$, say $\\tilde{P}(s,p)$. There is a bijection between the multiset $\\{w,z\\}$ and the tuple $(w+z,wz)$ for any $w,z \\in \\mathbb{C}$, so it suffices to find a suitable polynomial $\\tilde{P}$ which vanishes at $(z_i+z_j,z_iz_j):=(s_{ij},p_{ij})$ iff $v_i$ and $v_j$ are adjacent in $T$.\n\nConsider the multiset $S:=\\{(s_{ij},p_{ij}) \\mid v_i,v_j\\text{ adjacent}\\}$, which has $n-1$ elements. By Lagrange interpolation, there are infinitely many polynomials of the form $p-F(s)$ passing through all points of $S$, where $F$ is a polynomial of degree at most $n-1$. Furthermore, if two of these polynomials are distinct they only intersect on $S$. Therefore, only finitely many of these polynomials pass through some point $(s_{ij},p_{ij})$ not in $S$, i.e. we may pick one to be $\\tilde{P}(s,p)$ such that $\\tilde{P}(s,p)$ vanishes on $(s_{ij},p_{ij})$ iff $v_i$ and $v_j$ are adjacent. The corresponding $P(x,y)$ then has degree at most $\\max\\{2,n-1\\} \\leq k$, as desired. $\\blacksquare$[/hide]"
+        },
+        {
+            "author": {
+                "name": "atdaotlohbh",
+                "id": 1120456
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Yesterday at 1:05 AM",
+                "year": 2025,
+                "month": 2,
+                "day": 15,
+                "hour": 1,
+                "minute": 5,
+                "formatted": "15.02.2025 01:05"
+            },
+            "text": "\n\nIAmTheHazard wrote:\nIf $c=0$, then $P(0,y)=yQ(0,y)$ vanishes when $y=0$ and when $y \\in \\{z_1,\\ldots,z_{n-1}\\}$. But $Q$ must also be nonzero, so it actually has degree at least $n$.\n\nNope, you missed the possibility $Q(x,y)=x$."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Yesterday at 2:08 AM",
+                "year": 2025,
+                "month": 2,
+                "day": 15,
+                "hour": 2,
+                "minute": 8,
+                "formatted": "15.02.2025 02:08"
+            },
+            "text": "\n\natdaotlohbh wrote:\n\n\nIAmTheHazard wrote:\nIf $c=0$, then $P(0,y)=yQ(0,y)$ vanishes when $y=0$ and when $y \\in \\{z_1,\\ldots,z_{n-1}\\}$. But $Q$ must also be nonzero, so it actually has degree at least $n$.\n\nNope, you missed the possibility $Q(x,y)=x$.\n\n\nfixed"
+        },
+        {
+            "author": {
+                "name": "chirita.andrei",
+                "id": 491854
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Today at 2:34 AM",
+                "year": 2025,
+                "month": 2,
+                "day": 16,
+                "hour": 2,
+                "minute": 34,
+                "formatted": "16.02.2025 02:34"
+            },
+            "text": "This is my problem! I'm really proud of it and I think it's so well-fitting for RMM.\nSolution[hide]The answer is $k=n-1$.\n\nFirst we provide a proof that $k\\ge n-1$. Let $T$ be the path where $v_i$ and $v_{i+1}$ are adjacent for all $1\\le i\\le n-1$. Let $\\omega$ be a primitive root of unity of order $n$ and let $a_i=\\omega^i$ for all $1\\le i\\le n$.\nIf $f(X)=P(X,\\omega X)$, then for all $1\\le i\\le n-1$ we have $f(\\omega^i)=P(a_i,a_{i+1})=0$. Since $f(1)=P(a_n,a_1)\\ne 0$, $f$ is nonzero and has at least $n-1$ roots. This means that $ \\deg P\\ge\\deg f\\ge n-1$, proving $k\\ge n-1$.\n\nIt remains to prove that $k=n-1$ is sufficient i.e. for any tree $T$ and any $a_1,a_2,\\dots,a_n$ we can find a polynomial $P$ of degree at most $n-1$. For brevity, we call a two-variable polynomial $A(X,Y)$ symmetric if $ A(X,Y)=A(Y,X) $.\nWe begin with the following observation. Suppose that $A$ and $B$ are two variable polynomials of degree at most $d$. Then we can find $\\alpha\\in\\mathbb{C}$ such that for any $ 1\\le i,j\\le n$, $ A(a_i,a_j)+\\alpha B(a_i,a_j)=0 $ if and only if $ A(a_i,a_j)=B(a_i,a_j)=0$. This means that we can \"merge\" two conditions of degree at most $d$ into a condition of degree at most $d$ (note that this produces a symmetric polynomial if the initial polynomials are symmetric).\n\nFor any integer $t\\ge 2$, let a star of size $t$ be a collection of $t$ edges for which there is a vertex which belongs to all edges. We will prove the following claims.\n\nClaim 1. Let $G$ be a graph with vertices $ v_1,v_2,\\dots,v_n $ and $E$ edges. Suppose that we can partition the edges of $G$ into a number of stars. Then for any distinct complex numbers $a_1,a_2,\\dots,a_n$ we can find a symmetric polynomial $P$ of degree at most $E$ such that for all $1\\le i,j\\le n,i\\ne j$, $ P(a_i,a_j)=0 $ if and only if there is an edge between $v_i$ and $v_j$ in $G$.\nProof. We will first prove the claim when $G$ consists of a star of size $E\\le n-1$ and some isolated vertices. Without loss of generality, let $v_1v_2,v_1v_3,\\dots,v_1v_{E+1}$ be the edges of $G$. Also let $s_1=a_1+a_2,s_2=a_1+a_3,\\dots,s_E=a_1+a_{E+1}$.\nConsider merging the polynomials $ (X-a_1)(Y-a_1) $ and $ (X+Y-s_1)(X+Y-s_2)\\dots(X+Y-s_E) $ into a polynomial of degree at most $E$ (which is of course symmetric). They both cancel at a pair $a_i,a_j$ if and only if $1\\in\\{i,j\\}$ and $ a_i+a_j\\in\\{s_1,s_2,\\dots,s_E\\} $. These two happen if and only if $v_i$ and $v_j$ are adjacent, so this produces a valid polynomial.\nFor the general case, let $ S_1\\cup S_2\\cup\\dots\\cup S_k $ be the partition of the edges of $G$. For each $1\\le i\\le k$, we can find a two variable polynomial $P_i$ of degree at most $|S_i|$ which cancels only at the edges of $S_i$. Then we can let $P=P_1P_2\\dots P_k$, which satisfies the claim as $ \\deg P\\le |S_1|+|S_2|+\\dots+|S_k|=E$, as desired.\n\nClaim 2. Any tree $\\Gamma$ with odd number of vertices can be partitioned into stars of size $2$.\nProof. We prove this by induction on the number of the vertices of $\\Gamma$. The base case is clear, since $ \\Gamma $ is a star of size $2$ when $\\Gamma$ has three vertices.\nFor the inductive step, let $\\Gamma$ be a tree with $2m+1$ vertices, where $m\\ge 2$. Let $u_1u_2\\dots u_t$ be a path of maximal length in $\\Gamma$ (of course, $t\\ge 3$). Then any neighbor of $u_2$ except for maybe $u_3$ must have degree $1$, otherwise we can delete $u_1$ and insert two edges, contradicting the maximality of $t$. If $\\deg u_2=2$, we can form the star $u_1u_2,u_2u_3$ and apply the inductive hypothesis on $\\Gamma\\setminus\\{u_1,u_2\\}$. If $\\deg u_2\\ge 3$, let $u\\ne u_1,u_3$ be a neighbor of $u_2$. Then create the star $ u_1u_2,uu_2 $ and apply the inductive hypothesis on $ \\Gamma\\setminus\\{u,u_1\\} $. This proves the claim.\n\nThe case where $n$ is odd becomes trivial, since $T$ has $n-1$ edges. Assume that $n$ is even. Without loss of generality, let $\\deg v_n=1$ and let $v_n$ be adjacent to $v_{n-1}$.\nConsider the graph $T'$ formed by deleting the edge $ v_{n-1}v_n $ from $T$ (but not perturbing the $n$ vertices). Clearly, $T'$ consists of $v_n$ and a tree on $ v_1,v_2,\\dots,v_{n-1}$. As $n-1$ is odd, the edges of $T'$ can be partitioned into stars of size $2$ from Claim 2. From Claim 1 it follows that there is a symmetric polynomial $Q(X,Y)$ of degree at most $n-2$ such that $ Q(a_i,a_j)=0 $ if and only if $ i,j\\le n-1 $ and $ v_i,v_j $ are adjacent in $T$.\nLet $g(X)$ be the polynomial of degree $n-1$ such that $ g(a_1)=g(a_2)=\\dots=g(a_{n-1})=0 $ and $ g(a_n)=-Q(a_{n-1},a_n)=-Q(a_n,a_{n-1}) $. Let $P$ be the polynomial of degree at most $n-1$ obtained by merging $ F_1(X,Y)=Q(X,Y)+g(X)+g(Y) $ and $ F_2(X,Y)=Q(X,Y)(X+Y-s) $, where $ s=a_n+a_{n-1} $. It's easy to see that $P$ cancels at each $ (a_i,a_j) $ for which $v_i,v_j$ are adjacent in $T$.\nSuppose that $v_i$ and $v_j$ are not adjacent in $T$. If $i,j\\le n-1$, then $ F_1(a_i,a_j)=Q(a_i,a_j)\\ne 0 $. If $ n\\in\\{i,j\\} $, then $ a_i+a_j\\ne s $ and $ Q(a_i,a_j)\\ne 0 $, so $ F_2(a_i,a_j)\\ne 0$. Hence $P(a_i,a_j)\\ne 0$. This proves that $P$ satisfies the required conditions, as desired.[/hide]\nAuthor comments (warning: long, also mild spoilers on RMM 2023 P3 and USA TST 2013/8)[hide]The creation process wasn't as intriguing as you might hope.\nI was trying to create a problem about a polynomial indicator function. A few problems of this type are RMM 2023 P3, RMM Extra List 2020 A2, USA TST 2013/8. When you look at them you see that all three have something in common: the objects they indicate are quite polynomial in nature (the regular polygon condition can be written in terms of roots of unity, the perfect squares are thought of as $x^2$). So my objective was to come up with something that feels very non-polynomial.\nI settled for a two variable polynomial and looked at the graph where it vanished, the key-word in my head being 'connectivity'. After a bit of thought I came up with the statement (a minor note would be that initially it had $P(i,j)=0\\iff v_i,v_j$ adjacent, but anyway I generalized to $z_1,\\dots,z_n\\in\\mathbb{C}$ because I couldn't find a proof for the lower bound in this version).\nAfter a few hours I finally solved it (with the stars based solution above) and I remember I was so amazed that making the graph a tree turned up to be useful in this surprising way (I first considered induction by cutting leaves, but as far as I know you cannot get better than $k\\le n$ out of it).\n\nIt is natural to ask what happens if you generalize $T$ to any graph $G$. The structure of $G$ seems to play a huge role here: if you take a star then you have a solution with degree $2$, while if you move an edge it jumps to $k\\ge n-2$.\nA reasonable conjecture was that for each graph $G$ you can come up with a polynomial of degree less than or equal to the number of edges, but this fails if you take $G$ to be an edge with isolated vertices (although it might be possible to show $\\max(2,E)$ works, but I have no idea). It seemed possible to obtain something more in this direction, but I couldn't figure out anything.\nFurthermore, even though the construction part showed some potential, for the lower bound there was much less that I could do. Naturally, you want to turn $P$ into a one variable polynomial, but if $G$ has many edges then you can't make $k$ around $E$ anymore. Even if you try with Combinatorial Nullstellensatz, the degree is a sum while the number of relations is a product.\nThus I stopped at the current version. This all happened in the span of a week in August 2024.\n\nHalf a year later, I see my problem on RMM P3 and I realize it's much deeper than I would have thought.\nBecause the problem was exposed to the world and more people thought about it, now I have the chance to see alternative solutions that prove much more. But all of them seem to be connected in some interesting way to the tree case.\nRemember the conjecture above about solution with $\\deg P\\le E$? Apparently there is a solution doing this, but only generalizes when $E\\ge n-1$. This was communicated to me by L\u00e1szl\u00f3 Bence Simon and it is essentially the one from DottedCaculator but with a geometric presentation. I will reproduce it here for two reasons: first to prove my point about generalization, second because I love it a lot -- it's just so visual.\nSolutionDraw the points $(z_i,z_j),i\\ne j,$ in $\\mathbb{C}^2$. We call a point $(z_i,z_j)$ good if $v_i,v_j$ are adjacent in $G$ and bad otherwise.\nSplit the $2E$ good points into $E$ pairs and join these pairs by lines. By multiplying the equations of the lines, we get a polynomial of degree $E$ that vanishes on these lines (which might go through bad points).\nBy the merging property discussed in previous solutions, it suffices to provide, for each bad point $Q$, a pairing such that no line passes through $Q$.\nObserve that any line $\\ell$ through $Q$ contains at most $n$ drawn points (since either the $x$ or $y$ coordinates must be distinct), so at most $n-1$ good points. Thus we may arrange the good points as $A_1,\\dots,A_{2E}$ such that each line through $Q$ corresponds to an interval of length at most $n-2$.\nFinally, since $E\\ge n-1$, we can pick the pairs $(A_1,A_{1+E}),\\dots,(A_{E},A_{2E})$ and we are done.\n\nNote that this method fails for $E<n-1$ since we might have a line that contains $n-1$ good points and thus we are forced to select a pair on the respective line.\n\nAnother solution proves the stronger claim that if the degrees of $G$ can be ordered as $d_1,\\dots,d_n$ such that $d_i\\le n-i$ for $i\\le n-1$ and $d_n=1$, then there is a polynomial of degree at most $n-1$. I will not write it here, but the idea is that you can force $P(X,z_i)$ to be any polynomial of degree $n-i$, with some extra care when you reach $z_n$.\nIn particular this shows why making progress towards lower bounds is difficult: there are many large graphs where there are solutions of smaller degree. I emphasize that this method again gets stuck at exactly $n-1$.\nFor the solution in #4, while I'm definitely non-expert and not qualified to say whether it works or not, if it works then I find it amazing that it boils down to Click to reveal hidden text$\\frac{n(n-3)}{2}+2>\\frac{n(n-3)}{2}+1$.\nEven now with all this knowledge I don't think I could have done a better job on selecting the statement of the problem.\n\nIn the end, to say something about results in the contest, I knew this problem will be hard, but I think it is somewhat accessible. The difficulty is not really in finding some impossible claims, but rather in puzzling out enough simple ideas until you get to the moment where you say 'Aha! I know how to finish it from here'. Thus it is in contrast to the hard polynomials in recent editions.\nThe results seem to agree (this was solved by three contestants), while still indicating the problem was fairly tough. I wonder what role P2 played in all this: based on solution I thought people would have more time to attempt this, but the results show that many got trolled.\n\nIf you reached the end, I have nothing more to say. When I was a contestant I enjoyed these types of posts quite a lot, and being on the opposite side is such a great feeling.[/hide]"
+        },
+        {
+            "author": {
+                "name": "Zhaom",
+                "id": 441274
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Today at 10:12 AM",
+                "year": 2025,
+                "month": 2,
+                "day": 16,
+                "hour": 10,
+                "minute": 12,
+                "formatted": "16.02.2025 10:12"
+            },
+            "text": "The answer is $k=\\boxed{n-1}$.\n\nFirst, we will show that $k\\ge{}n-1$. We will pick $z_1,z_2,\\cdots,z_n$ in the following manner.\n\nWe will first define $z_k=z_{k+n}$ for all integers $k$. Let $\\gamma$ be any conic symmetric about the line $x=y$. Define $f$ and $g$ as the involutions on $\\gamma$ given by projecting through the points at infinity on the $x$ and $y$ axes, respectively. Then, we will pick a point $P=\\left(z_n,z_1\\right)$ on $\\gamma$ and define $z_k$ for positive integers $k$ recursively such that $\\left(z_{2k},z_{2k-1}\\right)=f\\left(\\left(z_{2k-2},z_{2k-1}\\right)\\right)$ and $\\left(z_{2k-1},z_{2k}\\right)=g\\left(\\left(z_{2k-1},z_{2k-2}\\right)\\right)$. Then, we see that this construction suffices if and only if when $h=g\\circ{}f$ we have that $P$ is a fixed point of $h^n$ and all of $z_1,z_2,\\cdots,z_n$ are distinct when $n$ is odd. When $n$ is even, the same construction works if we have $h^{\\frac{n}{2}}$ instead of $h^n$.\n\nWe will choose $\\gamma$ such that $h^n$ is the identity on $\\gamma$ but $h^k$ and $f\\circ{}h^k$ are not for $k=1,2,\\cdots,n-1$. Then, we see that $P$ is a fixed point of $h^n$ and all of the points $\\left(z_1,z_n\\right),\\left(z_2,z_1\\right),\\left(z_2,z_3\\right),\\cdots,\\left(z_{n-1},z_n\\right)$ are distinct for some choice of $P$, so $z_1,z_2,\\cdots,z_n$ are distinct. Now, we will show that we can pick such a $\\gamma$. We will affine transform $\\gamma$ to a circle sending the points at infinity on the $x$ and $y$ axes to $\\infty_X$ and $\\infty_Y$, respectively. Then, we see that if $Q=f(P)$ and $R=h(P)$ then $\\angle{}PQR=\\angle\\infty_XQ\\infty_Y$ is a function $\\alpha$ of $\\gamma$, so $h$ is a rotation of $2\\alpha\\left(\\gamma\\right)$ around the center of $\\gamma$. Varying $\\gamma$ so that $\\alpha\\left(\\gamma\\right)=\\left(\\tfrac{180}{n}\\right)^\\circ$ gives the desired $\\gamma$, as then $h^k$ is a rotation which is not the identity and $f\\circ{}h^k$ is a reflection which is not the identity for $k=1,2,\\cdots,n-1$.\n\nNow, let $T$ be a path from $v_1$ to $v_2$ and so on until $v_n$. Note that the degree $k$ curve $P(x,y)=0$ does not intersect $\\gamma$ at $\\left(x_n,x_1\\right)$ or $\\left(x_1,x_n\\right)$, so by Bezout's theorem we see that it must intersect $\\gamma$ at at most $2k$ points. However, we see that $P(x,y)=0$ intersects $\\gamma$ at the $2(n-1)$ points $\\left(x_k,x_{k+1}\\right)$ and $\\left(x_{k+1},x_k\\right)$ for $k=1,2,\\cdots,n-1$, so $k\\ge{}n-1$.\n\nTo show that $k=n-1$ suffices, we will show that there exist polynomials $Q(x,y)$ with complex coefficients and degree at most $k$ such that $Q\\left(z_j,z_k\\right)=0$ for all distinct $j,k\\in\\left\\{1,2,\\cdots,n\\right\\}$ with $v_j$ and $v_k$ connected but $Q\\left(z_j,z_k\\right)\\ne0$ for some specific distinct $j,k\\in\\left\\{1,2,\\cdots,n\\right\\}$ so that $v_j$ and $v_k$ are not connected. Then, we can take a sufficient linear combination of these $Q$ to get the desired polynomial $P$. Let the $n-1$ points $\\left(z_j,z_k\\right)$ for all $j,k\\in\\left\\{1,2,\\cdots,n\\right\\}$ with $v_j$ and $v_k$ connected and $j<k$ be colored red, and let their reflections over $x=y$ be colored green. We will construct these $Q$ by taking $n-1$ lines joining pairs of red points $\\left(z_a,z_b\\right)$ and $\\left(z_c,z_d\\right)$ with $a,b,c,d\\in\\left\\{1,2,\\cdots,n\\right\\}$ and $a<b$ but $c>d$. For this to not work, we must have that all such $Q$ pass through a specific point $\\left(z_j,z_k\\right)$ for some distinct $j,k\\in\\left\\{1,2,\\cdots,n\\right\\}$ with $v_j$ and $v_k$ not connected. Let this point be $P$. Consider the bipartite graph on the red points and the green points so that a red point and a green point are not connected if and only if the line through them does not pass through $P$. We must not have a perfect matching on this graph, so by Hall's marriage theorem we see that there must exist $x$ red points which are connected to less than $x$ green points, so they are not connected to more than $n-x$ green points for some positive integer $x\\le{}n$. Consider a red point $Q$ out of these $x$ red points. Then, we see that the line $\\overline{PQ}$ passes through the more than $n-x$ green points. This implies that the more than $n$ red and green points out of the $x$ red points and more than $n-x$ green points all lie on a line through $P$. However, this means that at least $n+2$ of the points $\\left(z_j,z_k\\right)$ with $j,k\\in\\left\\{1,2,\\cdots,n\\right\\}$ are collinear, a contradiction, so we are done."
+        }
+    ]
+}

@@ -1,0 +1,105 @@
+{
+    "source": "ELMO Shortlist 2024/C8",
+    "tags": [
+        "Elmo",
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jun 22, 2024, 6:48 PM",
+                "year": 2024,
+                "month": 6,
+                "day": 22,
+                "hour": 18,
+                "minute": 48,
+                "formatted": "22.06.2024 18:48"
+            },
+            "text": "Let $n\\ge5$ be an integer. A trapezoid with base lengths of $1$ and $r$ is tiled by $n$ (not necessarily congruent) equilateral triangles. In terms of $n$, find the maximum possible value of $r$.\n\nLinus Tang"
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jun 22, 2024, 6:57 PM",
+                "year": 2024,
+                "month": 6,
+                "day": 22,
+                "hour": 18,
+                "minute": 57,
+                "formatted": "22.06.2024 18:57"
+            },
+            "text": "You can pose this problem with squares instead of trapezoids: tile an $r \\times r$ square with a $1 \\times 1$ square removed from its corner with $n$ squares; how large can $r$ be.\n\nWeirdly enough, this version came to the problem author in a dream where it appeared on the RELMO. Even weirder, the answer to this problem is seemingly the same as the original, but we haven't been able to find a proof\u2014just a construction.\n\n\n\nIf you're stuck on the original problem, here's a pretty important hint: Hint[hide]The answer is not $\\Theta(2^{n/3})$[/hide]"
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jun 22, 2024, 7:01 PM",
+                "year": 2024,
+                "month": 6,
+                "day": 22,
+                "hour": 19,
+                "minute": 1,
+                "formatted": "22.06.2024 19:01"
+            },
+            "text": "Solution[hide]Let $(F_i)$ denote the Fibonacci sequence with $F_0=0$ and $F_1=1$. The answer is then $F_{\\frac{n+3}{2}}$ for odd $n$ and $2F_{\\frac{n}{2}}$ for $n$ even. Construction is omitted, go ask linus\n\nFor convenience, let $f(n)$ denote the maximum of the actual answers across all $0 \\leq m \\leq n$ ($0$ triangles corresponds to an answer of $1$) and $g(n)$ denote the claimed answer. Observe that $F_{n+2} \\geq 2F_n$, so $g$ is increasing, and hence it suffices to prove that $f(n) \\leq g(n)$ to prove that the original answer is at most $g(n)$.\n\nOrient the trapezioid $\\mathcal{T}$ with base of length $1$ on top. Observe that a simple angle argument implies the angles of this trapezoid are either $60^\\circ$ or $120^\\circ$, and since parallelograms obviously don't give the correct answer the trapezoid's shape is what we expect it to be. Also, our equilateral triangles now clearly point upwards or downwards\u2014we will call these updogs and downdogs respectively.\n\nI will now prove the following generalization: even if we allow \"downwards-facing\" (i.e. top base is longer than bottom base) $60^\\circ-120^\\circ$ isosceles trapezoids touching the bottom of $\\mathcal{T}$ we still have $f(n)\\leq g(n)$ for $n \\geq 3$; refer to these downwards-facing trapezoids as downdogs as well. Observe that making a horizontal cut and removing the bottom of $\\mathcal{T}$ will leave the rest tiled with either updogs or downdogs in the desired fashion.\n\nThe idea will now be to freely consider removing the bottom of $\\mathcal{T}$ and inducting. Consider an arbitrary tiling with $n \\geq 5$ up/down-dogs, and assume that for all $1 \\leq m \\leq n$ we have $f(m)\\leq g(m)$. Take the bottom row of $\\mathcal{T}$, which evidently must intersect at least $2$ updogs by considering the bottom corners. Pick two updogs $t_1$ and $t_2$ arbitrarily and WLOG assume that $t_1$ is at least as large as $t_2$; let their side lengths be $s_1$ and $s_2$ respectively, and let the length of the base be $L$.\n\nConsider the top vertex of $t_2$; it is clear that it must be a vertex of some downdog, since it can't lie on two non-corner sides. The same is true for the top vertex of $t_1$. Furthermore, if $s_1 \\neq s_2$ these downdogs are distinct, in which case removing the bottom of $\\mathcal{T}$ with a horizontal cut through the top vertex of $t_2$ implies that the base of $\\mathcal{T}$ had length at most $s_2+f(n-2)$, and using a horizontal cut through the top vertex of $t_1$ implies that the base of $\\mathcal{T}$ had length at most $s_1+f(n-4)$. On the other hand, $s_1+s_2 \\leq L$, so we obtain\n$$2L \\leq L+f(n-2)+f(n-4) \\implies L \\leq f(n-2)+f(n-4).$$If we had $s_1=s_2$ then performing a cut through the top vertices of $t_1$ and $t_2$ removes at least $3$ dogs and implies the base of $\\mathcal{T}$ had length at most $s_1+f(n-3)$, in which case\n$$L \\leq \\frac{1}{2}L+f(n-3) \\implies L \\leq 2f(n-3).$$If the first bound holds, we immediately get $L \\leq g(n-2)+g(n-4)=g(n)$. If the second bound holds, we want to verify that $F_{\\frac{n+3}{2}} \\geq 4F_{\\frac{n-3}{2}}$ for odd $n$ (essentially implying that this gives a stricter bound on $L$) and $2F_{\\frac{n}{2}} \\geq 2F_{\\frac{n-3+3}{2}}$ for even $n$. The former is equivalent to $F_n \\geq 4F_{n-3} \\iff 3F_{n-3}+2F_{n-4} \\geq 4F_{n-3} \\iff F_{n-3} \\leq 2F_{n-4}$, which is certainly true as long as $n \\geq 5$, and the latter is obvious. Hence we have $L \\leq g(n)$ for all tilings using $n$ dogs, and hence $f(n) \\leq g(n)$ (since we already know $f(n-1) \\leq g(n-1) \\leq g(n)$), completing the induction.\n\nIt remains to deal with the base cases, which are $1 \\leq n \\leq 4$ ($f(0) \\leq g(0)$ is actually false, but we don't care about this because $f(0)$ never gets \"accessed\" in the induction for $n \\geq 5$), and show that in these instances $f(n) \\leq g(n)$:\n\nWe already know $f(0)=1$.\nOne-dog tilings don't exist, so $f(1)=1 \\leq g(1)$.\nTwo-dog tilings don't exist either, so $f(2)=1 \\leq g(2)$.\nWith $3$ dogs we can get a base of $2$, but this is clearly optimal by doing a bit of casework, so $f(3)=2 \\leq g(3)$.\nFor the case of $n=4$, the bounds on $L$ generated by the inductive step still work, and we either get $L \\leq f(2)+f(0)=2$ or $L \\leq 2f(1)=2$ so $f(4)=2 \\leq g(4)$.\n\nThis finishes the problem. $\\blacksquare$[/hide]"
+        },
+        {
+            "author": {
+                "name": "YaoAOPS",
+                "id": 552480
+            },
+            "post_number": 4,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/7/2/6cc5fbc6293776a9ea9ffdfe9ebb33ecdf400d.png",
+                    "name": "construction.png"
+                }
+            ],
+            "date": {
+                "str": "Jul 9, 2024, 10:04 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 9,
+                "hour": 22,
+                "minute": 4,
+                "formatted": "09.07.2024 22:04"
+            },
+            "text": "The construction can be reverse engineered from the above sol. Here's an attached image for the odd $n$ case.\nRandom Thoughts[hide]The even $n$ case follows by base case $n = 6$ with the base configuration doubled to get a length of $4$.\nThe sol attached above also wouldn't generalize to the square case, because if you cut up a square board you get a lot of rectangles.\nThis generalization might, but I think you need to flip a bunch of rows? or something.\n\nAnyways I didn't actually do this problem, mostly out of fear. Sad.\n\nAlso if I were to word the hint, I'd probably write something stupid like $\\sqrt[3]{2} < \\frac{\\sqrt{5} + 1}{2}$ or even stupider, $16 < 16 + 8\\sqrt{5}$. god bless.[/hide]\n\nAt default resolutions this attachment shouldn't be visible unless you scroll down so if you scroll down, spoiler warning! I'm not asy-ing this sorry mostly out of laziness."
+        },
+        {
+            "author": {
+                "name": "Sourorange",
+                "id": 1044190
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 12:13 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 12,
+                "minute": 13,
+                "formatted": "17.07.2024 12:13"
+            },
+            "text": "\n\nIAmTheHazard wrote:\nYou can pose this problem with squares instead of trapezoids: tile an $r \\times r$ square with a $1 \\times 1$ square removed from its corner with $n$ squares; how large can $r$ be.\n\nWeirdly enough, this version came to the problem author in a dream where it appeared on the RELMO. Even weirder, the answer to this problem is seemingly the same as the original, but we haven't been able to find a proof\u2014just a construction.\n\n\n\nIf you're stuck on the original problem, here's a pretty important hint: Hint[hide]The answer is not $\\Theta(2^{n/3})$[/hide]\n\n\nA useful hint! After seeing it, I know I got zero points on this problem"
+        }
+    ]
+}

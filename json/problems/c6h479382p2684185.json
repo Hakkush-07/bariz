@@ -1,0 +1,176 @@
+{
+    "source": "Iran TST 2012-Second exam-2nd day-P6",
+    "tags": [
+        "function",
+        "induction",
+        "ratio",
+        "LaTeX",
+        "combinatorics proposed",
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "goodar2006",
+                "id": 72731
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "May 13, 2012, 3:41 PM",
+                "year": 2012,
+                "month": 5,
+                "day": 13,
+                "hour": 15,
+                "minute": 41,
+                "formatted": "13.05.2012 15:41"
+            },
+            "text": "We call a subset $B$ of natural numbers loyal if there exists natural numbers $i\\le j$ such that $B=\\{i,i+1,\\ldots,j\\}$. Let $Q$ be the set of all loyal sets. For every subset $A=\\{a_1<a_2<\\ldots<a_k\\}$ of $\\{1,2,\\ldots,n\\}$ we set\n\\[f(A)=\\max_{1\\le i \\le k-1}{a_{i+1}-a_i}\\qquad\\text{and}\\qquad g(A)=\\max_{B\\subseteq A, B\\in Q} |B|.\\]Furthermore, we define \\[F(n)=\\sum_{A\\subseteq \\{1,2,\\ldots,n\\}} f(A)\\qquad\\text{and}\\qquad G(n)=\\sum_{A\\subseteq \\{1,2,\\ldots,n\\}} g(A).\\]Prove that there exists $m\\in \\mathbb N$ such that for each natural number $n>m$ we have $F(n)>G(n)$.  (By $|A|$ we mean the number of elements of $A$, and if $|A|\\le 1$, we define $f(A)$ to be zero).\n\nProposed by Javad Abedi"
+        },
+        {
+            "author": {
+                "name": "MellowMelon",
+                "id": 29126
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "May 13, 2012, 6:27 PM",
+                "year": 2012,
+                "month": 5,
+                "day": 13,
+                "hour": 18,
+                "minute": 27,
+                "formatted": "13.05.2012 18:27"
+            },
+            "text": "Define $A^i$ to be the symmetric difference of $A$ and the set $\\{x \\in \\mathbb{N} \\mid \\min(A) < x < \\max(A)\\}$; if $|A| < 2$ then just set $A^i = A$. What this operation does is fix the minimum and maximum elements but take the complement of everything in between. Since $(A^i)^i = A$, this is a one-to-one correspondence among sets of natural numbers.\n\nFor a subset $A$, let $B$ be the largest loyal subset of $A$, and let $k = B \\cap \\{\\min(A), \\max(A)\\}$. Then $f(A^i) - g(A) = 1 - k$. This is because the largest value of $a_{i+1} - a_i$ in $A^i$ corresponds to the largest loyal subset $B$ in $A$. Usually $a_{i+1} - a_i$ will be one higher than $|B|$, unless if $B$ contains either of the max or min when $a_{i+1} - a_i$ will shrink by one for each.\n\nLet $S_k$ be the set of all subsets of $\\{1, 2, \\ldots k\\}$ with $1,k \\in S_k$, and let $s_k = \\sum_{A \\in S_k} f(A) - g(A)$. It can be computed that $s_0 = 0, s_1 = s_2 = s_3 = s_4 = s_5 = -1$. However we claim that $s_k \\geq 2^{k-6} - 1$ for all $k \\geq 6$. Consider all subsets $A$ in $S_k$ with $1,3,4,k \\in A$ but $2,k-1 \\notin A$. All such subsets $A$ have their largest loyal subset containing neither $1$ nor $k$, so $f(A^i) - g(A) = 1$ for them. There are $2^{k-6}$ such subsets. On the other hand, the only subset for which $f(A^i) - g(A) = -1$ is when $A = \\{1, 2, \\ldots k\\}$. Therefore when we sum over all subsets we get at least $2^{k-6} - 1$.\n\nConsider the value of $F(n) - G(n)$. Let $T_{i,j}$ be all subsets with $\\min(A) = i$ and $\\max(A) = j$. Then the sum of $f(A) - g(A)$ over all subsets in $T_{i,j}$ is $s_{j-i}$. For each value of $j-i$ there are $n+1-(j-i)$ ways to pick $i,j$. So we get that\n\\[F(n) - G(n) = ns_1 + (n-1)s_2 + (n-2)s_3 + \\cdots + 2s_{n-1} + s_n.\\]\nOnly $s_1, s_2, s_3, s_4, s_5$ are negative, and these first five terms sum to $-5n-10$. On the other hand $s_n \\geq 2^{n-6} - 1$, and a simple induction shows $2^{n-6} > 5n+11$ for all $n \\geq 13$. Thus, $F(n) - G(n) > 0$ for all $n \\geq 13$, so $m = 13$ solves the problem. (this is not the smallest such $m$ of course)"
+        },
+        {
+            "author": {
+                "name": "abconjecture",
+                "id": 111580
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "May 13, 2012, 10:20 PM",
+                "year": 2012,
+                "month": 5,
+                "day": 13,
+                "hour": 22,
+                "minute": 20,
+                "formatted": "13.05.2012 22:20"
+            },
+            "text": "Nice! May I ask what's the motivation behind this argument? How did you find this solution? I only thought of just taking complements (which doesn't work), instead of the bijection you used."
+        },
+        {
+            "author": {
+                "name": "MellowMelon",
+                "id": 29126
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "May 14, 2012, 1:39 AM",
+                "year": 2012,
+                "month": 5,
+                "day": 14,
+                "hour": 1,
+                "minute": 39,
+                "formatted": "14.05.2012 01:39"
+            },
+            "text": "I also tried complements at first. My motivation was that it didn't go so well, but it was close enough that I was sure I could tweak it. I thought about how if the definition of $f(A)$ allowed for using $0$ or $n+1$ as an $a_i$ the complements argument would work flawlessly. Then I tried to modify the definition I already had to match that idealized scenario, and figured out that I could just use the min and max elements the set already had as the equivalent of a $0$ and $n+1$."
+        },
+        {
+            "author": {
+                "name": "Swistak",
+                "id": 89593
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "May 29, 2012, 8:26 PM",
+                "year": 2012,
+                "month": 5,
+                "day": 29,
+                "hour": 20,
+                "minute": 26,
+                "formatted": "29.05.2012 20:26"
+            },
+            "text": "I think simply taking complements can bring us to solution.\nNote that this is only sketch of a solution, there will be a lot of vagueness and won't gain much points for such solution in contest, but I write it only to enlighten my simple idea.\n\nLet's say that set A is average if its greatest subset of consecutive elements is neither on its start nor its end and complement of A has the same property.\n\nIf B is complement of A and they are \"average\" we have $f(A)+f(B)=g(A)+g(B)+2$. Let $h(A)=f(A)+f(B)-g(A)-g(B)$. So if A is average, $h(A)=2$ and our goal is to prove that $\\sum h(A)>0$ for sufficiently large $n$.\nThe main idea of my solution was that if we are looking on very big sets, little of them aren't average.\n\nFor convenience let's assume that if our set isn't average, its longest series of consecutive elements (or consecutive numbers which are NOT in A) is on its start. We will later fix this assumption.\n\nFor example consider presence of elements from set $\\{ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 \\}$ in our sets.\nFirstly, consider case, when not all of them are in $A$. If A is average, $h(A)=2$ and if A isn't average $h(A) \\geq -16$ (16 instead of 9, 10, 11 or whatever, because we are dealing with problem when something can be sufficiently large, so it really doesn't matter). But if $n$ is sufficiently large, ratio of sets which aren't average, to all possible sets, can be arbitrarily small. Let's call it $\\epsilon$. So if we sum up $h(A)$ for such $A's$, we will get something about $(2^n-2^{n-10}-2^n \\cdot \\epsilon)\\cdot 2 - 16 \\cdot 2^n \\cdot \\epsilon =2^{n}  ( (1- 2^{-10}- \\epsilon) \\cdot 2 - 16 \\epsilon)$, so it can be very large.\n\nThere are still cases, when there are all of $\\{ 1, 2, ..., 10 \\}$ in A, but they also don't change very much. Let's assume that in our set A are all of $\\{ 1, 2, ..., k \\}$, but $k+1$ not (and now we don't care about ending). $h(A) \\geq -k-7$, but only out of $2^{k+1}$ sets has such a property. So we can estimate sum of $h(A)$ in such a way $\\sum h(A) \\geq 2^n ( \\frac{-k-7}{2^{k+1}})$. And now sum it up for all possible $k$. And we are able to say that $ \\frac{17}{2^{11}}+\\frac{18}{2^{12}}+...$ is still very little in comparison to $2^{n}   (1- 2^{-10}- \\epsilon) \\cdot 2$.\n\nWe didn't care about ending, and what if there aren't any of 1, 2, ..., 10 in A, so there are all of them in its complement, but we can repeat this reasoning and see that contributions of all of these \"bad cases\" for us can be arbitrarily small and $h(A)=2$ for \"nearly all\" of sets. See, what I'm getting at?\n\nIf you see a fatal error or have any doubts, which can break this solution, please write it. I'm aware that it's possible in some places there should be $2^{11}$ instead of $2^{10}$ or other typos, but as I said before, they are trifling matters, because we still can make everything bad for us arbitrarily small. And if you understand my idea and succesfully read this post to the end, I'll be pleased if you let me know about it (maybe in PM), to ensure me that I'm right."
+        },
+        {
+            "author": {
+                "name": "Nevergiveupbtw",
+                "id": 127104
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jun 7, 2012, 5:59 AM",
+                "year": 2012,
+                "month": 6,
+                "day": 7,
+                "hour": 5,
+                "minute": 59,
+                "formatted": "07.06.2012 05:59"
+            },
+            "text": "If we define F(13)>G(13) then we can use induction to solve this problem.\nLet F(n+1)=2F(n)+T(n)\nG(n+1)=2F(n)+K(n)\nWe can count K(n): It is the number of subset A of 1,2,..n sastifying x,...n is in A is the max loyal subset.\nWith each A to increase for K(n) we consider {1,2...n} / A and when n+1 add to it T(n) is increase at least 1.\nSo done."
+        },
+        {
+            "author": {
+                "name": "vntbqpqh234",
+                "id": 90062
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Feb 12, 2013, 3:15 PM",
+                "year": 2013,
+                "month": 2,
+                "day": 12,
+                "hour": 15,
+                "minute": 15,
+                "formatted": "12.02.2013 15:15"
+            },
+            "text": "That my solution maybe long.\nLet $S=${$1,2,3,...,n$}\n$A \\in S$ , and $A=$ {$a_{1},a_{2},...,a_{k}$}\nLet $B_{A}=${$x\\mid a_{i}<x<a_{i+1}$}\nHence $f(A)=g(B_{A})+1$\nLet $B(u,v)\\in S$ and $B(u,v) $ have u is minnimal element, and v is max elements.\nThen $F(n)=\\sum_{A\\in S} f(A)=2^{n}+ \\sum_{0<u,v<n+1} (u-1)(n-v)g(B(u,v))$\nLet $H(n+1)=F(n+1)-F(n)-(G(n+1)-G(n)$\nWe have\n$F(n+1)-F(n)=2^{n}+\\sum_{0<u,v<n+1} (u-1)g(Bu,v)=H(n+1)+\\sum_{v<n}g(Bu,v)+(2^{n-1} + \\sum_{v=n}g(Bu,v)$(*)\n$G(n+1)-G(n)=\\sum_{v=n+1} g(Bu,v)=\\sum_{v<n}g(Bu,v)+ \\sum_{v=n+1, n\\in Bu,v}g(Bu,v)$(**)\nWith n>5 then  $ \\sum_{v=n+1, n\\in Bu,v}g(Bu,v) < 2^{n-1} + \\sum_{v=n}g(Bu,v)$(***)\n(because have $2^{n-1}$ set Bu,v have n and n+1 , and n>5 then have least 2 set haven,n+1 and loyal not have n and n+1)\nHence n>5 and (*) (**) (***)\n$H(n+1)\\geq H(n)+1$\nHence have n such that $H(n)>0$ and hence have m such that $F(n)>G(n)$ all n>m\nwe are done"
+        },
+        {
+            "author": {
+                "name": "antimonyarsenide",
+                "id": 53945
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Feb 19, 2013, 4:36 PM",
+                "year": 2013,
+                "month": 2,
+                "day": 19,
+                "hour": 16,
+                "minute": 36,
+                "formatted": "19.02.2013 16:36"
+            },
+            "text": "Quick Solution[hide]It suffices to show that $\\bigtriangleup^2 F(n) > \\bigtriangleup^2 G(n)$ for $n\\geq 7$. Then eventually we will have $\\bigtriangleup F(n) > \\bigtriangleup G(n)$ for sufficiently large $n$, and then $F(n) > G(n)$ for sufficiently large $n$.\nNote that $\\bigtriangleup F(n) = F(n) - F(n-1)$ is the sum of $f(A)$ over the subsets of $\\{1,2,\\cdots n\\}$ containing $n$. Also, $\\bigtriangleup F(n-1)$ is then clearly equal to the sum of $f(A)$ over subsets of $\\{1,2,\\cdots n\\}$ that contain $n$ but not $1$ (just shifting all the elements up by 1 from the former produces the latter), so $\\bigtriangleup^2 F(n) = \\bigtriangleup F(n) - \\bigtriangleup F(n-1)$ is the sum of $f(A)$ over subsets of $\\{1,2,\\cdots n\\}$ that contain both $1$ and $n$. Similarly, $\\bigtriangleup^2 G(n)$ is the sum of $g(A)$ over subsets of $\\{1,2,\\cdots n\\}$ that contain both $1$ and $n$.\n\nLet $Z$ be the set of subsets of $\\{1,2,\\cdots n\\}$ that contain both $1$ and $n$. We can pair up elements of $Z$ as follows: for any set $S \\in Z$, the conjugate of $S$, $S'$, consists of the complement of $Z$ along with $1,n$.\nFor any set $S \\in Z$ besides $\\{1,2,\\cdots n\\}, {1,n}$, let $g(S)=k$. Then there is a string $K$ of $k$ consecutive integers in $S$, while the next integer on either side is not contained. If $K$ includes $1$ or $n$, then $S'$ does not contain any of these $k$ integers besides $1$ or $n$, but contains the integer immediately next to the end of $K$ that is not $1$ or $n$, so $f(S')\\geq k = g(S)$.\nIf $K$ does not include $1$ or $n$, then $S'$ does not contain any integers in $K$ but contains the integers on both sides, which are then adjacent in $S'$ when ordered and have a difference of $k+1$, so $f(S')\\geq g(S)+1$.\n\nThis holds for every pair besides $\\{1,2,\\cdots n\\}, {1,n}$. We simply note that $f(\\{1,2,\\cdots n\\})=1, f({1,n})=n-1, g(\\{1,2,\\cdots n\\})=n, g({1,n})=1$, so the sum of $f$ for this pair is one less than the sum of $g$ for this pair. It suffices to show that there exist two sets $S$ where $K$ does not include $1$ or $n$, because then $\\bigtriangleup^2 F(n)=\\sum_{A\\in Z} f(A) \\geq 1+\\sum_{A\\in Z} g(A) > \\bigtriangleup^2 G(n)$. But for this we can simply take $S=\\{1,3,4,n\\}$ and $S=\\{1,4,5,n\\}$, for both of which $f(S) + f(S') = n-4 + 3 > n-4 + 2 = g(S) + g(S')$.\n\nSo $\\bigtriangleup^2 F(n) > \\bigtriangleup^2 G(n)$ for $n\\geq 7$, and so $F(n)>G(n)$ for all $n$ greater than some $m$ sufficiently large.[/hide]"
+        },
+        {
+            "author": {
+                "name": "yugrey",
+                "id": 76247
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Feb 20, 2013, 2:52 AM",
+                "year": 2013,
+                "month": 2,
+                "day": 20,
+                "hour": 2,
+                "minute": 52,
+                "formatted": "20.02.2013 02:52"
+            },
+            "text": "Antimonyarsenide, ah recursive methods works too.  Well you don't need them.  You can just replace $1$ and $n$ with the max and min of the subset which ends up working even if the set does not contain $1$ or $n$.  That's what I did, and also what MellowMellon did.  I guess recursion style methods are more motivated than this, but when doing the problem I decided against recursion since I knew the problem writers had a different way in mind.  I would argue my way is more elegant.\n\nI posted my solution here:\n\nhttp://www.artofproblemsolving.com/blog/82627.\n\nCopying all the LaTeX is annoying.  Once again it's basically the same as MellowMellon's solution.  His motivation turns out to be pretty much the exact same as mine.  Great minds think alike, I guess."
+        }
+    ]
+}

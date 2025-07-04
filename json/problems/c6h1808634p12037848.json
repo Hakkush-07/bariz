@@ -1,0 +1,84 @@
+{
+    "source": "2019 Olympic Revenge #5",
+    "tags": [
+        "function",
+        "number theory",
+        "prime numbers",
+        "modular arithmetic"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "pablock",
+                "id": 362344
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 23, 2019, 9:23 PM",
+                "year": 2019,
+                "month": 3,
+                "day": 23,
+                "hour": 21,
+                "minute": 23,
+                "formatted": "23.03.2019 21:23"
+            },
+            "text": "Define $f: \\mathbb{N} \\rightarrow \\mathbb{N}$ by $$f(n) = \\sum \\frac{(1+\\sum_{i=1}^{n} t_i)!}{(1+t_1) \\cdot \\prod_{i=1}^{n} (t_i!) }$$where the sum runs through all $n$-tuples such that $\\sum_{j=1}^{n}j \\cdot t_j=n$ and $t_j \\ge 0$ for all $1 \\le j \\le n$.\nGiven a prime $p$ greater than $3$, prove that $$\\sum_{1 \\le i < j <k \\le p-1 } \\frac{f(i)}{i \\cdot j \\cdot k} \\equiv \\sum_{1 \\le i < j <k \\le p-1 } \\frac{2^i}{i \\cdot j \\cdot k} \\pmod{p}.$$"
+        },
+        {
+            "author": {
+                "name": "a1267ab",
+                "id": 175246
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 4, 2019, 6:13 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 4,
+                "hour": 18,
+                "minute": 13,
+                "formatted": "04.07.2019 18:13"
+            },
+            "text": "Part 1: Determining $f$\nWe let $f(0)=1$ and $y=x^2+x^3+x^4+\\dotsb=\\frac{x^2}{1-x}$. The generating function for $f$ is given by\n\\begin{align*}\n\\sum_{n\\geq 0}f(n)x^n &= \\sum_{k\\geq 0}\\sum_{\\ell\\geq 0}\\binom{k+1+\\ell}{\\ell}x^ky^{\\ell} \\\\\n&=\\sum_{k\\geq 0}\\frac{x^k}{(1-y)^{k+2}} \\\\\n&= \\frac{1}{(1-y)^2}\\left(\\frac{1}{1-\\frac{x}{1-y}}\\right) \\\\\n&= \\frac{(1-x)^2}{(1-x-x^2)(1-2x)} \\\\\n&= \\frac{1}{1-2x}-\\frac{x}{1-x-x^2}.\n\\end{align*}Why?[hide]The $x^ky^{\\ell}$ term corresponds to tuples $(t_1, t_2, t_3, \\dotsc)$ where $k=t_1$ and $\\ell=t_2+t_3+\\dotsb$. From the expansion of the $y^{\\ell}$ term we get the multinomial coefficient $\\binom{\\ell}{t_2, t_3, \\dotsc}$ and then we multiply it by $\\binom{k+1+\\ell}{\\ell}$ to get the correct value for $f$.[/hide]\nFrom here we can see that $f(n)=2^n-F_n$ where $F_n$ is the $n$th Fibonacci number.\n\nPart 2: Calculating $\\pmod{p}$\nFrom the previous part, we wish to show that\n\\[\\sum_{1 \\le i < j <k \\le p-1 } \\frac{F_i}{i \\cdot j \\cdot k} \\equiv 0 \\pmod{p}.\\]This is as far as I've gotten. Perhaps someone else can do this part or I will revisit it later."
+        },
+        {
+            "author": {
+                "name": "Davi Medeiros",
+                "id": 40935
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jul 29, 2019, 8:59 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 29,
+                "hour": 20,
+                "minute": 59,
+                "formatted": "29.07.2019 20:59"
+            },
+            "text": "I'll complete a1267ab solution, using this very useful lemma and some congruences with multiplicative inverses.\n\nLemma: For all $m,n\\ge0$:\n$$\\sum_{k=0}^{n} \\binom{m+n}{k}(-1)^{n-k}F_{n-k}=-\\sum_{k=0}^{n} \\binom{m+k-1}{k}F_{n-k}$$Proof: Induction on $m+n$. For $m=n=0$:\n$$\\sum_{k=0}^{n} \\binom{m+n}{k}(-1)^{n-k}F_{n-k}=\\binom{0}{0}(-1)^{0}F_{0}=0=-\\binom{0+0-1}{0}F_{0}=-\\sum_{k=0}^{n} \\binom{m+k-1}{k}F_{n-k}$$For $m=0,n=1$:\n$$\\sum_{k=0}^{n} \\binom{m+n}{k}(-1)^{n-k}F_{n-k}=\\binom{1}{0}(-1)^{1}F_{1}+\\binom{1}{1}(-1)^{0}F_{0}=-1=-\\binom{0+0-1}{0}F_{1}-\\binom{0+1-1}{1}F_{0}=-\\sum_{k=0}^{n} \\binom{m+k-1}{k}F_{n-k}$$For $m=1,n=0$:\n$$\\sum_{k=0}^{n} \\binom{m+n}{k}(-1)^{n-k}F_{n-k}=\\binom{1}{0}(-1)^{0}F_{0}=0=-\\binom{1+0-1}{0}F_{0}=-\\sum_{k=0}^{n} \\binom{m+k-1}{k}F_{n-k}$$Now, suppose that for, $m+n\\le a+b$, the lemma is true. We have, by hypothesis:\n$$\\sum_{k=0}^{b} \\binom{a+b}{k}(-1)^{b-k}F_{b-k}=-\\sum_{k=0}^{b} \\binom{a+k-1}{k}F_{b-k}  (m=a,n=b)...(1)$$$$\\sum_{k=0}^{b+1} \\binom{a+b}{k}(-1)^{b+1-k}F_{b+1-k}=-\\sum_{k=0}^{b+1} \\binom{a+k-2}{k}F_{b+1-k} (m=a-1,n=b+1)$$$$\\Rightarrow (-1)^{b+1}F_{b+1}+\\sum_{k=0}^{b} \\binom{a+b}{k+1}(-1)^{b-k}F_{b-k}=-\\left[ F_{b+1} + \\sum_{k=0}^{b} \\binom{a+k-1}{k+1}F_{b-k} \\right]...(2)$$$(1)+(2)$ yelds:\n$$\\Rightarrow (-1)^{b+1}F_{b+1}+\\sum_{k=0}^{b} \\left(\\binom{a+b}{k}(-1)^{b-k}F_{b-k} + \\binom{a+b}{k+1}(-1)^{b-k}F_{b-k}  \\right)=-\\left[ F_{b+1} + \\sum_{k=0}^{b} \\left(\\binom{a+k-1}{k}F_{b-k} + \\binom{a+k-1}{k+1}F_{b-k} \\right) \\right]$$$$\\Rightarrow \\binom{a+b+1}{0}(-1)^{b+1}F_{b+1}+\\sum_{k=0}^{b} \\binom{a+b+1}{k+1}(-1)^{b-k}F_{b-k} =-\\left[ \\binom{a-1}{0}F_{b+1} + \\sum_{k=0}^{b} \\binom{a+k}{k+1}F_{b-k} \\right]$$$$\\Rightarrow \\sum_{k=0}^{b+1} \\binom{a+b+1}{k+1}(-1)^{b+1-k}F_{b+1-k} =-\\left[ \\sum_{k=0}^{b+1} \\binom{a+k-1}{k}F_{b+1-k} \\right]$$\nand the lemma follows by induction.\n\nPut $m=0, n=p$ on the lemma. We have:\n$$\\sum_{k=1}^{p-1} \\binom{p}{k}(-1)^{p-k}F_{p-k}=0 ...(*)$$Put $m=p, n=p$ on the lemma. We have:\n$$\\sum_{k=0}^{p} \\binom{2p}{k}(-1)^{p-k}F_{p-k}= -\\sum_{k=0}^{p} \\binom{p+k-1}{k}F_{p-k} ...(**)$$\nLet $H_{k-1} = \\sum_{0<i<k} \\frac{1}{i}$ and $L_{k-1}=\\sum_{0<i<j<k} \\frac{1}{ij}$. Then:\n$$\\binom{p}{k}=\\dfrac{p}{k} \\binom{p-1}{k-1} = (-1)^{k-1}.\\dfrac{p}{k} \\left( \\prod_{0<j<k} \\left( 1-\\dfrac{p}{j} \\right) \\right)$$$$\\Rightarrow \\binom{p}{k} \\equiv (-1)^{k-1}. \\dfrac{p}{k}.\\left( 1 - pH_{k-1} +p^2 L_{k-1} \\right) \\pmod{p^4}...(a)$$In a similar way, we have:\n$$\\binom{2p}{k} \\equiv (-1)^{k-1}. \\dfrac{2p}{k}.\\left( 1 - 2pH_{k-1} +4p^2 L_{k-1} \\right) \\pmod{p^4}...(b)$$$$\\binom{p+k-1}{k} \\equiv \\dfrac{p}{k}.\\left( 1 + pH_{k-1} + p^2 L_{k-1} \\right) \\pmod{p^4}...(c)$$Substituting $(a),(b),(c)$ in $(*),(**)$, we have:\n$$(*): pS_1-p^2 S_2 +p^3 S_3 \\equiv 0 \\pmod{p^4} $$$$(**):  2pS_1 -4p^2 S_2 +8p^3 S_3 \\equiv -pS-1 -p^2 S_2 -p^3 S_3 \\pmod{p^4} $$Where:\n$$S_1 = \\sum_{0<i<p} \\dfrac{F_{p-i}}{i};S_2 = \\sum_{0<i<j<p} \\dfrac{F_{p-j}}{ij};S_3 = \\sum_{0<i<j<k<p} \\dfrac{F_{p-k}}{ijk}$$Then, $pS_1-p^2 S_2 \\equiv -p^3 S_3 \\pmod{p^4} $ and $3pS_1-3p^2 S_2 \\equiv -9p^3 S_3 \\pmod{p^4}$, so $6p^3 S_3 \\equiv 0 \\pmod{p^4}$, and since $p>3$, we have $p|S_3$, as desired."
+        },
+        {
+            "author": {
+                "name": "YIFANK",
+                "id": 698879
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Dec 10, 2021, 4:08 AM",
+                "year": 2021,
+                "month": 12,
+                "day": 10,
+                "hour": 4,
+                "minute": 8,
+                "formatted": "10.12.2021 04:08"
+            },
+            "text": "Here's another way of determining $f$ (I think this one is closer to the proposer's approach)\n$$\nf(n)=\\sum\\binom{1+t_1+t_2+\\dots+t_n}{1+t_1,t_2,\\dots,t_n}\n$$Let $t_1'=1+t_1\\ge 1$ , so we only need to find all n-tuples $(t_1',t_2,\\dots,t_n)$ that satsisfies  $t_1'+\\sum_{j>1}j\\times t_j=n+1,t_1'\\ge 1,t_2,\\dots,t_n\\ge 0$ . Notice that this is actually the number of solution with $t_1'\\ge 0$ subtracted by the number of solution that $t_1'=0$ . By generating function we have\n$$\n\\begin{aligned}\n\\sum f(n)x^{n+1}&=\\sum (x+x^2+\\cdots)^k-\\sum (x^2+x^3+\\cdots)^k\\\\\n&=\\sum(\\frac{x}{1-x})^k-\\sum(\\frac{x^2}{1-x})^k\\\\\n&=(1-\\frac{x}{1-x})^{-1}-(1-\\frac{x^2}{1-x})^{-1}\\\\\n&=\\frac{1-x}{1-2x}-\\frac{1-x}{1-x-x^2}\\\\\n&=(1+\\frac{x}{1-2x})-(1+\\frac{x^2}{1-x-x^2})\\\\\n&=x(\\frac{1}{1-2x}-\\frac{x}{1-x-x^2})\\\\\n\\end{aligned}\n$$"
+        }
+    ]
+}

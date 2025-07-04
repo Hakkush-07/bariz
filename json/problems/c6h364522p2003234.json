@@ -1,0 +1,104 @@
+{
+    "source": "",
+    "tags": [
+        "probability",
+        "combinatorics",
+        "game",
+        "game strategy",
+        "counting",
+        "IMO Shortlist"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "Amir Hossein",
+                "id": 67223
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Aug 31, 2010, 1:08 PM",
+                "year": 2010,
+                "month": 8,
+                "day": 31,
+                "hour": 13,
+                "minute": 8,
+                "formatted": "31.08.2010 13:08"
+            },
+            "text": "Three persons $A,B,C$, are playing the following game:\n\nA $k$-element subset of the set $\\{1, . . . , 1986\\}$ is randomly chosen, with an equal probability of each choice, where $k$ is a fixed positive integer less than or equal to $1986$. The winner is $A,B$ or $C$, respectively, if the sum of the chosen numbers leaves a remainder of $0, 1$, or $2$ when divided by $3$.\n\nFor what values of $k$ is this game a fair one? (A game is fair if the three outcomes are equally probable.)"
+        },
+        {
+            "author": {
+                "name": "malcolm",
+                "id": 50550
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Sep 2, 2010, 1:05 PM",
+                "year": 2010,
+                "month": 9,
+                "day": 2,
+                "hour": 13,
+                "minute": 5,
+                "formatted": "02.09.2010 13:05"
+            },
+            "text": "Consider the generating function\n$G(x) = \\prod_{i=1}^{1986}(1+x^iy)$.\nThe exponent of x in each term of the expanded generating function gives the sum of the elements of the subset, and the exponent of the y gives the number of elements. Thus, we need to find the number of terms in each of the sums $ \\sum_{i\\equiv 0 (mod 3)}x^iy^k$ and $ \\sum_{i\\equiv 2 (mod 3)}x^iy^k$.\nFor the first sum, using a roots of unity filter, we want the coefficient of $y^k$ in\n$\\frac{\\prod_{i=1}^{1986}((1+w^iy) + \\prod_{i=1}^{1986}(1+w^2iy) + \\prod_{i=1}^{1986}(1+w^3iy))}{3}$\n$=\\frac{2((1+y)(1+wy)(1+w^2y))^{662} + (1+y)^{1986}}{3}$\n$=\\frac{2(1+y^3)^{662} + (1+y)^{1986}}{3}$\nWhere $w$ is a primitive cubic root of unity.So the coefficient of $y^k$ is\n$  \\begin{cases}\\frac{\\binom{1986}{k}}{3}\\text{ if }3\\nmid k\\\\ \\frac{\\binom{1986}{k}+2\\binom{662}{k/3}}{3}\\text{ if }3|k\\end{cases} $\nThe second sum is the same as $ \\sum_{i\\equiv 0 (mod 3)}x^{i+1}y^k$\nSo using the roots of unity filter again on $xG(x)$ we want to find the coefficient of $y^k$ in\n$\\frac{w\\prod_{i=1}^{1986}((1+w^iy) + w^2\\prod_{i=1}^{1986}(1+w^2iy) + w^3\\prod_{i=1}^{1986}(1+w^3iy))}{3}$\n$=\\frac{(w+w^2)((1+y)(1+wy)(1+w^2y))^{662} + (1+y)^{1986}}{3}$\n$=\\frac{(w+w^2)(1+y^3)^{662} + (1+y)^{1986}}{3}$\n$=\\frac{(1+y)^{1986} - (1+y^3)^{662}}{3}$\nSo the coefficient of $y^k$ is\n$  \\begin{cases}\\frac{\\binom{1986}{k}}{3}\\text{ if }3\\nmid k\\\\ \\frac{\\binom{1986}{k}-\\binom{662}{k/3}}{3}\\text{ if }3|k\\end{cases} $\n\nClearly, the two are equal iff $3\\nmid k$. In this case since the total number of subsets is $\\binom{1986}{k}$, the number with sum congruent to 1 modulo 3 is also $\\frac{\\binom{1986}{k}}{3}$ and thus remainders 0,1,2 have equal chances iff $3\\nmid k$."
+        },
+        {
+            "author": {
+                "name": "kevinatcausa",
+                "id": 3590
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Sep 2, 2010, 8:13 PM",
+                "year": 2010,
+                "month": 9,
+                "day": 2,
+                "hour": 20,
+                "minute": 13,
+                "formatted": "02.09.2010 20:13"
+            },
+            "text": "A variant on this problem actually appeared as problem $6$ in the 1995 IMO.  Here's a solution based in part on the combinatorial solution to that problem:\n\nGiven a subset $S$ and an integer $j$ in $\\{1, \\dots, 662\\}$, we call $S$ consistent for $j$ if $\\{3j-2, 3j-1, 3j\\}$ are either all in $S$, or all not in $S$.  Now consider the following operation on a set $S$:  If $S$ is consistent for every $j$, do nothing.  Otherwise, find the smallest $j$ for which $S$ is not consistent, and \"rotate\" $S$ within the group of $3$ by replacing $3j-2$ by $3j-1$, replacing $3j-1$ by $3j$, and replacing $3j$ by $3j-2$.\n\nExample: If $S=\\{1,2,3,7,9\\}$, then $j=3$ and we replace $S$ by $\\{1,2,3,8,7\\}$.  Applying it again would replace $S$ by $\\{1,2,3,9,8\\}$, and applying it again would return you to $\\{1,2,3,7,9\\}$.    On the other hand, the operation would do nothing to $\\{1,2,3,7,8,9\\}$.\n\nThis operation splits the $k$ element subsets into groups of size $3$, along with possibly some fixed points.  Within each group of size $3$, the sets correspond to $3$ different winners, so the game is fair.  However, all the fixed points are winners for $A$ (since $3$ always divides $(3j-2)+(3j-1)+3j$).  So the game's fair iff there are no fixed points.  But fixed points occur exactly when $3$ divides $k$."
+        },
+        {
+            "author": {
+                "name": "A-Thought-Of-God",
+                "id": 492956
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Apr 28, 2021, 4:35 PM",
+                "year": 2021,
+                "month": 4,
+                "day": 28,
+                "hour": 16,
+                "minute": 35,
+                "formatted": "28.04.2021 16:35"
+            },
+            "text": "I learned this trick today so I will post my solution. \n\nSolution[hide]We claim that $k \\not\\equiv 0 \\pmod{3}$ must hold.\n\nLet $S$ be the set $\\{1,2,\\dots,1986\\}$. Let $x_{ki}$ denote the number of subsets, having length $k,$ sum $i \\pmod{3}$. Note that, for $A,B,C$ to have equal chances winning, $x_{k0}=x_{k1}=x_{k2}$ must hold. Call this common value $m$. Let $\\omega \\neq 1$ be third root of unity. Note that $$ \\displaystyle 0=\\sum_{i=0}^2 x_{ki}\\omega^i=\\sum_{\\{c_1,c_2, \\dots, c_k \\} \\subseteq S} \\omega^{c_1+c_2+\\dots+c_k}$$which is the coefficient of $x^{n-k}$ in $P(x)=(x+\\omega)(x+\\omega^2) \\dots (x+\\omega^{1986})$. Since $\\omega^3=1$ we have $$P(x) = [(x+\\omega)(x+\\omega^2)(x+1)]^{667}=[(x^2-x+1)(x+1)]^{667}=(x^3+1)^{667}$$Note that the general term of this sequence is $$\\binom{667}{k}x^{3k}$$But since the coefficient of $x^{n-k}$ is $0, n-k \\not\\equiv 0 \\pmod{3}$ which is equivalent to $k \\not\\equiv 0 \\pmod{3}$. This finishes the problem. $\\blacksquare$[/hide]"
+        },
+        {
+            "author": {
+                "name": "onyqz",
+                "id": 1146788
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jan 2, 2025, 12:50 PM",
+                "year": 2025,
+                "month": 1,
+                "day": 2,
+                "hour": 12,
+                "minute": 50,
+                "formatted": "02.01.2025 12:50"
+            },
+            "text": "same as @above, so storage\nsolution[hide]Consider $P(x)=(1+\\omega x)(1+\\omega^2x)\\cdots(1+\\omega^nx)$, with $\\omega =e^{\\frac{2i\\pi}{k}}$.\nIf $c_0, c_1, c_2$ are the number of $k$-element subsets of $\\{1,\\dots,1986\\}$ with sum of elements $\\equiv 0,1,2 \\mod 3$ respectively.\nNote that $[x^k]P(x)=c_0+c_1\\omega+c_2\\omega^2=0$ if and only if $c_0=c_1=c_2$.\nBut we also note that\n\\begin{align*}\n    P(x)&= (1+\\omega x)(1+\\omega^2x)\\cdots(1+\\omega^nx) \\\\\n    &=((1+x)(1+\\omega x)(1+\\omega ^2 x))^{662} \\\\\n    &=(1+x^3)^{662},\n\\end{align*}so $[x^k]P(k)=0$ if and only if $k\\equiv 1,2 \\mod 3$.\nThis concludes the problem. $\\square$[/hide]"
+        }
+    ]
+}

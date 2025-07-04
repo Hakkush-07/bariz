@@ -1,0 +1,285 @@
+{
+    "source": "Croatia TST 2016",
+    "tags": [
+        "matrix",
+        "combinatorics",
+        "linear combination",
+        "Coloring",
+        "cauchy schwarz",
+        "Croatia",
+        "TST 2016"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "danepale",
+                "id": 180456
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Apr 27, 2016, 8:21 PM",
+                "year": 2016,
+                "month": 4,
+                "day": 27,
+                "hour": 20,
+                "minute": 21,
+                "formatted": "27.04.2016 20:21"
+            },
+            "text": "Let $N$ be a positive integer. Consider a $N \\times N$ array of square unit cells. Two corner cells that lie on the same longest diagonal are colored black, and the rest of the array is white. A move consists of choosing a row or a column and changing the color of every cell in the chosen row or column.\nWhat is the minimal number of additional cells that one has to color black such that, after a finite number of moves, a completely black board can be reached?"
+        },
+        {
+            "author": {
+                "name": "shinichiman",
+                "id": 109227
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Apr 28, 2016, 2:33 PM",
+                "year": 2016,
+                "month": 4,
+                "day": 28,
+                "hour": 14,
+                "minute": 33,
+                "formatted": "28.04.2016 14:33"
+            },
+            "text": "Answer[hide]For $2 \\times 2$, there's no need additional cells.\nFor $N \\times N$ with $N \\ge 3$, the minimal number of additional cells is $2N-4$.[/hide]\n\nSolution[hide]For $2 \\times 2$, it's clear to see that there's no need for additional cells.\n\nFor $N \\times N$ with $N \\ge 3$, we rephrase the problem to have a better approach.  We denote a black cell as it has $-1$ in it, a white cell as it has $1$ in it. A move is denoted as choosing a column or a row and times every number in that row (or column) by $-1$. Hence, if we denote $a_1,a_2, \\cdots , a_N$ as the number of times we time column $1,2 \\cdots , N$ by $-1$ (or number of times making a move), respectively. Similar to $b_1,b_2, \\cdots , b_N$ for column. Hence, after some move to get all black board, cell $(i,j)$ (column $i$, row $j$) has timed to $(-1)^{a_i+b_j}$.\n\nThis means that if a cell $(i,j)$ has black as its initial colour, or has $-1$ as it initial number, then $(-1)\\cdot(-1)^{a_i+b_j}=-1$ or $a_i+b_j$ is even. If a cell $(i,j)$ has $1$ as it initial number, then $a_i+b_j$ is odd.\n\nNow, to the finding minimum part.\n\nCase 1. Initially, if column $1$ has only cell $(1,1)$ coloured black (or has $-1$ written on it) then $a_1+b_i$ must have the same parity for all $2 \\le i \\le N$ (since they all start with white colour and all end with black colour) or $b_i  \\; ( 2 \\le i \\le N)$ have the same parity. On the other hand, since cell $(N,N)$ is black cell therefore, cells $(N,i) \\; (2 \\le i \\le N)$ must also have black cells at the beginning in order to satisfy all $b_i \\; (2 \\le i \\le N)$ have same parity.\n\nSince $b_i \\; (2 \\le i \\le N)$ must have the same parity so consider any column from $2$ to $N-1$, either it has $1$ black cell at the beginning or $N-1$ black cells at the beginning. So, each column from $2$ to $N-1$ need at least $1$ black cell. So the number of additional cells in this case is $2N-4$.\nWe can easily check that this minimum works by add come black cells as below figure. We reach a completely black board by changing colour for the first $N-1$ column and then changes the colour of the first row.\n[asy][asy] fill((0,8)--(8,8)--(8,9)--(0,9)--cycle, gray); \nfill((8,8)--(9,8)--(9,0)--(8,0)--cycle, gray);\n for (int i=0; i<=9; ++i) { draw((0,i)--(9,i)^^(i,0)--(i,9)); } \n[/asy][/asy]\n\nCase 2. If there are at least $2$ black cells in column $1$, let says $x \\ge 2$ black cells in column $1$. Similar to case 1, by considering the parity of $b_i$, we obtain each next column either have $x \\ge 2$ black cells or $n-x \\ge 2$ black cells. Hence, the minimum number of cells required is $2(N-2)+2=2N-2>2N-4$. So $2N-4$ is the better minimum.\n\nThus, for $N \\ge 3$, the answer is $2N-4$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "SFScoreLow",
+                "id": 245810
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Apr 30, 2016, 4:40 AM",
+                "year": 2016,
+                "month": 4,
+                "day": 30,
+                "hour": 4,
+                "minute": 40,
+                "formatted": "30.04.2016 04:40"
+            },
+            "text": "Inductive solution. We prove that at least $2N-4$ additional squares must be colored black. Number the rows $1$ to $N$ from bottom to top and columns $1$ to $N$ from left to right. Initially cells $(1,1)$ and $(N, N)$ are black.\n\nLemma. Every $2 \\times 2$ square must contain an even number of black squares to begin with.\nProof. A move does not change the parity of the number of black squares within a $2 \\times 2$ square since we either change $1, -1 \\longleftrightarrow -1, 1$ or $1, 1 \\longleftrightarrow -1, -1$. $\\blacksquare$\n\nLet $(i, j)_S$ denote the square containing cells $(i, j), (i+1, j), (i, j+1), (i+1, j+1)$.\n\nFinally, proceed by induction. Base case $N = 2$ is trivial.  Consider an $N \\times N$ board. The squares $(1,1)_S$ and $(N-1, N-1)_S$ must contain at least one other black cell. Suppose cell $(2,2)$ (or $(N-1, N-1)$ symmetrically) is colored. If there are two black cells in the first row or first column, we can invoke the induction hypothesis to get that there are at least $2(N-1) - 2 + 2 = 2N-2$ black cells on the board to begin with. If, collectively, row $1$ and column $1$ contain only one black cell (on $(1,1)$) we can consider the two sequence of squares $(1, 2)_S \\rightarrow (1,3)_S \\rightarrow \\cdots \\rightarrow (1, N-1)_S$ and $(2,1)_S \\rightarrow (3, 1)_S \\rightarrow \\cdots \\rightarrow (N-1, 1)_S$ to get that there are at least $2(N-1)+1 = 2N-1$ black squares on the board. So we can assume that neither $(2,2)$ nor $(N-1, N-1)$ are colored.\n\nWLOG $(1,2)$ is colored black. If $(N, N-1)$ is also coloured, we consider $(1, 2)_S \\rightarrow (1,3)_S \\rightarrow \\cdots \\rightarrow (1, N-1)_S$ and $(N-1,N-2)_S \\rightarrow (N-1, N-3)_S \\rightarrow \\cdots \\rightarrow (N-1, 1)_S$ to get that there are at least $2N$ black squares (each square in the sequences above 'adds' a black cell, creating a snake-like pattern extending across the board. Note that by adding a black cell to $(1, k)_S$ we also add one to $(1, k+1)_S$ because otherwise $(2,2)$ must be colored black). Hence (since $(N, N-1)$ and $(N-1, N-1)$ are both white) $(N-1, N)$ is colored black. This allows us to consider $(1, 2)_S \\rightarrow (1,3)_S \\rightarrow \\cdots \\rightarrow (1, N-2)_S$ and $(N-1, N-1)_S \\rightarrow (N-2, N-1) \\rightarrow \\cdots \\rightarrow (2, N-1)$ to conclude that at least $2(N-1) = 2N-2$ squares are colored unless the cell $(2, N-1)$, the overlap of $(1, N-2)_S$ and $(2, N-1)_S$, is black. But then cell $(1, N)$ must be colored black so that $(1, N-1)_S$ contains two black cells. In all cases we must have at least $2N-2$ squares colored black in order for the procedure to work. The construction is noted in the post above."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Aug 4, 2020, 6:57 AM",
+                "year": 2020,
+                "month": 8,
+                "day": 4,
+                "hour": 6,
+                "minute": 57,
+                "formatted": "04.08.2020 06:57"
+            },
+            "text": "Solution from Twitch Solves ISL:\n\nThe answer is $2n-4$ additional cells.\n\nWe'll do the usual reduction: all the moves commute with each other and doing the same move twice does nothing. Also, it'll be more natural to get from all-white to the ``starting'' state; we'll do so as they are equivalent anyways.\n\nThus, we may as well assume (by permuting rows/columns)\n\nwe operated on the first $a$ rows;\nwe operated on the first $b$ columns.\n\nThe given hypothesis is equivalent to saying that if we do this operation on an initially empty board, then we got $k$ black cells, and at least two of them are not in the same row or column. The problem asks for the smallest possible value of $k-2$.\nHowever, the point is that we have the explicit value \\[ k = a(n-b) + b(n-a). \\]It will be more economical actually to write \\[ n^2 - k = ab + (n-a)(n-b) \t\\le \\sqrt{ \\left( a^2+(n-a)^2 \\right) \t\\left( b^2+(n-b)^2 \\right)}. \\]We now analyze two cases:\n\nIf any of $a$ or $b$ are $0$ or $n$, \twe may directly check we need $k \\ge 2n$ \tin order to have two black cells not in the same row or column.\nOtherwise, $x^2 + (n-x)^2 \\le 1 + (n-1)^2$ \tfor $1 \\le x \\le n-1$, so \t\\[ n^2 - k \\le 1^2 + (n-1)^2 \\]which means $k \\ge 2n-2$.\n\nIn conclusion, $k-2 \\ge 2n-4$; and moreover equality occurs at $a=b=1$, which is checked to indeed work."
+        },
+        {
+            "author": {
+                "name": "bluedragon17",
+                "id": 802241
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Apr 12, 2022, 4:34 AM",
+                "year": 2022,
+                "month": 4,
+                "day": 12,
+                "hour": 4,
+                "minute": 34,
+                "formatted": "12.04.2022 04:34"
+            },
+            "text": "This is a very badly written solution, I am sorry for that  . Also, my solution is almost the same solution as shinichiman's but I did not use the notation he used.\nThe answer is $2N-4$.\n\n$N=2$ is trivial, so we let $N\\ge3$.\nLet $a_{k}$ be the number of times we change the colors in the $k$th column(and similarly $b_k$ for the rows.) For any cell $(i,j)$ we have,\n$\\Rightarrow a_{i} + b_{j} = 2k$ (if $(i,j)$ is black)\nor\n$\\Rightarrow a_{i} + b_{j}= 2k+1$ (if $(i,j)$ is white )\n\n$\\textbf{Case:1}$ There is exactly one black cell in the first column.\n\nSo except for this cell, $a_1 + b_j$ is odd for all $j>1$. But since $(n,n)$ is initially black, we need all of the cells in the $n$th column to be black which gives us $N-2$ more cells( $b_j$ have the same parity). Also, notice that for any $k$th row, $a_k+b_j$ has the same parity, so initially, they are either all black or all white. (leaving the first cell in all the columns). To minimize we keep $1$ black cell in all these columns, so we get another $N-2$ from here giving us a total of $2N-4$ $\\blacksquare$\n\n$\\textbf{Case:2}$ There is more than one black cell in the first column.\n\n$a_1+b_j$ is again odd, so $b_j$ has the same parity but only for the black cells and of course, $j>1$.. So all the cells in the rows of these black cells are either all black or all white, we set all of them to be white to minimize. Thus, if we have $k\\geq2$ additional black cells in the first column, we basically have $N-k$ additional black cells in the rest of the columns except for the last one. Using the same parity argument for the last column, we see that we atleast need $k-2$ additional black cells taking account of the fact that $(N,N)$ is already black.\n$\\Rightarrow$$k+(N-2)(N-k) + k-1 \\geq k + 2(N-2) + k-2 > 2N-4$ $\\blacksquare$\n"
+        },
+        {
+            "author": {
+                "name": "Mogmog8",
+                "id": 584086
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Feb 24, 2023, 7:58 AM",
+                "year": 2023,
+                "month": 2,
+                "day": 24,
+                "hour": 7,
+                "minute": 58,
+                "formatted": "24.02.2023 07:58"
+            },
+            "text": "Denote the square in the $i$th row and $j$th column as $(i,j)$. WLOG let $(1,1)$ and $(n,n)$ be the diagonally painted squares. We claim the answer is $2n-4$, which works when we paint the symmetric difference of the first column and last row. Swapping the last row and all the columns after the first gives a fully painted grid.\n\nIf we end up swapping $a$ rows and $b$ columns, we begin with $ab+(n-a)(n-b)$ painted squares. This is because $(i,j)$ must begin painted if and only if both row $i$ and column $j$ are swapped or they are both not swapped.\n\nConsider when $a=0$. Then, we cannot swap the first or last column since $(1,1)$ and $(n,n)$ need to be swapped an even number of times. Hence, all of the first and last column need to be painted, resulting in at least $2n$ painted squares. If $a=n$, we must paint the first and last column so we again have at least $2n$ painted squares. Similarly, $b=0$ and $b=n$ yield at least $2n$ painted squares.\n\nWe claim that $ab+(n-a)(n-b)\\ge 2n-2$ when $0<a,b<n$. Indeed, \\[0\\le (n-a-b)^2=[n^2+2ab-n(a+b)]-[n(a+b)-a^2-b^2]\\]so \\begin{align*}[ab+(n-a)(n-b)]-[2n-2]&=2ab+n^2-n(a+b)-2n+2\\\\&\\ge n(a+b)-a^2-b^2-2n+2\\\\&=[n(a-1)-a^2+1]+[n(b-1)-b^2+1]\\\\&=(n-a-1)(a-1)+(n-b-1)(b-1)\\\\&\\ge 0\\end{align*}as desired. $\\square$"
+        },
+        {
+            "author": {
+                "name": "HamstPan38825",
+                "id": 560465
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Mar 12, 2023, 7:53 AM",
+                "year": 2023,
+                "month": 3,
+                "day": 12,
+                "hour": 7,
+                "minute": 53,
+                "formatted": "12.03.2023 07:53"
+            },
+            "text": "The answer is $2n-4$. For a construction, color one row that contains one of the corner squares black, a column that contains the other corner square black, and their intersection white. We will look at the problem backwards, where we start from a completely black grid and attempt to leave as minimal black squares left as possible via valid operations.\n\nClaim. Suppose that $k \\geq n-1$ rows and columns that are not along the periphery of the grid are chosen. Then the number of intersection points between these rows and columns is at least $(n-2)(k-n+2)$.\n\nProof. Tautological. $\\blacksquare$\n\nThus, if $k \\geq n-1$ rows and columns are chosen, the number of white squares (squares toggled exactly once) within the interior $(n-2) \\times (n-2)$ square is at most $(n-2)^2-(n-2)(k-n+2) = (n-2)(2n-4-k)$.\n\nOn the other hand, the number of squares that are now white that share a row or column with each one of the corner squares is precisely $k$ respectively. Thus, we can guarantee at most $\\text{max}(k, 2n-2-k) = k$ more white squares among the non-corner periphery squares, as both of the edge rows and columns can be toggled or neither can be toggled to keep the corner square black. (Note that the two other corners can be made white.) As a result, the total number of white squares is at most $$N = (n-2)(2n-k) + 2k + 2 = n(n-2) + 2 - (n-4)(k-n+2) \\leq n^2-2n+2.$$This proves the bound for $k \\geq n-1$; if $k \\leq n-2$, the total number of toggled squares is obviously at most $n^2-2n$."
+        },
+        {
+            "author": {
+                "name": "pinkpig",
+                "id": 471484
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Nov 15, 2023, 2:45 AM",
+                "year": 2023,
+                "month": 11,
+                "day": 15,
+                "hour": 2,
+                "minute": 45,
+                "formatted": "15.11.2023 02:45"
+            },
+            "text": "solution[hide]We claim that the answer is $2n-4.$ We will prove this by induction. For the base case when $n=2,$ the answer is clearly $0,$ with 2 moves being performed. For the case of simplicity, assume that all rows and columns are only inverted $0$ or 1 times. Now, suppose this is true for $n=k.$ Note that since one row and one column are added and at least 2 moves are being performed, at least $2n-4+2 = 2n-2$ cells are required to be coloured black for $n=k+1$ so we can eventually turn all cells into black. This can be easily proven by contradiction, because if $a_1$ cells are required for $n=k+1,$ then for $n=k,$ it requires at most $a_1-2,$ so $a_1-2\\geq 2n-4\\implies a_1\\geq 2n-2.$ This completes the induction. We wish to fnd a construction such that this value is achieveable. On a $n\\times n$ grid, we make the $2$nd to $(n-1)$th cells in the first row be black and the $2$nd to $(n-1)$th cells in the last column to be black, which completes the construction. We conclude that the least additional number of cells that we need to color black so that we can eventually turn all cells black on a $n\\times n$ board is $\\boxed{2n-4}.$[/hide]"
+        },
+        {
+            "author": {
+                "name": "joshualiu315",
+                "id": 428306
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Dec 22, 2023, 11:58 PM",
+                "year": 2023,
+                "month": 12,
+                "day": 22,
+                "hour": 23,
+                "minute": 58,
+                "formatted": "22.12.2023 23:58"
+            },
+            "text": "For this solution, denote $(i,j)$ as the square in the $i$th row and $j$th column; we will consider getting from the all-white state to our starting position as it is easier to work with.\n\nThe answer is $\\boxed{2n-4}$. Letting the original shaded squares be $(1,1)$ and $(n,n)$, the optimal coloring being the symmetric difference of row $1$ and column $n$.\n\nFor simplicity, denote each row/column as \\textit{toggled} if it differs from its original state and \\textit{original} otherwise. Suppose we toggle $a$ rows and $b$ columns. For $(i,j)$, ending up as a white square in the starting position requires both row $i$ and column $j$ to either be both toggled or both original, hence the number of black squares in the starting position is\n\n\\[n^2-ab+(n-a)(n-b) \\ge n^2-\\sqrt{(a^2+(n-a)^2)(b^2+(n-b)^2)}\\]\nwhere the inequality follows by Cauchy. Then, it follows that the RHS is optimized at $a=b=1$, which corresponds to $2n-2$ squares starting out black. Taking away the corners gives our desired minimum."
+        },
+        {
+            "author": {
+                "name": "dolphinday",
+                "id": 386242
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Jan 6, 2024, 6:26 PM",
+                "year": 2024,
+                "month": 1,
+                "day": 6,
+                "hour": 18,
+                "minute": 26,
+                "formatted": "06.01.2024 18:26"
+            },
+            "text": "All moves are commutative, so we only need to invert rows and columns at most once, and order doesn't matter.\n$\\newline$\nConsider starting from an all-white position, and inverting to our starting position.\n$\\newline$\nIf we invert $a$ rows and $b$ columns, then the total number of black squares in our starting position is $n^2- (ab + (n - a)(n - b))$, because a square is left white(and needs to be colored black) if it is inverted $0$ times or $2$ times.\nOur goal is to minimize $ab + (n - a)(n - b)$.\n$\\newline$\nNote that \\[(ab + (n - a)(n - b)) \\leq \\sqrt{(a^2 + (n - a)^2)(b^2 + (n - a)^2}\\]\\[\\sqrt{(a^2 + (n - a)^2)(b^2 + (n - a)^2} \\geq \\sqrt{(1^2 + (n - 1)^2)(1^2 + (n - 1)^2} = n^2 - 2n + 2\\].\n\\[n^2 - (n^2 - 2n + 2) = 2n - 2\\].\nSubtracting two(because the corner cells are already filled in) gives us $2n - 4$ which is achievable by coloring $n - 2$ cells on the bottom row(without coloring in the corner cell) and then coloring $n - 2$ cells on the left column without coloring in the corner cell.\n$\\newline$\nSwapping the bottom row and then the leftmost column makes everything white, and from there it is easy to swap to make everything black."
+        },
+        {
+            "author": {
+                "name": "shendrew7",
+                "id": 1053834
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Jan 22, 2024, 1:00 AM",
+                "year": 2024,
+                "month": 1,
+                "day": 22,
+                "hour": 1,
+                "minute": 0,
+                "formatted": "22.01.2024 01:00"
+            },
+            "text": "Noting that operations are commutable and that it is useless to operate on a single row/column multiple times, suppose we operate on $x$ rows and $y$ columns, where $0 \\leq x, y \\leq n$. Then the number of squares toggled an even number of times is\n\\[ab + (n-a)(n-b) = n^2-(a+b)n+2ab,\\]\nor the number of originally black squares. To minimize this expression, note $(x,y) = (0,n)$ fails, so the next best we can do is $(x,y)=(1,n-1)$, which is easy to construct. Thus our answer is\n\\[\\left(n^2-n \\cdot n + 2(n-1)\\right) - 2 = \\boxed{2n-4}.\\]"
+        },
+        {
+            "author": {
+                "name": "two_steps",
+                "id": 609863
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Apr 7, 2024, 4:26 AM",
+                "year": 2024,
+                "month": 4,
+                "day": 7,
+                "hour": 4,
+                "minute": 26,
+                "formatted": "07.04.2024 04:26"
+            },
+            "text": "is this correct?\n\nLet $a_{i,j} \\in \\{0,1\\}$ refer to the color of the cell at the $i$th row $j$th column, where $1$ is black and $0$ is white. A move is equivalent to adding one to each cell of a row/column modulo $2$. Note that applying the move to the same row/column twice is pointless, and the order of the moves doesn't matter. Next, observe that once we've determined whether the first row is flipped, we also determine whether each of the columns are flipped. (If $a_{1,j}$ is currently white, we must flip column $j$, and otherwise, we don't.) Once we apply these determined moves, each row must be monochromatic (since we've determined everything else).\n\nLet row $1$ have $k$ black cells after we've determined if it's flipped. Then, we'd have to flip $n-k$ columns. For each row, the flipped cells and not flipped cells must initially have different colors in order for the rows to be monochromatic after applying the column moves. Thus, there are either $k$ or $n-k$ black cells in each row (including the first). For a fixed $2\\le k\\le n-2$, the least number of additional black cells is\n\\[n\\min\\{k,n-k\\}-2\\ge 2n-2\\]For $k=1$ or $n-1$, we actually can't achieve $n$ since it would imply that the original configuration solely consists of the first column black. The next smallest value is\n\\[(n-1) + \\underbrace{1 + \\cdots + 1}_{n-1} - 2 = 2n-4\\]For $k=0$ or $n$, the original configuration would consist of monochromatic rows, yielding a minimum of $2n$. Overall, the minimum is $2n-4$. This may be achieved by coloring $a_{1,k}$ and $a_{k, n}$ black for $2\\le k \\le n-1$."
+        },
+        {
+            "author": {
+                "name": "peace09",
+                "id": 529392
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Apr 27, 2024, 11:15 PM",
+                "year": 2024,
+                "month": 4,
+                "day": 27,
+                "hour": 23,
+                "minute": 15,
+                "formatted": "27.04.2024 23:15"
+            },
+            "text": "Posting solely to commemorate the remarkable idiocy of my solution... I guess that's what happens when you spend less than 25% of the last week asleep \n\nOne can reduce any sequence of moves to the states of $2n$ toggles, one for each row and column. The corners being black implies that exactly one of $r_1,c_1$ and exactly one of $r_n,c_n$ are toggled. Whence the answer is $\\boxed{2n-4}$ by toggling $r_1,c_n$ (Case 1), in which case optimality follows since pairs of non-vertex points on opposite sides are of opposite states. If $r_1,r_n$ are toggled (or $c_1,c_n$ but WLOG let it be the former; Case 2), ... let's do something silly: label a row by $1$ if it is untoggled and $i$ if it toggled, and let each cell be the product of its row and column. If $r_u$ is the number of untoggled rows and so on, we want to min\n\\[\\text{Im}((r_u+r_ti)(c_u+c_ti))=r_uc_t+r_tc_u.\\]Here in Case 2, we have $r_t,c_u\\ge2$, at which point the minimum is clearly $2n\\ge2n-4$ at, say, $(0,n,n-2,2)$."
+        },
+        {
+            "author": {
+                "name": "blueprimes",
+                "id": 1096417
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Aug 5, 2024, 2:37 AM",
+                "year": 2024,
+                "month": 8,
+                "day": 5,
+                "hour": 2,
+                "minute": 37,
+                "formatted": "05.08.2024 02:37"
+            },
+            "text": "For $N = 1$ the answer is trivially $0$. For $N \\ge 2$ we claim the answer is $2N - 4$.\n\nFor construction, define column $i$ as the column with $i - 1$ columns to the left of it. Define similarly for rows from the bottom. Then assign each cell a coordinate $(i, j)$ on column $i$ and row $j$. WLOG $(1, 1)$ and $(N, N)$ are black. Then color $(i, j)$ black if $1 \\le i \\le N - 1, j = 0$ or $i = N, 1 \\le j \\le N - 1$. Note that this configuration is valid as we can toggle the columns $1, 2, \\dots, N - 1$ and row $1$ which turns it all black.\n\nTo show it is the actual minimum, consider the all-black array. It suffices to show that if we toggle rows/columns that leaves two opposite corners black, then there must be at least $2N - 2$ black cells on the array. Suppose we toggle $1 \\le r \\le N$ rows and $1 \\le c \\le N$ columns, there will be\n$$rc + (N - r)(N - c) = 2rc - N(r + c) + N^2 = \\frac{(2r - N)(2c - N) + N^2}{2}$$black cells. WLOG $r \\ge c$. Then $(2r - N, 2c - N) = (N, -N), (N - 2, -N), (N - 2, -N + 2) \\implies (r, c) = (N, 0), (N - 1, 0), (N - 1, 1)$ generate the three smallest possible values of the above quantity in order. Clearly toggling $N$ or $N - 1$ rows cannot form two opposite black corners, but $(N - 1, 1)$ has a valid construction (we described it earlier.) Hence plugging in we have\n$$(\\text{number of black cells}) \\ge \\frac{(N - 2)(-N + 2) + N^2}{2} = \\frac{4N - 4}{2} = 2N - 2$$and we are done."
+        },
+        {
+            "author": {
+                "name": "EpicBird08",
+                "id": 474135
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Dec 25, 2024, 11:19 PM",
+                "year": 2024,
+                "month": 12,
+                "day": 25,
+                "hour": 23,
+                "minute": 19,
+                "formatted": "25.12.2024 23:19"
+            },
+            "text": "My solution is different from the rest of the solutions on this thread, would appreciate if someone could check it. \n\nAssume that the two diagonally black corners are in the top left and bottom right. The problem is equivalent to coloring the entire grid white as we can then flip the color of every row to get an entirely black grid.\n\nThe answer is $\\boxed{2n-4}.$ For the construction, we color all the edge pieces on the top and right edges of our grid black, giving $2n - 4$ additional black squares colored. This can be turned into the grid with all black squares as we flip the color of the first row and the last column to get an entirely white grid.\n\nNow we will show that we cannot do better. Assume for the sake of contradiction that at most $2n-5$ additional black squares can be colored so that the grid can be made entirely white. Notice that flipping the color of any row or column twice will do nothing, so we can assume that we flip the color of any row or column at most once.\n\nTo turn the bottom right black square into a white square, we must flip the color of exactly one of the last row or the last column. Without loss of generality, suppose that we flip the color of the last row. Then the bottom left corner is now colored black, so we must flip the color of the first column to make it white. Since we use at most $2n-5$ additional black squares and there are $2n-4$ edge squares which we flipped the color of, there is at least one edge square at this point which is now black. Suppose that this edge square is on the bottom row. Since we already flipped the bottom row, we must flip the color of the column of this black square. The result is a shaded square on the top edge. Since we already flipped the column of this new square, we must flip the top row of the grid, which shades the top left corner black. Since we flipped both the top row and leftmost column of the grid, this is a contradiction, and we are done."
+        }
+    ]
+}

@@ -1,0 +1,211 @@
+{
+    "source": "Croatia TST 2016",
+    "tags": [
+        "combinatorics",
+        "combinatorics proposed",
+        "graph theory",
+        "spanning tree",
+        "Graph coloring"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "danepale",
+                "id": 180456
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Apr 25, 2016, 9:27 PM",
+                "year": 2016,
+                "month": 4,
+                "day": 25,
+                "hour": 21,
+                "minute": 27,
+                "formatted": "25.04.2016 21:27"
+            },
+            "text": "Let $S$ be a set of $N \\ge 3$ points in the plane. Assume that no $3$ points in $S$ are collinear. The segments with both endpoints in $S$ are colored in two colors.\nProve that there is a set of $N - 1$ segments of the same color which don't intersect except in their endpoints such that no subset of them forms a polygon with positive area."
+        },
+        {
+            "author": {
+                "name": "aopser123",
+                "id": 295505
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Apr 27, 2016, 3:09 AM",
+                "year": 2016,
+                "month": 4,
+                "day": 27,
+                "hour": 3,
+                "minute": 9,
+                "formatted": "27.04.2016 03:09"
+            },
+            "text": "Any solutions?"
+        },
+        {
+            "author": {
+                "name": "danepale",
+                "id": 180456
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Apr 27, 2016, 3:52 PM",
+                "year": 2016,
+                "month": 4,
+                "day": 27,
+                "hour": 15,
+                "minute": 52,
+                "formatted": "27.04.2016 15:52"
+            },
+            "text": "Hint[hide]Sweep line. Use strong induction on both sides.[/hide]"
+        },
+        {
+            "author": {
+                "name": "sabbasi",
+                "id": 151042
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Apr 28, 2016, 5:46 AM",
+                "year": 2016,
+                "month": 4,
+                "day": 28,
+                "hour": 5,
+                "minute": 46,
+                "formatted": "28.04.2016 05:46"
+            },
+            "text": "I actually was about to post this problem until I saw this post, which was a weird coincidence. The problem also appears as N. 128 in Komal.\n\nWe go by strong induction. Suppose for the sake of contradiction that $S$ does not have a monochromatic planar spanning tree. Consider the convex hull of the set $S$, suppose it is $v_1,...,v_m$. Now let $1 \\le k\\le m$ be arbitrary. Then by the induction hypothesis, $S\\setminus \\{v_k\\}$ has a monochromatic planar spanning tree, WLOG it is blue. Then the edges $v_kv_{k+1}$ and $v_kv_{k-1}$ must both be red, otherwise we could add them to get a blue planar spanning tree for $S$ since none of the edges of the convex hull intersect other edges. So the entire convex hull must be a red cycle. The fact that adding edges from the convex hull does not \"disturb anything\" is important in the remaining proof.\n\nNow pick some direction to be vertical, such that no segment is vertical. Let the points from left to right be $p_1,...,p_N$. For each $1 \\le i \\le N-1$, let $L_i = \\{p_1,...,p_i\\}$ and $R_i = S\\setminus L_i$. Note that $p_1$ and $p_N$ are both on the convex hull, hence $R_1$ and $L_{N-1}$ both only have blue planar spanning trees. By convention we can assume $L_1$ and $R_{N-1}$ have red planar spanning trees. Hence, initially, the color of the spanning trees is (red,blue), and it ends at (blue, red). If at some point, we have $R_j$ and $L_{j+1}$ have the same color planar spanning tree, we can just merge these trees together and no edges will cross, forming a monochromatic planar spanning tree for $S$.\n\nNow suppose at some point that $L_j$ and $R_j$ both red planar spanning trees. If for some $1\\le k \\le m$, $v_k$ and $v_{k+1}$ are in different sets, then we can merge the trees by adding the edge $v_kv_{k+1}$ which is red and does not affect anything since it is part of the convex hull, giving a red planar spanning tree of $S$. Since $p_1$, a vertex in the convex hull, is in $L_j$, we conclude that all the vertices in the convex hull are in $L_j$, but $p_N \\in R_j$, which is a contradiction. So we cannot have a (red,red) pair at any point. But by our observations, a (red,blue) pair can only be followed by a (red, blue) pair, so we can never have the (blue,red) pair $(L_{N-1},R_{N-1})$ at the end since we start with a (red,blue) pair $(L_1,R_1)$, so we have a contradiction, as desired.\n\nEdit: Fixed typo"
+        },
+        {
+            "author": {
+                "name": "Pathological",
+                "id": 426228
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Feb 24, 2019, 7:22 PM",
+                "year": 2019,
+                "month": 2,
+                "day": 24,
+                "hour": 19,
+                "minute": 22,
+                "formatted": "24.02.2019 19:22"
+            },
+            "text": "Wrong as pointed out by dgrozev[hide]Firstly, note that if the graph of red edges is disconnected, the the graph of blue edges is connected and hence possesses a spanning tree. Hence, let's take a all $n-1$ edges of some spanning tree, that is blue WLOG. Now, we will consider the following process which we perform whenever there are two segments of our spanning tree, say $AB$ and $CD$, which intersect each other in their interiors. Now, observe that there exist two adjacent vertices among $A,C,B,D$ for which there exists a direct path among the two vertices which doesn't go through the other two of the vertices, WLOG $A$ and $C$. Then, we will swap the edges $AB, CD$ for the edges $AD, BC$. We are done since the sum of the lengths of all side present strictly decreases, and the $n-1$ edges still comprise a tree.\n\n$\\square$[/hide]"
+        },
+        {
+            "author": {
+                "name": "test20",
+                "id": 3236
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Feb 24, 2019, 8:38 PM",
+                "year": 2019,
+                "month": 2,
+                "day": 24,
+                "hour": 20,
+                "minute": 38,
+                "formatted": "24.02.2019 20:38"
+            },
+            "text": "The following solution is totally wrong, as pointed out by dgrozev.\nI leave it as a reference, and as an eternal sign of my shame.\n\ntest20 wrote:\nPick a maximal subset $E$ of the segments so that no two segments in $E$ intersect except in their endpoints.\nBy Euler's formula, the cardinality of $E$ equals $3N-3-c$, where $c$ denotes the number of points on the convex hull of $S$.\nSince $c\\le N$, we conclude $|E|\\ge2N-3$.\n\nAt least half of the at least $2N-3$ edges in $E$ have the same color.\nHence there are at least $N-1$ segments of the same color which don't intersect except in their endpoints such that no subset of them forms a polygon with positive area.\n\n"
+        },
+        {
+            "author": {
+                "name": "dgrozev",
+                "id": 96532
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Feb 26, 2019, 5:33 PM",
+                "year": 2019,
+                "month": 2,
+                "day": 26,
+                "hour": 17,
+                "minute": 33,
+                "formatted": "26.02.2019 17:33"
+            },
+            "text": "\n\ntest20 wrote:\nPick a maximal subset $E$ of the segments so that no two segments in $E$ intersect except in their endpoints.\nBy Euler's formula, the cardinality of $E$ equals $3N-3-c$, where $c$ denotes the number of points on the convex hull of $S$.\nSince $c\\le N$, we conclude $|E|\\ge2N-3$.\n\nAt least half of the at least $2N-3$ edges in $E$ have the same color.\nHence there are at least $N-1$ segments of the same color which don't intersect except in their endpoints such that no subset of them forms a polygon with positive area.\n\nWhy does the text in red hold? For example, it may happen there is a triangle with sides of the same color."
+        },
+        {
+            "author": {
+                "name": "dgrozev",
+                "id": 96532
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Mar 1, 2019, 6:19 PM",
+                "year": 2019,
+                "month": 3,
+                "day": 1,
+                "hour": 18,
+                "minute": 19,
+                "formatted": "01.03.2019 18:19"
+            },
+            "text": "\n\nPathological wrote:\nFirstly, note that if the graph of red edges is disconnected, the the graph of blue edges is connected and hence possesses a spanning tree. Hence, let's take a all $n-1$ edges of some spanning tree, that is blue WLOG. Now, we will consider the following process which we perform whenever there are two segments of our spanning tree, say $AB$ and $CD$, which intersect each other in their interiors. Now, observe that there exist two adjacent vertices among $A,C,B,D$ for which there exists a direct path among the two vertices which doesn't go through the other two of the vertices, WLOG $A$ and $C$. Then, we will swap the edges $AB, CD$ for the edges $AD, BC$. We are done since the sum of the lengths of all side present strictly decreases, and the $n-1$ edges still comprise a tree.\n$\\square$\n\nWhy are we sure that the edges $AD, BC$ are of the same color as $AB, CD$? Furthermore, if they are of same color, it may happen $AD$ or/and $BC$ intersect another part of the tree, so the number of intersections do not decrease, but even may increase."
+        },
+        {
+            "author": {
+                "name": "Pathological",
+                "id": 426228
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Mar 3, 2019, 5:53 PM",
+                "year": 2019,
+                "month": 3,
+                "day": 3,
+                "hour": 17,
+                "minute": 53,
+                "formatted": "03.03.2019 17:53"
+            },
+            "text": "@above\n\nOops, sorry you are correct that there is no way to guaranteed the monochromatic-ness. However, the second part about number of intersections is irrelevant, since I am claiming that the sum of the lengths of the chosen segments decreases, not the number of intersections ."
+        },
+        {
+            "author": {
+                "name": "dgrozev",
+                "id": 96532
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Mar 3, 2019, 8:18 PM",
+                "year": 2019,
+                "month": 3,
+                "day": 3,
+                "hour": 20,
+                "minute": 18,
+                "formatted": "03.03.2019 20:18"
+            },
+            "text": "\n\nPathological wrote:\n@above\n...I am claiming that the sum of the lengths of the chosen segments decreases, not the number of intersections .\n\nOk, I see, $AD+BC<AB+CD$. A promising idea. But still, if it happens $AD$ or/and $BC$ to intersect another segments of the tree, you should add to $AD+BC$ the lengths of that other intersecting segments and finally it might be more than $AB+CD$."
+        },
+        {
+            "author": {
+                "name": "CBMaster",
+                "id": 1112123
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "May 8, 2024, 10:45 PM",
+                "year": 2024,
+                "month": 5,
+                "day": 8,
+                "hour": 22,
+                "minute": 45,
+                "formatted": "08.05.2024 22:45"
+            },
+            "text": "Originally from K\u00f6mal N.128."
+        }
+    ]
+}

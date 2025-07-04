@@ -1,0 +1,190 @@
+{
+    "source": "2023 Singapore MO Round 2 Senior Q4",
+    "tags": [
+        "factorial",
+        "number theory"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "ACGNmath",
+                "id": 334249
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jun 24, 2023, 9:32 AM",
+                "year": 2023,
+                "month": 6,
+                "day": 24,
+                "hour": 9,
+                "minute": 32,
+                "formatted": "24.06.2023 09:32"
+            },
+            "text": "Find all positive integers $m, n$ satisfying $n!+2^{n-1}=2^m$."
+        },
+        {
+            "author": {
+                "name": "Orestis_Lignos",
+                "id": 417508
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jun 24, 2023, 12:37 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 24,
+                "hour": 12,
+                "minute": 37,
+                "formatted": "24.06.2023 12:37"
+            },
+            "text": "Not the most effective solution, but I think it works.\n\nNote that $2^m=2^{n-1}+n!>2^{n-1},$ and so $m \\geq n$. Hence, $v_2(n!)=v_2(2^m-2^{n-1})=n-1,$ that is $s_2(n)=1,$ hence $n=2^k$ for some $k \\geq 0$. If $n=1$ we obviously have the solution $m=1$. If $n=2$, we obviously have the solution $m=2$, while if $n=4$ we obviously have the solution $m=5$. Assume firstly that $n \\geq 128$. Observe that\n\n$n!=2^{n-1}(2^{m-n+1}-1),$\n\nhence $3 \\mid 2^m-1$, which implies that $m$ is even. Let $m=2k$, and apply the LTE to obtain that $v_3(k)+1=v_3(n!),$ that is\n\n$v_3(m-n+1)=v_3(n!)-1$.\n\nLet $t$ be such that $3^t <n<3^{t+1}$. Note that, by Legendre's formula,\n\n$\\displaystyle v_3(n!)=\\lfloor \\dfrac{n}{3} \\rfloor +\\ldots+\\lfloor \\dfrac{n}{3^t} \\rfloor>n(\\dfrac{1}{3}+\\ldots+(\\dfrac{1}{3})^t)-t>\\dfrac{3^t-1}{2}-t>\\dfrac{n-3}{6}-\\log_3(n)>n/12,$\n\nwith the last inequality being true as it is equivalent to $3^{(n-6)/12}>n,$ which can be proved inductively (for $n=128$ we have $3^{122/12}>3^{10}>128,$ and if it holds for $n$ then for $n+1$ we have to prove that $n+1<n \\cdot 3^{1/12},$ which is true as $3^{1/12} \\sim 1.09$ and $n \\geq 128$).\n\nHence, $v_3(m-n+1)>n/12,$ which in turn implies that\n\n$m-n+1>3^{n/12},$\n\ntherefore\n\n$n!=2^{n-1}(2^{m-n+1}-1)>2^{3^{n/12}}$\n\nNow, we may obtain a contradiction by proving the following Claim.\n\nClaim 2: For all $n \\geq 128$, $2^{3^{n/12}} \\geq n!$ holds true.\nProof: For $n=128$, we need to prove that $2^{3^{128/12}} \\geq 128!$. It is well known that $n! \\leq (\\dfrac{n}{2})^n$ for all $n$ (provable by induction). Hence,\n\n$128! \\leq 64^{128}=2^{768}$\n\nand\n\n$2^{3^{128/12}}>2^{3^{10}}>2^{768},$\n\nand so we are done $\\blacksquare$\n\nNow, back to the problem, we are left to examine $n \\in \\{8,16,32,64 \\}$.\n\nIf $n=8$, from $v_3(m-n+1)=v_3(n!)-1$, we obtain $v_3(m-7)=2,$ hence $m \\geq 16$. However,\n\n$2^m=n!+2^{n-1}=8!+2^7 \\leq 4^8+2^8=2^{16}+2^8<2^{17}$,\n\nhence $m=16$. However, in this case we must have $8!=2^{16}-2^7=511 \\cdot 2^7,$ which is not the case as $3 \\nmid 511$.\n\nIf $n=16$, from $v_3(m-n+1)=v_3(n!)-1$, we obtain $v_3(m-15)=6,$ hence $m \\geq 3^6+15=744$. However,\n\n$2^m=n!+2^{n-1}=16!+2^{15} \\leq 2^{24}+2^{15}<2^{25},$\n\na contradiction.\n\nIf $n=32$, from $v_3(m-n+1)=v_3(n!)-1$, we obtain $v_3(m-31)=14,$ hence $m \\geq 3^{14}+31$. However,\n\n$2^m=n!+2^{n-1}=32!+2^{31} \\leq 2^{80}+2^{31} <2^{81},$\n\na contradiction.\n\nIf $n=64,$ from $v_3(m-n+1)=v_3(n!)-1$, we obtain $v_3(m-63)=29,$ hence $m \\geq 3^{29}+63$. However,\n\n$2^m=n!+2^{n-1}=64!+2^{63} \\leq 2^{192}+2^{63}<2^{193},$\n\na contradiction.\n\nTo sum up, the only solutions are $(m,n)=(1,1), $(m,n)=(2,2)$ and $(m,n)=(5,4)$.\n\n(thanks @below!)"
+        },
+        {
+            "author": {
+                "name": "ACGNmath",
+                "id": 334249
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jun 24, 2023, 1:56 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 24,
+                "hour": 13,
+                "minute": 56,
+                "formatted": "24.06.2023 13:56"
+            },
+            "text": "Of course, $(1,1)$ works as well."
+        },
+        {
+            "author": {
+                "name": "hungt1k31cht",
+                "id": 994618
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jun 24, 2023, 2:38 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 24,
+                "hour": 14,
+                "minute": 38,
+                "formatted": "24.06.2023 14:38"
+            },
+            "text": "Using Legendre's formula we have $v_2(n!)=n-s_p(n)$\nIf n is'nt power of 2 We have $m=n-s_p(n)$ So $2^m<2^{n-1}+n!$ $\\rightarrow n=2^k$\nConsider $A={m|m=4k+3;m\\le 2^k}$ , we have $|A|=\\dfrac{2^k}{4}$\nIf $k\\ge 3$ we have $v_2(n!+2^{n-1})=n$ so $m=n \\rightarrow n!=2^{n-1} \\rightarrow n=1$   False\n$\\rightarrow k=1$ or $k=2$\nFrom this we have $(m,n)=(2,2);(5;4);(1;1)$"
+        },
+        {
+            "author": {
+                "name": "beepbeep",
+                "id": 482982
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jun 12, 2024, 7:34 AM",
+                "year": 2024,
+                "month": 6,
+                "day": 12,
+                "hour": 7,
+                "minute": 34,
+                "formatted": "12.06.2024 07:34"
+            },
+            "text": "The above post is wrong. After deducing that $n$ is a power of $2$, letting $n!=2^{n-1}a$, where $a$ is odd, it happens that $a\\equiv 3$ mod $4$. This is because the post fails to account for contribution to $a$ from even non-powers of $2$. I outline the correct approach here:\n\nInsted of considering $a$ mod $4$, we show that $a\\equiv3$ mod $8$ for all $n=2^k$ for $k\\ge3$.\nWe proceed with induction.\n\nThe base case $k=3$ is easily computable.\n\nTo go from $k$ to $k+1$, we can reach all even numbers in the range $[1,2^{k+1}]$ by multiplying all numbers in the range $[1,2^k]$ by $2$. This keeps $a$ constant as this factor is absorbed into the $2^{n-1}$ term in $2^{n-1}a$. Then we add all the odd numbers, which mod $8$ is just $1,3,5,7$ repeated. As $8\\mid 2^{k+1}$, it follows that this is equivalent to multiplying by $1$. Therefore $a$ is unchanged and remains $3$.\n\nIt follows that $m\\le n+1$. Simple bounding gives $n\\le4$."
+        },
+        {
+            "author": {
+                "name": "Safal",
+                "id": 289472
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jun 12, 2024, 7:48 PM",
+                "year": 2024,
+                "month": 6,
+                "day": 12,
+                "hour": 19,
+                "minute": 48,
+                "formatted": "12.06.2024 19:48"
+            },
+            "text": "Solution[hide]Some Definitions:\n\n$v_q(k)$ is the largest power of prime $q$ dividing $k$\n\n$s_2(k)$ is the sum of the digits of $k$ in base $2$\n\n$\\textbf{Claim:}$ If the equation given above has a solution then $n$ must be a positive power of $2$\n\n$\\textbf{Proof:}$\nNote that equation can be rearraged to\n$n!=2^{n-1}(2^{m-n+1}-1)$ but then $v_2(n!)=n-1=n-s_2(n)$(By Legendre) implying $s_2(n)=1$ .Thus $n$ must be power of $2$ $\\blacksquare$\n\n\n$\\textbf{Case 1:}$\n$m-n+1=1,2,3,4,5,6$,\n\nNow $n!=2^{n-1},3\\times 2^{n-1},7\\times 2^{n-1},15\\times 2^{n-1}, 31\\times 2^{n-1},63\\times 2^{n-1}$\n\n\n$\\textbf{Case 2:}$\n$m-n+1>7$\n\nWe will do the problem by bounding on $m$\nNote that $n!=2^{n-1}(2^{m-n+1}-1)$\nSince $m-n+1>7$. Note that by Zigmondy's theorem there exist a prime $p$ such that $p|2^{m-n+1}-1$ and $p$ doesnot divide $2^l-1$ for any $l$ with  $l<m-n+1$. Also we know by fermats little theorem $p|2^{p-1}-1$ Now if $m-n+1>p-1$ then that will contradict Zigmondy property of $p$ since we can choose $l=p-1$ in otherwords $m-n+1\\leq p-1$ But note that $p|n!$ thus $p\\in [n]$ hence we have $m\\leq p-1+n-1\\leq 2n-2$.\nNow note ,$2^{2n-2}\\geq 2^m=n!+2^{n-1}$ so $$2^{2n-2}-2^{n-1}\\geq n!$$. Thus $$2^{n-1}(2^{n-1}-1)\\geq n!$$implying $$2^{n-1}-1\\geq \\prod_{k=2}^{n} \\frac{k}{2}>\\prod _{k=8}^{n} \\frac{8}{2}=4^{n-7}$$, which is false for $n\\geq 14$ ,since $n-1>2n-14$(As, $2^{n-1}>2^{n-1}-1>4^{n-7}$) is only possible for $n\\leq 13$.Now since by Claim $n$ is a power of $2$ we have only possible values of $n$ are $n=1,2,4,8$.\n\nHence the solutions from\n\n$\\textbf{Case 1:}$ $n=1,2,4$ which can be checked easily by compering prime factors from both side and powers of $2$.\n\nAlso,solutions form\n\n$\\textbf{Case 2:}$ $m-n+1>7$ Thus $n=1,2,4,8$ gives corresponding $m>7,8,10,14$ but $n=1$ gives $m<7$, $n=2$ gives $m<8$ ,$n=4$ gives $m<10$ and $n=8$ also gives no solution since for $n=8$ ,we have ,$8!+2^7$ which is not a power of $2$\n\n$\\textbf{DONE!}$\n\nRemark: If I misses any $n$ then that must be from $\\textbf{Case 1}$. But the problem reduces to finite number of cases, and since of injectivity of $n!$ for $n>2$ we can readily check beacuse in each case we need to check $\\frac{n!}{2^{n-1}}=k$ where $k=1,3,7,15,31,63$. As ,I am lazy enough to check the solutions in each case ,please check on it.[/hide]"
+        },
+        {
+            "author": {
+                "name": "Marcos_Vinicius",
+                "id": 1119078
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jun 13, 2024, 5:35 AM",
+                "year": 2024,
+                "month": 6,
+                "day": 13,
+                "hour": 5,
+                "minute": 35,
+                "formatted": "13.06.2024 05:35"
+            },
+            "text": "Obviously $m \\geq n$.\nClaim: $n > v_2(n!)$\nProof: $v_2(n!) = \\sum\\limits_{i=1}^{\\infty}$ $\\lfloor \\frac{n}{2^i} \\rfloor$ $\\leq \\sum\\limits_{i=1}^{\\infty}$ $\\frac{n}{2^i}$ $= n \\cdot \\sum\\limits_{i=1}^{\\infty} \\frac{1}{2^i} = n$ but, $\\exists$ $k$ such that $\\lfloor \\frac{n}{2^{n_0}} \\rfloor = 0$ $\\forall$ $n_0 \\geq k$. So, $n > v_2(n!)$\nIf $v_2(n!) < n - 1 \\Longrightarrow \\frac{n!}{2^{v_2(n!)}}$ $ + 2^{n-v_2(n!)-1} = 2^{m - v_2(n!)}$ but $LHS$ is odd and $RHS$ is even. $ABS!$\nThen, $v_2(n!) = n - 1$\n$\\bullet$ $n = 1$\n$\\Longrightarrow (m, n) = (1, 1)$\n$\\bullet$ $n > 1$\nIf $n$ is odd, $v_2(n!) = v_2((n - 1)!) < n - 1$ $ABS!$. So $n$ is even. Now, notice that $v_2(n!) < n - 1 \\forall$ $n \\geq 6$ Proof[hide]By induction:\n$\\bullet$ $n = 6$\n$v_2(6!) = 4 < 6 - 1 = 5$\nNow, for $n + 1$, see that $n + 1$ is odd, thus, $v_2((n + 1)!) =$ $v_2(n!) < n - 1 < n$[/hide]\nThus, $n \\in \\{ 2, 4\\}$ after checking we have $(m, n) = (2, 2); (5, 4)$\n$\\boxed{\\therefore (m, n) = (1, 1); (2, 2); (5, 4)}$"
+        },
+        {
+            "author": {
+                "name": "Safal",
+                "id": 289472
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Jun 13, 2024, 9:18 AM",
+                "year": 2024,
+                "month": 6,
+                "day": 13,
+                "hour": 9,
+                "minute": 18,
+                "formatted": "13.06.2024 09:18"
+            },
+            "text": "\n\nMarcos_Vinicius wrote:\nObviously $m \\geq n$.\nClaim: $n > v_2(n!)$\nProof: $v_2(n!) = \\sum\\limits_{i=1}^{\\infty}$ $\\lfloor \\frac{n}{2^i} \\rfloor$ $\\leq \\sum\\limits_{i=1}^{\\infty}$ $\\frac{n}{2^i}$ $= n \\cdot \\sum\\limits_{i=1}^{\\infty} \\frac{1}{2^i} = n$ but, $\\exists$ $k$ such that $\\lfloor \\frac{n}{2^{n_0}} \\rfloor = 0$ $\\forall$ $n_0 \\geq k$. So, $n > v_2(n!)$\nIf $v_2(n!) < n - 1 \\Longrightarrow \\frac{n!}{v_2(n!)}$ $ + 2^{n-v_2(n!)-1} = 2^{m - v_2(n!)}$ but $LHS$ is odd and $RHS$ is even. $ABS!$\nThen, $v_2(n!) = n - 1$\n$\\bullet$ $n = 1$\n$\\Longrightarrow (m, n) = (1, 1)$\n$\\bullet$ $n > 1$\nIf $n$ is odd, $v_2(n!) = v_2((n - 1)!) < n - 1$ $ABS!$. So $n$ is even. Now, notice that $v_2(n!) < n - 1 \\forall$ $n \\geq 6$ Proof[hide]By induction:\n$\\bullet$ $n = 6$\n$v_2(6!) = 4 < 6 - 1 = 5$\nNow, for $n + 1$, see that $n + 1$ is odd, thus, $v_2((n + 1)!) =$ $v_2(n!) < n - 1 < n$[/hide]\nThus, $n \\in \\{ 2, 4\\}$ after checking we have $(m, n) = (2, 2); (5, 4)$\n$\\boxed{\\therefore (m, n) = (1, 1); (2, 2); (5, 4)}$\n\n\nPlease ,note that $v_2(n!)<n-1$ is not true for all $n\\geq 6$. try $n=2^r$ ,where $r$ is a positive integers.\n\nBut the idea is definitely good. Also, a small fix that you have written $\\frac{n!}{v_2(n!)}$ which is a small mistake you did, it should be $\\frac{n!}{2^{v_2(n!)}}$."
+        },
+        {
+            "author": {
+                "name": "Marcos_Vinicius",
+                "id": 1119078
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Jun 13, 2024, 6:13 PM",
+                "year": 2024,
+                "month": 6,
+                "day": 13,
+                "hour": 18,
+                "minute": 13,
+                "formatted": "13.06.2024 18:13"
+            },
+            "text": "Click to reveal hidden text[hide]\nSafal wrote:\n\n\nMarcos_Vinicius wrote:\nObviously $m \\geq n$.\nClaim: $n > v_2(n!)$\nProof: $v_2(n!) = \\sum\\limits_{i=1}^{\\infty}$ $\\lfloor \\frac{n}{2^i} \\rfloor$ $\\leq \\sum\\limits_{i=1}^{\\infty}$ $\\frac{n}{2^i}$ $= n \\cdot \\sum\\limits_{i=1}^{\\infty} \\frac{1}{2^i} = n$ but, $\\exists$ $k$ such that $\\lfloor \\frac{n}{2^{n_0}} \\rfloor = 0$ $\\forall$ $n_0 \\geq k$. So, $n > v_2(n!)$\nIf $v_2(n!) < n - 1 \\Longrightarrow \\frac{n!}{v_2(n!)}$ $ + 2^{n-v_2(n!)-1} = 2^{m - v_2(n!)}$ but $LHS$ is odd and $RHS$ is even. $ABS!$\nThen, $v_2(n!) = n - 1$\n$\\bullet$ $n = 1$\n$\\Longrightarrow (m, n) = (1, 1)$\n$\\bullet$ $n > 1$\nIf $n$ is odd, $v_2(n!) = v_2((n - 1)!) < n - 1$ $ABS!$. So $n$ is even. Now, notice that $v_2(n!) < n - 1 \\forall$ $n \\geq 6$ ProofBy induction:\n$\\bullet$ $n = 6$\n$v_2(6!) = 4 < 6 - 1 = 5$\nNow, for $n + 1$, see that $n + 1$ is odd, thus, $v_2((n + 1)!) =$ $v_2(n!) < n - 1 < n$\nThus, $n \\in \\{ 2, 4\\}$ after checking we have $(m, n) = (2, 2); (5, 4)$\n$\\boxed{\\therefore (m, n) = (1, 1); (2, 2); (5, 4)}$\n\n\nPlease ,note that $v_2(n!)<n-1$ is not true for all $n\\geq 6$. try $n=2^r$ ,where $r$ is a positive integers.\n\nBut the idea is definitely good. Also, a small fix that you have written $\\frac{n!}{v_2(n!)}$ which is a small mistake you did, it should be $\\frac{n!}{2^{v_2(n!)}}$.\n[/hide]\noh, thanks for correction "
+        },
+        {
+            "author": {
+                "name": "Sagthenik",
+                "id": 1149826
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Jun 13, 2024, 6:42 PM",
+                "year": 2024,
+                "month": 6,
+                "day": 13,
+                "hour": 18,
+                "minute": 42,
+                "formatted": "13.06.2024 18:42"
+            },
+            "text": "Firstly we are getting that m = n or m>n\nIf we take two cases\nC - 1\nm=n\nn! + 2^(n-1) = 2^n\n=> n! = 2^n-1\nIt would satisfy iff n has only 1 or 2 as its factor since RHS is always a power of 2\nSo n = 1 or 2\n(1,1) , (2,2)\nC - 2\nm>n\nn! = 2^(n-1){2^(m-n+1) - 1}\nnow we can generalize that [n/2] + [n/4] + [n/8] + ..... must be equal to 2^(n-1) since the second part is always odd\nNow this would satisfy iff n belongs to the set of 2^k\nNow if we take k greater 2 then we see that after taking some few cases that there is no such n possible for k greater than 2\nSo, n=4 and by putting it we would get m = 5\n\nI am extremely sorry as I wasn't able to explain some things like why n belongs to 2^k and why n can't be greater than 4 elaborately as don't know how to use\nBut I can say that after taking some special cases and doing some specific generalization that is what I did\nSorry!!"
+        }
+    ]
+}

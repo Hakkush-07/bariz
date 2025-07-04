@@ -1,0 +1,119 @@
+{
+    "source": "2016 Taiwan TST Round 3",
+    "tags": [
+        "algebra",
+        "number theory",
+        "polynomial"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "YadisBeles",
+                "id": 246954
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 21, 2016, 6:21 PM",
+                "year": 2016,
+                "month": 7,
+                "day": 21,
+                "hour": 18,
+                "minute": 21,
+                "formatted": "21.07.2016 18:21"
+            },
+            "text": "Let $n$ be a positive integer. Find the number of odd coefficients of the polynomial $(x^2-x+1)^n$."
+        },
+        {
+            "author": {
+                "name": "ThE-dArK-lOrD",
+                "id": 243405
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 21, 2016, 8:07 PM",
+                "year": 2016,
+                "month": 7,
+                "day": 21,
+                "hour": 20,
+                "minute": 7,
+                "formatted": "21.07.2016 20:07"
+            },
+            "text": "Is it same problem with this and replace $x$ by $-x$ $?$"
+        },
+        {
+            "author": {
+                "name": "mathwiz_aku",
+                "id": 235777
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jul 21, 2016, 8:13 PM",
+                "year": 2016,
+                "month": 7,
+                "day": 21,
+                "hour": 20,
+                "minute": 13,
+                "formatted": "21.07.2016 20:13"
+            },
+            "text": "\n\nThE-dArK-lOrD wrote:\nIs it same problem with this and replace $x$ by $-x$ $?$\n\n\nI would say so because the number of odd coefficients depends on the parity of the coefficient, not if it's negative or positive (the difference of an odd number and an even number would be the same parity (odd) as the sum of a odd number and a even number). Thanks for the solution!"
+        },
+        {
+            "author": {
+                "name": "fractals",
+                "id": 83393
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jul 21, 2016, 8:36 PM",
+                "year": 2016,
+                "month": 7,
+                "day": 21,
+                "hour": 20,
+                "minute": 36,
+                "formatted": "21.07.2016 20:36"
+            },
+            "text": "The above link isn't really a full solution, as many of the details are left out are unclear, and besides, it's beautiful enough of a result that I'll post a solution here.\nSolution[hide]We use the famous Frobenius endomorphism. Let $n = \\sum_{i = 0}^k 2^{a_i}$ with $a_0 < a_1 < \\cdots < a_k$ be the binary representation of $n$, and notice that\\[(x^2 - x + 1)^{2^a}\\equiv (x^2 + x + 1)^{2^a}\\equiv x^{2^{a + 1}} + x^{2^a} + 1\\pmod{2}\\]by iterated Frobenius. Thus our polynomial becomes\\[\\prod_{i = 0}^k (x^{2^{a_i + 1}} + x^{2^{a_i}} + 1)\\pmod{2}.\\]Now, for any $m$ we notice that the coefficient of $x^m$ in this polynomial is the reduction modulo two of the number of ways to write $m = \\sum_{i = 0}^k c_i2^{a_i}$, where each $c_i\\in\\{0, 1, 2\\}$. We fix an $m$ and count such representations modulo two. For convenience, denote $a_{k + 1} = \\infty$.\n\nWe build it up from the bottom. At any point, after $c_0, \\ldots, c_{j - 1}$ are fixed, consider $m - \\sum_{i = 0}^{j - 1} c_i2^{a_i} \\pmod{2^{a_j + 1}}$. This will uniquely determine $c_j \\pmod{2}$, and if it is odd then clearly $c_j = 1$ is forced. Otherwise, $c_j\\in\\{0, 2\\}$ and we have two cases.\n\nCase 1: $a_{j + 1} > a_j + 1$.\nThen taking the above quantity but $\\pmod{2^{a_j + 2}}$ will fix $c_j \\pmod{4}$, and then the value of $c_j$ is forced (or might not exist!).\n\nCase 2: $a_{j + 1} = a_j + 1$.\nThen consider all six possibilities $(c_j, c_{j + 1}) = (0, 0), (2, 2), (0, 1), (2, 0), (0, 2), (2, 1)$. Notice that $(0, 1), (2, 0)$ pair up, as do $(0, 2), (2, 1)$; that is, choosing $(0, 1)$ contributes a sum of $2^{a_j + 1}$ while so does $(2, 0)$. A similar phenomenon happens with $(0, 2), (2, 1)$. Thus, any valid representations we get out of choosing $(0, 1)$ are precisely mirrored by choosing $(2, 0)$, and the same for $(0, 2), (2, 1)$. Since we are counting modulo two, we can thus disregard all of those cases. Now $(c_j, c_{j + 1}) = (0, 0), (2, 2)$.\n\nThese two cases contribute $2^{a_j}, 2^{a_j} + 2^{a_{j + 1}} = 3\\cdot 2^{a_j}$ respectively to our sum, and finally again $\\pmod{2^{a_j + 2}}$ will distinguish the unique valid case.\n\nWe can follow this process for any value of $m$ and check the end result. We will either build up a unique representation of $m = \\sum_{i = 0}^k c_i2^{a_i}$ by following the rules above, or we will fail at some point. Thus, $m$ has an odd number of overall representations (and therefore odd coefficient of $x^m$) if and only if it has such a unique representation according to our rules above.\n\nAnd now we simply count how many such numbers exist by building all of them simultaneously; notice that the above rules make it clear that only the sizes of each block of $1$s in the binary representation of $n$ matter, not their orders, so let them be $b_1, b_2, b_3, \\ldots, b_l$. Then the number of ways to \"build\" a number $m$ with such a representation out of the block of length $b_i$ is $\\frac{2^{b_i + 2} - (-1)^{b_i}}{3}$, as verified by simple induction (essentially, a block of length $b$ has $x_b = x_{b - 1} + 2x_{b - 2}$ way to do this and $x_1 = 3, x_2 = 5$). Indeed, a block $111$ gives us $11$ ways to assign the values $c_i$:\\[(0, 0, 0), (1, 0, 0), (2, 0, 0), (0, 0, 1), (0, 1, 1), (1, 1, 1), (2, 1, 1), (2, 2, 1), (0, 2, 2), (1, 2, 2), (2, 2, 2)\\]\nMultiplying gives\\[\\prod_{i = 1}^l\\left(\\frac{2^{b_i + 2} - (-1)^{b_i}}{3}\\right),\\]which is equivalent to what MellowMelon said.[/hide]"
+        },
+        {
+            "author": {
+                "name": "Stranger8",
+                "id": 279778
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jul 22, 2016, 7:36 AM",
+                "year": 2016,
+                "month": 7,
+                "day": 22,
+                "hour": 7,
+                "minute": 36,
+                "formatted": "22.07.2016 07:36"
+            },
+            "text": "Also see here\nhttp://www.artofproblemsolving.com/community/c6h1254886p6505703"
+        },
+        {
+            "author": {
+                "name": "Cindy.tw",
+                "id": 532938
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jul 11, 2021, 12:26 PM",
+                "year": 2021,
+                "month": 7,
+                "day": 11,
+                "hour": 12,
+                "minute": 26,
+                "formatted": "11.07.2021 12:26"
+            },
+            "text": "Here is a solution with combinatorial flavors.\n\nLet $A(n)$ be the answer we want, $B(n)$ be the number of blocks with consecutive $1$ in the expansion of $(x^2+x+1)^n$ (e.g. $(x^2+x+1)^3 = x^6+x^5+x^3+x+1$, so $B(3) = 3$ since there are three blocks $5, 6$; $3$; $1, 2$ ). It follows that\n\nClaim 1. For $n \\in \\mathbb{N}$, we have $B(2n) = A(2n) = A(n)$\n\nSince $P(x^2) \\equiv P(x)^2 \\pmod 2$ holds for all $P \\in \\mathbb{Z}[x]$, the result is trivial. $\\square$\n\nClaim 2. For $n \\in \\mathbb{N}$, we have $B(2n+1) = A(n)$ and $A(2n+1) = A(n) + 2B(n)$\n\nIt comes to the key point of this problem. Consider a blocks with $k$ consecutive $1$ in $(x^2+x+1)^n$, like (we ignore variables since they are not important)\n\\[ 0, \\underbrace{1, 1, \\ldots, 1}_{k} 0 \\]After squaring the polynomial it becomes\n\\[ 0, 0, 0, \\underbrace{1, 0, 1, 0, \\ldots, 1}_{k\\ \\text{of}\\ 1}, 0, 0, 0\\]and there are at least three $0$ between two blocks, hence multiplying $(x^2+x+1)$ does not make the blocks interact with each others. After multiplying $(x^2+x+1)$, this block becomes\n\\[ 0, 1, 1, \\underbrace{0, 1, 0, \\ldots, 0}_{k-2\\ \\text{of}\\ 1}, 1, 1, 0, 0, 0 \\]So for each blocks, they divided into $k$ blocks, and with $k+2$ of $1$. Hence $B(2n+1) = A(n)$ and $A(2n+1) = A(n) + 2B(n)$. $\\square$\n\n\nNow let the binary representation of $n$ contain $k$ blocks of consecutive $1$, and each blocks with length $l_1, l_2, \\ldots, l_k$. We induct on $k$ to show that\n\\[ A(n) = \\prod_{i=1}^k \\left(\\frac{4\\cdot 2^{l_i}-(-1)^{l_i}}{3} \\right) \\]\nAssume the statement holds for $k-1$, (there is no need for basis. In fact, let $A(0) = 1$, and the statement below is also true). Let $n = 2^{l_1+1}m + 2^{l_1}-1$. For $i = 0, \\ldots, l_1$, define\n\\[ c_i \\coloneqq A(2^{i+1}m +2^i-1) \\]\\[ d_i \\coloneqq B(2^{i+1}m +2^i-1) \\]Then it follows the recurrence relationship\n\\[ d_i = c_{i-1} \\quad \\forall \\ i = 1, \\ldots, l_1 \\]\\[ c_i = c_{i-1} +2d_{i-1} = c_{i-1} +2c_{i-2} \\quad \\forall \\ i = 2, \\ldots, l_1 \\]And note that $c_0 = d_0 = A(m)$, $c_1 = c_0 +d_0 = 3c_0$. By the recurrence relation above one can show that\n\\[ c_k = \\left(\\frac{4\\cdot 2^k - (-1)^k}{3} \\right) c_0 \\]And for $k = l_1$ we have\n\\[ A(n) = \\left(\\frac{4\\cdot 2^{l_1} - (-1)^{l_1}}{3} \\right)A(m) \\]Apply inductive hypothesis on $m$ then we're done. So by mathematical induction, the answer is\n\\[ A(n) = \\prod_{i=1}^k \\left(\\frac{4\\cdot 2^{l_i}-(-1)^{l_i}}{3} \\right) \\]Q.E.D. $\\blacksquare$"
+        }
+    ]
+}

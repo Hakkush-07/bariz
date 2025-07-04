@@ -1,0 +1,82 @@
+{
+    "source": "2017 Korea Winter Program Practice Test 1 Day 2 #4",
+    "tags": [
+        "combinatorics",
+        "number theory"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "drkim",
+                "id": 218439
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jan 21, 2017, 5:53 AM",
+                "year": 2017,
+                "month": 1,
+                "day": 21,
+                "hour": 5,
+                "minute": 53,
+                "formatted": "21.01.2017 05:53"
+            },
+            "text": "For a nonzero integer $k$, denote by $\\nu_2(k)$ the maximal nonnegative integer $t$ such that $2^t \\mid k$. Given are $n (\\ge 2)$ pairwise distinct integers $a_1, a_2, \\ldots, a_n$. Show that there exists an integer $x$, distinct from $a_1, \\ldots, a_n$, such that among $\\nu_2(x - a_1), \\ldots, \\nu_2(x - a_n)$ there are at least $n/4$ odd numbers and at least $n/4$ even numbers."
+        },
+        {
+            "author": {
+                "name": "rmrf",
+                "id": 193116
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jan 30, 2017, 1:20 AM",
+                "year": 2017,
+                "month": 1,
+                "day": 30,
+                "hour": 1,
+                "minute": 20,
+                "formatted": "30.01.2017 01:20"
+            },
+            "text": "Any ideas on this problem?"
+        },
+        {
+            "author": {
+                "name": "dgrozev",
+                "id": 96532
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jan 30, 2017, 1:00 PM",
+                "year": 2017,
+                "month": 1,
+                "day": 30,
+                "hour": 13,
+                "minute": 0,
+                "formatted": "30.01.2017 13:00"
+            },
+            "text": "Let $a_j=\\overline{a_{j,k}\\,a_{j,k-1}\\dots a_{j,1}\\,a_{j,0}}$ be the binary representation of $a_j,j=1,2,\\dots,n$. The idea is to construct $x=\\overline{x_kx_{k-1}\\dots x_0}$ by determining consecutively in backward order its binary digits.\nFirst, we choose $x_0\\in\\{0,1\\}$, such that the number of $1$'s in the set $\\{a_{j,0}-x_0 \\mid j=1,2,\\dots,n\\}$ is the less one considering the two possibilities (it may be zero). Suppose $x_0$ is already fixed. Note that this number of $1$'s equals exactly $\\#\\{j \\mid \\nu_2(a_j-x)=0\\}$.\nNext, we remove all $a_j$'s with $j\\in \\{j \\mid \\nu_2(a_j-x)=0\\}$. For the rest ones, we do the subtraction $a_j-\\overline{**\\dots * x_0}\\,,\\,i=1,\\dots,n$.\n\nSuppose the digits $x_0,x_1,\\dots,x_{i-1}$ are already chosen. We choose the next digit $x_i$ by a greedy algorithm to maintain the balance(discrepancy) between already determined even and odd $\\nu_2(a_j-x)$ as small as possible. Then we remove those $a_j$'s for which $a_j-x$ has $1$ as its $i$-th digit. For the rest ones the tail of $a_j-x$ has at least $i$ zeroes. We proceed in that way till exhaust all $a_j$'s.\n\nIt is not difficult to see at the end we get $x$ with the desired property. For example, assume the even numbers among $\\nu_2(a_j-x)$ are more than $3n/4$ and consider the last time we've increased that number. It will bring us to a contradiction."
+        },
+        {
+            "author": {
+                "name": "L567",
+                "id": 554221
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Mar 18, 2022, 11:59 AM",
+                "year": 2022,
+                "month": 3,
+                "day": 18,
+                "hour": 11,
+                "minute": 59,
+                "formatted": "18.03.2022 11:59"
+            },
+            "text": "Nice problem, solved with p_square\n\nWe'll determine $x$ mod $2$, then $4$,$8$ and so on. Create two buckets, one labelled \"even\" and the other labelled \"odd\", if at some point $v_2(x-a_i)$ is determined, then place it in the bucket labelled with its parity. Suppose we've decided that $x \\equiv r \\pmod{2^{m-1}}$ and want to determine it mod $2^m$. We choose between $r$ and $r + 2^{m-1}$, depending on our choice, the ones with the other choice get placed in one of the buckets, and this bucket to which its placed keeps alternating each time. So we'll prove the stronger statement (because we wont use any information what the $a_i$ are going to be mod big powers of two while making choices for smaller ones)\n\nModified statement wrote:\nAlice and Bob play the following game with $4n$ pebbles and two boxes labelled $1$ and $-1$ respectively. On the $n$th turn, Alice partitions the remaining pebbles into two groups and Bob chooses one of them and places them in the box labelled $(-1)^n$. Suppose Alice can only partition such that one group is empty, finitely many times. Prove that Bob can ensure that at the end, each box contains at least $n$ pebbles.\n\n\nSuppose after $n$ turns, there are $a$ pebbles in the box $(-1)^n$ and $b$ pebbles in the box $-(-1)^n$. Bob plays such that he always ensures the magical inequality $$-5n \\le b - 2a \\le n$$To show that Bob can always play such that this is true is just easy checking[hide]Suppose we had $-5n \\le b - 2a \\le n$ and say the partition is $x$ and $4n-a-b-x$, suppose whatever we choose, the inequalities fail this time in the same side (upper or lower bound). Then we need $a - 2(b+x) > n$ and $a - 2(4n-a-x) > n$, but adding, we get $b - 2a < -5n$, a contradiction. Similarly, if we had $a-2(b+x) < -5n$ and $a - 2(4n-a-x) < -5n$, then adding, we get $b-2a > n$, a contradiction. So the only way this fails is if we have $a-2(b+x) > n$ and $a - 2(4n-a-x) < -5n$. But this gives $3a+2x < 3n < 3(a-2b-2x) = 3a - 6b - 6x$ so $6b + 8x < 0$, a contradiction again, so Bob can indeed play such that this always holds.[/hide]\n\nSo at the end, we have $a+b = 4n$, so $b-2(4n-b) \\le n \\implies b \\le 3n$, so $a$ has at least $n$ pebbles. Similarly, $4n - a - 2a \\ge -5n \\implies a \\le 3n$ so $b$ has at least $n$ pebbles too, so we're done. $\\blacksquare$"
+        }
+    ]
+}

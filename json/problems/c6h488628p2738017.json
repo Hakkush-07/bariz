@@ -1,0 +1,449 @@
+{
+    "source": "IMO Shortlist 2011, Combinatorics 5",
+    "tags": [
+        "combinatorics",
+        "IMO Shortlist",
+        "algorithm",
+        "Hi"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "Amir Hossein",
+                "id": 67223
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 12, 2012, 8:11 AM",
+                "year": 2012,
+                "month": 7,
+                "day": 12,
+                "hour": 8,
+                "minute": 11,
+                "formatted": "12.07.2012 08:11"
+            },
+            "text": "Let $m$ be a positive integer, and consider a $m\\times m$ checkerboard consisting of unit squares. At the centre of some of these unit squares there is an ant. At time $0$, each ant starts moving with speed $1$ parallel to some edge of the checkerboard. When two ants moving in the opposite directions meet, they both turn $90^{\\circ}$ clockwise and continue moving with speed $1$. When more than $2$ ants meet, or when two ants moving in perpendicular directions meet, the ants continue moving in the same direction as before they met. When an ant reaches one of the edges of the checkerboard, it falls off and will not re-appear.\n\nConsidering all possible starting positions, determine the latest possible moment at which the last ant falls off the checkerboard, or prove that such a moment does not necessarily exist.\n\nProposed by Toomas Krips, Estonia"
+        },
+        {
+            "author": {
+                "name": "MellowMelon",
+                "id": 29126
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 12, 2012, 4:27 PM",
+                "year": 2012,
+                "month": 7,
+                "day": 12,
+                "hour": 16,
+                "minute": 27,
+                "formatted": "12.07.2012 16:27"
+            },
+            "text": "Here's what I call the \"triangles of death\" solution, named after the initial shape of the forbidden regions that expand to fill the whole board.\n\nLet the top left of the board be $(0,0)$ and let the bottom right of the board be $(m,m)$. The answer is $\\frac{3m}{2} - 1$. To obtain this, place two ants on $(\\frac 12, \\frac 12)$, $(m - \\frac 12, \\frac 12)$ moving down, and similarly place two ants on $(\\frac 12, m - \\frac 12)$, $(m - \\frac 12, m - \\frac 12)$ moving up. After two pairs of ants meet at $(\\frac 12, \\frac m2)$ and $(m - \\frac 12, \\frac m2)$, the two that turn toward the center of the board will meet at $(\\frac m2, \\frac m2)$. These two ants will take time $\\frac{3m}{2} - 1$ to fall off.\n\nCall an ant moving right or down positive, and call other ants negative. Note that a positive ant has sum of coordinates increasing and a negative ant has sum of coordinates decreasing. Consider an alternate set of rules in which instead of the two ants turning $90^\\circ$ clockwise when they meet, the positive ant stays positive and the negative ant stays negative. So a positive ant has his sum of coordinates increase by one for every unit of time. All positive ants start with sum of coordinates at least one, so after time $t$ they all have sum of coordinates at least $t+1$. Similarly, all negative ants start with sum of coordinates at most $2m-1$, so at time $t$ they all have sum of coordinates at most $2m-1-t$. But the ants do not behave any differently between this new set of rules and the original, so this is also true for the original problem's rules.\n\nWe can similarly define an ant to be $x$-leaning if he is moving right or up, and $y$-leaning otherwise. By considering an alternate set of rules in which $x$-leaning ants stay $x$-leaning and vice versa, we have that $x$-leaning ants always have their $x$-coordinate minus their $y$-coordinate increasing by one each time unit, and similarly for $y$-leaning ants. After time $t$, all $x$-leaning ants on $(a,b)$ are such that $a - b \\geq t - m - 1$. Similarly, all $y$-leaning ants on $(a,b)$ are such that $b - a \\geq t - m - 1$. This is true for the original problem's rules as well.\n\nNow consider the situation after time $\\frac{3m}{2}-1$. We claim all the ants have fallen off. Suppose an ant $(a,b)$ is still on. If $\\frac m2 \\leq a+b \\leq \\frac{3m}{2}$, then the ant can neither be positive nor negative, which means he can't be moving at all, contradiction. If this inequality is not true, then either $a,b$ are both at most $\\frac{m}{2}$ or $a,b$ are both at least $\\frac{m}{2}$. Either way, $|a-b| \\leq \\frac{m}{2}$. But this implies that at this point in time the ant can be neither $x$-leaning or $y$-leaning, so he can't be moving at all either. As a result, there is nowhere on the board that can still have an ant, so $\\frac{3m}{2} - 1$ is the last possible time that an ant can remain on the board."
+        },
+        {
+            "author": {
+                "name": "chaotic_iak",
+                "id": 89198
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jul 13, 2012, 12:53 AM",
+                "year": 2012,
+                "month": 7,
+                "day": 13,
+                "hour": 0,
+                "minute": 53,
+                "formatted": "13.07.2012 00:53"
+            },
+            "text": "Hm, I named the region \"forbidden region\". How unoriginal  The following proof is rather similar to the official solution.\n\nTo make things easier, let a unit of length be 2 subunits of length and a unit of time be 2 subunits of time (stuffs become integers now). Also define time $x$ as the moment that $x$ subunits have elapsed.\n\nMake new lines dividing each row/column of squares into two identical rows/columns. The ants will then only travel along the gridlines, and will meet only at grid intersections. Redefine meeting as two ants meeting head-on (two ants meeting perpendicularly don't count, and also more than two ants meeting).\n\nI claim that it takes $3m - 2$ subunits of time for all ants to fall off.\n\nConstruction is precisely as MellowMelon's, but in my mock IMO I rotate it by 90 degrees (2 leftward ants and 2 rightward ants). Although we actually only need two ants to reach the bound; an ant on the lower-left corner heading right and an ant on the lower-right corner heading left.\n\nSo, while MellowMelon didn't construct the triangle of death, I construct the forbidden region in my proof.\n\nPut a coordinate system on the board; set the lower-left vertex of the board is $(0,0)$, lower-right vertex of the board is $(2m,0)$, and upper-left vertex of the board is $(0,2m)$. Let $A_i$ be the set of lattice points inside the board (not on the edge) that have Manhattan distance of at most $i+1$ with $(0,0)$; aka the set of $(x,y)$ where $x,y \\in \\mathbb{Z}^+$ and $x+y \\le i+1$. I claim there can be no meetings in $A_i$ at time $i$.\n\nSuppose there is a meeting; I'll prove that it leads to contradiction.\n\nIf $i = 1$, then the meeting must take place on $(1,1)$ as it's the only point in $A_1$. But then one of the ants in the meeting must come from $(0,1)$ or $(1,0)$, impossible.\n\nSuppose for all $i \\le k$, the claim is true. I'll prove that for $i = k+1$, the claim stands.\n\nSuppose there is a meeting in some point $(x,y) \\in A_{k+1}$ at time $k+1$. One of the ants involved in the meeting must be in $(x_0, y_0)$ at time $k$ where $x_0 + y_0 = x + y - 1$ by the very definition of meeting; WLOG it came from $(x-1, y)$. But then $(x-1, y)$ is in $A_k$, so the ant cannot had a meeting at time $k$. Hence at time $k-1$ it must be from $(x-2, y)$. Induct this way, to get that the ant never had a meeting before and it came from $(x-k-1, y)$. But since $x + y \\le k + 2$, then $x - k - 1 + y \\le 1$, impossible to be the starting point of the ant (all possible places have $x + y \\ge 2$).\n\nNow rotate the board to get the forbidden regions of each corner; an ant cannot have a meeting at time $t$ and place having Manhattan distance of less than or equal to $t + 1$ with any corner.\n\nNow for every ant, let $(x,y)$ be its last meeting at time $t$; WLOG it moves downward now. Then by considering $(2m,2m)$ and $(2m,0)$, we have:\n$(2m - x) + (2m - y) \\ge t + 2$\n$x + (2m - y) \\ge t + 2$\nAdding, we have:\n$6m - 2y \\ge 2t + 4$\n$y \\le 3m - t - 2$\n\nSo the ant will fall within $3m - t - 2$ subunits of time. Since it has moved for $t$ subunits of time before, then it will fall of by time $3m - 2$, proving the claim.\n\nYeah, rather complicated. But still rather intuitive except for thinking the idea of a forbidden region."
+        },
+        {
+            "author": {
+                "name": "paul1703",
+                "id": 87322
+            },
+            "post_number": 4,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/c/a/0736041d40c50557030e3979ddecacea4b6f0d",
+                    "name": "2.png"
+                }
+            ],
+            "date": {
+                "str": "Jul 13, 2012, 10:02 AM",
+                "year": 2012,
+                "month": 7,
+                "day": 13,
+                "hour": 10,
+                "minute": 2,
+                "formatted": "13.07.2012 10:02"
+            },
+            "text": "Is my solution wrong because it seems a lot shorter?\nThe condition that when 2 ants meet they rotate clockwise is unnecessarely you could just say that they arbitrarely  go in different perpendicular directions(the times remaining unchanged. Let us say the table is ABCD and ant X dyes in side BC in point M WLOG $CM\\le MB$ before ant X died on side BC she was going on a perpendicular direction to ,it if she changed direction (before going this way) there were 2 ants which intersected with there previous directions parallel to AD we can say that the time of ant X is the time of the ant going on upper direction + the segment from the intersection to the sides we obtain this way a left down road from X to an ant starting positon with this road equal to the time of X's death but this road is at most $ MC+CD \\le m-\\frac{1}{2}+\\frac{m}{2}-\\frac{1}{2}$\nEdit: i forgot to mention that every ant dies but this is obvious by a left down alghoritm"
+        },
+        {
+            "author": {
+                "name": "chaotic_iak",
+                "id": 89198
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jul 13, 2012, 3:32 PM",
+                "year": 2012,
+                "month": 7,
+                "day": 13,
+                "hour": 15,
+                "minute": 32,
+                "formatted": "13.07.2012 15:32"
+            },
+            "text": "Oh ya forgot one part:\n\nAll ants must fall.\n\nLet $x$ be the total of the distances in subunits of length of each ant before they fall. I claim $x$ is always decreasing, and as $x$ takes integer values at integer times, $x$ will eventually reach $0$.\n\nIndeed after one subunit of time, $x$ decreases by the number of ants. When a meeting takes place, the total distance stays the same since the sum of distances of both ants stays $2m$.\n\nEDIT: And I certainly don't understand paul1703's solution."
+        },
+        {
+            "author": {
+                "name": "RaleD",
+                "id": 43727
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jul 26, 2012, 11:56 AM",
+                "year": 2012,
+                "month": 7,
+                "day": 26,
+                "hour": 11,
+                "minute": 56,
+                "formatted": "26.07.2012 11:56"
+            },
+            "text": "I think we can prove this way: for every point with coordinates $(m/2,n/2)$ we can calculate last possible moment when it is possible that two ants moving in opposite directions meet in this point. Just apply induction. And then answer will be easy."
+        },
+        {
+            "author": {
+                "name": "maths_lover5",
+                "id": 164294
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jul 21, 2013, 10:40 AM",
+                "year": 2013,
+                "month": 7,
+                "day": 21,
+                "hour": 10,
+                "minute": 40,
+                "formatted": "21.07.2013 10:40"
+            },
+            "text": "\n\nMellowMelon wrote:\nHere's what I call the \"triangles of death\" solution, named after the initial shape of the forbidden regions that expand to fill the whole board.\n\nLet the top left of the board be $(0,0)$ and let the bottom right of the board be $(m,m)$. The answer is $\\frac{3m}{2} - 1$. To obtain this, place two ants on $(\\frac 12, \\frac 12)$, $(m - \\frac 12, \\frac 12)$ moving down, and similarly place two ants on $(\\frac 12, m - \\frac 12)$, $(m - \\frac 12, m - \\frac 12)$ moving up. After two pairs of ants meet at $(\\frac 12, \\frac m2)$ and $(m - \\frac 12, \\frac m2)$, the two that turn toward the center of the board will meet at $(\\frac m2, \\frac m2)$. These two ants will take time $\\frac{3m}{2} - 1$ to fall off.\n\nCall an ant moving right or down positive, and call other ants negative. Note that a positive ant has sum of coordinates increasing and a negative ant has sum of coordinates decreasing. Consider an alternate set of rules in which instead of the two ants turning $90^\\circ$ clockwise when they meet, the positive ant stays positive and the negative ant stays negative. So a positive ant has his sum of coordinates increase by one for every unit of time. All positive ants start with sum of coordinates at least one, so after time $t$ they all have sum of coordinates at least $t+1$. Similarly, all negative ants start with sum of coordinates at most $2m-1$, so at time $t$ they all have sum of coordinates at most $2m-1-t$. But the ants do not behave any differently between this new set of rules and the original, so this is also true for the original problem's rules.\n\nWe can similarly define an ant to be $x$-leaning if he is moving right or up, and $y$-leaning otherwise. By considering an alternate set of rules in which $x$-leaning ants stay $x$-leaning and vice versa, we have that $x$-leaning ants always have their $x$-coordinate minus their $y$-coordinate increasing by one each time unit, and similarly for $y$-leaning ants. After time $t$, all $x$-leaning ants on $(a,b)$ are such that $a - b \\geq t - m - 1$. Similarly, all $y$-leaning ants on $(a,b)$ are such that $b - a \\geq t - m - 1$. This is true for the original problem's rules as well.\n\nNow consider the situation after time $\\frac{3m}{2}-1$. We claim all the ants have fallen off. Suppose an ant $(a,b)$ is still on. If $\\frac m2 \\leq a+b \\leq \\frac{3m}{2}$, then the ant can neither be positive nor negative, which means he can't be moving at all, contradiction. If this inequality is not true, then either $a,b$ are both at most $\\frac{m}{2}$ or $a,b$ are both at least $\\frac{m}{2}$. Either way, $|a-b| \\leq \\frac{m}{2}$. But this implies that at this point in time the ant can be neither $x$-leaning or $y$-leaning, so he can't be moving at all either. As a result, there is nowhere on the board that can still have an ant, so $\\frac{3m}{2} - 1$ is the last possible time that an ant can remain on the board.\n\nSo i have a question. i may couldn't understand the condition well, so does the ant move only to one direction except the case when it meets another ant? also when you've written x-leaning ants which go up or right, how is it possible, when positive ants stay positive, which means that an ant which goes down and has the collision there forces it to go anticlockwise(to right on the coordinate system), to be positive again. And that's why i didn't understand how do you separate right-up moving and left-down moving ants? also i wonder how do you get $a - b \\geq t - m - 1$ for x-leaning?"
+        },
+        {
+            "author": {
+                "name": "MellowMelon",
+                "id": 29126
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jul 21, 2013, 9:49 PM",
+                "year": 2013,
+                "month": 7,
+                "day": 21,
+                "hour": 21,
+                "minute": 49,
+                "formatted": "21.07.2013 21:49"
+            },
+            "text": "Yes, the ants only move in one direction, and this direction only changes when they run into an ant moving in the opposite direction.\n\nFor the positive/x-leaning issue: I am simulating the problem under a few different systems of rules, which all have the same end result. The original problem's rules are equivalent to two ants meeting horizontally/vertically and then the two somehow turning in 90 degrees so that they go in opposite directions. There are multiple ways to make this happen.\n\nFor the positive/negative ants, I specify that any ant which is moving right or down turns in a way that makes them continue moving right or down, meaning their coordinates always increase in the coordinate system I specified. Likewise, up-left moving ants always move up-left.\n\nFor the x/y-leaning ants, I am working under a completely different set of rules in which ants moving right or up turn in a way so that they continue moving right or up. Similarly for left/down. This is independent of the positive/negative rules.\n\nAs it turns out, both sets of rules give the same behavior for all the ants in set which is equivalent to the original rules, so I can draw conclusions from both about where ants can be after a certain amount of time."
+        },
+        {
+            "author": {
+                "name": "maths_lover5",
+                "id": 164294
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Jul 22, 2013, 7:27 PM",
+                "year": 2013,
+                "month": 7,
+                "day": 22,
+                "hour": 19,
+                "minute": 27,
+                "formatted": "22.07.2013 19:27"
+            },
+            "text": "thanks, and as you got $a - b \\geq t - m - 1$ for $x$ leaning, why is it correct? let $x, y$ be the starting points then the minimal value of $x-y$ is $1-m$ when the coordinates are $(\\frac{1}{2}; m-\\frac{1}{2})$ and after time $t$ we have that the difference of the points $a-b \\geq t+(1-m)$"
+        },
+        {
+            "author": {
+                "name": "maths_lover5",
+                "id": 164294
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Jul 25, 2013, 12:18 PM",
+                "year": 2013,
+                "month": 7,
+                "day": 25,
+                "hour": 12,
+                "minute": 18,
+                "formatted": "25.07.2013 12:18"
+            },
+            "text": "can you answer me please? "
+        },
+        {
+            "author": {
+                "name": "pinetree1",
+                "id": 148627
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Nov 8, 2019, 8:50 AM",
+                "year": 2019,
+                "month": 11,
+                "day": 8,
+                "hour": 8,
+                "minute": 50,
+                "formatted": "08.11.2019 08:50"
+            },
+            "text": "Here is a solution that doesn't involve changing the rules (hopefully it's right!).\n\nAll the ants fall off the checkerboard after $\\frac{3}{2}m-1$ seconds. To see that this is achievable, take two ants in the upper left and upper right corners moving towards each other.\n\nFor points $X$ and $Y$, define $t(XY)$ to be the taxicab distance between $X$ and $Y$. Let $A, B, C, D$ be the centers of the corner squares of the board, and for any point $P$ inside rectangle $ABCD$, set $$f(P) = \\min\\{t(AP), t(BP), t(CP), t(DP)\\}$$to be the minimum taxicab distance to one of the corners. Now we prove the main claim:\n\nClaim: Let $P$ be any point on the board. Then no collisions occur at $P$ after $f(P)$ seconds.\n\nProof. Define an event at point $P$ to be either: placing an ant at $P$ at time $t = 0$, or a collision at $P$ at time $t > 0$.\n\nWe show, by strong induction on $f(P)$, that no events occur at $P$ after time $t=f(P)$. The conclusion is obvious for all placing events; these are our base cases.\n[asy][asy]\nsize(200);\ndefaultpen(fontsize(10pt));\nint m = 7;\nfor (int i = 0; i <= m; ++i){\n\tdraw((i-0.5, -0.5)--(i-0.5, m-0.5), grey);\n    draw((-0.5, i-0.5)--(m-0.5, i-0.5), grey);\n}\npair A, B, C, D, P, Q, R;\nA = (0, 0);\nB = (0, m-1);\nC = (m-1, m-1);\nD = (m-1, 0);\nP = (2.5, 1.5);\nQ = (0, 1.5);\nR = (6, 1.5);\npath a1, a2, a3, a4;\na1 = A--(0,1.5)--P--(2.5,-0.5);\na2 = (0,3)--(0,1.5)--(-0.5,1.5);\na3 = (6,1)--(6,1.5)--(6.5,1.5);\na4 = (6,2)--(6,1.5)--P--(2.5,6.5);\ndraw(a1, red+linewidth(0.9), EndArrow(TeXHead));\ndraw(a2, heavygreen+linewidth(0.9), EndArrow(TeXHead));\ndraw(a3, heavycyan+linewidth(0.9), EndArrow(TeXHead));\ndraw(a4, blue+linewidth(0.9), EndArrow(TeXHead));\ndraw((3,-0.5)--(3,6.5)^^(-0.5,3)--(6.5,3), dashed);\ndot(\"$A$\", A, dir(225));\ndot(\"$B$\", B, dir(135));\ndot(\"$C$\", C, dir(45));\ndot(\"$D$\", D, dir(315));\ndot(\"$P$\", P, dir(45));\ndot(\"$Q$\", Q, dir(135));\ndot(\"$R$\", R, dir(135));\ndot((0,3));\ndot((6,1));\ndot((6,2));\n[/asy][/asy]\nNow suppose that two ants $X$ and $Y$ collide at $P$; WLOG assume $P$ is in the quadrant closest to $A$. Let $Q$ and $R$ be the locations of the most recent events that happened to $X$ and $Y$, respectively. Then $P$ lies inside segment $\\overline{QR}$, and we may assume again without loss of generality that\n$$t(AQ) < t(AP) < t(AR).$$In particular, $Q$ must lie inside $A$'s quadrant, by the inductive hypothesis, the event at $Q$ happened at a time $t_Q \\le t(AQ)$. Hence the collision at $P$ occurs at a time\n$$t_P = t_Q + t(PQ) \\le t(AQ)+t(PQ) = t(AP) = f(P),$$completing the induction. $\\blacksquare$\n\nIf $g(P)$ is the distance from a point $P$ to the farthest side of the board, then one can easily verify that $f(P)+g(P) \\le \\frac{3}{2}m-1$ for every $P$. Thus all of the ants have fallen off the board after $\\frac{3}{2}m-1$ seconds, which completes the proof."
+        },
+        {
+            "author": {
+                "name": "Mindstormer",
+                "id": 291114
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Nov 22, 2019, 1:17 AM",
+                "year": 2019,
+                "month": 11,
+                "day": 22,
+                "hour": 1,
+                "minute": 17,
+                "formatted": "22.11.2019 01:17"
+            },
+            "text": "Let the center of the board be $(0,0)$. By WLOG assuming that ants go either in the $+x$, $+y$ directions or $-x$, $-y$ directions, we get that after the time $\\frac{3m}{2}-1$ any ant $(x_0,y_0)$ satisfies $|x_0+y_0|>\\frac{m}{2}$. Similarly, if we WLOG assume that ants go either $+x$, $-y$ or $-x$, $+y$, we get that any ant after the time $\\frac{3m}{2}-1$ satisfies $|x_0-y_0|>\\frac{m}{2}$. If WLOG $x_0+y_0>0$, $x_0-y_0>0$, then $x_0=\\frac{(x_0+y_0)+(x_0-y_0)}{2}>\\frac{m}{2}$, so any ant is off the board. $\\frac{3m}{2}-1$ is attained by placing two ants at $(m-\\frac12,m-\\frac12)$ and $(m-\\frac12,\\frac12-m)$ facing each other."
+        },
+        {
+            "author": {
+                "name": "IndoMathXdZ",
+                "id": 377323
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Jan 30, 2020, 6:57 AM",
+                "year": 2020,
+                "month": 1,
+                "day": 30,
+                "hour": 6,
+                "minute": 57,
+                "formatted": "30.01.2020 06:57"
+            },
+            "text": "Nice Problem!\nThe answer is $\\boxed{\\frac{3}{2} n - 1}$. To see that it is attainable, consider an ant placed facing downwards on the top leftmost square and another ant placed facing upwards on the bottom leftmost square.\nWe could WLOG that there are only two types of ants: Either the ant which only move up and right, or left and down. Call the ant of the first type as an $A$ ant and the second type as a $B$ ant. Clearly this doesn't affect the problem at all as we can't differentiate any two different ants.\nNow, consider a Cartesian coordinate $(0,0), (0,m), (m,0), (m,m)$ which denotes the vertex of the $m \\times m$ square.\nNotice that after $t$ number of seconds, there are no $A$ ant in the region $\\{ (x,y) | x + y \\le t \\}$. Similarly, there are no $B$ ant in the region $\\{ (x,y) | x + y \\ge 2m - t \\}$.\nIf we modify the statement of $A$ ant to move only up and left, $B$ ant to move only down and right.\nWe could get another inequality: There will be no collision between two distinct ants on $|x - y| \\le m - t - 1$.\nHence, we get that all collision on point $(x,y)$ must satisfy:\n\\[ t + 1 \\le x + y \\le 2m - t - 1 \\ \\text{and} \\ |x - y| \\le m - t - 1 \\]Now, consider any $A$ ant. Suppose that it last collides at point $(x,y)$. Then the maximum number of time for it to fall must be $t + m - \\min \\{ x,y \\} $. Now, notice that\n\\[ t + 1 \\le x + y \\le 2 \\min \\{ x ,y \\} + m - t - 1 \\]Hence,\n\\[ \\min \\{x ,y \\} \\ge t + 1 - \\frac{m}{2} \\]Therefore, the maximum number of time for any $A$ ant to fall is\n\\[ t + m - \\min \\{ x ,y \\} \\le t + m - \\left( t + 1- \\frac{m}{2} \\right) = \\frac{3}{2} m - 1 \\]A similar argument hold for $B$ ant as well."
+        },
+        {
+            "author": {
+                "name": "Idio-logy",
+                "id": 433534
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Jul 13, 2020, 10:29 AM",
+                "year": 2020,
+                "month": 7,
+                "day": 13,
+                "hour": 10,
+                "minute": 29,
+                "formatted": "13.07.2020 10:29"
+            },
+            "text": "Solution[hide]Consider any ant $a$. Since ants can ``exchange identities'' when they collide, we can arbitrarily choose where each ant goes as long as they go in opposite directions. So without loss of generality $a$ only goes leftward or upward, then it must fall off the board eventually. After $a$ falls, we consider the motion of the rest of the ants, and repeatedly apply the same reasoning, we conclude that all ants must eventually fall off the board.\n\nNow, suppose ant $z$ is the last one that falls off. Suppose it falls off at $X$ on side $AB$ of the square (say $A$ is the upper right corner and $B$ is the lower right corner) of the square. Without loss of generality, suppose furthermore that $XB\\le \\frac{1}{2} AB = \\frac{m}{2}$. Again, since we can arbitrarily choose where $z$ comes from, suppose it only moves rightwards and upwards. Then $z$ covers a total distance of at most $(m-\\frac{1}{2}) + (\\frac{m}{2}-\\frac{1}{2}) = \\frac{3m}{2}-1$. Equality happens when (for example) we place four ants on each corner such that they form two pairs facing each other.[/hide]"
+        },
+        {
+            "author": {
+                "name": "navi_09220114",
+                "id": 218500
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Jul 21, 2020, 4:37 PM",
+                "year": 2020,
+                "month": 7,
+                "day": 21,
+                "hour": 16,
+                "minute": 37,
+                "formatted": "21.07.2020 16:37"
+            },
+            "text": "Thoughts and Analysis[hide]If you look at an ant, you will see it go in spiral in clockwise manner. But do you really think it can stay at the board forever? Let's draw all paths walked by the ants, do you have to distinguish which path belong to which ant?\n\nLet's cheat again just like in Problem 1. Modify your ants to function the following way: They only go up and right, or down and left. Why can you do that? Because each collision the path they trace is the same, the only difference is which ant traces the part of the path, but that doesn't matter! This immediately gives a bound of at most $2m$ for the ants to stay on the chessboard. Why?\n\nLet's handle the algebra, set up the coordinate system and consider the layers with constant $x+y$. The up-right ant will increase $x+y$ one at the time, and the down-left ant will decrease $x+y$ one at the time. Now the problem becomes easier to analyze: No more collisions can occur after time $t=m$. This indeed gives the bound $2m$, but are we sure that this is the best bound? The actual bound is $\\frac{3m}{2}-1$, and it's easy to see this is acheived with two ants.\n\nWhy can't an up-right ant goes from the bottom left corner, collide near the top left corner and move to the top right corner to move a distance of order $2m$? The key visualization is that at time $t$, not only the collision must happen at the ''strip'' along the main diagonal i.e $t\\le x+y\\le 2m-t$, it must also be close to the center. It's easy to get this intuition but how do you prove that?\n\nCheat again! This time you let the ants to function this way and it is valid for the same reason: The ants are made of up-left ants or down-right ants. Then we also get the bound for $x-y$ and the picture is now the intersection of two diagonal strips: A central region! Now we are done by simple bounding.[/hide]\n\n\\textbf{Solution.} Modify how the ants move. When the ants collide, WLOG let the ant that moves up or right to change its direction to right or up, so as the other ant which goes down or left. They will be called up-right ant and down-left ant respectively as they will only follow these two directions. Set up a coordinates system by letting the chessboard to have vertices $(0,0), (0,m), (m,0), (m,m)$.\n\nConsider the coordinates of an up-right ant at time $t$, then since $x+y$ increases by $1$ every second and it initially lands on the center of a square with $x+y\\ge 1$, then $x+y\\ge t+1$ at time $t$. Likewise $x+y\\le 2m-t-1$ for a down-left ant. Only up-right ants will collide with down-left ants, so whenever a collision occur at time $t$ then $t+1 \\le x+y\\le 2m-t-1$.\n\nWe turn our focus to bound $x-y$ now. WLOG now that every ant is either up-left or down-right. Then for time $t$, up-left ants has $x-y\\le m-t-1$ and down-right ants has $x-y\\ge t-m-1$. So at time $t$, a collision can only happen at $t-m-1\\le x-y\\le m-t-1$.\n\nWe conclude that at time $t$, any collision that can happen at coordinates $(x,y)$ must satisfy $t+1\\le x+y\\le 2m-t-1$, and $t-m-1\\le x-y\\le m-t-1$. (*)\n\nNow let's consider an up-right ant again. Consider $t$ be the last instance for this ant to colide with other ants. Then at this time it's coordinates must satisfy (*), and we get $x\\ge t+1-\\frac{m}{2}, y\\ge t+1-\\frac{m}{2}$. After the collision the ant can move a distance of at most $\\max\\{m-x, m-y\\}\\le \\frac{3m}{2}-t-1$, so add up the first $t$ seconds that gives distance $t$, this ant moves a total distance of at most $\\frac{3m}{2}-1$. This argument applies for other ants by rotating the board $90^{\\circ}$ for the other 3 configurations. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "SnowPanda",
+                "id": 408388
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Sep 5, 2020, 10:16 PM",
+                "year": 2020,
+                "month": 9,
+                "day": 5,
+                "hour": 22,
+                "minute": 16,
+                "formatted": "05.09.2020 22:16"
+            },
+            "text": "Solution?[hide]The answer is $\\tfrac{3m - 2}{2}$. For a construction, put an ant at the center of the top-left and top-right squares, facing each other. These move for $\\tfrac{n - 1}{2}$ seconds before colliding, and then one of them moves downward for $\\tfrac{2n - 1}{2}$ more seconds (while the other one moves upward for $\\tfrac{1}{2}$ seconds).\n\nNow we show that this is an upper bound. First, color all the gridlines of the original board in green, and the gridlines formed by the centers of the squares in blue. Then we have $m + 1$ green lines and $m$ blue lines in each direction. Use gridpoint to refer to an intersection of any two of these lines which are not on the border of the grid, and collision to refer to when (exactly) two ants meet from opposite directions.\n\nClaim: Ants always walk along the lines, and only collide at gridpoints.\n\nProof: Suppose we have a collision involving two ants which have only been walking on the lines up to now. Any ant which has only been walking along the lines is at a single-colored point at times $k$ and a double-colored point at times $k + \\tfrac{1}{2}$ for integers $k$. So if we reverse to the last time that one of these two ants was on a gridpoint, the other ant must have been as well, and these gridpoints must have been either both single-colored or both double-colored on the same line. So then the ants meet at the midpoint of these two points, which is a double-colored or single-colored gridpoint respectively. Then since they meet at a gridpoint and turn $90^\\circ$, they continue to be walking along the lines.\n\nIn particular, this means collisions can only occur at times $\\tfrac{k}{2}$ for integers $k$. So this means we can analyze the process only by looking at times $\\tfrac{k}{2}$ - at each such time, we draw an arrow from each ant in the direction it will be pointing right after that time (so after any collisions at that half-second have happened). Then the ant must walk in that direction for that half-second, which sends it to another gridpoint.\n\nCall an ant outward-facing if it is strictly closer to the wall it is facing than the wall on the opposite side, and inward-facing otherwise. Also, we use the taxicab distance to mean the sum of the $x$ and $y$ distances.\n\nClaim: At time $t$ (such that $2t$ is an integer), all gridpoints with taxicab distance at most $t$ from some corner cannot have any inward-facing ants (so they can only have outward-facing ants).\n\nProof: We use induction on $t$ (increasing it by half-seconds - this is true for $t = 0, \\tfrac{1}{2}$ because there are no such gridpoints). Suppose this was true at time $t - \\tfrac{1}{2}$. Now at time $t$, consider any gridpoint at distance at most $t$ from some corner. Any gridpoint from which an inward-facing ant could have come there is distance at most $t - \\tfrac{1}{2}$ from a corner, and if it came to this gridpoint, then it would have been inward-facing at time $t - \\tfrac{1}{2}$. So this is impossible, which means any ant that came to this corner is outward-facing before any collisions. But then no collisions can happen at that gridpoint, because we cannot have two ants facing in opposite directions meet at that point. So then any ant at that point will be outward-facing.\n\nNow this means that at time $\\tfrac{2n - 1}{2}$, all gridpoints except the center can only have outward-facing ants. Additionally, at this time no ants can be at the center (because the ant must be at a double-colored gridpoint, and the center is single-colored). Then no ants are facing each other, which will mean no more collisions can occur. Additionally, every ant is facing in a direction from which it is at most $\\tfrac{n - 1}{2}$ from the wall, so it can travel for at most $\\tfrac{n - 1}{2}$ more seconds. So then all ants must fall off the board by $\\tfrac{2n - 1}{2} + \\tfrac{n - 1}{2} = \\tfrac{3n - 2}{2}$ seconds.[/hide]"
+        },
+        {
+            "author": {
+                "name": "yayups",
+                "id": 177841
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Dec 16, 2020, 12:39 PM",
+                "year": 2020,
+                "month": 12,
+                "day": 16,
+                "hour": 12,
+                "minute": 39,
+                "formatted": "16.12.2020 12:39"
+            },
+            "text": "Every variable that we define will implicitly assumed to be an element of $\\tfrac{1}{2}\\mathbb{Z}$. Place the checkerboard on the coordinate plane such that the center of the lower left square is $(1,1)$ and the center of the upper right square is $(m,m)$. Note that collisions can only occur at $(x,y)\\in[1,m]^2$.\n\nSuppose that there is an ant moving straight up at $(x,y)$ (and if it is during a collision, consider the time right before the collision). Let $f(x,y)$ be the latest possible time at which this is possible. Note that a time $\\tfrac{1}{2}$ before exiting the board, an ant is at some $(x,y)$ moving in some direction, so by a suitable rotation to WLOG that direction to be up, we see that the answer we seek is \\[\\frac{1}{2}+\\max_{(x,y)\\in[1,m]^2}f(x,y).\\]We have the following main claim.\n\nClaim:  We have \\[f(x,y)\\le y-1 + \\min\\{x-1,m-x\\}.\\]\nProof:  We prove this by changing the rules.\n\nIndeed, post a collision, potentially swap ants so that an ant is always moving only up and right, or only down and left. It is clear now that an ant moving up at $(x,y)$ had path length at most $x-1+y-1$, so \\[f(x,y)\\le y-1+x-1.\\]Now, change the rules so that an ant is always moving only up and left, or only down and right. It is clear now that an ant moving up at $(x,y)$ had path length at most $m-x+y-1$, so \\[f(x,y)\\le y-1+m-x.\\]This proves the claim. $\\blacksquare$\n\nThis now implies that we can be sure that all ants have fallen off right after time \\[\\frac{1}{2}+m-1+\\frac{m-1}{2} = \\boxed{\\frac{3}{2}m-1}.\\]We may achieve equality by having an ant at $(1,1)$ start moving right, and an ant at $(m,1)$ start moving left."
+        },
+        {
+            "author": {
+                "name": "TheUltimate123",
+                "id": 265663
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Apr 7, 2021, 11:17 AM",
+                "year": 2021,
+                "month": 4,
+                "day": 7,
+                "hour": 11,
+                "minute": 17,
+                "formatted": "07.04.2021 11:17"
+            },
+            "text": "The latest time the last ant can fall off is \\(\\frac32m-1\\). If we impose a coordinate system with the vertices of the board being \\(W=(0,0)\\), \\(X=(m,0)\\), \\(Y=(m,m)\\), \\(Z=(0,m)\\), the construction is to place an ant at \\((\\frac12,\\frac12)\\) moving right and an ant at \\((m-\\frac12,\\frac12)\\) moving left.\n\nAlter the rules such that all ants always move either right and up or down and left. It is easy to see that the resulting process is equivalent. Now consider the ant \\(a\\) that falls off last; let its starting position be \\(A_0\\), assume without loss of generality it falls off the top edge \\(YZ\\) at \\(A^*\\), and let it collide with another ant for the last time at point \\(A\\). (Thus, the ant arrives at \\(A\\) from the left and leaves upward.)\n\nPlace a bug on \\(A\\), and let \\(b_1\\) be the ant that collides with \\(a\\) at \\(A=:B_0\\). Let the bug initially move right, following \\(b_1\\)'s path backwards. For each \\(i\\ge1\\), let \\(b_i\\)'s last collision before reaching \\(B_{i-1}\\) be \\(B_i\\), and let the bug that collides with \\(b_i\\) at \\(B_i\\) be \\(b_{i+1}\\); when the bug reaches \\(B_i\\), let it move backwards along \\(b_{i+1}\\)'s path. It is easy to see, then, that the bug only ever moves right and down. Finally, the bug's movement ends when it reaches some ant's starting position \\(B_k\\), i.e.\\ ant \\(b_k\\)'s first collision occurs at \\(B_{k-1}\\). An example with \\(k=3\\) is shown below.\n\n[asy][asy]         size(5cm); defaultpen(fontsize(10pt));         draw( (0,0)--(1,0)--(1,1)--(0,1)--cycle);         real t=0.03;         draw( (.1,.2)--(.1,.6)--(.3,.6)--(.3,1-t),red,Arrow());         draw( (.6,.95)--(.6,.6)--(.3+t,.6),blue,Arrow());         draw( (.45,.4)--(.6,.4)--(.6,.6-t),heavygreen,Arrow());         draw( (.75,.4)--(.6+t,.4),olive,Arrow());\n\ndot(\"\\(W\\)\",(0,0),SW);         dot(\"\\(X\\)\",(1,0),SE);         dot(\"\\(Y\\)\",(1,1),NE);         dot(\"\\(Z\\)\",(0,1),NW);         dot(\"\\(A_0\\)\",(.1,.2),S);         dot(\"\\(A\\)\",(.3,.6),NW);         dot(\"\\(B_1\\)\",(.6,.6),E);         dot(\"\\(B_2\\)\",(.6,.4),S);         dot(\"\\(B_3\\)\",(.75,.4),E);         dot(\"\\(A^*\\)\",(.3,1),N);     [/asy][/asy]\n\nIn what follows, all lengths are taxicab distances. Let \\(t:=AA^*\\) be the time when \\(a\\) falls off the board and let \\(s:=AA_0\\) be the time when \\(a\\) reaches \\(A\\), so \\(AA^*=t-s\\). Note that bugs \\(b_i\\) and \\(b_{i+1}\\) always meet at \\(B_i\\) at the same time, so if \\(AB_i=d\\), then both \\(b_i\\) and \\(b_{i+1}\\) arrive at \\(B_i\\) at time \\(s-d\\); in particular, \\(AB_k=s\\), so \\(A^*B_k=t\\).\n\nNow observe from \\(WA_0\\ge1\\) and \\(XB_k\\ge1\\) that \\(WA^*\\ge t+1\\) and \\(XA^*\\ge t+1\\). However, for each point \\(A^*\\) on \\(\\overline{YZ}\\) we have \\(WA^*+XA^*=3m\\), so \\(\\min\\{WA^*,XA^*\\}\\le\\frac32m\\). The desired bound \\(t\\le\\frac32m-1\\) follows."
+        },
+        {
+            "author": {
+                "name": "Number1048576",
+                "id": 513543
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Apr 6, 2022, 9:48 PM",
+                "year": 2022,
+                "month": 4,
+                "day": 6,
+                "hour": 21,
+                "minute": 48,
+                "formatted": "06.04.2022 21:48"
+            },
+            "text": "hint[hide]Consider which directions the ant can move on the next turn if it is in the bottom left corner.[/hide]\nsolution[hide]Let $T_k$ denote the phase of the game when each ant still on the board has moved through $k-1$ squares and is now in the center of its $k$th square.\nWe claim that the game finishes at most after phase $T_{\\frac{3n-1}{2}}$ if $n$ is odd and $T_{\\frac{3n-2}{2}}$ if $n$ is even.\nThen create a co-ordinate system, with the bottom left square of the board being $(0,0)$. We claim that if the game is at $T_x$, then if an ant is in square $(a,b)$,\nwith $a+b < x$, then the ant is either pointing down or to the right. We will prove this by induction.\n\nFor the base case, note that the only way to get to the bottom left square after phase $T_1$ is to move into it from the square immediately above it or the square immediately to the left of it. However, this means that no two ants can collide on this square moving in opposite directions, so if the ant moves onto this square in phase $T_k$, then in phase $T_{k+1}$ it will have fallen off of the board, and so will not be moving in the opposite direction, establishing the base case.\nFor the step, note that if it is phase $T_{a+b+1}$ or later there will not be an ant moving from a square to the right of or below $(a,b)$ onto $(a,b)$. This means that if an ant moves onto this square, it will be from above or to the left, and since by the inductive hypothesis afterwards there will be no ant to collide with it to change its direction, as it would have had to be pointing either to the right or up, so it would have had to move in such a direction on the previous turn, which is impossible.\n\nNow, we will split into cases based on the parity of $n$.\nIf $n$ is odd then note that after phase $T_n$ there will be no more collisions, as we can split the board into four regions by looking at the area bounded by the two diagonals and the two corners not passing through these diagonals (so one of these regions would be the squares above or on the diagonal moving from the bottom left corner to the top right corner), then each ant will be in one of these regions. However, by the claim there will be no collisions by any two ants in one of these regions, so there will be no collisions. Also by the claim, an ant can be moving to the left if and only if it is not in the bottom left or top right regions (it can be on the middle square), so it will be able to move to at most $\\frac{n-1}{2}$ more squares after phase $T_n$. Therefore, we have established an upper bound of $\\frac{3n-1}{2}$ if $n$ is odd. This is achievable by placing an ant in the top right square facing down, in the bottom right square facing up, in the bottom left square facing up, and in the top left square facing up.\n\nIf $n$ is even then we proceed in much the same way, but with the difference that after phase $n$ the regions only allow for another $\\frac{n-2}{2}$ squares to be reached,\ngiving an upper bound of $\\frac{3n-2}{2}$. This is achievable by placing an ant facing down at $(n-1,n-2)$ and at $(0,n-2)$, and placing ants facing up at $(0,0)$ and $(0,n-1)$, so we are done.[/hide]"
+        },
+        {
+            "author": {
+                "name": "mathleticguyyy",
+                "id": 409180
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "May 19, 2022, 11:30 PM",
+                "year": 2022,
+                "month": 5,
+                "day": 19,
+                "hour": 23,
+                "minute": 30,
+                "formatted": "19.05.2022 23:30"
+            },
+            "text": "The answer is $1.5m-1$; construction is trivial.\n\nThe \"clockwise\" condition is irrelevant, so instead say that any ant starting with +x or +y can only move in these two directions and vice versa. At the start, suppose that every ant moving towards x=y receives a coin labeled with its distance from x=y (an ant on the line counts as moving away from it). Note that the greatest possible label is $m-1$. Whenever an ant with a coin intersects an ant without a coin, the coin changes hands, and whenever an ant crosses x=y, any coin that it has disappears (while possibly intersecting another ant). It's easy to see that an ant holds a coin iff it's currently approaching x=y.\n\nNotice that all coins always move at speed 1 towards x=y, so a coin disappears at the same time as its label. This means that after $m-1$ seconds, no coins are left and hence every ant is moving away from x=y. At that moment, consider an ant $a$, and assume WLOG it's currently moving towards +x. Its sum of coordinates is at least $m$, and since it's moving away from x=y, its x coordinate must be at least $\\frac{m}{2}$. Therefore, it can move for at most $\\frac{m}{2}$ seconds as desired."
+        },
+        {
+            "author": {
+                "name": "squareman",
+                "id": 311064
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "Jul 3, 2022, 7:36 PM",
+                "year": 2022,
+                "month": 7,
+                "day": 3,
+                "hour": 19,
+                "minute": 36,
+                "formatted": "03.07.2022 19:36"
+            },
+            "text": "The answer is $\\boxed{\\frac{3}{2}m - 1},$ achievable by placing two ants on the bottom corners of the grid.\n\nChoose a diagonal of the checkerboard. Each time two ants moving in opposite directions meet on a square not on the diagonal and change directions, one of them was moving towards the diagonal and one of them was moving away, and the same can be said after the direction change. Since ants may be considered indistinguishable, we can change the rules so the ant moving away from the diagonal keeps moving away in a perpendicular direction, and the ant that moves towards the diagonal keeps moving towards it in a perpendicular direction.\n\nNow characterize the ants into two types. Type $A$ ants head towards the diagonal. Type $B$ ants head away from the diagonal. The only time ants change types are when a type $A$ ant reaches the diagonal and then always turns into a type $B$ ant.\n\nIt takes at most $\\frac{m}{2}$ time for any type $B$ ant to fall off from the moment it becomes a type $B$ ant. It takes at most $m-1$ time for any type $A$ ant to reach the diagonal, and then at most $\\frac{m}{2}$ more time to fall off once it becomes a type $B$ ant, the end. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "arvind_r",
+                "id": 289617
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Aug 3, 2022, 11:41 PM",
+                "year": 2022,
+                "month": 8,
+                "day": 3,
+                "hour": 23,
+                "minute": 41,
+                "formatted": "03.08.2022 23:41"
+            },
+            "text": "\n\nsquareman wrote:\nIt takes at most $m-1$ time for any type $A$ ant to reach the diagonal, and then at most $\\frac{m}{2}$ more time to fall off once it becomes a type $B$ ant\n\n\nWhy is the latter part true? (i.e. taking $\\frac{m}{2}$ time as opposed to $m - 1$ time after a type $A$ becomes type $B$).\n\nEDIT: I see now. It's because every ant is moving away from the diagonal at this point."
+        },
+        {
+            "author": {
+                "name": "awesomeming327.",
+                "id": 456237
+            },
+            "post_number": 25,
+            "attachments": [],
+            "date": {
+                "str": "Jun 3, 2023, 3:55 AM",
+                "year": 2023,
+                "month": 6,
+                "day": 3,
+                "hour": 3,
+                "minute": 55,
+                "formatted": "03.06.2023 03:55"
+            },
+            "text": "Let an ant's vertical or horizontal distance to the $x=y$ line be $d$. Let an ant's value be $d$ if it is going towards the line and $-d$ if it is going away from it. When two ants moving in opposite directions meet, one is currently going towards $x=y$ and one is going away. One of them will continue going towards the line and one will continue going away. That is, unless they meet on $x=y$ in which case it doesn't matter. Thus, we can assign the direction the ant goes in, in a way that it either only goes right or up, or only goes left or down. When two ants meet and change directions, we can have them switch values so that the value of the ant will always be decreasing. The maximum starting value of any ant is at most $m-1$ so after $m-1$ seconds every ant is moving away from $x=y$, and so will take at most $\\tfrac{m}{2}$ seconds to get to the edge. The answer is $\\tfrac{3m}{2}-1$ achieved when two ants are at two adjacent corners moving towards each other."
+        },
+        {
+            "author": {
+                "name": "YaoAOPS",
+                "id": 552480
+            },
+            "post_number": 26,
+            "attachments": [],
+            "date": {
+                "str": "Sep 24, 2023, 6:50 PM",
+                "year": 2023,
+                "month": 9,
+                "day": 24,
+                "hour": 18,
+                "minute": 50,
+                "formatted": "24.09.2023 18:50"
+            },
+            "text": "\n\nsquareman wrote:\nIt takes at most $\\frac{m}{2}$ time for any type $B$ ant to fall off from the moment it becomes a type $B$ ant. It takes at most $m-1$ time for any type $A$ ant to reach the diagonal, and then at most $\\frac{m}{2}$ more time to fall off once it becomes a type $B$ ant, the end. $\\blacksquare$\n\n\nI still think this type of resolution runs into issues if two type A ants collide on the diagonal itself at a point with distance more than $\\frac{m}{2}$ from one of the edges. You'd need to show that this type of collision is impossible.\n\nAnyways, bad solution incoming.\n\nColor all ants initially going to the bottom or to the right red and those going up or to the left blue.\nThen redefine the turning operation such that red ants always go towards the bottom or right, and similarily.\n\nClaim: Add additional gridlines between midpoints of centers to get a $2m - 1 \\times 2m - 1$ grid. Then ants all meet and turn on points of this grid.\nProof. All ant starting positions have coordinates that the sum the same $\\pmod{2}$. The result follows. $\\blacksquare$\nWe now count the number of half moves possible.\n\nClaim: $3m - 2$ half moves are achieveable.\nProof. Put ants facing each other in pairs at each of the corners. It then takes $m - 1 + m - 1 + m = 3m - 2$ moves before the ants fall off. $\\blacksquare$\n\nClaim: After $k$ half moves, points within $k$ of the bottom left or top right corner under the taxicab metric can't have a turn.\nProof. We prove this inductively for the bottom right corner. The base case of $k$ follows immediately.\nNow suppose it holds for $1, 2, \\dots, n - 1$. Consider the points $n$ away from the corner. Any turn there requires an ant going up or right within $n - 1$ of the corner.\nWe induct on the fact that after $n$ turns there are no such ants with $n - 1$.\nFTSOC suppose that such an ant exists. Then consider its path up to going right or up. If it didn't turn, then it could have made at most $n - 1$ moves contradiction. If it did turn at a distance $k$ from the corner, that must have occured after at most $k$ moves, so the result still follows. $\\blacksquare$\n\nClaim: $3m - 2$ is the maximum possible number of moves.\nProof. WLOG we show this result for a red ant on a grid.\nEnumerate the diagonals from the top left to bottom right as $d_{-2k+2}, \\dots, d_0, d_{2k-2}$ in order of distance from the bottom left corner.\nConsider the first $2k-2$ half moves of the red ant. Then if the ant started on $d_{2a}$, such that if the red ant has more than $k-1+a$ downward moves, then it hits the bottom right triangle.\nFirst suppose that holds.  If $a \\ge 0$, then the number of rightward moves is at most $k-1$, so the total number of moves is at most $2k-1 + k-1 = 3k-2$.\nIf $a < 0$, then there are similarly at most $2k-1+2a + (k-1-a) = 3k-2+a < 3k-2$ moves.\nAs such, we are done unless the red ant has exactly $k-1+a$ downward moves in the first turn and $k-1-a$ rightward moves.\nThis guarentees that the ant is in the bottom right $k \\times k$ corner, at which point it can only make at most $2k - 2 + k = 3k - 2$ moves. $\\blacksquare$\nThere are thus at most a length of $\\frac{3}{2}k - 1$ full moves travelled."
+        }
+    ]
+}

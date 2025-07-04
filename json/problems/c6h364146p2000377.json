@@ -1,0 +1,175 @@
+{
+    "source": "",
+    "tags": [
+        "inequalities",
+        "induction",
+        "function",
+        "combinatorics unsolved",
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "orl",
+                "id": 1991
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Aug 28, 2010, 11:40 PM",
+                "year": 2010,
+                "month": 8,
+                "day": 28,
+                "hour": 23,
+                "minute": 40,
+                "formatted": "28.08.2010 23:40"
+            },
+            "text": "Let $G=G(V,E)$ be a simple graph with vertex set $V$ and edge set $E$. Suppose $|V|=n$. A map $f:\\,V\\rightarrow\\mathbb{Z}$ is called good, if $f$ satisfies the followings:\n(1) $\\sum_{v\\in V} f(v)=|E|$;\n(2) color arbitarily some vertices into red, one can always find a red vertex $v$ such that $f(v)$ is no more than the number of uncolored vertices adjacent to $v$.\nLet $m(G)$ be the number of good maps. Prove that if every vertex in $G$ is adjacent to at least one another vertex, then $n\\leq m(G)\\leq n!$."
+        },
+        {
+            "author": {
+                "name": "motal",
+                "id": 36187
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Sep 7, 2010, 5:45 PM",
+                "year": 2010,
+                "month": 9,
+                "day": 7,
+                "hour": 17,
+                "minute": 45,
+                "formatted": "07.09.2010 17:45"
+            },
+            "text": "I shall prove one way of the inequality by induction on $|V|$ (I'll post the other one later or maybe someone else will prove it if interested). For the sake of clarity we will call the vertex whose existence is guaranteed by condition (2), $k$. We first notice that $f(v)\\leq d_v$ with $d_v$ degree of vertex $v$. We can prove this by coloring in red just the vertex $v$.\n\nPart I: $n\\leq m(G)$\nIt's easy to see this for $|V|=1, 2$ so assume it's true for $|V|=n-1$. Let's add the vertex $v_n$ to $G$. Now take each of the $n-1$ good colorings of $G/v_n$ and connect an arbitrary vertex $v_i$ to $v_n$ and take $f(v_n)=1$. The condition (1) is satisfied. If you color a set not containing $v_n$ nor $v_i$, then we have no changes. If we color a set containg $v_i$ and not $v_n$ we can see that if $v_i$ is $k$ then it's $k$ when connected to $v_n$ too. By similar reasonings on the other sets we can obtain $n-1$ good colorings for $G\\cup v_n$. To get the $n$-th, we connect $v_n$ to all other vertices and let $f(v_n)=n-1$. Again both conditions are satisfied."
+        },
+        {
+            "author": {
+                "name": "ocha",
+                "id": 48552
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Nov 12, 2010, 12:46 PM",
+                "year": 2010,
+                "month": 11,
+                "day": 12,
+                "hour": 12,
+                "minute": 46,
+                "formatted": "12.11.2010 12:46"
+            },
+            "text": "Let's looks at condition (2)\nSuppose we have a good mapping $f$ of graph $G$. Colour all vertices red. By condition (2) we must have a vertex $v_0$ such that $f(v_0)\\le 0$. Now uncolour $v_0$, again by (2) there must be some vertex $v_1$ such that $f(v_1)$ is not more than the number of uncoloured adjacent vertices to $v_1$ which is at most $1$. Hence $f(v_1)\\le 1$. Continuing in this manner we get a sequence of vertices $v_0,v_1,...,v_n$ such that $v_i \\le \\min\\{i,d(v_i)\\}$ where $d(v_i)$ denotes the degree of vertex $v_i$. Notice that if we colour any of the vertices in the sequence red, the smallest red vertex in the sequence is the one needed to meet condition (2). It follows that we can remove $v_n$ a preserve property (2) $\\qquad (*)$\n\nPart 1 $n\\le m(G)$.\nWe proceed by induction on $|V|$. The base case $|V|=2$ there is nothing to prove. Assume it is true for $|V|=k$ and consider $|V|=k+1$. Take any vertex, $v$, and remove it and its $d(v)$ edges. By our assumption there are at least $n-1$ good mappings of the new graph. For any of these good mappings when we reattach $v$, consider it as $v_{k+1}$ in the vertex sequence and it must satisfy property (2) by $(*)$. Furthermore we have $|E|-|E'|=d(v_{k+1})$ so let $f(v_{k+1})=d(v_{k+1})$ and we also satifsy condition (1). This gives $n-1$ mappings of $G$.\n\nWe selected $v$ arbitrarily so we can do the same for all vertices. Moreover, when we select a vertex, $v$ we generate $n-1$ mapping where $f(v)=d(v)$. So suppose we take a vertex, $v$, for one of the mappings, $f_1$, there must be a vertex $u$ such that $f_1(u) < d(u)$ (from (1)). Then take vertex $u$ and generate another $n-1$ mappings $f_2,f_3,...,f_n$. These must be distinct from $f_1$ because $f_k(u)=d(u)$ for $k>1$. So the inductive step is complete $\\square$\n\nPart 2 $m(G) \\le n!$\nCall a map nice if it satisfies condition (2), and instead of condition (1) we have $\\textstyle\\sum_{v\\in V} f(v) = N \\ge |E|$. Suppose we have a nice map, $f$, for which $\\textstyle\\sum_{v\\in V} f(v) = N > |E|$. If we take any vertex, $v$, and reduce $f(v)$ by $1$, then we preserve property (2) and $N$ falls to $N-1 \\ge |E|$. On the other hand, if we have and vertex $v$ and increase $f(v)$ by $1$ we do not necessarily preserve contition (2). It follows that the number of nice maps for a fixed $N$ cannot increase as $N$ increases $(**)$.\n\nNow we proceed by induction. It's trivial for $|V|=2$, assume true for $|V|=k$ and consider $G$ with $|V|=k+1$. Take some good mapping of $G$. From $(*)$ we can select some vertex $v_{k+1}$ and remove it and preserve condition (2). Furthermore, $f(v_{k+1})$ is uniquely determined by the other values of the function by condition (1). Then we must have $\\textstyle\\sum_{i=0}^k f(v_k) =N \\ge |E|-d(v_{k+1}) \\ge |E|-n$.\n\nSo we have that the map on $G\\backslash v_{k+1}$ is nice. When $N=|E|-d(v_{k+1})$ the map is good (in the original sense), so by our assumption there are no more than $(n-1)!$ such maps. As $N$ increases to $|E|-1$, at each fixed $N$ we can have no more than $(n-1)!$ maps by $(**)$. Consequently, $G\\backslash v_{k+1}$ can have no more than $n\\cdot (n-1)!=n!$ nice maps $\\Rightarrow$ $G$ has no more than $n!$ good maps. This completes the inductive step $\\square$\n\n\n@mortel Click to reveal hidden text[hide]I don't think you solution is correct. When you \"add\" a vertex that is only attached to $G$ via a single edge you restrict the type of graph that $G$ can be (e.g. you haven't proven it if $G$ is $2$-regular). Then when you get the $n^{\\text{th}}$ good mapping by attaching $v_n$ to all other vertices you have changed $G$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "DelicateFlower",
+                "id": 92836
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Nov 16, 2010, 5:27 PM",
+                "year": 2010,
+                "month": 11,
+                "day": 16,
+                "hour": 17,
+                "minute": 27,
+                "formatted": "16.11.2010 17:27"
+            },
+            "text": "My boyfriend took part in it,here is his solution:\nsolution[hide]Given every point a number from $1$ to $n$,there are $n!$ different ways.\nWe can prove the following by induction:\n(1).Each \"good map\" can correspond one kind of number-giving\n(2).If we give $1$ to different point,then the map is different.\n\nHere he means:if we paint $v_x$ nth,then give $v_x$ number $n$[/hide]"
+        },
+        {
+            "author": {
+                "name": "ocha",
+                "id": 48552
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Nov 17, 2010, 1:26 AM",
+                "year": 2010,
+                "month": 11,
+                "day": 17,
+                "hour": 1,
+                "minute": 26,
+                "formatted": "17.11.2010 01:26"
+            },
+            "text": "\n\nDelicateFlower wrote:\nGiven every point a number from $1$ to $n$,there are $n!$ different ways.\nWe can prove the following by induction:\n(1).Each \"good map\" can correspond one kind of number-giving\n\n\nAlright...but you haven't said anything about how a permutation of the vertices corresponds to a good map. Care to explain?"
+        },
+        {
+            "author": {
+                "name": "DelicateFlower",
+                "id": 92836
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Nov 17, 2010, 2:47 PM",
+                "year": 2010,
+                "month": 11,
+                "day": 17,
+                "hour": 14,
+                "minute": 47,
+                "formatted": "17.11.2010 14:47"
+            },
+            "text": "Sorry,Ocha.\nHe didn't told me the details."
+        },
+        {
+            "author": {
+                "name": "litongyang",
+                "id": 28717
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Dec 23, 2010, 11:54 AM",
+                "year": 2010,
+                "month": 12,
+                "day": 23,
+                "hour": 11,
+                "minute": 54,
+                "formatted": "23.12.2010 11:54"
+            },
+            "text": "\n\nocha wrote:\n\nDelicateFlower wrote:\nGiven every point a number from $1$ to $n$,there are $n!$ different ways.\nWe can prove the following by induction:\n(1).Each \"good map\" can correspond one kind of number-giving\n\n\nAlright...but you haven't said anything about how a permutation of the vertices corresponds to a good map. Care to explain?\n\n\nWe can do like this:\nA is the set that contains all the permutation of the vertex of G. For a element in A, say $(V_{i_1},V_{i_2}......V_{i_n})$ ($i_{1},i_{2},......i_{n}$ can be any permutation of 1,2,......n) , consider this map:\n$f(V_{i_k}) $is the number of the points which is near to $V_{i_k}$ in\n$V_{i_1},V_{i_2}......V_{i_(k-1)}$. We can prove it is surjective. So the conclusion follows.\nMy English is poor, hope you understand this."
+        },
+        {
+            "author": {
+                "name": "agzqu",
+                "id": 87843
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jun 5, 2011, 5:21 AM",
+                "year": 2011,
+                "month": 6,
+                "day": 5,
+                "hour": 5,
+                "minute": 21,
+                "formatted": "05.06.2011 05:21"
+            },
+            "text": "Official solution:\n\nGiven an ordering $\\tau=(v_1,v_2,\\cdots,v_n)$ on the\nvertices in $V$, we associated a map $f_{\\tau}:V\\rightarrow\n\\mathbb{Z}$ as follows: $f_{\\tau}(v)$ is equal to the number of\nvertices in $V$ that are ordered preceding $v$. We claim that\n$f_{\\tau}$ is good.\n\nEach edge is computed exactly once in $\\sum_{v\\in V}f_{\\tau}(v)$,\nfor an edge $e\\in E$ with vertices $u,v$ such that $u$ is ordered\nbefore $v$ in $\\tau$, then $e$ is counted once in $f_{\\tau}(v)$.\nThus $\\sum_{v\\in V}f_{\\tau}(v)=|E|$.\n\nFor any nonempty subset $A\\subseteq V$ of all red vertices, choose\n$v\\in A$ with most preceding ordering in $\\tau$, then $f_{\\tau}(v)$\nis not greater than the number of vertices adjacent to $v$ which is\nnot colored into red by definition of $f_{\\tau}$. We verified that\n$f_{\\tau}$ is good.\n\nConversely, given any good map $f:V\\rightarrow\\mathbb{Z}$, we claim\nthat $f=f_{\\tau}$ for some ordering $\\tau$ of $V$.\n\nFirst let the red vertices set $A=V$, by condition (2) in problem,\nthere exists $v\\in A$ such that $f(v)\\leq 0$, denote one of such\nvertices by $v_1$. Assuming we already choose $v_1,\\cdots,v_k$ from\n$V$, if $k<n$, set the red vertices set $A=V-\\{v_1,\\cdots,v_k\\}$, by\ncondition (2) in the problem, there exists $v\\in A$ such that $f(v)$\nis less than or equal to the number of vertices in $v_1,\\cdots,v_k$\nthat is adjacent to $v$. Denote one of such vertices by $v_{k+1}$.\nContinuing in this way, we order the vertices of $V$ by\n$\\tau=(v_1,v_2,\\cdots,v_n)$. By the construction we have $f(v)\\leq\nf_{\\tau}(v)$ for any $v\\in V$.\nBy condition (1) in problem, we have\n\\[|E|=\\sum_{v\\in V}f(v)\\leq \\sum_{v\\in V}f_{\\tau}(v)=|E|,\\]\ntherefore $f(v)=f_{\\tau}(v)$ for any $v\\in V$.\n\nWe have shown that for any ordering $\\tau$ of $V$, $f_{\\tau}$ is\ngood, and any good map $f$ is $f_{\\tau}$ for some $\\tau$. Since the\nnumber of orderings on $V$ is $n!$, we see that $m(G)\\leq n!$ (note\nthat two distinct ordering may result in same map).\n\nNext we prove that $n\\leq m(G)$. Assume at the moment that $G$ is\nconnected. Pick arbitrarily $v_1\\in V$. By the connectivity, we may\nchoose $v_2\\in V-\\{v_1\\}$ such that $v_2$ is adjacent to $v_1$,\nagain we may choose $v_3\\in V-\\{v_1,v_2\\}$ such that $v_3$ is\nadjacent to at least one of $v_1,v_2$. Continuing in this way, we\nget an ordering $\\tau=(v_1,v_2,\\cdots,v_n)$ such that $v_k$ is\nadjacent to at least one of the vertices preceding it under ordering\n$\\tau$, for any $k\\geq 2$. Thus $f_{\\tau}(v_1)=0$ and\n$f_{\\tau}(v_k)>0$ for $2\\leq k\\leq n$. Since $v_1$ may be arbitrary,\nwe have at least $n$ good maps, i.e. $m(G)\\geq n$.\n\nIn general, $G$ is a union of its connected components\n$G_1,\\cdots,G_k$, since each vertex is adjacent to at least another\nvertex, each component has at least 2 vertices, denote by\n$n_1,\\cdots,n_k\\geq 2$ the number of vertices of these components.\nFor each $G_i$, we have at least $n_i$ good maps on its vertices. It\nis easy to see that patching good maps on $G_i$'s together results\nin a good map on $G$, thus\n$m(G)\\geq n_1n_2\\cdots n_k\\geq n_1+n_2+\\cdots+n_k=n.$\n\nWe conclude that $n\\leq m(G)\\leq n!.$"
+        },
+        {
+            "author": {
+                "name": "AnonymousBunny",
+                "id": 197132
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Jun 13, 2021, 10:41 PM",
+                "year": 2021,
+                "month": 6,
+                "day": 13,
+                "hour": 22,
+                "minute": 41,
+                "formatted": "13.06.2021 22:41"
+            },
+            "text": "Assume the graph is connected. After proving for connected graphs, it's easy to prove for disconnected graphs ($m(G)$ is multiplicative over disjoint connected components).\n\nOne way to obtain such a function is as follows: orient each edge such that the resulting directed graph is a DAG, and let $f(v)$ be the outdegree of $v$. The first condition is obviously satisfied. The second condition is also satisfied: for any coloring, choose a \"minimal\" red vertex $v$ (such that no vertex reachable from $v$ is red. This exists because a finite poset has a minimal element.). All its immediate out-neighbors are uncolored by assumption, so $f(v)$ is $\\leq$ the number of uncolored neighbors.\n\nThis gives us $n \\leq m(G)$: for each vertex $v$, consider a DFS spanning tree rooted at $v$. It has the property that every non-tree edge connects a vertex to one of its ancestors. Orient each edge from the vertex with lower depth to the vertex with higher depth. The $f$'s obtained from these different orientations are distinct, since in each such $f$ there is a unique vertex which satisfies $f(v) = \\text{deg}(v)$ (the vertex chosen as root).\n\nNow I shall show that these are all the possible $f$s. This implies $m(G) \\leq n!$, since once a topological sorting of an acyclic orientation is fixed, the orientation is uniquely determined and there are at most $n!$ possible topological sortings.\n\nThe crucial lemma is the following.\n\nLemma: If $(u,v)$ is an edge, then $f(u) = f(v) = 0$ cannot be true in any valid $f$.\nProof: Suppose this is true. Let $S = \\{u, v\\}$. Maintain a counter $C$ and initialize it at $C=0$. We shall add all vertices to $S$ one by one in the following order:\n\n(i) As long as $S \\neq V$, consider the coloring where all vertices in $S^c$ are colored red. By assumption, there exists a $t \\in S^c$ such that $f(t) \\leq E(t,S)$ (RHS is number of edges from $t$ to $S$). Add $E(t,S)$ to the counter and add $t$ to $S$.\n\nWhen all vertices are added, the counter reads $|E|-1$, since every edge other than $(u,v)$ gets counted exactly once (if $(p,q)$ is an edge and $q$ gets added later than $p$, $(p,q)$ is counted when $q$ is added). Since $f(u) = f(v) = 0$, this implies $\\sum_{t \\in V} f(t) \\leq |E|-1$, contradiction. This proves the lemma.\n\nNow we induct on $n$. Base case is trivial. For induction, consider any coloring. It must have a vertex with $f(v) = 0$ (consider the coloring where everything is red). Consider the function $g$ on $G \\setminus \\{v\\}$ where $g(u) = f(u)$ if $(u,v)$ is not an edge, $g(u) = f(u)-1$ otherwise. By the lemma, $g(u) \\geq 0$ for all $u$. Moreover, it is easy to see $g$ is also a valid function for $G \\setminus \\{v\\}$: the first condition is satisfied, and for the second condition, given any coloring on $G \\setminus \\{v\\}$, consider the corresponding coloring on $G$ where $v$ is not colored.\n\nBy induction, $g$ corresponds to an acyclic orientation on $G \\setminus \\{v\\}$. Thus $f$ corresponds to an acyclic orientation on $G$ where $v$ has outdegree 0, and the induced orientation on $G \\setminus \\{v\\}$ is the same as $g$. The induction is complete."
+        }
+    ]
+}

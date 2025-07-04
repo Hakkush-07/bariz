@@ -1,0 +1,425 @@
+{
+    "source": "ISL 2022/C3",
+    "tags": [
+        "combinatorics",
+        "IMO Shortlist",
+        "AZE IMO TST"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "ike.chen",
+                "id": 572986
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2023, 7:36 AM",
+                "year": 2023,
+                "month": 7,
+                "day": 9,
+                "hour": 7,
+                "minute": 36,
+                "formatted": "09.07.2023 07:36"
+            },
+            "text": "In each square of a garden shaped like a $2022 \\times 2022$ board, there is initially a tree of height $0$. A gardener and a lumberjack alternate turns playing the following game, with the gardener taking the first turn:\n\nThe gardener chooses a square in the garden. Each tree on that square and all the surrounding squares (of which there are at most eight) then becomes one unit taller.\nThe lumberjack then chooses four different squares on the board. Each tree of positive height on those squares then becomes one unit shorter.\n\nWe say that a tree is majestic if its height is at least $10^6$. Determine the largest $K$ such that the gardener can ensure there are eventually $K$ majestic trees on the board, no matter how the lumberjack plays."
+        },
+        {
+            "author": {
+                "name": "Tintarn",
+                "id": 212018
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2023, 8:29 AM",
+                "year": 2023,
+                "month": 7,
+                "day": 9,
+                "hour": 8,
+                "minute": 29,
+                "formatted": "09.07.2023 08:29"
+            },
+            "text": "This felt rather straightforward. Solution[hide]Let us prove that the answer is $5 \\cdot 674^2$. In general, let us replace $2022$ by $3k$ and prove that the answer is $5k^2$.\n\nLet us first prove that the lumberjack can prevent more thant $5k^2$ trees becoming majestic. To this end, partition the garden into $3 \\times 3$ squares and number the squares in each each square by $1,2,\\dots,9$, always in the same way. In each step, the gardener will make at most one tree of each number grow. The lumberjack can then just pick the squares with numbers $1,2,3,4$ of those (and possibly add some more). This way, he can make sure that trees with numbers $1,2,3,4$ never become majestic, but their number is $4k^2$ as desired.\n\nNow let us give a strategy for the gardener. Here, we consider again the $3 \\times 3$ square and let the gardener always choose the center of one of them, so that we can totally ignore the interaction between these squares. We then need to prove: If there are $n$ squares of size $3 \\times 3$ and the gardener always lets the trees on one of them grow, then he can always make sure that at least $5$ trees on each such field have size $m$, for any given $m$ (for $n=k^2$ and $m=10^6$ this will yield the claim).\n\nWe do this by induction over $n$, where the base case $n=1$ is easy: We always choose the one square and the gardener decreases four of the trees, so that after $5m$ moves he has decreased at most $20m$ times and cannot have decreased five or more trees by more than $4m$.\n\nNow in the induction step, let us suppose that in $f(m,n-1)$ steps the gardener can make five trees on each of the first $n-1$ squares of size at least $m$. He starts by making $5(m+f(m,n-1))$ moves on the last square. As in the base case, this will mean that at least five trees on that last square have size at least $m+f(m,n-1)$. Now he continues by making the $f(m,n-1)$ moves on the first squares, after which they are good and the last square clearly remains good. done![/hide]"
+        },
+        {
+            "author": {
+                "name": "VicKmath7",
+                "id": 467676
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2023, 10:33 AM",
+                "year": 2023,
+                "month": 7,
+                "day": 9,
+                "hour": 10,
+                "minute": 33,
+                "formatted": "09.07.2023 10:33"
+            },
+            "text": "Solution of C3[hide]We claim that the answer is $K=5n^2$ when the grid is $3n \\times 3n$.\n\n$\\textbf{Strategy for the lumberjack.}$\nImpose coordinates $(i,j)$, $0 \\leq i,j \\leq 3n-1$ on the unit squares. Color the squares with both coordinates not divisible by $3$; notice that in each $3 \\times 3$ square there are exactly $4$ such squares. No matter what square $3 \\times 3$ the gardener chooses, the lumberjack will always choose these $4$ cells, which means that in any moment there may be trees only on the uncolored squares, so the trees with height at least $10^6$ are at most $5n^2$.\n\n$\\textbf{Strategy for the gardener.}$\nDivide the grid into squares $3 \\times 3$ and number them with $1, 2, \\ldots, n^2$. We will modify the rules of the game a bit: assume that the lumberjack will always choose his $4$ squares from the $3 \\times 3$ square the gardener chose on the previous move, but the woodcutter will also decrease the heights of all trees outside this square, that have height at least $1$. If we show that the gardener can win this game, then he can win the original one as well. We actually claim that the gardener can ensure that there are at least $5$ cells in each of the original squares, such that the trees in them have heights at least $10^6:=C$, which will be sufficient.\n\nHis strategy will be as follows: he will choose some positive integers $w_i$, $i=1, \\ldots, n^2$ and will consecutively choose the square $i$ $w_i$ times, starting from $i=n^2$ and going towards to $i=1$.\n\nNotice that if the gardener chooses a square consecutively $m\\frac{9!}{4!5!}=mr$ times, then there there will be a set set of $5$ squares, each having a number at least $m$, because PHP implies that some set of $5$ squares will have been chosen at least $m$ times (by a set of $5$ squares to be chosen, we mean that its complementary $4$ squares have been chosen by the lumberjack). Call these $5$ squares good for the corresponding square.\n\nIt is easy to see that after performing all operations, any good cell from the $i$-th square will have a tree with height at least $h_i=w_i-\\sum_{j \\leq i} w_j$, so we are only left to choose the $w_i$ so that $h_i \\geq C$ for all $i$. A good idea is to make the $w_i$ a geometric progression, so $w_i=(r+1)^iCr$ indeed work.[/hide]"
+        },
+        {
+            "author": {
+                "name": "Supertinito",
+                "id": 303036
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2023, 5:33 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 9,
+                "hour": 17,
+                "minute": 33,
+                "formatted": "09.07.2023 17:33"
+            },
+            "text": "This problem was proposed by me, Santiago Rodriguez from Colombia. I hope that you enjoy it.\n\nFor those of you who are interested in the story behind the problem, my inspiration was a beautiful board game called Takenoko. In that game a gardener grows some bamboo and a panda eats it following some rules similar to the ones on the proposed problem. One time I was playing the game and realized that the interaction between the panda and the gardener could make for a fun math Olympiad problem. After some time I got what became the C3. But of course I had to change the pandas and the bamboo to something more Norwegian to send the problem to IMO."
+        },
+        {
+            "author": {
+                "name": "Complete_quadrilateral",
+                "id": 1022371
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2023, 6:21 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 9,
+                "hour": 18,
+                "minute": 21,
+                "formatted": "09.07.2023 18:21"
+            },
+            "text": "Redacted"
+        },
+        {
+            "author": {
+                "name": "ike.chen",
+                "id": 572986
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2023, 8:17 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 9,
+                "hour": 20,
+                "minute": 17,
+                "formatted": "09.07.2023 20:17"
+            },
+            "text": "For context, this problem appeared during the US IMO Training Camp with the following flavor text:\n\nMOP Test 1 wrote:\nAlice and Bob play a game on a $2022 \\times 2022$ grid with a $0$ initially written in each cell. The players alternate turns, with Alice going first. On her turn, Alice chooses a cell and increment the numbers of all cells sharing at least one vertex with the chosen cell by $1$. On his turn, Bob chooses any four cells in the grid and decrements their numbers by $1$. Determine the largest $K$ such that Alice can ensure that at some point, there are $K$ cells in the grid whose numbers are at least $10^6$.\n\n"
+        },
+        {
+            "author": {
+                "name": "ihatemath123",
+                "id": 419930
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2023, 10:59 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 9,
+                "hour": 22,
+                "minute": 59,
+                "formatted": "09.07.2023 22:59"
+            },
+            "text": "This is just a easier version of JMO 2023 P4 lol... also @2above, I think it still requires proof that Alice's strategy will attain the claimed answer....\n\nThe answer is $5 \\cdot \\left( \\frac{2022}{3} \\right)^2$.\n\nThe lumberjack can mark squares like this, and make sure that no tree ever grows in these squares:\n[asy][asy]\nfor(int x = 0; x < 9; x+=3) {\n\tfor(int y = 0; y < 9; y+=3) {\n    \tfill((x,y)--(x+2,y)--(x+2,y+2)--(x,y+2)--cycle, red);\n    }\n}\n\nfor(int x = 0; x <= 9; ++x) {\n\tdraw((x,0)--(x,9));\n}\nfor(int y = 0; y <= 9; ++y) {\n\tdraw((0,y)--(9,y));\n}\n[/asy][/asy]\n\n(This is doable, since each turn, the gardner touches at most four of these squares.)\n\nNow we prove the gardner can actually obtain this many tall trees.\n\nIn particular, the gardner just splits up the grid into 3x3 squares, and repeatedly goes around tending to each of the $\\left( \\frac{2022}{3} \\right)^2$ squares. After $\\left( \\frac{2022}{3} \\right)^2 \\cdot n$ gardner-lumberjack turns, the gardner has touched each square $n$ times.\n\nFor the sake of contradiction, assume that at this point, the lumberjack has managed to stop $4 \\cdot \\left( \\frac{2022}{3} \\right)^2 + 1$ trees from growing. Then, he must have touched each of those trees at least $n-(10^6 - 1)$ times. So, he has made a total of\n\\[ \\left( 4 \\cdot \\left( \\frac{2022}{3} \\right)^2 + 1 \\right) \\cdot \\left( n-(10^6 - 1) \\right)\\]cuts. But for sufficiently large $n$, this is more than $4 \\cdot \\left( \\frac{2022}{3} \\right)^2 \\cdot n$, which is the number of cuts the lumberjack has made at this point. This is a contradiction, hence the lumberjack can only prevent $4 \\cdot \\left( \\frac{2022}{3} \\right)^2$ trees from growing."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2023, 11:08 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 9,
+                "hour": 23,
+                "minute": 8,
+                "formatted": "09.07.2023 23:08"
+            },
+            "text": "\n\nComplete_quadrilateral wrote:\nStrategy for Alice[hide]She can divide the board into 3 by 3 squares and just increase them, so in every such square there will obviously be at least 5 arbitrarily tall trees[/hide]\n\n\nThis is not exactly true: what if Bob always tries to cut the trees in the top left square, even when Alice moves outside? The problem is not difficult, but I would recommend making sure your solution is correct before making loud claims"
+        },
+        {
+            "author": {
+                "name": "Complete_quadrilateral",
+                "id": 1022371
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2023, 11:20 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 9,
+                "hour": 23,
+                "minute": 20,
+                "formatted": "09.07.2023 23:20"
+            },
+            "text": "\n\nIAmTheHazard wrote:\n\n\nComplete_quadrilateral wrote:\nStrategy for Alice[hide]She can divide the board into 3 by 3 squares and just increase them, so in every such square there will obviously be at least 5 arbitrarily tall trees[/hide]\n\n\nThis is not exactly true: what if Bob always tries to cut the trees in the top left square, even when Alice moves outside? The problem is not difficult, but I would recommend making sure your solution is correct before making loud claims\n\n\nRip"
+        },
+        {
+            "author": {
+                "name": "megarnie",
+                "id": 663515
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Jul 11, 2023, 4:00 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 11,
+                "hour": 16,
+                "minute": 0,
+                "formatted": "11.07.2023 16:00"
+            },
+            "text": "Solved with OronSH, pikapika007.\n\nThe answer is $\\boxed{5\\cdot 674^2 = 2271380}$.\n\nThe strategy for the lumberjack is to partition the board into 3x3 grids (call these the good 3x3 grids), and for each good 3x3 grid, color the topmost row and leftmost cell in the middle row. There are four of them in each 3x3 grid (not necessarily good), so when the gardner selects (at most) a 3x3 square, the lumberjack can cut the four (or less) squares that the gardner added to. This means that these squares will never become majestic, and there are $4\\cdot 674^2$ of them, so $5\\cdot 674^2$ squares are remaining. Thus, the lumberjack can guarantee that at most $5\\cdot 674^2 $ trees can be majestic.\n\nLet $N = 1817105000001$. Now we show that the gardner can guarantee that there are at least $5\\cdot 674^2$ majestic trees. Partition the board similar to above. The strategy is to touch the center of each good 3x3 square $N$ times. This means that each square has had its height increased $N$ times. This takes $674^2 \\cdot N$ turns for the gardner, so the lumberjack is allowed to cut $4\\cdot 674^2 \\cdot N$ trees (not necessarily distinct) because they get four per turn.\n\nSuppose that after this, there were only at most majestic $5\\cdot 674^2 - 1$ trees, so at least $4\\cdot 674^2 + 1$ trees that are not majestic. For a square to not be majestic, the lumberjack must have cut it at least $N - 10^6$ times. Therefore, the lumberjack must have made at least $(4\\cdot 674^2 + 1)(N - 10^6)$ cuts. However, we have \\begin{align*}\n(4\\cdot 674^2 + 1)(N - 10^6) = (4\\cdot 674^2 + 1)(  1817105000001 - 10^6)  \\\\ \n= 4\\cdot 674^2 \\cdot N + 1817105000001 - 10^6 \\cdot (4\\cdot 674^2 + 1) \\\\\n= 4\\cdot 674^2 \\cdot N + 1 > 4\\cdot 674^2 \\cdot N, \\\\\n\\end{align*}which is absurd since the lumberjack can make at most $4\\cdot 674^2 \\cdot N$ cuts.\n\nTherefore the gardner can guarantee at least $5\\cdot 674^2$ majestic trees, so we are done."
+        },
+        {
+            "author": {
+                "name": "JAnatolGT_00",
+                "id": 778875
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Jul 20, 2023, 8:03 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 20,
+                "hour": 20,
+                "minute": 3,
+                "formatted": "20.07.2023 20:03"
+            },
+            "text": "We claim the answer $K=5\\cdot 674^2.$ Plug $k=674^2.$\n\n\nGardener's strategy. Split the garden onto squares $3\\times 3,$ and numerate them by $1,2,\\ldots ,k.$ Let the gardener consequently picks squares number $1,2, \\ldots, k,$ and increases heights of all trees in picked $i-$th square for $n_i=10^6\\cdot 2^{k-i}\\cdot \\binom{9}{5}^{k-i+1}$ times. By PHP after all these moves being done (and after lumberjack's responding moves being done) there would exist a set $S_i$ of five trees in the $i-$th square, all of which have a height at least $H_i=n_i/ \\binom{9}{5}.$ Next, after all $$N_i=\\sum_{j=i+1}^{k} \\left( 10^6\\cdot 2^{k-j} \\cdot \\binom{9}{5}^{k-j+1} \\right) \\leq 10^6\\cdot (2^{k-i}-1) \\cdot \\binom{9}{5}^{k-i}$$other moves (for squares $i+1,$ $i+2\\ldots$) height of any tree from $S_i$ equals at least to $$H_i-N_i\\geq 10^6 \\cdot 2^{k-i} \\cdot \\binom{9}{5}^{k-i}\\geq 10^6.$$Thus, we totally have at least $5$ majestic trees in each of $k$ squares $\\Box$\n\n\nLumberjack's strategy. Consider the following coloring of the garden in grey (limited by a square $9\\times 9$)\n[asy][asy]\nunitsize(15);\nfor(int x=0; x < 8; x = x + 3){\nfor(int y=1; y < 8; y = y + 3){\nfill((x,y)--(x+2,y)--(x+2,y+2)--(x,y+2)--(x,y)--cycle, grey);\n}\n}\nfor(int i = 0; i < 10; ++i){\ndraw((i,0)--(i,9));\ndraw((0,i)--(9,i));\n}\nfor(int j=0; j<10; j=j+3){\ndraw((j,0)--(j,9),linewidth(1.5));\ndraw((0,j)--(9,j),linewidth(1.5));\n}\n[/asy][/asy]\nIf the gardener increases heights of trees surrounding the corner cell ($4$ trees), let lumberjack just decreases all their heights. Otherwise, observe that the gardener has increased heights of exactly four grey cells - let lumberjack picks these cells on the next move. Thus trees in grey cells can't have a height above $1,$ and the total number of majestic trees is at most $5k$ $\\Box$"
+        },
+        {
+            "author": {
+                "name": "awesomeming327.",
+                "id": 456237
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Aug 3, 2023, 7:23 AM",
+                "year": 2023,
+                "month": 8,
+                "day": 3,
+                "hour": 7,
+                "minute": 23,
+                "formatted": "03.08.2023 07:23"
+            },
+            "text": "I'm so sorry.\n\nThe answer is $5\\cdot 674^2$. To prove this color every top-left $2\\times 2$ square after tiling the grid with $3\\times 3$ squares. Whatever the gardener chooses, there are four colored squares so the lumberjack can cut them down.\n\nNow, using the same $3\\times 3$ squares, the gardener plants $10^{10^{1}}$ times in the first square. Clearly, at least five of those are majestic now. Before that, the gardener plants $10^{10^{2}}$ times in the second square. There will be at least five majestic plants in the second square and during planting in the first square, the lumberjack cannot remove majesticness of the second square. Before all of that, the gardener plants $10^{10^{3}}$ times in the third square. During planting in the first and second squares, the lumberjack cannot remove majesticness of the third square. Repeating this process until we get to planting $10^{10^{674^{2}}}$ times, we are done."
+        },
+        {
+            "author": {
+                "name": "Inconsistent",
+                "id": 478350
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Aug 10, 2023, 1:09 AM",
+                "year": 2023,
+                "month": 8,
+                "day": 10,
+                "hour": 1,
+                "minute": 9,
+                "formatted": "10.08.2023 01:09"
+            },
+            "text": "Clean. Answer is $\\frac{5}{9} \\cdot 2022^2$. For the upper bound, simply cut the intersection of the gardener's region with the squares whose coordinates are both $0, 1 \\pmod 3$. For the lower bound, simply grow every center of every $3 \\times 3$ region, then keep doing this overlapping over the previous growths each time. It is easy to show that doing this large enough times means that the cutter simply does not have enough total cuts to cut any more than $\\frac{4}{9} \\cdot 2022^2$ of these really tall trees, even if they can do all the cuts at the very end to their liking."
+        },
+        {
+            "author": {
+                "name": "asdf334",
+                "id": 417382
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Dec 20, 2023, 4:56 AM",
+                "year": 2023,
+                "month": 12,
+                "day": 20,
+                "hour": 4,
+                "minute": 56,
+                "formatted": "20.12.2023 04:56"
+            },
+            "text": "Label rows and columns in the usual fashion; color cells red if neither row nor column number is a multiple of $3$. Let $P=2022^2$.\n\nEvidently any move by the gardener intersects at most four red cells, hence the lumberjack can guarantee (by moving on said cells) that they all remain $0$. Hence the answer is at most $\\frac{5}{9}P$.\n\nNow suppose the gardener uses $\\frac{1}{9}P$ moves to increase the heights of all trees by $1$ unit. The lumberjack can decrease the heights of $\\frac{4}{9}P$ trees (with multiplicity). If at most $\\frac{5}{9}P-1$ trees are majestic by repetition of this algorithm $c$ times, then the lumberjack was able to keep some $\\frac{4}{9}P+1$ trees non-majestic. But the sum of the heights of these trees increases by at least $1$ after each repetition, hence is unbounded, a contradiction."
+        },
+        {
+            "author": {
+                "name": "mathboy100",
+                "id": 585000
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Jan 16, 2024, 7:47 AM",
+                "year": 2024,
+                "month": 1,
+                "day": 16,
+                "hour": 7,
+                "minute": 47,
+                "formatted": "16.01.2024 07:47"
+            },
+            "text": "\"this is a very skull strat\" - mathboy100\n\nSolved with shreyasharma.\n\nThe gardener can ensure  $\\boxed{K = \\frac{5}{9} \\cdot 2022^2}$ majestic trees.\n\nGardener's Strategy\nConsider partitioning the $202 2 \\times 2022$ grid into $674^2$ individual $3 \\times 3$ squares. Also define $f(x) = \\underbrace{1000^{1000^{1000^{\\dots}}}}_{x \\text{ times}}$. Now let the gardener proceed with the following algorithm, repeating $674^2$ times. We provide instructions for the $k$-th loop of the step.\n\nLet the gardener choose a $3 \\times 3$ square he has not chosen yet. This is his $k$-th $3 \\times 3$ subsquare.\nNote that the gardener is guarenteed to be able to raise $5$ or the $9$ trees in this $3 \\times 3$ subsquare to some arbitrary height, as at any given moment, the hunter may lower at most $4$ squares. Thus the gardener should raise some $5$ trees in this block of $3 \\times 3$ squares to a height of $f(1,000,000 - j + 1)$.\n\nNow we claim that this is sufficient. Indeed consider the $2$-nd loop of this step. The trees in the $1$-st subsquare have already been raised to $f(1,000,000)$. Now say the lumberjack chooses to lower trees in subsquare $1$, rather than attack the trees the gardener is currently raising in subsquare $2$. We claim that this has no effect. Indeed note that in the $f(1,000,000 - 1)$ moves the gardener takes to raise the trees in subsquare $2$, the lumberjack may reduce the height of $4$ of the $5$ trees in subsquare $1$ by at most $f(1,000,000 - 1)$. However due to the enormous gap in $f(1,000,000) > f(1,000,000 - 1)$ we are guarenteed the trees in subsquare $1$ still have a height greater than $10^6$. Indeed, even if the lumberjack attacks the squares in square $1$ while the gardener raises all other $476^2 - 1$ subsquares, he will be unable to sufficiently reduce the  height of the trees in subsquare $1$ to make them non-majestic. A similar argument follows for all subsquares due to size reasons.\n\nMore simply put, the gardeners strategy is to raise the $k$-th subsquare to an unimaginably large height, although sufficiently lower than the heights of the previous $k-1$ subsquares, so that over the course of a finite game, the lumberjack may never destroy trees the gardener has already made majestic, only limit trees that the gardener is in the process of making. $\\square$\n\nLumberjack's Strategy\nConsider coloring green every $1 \\times 1$ square that has either an $x$ or $y$ coordinate divisible by $3$. Consider marking every other square red. On the lumberjack's move, he will cut down any trees lying on red squares that the gardener has raised on his previous turn. Clearly this strategy suffices, as there are exactly $4$ red squares in any $3 \\times 3$ square, and these $4$ squares will never grow beyond a height of $1$. Hence the lumberjack may restrict the gardener to $\\frac{5}{9} \\cdot 2022^2$ majestic trees. $\\square$\n\nRemark: As you may see, we went a bit insane and did a random size strategy disregarding any ``nice\" coloring arguments that are objectively ``better\"."
+        },
+        {
+            "author": {
+                "name": "lelouchvigeo",
+                "id": 1101380
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Jan 16, 2024, 8:52 AM",
+                "year": 2024,
+                "month": 1,
+                "day": 16,
+                "hour": 8,
+                "minute": 52,
+                "formatted": "16.01.2024 08:52"
+            },
+            "text": "The answer is $\\boxed{5\\cdot 674^2 = 2271380}$\nMy Solution is same as @above"
+        },
+        {
+            "author": {
+                "name": "Fibonacci_11235",
+                "id": 1003014
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Apr 26, 2024, 12:08 AM",
+                "year": 2024,
+                "month": 4,
+                "day": 26,
+                "hour": 0,
+                "minute": 8,
+                "formatted": "26.04.2024 00:08"
+            },
+            "text": "I like this <3"
+        },
+        {
+            "author": {
+                "name": "sami1618",
+                "id": 603010
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "May 12, 2024, 5:04 AM",
+                "year": 2024,
+                "month": 5,
+                "day": 12,
+                "hour": 5,
+                "minute": 4,
+                "formatted": "12.05.2024 05:04"
+            },
+            "text": "The answer is $\\boxed{2271380}$.\n\nThe Gardener's Strategy:\nDivide the grid into $3\\times 3$ sub-grids. We claim the gardener can get $5$ majestic trees in each sub-grid. Start in one sub-grid. Each turn is equivalent to increasing the height of $5$ trees by $1$ and keeping the others constant. So eventually by PhP there will be $5$ trees in that sub-grid with arbitrarily large height. Now by induction if we can get $5$ cells on each of $k$ $3\\times 3$ grids of arbitrary height then we can add one more $3\\times 3$ grid without worrying what it does to the others.\n\nThe Lumberjack's Strategy:\nIt is easy to come up with a coloring with exactly $4$ shaded squares in each $3\\times 3$ sub-grid. If the lumberjack always cuts these squares down then they will remain at $0$."
+        },
+        {
+            "author": {
+                "name": "EeEeRUT",
+                "id": 1072757
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Sep 2, 2024, 9:23 AM",
+                "year": 2024,
+                "month": 9,
+                "day": 2,
+                "hour": 9,
+                "minute": 23,
+                "formatted": "02.09.2024 09:23"
+            },
+            "text": "$\\boxed{\\text{Claim : For } 3k \\times 3k \\text{ grids, we can have could always achieve } 5 \\cdot k^2}$\n\nWe will proceed this by induction\n\nFor the case $k =1$ is trivial\n\nWe suppose that it is true for all $ k < m$. We wanna show that it is also true for $m$\n\nWe will call a very tall tree majestic such that it could not turn back to non-majestic before we finish our task \\textit{Immortal}\n\nWe will let the gardener start at the lower corner.\n\n$\\boxed{\\text{SubClaim : If in a} 3k \\times 3k \\text{ grids, we can have could always achieve } 5 \\cdot k^2 \\text{majestic tree, then we can make those} 5 \\cdot k^2 \\text{Immortal}}$\n\nWe will prove this SubClaim first, then the Claim.\n\nFor $k$ =1, gardener repeat the same square $x$ times.\n\nSo, the total height will be $5x$. With each tree could be at most $x$.\n\nSuppose it is possible for the lumberjack to fix the height of $6$ tree.\n\nBut, we get that the remaining tree could have at most $3x$ height, resulting in the six tree to have at least one variable by $x$.\n\nThus, we take $x$ to infinity, resulting in $5$ immortal trees.\n\nFor induction case, suppose this is true for all $k < n$, we wanna show that it is true for $k=n$\n\nBy hypothesis, we get that for any $3n-3 \\times 3n-3$ subgrids, there will always be $5 \\cdot (n-1)^2$\n\nSo, there are $2n-1$ of $3 \\times 3$ grids.\n\nFrom hypothesis, for each $3 \\times 3$ grids, we could create $5$ immortal trees.\n\nSo, $10n-5$ more immortal tree.\n\nAt last, there would be $5n^2 - 10n + 5 + 10n -5 = 5n^2$ immortal trees, as desired.\n\nFrom the SubClaim, in any $3k \\times 3k$ grid, there will be $5k^2$ immortal trees, which is stronger than majestic, as desired in Claim."
+        },
+        {
+            "author": {
+                "name": "sansgankrsngupta",
+                "id": 1060602
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Nov 14, 2024, 12:59 PM",
+                "year": 2024,
+                "month": 11,
+                "day": 14,
+                "hour": 12,
+                "minute": 59,
+                "formatted": "14.11.2024 12:59"
+            },
+            "text": "OG! My first C3! The answer is $5.(674)^2$\nProof that this can be achieved:\nWe define $move$ to be a turn of the $gardener$ followed by that of the $Lumber Jack$\nLemma: In a $3 \\times 3$ grid, with the same rules, the gardener can ensure at least $5$ $majestic$ $trees$.\nProof: LET THE GRID( WHERE SQUARES ARE REPLACED BY ALPHABETS) BE\nA B C\nD E F\nG H I .\nLet $H(A)$ denote the height of the tree on the square $A$, define $H(B) \\cdots H(H)$ similarly.\nNow the gardener would always chooses the square $E$. Consider the $sum(S)$ of the heights of the trees in squares $A,B,C,D,E$. In each turn Lumber Jack can decrease $S$ maximum by 4, while the gardener ensures that on his turn that $S$ is increased by 5. Thus in all $S$ is increased by at least 1 in each move. So in $,$ moves(where $k \\geq 1000$), $S = H(A)+H(B)+H(C)+H(D)+H(E) \\geq m$, Thus one of $H(A),H(B),H(C),H(D),H(E) \\geq \\frac{m}{5}.$ WLOG let it be $H(A)$, Hence The tree on the square $A$ is now majestic(since $m$ can be arbitrarily  large), thus call tree $A$ as $amar$(i.e one who can't die = immortal), Now similarly consider$5$ squares other than $A$, and do  moves, then do the same process considering other 5 five squares not including the squares which have turned amar already , then again and again perform the moves till we have 4 remaining squares and $5$ $amar$ trees.\n\nNote: that the lumberjack cannot reduce a previously turned $amar$ tree back to a $non- amar tree$ as we can ensure insufficient number of moves after the tree gets $amar$ to do so.( In the sense that We ensure that an $amar$ tree gets so large, that it is greater than the combined length of the latter turned\n$amar$ trees)\n(For an example: We ensure the first $amar$ tree is of length $10^{10^5}$, second of length $10^{10^4}$, third of length $10^{10^3}$, fourth of $10^{10^2}$ and $10^{10^1}$ units now note the if the $ith$ $amar-tree$ has turned of the length $10^{10^i}$, then the subsequent turned $amar-trees$ are of the length $10^{10^{i-1}}$ $\\cdots$ $10^{10^1}$. Note that we need a maximum of $5x$ to make a $amar- tree$ of length $x$, thus, after the $ith$\ntree turned $amar$, there at maximum of $5(10^{10^{i-1}} +\\cdots 10^{10^1}$moves performed which is way less than $10^{10^i}$ \n\nNote that the $2022 \\times 2022$ grid can be divided into $674^2$ $3 \\times 3$ grids.\nand thus we have $5.674^2$ $amar$  trees, we can also note that the lumberjack cannot reduce a previously turned $amar$ tree back to a $non- amar$ $tree$ by the same logic here as well. And of course an $amar$ is a majestic tree\n\nProof that $5.(674)^2$ is optimal:\nStrategy that lumberjack uses: same as the above posts."
+        },
+        {
+            "author": {
+                "name": "sansgankrsngupta",
+                "id": 1060602
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Nov 14, 2024, 1:04 PM",
+                "year": 2024,
+                "month": 11,
+                "day": 14,
+                "hour": 13,
+                "minute": 4,
+                "formatted": "14.11.2024 13:04"
+            },
+            "text": "I request if anyone can review please please please please please please"
+        },
+        {
+            "author": {
+                "name": "Aiden-1089",
+                "id": 1045077
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "Nov 14, 2024, 9:33 PM",
+                "year": 2024,
+                "month": 11,
+                "day": 14,
+                "hour": 21,
+                "minute": 33,
+                "formatted": "14.11.2024 21:33"
+            },
+            "text": "The answer is $\\frac{5}{9} \\cdot 2022^2=2271380$.\nLabel the squares as $(x,y)$ where $1 \\leq x,y \\leq 2022$.\n\nMark all cells $(x,y)$ where $x,y \\equiv \\pm 1 \\pmod{3}$ red, and all other cells green.\nIn every turn, the gardener can grow at most four trees on red squares, since the gardener cannot grow two trees on different squares $(x_1,y_1),(x_2,y_2)$ where $x_1 \\equiv x_2$ and $y_1 \\equiv y_2 \\pmod{3}$.\nAssume the lumberjack picks the following strategy: In every turn, choose four red squares, which includes all the red squares with trees grown on that turn. Then clearly, all trees on red squares can never have heights greater than $1$, so the upper bound is established.\n\nNow we consider the $3 \\times 3$ grids consisting of squares $(3m+i,3n+j)$ where $1 \\leq i,j \\leq 3$ and $0 \\leq m,n \\leq 673$. Label these grids $A_1, \\cdots A_{674^2}$ in some order.\n\nWe claim the following is true for any $3 \\times 3$ grid and $1 \\leq i \\leq 5$: For any positive integer $k$, if the gardener repeatedly chooses the centre cell, there will eventually be at least $i$ trees in the grid with heights all $\\geq k$.\nWe prove this by induction on $i$.\nThe claim is obviously true for $i=1$: The total height of the trees increase by at least $5$ each turn, so the total height is unbounded, so height of the tallest tree must also be unbounded.\nFor $2 \\geq i \\geq 5$, if the claim is true for $i-1$, then consider the total height of the remaining $9-(i-1)$ trees in the grid. This total height must increase by at least $5-(i-1)>0$ each turn, so the height of the tallest tree in those remaining trees must eventually exceed $k$.\nSo the claim is proved.\nNext, for any positive integer $k$, let $f(k)$ denote the smallest positive integer $n$ such that, after repeatedly choosing the centre cell for $n$ turns, there must exist at least $5$ trees with height $ \\geq k$.\n\nDefine $g_i(k)$ for $i \\in \\mathbb{Z}^+$ recursively as follows: $g_1(k)=f(k)$ and $g_{i+1}(k)=f \\left(k + \\sum_{j=1}^i g_{j}(k) \\right)$.\nThe gardener can perform the following procedure: Choose the centre square of $A_{674^2}$ for $g_{674^2}(10^6)$ turns, then the centre square of $A_{674^2-1}$ for $g_{674^2-1}(10^6)$ turns, and so on, finally choosing the centre square of $A_1$ for $g_1(10^6)$ turns.\nNote that by definition there must exist $5$ trees in $A_1$ with heights $\\geq 10^6$ at the end of the procedure.\nFor any $1 < i \\leq 674^2$, there must be $5$ trees in $A_i$ with heights at least $10^6+\\sum_{j=1}^{i-1} g_{j}(10^6)$ after the centre square of $A_i$ has been chosen for $g_{i}(10^6)$ turns. Then, exactly $\\sum_{j=1}^{i-1} g_{j}(10^6)$ more turns pass by. The lumberjack can now decrease the heights of the $5$ tallest trees in $A_i$ by at most $\\sum_{j=1}^{i-1} g_{j}(10^6)$ each, leaving each tree with heights at least $10^6$ at the end of the procedure, so we are done."
+        },
+        {
+            "author": {
+                "name": "NicoN9",
+                "id": 1158345
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Jan 3, 2025, 11:43 AM",
+                "year": 2025,
+                "month": 1,
+                "day": 3,
+                "hour": 11,
+                "minute": 43,
+                "formatted": "03.01.2025 11:43"
+            },
+            "text": "short solution to the problem. (I actually solved in like 15 minutes lmao)\n\nclaim: $K\\ge (5/9)\\cdot 2022^2$\nproof: consider when gardener choose $674^2$ square with $(3i+2, 3j+2$), (taking $674^2$ turn). So height of all trees increase by $1$. here,            lumberjack only can decrement at most $4\\cdot 674^2 = (4/9)\\cdot 2022^2$, completes the proof.\n\nIf $K=(5/9)\\cdot 2022^2$, then we can color the square like the following (shown below is $6\\times 6$), so that colored square never be majestic. (even with height $2$. This follows by every $3\\times 3$ square contains $4$ colored square.)\n\n[asy][asy]\n /* Geogebra to Asymptote conversion, documentation at artofproblemsolving.com/Wiki go to User:Azjps/geogebra */\nimport graph; size(8.cm); \nreal labelscalefactor = 0.5; /* changes label-to-point distance */\npen dps = linewidth(0.7) + fontsize(10); defaultpen(dps); /* default pen style */ \npen dotstyle = black; /* point style */ \nreal xmin = -1., xmax = 7., ymin = -1., ymax = 7.;  /* image dimensions */\npen zzttqq = rgb(0.6,0.2,0.); \n\nfill((0.,1.)--(0.,3.)--(1.,3.)--(1.,2.)--(3.,2.)--(3.,3.)--(4.,3.)--(4.,2.)--(5.,2.)--(6.,2.)--(6.,1.)--cycle, red); \nfill((0.,6.)--(0.,4.)--(6.,4.)--(6.,5.)--(4.,5.)--(4.,6.)--(3.,6.)--(3.,5.)--(1.,5.)--(1.,6.)--cycle, red); \n /* draw figures */\ndraw((0.,0.)--(0.,2.), linewidth(2.) + zzttqq); \ndraw((0.,2.)--(1.,2.), linewidth(2.) + zzttqq); \ndraw((1.,2.)--(1.,1.), linewidth(2.) + zzttqq); \ndraw((1.,1.)--(3.,1.), linewidth(2.) + zzttqq); \ndraw((3.,1.)--(3.,2.), linewidth(2.) + zzttqq); \ndraw((3.,2.)--(4.,2.), linewidth(2.) + zzttqq); \ndraw((4.,2.)--(4.,1.), linewidth(2.) + zzttqq); \ndraw((4.,1.)--(5.,1.), linewidth(2.) + zzttqq); \ndraw((5.,1.)--(6.,1.), linewidth(2.) + zzttqq); \ndraw((6.,1.)--(6.,0.), linewidth(2.) + zzttqq); \ndraw((6.,0.)--(0.,0.), linewidth(2.) + zzttqq); \ndraw((0.,6.)--(0.,4.), linewidth(2.) + zzttqq); \ndraw((0.,4.)--(6.,4.), linewidth(2.) + zzttqq); \ndraw((6.,4.)--(6.,5.), linewidth(2.) + zzttqq); \ndraw((6.,5.)--(4.,5.), linewidth(2.) + zzttqq); \ndraw((4.,5.)--(4.,6.), linewidth(2.) + zzttqq); \ndraw((4.,6.)--(3.,6.), linewidth(2.) + zzttqq); \ndraw((3.,6.)--(3.,5.), linewidth(2.) + zzttqq); \ndraw((3.,5.)--(1.,5.), linewidth(2.) + zzttqq); \ndraw((1.,5.)--(1.,6.), linewidth(2.) + zzttqq); \ndraw((1.,6.)--(0.,6.), linewidth(2.) + zzttqq); \ndraw((0.,0.)--(0.,2.), linewidth(2.) + zzttqq); \ndraw((0.,2.)--(1.,2.), linewidth(2.) + zzttqq); \ndraw((1.,2.)--(1.,1.), linewidth(2.) + zzttqq); \ndraw((1.,1.)--(3.,1.), linewidth(2.) + zzttqq); \ndraw((3.,1.)--(3.,2.), linewidth(2.) + zzttqq); \ndraw((3.,2.)--(4.,2.), linewidth(2.) + zzttqq); \ndraw((4.,2.)--(4.,1.), linewidth(2.) + zzttqq); \ndraw((4.,1.)--(5.,1.), linewidth(2.) + zzttqq); \ndraw((5.,1.)--(6.,1.), linewidth(2.) + zzttqq); \ndraw((6.,1.)--(6.,0.), linewidth(2.) + zzttqq); \ndraw((6.,0.)--(0.,0.), linewidth(2.) + zzttqq); \ndraw((0.,6.)--(0.,0.), linewidth(2.)); \ndraw((1.,6.)--(1.,0.), linewidth(2.)); \ndraw((2.,0.)--(2.,6.), linewidth(2.)); \ndraw((3.,6.)--(3.,0.), linewidth(2.)); \ndraw((4.,0.)--(4.,6.), linewidth(2.)); \ndraw((5.,6.)--(5.,0.), linewidth(2.)); \ndraw((6.,0.)--(6.,6.), linewidth(2.)); \ndraw((0.,6.)--(0.44,6.), linewidth(2.)); \ndraw((0.,6.)--(6.,6.), linewidth(2.)); \ndraw((6.,5.)--(0.,5.), linewidth(2.)); \ndraw((0.,4.)--(6.,4.), linewidth(2.)); \ndraw((6.,3.)--(0.,3.), linewidth(2.)); \ndraw((0.,2.)--(6.,2.), linewidth(2.)); \ndraw((6.,1.)--(0.,1.), linewidth(2.)); \ndraw((0.,0.)--(6.,0.), linewidth(2.)); \n /* dots and labels */\n\n\nclip((xmin,ymin)--(xmin,ymax)--(xmax,ymax)--(xmax,ymin)--cycle); \n /* end of picture */\n[/asy][/asy]"
+        }
+    ]
+}

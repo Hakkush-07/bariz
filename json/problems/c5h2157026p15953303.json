@@ -1,0 +1,442 @@
+{
+    "source": "USOMO #6",
+    "tags": [
+        "inequalities",
+        "Hi"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "tworigami",
+                "id": 340446
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jun 22, 2020, 2:20 AM",
+                "year": 2020,
+                "month": 6,
+                "day": 22,
+                "hour": 2,
+                "minute": 20,
+                "formatted": "22.06.2020 02:20"
+            },
+            "text": "Let $n \\ge 2$ be an integer. Let $x_1 \\ge x_2 \\ge ... \\ge x_n$ and $y_1 \\ge y_2 \\ge ... \\ge y_n$ be $2n$ real numbers such that $$0 = x_1 + x_2 + ... + x_n = y_1 + y_2 + ... + y_n $$$$\\text{and} \\hspace{2mm} 1 =x_1^2 + x_2^2 + ... + x_n^2 = y_1^2 + y_2^2 + ... + y_n^2.$$Prove that $$\\sum_{i = 1}^n (x_iy_i - x_iy_{n + 1 - i}) \\ge \\frac{2}{\\sqrt{n-1}}.$$Proposed by David Speyer and Kiran Kedlaya"
+        },
+        {
+            "author": {
+                "name": "goodbear",
+                "id": 175538
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jun 22, 2020, 2:20 AM",
+                "year": 2020,
+                "month": 6,
+                "day": 22,
+                "hour": 2,
+                "minute": 20,
+                "formatted": "22.06.2020 02:20"
+            },
+            "text": "\n\nComments and Motivation:\n\n\nWhen one looks at the condition on $x_i$ and $y_i,$ one might think of 2012 USAMO Problem 6 because the same condition appears there. Indeed, just like 2012 USAMO Problem 6, one solution to this algebra problem invloves evaluating the variance of a relevant random sum. Nevertheless, there are some new ideas here, and I like this problem overall.\n\n$x_i$ and $y_i$ are sorted, so by the rearrangement inequality, $\\sum\\limits_{i=1}^nx_iy_i$ and $\\sum\\limits_{i=1}^nx_iy_{n+1-i}$ are the maximum and the minimum over all permutations of $y_i,$ respectively. Thus, if one chooses a random such permutation, the LHS of the problem is the range of the resulting sum. In addition, we see a square root on the RHS. When using the probabilistic method, and more specifically the second moment method, square roots usually come from taking the square root of a variance, also known as the standard deviation.\n\nTL;DR: The problem looks like a lower bound on the range of a random variable involving the standard deviation.\n\n\nSolution:\n\n\nLemma: If $X$ is a random variable uniformly sampled from a multiset $\\mathcal S,$ and $R=\\max(\\mathcal S)-\\min(\\mathcal S),$ $R$ is at least twice the standard deviation of $X.$\n\nProof:\n\n$\\operatorname{Var}(X)=\\operatorname E[X^2]-\\operatorname E[X]^2$ is a quadratic in terms of the elements of $\\mathcal S.$ In particular, if one takes $v\\in\\mathcal S,$ fixes $\\mathcal S-\\{v\\},$ and expresses $\\operatorname{Var}(X)$ as a quadratic in $v,$ the coefficient of $v^2$ in $\\operatorname E[X^2]$ is $\\frac1{|\\mathcal S|},$ but in $\\operatorname E[X]^2$ is $\\frac1{|\\mathcal S|^2},$ so as $|\\mathcal S|\\ge1,$ $\\operatorname{Var}(X)$ is convex. Thus, over $v\\in[\\min(\\mathcal S),\\max(\\mathcal S)],$ it is maximized at some $v\\in\\{\\min(\\mathcal S),\\max(\\mathcal S)\\},$ so by smoothing we can assume\n$$\\forall v\\in\\mathcal S,v\\in\\{\\min(\\mathcal S),\\max(\\mathcal S)\\}$$in order to maximize the variance.\n\nLet $p=P(X=\\min(\\mathcal S)).$ We have\n\\begin{align*}\n\\operatorname{Var}(X)\n&=\\operatorname E[X^2]-\\operatorname E[X]^2\\\\\n&=\\left(p\\min(\\mathcal S)^2+(1-p)\\max(\\mathcal S)^2\\right)-\\left(p\\min(\\mathcal S)+(1-p)\\max(\\mathcal S)\\right)^2\\\\\n&=(p-p^2)\\min(\\mathcal S)^2+((1-p)-(1-p)^2)\\max(\\mathcal S)^2-2p\\min(\\mathcal S)(1-p)\\max(\\mathcal S)\\\\\n&=p(1-p)\\left(\\max(\\mathcal S)-\\min(\\mathcal S)\\right)^2\\\\\n&\\le\\frac12\\cdot\\frac12\\cdot R^2,\n\\end{align*}so the standard deviation of $X$ is at most $\\frac R2,$ as desired.\n\n$\\square\\qquad$\n\n\n\nLet $\\sigma$ be a random permutation of $[n]=\\{1,\\ldots,n\\}$ and let $X=\\sum\\limits_{i=1}^nx_iy_{\\sigma(i)}.$ By linearity of expectation, we have $\\operatorname E[X]=\\sum\\limits_{i=1}^nx_i\\operatorname E[y_{\\sigma(i)}]=0$ and\n\\begin{align*}\n\\operatorname E[X^2]\n&=\\sum\\limits_{i=1}^n\\sum\\limits_{j=1}^nx_ix_j\\operatorname E[y_{\\sigma(i)}y_{\\sigma(j)}]\\\\\n&=\\sum\\limits_{i=1}^nx_i^2\\operatorname E[y_{\\sigma(i)}^2]+\\sum\\limits_{\\substack{i\\ne j\\\\1\\le i,j\\le n}}^nx_ix_j\\operatorname E[y_{\\sigma(i)}y_{\\sigma(j)}]\\\\\n&=\\left(\\sum\\limits_{i=1}^nx_i^2\\right)\\left(\\frac1n\\sum\\limits_{i=1}^ny_{\\sigma(i)}^2\\right)+\\left(\\sum\\limits_{\\substack{i\\ne j\\\\1\\le i,j\\le n}}^nx_ix_j \\right)\\left(\\frac1{n(n-1)}\\sum\\limits_{\\substack{i\\ne j\\\\1\\le i,j\\le n}}^ny_{\\sigma(i)}y_{\\sigma(j)}\\right)\\\\\n&=1\\cdot\\frac1n+\\frac1{n(n-1)}\\left(\\left(\\sum\\limits_{i=1}^nx_i\\right)^2-\\left(\\sum\\limits_{i=1}^nx_i^2\\right)\\right)\\left(\\left(\\sum\\limits_{i=1}^ny_{\\sigma(i)}\\right)^2-\\left(\\sum\\limits_{i=1}^ny_{\\sigma(i)}^2\\right)\\right)\\\\\n&=\\frac1n+\\frac1{n(n-1)}\\left(0^2-1\\right)\\left(0^2-1\\right)\\\\\n&=\\frac1{n-1}.\n\\end{align*}Thus, $\\operatorname{Var}(X)=\\operatorname E[X^2]-\\operatorname E[X]^2=\\frac1{n-1}-0^2,$ so the standard deviation of $X$ is $\\frac1{\\sqrt{n-1}},$ so by the above lemma, $\\operatorname{Range}(X)$ is at least $\\frac2{\\sqrt{n-1}}.$ By the rearrangement inequality, $\\max(X)=\\sum\\limits_{i=1}^nx_iy_i,$ and $\\min(X)=\\sum\\limits_{i=1}^nx_iy_{n+1-i},$ giving the desired.\n\n$\\blacksquare\\qquad$\n\n"
+        },
+        {
+            "author": {
+                "name": "Pathological",
+                "id": 426228
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jun 22, 2020, 2:21 AM",
+                "year": 2020,
+                "month": 6,
+                "day": 22,
+                "hour": 2,
+                "minute": 21,
+                "formatted": "22.06.2020 02:21"
+            },
+            "text": "We will compute $\\mathbb E \\left [\\left( \\sum_{i = 1}^{n} x_i \\left( y_{\\alpha(i)} - y_{\\beta(i)} \\right) \\right)^2 \\right]$, where $\\alpha, \\beta$ are permutations of $\\{1, 2, \\cdots, n\\}$ chosen uniformly at random.\n\nBefore doing so, notice that $\\mathbb E \\left[ y_{\\alpha(i)} \\right] = \\mathbb E \\left[ y_{\\beta(i)} \\right] = 0,$ $\\mathbb E \\left[ y_{\\alpha(i)}^2 \\right] = \\mathbb E \\left[ y_{\\beta(i)}^2 \\right] = \\frac{1}{n}$, $\\sum_{i \\neq j} x_i x_j = \\sum_{i \\neq j} y_i y_j = -\\frac{1}{2},$ and $\\mathbb E \\left[ y_{\\alpha(i)} y_{\\alpha(j)} \\right] = \\mathbb E \\left[ y_{\\beta(i)} y_{\\beta(j)} \\right] =  \\frac{-\\frac{1}{2}}{\\binom{n}{2}} = -\\frac{1}{n(n-1)}$, for any $1 \\le i < j \\le n.$\n\nIn view of these observations, we are ready to compute the above quantity.\n\nIndeed, we have that:\n\n$$\\mathbb E \\left [\\left( \\sum_{i = 1}^{n} x_i \\left( y_{\\alpha(i)} - y_{\\beta(i)} \\right) \\right)^2 \\right]$$\n$$= \\sum_{i=1}^{n} \\left( \\mathbb E \\left[ x_i^2 y_{\\alpha(i)}^2 \\right] + \\mathbb E \\left[ x_i^2 y_{\\beta(i)}^2 \\right] \\right)$$\n$$+ \\sum_{i \\neq j} 2x_i x_j \\mathbb E \\left[ y_{\\alpha(i)} y_{\\alpha(j)} \\right]$$\n$$+ \\sum_{i \\neq j} 2x_i x_j \\mathbb E \\left[ y_{\\beta(i)} y_{\\beta(j)} \\right]$$\n$$- \\sum_{i \\neq j} \\left( 2x_i x_j \\left( \\mathbb E \\left[ y_{\\alpha(i)} y_{\\beta(j)} \\right] + \\mathbb E \\left[ y_{\\alpha(j)} y_{\\beta(i)} \\right] \\right) \\right)$$\n$$= \\sum_{i = 1}^{n} x_i^2 \\cdot \\frac2{n}$$\n$$+ 2 \\cdot \\left( \\sum_{i \\neq j} x_i x_j \\right) \\cdot \\left( \\mathbb E \\left[ y_{\\alpha(i)} y_{\\alpha(j)} \\right] \\right)$$\n$$+ 2 \\cdot \\left( \\sum_{i \\neq j} x_i x_j \\right) \\cdot \\left( \\mathbb E \\left[ y_{\\beta(i)} y_{\\beta(j)} \\right] \\right)$$\n$$- \\left(\\sum_{i \\neq j} 2x_i x_j \\right) \\left( \\mathbb E \\left[ y_{\\alpha(i)} \\right] \\cdot \\mathbb E \\left[ y_{\\beta(j)} \\right] + \\mathbb E \\left[ y_{\\alpha(j)} \\right] \\cdot \\mathbb E \\left[ y_{\\beta(i)} \\right] \\right)$$\n$$= \\frac2{n} + 2 \\cdot \\frac{-1}{2} \\cdot \\frac{-1}{n(n-1)} + 2 \\cdot \\frac{-1}{2} \\cdot \\frac{-1}{n(n-1)} - \\left( \\sum_{i \\neq j} 2 x_i x_j \\right) \\cdot (0 \\cdot 0 + 0 \\cdot 0) $$\n$$= \\frac{2}{n} + \\frac{2}{n(n-1)} = \\frac{2}{n-1}.$$\nFrom here, the finish is straightforward. Define $M$ to be the multiset of size $n!$ consisting of all numbers $\\sum_{i = 1}^{n} x_i y_{\\sigma(i)}$ over all permutations $\\sigma$ of $[n]$.\n\nThe following lemma essentially finishes the problem off.\n\n Lemma.  For a multiset $S = \\{z_1 \\le z_2 \\le \\cdots \\le z_k\\}$ of real numbers, we have:\n\n$$\\sum_{i = 1}^{k} \\sum_{j = 1}^{k} (z_i - z_j)^2 \\le \\frac{k^2(z_1 - z_k)^2}{2}.$$\n Proof.  Observe that $(z_i - z_j)^2 \\le |z_i - z_j| \\cdot (z_1 - z_k).$ Hence, it suffices to show the stronger inequality\n\n$$\\sum_{i = 1}^{k} \\sum_{j = 1}^{k} |z_i - z_j| \\le \\frac{k^2(z_k - z_1)}{2},$$\nwhich is equivalent to\n\n$$\\sum_{i < j} (z_j - z_i) \\le \\frac{k^2(z_k - z_1)}{4}.$$\nFor $1 \\le i \\le k-1$, write $d_i = z_{i+1} - z_i.$\n\nThen, it suffices to show that:\n\n$$\\sum_{i < j} (d_i + d_{i+1} + \\cdots + d_{j-1}) \\le \\frac{k^2(d_1 + d_2 + \\cdots + d_{k-1})}{4}.$$\nNotice, however, that for $1 \\le t \\le k-1$, the coefficient of $d_t$ on the LHS is $t(k-t)$ while its coefficient on the RHS is $\\frac{k^2}{4}$. By AM-GM, $\\frac{k^2}{4} \\ge t(k-t)$ for all $1 \\le t \\le k-1$, and so the lemma is proven.\n\n$\\blacksquare$\n\nThe finish is clear now. Observe that if we let $M = \\{ m_1 \\le m_2 \\le \\cdots \\le m_{n!} \\}$, then the quantity considered earlier is\n\n$$\\frac{2}{n-1} = \\mathbb E \\left [\\left( \\sum_{i = 1}^{n} x_i \\left( y_{\\alpha(i)} - y_{\\beta(i)} \\right) \\right)^2 \\right] = \\frac{\\sum_{i = 1}^{n!} \\sum_{j = 1}^{n!} (m_i - m_j)^2}{(n!)^2},$$\nwhich by the lemma is at most\n\n$$\\frac{(m_1 - m_{n!})^2}{2}.$$\nThis implies that $(m_{n!} - m_1)^2 \\ge \\frac{4}{n-1}$, or $m_{n!} - m_1 \\ge \\frac{2}{\\sqrt{n-1}}.$\n\nBy the Rearrangement Inequality, $\\sum_{i = 1}^{n} x_i y_i$ is $m_{n!}$ and $\\sum_{i = 1}^{n} x_i y_{n+1-i}$ is $m_1$, which means that\n\n$$\\sum_{i = 1}^{n} (x_i y_i - x_i y_{n+1-i}) \\ge \\frac{2}{\\sqrt{n-1}},$$\nas desired.\n\n$\\square$"
+        },
+        {
+            "author": {
+                "name": "AnyndChe",
+                "id": 460389
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jun 22, 2020, 2:24 AM",
+                "year": 2020,
+                "month": 6,
+                "day": 22,
+                "hour": 2,
+                "minute": 24,
+                "formatted": "22.06.2020 02:24"
+            },
+            "text": "Solution[hide]Denote $a_i=x_{i}-x_{i+1}, b_i=y_{i}-y_{i+1}$, are non-negative reals for all $i=1,2,\\dots,n-1$. Note that $$\\sum_{i<j}(x_i-x_j)^2=n\\sum_{i=1}^{n}x_i^2-\\left(\\sum_{i=1}^{n}x_i\\right)^2=n.$$And\n\\begin{align*}\n  \\sum_{i<j}(x_i-x_j)^2 \n  &= \\sum_{1\\le i\\le j\\le n-1}(a_i+\\dots+a_j)^2  \n  \\\\&= \\sum_{i=1}^{n-1}i(n-i)a_i^2+2\\sum_{i<j}i(n-j)a_ia_j.\n\\end{align*}So we have $$A=\\sum_{i=1}^{n-1}i(n-i)a_i^2+2\\sum_{i<j}i(n-j)a_ia_j=n;$$$$ B=\\sum_{i=1}^{n-1}i(n-i)b_i^2+2\\sum_{i<j}i(n-j)b_ib_j=n.$$\nNow we compute\n\\begin{align*}\n    \\sum_{i=1}^{n}x_i(y_i-y_{n-i+1})\n    &= \\sum_{i=1}^{[n/2]}(x_i-x_{n-i+1})(y_i-y_{n-i+1})\n    \\\\&= \\sum_{i=1}^{[n/2]}(a_i+\\dots+a_{n-i})(b_i+\\dots+b_{n-i})\n    \\\\&= \\sum_{i=1}^{n}\\min(i,n-i)a_ib_i+2\\sum_{i\\neq j}\\min(i,j,n-i,n-j)a_ib_j.\n\\end{align*}Denote $$T=\\sum_{i=1}^{n}\\min(i,n-i)a_ib_i+2\\sum_{i\\neq j}\\min(i,j,n-i,n-j)a_ib_j.$$Now we prove that $$4AB\\le n^2(n-1)T^2.$$\nWe directly expand both sides and compare the coefficients. This process can be achieved by case works without too much difficulties (which is what I did during the contest). But here is a rather elegant approach, which summarises the idea of all the cases. First, define function $f:\\mathbb{R}^2\\to \\{1,2\\}$ by $f(x,y)=2$ when $x\\neq y$ and $f(x,y)=1$ when $x=y$. Then we can write the coefficient of $a_ia_jb_kb_l$ in $4AB$ as $$4f(i,j)f(k,l)\\min(i,j)\\min(n-i,n-j)\\min(k,l)\\min(n-k,n-l).$$It's easy to see that $\\max(f(i,k)f(j,l), f(i,l)f(j,k))\\ge f(i,j)f(k,l)$ (simple case check). Suppose that$f(i,k)f(j,l)\\ge f(i,j)f(k,l)$. Then the coefficient of $a_ia_jb_kb_l$ in $n^2(n-1)T^2$ is at least $$n^2(n-1)f(i,k)f(j,l)\\min(i,k,n-i,n-k)\\min(j,l,n-j,n-l).$$Suppose that $i=\\min(i,j,k,l,n-i,n-j,n-k,n-l)$, we have $$n^2(n-1)f(i,k)f(j,l)\\min(i,k,n-i,n-k)\\min(j,l,n-j,n-l)\\ge n^2(n-1)f(i,j)f(k,l)i^2.$$So it's sufficient to prove $$n^2(n-1)i\\ge 4\\min(n-i,n-j)\\min(k,l)\\min(n-k,n-l).$$In fact, $$4\\min(n-i,n-j)\\min(k,l)\\min(n-k,n-l)\\le 4(n-1)k(n-k) \\le (n-1)n^2,$$by AM-GM Inequality. Thus we proved $$4AB\\le n^2(n-1)T^2.$$So $$T\\ge \\sqrt{\\frac{4AB}{n^2(n-1)}}=\\frac{2}{\\sqrt{n-1}},$$since $A=B=n$, as desired.[/hide]"
+        },
+        {
+            "author": {
+                "name": "lrjr24",
+                "id": 412420
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jun 22, 2020, 2:25 AM",
+                "year": 2020,
+                "month": 6,
+                "day": 22,
+                "hour": 2,
+                "minute": 25,
+                "formatted": "22.06.2020 02:25"
+            },
+            "text": "Well guess who predicted Mount Inequality erupted? But after reading Pathological's solution, I was like Mount Bash has erupted. "
+        },
+        {
+            "author": {
+                "name": "mathisawesome2169",
+                "id": 243617
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jun 22, 2020, 2:27 AM",
+                "year": 2020,
+                "month": 6,
+                "day": 22,
+                "hour": 2,
+                "minute": 27,
+                "formatted": "22.06.2020 02:27"
+            },
+            "text": "nice ccc day 2 \n\nedit: hey the WOOT Wk 5 extra handout (Probability) didn't teach us all this  "
+        },
+        {
+            "author": {
+                "name": "MathStudent2002",
+                "id": 170877
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Jun 22, 2020, 2:35 AM",
+                "year": 2020,
+                "month": 6,
+                "day": 22,
+                "hour": 2,
+                "minute": 35,
+                "formatted": "22.06.2020 02:35"
+            },
+            "text": "Here is another proof of the key claim:\n\nKey Claim wrote:\nLet $X$ be a bounded random variable, then $\\max(X) - \\min(X) \\geq 2 \\sqrt{\\operatorname{Var}(X)}$.\n\n\nShift so that $\\mathbb E[X] = 0$. Then, $\\operatorname{Var}(X) = \\mathbb E[X^2]$. Let $2\\Delta = \\max(X) - \\min(X)$, and $\\mu = \\frac{\\min(X) + \\max(X)}{2}$: Note that this is not necessarily $\\mathbb E[X] = 0$. Then, \\[\n\\Delta^2 \\geq \\mathbb E[(X-\\mu)^2] = \\mathbb E[X^2] + \\mu^2 \\geq \\mathbb E[X^2],\n\\]and we're done!"
+        },
+        {
+            "author": {
+                "name": "numbersandnumbers",
+                "id": 142273
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Jun 22, 2020, 3:05 AM",
+                "year": 2020,
+                "month": 6,
+                "day": 22,
+                "hour": 3,
+                "minute": 5,
+                "formatted": "22.06.2020 03:05"
+            },
+            "text": "Here's an even shorter proof of that claim:\n\nShift so that $\\min X + \\max X = 0$. Then\n\\[\\operatorname{Var} X = \\mathbb{E}[X^2] - \\mathbb{E}[X]^2 \\leq \\mathbb{E}[X^2] \\leq \\left(\\frac{\\max X - \\min X}{2}\\right)^2.\\]"
+        },
+        {
+            "author": {
+                "name": "goodbear",
+                "id": 175538
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Jun 22, 2020, 3:16 AM",
+                "year": 2020,
+                "month": 6,
+                "day": 22,
+                "hour": 3,
+                "minute": 16,
+                "formatted": "22.06.2020 03:16"
+            },
+            "text": "Here's a yet more short proof of the claim:[hide]The claim's proof is left as an exercise for the contestants.[/hide]"
+        },
+        {
+            "author": {
+                "name": "pandadude",
+                "id": 294313
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Jun 22, 2020, 3:32 AM",
+                "year": 2020,
+                "month": 6,
+                "day": 22,
+                "hour": 3,
+                "minute": 32,
+                "formatted": "22.06.2020 03:32"
+            },
+            "text": "Does this work? (3 variable smooth)\n\nGiven that $x_i+x_j+x_k, x_i^2+x_j^2+x_k^2$ are fixed, to maximize $ax_i+bx_j+cx_k$, we can take derivatives and get that we need $0=a(x_j-x_k)+b(x_k-x_i)+c(x_i-x_j)$. Now if we apply this to i<n+1-j<n+1-i and i<j<n+1-i and subtracting equations, we get $(y_i+y_{n+1-j}-y_j-y_{n+1-i})(x_j+x_{n+1-j}-x_i-x_{n+1-j})=0$ so either $y_i=...=y_j$ and $y_{n+1-j}=...=y_{n+1-j}$ or $x_j+x_{n+1-j}=x_i-x_{n+1-j}$. So we basically have a middle block of y's where the first half and second half are equal and the outside terms for the x sequence are symmetric. Obviously not all x,y's are equal blocks so assume y is not all equal blocks so $x_1+x_n=0$. This gives that the x sequence should be $1/sqrt{n}$ n/2 times and negative that n/2 times as well. Now, obviously since we have x sequence its easy to see what the y sequence should be giving our equality case.($y_1=...=y_{n-1}$ actually)\n\nNot sure if this works, I don't have the time to type up a full solution sorry, did anyone have a similar approach?"
+        },
+        {
+            "author": {
+                "name": "ASweatyAsianBoie",
+                "id": 548100
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Jun 22, 2020, 4:15 AM",
+                "year": 2020,
+                "month": 6,
+                "day": 22,
+                "hour": 4,
+                "minute": 15,
+                "formatted": "22.06.2020 04:15"
+            },
+            "text": "Proposed by David Speyer and Kiran Kedlaya"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Jun 22, 2020, 4:24 AM",
+                "year": 2020,
+                "month": 6,
+                "day": 22,
+                "hour": 4,
+                "minute": 24,
+                "formatted": "22.06.2020 04:24"
+            },
+            "text": "We present two approaches. In both approaches, it's helpful motivation that for even $n$, equality occurs at \\begin{align*} \t(x_i) &= \\Big( \t\t\\underbrace{\\frac{1}{\\sqrt n}, \\dots, \\frac{1}{\\sqrt n}}_{n/2}, \t\t\\underbrace{-\\frac{1}{\\sqrt n}, \\dots, -\\frac{1}{\\sqrt n}}_{n/2} \\Big) \\\\ \t(y_i) &= \\Big( \\frac{n-1}{\\sqrt{n(n-1)}}, \t\t\t\\underbrace{- \\frac{1}{\\sqrt{n(n-1)}}, \t\t\t\\dots, \t\t\t- \\frac{1}{\\sqrt{n(n-1)}}}_{n-1} \\Big) \\end{align*}First approach (expected value) For a permutation $\\sigma$ on $\\{1, 2, \\dots, n\\}$ we define \\[ S_\\sigma = \\sum_{i=1}^n x_i y_{\\sigma(i)}. \\]\nClaim:  \tFor random permutations $\\sigma$, $\\mathbb E[S_\\sigma] = 0$ \tand $\\mathbb E[S_\\sigma^2] = \\frac{1}{n-1}$.\nProof.  \tThe first one is clear.\nSince $\\sum_{i < j} 2x_i x_j = -1$, \tit follows that (for fixed $i$ and $j$), \t$\\mathbb E[y_{\\sigma(i)} y_{\\sigma(j)}] = -\\frac{1}{n(n-1)}$, \tThus \t\\begin{align*} \t\t\\sum_{i} x_i^2 \\cdot \\mathbb E \\left[ y_{\\sigma(i)}^2 \\right] \t\t\t&= \\frac 1n \\\\ \t\t2\\sum_{i < j} x_i x_j \\cdot \\mathbb E \\left[ \t\t\ty_{\\sigma(i)} y_{\\sigma(j)} \t\t\t\\right] &= (-1) \\cdot \\frac{1}{n(n-1)} \t\\end{align*}the conclusion follows. $\\blacksquare$\n\nClaim:  \t[A random variable in {$[0,1]$} has variance at most $1/4$] \tIf $A$ is a random variable with mean $\\mu$ \ttaking values in the closed interval $[m, M]$ then \t\\[ \\mathbb E[(A-\\mu)^2] \\le \\frac14 (M-m)^2. \\]Proof.  \tBy shifting and scaling, we may assume $m = 0$ and $M = 1$, \tso $A \\in [0,1]$ and hence $A^2 \\le A$. \tThen \t\\[ \t\t\\mathbb E[(A-\\mu)^2] \t\t= \\mathbb E[A^2] - \\mu^2 \t\t\\le \\mathbb E[A] - \\mu^2 = \\mu-\\mu^2 \\le \\frac14. \t\\]This concludes the proof. $\\blacksquare$\nThus the previous two claims together give \\[ \\max_\\sigma S_\\sigma - \\min_\\sigma S_\\sigma \t\\ge \\sqrt{\\frac{4}{n-1}} = \\frac{2}{\\sqrt{n-1}}. \\]But $\\sum_i x_i y_i = \\max_\\sigma S_\\sigma$ and $\\sum_i x_i y_{n+1-i} = \\min_\\sigma S_\\sigma$ by rearrangement inequality and therefore we are done.\n\n\nOutline of second approach (by convexity, due to Alex Zhai) We will instead prove a converse result: given the hypotheses\n\n$x_1 \\ge \\dots \\ge x_n$\n$y_1 \\ge \\dots \\ge y_n$\n$\\sum_i x_i = \\sum_i y_i = 0$\n$\\sum_i x_i y_i - \\sum_i x_i y_{n+1-i} = \\frac{2}{\\sqrt{n-1}}$\n\nwe will prove that $\\sum x_i^2 \\sum y_i^2 \\le 1$.\nFix the choice of $y$'s. We see that we are trying to maximize a convex function in $n$ variables $(x_1, \\dots, x_n)$ over a convex domain (actually the intersection of two planes with several half planes). So a maximum can only happen at the boundaries: when at most two of the $x$'s are different.\nAn analogous argument applies to $y$. In this way we find that it suffices to consider situations where $x_\\bullet$ takes on at most two different values. The same argument applies to $y_\\bullet$.\nAt this point the problem can be checked directly."
+        },
+        {
+            "author": {
+                "name": "bumjoooon",
+                "id": 314211
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Jul 4, 2020, 11:51 AM",
+                "year": 2020,
+                "month": 7,
+                "day": 4,
+                "hour": 11,
+                "minute": 51,
+                "formatted": "04.07.2020 11:51"
+            },
+            "text": "<Proof without Probability>\n\nFirst, there exists a minimum value since our domain is compact. Assume $(x_1, x_2, ... , x_n, y_1 , ... , y_n)$ is the minimal case. Since it is minimal, any perturbation should not decrease $\\sum x_i y_i - x_i y_{n-i}$.\n\nfalse trial but still motivating (Recommend to read to understand the proof)[hide]We will perturb $x_a > x_b > x_c$. That means we would want to maintain $x_a+x_b+x_c$ and $x_a ^2 + x_b ^2 +x_c ^2$. Since this is the intersection of plane and the sphere, the intersection is part of circle or just a point. The latte happens when $(x_a +x_b+x_c)^2 = 3(x_a^2+x_b^2+x_c^2)$ but since $x_a> x_b>x_c$, we can omit the case. Next to maintain the condition $x_a \\ge x_b \\ge x_c$, we have arc of the circle with angle $\\pi/3$. Note that the endpoints are two points: one with maximal value of $x_a$ and one with minimal value of $x_c$. So moving from one to the end, $x_a$ decreases, $x_b$ increases and $x_c$ decreases. So when perturbing $(x_a, x_b, x_c)$, $\\Delta x_a$ and $\\Delta x_c$ has the same sign but $\\Delta x_b$ has the different sign.\n\nAlso note that when $(x_a, x_b, x_c)$ is on the circle, any permutation is on the circle. For any $p,q,r,s \\ne 0$, $px_a + q x_b+rx_c \\ge s$ is the arc of the circle. Let $z_i =y_i - y_{n+1-i}$ (the coefficient of $x_i$). Then since $z_a \\ge z_b \\ge z_c$, unless $z_a=z_b=z_c$, $z_a x_a +z_b x_b + z_c x_c > z_a x_c + z_b x_b + z_c x_a$. Therefore you can see that the minimum is obtained on the boundary of the arc of possible $(x_a, x_b, x_c)$. Also when $z_a =z_b=z_c$, any $(x_i, x_j, x_k)$ gives the same value so again the minimum is obtained on the boundary of the arc. So with small perturbation we can decrease the value.\n\nMaybe one may conclude there should only two possible values for $x_i$s. However, there are still big problem. Since we also have the condition $x_{b-1} \\ge x_b \\ge x_{b+1}$ we may not perturb the value. For example when $x_{b-1}=x_b=x_{b+1}$ and we can not perturb $x_b$. However, this can be fixed by following attempt.[/hide]\n\nAssume there are more than 3 values for $x_i$s. Assume there are $x_1=...=x_{a} > x_{a+1}=...=x_{a+b} > .... >x_{n-c+1}=...=x_n$. We will perturb $(\\alpha, \\beta, \\gamma)$ maintaining $\\alpha=x_1=...=x_a$ and $\\beta=x_{a+1}=...=x_{a+b}$ and $\\gamma=x_{n-c+1}=...=x_n$ and the condition.\n\nAgain, $(\\alpha, \\beta, \\gamma)$ satisfying the restriction, $a\\alpha+b\\beta+c\\gamma$ and $a\\alpha^2+b\\beta^2+c\\gamma^2$ are constant, is the intersection of ellipsoid and plane. Note that this cannot be empty or just a point since $\\alpha>\\beta>\\gamma$ by assumption. The restriction $\\alpha \\ge \\beta \\ge \\gamma$ cut the ellipse into an arc. The boundary are two points with $\\alpha=\\beta$ and $\\beta=\\gamma$.\n\nConsidering the coefficients, we would like to minimize $p\\alpha+q\\beta+c\\gamma$ with $p/a \\ge q/b \\ge r/c$. We may find a point outside the arc with less value. But it is also enough to prove that $p\\alpha+q\\beta+c\\gamma$ decreases when passing the boundary. (from inside of the arc to outside) For this, we need to verify tangent vector on the boundary in the direction pointing outside of arc. The tangent vector of the circle is perpendicular to $(a,b,c)$ and $(a\\alpha, b\\beta, c\\gamma)$. Note that the two vectors cannot be parallel.\n\nTherefore, the tangent vector is parallel to $(\\frac{\\beta-\\gamma}{a}, \\frac{\\gamma-\\alpha}{b}, \\frac{\\alpha-\\beta}{c})$. For the point with $\\alpha=\\beta$, the tangent vector pointing outside of the arc has positive $\\beta$ part, so negative multiple. For the point with $\\beta=\\gamma$, the tangent vector pointing outside of the arc has positive $\\gamma$ part, so positive multiple. If we take inner product with $(p,q,r)$, you always value less or equal then zero. (zero is possible when $p/a=q/b$ or $q/b=r/c$ each.). Since there exists precisely unique maximum value and minimum value, this is only possible when the minimum is outside on the arc. Otherwise, $p/a=q/b=r/c$ and any moves are possible. For both cases, small perturbation of $(\\alpha, \\beta, \\gamma)$ will give smaller $p\\alpha+q\\beta+c\\gamma$ since it is not the boundary.\n\nAfter the proving there are only two values each.[hide]Therefore, for the minimal case $x_1=...=x_i > x_{i+1}=...=x_n$. Similarly, for the minimal case $y_1=...=y_j>y_{j+1}=...=y_n$. Then, $x_1 = \\frac{n-i}{\\sqrt{ni(n-i)}}, x_n=-\\frac{i}{\\sqrt{ni(n-i)}}$. Note that changing $i$ into $n-i$ does not change the value. Therefore we can assume $i,j \\le n/2$ and $i\\le j$. Then the value is precisely\n$$\\frac{i(n-i)(n-j)-(j-i)i(n-j)+(n-j)ij +i(n-i)j  - (n-i-j) ij + ji(n-j)}{n \\sqrt{ij(n-i)(n-j)}}=\\frac{ni}{\\sqrt{ij(n-i)(n-j)}}$$\nSince $\\sqrt{\\frac{i}{n-i}} \\ge \\sqrt{\\frac{1}{n-1}}$ and $\\frac{n}{\\sqrt{j(n-j)}} \\ge 2$, we get the minimum is at least $\\frac{2}{\\sqrt{n-1}}$ where equality holds only when $i=1, j=m, n=2m$. $\\blacksquare$[/hide]"
+        },
+        {
+            "author": {
+                "name": "Physicsknight",
+                "id": 480935
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Jul 12, 2020, 4:28 AM",
+                "year": 2020,
+                "month": 7,
+                "day": 12,
+                "hour": 4,
+                "minute": 28,
+                "formatted": "12.07.2020 04:28"
+            },
+            "text": "Let $A $ be  a random variable such that $P\\left(a\\le A\\le b\\right)=1. $\nDefine $B=A-\\mu\\, ,\\mu=\\mathbb E(A). $\n$P\\left(a'\\le B\\le b'\\right)=1\\, a'=a-\\mu,\\, b'=b-\\mu. $\n$\\left|A-\\frac{a'+b'}{2}\\right|\\le\\frac {b'-a'}{2}=\\frac {b-a}{2}\\equiv B^2-(a'+b')B+\\left(\\frac {a'+b'}{2}\\right)^2\\le\\left(\\frac {b-a}{2}\\right)^2$\nTaking mean on both sides of the inequality  $$\\mathbb E(B)=0,\\,\\mathbb E (B^2)=\\mathrm{Var}(A)\\implies\\mathrm {Var}(A)+\\left (\\frac {a'+b'}{2}\\right)^2\\le\\left (\\frac {b-a}{2}\\right)^2$$Thus, $\\mathrm {Var}(A)\\le\\left(\\frac {b-a}{2}\\right)^2$"
+        },
+        {
+            "author": {
+                "name": "gabrupro",
+                "id": 453311
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Jul 12, 2020, 6:39 PM",
+                "year": 2020,
+                "month": 7,
+                "day": 12,
+                "hour": 18,
+                "minute": 39,
+                "formatted": "12.07.2020 18:39"
+            },
+            "text": "What is the mount inequality?"
+        },
+        {
+            "author": {
+                "name": "OlympusHero",
+                "id": 350767
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Jul 12, 2020, 6:51 PM",
+                "year": 2020,
+                "month": 7,
+                "day": 12,
+                "hour": 18,
+                "minute": 51,
+                "formatted": "12.07.2020 18:51"
+            },
+            "text": "\n\nrichardrichard wrote:\nWhat is the mount inequality?\n\n\nIt's a reference to 2017 USAMO #6, it's not an actual inequality"
+        },
+        {
+            "author": {
+                "name": "Spacesam",
+                "id": 379010
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Apr 10, 2021, 4:17 AM",
+                "year": 2021,
+                "month": 4,
+                "day": 10,
+                "hour": 4,
+                "minute": 17,
+                "formatted": "10.04.2021 04:17"
+            },
+            "text": "oops does this work\n\nDefine $P(\\sigma)$ to be the value of the product you get when you do permutation $\\sigma$ to the sequence of $y$'s to $(y_1', y_2', \\cdots, y_n')$, and evaluate \\begin{align*}\n    P(\\sigma) = x_1y_1' + x_2y_2' + \\cdots + x_ny_n'.\n\\end{align*}Observe that the conclusion is then equivalent to \\begin{align*}\n    \\max(P) - \\min(P) \\geq \\frac{2}{\\sqrt{n - 1}}\n\\end{align*}by Rearrangement. Now we spam. We'll use the fact that \\begin{align*}\n    \\sum_{sym} x_ix_j = \\sum_{sym} y_iy_j = - 1\n\\end{align*}freely throughout the proof from now on. The idea is to calculate \\begin{align*}\n    E(P(\\sigma)^2) &= E \\left( \\sum_{i = 1}^n (x_iy_i')^2 + \\sum_{sym} x_ix_jy_i'y_j' \\right) \\\\\n    &= E \\left(\\sum_{i = 1}^n (x_iy_i')^2 \\right) + E \\left( \\sum_{sym} x_ix_jy_i'y_j' \\right) \\\\\n    &= \\dfrac{(x_1^2 + x_2^2 + \\cdots + x_n^2)(y_1^2 + y_2^2 + \\cdots y_n^2)}{n} + \\dfrac{\\left( \\sum_{sym} x_ix_j \\right) \\left( \\sum_{sym} y_iy_j \\right)}{n(n - 1)} \\\\\n    &= \\dfrac{1}{n} + \\dfrac{1}{n(n - 1)} = \\frac{1}{n - 1}.\n\\end{align*}Now we basically do more probability spam: Observe \\begin{align*}\n    \\left( \\frac{\\max - \\min}{2} \\right)^2 &\\geq E \\left[ \\left(P - \\frac{\\max + \\min}{2} \\right)^2 \\right] \\\\\n    &= E[P^2] - [\\max + \\min ] E[P] + \\left( \\frac{\\max + \\min}{2} \\right)^2 \\\\\n    &\\geq \\dfrac{1}{n} + \\dfrac{1}{n(n - 1)} \\\\\n    &= \\frac{1}{n - 1}\n\\end{align*}which gives us $\\max - \\min \\geq \\frac{2}{\\sqrt{n - 1}}$ as desired."
+        },
+        {
+            "author": {
+                "name": "AwesomeYRY",
+                "id": 315365
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "Jul 6, 2021, 8:54 PM",
+                "year": 2021,
+                "month": 7,
+                "day": 6,
+                "hour": 20,
+                "minute": 54,
+                "formatted": "06.07.2021 20:54"
+            },
+            "text": "Solved with Elliott Liu\n\nLet $T_{\\sigma}$ be the random variable over all permutations $\\sigma$ of\n\\[\\sum x_i y_{\\sigma(i)}\\]Then, since $\\sum x_i = \\sum y_i=0$,  we clearly have $\\mathbb E[T_{\\sigma}]=0$\n\n$\\textbf{Claim 1:}$\n\\[\\mathbb E[\\sum x_i^2 y_{\\sigma(i)}^2] = \\sum \\mathbb E[x_i^2 y_{\\sigma(i)}^2]=\\sum_{i=1}^n \\mathbb E[x_i^2] \\mathbb E[y_i^2] =n\\cdot \\frac{1}{n}\\cdot \\frac{1}{n}=\\frac{1}{n}\\]$\\textbf{Claim 2:}$\n\\[\\sum_{1\\leq i<j\\leq n}x_ix_j = \\frac12((\\sum x_i)^2-\\sum x_i^2 )= -\\frac12\\]Applying Claim 2,\n\\[2\\cdot \\mathbb E\\left[ \\sum_{1\\leq i<j\\leq n} x_i x_j y_{\\sigma(i)}y_{\\sigma(j)}\\right] =  2\\cdot \\sum_{1\\leq i<j\\leq n} \\mathbb E[x_i x_j] \\mathbb E[y_{\\sigma(i)}y_{\\sigma(j)}] = 2\\cdot \\binom n2 \\cdot \\frac{-\\frac 12}{\\binom n2}\\cdot \\frac{-\\frac 12}{\\binom n2} = \\frac{1}{n(n-1)}\\]Now, combining these two results, we get\n\\[\\mathbb E[T_{\\sigma}^2] = \\mathbb E\\left[\\left(\\sum_{i=1}^n x_i y_{\\sigma(i)}\\right)^2\\right] = \\mathbb E\\left[\\sum_{i=1}^n x_i^2 y_{\\sigma(i)}^2 + 2 \\sum_{1\\leq i<j\\leq n} x_i x_j y_{\\sigma(i)}y_{\\sigma(j)} \\right]=\\frac 1n +\\frac{1}{n(n-1)} = \\frac{1}{n-1}\\]Thus,\n\\[Var(T_{\\sigma}) = \\mathbb E[T_{\\sigma}^2] - \\mathbb E[T_{\\sigma}]^2 = \\frac{1}{n-1}\\]For the sake of contradiction, assume that for each $\\sigma$, we have that $\\theta - \\frac{1}{\\sqrt{n-1}}\\leq T_\\sigma \\leq \\theta +\\frac{1}{\\sqrt{n-1}}$ for some real number $\\theta$, but at most one of the inequalities are an equality.\n\n$\\textbf{Claim 3:}$\nLet $a_i$ take $n$ values, all in the range $[\\theta-c,\\theta+c]$. Additionally, $\\mathbb E(a_i)=0$. Then, it's true that\n\\[Var(a_i) \\leq c^2-\\theta^2\\]$\\textbf{Proof 3:}$\nLet $p_i$ be the positive values taken, and $n_i$ be the magnitudes of the negative values taken. Assume there are $k$ positives and $l$ negatives. Then\n\\[\\sum_{i=1}^k p_i^2 \\leq (\\theta+c) \\sum_{i=1}^k p_i = (\\theta+c)\\sum_{j=1}^l n_j \\leq (\\theta+c)\\cdot l \\cdot (c-\\theta)=(c^2-\\theta^2)\\cdot l\\]Similarly, $\\sum_{j=1}^l n_j^2 \\leq (c^2-\\theta^2)\\cdot k$. Thus,\n\\[Var(a_i) = \\mathbb E(x^2)-\\mathbb E(x)^2 \\leq \\frac{1}{n}((c^2-\\theta^2)\\cdot k+(c^2-\\theta^2)\\cdot l)-0^2 = c^2-\\theta^2\\]$\\square$.\n\nApplying the previous lemma to $c=\\frac{1}{\\sqrt{n-1}}$, we have that the variance of $T_\\sigma$ is at most $\\frac{1}{n-1}$. Since we're at equality, the equality conditions must be true, so the $T_{\\sigma}$ values must be on the edges equal to $\\theta-c$ or $\\theta+c$, thus the difference between the min and max is $\\geq 2c$, which finishes because by rearrangement\n\\[\\sum_{i=1}^n (x_iy_i-x_iy_{n+1-i}) =\\text{  max ($T_{\\sigma}$) - min($T_{\\sigma}$)} \\geq \\frac{2}{\\sqrt{n-1}}\\]$\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "EthanWYX2009",
+                "id": 971975
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Jul 14, 2023, 3:00 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 14,
+                "hour": 15,
+                "minute": 0,
+                "formatted": "14.07.2023 15:00"
+            },
+            "text": "Let $\\sigma (1),\\sigma(2),\\cdots ,\\sigma(n)$ be an arrangement of $1,2,\\cdots ,n.$ Define $\\mathcal{X}=\\sum\\limits_{i=1}^nx_iy_{\\sigma(i)}.$\nThen it is well known that $\\sum_{i = 1}^n x_iy_i - \\sum\\limits_{i=1}^nx_iy_{n + 1 - i}=\\max\\mathcal{X}-\\min\\mathcal{X}.$\nUsing a famous Lemma we have $\\max\\mathcal{X}-\\min\\mathcal{X}\\geqslant 2\\sqrt{\\operatorname{Var}(\\mathcal{X})}=2\\sqrt{\\mathbb E(\\mathcal X^2)-\\left(\\mathbb E(\\mathcal X)\\right)^2}.$\nNow we only need to calculate $\\mathbb E(\\mathcal X^2)$ and $\\left(\\mathbb E(\\mathcal X)\\right)^2.$\n$\\mathbb E(\\mathcal X)=\\mathbb E\\left(\\sum\\limits_{i=1}^nx_iy_{\\sigma(i)}\\right)=\\sum\\limits_{i=1}^nx_i\\mathbb E(y_{\\sigma(i)})=0.$\n$\\begin{aligned}\\mathbb E(\\mathcal X^2)&=\\mathbb E\\left(\\left(\\sum\\limits_{i=1}^nx_iy_{\\sigma(i)}\\right)^2\\right)=\\mathbb E\\left(\\sum\\limits_{i=1}^n\\sum\\limits_{j=1}^nx_ix_jy_{\\sigma(i)}y_{\\sigma(j)}\\right)\\\\&=\\mathbb E\\left(\\sum\\limits_{i=1}^nx_i^2y_{\\sigma(i)}^2\\right)+\\mathbb E\\left(\\sum\\limits_{1\\leq i\\neq j\\leq n}x_ix_jy_{\\sigma(i)}y_{\\sigma(j)}\\right)\\\\&=\\sum\\limits_{i=1}^nx_i^2\\mathbb E(y_{\\sigma(i)}^2)+\\frac{1}{n(n-1)}=\\frac 1{n-1}.\\end{aligned}$\nTherefore $\\max\\mathcal{X}-\\min\\mathcal{X}\\geqslant\\frac{2}{\\sqrt{n-1}}.\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "Hertz",
+                "id": 1051569
+            },
+            "post_number": 25,
+            "attachments": [],
+            "date": {
+                "str": "Sep 5, 2023, 7:43 PM",
+                "year": 2023,
+                "month": 9,
+                "day": 5,
+                "hour": 19,
+                "minute": 43,
+                "formatted": "05.09.2023 19:43"
+            },
+            "text": "Inequality can be rewritten as \\[ \\sum_{i = 1}^n x_i y_i - \\sum_{i=1}^n x_i y_{n+1-i} \\ge \\frac{2}{\\sqrt{n-1}} \\]\nWe know with Cauchy-Schwarz Inequality that \\[ 1 = \\left(\\sum_{i=1}^n x_i^2 \\right) \\cdot \\left(\\sum_{i=1}^n y_i^2 \\right) \\ge \\left(\\sum_{i=1}^n x_i y_i \\right)^2 \\Longrightarrow 1 \\ge \\sum_{i=1}^n x_i y_i \\ge -1\\]\nAnalogously \\[ 1 = \\left(\\sum_{i=1}^n x_i^2 \\right) \\cdot \\left (\\sum_{i=1}^n y_{n+1-i}^2 \\right) \\ge \\left(\\sum_{i=1}^n x_i y_{n+1-i} \\right)^2 \\Longrightarrow 1 \\ge \\sum_{i=1}^n x_i y_{n+1-i} \\ge -1 \\]\nSo \\[ \\sum_{i = 1}^n x_i y_i - \\sum_{i=1}^n x_i y_{n+1-i} \\ge 1 - (-1) = 2 \\]\nAll that's left is to prove \\[ 2 \\ge \\frac{2}{\\sqrt{n-1}} \\]\nwhich is simple induction:\n$\\newline$\n\nBase case: $n=2 \\Longrightarrow 2 \\ge \\frac{2}{\\sqrt{2-1}} = 2$\n\nNow let the inequality be true for n. \\[ 2 \\ge \\frac{2}{\\sqrt{n-1}} > \\frac{2}{\\sqrt{n}} \\]"
+        },
+        {
+            "author": {
+                "name": "brainfertilzer",
+                "id": 812345
+            },
+            "post_number": 26,
+            "attachments": [],
+            "date": {
+                "str": "Oct 17, 2023, 1:36 AM",
+                "year": 2023,
+                "month": 10,
+                "day": 17,
+                "hour": 1,
+                "minute": 36,
+                "formatted": "17.10.2023 01:36"
+            },
+            "text": "solution[hide]Let $X$ be a variable chosen uniformly and randomly from the (not necessarily distinct) values$$\\sum_{i}x_iy_{p(i)}\\qquad p\\in S_n.$$First, note that\n\\[ \\mathbb{E}[X] = \\frac{1}{n!}\\sum_{p\\in S_n}\\sum_i x_iy_{p(i)} = \\frac{1}{n!}\\sum_i x_i\\left(\\sum_{p\\in S_n}y_{p(i)}\\right) =0.\\]Similarly,\n\\begin{align*}\n\\mathbb{E}[X^2] &= \\frac{1}{n!}\\sum_{p\\in S_n}\\left(2\\sum_{i< j}x_ix_jy_{p(i)}y_{p(j)} + \\sum_i x_i^2y_{p(i)}^2\\right)\\\\\n&= \\frac{1}{n!}\\left(2\\sum_{i < j}x_ix_j\\sum_{p\\in S_n}y_{p(i)}y_{p(j)} + \\sum_i x_i^2\\sum_{p\\in S_n}y_{p(i)}^2\\right)\\\\\n&= \\frac{1}{n!}\\left(2\\sum_{i < j}x_ix_j(n-2)!(-1) + \\sum_i x_i^2(n-1)!\\right)\\\\\n&= \\frac{1}{n!}\\left((n-2)! + (n-1)!\\right) = \\frac{1}{n-1}.\n\\end{align*}The rest of the solution relies on the following claim:\n\nClaim: For a random variable $Y$ with $0<\\min(Y), \\max(Y) < \\infty$ and $\\mathbb{E}[Y] = 0$, we have $\\text{range}(Y)\\ge 2\\sigma_Y$\n\nproof: Let $(a, b) = (\\max(Y), \\min(Y))$. Since $(\\tfrac{a-b}{2})^2\\ge (Y - \\tfrac{a+b}{2})^2$ for all $Y\\in [a,b]$, we have\n\\[\\left(\\frac{a-b}{2}\\right)^2\\ge \\mathbb{E}\\left[\\left(Y - \\frac{a+b}{2}\\right)^2\\right]\\ge \\mathbb{E}[Y^2] - (a+b)\\mathbb{E}[Y] + \\left(\\frac{a+b}{2}\\right)^2\\ge \\mathbb{E}[Y^2].\\]Multiplying through by $4$ and taking the square root of both sides proves the claim $\\square$\n\nReturning to the original problem we have $\\text{range}(X)\\ge 2\\sigma_X = 2\\sqrt{\\mathbb{E}[X^2]}= \\tfrac{2}{\\sqrt{n-1}}$. However,\n\\[ \\text{range}(X) = \\max(X) - \\min(X) = \\sum_i x_iy_i - \\sum_i x_iy_{n+1-i} = \\sum_i(x_iy_i - x_iy_{n+1-i})\\]by the rearrangement inequality, so we are done.[/hide]\nthought process[hide]1. Rearrangement inequality exists. This motivates reformulating the problem in terms of the range of a random variable.\n\n2. we want a lower bound on the range; there aren't many ways to do this. the simplest way to rewrite range is by the common knowledge that $\\text{range}(X)\\approx 4\\sigma_X$ for many distributions. This isn't an actual lower bound, but it motivates looking for a lower bound like $\\text{range}(X)\\ge c\\sigma_X$ for some $c\\in\\mathbb{R}^+$.\n\n3. With the previous in mind, we compute $\\sigma_X = \\tfrac{1}{\\sqrt{n-1}}$ for the particular $X$ in the problem. Thus, we just need to show $\\text{range}(X)\\ge 2\\sigma_X$. The rest of the problem is just proving this.[/hide]"
+        },
+        {
+            "author": {
+                "name": "Shreyasharma",
+                "id": 785179
+            },
+            "post_number": 27,
+            "attachments": [],
+            "date": {
+                "str": "Feb 21, 2024, 6:38 AM",
+                "year": 2024,
+                "month": 2,
+                "day": 21,
+                "hour": 6,
+                "minute": 38,
+                "formatted": "21.02.2024 06:38"
+            },
+            "text": "Consider a permutation of the $y_i$ given by $\\pi = (z_1, z_2, z_3, \\dots, z_n)$. Then over all such permutations $\\pi$ consider the sum,\n\\begin{align*}\nS_\\pi = \\sum_{i=1}^{n} x_iz_i\n\\end{align*}and add it as a new element to the set $T$. Note that $|T| = n!$ for concreteness, each element corresponding to a permutation.\n\nThen define a random variable $X$ over the set $T$.  Note that,\n\\begin{align*}\n\\mathbb{E}[x] &= \\frac{1}{n} \\sum_{t \\in T} t \\\\\n&= \\frac{1}{n}\\left( \\sum_{i = 1}^n x_i \\right) \\cdot \\left(\\sum_{i = 1}^n y_i \\right)\\\\\n&= 0\n\\end{align*}Also we may note that,\n\\begin{align*}\n\\mathbb{E}[x^2] &= \\frac{1}{n!} \\left(\\sum_{t \\in T} t^2 \\right)\\\\\n&= \\frac{(n-1)!}{n!} \\left(\\sum_{i = 1}^n x_i^2 \\right)\\left(\\sum_{i = 1}^n y_i^2 \\right) + \\frac{4(n-2)!}{n!} \\left(\\sum_{1 \\leq a, b, c, d \\leq n} x_ax_by_cy_d \\right)\\\\\n&= \\frac{1}{n} + \\frac{1}{n(n-1)} \\left( \\sum_{1 \\leq i < j \\leq n} 2x_ix_j \\right)\\left( \\sum_{1 \\leq i < j \\leq n} 2y_iy_j \\right)\\\\\n&= \\frac{1}{n} + \\frac{1}{n(n-1)} \\left( -1 \\right) \\left( -1 \\right)\\\\\n&= \\frac{1}{n} + \\frac{1}{n(n-1)}\\\\\n&= \\frac{1}{n-1}\n\\end{align*}Now note that\n\\begin{align*}\n\\text{Var}(X) &= \\mathbb{E}(x^2) - \\mathbb{E}(x)^2\\\\\n&= \\frac{1}{n-1}\n\\end{align*}and hence we have,\n\\begin{align*}\n\\text{Dev}(x) = \\frac{1}{\\sqrt{n-1}}\n\\end{align*}Thus it remains to show that,\n\\begin{align*}\n\\max(T) - \\min(T) &\\geq 2\\text{Dev}(x)\\\\\n\\iff \\left( \\frac{\\max(T) - \\min(T)}{2} \\right)^2 &\\geq \\text{Var}(x)\\\\\n\\end{align*}However this follows from the fact that,\n\\begin{align*}\n\\left( \\frac{\\max(T) - \\min(T)}{2} \\right)^2 &\\geq \\mathbb{E}\\left[\\left(X - \\frac{\\max(T) + \\min(T)}{2} \\right)^2 \\right]\\\\\n& = \\mathbb{E}[x^2] - \\mathbb{E}[x](\\max(T) - \\min(T)) + \\left( \\frac{\\max(T) + \\min(T)}{2} \\right)^2\\\\\n&= \\mathbb{E}[x^2]  + \\left( \\frac{\\max(T) + \\min(T)}{2} \\right)^2\\\\\n&\\geq \\mathbb{E}[x^2] \\\\\n&= \\mathbb{E}[x^2] - \\mathbb{E}[x]^2\\\\\n&= \\text{Var}(x)\n\\end{align*}Thus our claim follows and we find that,\n\\begin{align*}\n\\max(T) - \\min(T) &\\geq 2\\text{Dev}(x)\\\\\n&= \\frac{2}{\\sqrt{n-1}}\n\\end{align*}Noting that by rearrangement $\\max(T) = \\sum_{i = 1}^n x_iy_i$ and $\\min(T) = \\sum_{i = 1}^n x_iy_{n + 1 - i}$ the problem follows.\n\nRemarks: Solution motivated extremely by 19sla2."
+        },
+        {
+            "author": {
+                "name": "Mr.Sharkman",
+                "id": 551016
+            },
+            "post_number": 28,
+            "attachments": [],
+            "date": {
+                "str": "Jun 25, 2024, 8:58 PM",
+                "year": 2024,
+                "month": 6,
+                "day": 25,
+                "hour": 20,
+                "minute": 58,
+                "formatted": "25.06.2024 20:58"
+            },
+            "text": "We give a combinatorial flavored proof of this.\nSolution[hide]We will use a lemma in this problem.\nUseful LemmaFor any random variables $X,Y$,\n$$\\mathbb{E}[X^{2}]-\\mathbb{E}[X]^{2} = \\frac{1}{4} \\mathbb{E}[(X-Y)^{2}].$$\nProof of LemmaWe get\n$$\\mathbb{E}[(X-Y)^{2}] = \\mathbb{E}[2X^{2}-2XY] = \\frac{1}{n^{2}} \\left(2n \\sum_{X} X^{2}\\right) - 2\\mathbb{E}(X)^{2} = 2n \\mathbb{E} [X^{2}] - 2\\mathbb{E}(X)^{2} = 4(\\mathbb{E}[X^{2}]-\\mathbb{E}[X]^{2}), $$as desired.\nSo, now going back to our problem, take $\\sigma$ to be an arbitrary permutation of $\\{1, 2, \\dots, n\\}.$ Take the random variables\n$$\\sum_{i=1}^{n} x_{i}y_{\\sigma(i)}.$$Then,\n$$\\mathbb{E}\\left[\\sum_{i=1}^{n} x_{i}y_{\\sigma(i)}\\right] = \\sum_{i=1}^{n} x_{i}\\mathbb{E}[y_{\\sigma(i)}] = \\sum_{i=1}^{n} 0 = 0,$$by linearity of expectation.\nAlso,\n$$\\mathbb{E}\\left[\\left(\\sum_{i=1}^{n} x_{i}y_{\\sigma(i)}\\right)^{2}\\right] = \\sum_{i=1}^{n}\\sum_{j=1}^{n}\\mathbb{E}[x_{i}x_{j}y_{\\sigma(i)}y_{\\sigma(j)}] $$$$= \\frac{1}{n}\\left(\\sum_{i=1} x_{i}^{2}\\right)\\left(\\sum_{i=1} y_{\\sigma(i)}\\right)+\\frac{1}{n(n-1)} \\left(\\left(\\sum_{i=1}^{n} x_{i}\\right)^{2}-\\left(\\sum_{i=1}^{n} x_{i}^{2}\\right) \\right)\\left(\\left(\\sum_{i=1}^{n} y_{\\sigma(i)}\\right)^{2}-\\left(\\sum_{i=1}^{n} y_{\\sigma(i)}^{2}\\right)\\right) $$$$= \\frac{1}{n(n-1)}+\\frac{1}{n} = \\frac{1}{n-1}.$$Thus,\n$$\\mathbb{E}\\left(\\sum_{i=1}^{n}x_{i}y_{\\sigma_{1}(i)}-\\sum_{i=1}^{n}x_{i}y_{\\sigma_{2}(i)}\\right) = \\frac{2}{\\sqrt{n-1}}.$$Now, we use the following lemma:\nLemma (Expected Value Version of Pigeonhole)Take some random variable $X,$ and let $M$ denote the largest value that $X$ attains. Then,\n$$M \\ge \\mathbb{E}(X).$$\nProof of LemmaAssume for the sake of contradiction that this does not hold, and that\n$$M < \\mathbb{E}(X).$$Since $M$ is the maximum value that $X$ attains, we have that\n$$X < mathbb{E}(X)$$for any $X.$ But, summing over all $X,$ this is clearly a contradiction.\nBy the Rearrangement Inequality, in our case,\n$$M = \\sum_{i=1}^{n} x_{i}y_{i} - \\sum_{i=1}^{n} x_{i}y_{n+1-i}$$is the maximum of these random variables. So, its square must be at least\n\n$$ \\mathbb{E}[(X-Y)^{2}] = 4(\\mathbb{E}[X^{2}]-\\mathbb{E}[X]^{2}) = \\frac{4}{n-1},$$and thus we have completed the proof.[/hide]"
+        },
+        {
+            "author": {
+                "name": "dolphinday",
+                "id": 386242
+            },
+            "post_number": 29,
+            "attachments": [],
+            "date": {
+                "str": "Jul 15, 2024, 9:05 AM",
+                "year": 2024,
+                "month": 7,
+                "day": 15,
+                "hour": 9,
+                "minute": 5,
+                "formatted": "15.07.2024 09:05"
+            },
+            "text": "Let $\\pi$ be some uniformly random permutation of $y_i$.\nThen we note that $\\mathbb{E} \\sum_{i < j} x_ix_j = \\frac{1}{2}(( \\sum_i x_i )^2 - \\sum_i x_i^2) = -\\frac{1}{2}$.\nLet $\\mathcal{P}_i = (x_iy_{\\pi(i)}$. First note that $\\mathbb{E}(\\sum_i \\mathcal{P}_i) = (\\sum_i x_i)(\\sum_i y_i) \\cdot \\frac{1}{2} = 0$. Then $\\mathbb{E}((\\sum_i \\mathcal{P}_i)^2) = \\mathbb{E}(\\sum_i x_i^2y_{\\pi(i)}^2) + 2\\mathbb{E}(\\sum_{i < j} x_ix_jy_{\\pi(i)}y_{\\pi(i)})$.\nThen $2\\mathbb{E}(\\sum_i x_i^2y_{\\pi(i)}^2) = (\\sum_i x_i^2)(\\sum_i y_{\\pi(i)}^2) = \\frac{1}{n}$, and $\\mathbb{E}(\\sum_{i < j} x_ix_jy_{\\pi(i)}y_{\\pi(j)}) = \\mathbb{E}((\\sum_{i < j} x_ix_j)(\\sum y_{\\pi(i)}y_{\\pi(j)}))$, which is equal to $(-\\frac{1}{2})^2 \\cdot \\frac{1}{\\binom{n}{2}} = \\frac{1}{2(n)(n-1)}$. Summing up, we get $\\mathbb{E}((\\sum_i \\mathcal{P}_i)^2) = \\frac{1}{n} + \\frac{2}{2n(n-1)} = \\frac{1}{n-1}$.\nBy Rearrangment Inequality we have $\\textbf{min}(P_{\\pi(i)}) = \\sum_i x_iy_i$ and $\\textbf{max}(P_{\\pi(i)}) = \\sum_i x_iy_{n+1-i} \\implies \\mathbf{Dev}(P_{\\pi(i)}) = \\frac{1}{\\sqrt{n-1}}$. So it suffices to show that for any random variable $X$ bounded in some finite interval $[a, b]$ with $a > b$, then $2\\mathbf{Dev}(X) \\leq a - b$. However $\\mathbf{Dev}(X)$ is clearly $\\leq a - \\mathbb{E}(X)$ and $\\leq \\mathbb{E}(X) - b$ so summing the two gives the desired result, so we are done."
+        }
+    ]
+}

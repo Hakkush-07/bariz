@@ -1,0 +1,82 @@
+{
+    "source": "Iranian Combinatorics Olympiad 2020 P7",
+    "tags": [
+        "combinatorics",
+        "coins"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "matinyousefi",
+                "id": 363884
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Apr 26, 2020, 10:21 PM",
+                "year": 2020,
+                "month": 4,
+                "day": 26,
+                "hour": 22,
+                "minute": 21,
+                "formatted": "26.04.2020 22:21"
+            },
+            "text": "Seyed has 998 white coins, a red coin, and an unusual coin with one red side and one white side. He can not see the color of the coins instead he has a scanner which checks if all of the coin sides touching the scanner glass are white. Is there any algorithm to find the red coin by using the scanner at most 17 times?\n\nProposed by Seyed Reza Hosseini"
+        },
+        {
+            "author": {
+                "name": "AforApple",
+                "id": 404967
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Apr 27, 2020, 9:11 PM",
+                "year": 2020,
+                "month": 4,
+                "day": 27,
+                "hour": 21,
+                "minute": 11,
+                "formatted": "27.04.2020 21:11"
+            },
+            "text": "We claim that the answer is YES. First, define $f(n)$ be the least number of scans Seyed needs to determine the red coin out of one red coin, one red-white coin and $n-2$ white coins. We will let $f(1)=0$ because we assume that the pile always has at least one red coin.\n\nThe main claim, then, is this: If $m$ and $n$ are positive integers, then $$f(m+2n)\\leq{\\max\\big(f(n)+3, f(m)+2, \\lceil\\log_2{n}\\rceil + 3}\\big)$$\nTo see why, first divide the pile of $k$ in one pile of $m$ and two piles of $n$. Then scan the pile of $m$ coins. If the scanner says \"yes\", then pick a pile of $n$ coins that scan that pile, then flip all the coins in that pile over and scan it again. If the scanner says \"no\" both times, then the red coin must be in that pile, but if it says \"yes\" at least once, then the red coin must be in the other pile of $n$ coins. Either way, we've reduced our search down to $n$ coins and it took three scans, leading to a total of $f(n)+3$ in this case.\n\nIf the scanner says \"no\" to the pile of $m$ coins, then flip all the coins in that over and scan it again. If it still says \"no\", then the red coin must be in that pile, so we've reduced our search to $m$ coins and it took two scans, leading to a total of $f(m)+2$ in this case.\n\nIf the scanner says \"no\" to the pile of $m$ coins, but it says \"yes\" when we flip all the coins over, this means that the red-white is in that pile but NOT the red coin. So we can discard that pile and we are left with $2n$ coins. However, since there is no red-white coin, then Seyed can then eliminate half of coins (rounded down if it's odd) with each scan by splitting the remaining possible candidates into two piles of roughly the same size and scanning one of them; if the scanner says \"yes\", then it must be in the other pile and if it says \"no\", then it must be in that pile. One can prove with an easy induction that it is $\\lceil\\log_2{2n}\\rceil$, and it took two moves to get here, leading to a total of $\\lceil\\log_2{2n}\\rceil+2$, or $\\lceil\\log_2{n}\\rceil+3$ in this case.\n\nThe worst-case scenario is just the highest of these quantities, which then proves the claim.\n\nNow the rest of the proof is very technical and kind of boring, so I've decided to hide it here.[hide]We can easily find that $f(2)=2$ (Scan both sides of one coin. If it says \"no\" both times, then it's that coin. If not, then it's the other coin)\n\n$f(3) = f(1 + 2 \\times 1) \\leq {\\max\\big(f(1)+3, f(1)+2, \\lceil\\log_2{1}\\rceil + 3}\\big) = 3$\n\n$f(4) = f(2 + 2 \\times 1) \\leq {\\max\\big(f(1)+3, f(2)+2, \\lceil\\log_2{1}\\rceil + 3}\\big) = 4$\n\n$f(7) = f(3 + 2 \\times 2) \\leq {\\max\\big(f(2)+3, f(3)+2, \\lceil\\log_2{2}\\rceil + 3}\\big) = 5$\n\n$f(10) = f(4 + 2 \\times 3) \\leq {\\max\\big(f(3)+3, f(4)+2, \\lceil\\log_2{3}\\rceil + 3}\\big) = 6$\n\n$f(15) = f(7 + 2 \\times 4) \\leq {\\max\\big(f(4)+3, f(7)+2, \\lceil\\log_2{4}\\rceil + 3}\\big) = 7$\n\n$f(24) = f(10 + 2 \\times 7) \\leq {\\max\\big(f(7)+3, f(10)+2, \\lceil\\log_2{7}\\rceil + 3}\\big) = 8$\n\n$f(35) = f(15 + 2 \\times 10) \\leq {\\max\\big(f(10)+3, f(15)+2, \\lceil\\log_2{10}\\rceil + 3}\\big) = 9$\n\n$f(54) = f(24 + 2 \\times 15) \\leq {\\max\\big(f(15)+3, f(24)+2, \\lceil\\log_2{15}\\rceil + 3}\\big) = 10$\n\n$f(83) = f(35 + 2 \\times 24) \\leq {\\max\\big(f(24)+3, f(35)+2, \\lceil\\log_2{24}\\rceil + 3}\\big) = 11$\n\n$f(124) = f(54 + 2 \\times 35) \\leq {\\max\\big(f(35)+3, f(54)+2, \\lceil\\log_2{35}\\rceil + 3}\\big) = 12$\n\n$f(191) = f(83 + 2 \\times 54) \\leq {\\max\\big(f(54)+3, f(83)+2, \\lceil\\log_2{54}\\rceil + 3}\\big) = 13$\n\n$f(290) = f(124 + 2 \\times 83) \\leq {\\max\\big(f(83)+3, f(124)+2, \\lceil\\log_2{83}\\rceil + 3}\\big) = 14$\n\n$f(439) = f(191 + 2 \\times 124) \\leq {\\max\\big(f(124)+3, f(191)+2, \\lceil\\log_2{124}\\rceil + 3}\\big) = 15$\n\n$f(1019) = f(439 + 2 \\times 290) \\leq {\\max\\big(f(290)+3, f(439)+2, \\lceil\\log_2{290}\\rceil + 3}\\big) = 17$\n\nIt is very obvious that $f$ is non-decreasing, so we have $f(1000) \\leq f(1019) \\leq 17$, which is exactly what we wanted to prove $\\:\\blacksquare$[/hide] It's a good exercise if you want to figure it out yourself.\n\nHere's what I'm wondering though: can he do it in 16 moves? And what is the explicit formula for $f$?"
+        },
+        {
+            "author": {
+                "name": "darrande",
+                "id": 108765
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Apr 28, 2020, 9:49 AM",
+                "year": 2020,
+                "month": 4,
+                "day": 28,
+                "hour": 9,
+                "minute": 49,
+                "formatted": "28.04.2020 09:49"
+            },
+            "text": "\n\nAforApple wrote:\n\nHere's what I'm wondering though: can he do it in 16 moves? And what is the explicit formula for $f$?\n\nYes, It can be done in 16 steps.\nIt can be proved that you can find the red coin among $F_n$ coins in $n$ steps.\n$F_1=1,\n F_2=2, \\text{ and }\n F_n=F_{n-1}+F_{n-2}$"
+        },
+        {
+            "author": {
+                "name": "IranCombinatorics",
+                "id": 557732
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "May 3, 2020, 10:35 PM",
+                "year": 2020,
+                "month": 5,
+                "day": 3,
+                "hour": 22,
+                "minute": 35,
+                "formatted": "03.05.2020 22:35"
+            },
+            "text": "Lemma 1:  Consider the Fibonacci sequence. For each integer $n\\geq 2$:\n\\begin{align*}\n F_n \\leq 2^{n-2}\n \\end{align*}\nProof: We proceed it by induction. For the case $n=2$, $F_2 =1 \\leq 2^{2-2}=0$. And the induction step is true from:\n\n\\begin{align*}\nF_{n+1}=F_n +F_{n-1} \\leq 2F_n \\leq 2.2^{n-2}=2^{n-1}\n \\end{align*}Hence the lemma is true for all integers greater than 1.$\\blacksquare$\n\nLemma 2: We can find the red coin from $n$ coins consisting of a red and $n-1$ white coins in at most $\\lceil log_2 n\\rceil$ steps.\n\nProof: We proceed by induction. The case $n=1$ is trivial. Assume that the induction hypothesis is fulfilled for $i=1,2,\\dots n-1$. We prove that it is true for $n$ as well. We take $\\lfloor \\frac{n}{2} \\rfloor$ of the coins and put them in the scanner. From the answer we find out that the red coin is among these coins or in the other coins. By using the induction hypothesis we can find the red coin in at most $\\lceil log_2(\\lfloor \\frac{n}{2}\\rfloor)\\rceil+ 1 \\leq \\lceil log_2 n \\rceil $ steps.$\\blacksquare$\n\nBack to the main problem, we want to prove that we can find the red coin among any group of $k<F_n$ coins including an unusual coin by using the scanner at most $n$ times. Again we use induction. For $n=1$ and $n=2$ we can find the red coin by using  the scanner at most 1  and 2 times, respectively. Assume that for each $i$ between 3 and $n-1$ we can find the red coin among $F_i$ coins including an unusual coin by using the scanner at most $i$ times. Now we take $F_n$ coins and partition the in two groups $A$ and $B$ with $F_{n-1}$ and $F_{n-2}$ coins, respectively. The we scan group $B$. We have the following two cases:\n\n1- There is no red side. It means that the red coin is in group $A$. Thus from the induction hypothesis, we can find it in at most $n-1$ steps.\n2- There is a red side. In this case, we reverse the coins in the scanner and scan them again. We have the following cases:\nA)There is a red side. It means that the red coin is in this group. By induction hypothesis we can find the red coin in at most $n-2$ steps.\nB)There is no red side. it means that group $A$ has $F_{n-1}-1$ white coins and one red coin. By using the first lemma we have $F_{n-2}\\leq2^{n-2}$. Thus we can find the red coin by using lemma 2 with at most $n-2$ steps."
+        }
+    ]
+}

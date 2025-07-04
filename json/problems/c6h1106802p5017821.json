@@ -1,0 +1,642 @@
+{
+    "source": "TSTST 2015 Problem 5",
+    "tags": [
+        "number theory",
+        "relatively prime",
+        "function",
+        "Analytic Number Theory"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "raxu",
+                "id": 194761
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jun 26, 2015, 4:45 AM",
+                "year": 2015,
+                "month": 6,
+                "day": 26,
+                "hour": 4,
+                "minute": 45,
+                "formatted": "26.06.2015 04:45"
+            },
+            "text": "Let $\\varphi(n)$ denote the number of positive integers less than $n$ that are relatively prime to $n$. Prove that there exists a positive integer $m$ for which the equation $\\varphi(n)=m$ has at least $2015$ solutions in $n$.\n\nProposed by Iurie Boreico"
+        },
+        {
+            "author": {
+                "name": "FlakeLCR",
+                "id": 164606
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jun 26, 2015, 5:29 AM",
+                "year": 2015,
+                "month": 6,
+                "day": 26,
+                "hour": 5,
+                "minute": 29,
+                "formatted": "26.06.2015 05:29"
+            },
+            "text": "By the Prime Number Theorem, which states $\\pi(x)\\approx\\frac{x}{\\ln x}$, we can take the approximation $\\pi(2x)-\\pi(x)\\approx \\frac{2x}{\\ln 2x}-\\frac{x}{\\ln x}=\\frac{2x-x\\left(1+\\frac{\\ln2}{\\ln x}\\right)}{\\ln 2x}$, which can be made as close to $\\frac{x}{\\ln 2x}$ as we like, which can be made far greater than 2015 (If you want to be rigorous, you can use several well known bounds on $\\pi(x)$.) Pick an arbitrary large composite $x$ (to avoid boundary cases) that satisfies $\\pi(2x)-\\pi(x)>2015$.\n\nIt is clear that for any $n<2x$, $n$ has at most $1+\\log_2 x$ prime factors (the maximal case is when $n$ is a power of 2, of course). Let $q=\\lceil 1+\\log_2 x\\rceil$.\n\nNow, let $S$ be the set of primes less than $x$. Consider the numbers $m=\\prod_{p\\in S} p^q(p-1)$, and $k=\\prod_{p\\in S} p^{q+1}$. It is clear $\\varphi(k)=m$, and $n<x\\implies n|k$. Now, for any prime $p\\in (x,2x)$, consider the number $\\frac{pk}{p-1}$. It is obvious that $p-1|k$, as otherwise there must exist a prime divisor of $p-1$ above $x$, but $p-1<2x$, and $2|p-1$, so this is absurd. Therefore $\\frac{pk}{p-1}$ is an integer, and it is easy to verify that $\\varphi\\left(\\frac{pk}{p-1}\\right)=(p-1)\\prod_{r\\in S} r^{q-\\nu_r(p-1)}(r-1)=(p-1)\\frac{m}{p-1}=m$.\n\nThis works for any $p\\in(x,2x)$, which there are over 2015 of, thus we have found over 2015 solutions."
+        },
+        {
+            "author": {
+                "name": "tastymath75025",
+                "id": 150426
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jun 26, 2015, 6:54 AM",
+                "year": 2015,
+                "month": 6,
+                "day": 26,
+                "hour": 6,
+                "minute": 54,
+                "formatted": "26.06.2015 06:54"
+            },
+            "text": "hmm here's the solution I foudn during the test\n\nLemma: For a prime $p$, we have $\\phi (p(p-1)) = \\phi ((p-1)^2)$\n\nProof: Since phi is multiplicative, this is trivial.\n\nLemma 2: Let $S = [a_1,a_2,..a_n]$ be a set and let $S' = [b_1,b_2,..b_m]$ be a set. Suppose $\\phi (a_1) = \\phi (a_2) = .. = \\phi (a_n) $ and $\\phi (b_1) = \\phi (b_2) = ... = \\phi (b_m)$. Furthermore, suppose that for any $i, j$, if $d | \\gcd (a_i, b_j)$, then $d$ divides all the $a$s and all the $b$s. Then $\\phi (a_ib_j)$ is fixed for all $i,j$. This basically says we take the \"product\" of two sets, the phi's are still equal.\n\nProof: Let $P$ be the set of all distinct prime divisors of $\\gcd(a_i, b_j)$ and use the fact that $\\phi$ is multiplicative over and over again. Basically we want to show $\\phi (a_xb_y) = \\phi(a_wb_z)$ but then write $\\phi(a_x b_y) = \\phi ( \\prod_{p \\in P} p^{v_p (a_xb_y)} ) \\phi(quotient)$ and then use algebra.\n\nNow, we induct. Let $p_1 = 7$ and for any $i$, take $A_i = [(p_i -1)^2, p_i (p_i -1)]$, and define $A_1 = S_1$. Define $S_i$ to consist of the productts of all numbers in $S_{i-1}$ with all numbers in $A_i$. Define the $p_i$'s so that $\\gcd ( p_i-1 , (p_1-1)(p_2-1)..(p_{i-1}-1) ) = 1$ for all $i>1$ (this is easy with Dirichlet + CRT). Then by lemma 2, we can basically let $i>11$ to get $|S_i| > 2015$ and we have over 2015 numbers with the same phi value."
+        },
+        {
+            "author": {
+                "name": "-.-",
+                "id": 73842
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jun 26, 2015, 8:07 PM",
+                "year": 2015,
+                "month": 6,
+                "day": 26,
+                "hour": 20,
+                "minute": 7,
+                "formatted": "26.06.2015 20:07"
+            },
+            "text": "By the Generalized Prime Number theorem, the number of integers $n < x$ such that $n$ has at most $N$ distinct prime divisors is $\\frac{x(\\log\\log x)^{N - 1}}{(N-1)!\\log x}(1 + o_N(1))$, which for a fixed $N$ is $o(x)$. Pick $N = 11$; then there exists an $x$ such that less than $0.001x$ integers less than $x$ have at most 11 prime factors. At least $0.999x$ integers $n < x$ have at least 12 distinct prime factors, and in this case, $2^{11}\\vert \\phi(n)$ and $\\phi(n) < x$, so $\\phi(n)$ can take on at most $\\frac{x}{2048}$ different values. Thus some value $m$ is taken on at least $\\frac{0.999x}{x/2048} > 2015$ times."
+        },
+        {
+            "author": {
+                "name": "toto1234567890",
+                "id": 211185
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jun 27, 2015, 1:01 PM",
+                "year": 2015,
+                "month": 6,
+                "day": 27,
+                "hour": 13,
+                "minute": 1,
+                "formatted": "27.06.2015 13:01"
+            },
+            "text": "Does there exist $ m $ that there is exactly 2015 ?"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jun 27, 2015, 6:05 PM",
+                "year": 2015,
+                "month": 6,
+                "day": 27,
+                "hour": 18,
+                "minute": 5,
+                "formatted": "27.06.2015 18:05"
+            },
+            "text": "I consider the following ELEVEN PRIME NUMBERS: $S = \\left\\{ 11, 13, 17, 19, 29, 31, 37, 41, 43, 61, 71 \\right\\}$. It has the property that for any $p \\in S$, all prime factors of $p-1$ are one digit.\n\nLet $N = (210)^{\\text{billion}}$, and consider $M = \\phi\\left( N \\right)$. For any subset $T \\subset S$, we have \\[ M = \\phi\\left(  \\frac{N}{\\prod_{p\\in T} (p-1)} \\prod_{p \\in T} p \\right). \\] Since $2^{\\left\\lvert T \\right\\rvert} > 2015$ we're done. $\\blacksquare$\n\nThis solution was motivated by the DEEP FACT that\n\\[ (2^2-2)(3^2-3) = (7-1)(2-1)(3-1) \\implies \\phi(2^2\\cdot3^2) = \\phi(2\\cdot3\\cdot7). \\]"
+        },
+        {
+            "author": {
+                "name": "MathPanda1",
+                "id": 223099
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jun 28, 2015, 3:30 AM",
+                "year": 2015,
+                "month": 6,
+                "day": 28,
+                "hour": 3,
+                "minute": 30,
+                "formatted": "28.06.2015 03:30"
+            },
+            "text": "LOL this is actually a theorem: https://en.wikipedia.org/wiki/Euler's_totient_function\n\nConclusion/Trend: #5's are theorems (same with IMO #5 and USAMO #5).  "
+        },
+        {
+            "author": {
+                "name": "yugrey",
+                "id": 76247
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Jun 28, 2015, 8:42 AM",
+                "year": 2015,
+                "month": 6,
+                "day": 28,
+                "hour": 8,
+                "minute": 42,
+                "formatted": "28.06.2015 08:42"
+            },
+            "text": "Ford's theorem is in fact much stronger."
+        },
+        {
+            "author": {
+                "name": "toto1234567890",
+                "id": 211185
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Jun 28, 2015, 11:55 AM",
+                "year": 2015,
+                "month": 6,
+                "day": 28,
+                "hour": 11,
+                "minute": 55,
+                "formatted": "28.06.2015 11:55"
+            },
+            "text": "Excuse me, but can you tell me what is Ford's theorem?? "
+        },
+        {
+            "author": {
+                "name": "EulerMacaroni",
+                "id": 213625
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Jun 28, 2015, 7:25 PM",
+                "year": 2015,
+                "month": 6,
+                "day": 28,
+                "hour": 19,
+                "minute": 25,
+                "formatted": "28.06.2015 19:25"
+            },
+            "text": "\n\ntoto1234567890 wrote:\nExcuse me, but can you tell me what is Ford's theorem?? \n\n\nIt's in the linked Wikipedia article..."
+        },
+        {
+            "author": {
+                "name": "jh235",
+                "id": 219855
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Aug 23, 2015, 7:15 PM",
+                "year": 2015,
+                "month": 8,
+                "day": 23,
+                "hour": 19,
+                "minute": 15,
+                "formatted": "23.08.2015 19:15"
+            },
+            "text": "I don't know if this is of interest to anyone, but I did a little research of the topic and here is what I found. Erdos proved that if we let $N(x)$ denote the number of integers $\\le x$ that can be represented (not counting multiplicity) as the Euler Totient function of some other integer, then $$N(x)=o\\left(x(\\log x)^{\\varepsilon-1}\\right),$$ for any $\\varepsilon>0.$ Now, if we let $N'(x)$ denote the same function, but counting multiplicity then $$N'(x)=\\dfrac{\\zeta(2)\\zeta(3)}{\\zeta(6)}x+O\\left(\\dfrac{x}{(\\log x)^{\\varepsilon}}\\right),$$ for any $\\varepsilon>0.$ (Proving $N'(x)>>x$ would be more than sufficient for our needs though.) In particular, if this problem where not true, then we would get $$N'(x)<2015N(x)$$ which would lead to contradiction.\n\nI just wanted to point this out, since this is an analytic approach but an approach that I think is much easier than Ford's Theorem mentioned in this thread."
+        },
+        {
+            "author": {
+                "name": "FabrizioFelen",
+                "id": 247583
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Oct 24, 2015, 5:06 AM",
+                "year": 2015,
+                "month": 10,
+                "day": 24,
+                "hour": 5,
+                "minute": 6,
+                "formatted": "24.10.2015 05:06"
+            },
+            "text": "My solution:\nWe define the following sets:\n$C_1=\\{15,16,20,24,30\\}$ if $x\\in C_1$ $\\Longrightarrow $ $\\varphi(x)=8$\n$C_2=\\{11.37,13.31\\}$ if $x\\in C_2$ $\\Longrightarrow $ $\\varphi(x)=360$\n$C_3=\\{19.97,17.109\\}$  if $x\\in C_3$ $\\Longrightarrow $ $\\varphi(x)=18.108$\n$C_4=\\{23.127,43.67\\}$  if $x\\in C_4$ $\\Longrightarrow $ $\\varphi(x)=66.42$\n$C_5=\\{29.101,71.41\\}$  if $x\\in C_5$ $\\Longrightarrow $ $\\varphi(x)=28.100$\n$C_6=\\{7.461,61.47\\}$  if $x\\in C_6$ $\\Longrightarrow $ $\\varphi(x)=46.60$\n$C_7=\\{307.53,157.103\\}$  if $x\\in C_7$ $\\Longrightarrow $ $\\varphi(x)=102.156$\n$C_8=\\{139.661,277.331\\}$  if $x\\in C_8$ $\\Longrightarrow $ $\\varphi(x)=276.330$\n$C_9=\\{199.541,397.271\\}$  if $x\\in C_9$ $\\Longrightarrow $ $\\varphi(x)=270.396$\n$C_{10}=\\{211.457,421.229\\}$  if $x\\in C_{10}$ $\\Longrightarrow $ $\\varphi(x)=210.456$\nLet $x_1,x_2,x_3,x_4,x_5,x_6,x_7,x_8,x_9,x_{10}$ intergers positive such that $x_i\\in C_i$ for all $1\\leq i\\leq 10$ the we get:\n$\\varphi(x_1.x_2.x_3.x_4.x_5.x_6.x_7.x_8.x_9.x_{10})=\\varphi(x_1).\\varphi(x_2).\\varphi(x_3).\\varphi(x_4).\\varphi(x_5).\\varphi(x_6).\\varphi(x_7).\n\\varphi(x_8).\\varphi(x_9).\\varphi(x_{10})$\n$\\varphi(x_1).\\varphi(x_2).\\varphi(x_3).\\varphi(x_4).\\varphi(x_5).\\varphi(x_6).\\varphi(x_7).\n\\varphi(x_8).\\varphi(x_9).\\varphi(x_{10})=8.360.1944.2772.2800.2760.15912.91080.106920.95760$\n$\\Longrightarrow $ $\\varphi(x_1.x_2.x_3.x_4.x_5.x_6.x_7.x_8.x_9.x_{10})$ is constant $\\Longrightarrow $ the number of ways of choosing $x_1,x_2,x_3,x_4,x_5,x_6,x_7,x_8,x_9,x_{10}$ is: $5.2.2.2.2.2.2.2.2.2=2560\\geq 2015$\n$\\Longrightarrow$ $\\varphi(x)=8.360.1944.2772.2800.2760.15912.91080.106920.95760$ has at least $2015$ solutions in $x$...  "
+        },
+        {
+            "author": {
+                "name": "Aiscrim",
+                "id": 145173
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Feb 10, 2016, 12:18 PM",
+                "year": 2016,
+                "month": 2,
+                "day": 10,
+                "hour": 12,
+                "minute": 18,
+                "formatted": "10.02.2016 12:18"
+            },
+            "text": "Over-complicated(?) solution[hide]We'll prove by induction that for any positive integer $c$ we can find a positive integer $m$ such that $\\varphi{(n)}=m$ has at least $c$ solutions in $n$ and no two solutions have the ratio $2$ . The base case is obvious (we can choose $m=4$ for $c\\in \\{1,2\\}$ as $\\varphi{(8)}=\\varphi{(10)}=4$).\n\nSuppose we have found a positive integer $m$ such that $m=\\varphi(x_1)=\\varphi (x_2)=...=\\varphi (x_c)$ with $x_1<x_2<...<x_c$ and $\\dfrac{x_i}{x_j}\\ne 2$ for any $i,j$. Let $p_1,p_2,...,p_k$ be all the odd prime divisors of the $x_1,..,x_c$. By Dirichlet's Theorem, we can find a prime $q=2+tp_1p_2...p_k$ and $q>x_c$. Note that in this case $(q,x_i)=1$ and the only possible common divisor of $q-1$ and $x_i$ is $2$.\n\nLet $q-1=q_1^{\\alpha_1}...\\ q_{\\ell}^{\\alpha_{\\ell}}$. Then $$\\varphi((q-1)q_1...\\ q_{\\ell})=q_1^{\\alpha_1}...\\ q_{\\ell}^{\\alpha_{\\ell}} (q_1-1)...(q_{\\ell}-1)=(q-1)(q_1-1)...(q_{\\ell}-1)=\\varphi(q)\\cdot \\varphi (q_1)\\cdot ... \\cdot \\varphi(q_{\\ell})=\\varphi(qq_1...\\ q_{\\ell})$$\nDenote $qq_1...\\ q_{\\ell}=a,\\ (q-1)q_1...\\ q_{\\ell}=b, \\ r=\\varphi(a)=\\varphi (b)$. I claim that the equation $\\varphi (n)=rm$ has at least $c+1$ solutions (and they respect the ratio hypothesis). Note that $rm=\\varphi(x_i)\\varphi(a)$. If $x_i$ is odd, $(x_i,a)=1$, so $rm=\\varphi(x_ia)$. If $x_i$ is even (noting that $a$ is also even), $$rm=\\varphi(x_i)\\varphi(a)=\\varphi \\left ( 2^{v_2(x_i)}\\dfrac{x_i}{2^{v_2(x_i)}}\\right ) \\varphi \\left(  2^{v_2(a)}\\dfrac{a}{2^{v_2(a)}} \\right )=2^{v_2(x_i)+v_2(a)-2} \\varphi \\left ( \\dfrac{x_i}{2^{v_2(x_i)}}\\right ) \\varphi \\left(  \\dfrac{a}{2^{v_2(a)}} \\right )$$$$rm=\\varphi \\left ( 2^{v_2(x_i)+v_2(a)-1} \\right ) \\varphi \\left ( \\dfrac{x_i}{2^{v_2(x_i)}}\\right ) \\varphi \\left(  \\dfrac{a}{2^{v_2(a)}} \\right )=\\varphi \\left ( \\dfrac{x_ia}{2} \\right )$$\nNote that $x_ia\\ne x_ja$ and $\\dfrac{x_ia}{2}\\ne \\dfrac{x_ja}{2}$ for $i\\ne j$ as the numbers are distinct and $x_ia\\ne \\dfrac{x_ja}{2}$, otherwise $\\dfrac{x_j}{x_i}=2$. Also note that $x_ia\\ne 2\\cdot \\dfrac{x_ja}{2}$  for $i\\ne j$ and  $\\dfrac{x_ia}{x_ja}\\ne 2,\\ \\dfrac{\\frac{x_ia}{2}}{\\frac{x_ja}{2}}\\ne 2$ from the hypothesis of induction. We also have that $\\dfrac{x_ia}{2}\\ne 2 x_ja$, otherwise $x_i=4x_j$ which is in contradiction with $\\varphi(x_i)=\\varphi(x_j)$. Thus far we have found (another) $c$ numbers with the same Euler totient and respecting the hypothesis of induction (for each $i$ we have $\\varphi(x_ia)=rm$ if $x_i$ is odd and $\\varphi \\left ( \\dfrac{x_ia}{2} \\right )=rm$ otherwise).\n\nThe exact same discussion goes for $b$ and we get another $c$ numbers whose Euler totient is $rm$(for each $i$ we have $\\varphi(x_ib)=rm$ if $x_i$ is odd and $\\varphi \\left ( \\dfrac{x_ib}{2} \\right )=rm$ otherwise) and respect the ratio hypothesis.\n\nAll that is left is to show that the numbers generated by $a$ get along with the numbers generated by $b$ (i.e. that they are distinct and the ratio of any two is different from $2$). Well, if they do not respect a hypothesis condition, i.e. $ax_i=bx_j,\\ \\dfrac{ax_i}{2}=\\dfrac{bx_j}{2},\\ ax_i=\\dfrac{bx_j}{2},\\ \\dfrac{ax_i}{2}=bx_j$ or $ax_i=2bx_j,\\ \\dfrac{ax_i}{2}=2\\dfrac{bx_j}{2},\\ 2ax_i=\\dfrac{bx_j}{2},\\ 2\\dfrac{ax_i}{2}=bx_j$, as $q|a$ and $(q,b)=1$, we get that $q|x_j$, which is a contradiction.\n\nWe have found $2c$ (and in particular $c+1$) with the same Euler totient and whose pairwise ratios are different from $2$, thereby completing the induction step.[/hide]\nNote and motivation[hide]First things first, please notice me if you find any mistakes    . The solution would have been way shorter if I had written only the main ideas; however, when one chooses this path of proving (i.e. induction with new conditions in the hypothesis), I find it is easy to make a silly mistake somewhere. The living proof of this is problem 1 from last year's RMM which had a two-line solution, but I missed the obvious (contest frenzy?) so I ended up giving a proof based on an induction with $7$ things in the hypothesis (which, as you can imagine, led me to writing and rewriting and adding and deleting conditions in the hypothesis due to silly mistakes) .\n\nAs far as this problem is concerned, the other solutions seem to be way better in terms of writing-up the problem, but I chose the dumb-path and followed it trustfully. I wanted to prove the claim by induction because it seemed reasonable. The base case in this problem was fortunately obvious, so it left me with the induction step. In the induction step I had $\\varphi(x_1)=\\varphi(x_2)=...=\\varphi(x_k)=m$ and wanted to find $k+1$ numbers with the same Euler totient.  Knowing that the problem was true, I thought that I could find $s,t$ very big with $\\varphi(s)=\\varphi(t)$ and $(s,x_i)=(t,x_i)=1$ for any $i$ because in this case I would look at things like $\\varphi(sx_i)$ and $\\varphi(tx_i)$ and I'd be done. I tried to construct explicitly $s$ and $t$, but failed. After a while, I noticed that $\\varphi(n)=p_1^{\\alpha_1}...p_r^{\\alpha_r}(p_1-1)...(p_r-1)=p_1^{\\alpha_1}...p_r^{\\alpha_r} \\varphi(p_1)...\\varphi(p_r)$, so $p_1^{\\alpha_1}...p_r^{\\alpha_r}$ could generate me anything. And the easiest thing you could wish for (and be in the same time $\\varphi ( \\mathrm{something} )$ ) is a $\\mathrm{prime}-1$. This motivated the $\\varphi((q-1)q_1...\\ q_{\\ell})=\\varphi(qq_1...\\ q_{\\ell})$ part from the solution. I wanted now these two numbers to be coprime with the $x_i$s, which led me to choosing $q\\equiv 2(\\mathrm{mod}\\ \\mathrm{all\\ prime\\ divisors\\ of}\\ x_1,..,x_k )$. But the problem was that some of these $x_i$s could be even. I semifixed this problem by looking mod only the odd primes dividing the $x_i$s. So for odd $x_i$s I was good to go. It was easy to see what happens with even $x_i$s (the $\\varphi \\left ( \\dfrac{x_ia}{2} \\right )=rm$ part). But now we had a new problem: what if $\\dfrac{x_ia}{2}=x_ja$, i.e. $x_i=2x_j$? This could totally be a problem as $\\varphi (2k+1)=\\varphi (2(2k+1))$, so I had to impose the ratio condition in the hypothesis.  Fortunately, everything went smoothly this time and all I had to do was to check that during the induction step everything was well defined and every condition was respected.[/hide]"
+        },
+        {
+            "author": {
+                "name": "CsOH",
+                "id": 256314
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Feb 19, 2017, 9:07 AM",
+                "year": 2017,
+                "month": 2,
+                "day": 19,
+                "hour": 9,
+                "minute": 7,
+                "formatted": "19.02.2017 09:07"
+            },
+            "text": "I think there's an easier solution for this problem. Let $m=2^{N_1}\\cdot3^{N_2}\\cdot5^{N_3}$ where $N_1,N_2,N_3$ are integers large enough. Let $S=\\{7,11,13,17,19,31,37,41,61,101,109,163,251,257,65537\\}$ be a set of primes. Noted that for every $p\\in S$ ,$p-1$ only have prime factors in $\\{2,3,5\\}$ and $\\phi(3)=2,\\phi(5)=2^2$. Therefore $m$ can be written as $\\phi (2^k\\cdot3^l\\cdot5^m\\cdot \\prod_{p_i \\in S} {p_i}^{x_i})$ , herein $x_i\\in \\{0,1\\}$ . Then there are at least $2^{|S|}>2015$ solutions in $n$ ."
+        },
+        {
+            "author": {
+                "name": "smy2012",
+                "id": 168716
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Feb 19, 2017, 11:29 AM",
+                "year": 2017,
+                "month": 2,
+                "day": 19,
+                "hour": 11,
+                "minute": 29,
+                "formatted": "19.02.2017 11:29"
+            },
+            "text": "Actually I've found a solution which is basically the same as Evan Chen's idea.\nThat is, to find a set $P$ comprising of prime numbers such that\n$\\forall p,q\\in P, q\\nmid \\varphi(p)=p-1$\nWe can then get $2^{|P|}$ solutions.\n\nWe can use Dirichlet's theorem to construct such $P$, so $|P|$ can be arbitrarily large"
+        },
+        {
+            "author": {
+                "name": "SidVicious",
+                "id": 259279
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Mar 2, 2017, 8:10 PM",
+                "year": 2017,
+                "month": 3,
+                "day": 2,
+                "hour": 20,
+                "minute": 10,
+                "formatted": "02.03.2017 20:10"
+            },
+            "text": "Consider $>10$ sets consisting of two elements constructed in the following manner: If we have $(c,d)$ under $(a,b)$ the set is $\\{ad,bc \\}$ and do this for every two $2k,2k+1-$th pairs from underneath. Since the every pair is $(p,2p-1)$ where both of them are prime it is clear that we have $\\ge 2^{11}>2015$ solutions for $n,$ $m$ being the product of Euler functions of all sets (since we have $\\varphi(ad)=\\varphi(bc)$).\n7219 14437\n7297 14593\n7369 14737\n7411 14821\n7507 15013\n7537 15073\n7561 15121\n7621 15241\n7639 15277\n7681 15361\n7687 15373\n7867 15733\n7951 15901\n8017 16033\n8167 16333\n8191 16381\n8209 16417\n8287 16573\n8317 16633\n8329 16657\n8461 16921\n8521 17041\n8527 17053\n8539 17077\n8629 17257\n8647 17293\n8689 17377\n8941 17881\n9007 18013\n9049 18097\n9067 18133\n9091 18181\n9109 18217\n9127 18253\n9151 18301\n9157 18313\n9199 18397\n9241 18481\n9277 18553\n9319 18637\n9397 18793\n9619 19237\n9721 19441\n9739 19477\n9859 19717\n9901 19801\n9907 19813\n9931 19861\nP.S Big numbers are taken since if we did this for smaller ones, there could've been easily repeating of some numbers, violating the condition that all numbers must be coprime, which we need for the proof."
+        },
+        {
+            "author": {
+                "name": "Shaddoll",
+                "id": 233159
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Mar 19, 2017, 8:04 AM",
+                "year": 2017,
+                "month": 3,
+                "day": 19,
+                "hour": 8,
+                "minute": 4,
+                "formatted": "19.03.2017 08:04"
+            },
+            "text": "\n\nv_Enhance wrote:\nI consider the following ELEVEN PRIME NUMBERS: $S = \\left\\{ 11, 13, 17, 19, 29, 31, 37, 41, 43, 61, 71 \\right\\}$. It has the property that for any $p \\in S$, all prime factors of $p-1$ are one digit.\n\nLet $N = (210)^{\\text{billion}}$, and consider $M = \\phi\\left( N \\right)$. For any subset $T \\subset S$, we have \\[ M = \\phi\\left(  \\frac{N}{\\prod_{p\\in T} (p-1)} \\prod_{p \\in T} p \\right). \\]Since $2^{\\left\\lvert T \\right\\rvert} > 2015$ we're done. $\\blacksquare$\n\nThis solution was motivated by the DEEP FACT that\n\\[ (2^2-2)(3^2-3) = (7-1)(2-1)(3-1) \\implies \\phi(2^2\\cdot3^2) = \\phi(2\\cdot3\\cdot7). \\]\n\n\nYeah lol when solving this problem for practice, I let $m = (30)^{1000}$, and we consider the prime numbers $\\{7, 11, 13, 17, 37, 41, 97, 101, 109, 257, 641, 65537\\}$. This is more than enough prime numbers, and each element has the property that it's $1$ more than a number that has only $2, 3, 5$ in its prime factorization. Then, I finish the same way as v_Enhance, except we use the fact that $\\phi(3)$ and $\\phi(5)$ are both powers of $2$(after picking the subset of primes, we choose the corresponding power of $5$ that makes $v_5$ the right amount, then the corresponding power of $3$ that makes $v_3$ the right amount, then finally picking the corresponding power of $2$ that makes $v_2$ the right amount; GCD with the product of primes in $S$ is unique to the choice of subset, so we have different numbers each time that produce the same totion).\n\nHonestly, I don't know why this was a TSTST 5, if it could be solved with a simple bash. It seems easier than J1 difficulty."
+        },
+        {
+            "author": {
+                "name": "suli",
+                "id": 193803
+            },
+            "post_number": 26,
+            "attachments": [],
+            "date": {
+                "str": "Aug 24, 2017, 11:32 PM",
+                "year": 2017,
+                "month": 8,
+                "day": 24,
+                "hour": 23,
+                "minute": 32,
+                "formatted": "24.08.2017 23:32"
+            },
+            "text": "^ Easy to say in retrospect... \n\nBy the Prime Number theorem, we can find a large $N$ such that there are at least $2015$ primes $N < p_1 < p_2 < \\dots < p_n < 2N$. Notice that since $\\frac{p_i - 1}{2} < N$, its prime factors are less than $N$.\n\nLet $q_1 < q_2 < q_3 < \\dots < q_k < N$ be the primes less than $N$, and let $P = \\prod_{i=1}^k q_i$. Then if we choose a very large $K$ and $m = \\phi(P^K)$, then the multiplicativity of $\\phi$ ensures that\n$$\\phi(p_j \\cdot \\prod_{i=1}^k q_i^{K - v_{q_i} (p_j - 1)}) = m.$$This leads to at least $2015$ solutions."
+        },
+        {
+            "author": {
+                "name": "anantmudgal09",
+                "id": 243741
+            },
+            "post_number": 27,
+            "attachments": [],
+            "date": {
+                "str": "Nov 6, 2017, 2:13 AM",
+                "year": 2017,
+                "month": 11,
+                "day": 6,
+                "hour": 2,
+                "minute": 13,
+                "formatted": "06.11.2017 02:13"
+            },
+            "text": "\n\nraxu wrote:\nLet $\\varphi(n)$ denote the number of positive integers less than $n$ that are relatively prime to $n$. Prove that there exists a positive integer $m$ for which the equation $\\varphi(n)=m$ has at least $2015$ solutions in $n$.\n\nProposed by Iurie Boreico\n\n\nHmm, existential proof \n\nBy Dirichlet's Theorem, pick a bunch of primes $q_1, \\dots, q_s>10^9$ with $q_{i+1} \\equiv 2 \\pmod{q_1 \\dots q_i}$ for all $1 \\le i<s$. Consider all primes $p_1, \\dots, p_k$ that divide $(q_j-1)$ for some $1 \\le j \\le s$. Let $M$ sufficiently large and consider $$m=(p_1 \\dots p_k)^M (p_1-1) \\dots (p_k-1).$$Then any number $n=\\left(\\frac{q_{\\ell}}{q_{\\ell}-1}\\right) \\cdot (p_1 \\dots p_k)^{M+1}$ is a solution of the equation $\\phi(n)=m$, for all $1 \\le \\ell \\le s$. Consequently, we can let $s=2017$ to obtain the desired conclusion.\n\nRemark: Since the structure $\\phi(a)=\\phi(b)$ is quite complex in general; it is best suited if we \"perturb\" a solution only slightly. Thus, we seek to append a single prime but also hope it'd cancel somehow. Our quest yields this solution "
+        },
+        {
+            "author": {
+                "name": "mathocean97",
+                "id": 83280
+            },
+            "post_number": 28,
+            "attachments": [],
+            "date": {
+                "str": "Dec 14, 2017, 9:27 AM",
+                "year": 2017,
+                "month": 12,
+                "day": 14,
+                "hour": 9,
+                "minute": 27,
+                "formatted": "14.12.2017 09:27"
+            },
+            "text": "Since I don't see such a solution above, here is a completely elementary solution (I did the problem this way live when I took the contest back in 2015). We show the following lemma by induction, which directly finishes the problem.\n\nLemma:  Let $p_1, p_2, \\dots, p_k$ be the first $k$ primes. Then there exist at least $k$ distinct positive integers $n$ such that $\\phi(n) = \\phi\\left(\\prod_i p_i \\right)$, and each of these $n$ only has prime divisors among $p_1, p_2, \\dots, p_k.$\n\nProof:  We use induction. Let $n_1, n_2, \\dots, n_k$ satisfy $\\phi(n_j) = \\phi\\left(\\prod_{i=1}^k p_i \\right)$ for all $j$. Say that $n_1 = \\prod_i p_i$. Then note that obviously, $\\phi\\left(n_j \\cdot p_{k+1}\\right) = \\phi\\left(\\prod_{i = 1}^{k+1} p_i \\right).$ To finish the induction, we need one more number. To get this number, write $\\phi(p_{k+1}) = p_{k+1} - 1 = \\prod_{i=1}^k p_i^{e_i}$, as $p_{k+1}-1$ only has prime divisors among $p_1, \\dots, p_k.$ Then it is clear that \\[ \\phi\\left(\\prod_{i=1}^k p_i^{e_i} \\cdot \\prod_{i=1}^k p_i \\right) = \\phi\\left(\\prod_{i=1}^{k+1} p_i \\right), \\]which completes the induction."
+        },
+        {
+            "author": {
+                "name": "Pluto1708",
+                "id": 408882
+            },
+            "post_number": 41,
+            "attachments": [],
+            "date": {
+                "str": "Feb 15, 2021, 7:16 PM",
+                "year": 2021,
+                "month": 2,
+                "day": 15,
+                "hour": 19,
+                "minute": 16,
+                "formatted": "15.02.2021 19:16"
+            },
+            "text": "Let $p_1<p_2<\\cdots $ be the set of primes.Replace $2015$ by $k$,we will prove the result that there exists $m$ such that $\\phi(n)=m$ has atleast $k$ solutions.Indeed define numbers $x_i$ such that $$N=p_1p_2\\cdots p_k; x_i=N(1-\\tfrac{1}{p_i})$$I claim that $\\phi(N)=\\phi(x_i)$.Indeed note that all prime factors of $p_i-1$ belong to the primes ${p_1,\\cdots p_{i-1}}$.Thus $$\\dfrac{\\phi(x)}{x_i}=\\prod_{p\\mid x} \\left(1-\\dfrac{1}{p}\\right)=\\dfrac{\\prod_{j=1 }^{j=k} (1-\\dfrac{1}{p_j})}{\\left(1-\\dfrac{1}{p_i}\\right)}=\\dfrac{\\dfrac{\\phi(N)}{N}}{\\left(1-\\dfrac{1}{p_i}\\right)}=\\dfrac{\\phi(N)}{x_i}\\implies \\phi(x_i)=\\phi(N)$$"
+        },
+        {
+            "author": {
+                "name": "jj_ca888",
+                "id": 248366
+            },
+            "post_number": 42,
+            "attachments": [],
+            "date": {
+                "str": "Mar 13, 2021, 1:49 AM",
+                "year": 2021,
+                "month": 3,
+                "day": 13,
+                "hour": 1,
+                "minute": 49,
+                "formatted": "13.03.2021 01:49"
+            },
+            "text": "I claim we can construct an infinite sequence of primes $p_i$ for which no $p_i$ divides another $p_j - 1$. We do this inductively. For the base case, say we simply pick $p_1 = 5$ ad $p_2 = 7$. Thereafter, for every $k \\geq 3$, we pick $p_k \\equiv 2 \\pmod {p_1p_2\\ldots p_{k-1}}$ which clearly exists by Dirichlet.\n\nConstruct this sequence up to a certain $n$. I claim that the $2^n$ possible numbers $X = x_1x_2\\ldots x_n$ generated by $x_i \\in \\{p_i(p_i - 1), (p_i - 1)^2\\}$ all satisfy $\\phi(X)$ being equal to the same value. Indeed, consider $X_1$ with primes in $S_1$ contributing $x_i$ of the former form and $X_2$ with primes in $S_2 \\neq S_1$ contributing $x_i$ of the latter form. Then, since each $p_i$ is relatively prime to each other $p_j - 1$, we have\\[\\phi(X_1) = \\phi(x_1\\ldots x_n) = \\left(\\prod_{p_i \\in S_1} \\phi(p_i)\\right) \\phi\\left(\\prod (p_i - 1)^e\\right)\\]where $e = 1$ if $p_i \\in S_1$ and $2$ otherwise. Similarly, \\[\\phi(X_2) = \\phi(x_1\\ldots x_n) = \\left(\\prod_{p_i \\in S_2} \\phi(p_i)\\right) \\phi\\left(\\prod (p_i - 1)^e\\right)\\]where $e = 1$ if $p_i \\in S_2$ and $2$ otherwise. Divide them and quickly see that the quotient is $1$. Indeed, so taking sufficietly large $n$, we have $2^n > 2015$ numbers for which $\\phi$ generates the same value."
+        },
+        {
+            "author": {
+                "name": "blackbluecar",
+                "id": 364823
+            },
+            "post_number": 43,
+            "attachments": [],
+            "date": {
+                "str": "May 22, 2021, 6:52 AM",
+                "year": 2021,
+                "month": 5,
+                "day": 22,
+                "hour": 6,
+                "minute": 52,
+                "formatted": "22.05.2021 06:52"
+            },
+            "text": "Interesting!\n\nClearly, $\\varphi(p(p-1))= \\varphi((p-1)^2)$. Clearly, by induction, Dirichlet, and CRT we can construct a set of primes $P = \\{p_1,p_2,...,p_{\\text{big }} \\}$ where $p_i-1$ is not divisible by any element in $P$. For any $i$, we can either choose $p_i(p_i-1)$ or $(p_i-1)^2$ and each is  independent since they are relatively prime. Clearly, $2^{\\text{big}} \\geq 2015$. So we are done."
+        },
+        {
+            "author": {
+                "name": "Sprites",
+                "id": 788979
+            },
+            "post_number": 44,
+            "attachments": [],
+            "date": {
+                "str": "Aug 20, 2021, 8:52 AM",
+                "year": 2021,
+                "month": 8,
+                "day": 20,
+                "hour": 8,
+                "minute": 52,
+                "formatted": "20.08.2021 08:52"
+            },
+            "text": "Let $p_1,p_2,p_3,......$ be an increasing sequence of primes and fix a positive integer $k$\nClearly $N=p_1 p_2 p_3.....p_k$ and $x_i=N \\cdot (1 - \\frac{1}{p_i})$ satisfies $\\phi(N)=\\phi(x_i)$ since $\\frac{\\phi(x_i)}{x_i}$$=\\prod(1-\\frac{q}{p_j}) \\cdot \\frac{p_i}{p_i-1}$$=$${\\phi(N) \\over N }\\cdot$$ \\frac{p_i}{p_i-1}$$=$$\\frac{\\phi(n)}{x_i}$,as required."
+        },
+        {
+            "author": {
+                "name": "ChrisWren",
+                "id": 412897
+            },
+            "post_number": 45,
+            "attachments": [],
+            "date": {
+                "str": "Dec 2, 2021, 12:06 AM",
+                "year": 2021,
+                "month": 12,
+                "day": 2,
+                "hour": 0,
+                "minute": 6,
+                "formatted": "02.12.2021 00:06"
+            },
+            "text": "$m=2^{20}\\cdot 3^9\\cdot 5^3\\cdot 7^2\\cdot 11^2$ works. We can let $\\nu_{p}{(n)}$ equal $0$ or $1$ for every prime in $\\{13, 17, 19, 23, 29, 31, 37, 41, 43, 61, 67\\}$ and adjust the number of factors of $2,3,5,7,11$ in $n$ as needed.\n\nThe number $m$ is equivalent to $$15296168853504000$$"
+        },
+        {
+            "author": {
+                "name": "megarnie",
+                "id": 663515
+            },
+            "post_number": 46,
+            "attachments": [],
+            "date": {
+                "str": "Mar 12, 2022, 4:40 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 12,
+                "hour": 16,
+                "minute": 40,
+                "formatted": "12.03.2022 16:40"
+            },
+            "text": "Solved with GoodMorning.\n\nWe claim $m=\\boxed{2^{41}\\cdot 3^{19}}$ works.\n\nLet $S$ be the set of primes $\\{5,13,17,37,73,97,109,163,193,577,769\\}$. We chose these primes because they are $1$ more than a power of $2$ times a power of $3$. Note that $m=\\varphi\\left({\\prod_{x\\in S}x}\\right)$.\n\nClaim: There exists a positive integer $x$ with $\\varphi(x)=2^a\\cdot 3^b$, for all positive integers $a$, nonnegative integers $b$, and $a=b=0$. Furthermore, $x$ has no prime factors except $2$ and $3$.\nProof: Set $x=2^a\\cdot 3^{b+1}$. $\\blacksquare$\n\nTake any subset $T\\subset S$. We have \\[\\frac{\\varphi\\left(\\prod_{x\\in S}x\\right)}{\\varphi\\left(\\prod_{x\\in T}x\\right)}=\\varphi\\left(\\prod_{x\\in S, x\\not\\in T}x\\right)\\]Note that this value can be written in the form $2^a3^b$, where $a>0$. Setting $n=2^a\\cdot 3^{b+1}\\cdot \\prod_{x\\in T}x$ gives $\\varphi(n)=m$. Also setting $n=\\prod_{x\\in S}x$ works.\n\nThere are $2^{11}-1=2047$ ways to choose $T$, and one additional way, which gives at least $2048>2015$ different values of $n$."
+        },
+        {
+            "author": {
+                "name": "CyclicISLscelesTrapezoid",
+                "id": 851396
+            },
+            "post_number": 47,
+            "attachments": [],
+            "date": {
+                "str": "Apr 5, 2022, 10:07 PM",
+                "year": 2022,
+                "month": 4,
+                "day": 5,
+                "hour": 22,
+                "minute": 7,
+                "formatted": "05.04.2022 22:07"
+            },
+            "text": "Oops.\n\nWe claim that \\[m=312 \\cdot 408 \\cdot 576 \\cdot 660 \\cdot 936 \\cdot 1152 \\cdot 1800 \\cdot 1320 \\cdot 1008 \\cdot 1200=149967695669069120274432000000\\]works.\n\nChoose $n=a_1 \\cdot a_2 \\cdots a_{11}$, where\n\\begin{align*}\na_1 &\\in \\{1,2\\}\\\\\na_2 &\\in \\{313,3 \\cdot 157\\}\\\\\na_3 &\\in \\{409,5 \\cdot 103\\}\\\\\na_4 &\\in \\{577,7 \\cdot 97\\}\\\\\na_5 &\\in \\{661,11 \\cdot 67\\}\\\\\na_6 &\\in \\{937,13 \\cdot 79\\}\\\\\na_7 &\\in \\{1153,17 \\cdot 73\\}\\\\\na_8 &\\in \\{1801,19 \\cdot 101\\}\\\\\na_9 &\\in \\{1321,23 \\cdot 61\\}\\\\\na_{10} &\\in \\{1009,29 \\cdot 37\\}\\\\\na_{11} &\\in \\{1201,31 \\cdot 41\\}\n.\\end{align*}Since there are $2^{11}>2015$ choices for $n$, we are done."
+        },
+        {
+            "author": {
+                "name": "john0512",
+                "id": 522745
+            },
+            "post_number": 48,
+            "attachments": [],
+            "date": {
+                "str": "Mar 4, 2023, 9:35 AM",
+                "year": 2023,
+                "month": 3,
+                "day": 4,
+                "hour": 9,
+                "minute": 35,
+                "formatted": "04.03.2023 09:35"
+            },
+            "text": "Am I getting trolled?\n\nWe claim that $m=2^{10000}3^{10000}$ works.\n\nConsider the eleven primes $$5,17,257,65537$$$$7,19,163$$$$13,37,109$$$$73.$$Each of these primes has the property that the number 1 less than it contains no prime factors other than possibly 2 or 3. We will generate 2048 different $n$ for which $\\phi(n)=2^{10000}3^{10000}$ in the following manner:\n\nTake any subset of the aformentioned 11 primes (which there are 2048 of), multiply all of those primes, and then multiply that result by 6. Call this intermediate result $I$. Clearly, $\\phi(I)=2^a3^b$ for $a,b<10000.$ Then, since $I$ is already a multiple of 6, we then have $$\\phi(I\\cdot 2^{10000-a}3^{10000-b})=2^{10000}3^{10000},$$which gives us a solution for each of the 2048 values of $I$, so we are done"
+        },
+        {
+            "author": {
+                "name": "trying_to_solve_br",
+                "id": 611385
+            },
+            "post_number": 49,
+            "attachments": [],
+            "date": {
+                "str": "Jul 5, 2023, 3:19 AM",
+                "year": 2023,
+                "month": 7,
+                "day": 5,
+                "hour": 3,
+                "minute": 19,
+                "formatted": "05.07.2023 03:19"
+            },
+            "text": "Wait a minute..\nJust take primes $p_1,p_2,...,p_2015$ such that $p_i$ does not divide $p_j - 1$ for all $i,j$, this is possible by Dirichilet.\n\nNow, take all the prime divisors $q_i$ of $p_i-1$ for all $i$ and let $C$ be a big integer. Take numbers $p_i.q_1^{a_1}.q_2^{a_2}...q_j^{a_j}$, choosing $a_i$ in the following way: noticing $q_i\\neq p_j$ for all $i,j$ by our choice, we choose $a_i$ such that $v_{q_i}(p_i-1)+a_i=C$, which solves the problem as all the v_q's of the numbers are equal, and all the $q-1$ all cancel out."
+        },
+        {
+            "author": {
+                "name": "minusonetwelth",
+                "id": 693742
+            },
+            "post_number": 50,
+            "attachments": [],
+            "date": {
+                "str": "Jul 15, 2023, 8:43 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 15,
+                "hour": 20,
+                "minute": 43,
+                "formatted": "15.07.2023 20:43"
+            },
+            "text": "For a positive integer $n=p_1^{\\alpha_1}\\cdot\\ldots\\cdot p_k^{\\alpha_k}$, we have that $\\phi(n)=\\left(p_1^{\\alpha_1}-p_1^{\\alpha_1-1}\\right)\\cdot\\ldots\\cdot \\left(p_k^{\\alpha_k}-p_k^{\\alpha_k-1}\\right)$. Note that if we have $\\phi(n)=x$ has at least $a$ solutions and $\\phi(n)=y$ has at least $b$ solutions, then $\\phi(n)=xy$ has at least $ab$ solutions as long as each of the $a$ solutions are coprime to each of the $b$ solutions. Letting the $a$ solutions for the first equation be $\\{a_1,\\ldots,a_a\\}$ and the $b$ solutions for the second equation be $\\{b_1,\\ldots,b_b\\}$, we see that this is true because if $a_i$ and $b_j$ are coprime, then $\\phi(a_i\\cdot b_j)=\\phi(a_i)\\cdot\\phi(b_j)$. Therefore, finding enough numbers $m$ for which $\\phi(n)=m$ has more than one solution will do the trick. For this,, just pick $\\left\\lceil\\log_2(2015)\\right\\rceil=11$ pairs of paiwise distinct primes $p,q$ such that $r=(p-1)(q-1)+1$ is prime, and which are each also pairwise distinct from those constructed numbers $r$ (just do small cases, sorry ). As then $\\phi(r)=\\phi(pq)=(p-1)(q-1)$, we get what we want."
+        },
+        {
+            "author": {
+                "name": "HamstPan38825",
+                "id": 560465
+            },
+            "post_number": 51,
+            "attachments": [],
+            "date": {
+                "str": "Dec 29, 2023, 6:30 PM",
+                "year": 2023,
+                "month": 12,
+                "day": 29,
+                "hour": 18,
+                "minute": 30,
+                "formatted": "29.12.2023 18:30"
+            },
+            "text": "I feel like I have some kind of obsession with Dirichlet now :/\n\nPick $2015$ primes $p \\equiv 1 \\pmod {10}$ by Dirichlet, and let $n$ be the LCM of $(p-1)^2$ for these primes multiplied by $10^{1000}$. Notice that we have $$\\phi(n) = \\phi\\left((p-1) \\cdot \\frac n{p-1}\\right) = \\phi\\left( p \\cdot \\frac n{p-1}\\right)$$for each of these primes $p$ because $p-1$ divides $\\frac n{p-1}$. It follows that by varying across all $p$ we can construct $2015$ solutions to $\\phi(k) =\\phi(n)$, as needed."
+        },
+        {
+            "author": {
+                "name": "ryanbear",
+                "id": 620986
+            },
+            "post_number": 52,
+            "attachments": [],
+            "date": {
+                "str": "Jun 7, 2024, 3:41 AM",
+                "year": 2024,
+                "month": 6,
+                "day": 7,
+                "hour": 3,
+                "minute": 41,
+                "formatted": "07.06.2024 03:41"
+            },
+            "text": "Let $n=30^{1434143414341434}$.\nLet $p$ be the product of any subset of $\\{ 7, 11, 13, 17, 31, 37, 41, 61, 97, 151, 181\\}$ besides $1$. Note that there are $2047$ values of $p$.\nNote that $\\phi(\\frac{pn}{\\phi(p)})=\\phi(p)*\\phi(\\frac{n}{\\phi(p)})=\\phi(n)$, since for all $p$, $\\phi(p)$ is the product of all the prime factors of $p$ minus one, which only has prime factors $2,3,$ or $5$, so it divides $n$ and dividing by $\\phi(p)$ does not impact the prime factors and only divides the final value by $\\phi(p)$, which is then multiplied back.\nAll values of $p$ work, which is more than $2015$ values."
+        },
+        {
+            "author": {
+                "name": "ezpotd",
+                "id": 490479
+            },
+            "post_number": 53,
+            "attachments": [],
+            "date": {
+                "str": "Nov 20, 2024, 9:01 PM",
+                "year": 2024,
+                "month": 11,
+                "day": 20,
+                "hour": 21,
+                "minute": 1,
+                "formatted": "20.11.2024 21:01"
+            },
+            "text": "Consider the  $11$ pairs of primes $(3,5), (7,13), (31,61) ,(37,73) ,( 57,113), (79,147) , (97,193) , (139,277) , (157, 313) , ( 199,397), (211, 421)$. The $2048$ numbers generated from picking one prime from each pair and taking the product have Totient functions differing by powers of $2$, so it suffices to multiply each of those numbers by a power of $2$, and we are done."
+        },
+        {
+            "author": {
+                "name": "lelouchvigeo",
+                "id": 1101380
+            },
+            "post_number": 54,
+            "attachments": [],
+            "date": {
+                "str": "Dec 26, 2024, 9:07 AM",
+                "year": 2024,
+                "month": 12,
+                "day": 26,
+                "hour": 9,
+                "minute": 7,
+                "formatted": "26.12.2024 09:07"
+            },
+            "text": "Nice Application of Dirichlet.Sketch[hide]Observe $ \\phi ( p * k) =\\phi ((p-1)*k) $ ,  such that $ p$ does not divide $k$.\nWe  will now  give a construction\nLet N = $( p_1 - 1)( p_2 - 1)...( p_{2015}  - 1)$ , such that $GCD(p_i , p_j - 1 ) =1 , $ for all $i$ and $j$ . Such primes can be selected by using Dirichlet.\nNow if we observe we get that $ \\phi ( \\frac {p_i* N}{p_i-1})$ $ =  \\phi ( \\frac {p_j* N}{p_j-1})$ for all $i$ and $j$.\nTherefore we are done[/hide]"
+        },
+        {
+            "author": {
+                "name": "HamstPan38825",
+                "id": 560465
+            },
+            "post_number": 55,
+            "attachments": [],
+            "date": {
+                "str": "Jan 4, 2025, 10:08 PM",
+                "year": 2025,
+                "month": 1,
+                "day": 4,
+                "hour": 22,
+                "minute": 8,
+                "formatted": "04.01.2025 22:08"
+            },
+            "text": "Let $p_1, p_2, \\dots, p_N$ be the first $N$ primes for some sufficiently large $n$, and consider\n\\[m=\\phi(p_1p_2 \\cdots p_N) = (p_1-1)(p_2-1)\\cdots(p_N-1).\\]The claim is that for all $N/2 < k < N$, we can construct an $n$ such that $p_k \\nmid n$, $p_i \\mid n$ for all $i \\neq k$, and $\\phi(n) = m$. Clearly these $n$ are distinct, so they exhibit our desired examples.\n\nTo do this, let $q_1, q_2, \\dots, q_\\ell$ be the maximal prime powers that divide $p_k - 1$. By construction, for each $i$ there exists an index $j < k$ such that $q_i$ is equal to the $a_i$th power of $p_j$. Then taking\n\\[n = (p_k - 1)\\prod_{i \\neq k} p_i\\]works for each $k$.\n\nRemark: The construction for $n$ is oddly simplistic by number theory standards."
+        }
+    ]
+}

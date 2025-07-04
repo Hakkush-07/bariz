@@ -1,0 +1,427 @@
+{
+    "source": "",
+    "tags": [
+        "linear algebra",
+        "combinatorics",
+        "recursion",
+        "Sequence",
+        "IMO Shortlist"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "nsato",
+                "id": 9049
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 6, 2010, 8:57 PM",
+                "year": 2010,
+                "month": 7,
+                "day": 6,
+                "hour": 20,
+                "minute": 57,
+                "formatted": "06.07.2010 20:57"
+            },
+            "text": "Let $n$ be a positive integer.  Given a sequence $\\varepsilon_1$, $\\dots$, $\\varepsilon_{n - 1}$ with $\\varepsilon_i = 0$ or $\\varepsilon_i = 1$ for each $i = 1$, $\\dots$, $n - 1$, the sequences $a_0$, $\\dots$, $a_n$ and $b_0$, $\\dots$, $b_n$ are constructed by the following rules: \\[a_0 = b_0 = 1, \\quad a_1 = b_1 = 7,\\] \\[\\begin{array}{lll}\n\ta_{i+1} = \n\t\\begin{cases}\n\t\t2a_{i-1} + 3a_i, \\\\\n\t\t3a_{i-1} + a_i, \n\t\\end{cases} & \n        \\begin{array}{l} \n                \\text{if } \\varepsilon_i = 0, \\\\  \n                \\text{if } \\varepsilon_i = 1, \\end{array} \n         & \\text{for each } i = 1, \\dots, n - 1, \\\\[15pt]\n        b_{i+1}= \n        \\begin{cases}\n\t\t2b_{i-1} + 3b_i, \\\\\n\t\t3b_{i-1} + b_i, \n\t\\end{cases} & \n        \\begin{array}{l} \n                \\text{if } \\varepsilon_{n-i} = 0, \\\\  \n                \\text{if } \\varepsilon_{n-i} = 1, \\end{array} \n         & \\text{for each } i = 1, \\dots, n - 1.\n\t\\end{array}\\]  Prove that $a_n = b_n$.\n\nProposed by Ilya Bogdanov, Russia"
+        },
+        {
+            "author": {
+                "name": "JBL",
+                "id": 1430
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 7, 2010, 12:51 AM",
+                "year": 2010,
+                "month": 7,
+                "day": 7,
+                "hour": 0,
+                "minute": 51,
+                "formatted": "07.07.2010 00:51"
+            },
+            "text": "Is there something wrong with the statement?  Right now we trivially have $a_m = b_m$ for all $m$. \n\nEdit: and now it's fixed."
+        },
+        {
+            "author": {
+                "name": "Brut3Forc3",
+                "id": 33334
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jul 7, 2010, 1:20 AM",
+                "year": 2010,
+                "month": 7,
+                "day": 7,
+                "hour": 1,
+                "minute": 20,
+                "formatted": "07.07.2010 01:20"
+            },
+            "text": "The recurrence for $b_{n+1}$ should have $\\epsilon_{n-i}$ equal 0 or 1 as the cases, as opposed to $\\epsilon_i$."
+        },
+        {
+            "author": {
+                "name": "April",
+                "id": 22793
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jul 7, 2010, 4:28 AM",
+                "year": 2010,
+                "month": 7,
+                "day": 7,
+                "hour": 4,
+                "minute": 28,
+                "formatted": "07.07.2010 04:28"
+            },
+            "text": "\n\nnsato wrote:\n...\n\\[b_{i + 1} = \\left\\{\n\\begin{array}{cl}\n2b_{i - 1} + 3b_i, & \\text{if} \\ \\epsilon_i = 0, \\\\\n3b_{i - 1} + b_i, & \\text{if} \\ \\epsilon_i = 1,\n\\end{array}\n\\right.\\]\nfor each $i = 1$, $\\dots$, $n - 1$...\n\nIt should be\n\nQuote:\n\\[b_{i + 1} = \\left\\{\n\\begin{array}{cl}\n2b_{i - 1} + 3b_{i}, & \\text{if} \\ \\epsilon_{n-i} = 0, \\\\\n3b_{i - 1} + b_{i}, & \\text{if} \\ \\epsilon_{n-i} = 1,\n\\end{array}\n\\right.\\]\nfor each $i = 1$, $\\dots$, $n - 1$.\n\n"
+        },
+        {
+            "author": {
+                "name": "darij grinberg",
+                "id": 432
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "May 14, 2011, 8:44 PM",
+                "year": 2011,
+                "month": 5,
+                "day": 14,
+                "hour": 20,
+                "minute": 44,
+                "formatted": "14.05.2011 20:44"
+            },
+            "text": "This is definitely NOT a combinatorial problem. In contrast, it is one of the most algebraic problems on this shortlist. In this post, I give a solution using matrices (only elementary properties of matrices required) and some (less elementary) motivation for it.\n\nPart 1: An algebraist's solution:\n\nSolution. According to standard notations from linear algebra, we denote by $\\mathrm{M}_2\\left(\\mathbb Q\\right)$ the ring of $2\\times 2$ matrices over the rational numbers.\n\nDefine two matrices $A\\in \\mathrm{M}_2\\left(\\mathbb Q\\right)$ and $B\\in \\mathrm{M}_2\\left(\\mathbb Q\\right)$ by $A=\\left(\\begin{array}{cc} 3&2\\\\ 1&0\\end{array}\\right)$ and $B=\\left(\\begin{array}{cc} 1&3\\\\ 1&0\\end{array}\\right)$.\n\nFor every $i\\in\\left\\{1,2,...,n-1\\right\\}$, define a matrix $K_i\\in \\mathrm{M}_2\\left(\\mathbb Q\\right)$ by $K_i=\\varepsilon_i B + \\left(1-\\varepsilon_i\\right) A$. This clearly yields that $K_i=A$ if $\\varepsilon_i=0$, and that $K_i=B$ if $\\varepsilon_i=1$.\n\nFor every $i\\in\\left\\{1,2,...,n-1\\right\\}$, we have $\\left(\\begin{array}{c} a_{i+1}\\\\ a_i\\end{array}\\right) = K_i \\left(\\begin{array}{c} a_{i}\\\\ a_{i-1}\\end{array}\\right)$ (this is just another way to rewrite the equation $a_{i+1}=\\left\\{\\begin{array}{cl}2a_{i-1}+3a_{i}, &\\text{if}\\ \\epsilon_{i}= 0,\\\\ 3a_{i-1}+a_{i}, &\\text{if}\\ \\epsilon_{i}= 1,\\end{array}\\right.$, as the reader can easily check). This yields that every $j\\in\\left\\{0,1,...,n-1\\right\\}$ satifies $\\left(\\begin{array}{c} a_{j+1}\\\\ a_j\\end{array}\\right) = K_jK_{j-1}...K_1\\left(\\begin{array}{c} 7\\\\ 1\\end{array}\\right)$ (this follows by induction over $j$, using $\\left(\\begin{array}{c} a_1\\\\ a_0\\end{array}\\right)=\\left(\\begin{array}{c} 7\\\\ 1\\end{array}\\right)$). Applying this to $j=n-1$, we obtain $\\left(\\begin{array}{c} a_{n}\\\\ a_{n-1}\\end{array}\\right) =K_{n-1}K_{n-2}...K_1\\left(\\begin{array}{c} 7\\\\ 1\\end{array}\\right)$. Thus, $a_n=\\left(\\begin{array}{cc} 1&0 \\end{array}\\right) K_{n-1}K_{n-2}...K_1\\left(\\begin{array}{c} 7\\\\ 1\\end{array}\\right)$ (because $a_n=\\left(\\begin{array}{cc} 1&0 \\end{array}\\right)\\left(\\begin{array}{c} a_{n}\\\\ a_{n-1}\\end{array}\\right)$).\n\nSimilarly, for every $i\\in\\left\\{1,2,...,n-1\\right\\}$, we have $\\left(\\begin{array}{c} a_{i+1}\\\\ a_i\\end{array}\\right) = K_{n-i} \\left(\\begin{array}{c} a_{i}\\\\ a_{i-1}\\end{array}\\right)$ (this is just another way to rewrite the equation $b_{i+1}=\\left\\{\\begin{array}{cl}2b_{i-1}+3b_{i}, &\\text{if}\\ \\epsilon_{n-i}= 0,\\\\ 3b_{i-1}+b_{i}, &\\text{if}\\ \\epsilon_{n-i}= 1,\\end{array}\\right.$, as the reader can easily check). This yields that every $j\\in\\left\\{0,1,...,n-1\\right\\}$ satifies $\\left(\\begin{array}{c} b_{j+1}\\\\ b_j\\end{array}\\right) = K_{n-j}K_{n-\\left(j-1\\right)}...K_{n-1}\\left(\\begin{array}{c} 7\\\\ 1\\end{array}\\right)$ (this follows by induction over $j$, using $\\left(\\begin{array}{c} b_1\\\\ b_0\\end{array}\\right)=\\left(\\begin{array}{c} 7\\\\ 1\\end{array}\\right)$). Applying this to $j=n-1$, we obtain $\\left(\\begin{array}{c} b_{n}\\\\ b_{n-1}\\end{array}\\right) = K_1K_2...K_{n-1}\\left(\\begin{array}{c} 7\\\\ 1\\end{array}\\right)$. Thus, $b_n=\\left(\\begin{array}{cc} 1&0 \\end{array}\\right) K_1K_2...K_{n-1}\\left(\\begin{array}{c} 7\\\\ 1\\end{array}\\right)$ (because $b_n=\\left(\\begin{array}{cc} 1&0 \\end{array}\\right)\\left(\\begin{array}{c} b_{n}\\\\ b_{n-1}\\end{array}\\right)$).\n\nSo far we have just translated the problem into the language of matrices. Now what is this of use for?\n\nWe have to prove $a_n=b_n$. Since $a_n=\\left(\\begin{array}{cc} 1&0 \\end{array}\\right) K_{n-1}K_{n-2}...K_1\\left(\\begin{array}{c} 7\\\\ 1\\end{array}\\right)$ and $b_n=\\left(\\begin{array}{cc} 1&0 \\end{array}\\right) K_1K_2...K_{n-1}\\left(\\begin{array}{c} 7\\\\ 1\\end{array}\\right)$, this means that we have to prove that\n\n$\\left(\\begin{array}{cc} 1&0 \\end{array}\\right) K_{n-1}K_{n-2}...K_1\\left(\\begin{array}{c} 7\\\\ 1\\end{array}\\right) = \\left(\\begin{array}{cc} 1&0 \\end{array}\\right) K_1K_2...K_{n-1}\\left(\\begin{array}{c} 7\\\\ 1\\end{array}\\right)$.\n\nIn order to do this, it is clearly enough to define some map $s : \\mathrm{M}_2\\left(\\mathbb Q\\right) \\to \\mathrm{M}_2\\left(\\mathbb Q\\right)$ which satisfies $s\\left(K_{n-1}K_{n-2}...K_1\\right) = K_1K_2...K_{n-1}$, and to show that every matrix $P\\in \\mathrm{M}_2\\left(\\mathbb Q\\right)$ satisfies $\\left(\\begin{array}{cc} 1&0 \\end{array}\\right) P\\left(\\begin{array}{c} 7\\\\ 1\\end{array}\\right) = \\left(\\begin{array}{cc} 1&0 \\end{array}\\right) s\\left(P\\right)\\left(\\begin{array}{c} 7\\\\ 1\\end{array}\\right)$. How do we define such a map?\n\nLet $U$ be the invertible matrix $\\left(\\begin{array}{cc} 7&1\\\\ 1&2\\end{array}\\right) \\in \\mathrm{M}_2\\left(\\mathbb Q\\right)$. Let $s : \\mathrm{M}_2\\left(\\mathbb Q\\right) \\to \\mathrm{M}_2\\left(\\mathbb Q\\right)$ be the map defined by ($s\\left(P\\right) = UP^TU^{-1}$ for every $P\\in\\mathrm{M}_2\\left(\\mathbb Q\\right)$). We claim that\n\n(1) this map $s$ satisfies $s\\left(K_{n-1}K_{n-2}...K_1\\right) = K_1K_2...K_{n-1}$,\n\nand that\n\n(2) this map $s$ satisfies $\\left(\\begin{array}{cc} 1&0 \\end{array}\\right) P\\left(\\begin{array}{c} 7\\\\ 1\\end{array}\\right) = \\left(\\begin{array}{cc} 1&0 \\end{array}\\right) s\\left(P\\right)\\left(\\begin{array}{c} 7\\\\ 1\\end{array}\\right)$ for every matrix $P\\in \\mathrm{M}_2\\left(\\mathbb Q\\right)$.\n\nOur definition of $s$ was seemingly a wild guess (I'll explain the motivation behind this guess in Parts 2 and 3), but if we manage to prove that this map $s$ satisfies (1) and (2), then the problem will be solved.\n\nVerifying (2) is straightforward computation, which we leave out. Let us now prove (1):\n\nThe map $s$ satisfies $s\\left(I_2\\right)=I_2$ (where $I_2$ is the identity matrix $\\left(\\begin{array}{cc} 1&0\\\\ 0&1\\end{array}\\right) \\in \\mathrm{M}_2$) and $s\\left(XY\\right)=s\\left(Y\\right)\\cdot s\\left(X\\right)$ for any two $2\\times 2$ matrices $X$ and $Y$. Hence, by induction, we see that the map $s$ satisfies $s\\left(X_kX_{k-1}...X_1\\right) = s\\left(X_1\\right) s\\left(X_2\\right) ... s\\left(X_k\\right)$ for any $k\\in \\mathbb N$ and any $2\\times 2$ matrices $X_1$, $X_2$, ..., $X_k$. Applying this to $k=n-1$ and $A_i=K_i$, we obtain $s\\left(K_{n-1}K_{n-2}...K_1\\right) = s\\left(K_1\\right) s\\left(K_2\\right) ... s\\left(K_{n-1}\\right)$. But our goal is to show that $s\\left(K_{n-1}K_{n-2}...K_1\\right) = K_1K_2...K_{n-1}$. So we must prove that $s\\left(K_1\\right) s\\left(K_2\\right) ... s\\left(K_{n-1}\\right) = K_1K_2...K_{n-1}$ now. Clearly, this will follow immediately once we have shown that $s\\left(K_i\\right) = K_i$ for every $i\\in\\left\\{1,2,...,n-1\\right\\}$. But this is simple: Computation shows that $s\\left(A\\right)=A$ and $s\\left(B\\right)=B$, and recalling that $K_i=\\varepsilon_i B + \\left(1-\\varepsilon_i\\right) A$, we notice that\n\n$s\\left(K_i\\right)=s\\left(\\varepsilon_i B + \\left(1-\\varepsilon_i\\right) A\\right)=\\varepsilon_i \\underbrace{s\\left(B\\right)}_{=B} + \\left(1-\\varepsilon_i\\right)\\underbrace{s\\left(A\\right)}_{=A}$ (since $s$ is linear)\n$=\\varepsilon_i B + \\left(1-\\varepsilon_i\\right) A = K_i$.\n\nThis completes the solution.\n\nPart 2: Motivation:\n\nRemark: The above solution followed a rather standard procedure (translating linear recurrences into matrix multiplication - this is the same trick that solves many problems about Fibonacci numbers) until the point where we \"guessed\" the matrix $U$ and the map $s$. How did we do that?\n\nThe motivation is the following: We need a map $s$ which satisfies (1) and (2). We forget about (2) for a moment, and try to satisfy (1) only.\n\nThe easiest way to ensure that (1) holds for every choice of $n$ and $\\varepsilon_1,\\varepsilon_2,...,\\varepsilon_{n-1}$ is to choose $s$ as a linear map satisfying $s\\left(A\\right)=A$ and $s\\left(B\\right)=B$ (this immediately guarantees that $s\\left(K_i\\right) = K_i$ for every $i$, because $K_i=\\varepsilon_i B + \\left(1-\\varepsilon_i\\right) A $ is a linear combination of $A$ and $B$) and satisfying $s\\left(X_kX_{k-1}...X_1\\right) = s\\left(X_1\\right) s\\left(X_2\\right) ... s\\left(X_k\\right)$ for any $k\\in \\mathbb N$ and any $2\\times 2$ matrices $X_1$, $X_2$, ..., $X_k$. This condition $s\\left(X_kX_{k-1}...X_1\\right) = s\\left(X_1\\right) s\\left(X_2\\right) ... s\\left(X_k\\right)$ is fulfilled, for example, when the map $s$ has the form ($s\\left(P\\right) = UP^TU^{-1}$ for every $P\\in\\mathrm{M}_2\\left(\\mathbb Q\\right)$) for $U$ an invertible $2\\times 2$ matrix. Actually it is fulfilled only in this case, as I explain further below, but as for now let us at least agree that ($s\\left(P\\right) = UP^TU^{-1}$ for every $P\\in\\mathrm{M}_2\\left(\\mathbb Q\\right)$) is a good point to start.\n\nSo now we are searching for a $2\\times 2$ matrix $U$ such that the map $s$ defined by ($s\\left(P\\right) = UP^TU^{-1}$ for every $P\\in\\mathrm{M}_2\\left(\\mathbb Q\\right)$) satisfies $s\\left(A\\right)=A$, $s\\left(B\\right)=B$ and (2). These conditions give linear equations on the entries of this matrix $U$, and the only matrix $U$ which solves all of them is (up to scaling) $\\left(\\begin{array}{cc} 7&1\\\\ 1&2\\end{array}\\right) \\in \\mathrm{M}_2\\left(\\mathbb Q\\right)$. It is now clear how to proceed from here.\n\nPart 3: Further motivation: why our choice of $s$ was not only correct but also the only possible\n\nSo I promised to tell why the only linear maps $s:\\mathrm{M}_2\\left(\\mathbb Q\\right)\\to \\mathrm{M}_2\\left(\\mathbb Q\\right)$ which satisfy $s\\left(X_kX_{k-1}...X_1\\right) = s\\left(X_1\\right) s\\left(X_2\\right) ... s\\left(X_k\\right)$ for any $k\\in \\mathbb N$ and any $2\\times 2$ matrices $X_1$, $X_2$, ..., $X_k$ are maps of the form ($s\\left(P\\right) = UP^TU^{-1}$ for every $P\\in\\mathrm{M}_2\\left(\\mathbb Q\\right)$) for $U$ an invertible $2\\times 2$ matrix. This is a particular case of the following general theorem:\n\nTheorem. Let $F$ be a field, and $m$ a positive integer. The only $F$-linear maps $s:\\mathrm{M}_m\\left(F\\right)\\to\\mathrm{M}_m\\left(F\\right)$ which satisfy $s\\left(X_kX_{k-1}...X_1\\right) = s\\left(X_1\\right) s\\left(X_2\\right) ... s\\left(X_k\\right)$ for any $k\\in \\mathbb N$ and any $m\\times m$ matrices $X_1$, $X_2$, ..., $X_k$ (over $F$) are maps of the form ($s\\left(P\\right) = UP^TU^{-1}$ for every $P\\in\\mathrm{M}_m\\left(F\\right)$) for $U$ an invertible $m\\times m$ matrix over $F$.\n\nProof of the Theorem. This is going to use some algebra...\n\nLet $s$ be a map satisfying $s\\left(X_kX_{k-1}...X_1\\right) = s\\left(X_1\\right) s\\left(X_2\\right) ... s\\left(X_k\\right)$ for any $k\\in \\mathbb N$ and any $m\\times m$ matrices $X_1$, $X_2$, ..., $X_k$ (over $F$). Define a map  $t:\\mathrm{M}_m\\left(F\\right)\\to\\mathrm{M}_m\\left(F\\right)$ by ($t\\left(P\\right)=s\\left(P\\right)^T$ for every $P\\in\\mathrm{M}_m\\left(F\\right)$). Then, this map $t$ satisfies $t\\left(X_kX_{k-1}...X_1\\right) = t\\left(X_1\\right) t\\left(X_2\\right) ... t\\left(X_k\\right)$ for any $k\\in \\mathbb N$ and any $m\\times m$ matrices $X_1$, $X_2$, ..., $X_k$ (over $F$). In other words, $t$ is an algebra endomorphism of $\\mathrm{M}_m\\left(F\\right)$. Now, a corollary of the Noether-Skolem theorem (Corollary 2.12 in Milne's Class Field Theory) states that all endomorphisms of a central simple $F$-algebra are inner automorphism (note that it usually states this only for automorphisms, but the proof still applies to endomorphisms). Since the matrix algebra $\\mathrm{M}_m\\left(F\\right)$ is central simple, this shows that our endomorphism $t$ is an inner automorphism, i. e., that it has the form ($t\\left(P\\right) = VPV^{-1}$ for every $P\\in\\mathrm{M}_m\\left(F\\right)$) for $V$ an invertible $m\\times m$ matrix over $F$. Now, $t\\left(P\\right)=s\\left(P\\right)^T$ yields\n\n$s\\left(P\\right)=t\\left(P\\right)^T=\\left(VPV^{-1}\\right)^T = \\left(V^{-1}\\right)^TP^TV^T$.\n\nIn other words, if we define $U=\\left(V^{-1}\\right)^T$, then $s\\left(P\\right)=UP^TU^{-1}$ for every matrix $P\\in\\mathrm{M}_m\\left(F\\right)$, and the Theorem is proven."
+        },
+        {
+            "author": {
+                "name": "jgnr",
+                "id": 44083
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jun 3, 2011, 5:47 AM",
+                "year": 2011,
+                "month": 6,
+                "day": 3,
+                "hour": 5,
+                "minute": 47,
+                "formatted": "03.06.2011 05:47"
+            },
+            "text": "The official solution is actually quite nice, not algebraic at all. Here is the sketch.\n\nClick to reveal hidden text[hide]For any binary word $w$ define $(1,7)^w$ recursively as follows: \\[(1,7)^{\\emptyset}=7,\\quad(1,7)^0=23,\\quad(1,7)^1=10\\] \\[(1,7)^{wxy}=\\begin{cases}2(1,7)^w+3(1,7)^{wx},\\quad&\\text{if }x\\in\\{0,1\\},y=0\\\\3(1,7)^w+(1,7)^{wx},\\quad&\\text{if }x\\in\\{0,1\\},y=1\\end{cases}\\] Also define $\\overline{w}$ as the binary word obtained by reversing the digits of $w$.\n\nIt is easy to prove \\[(1,7)^{xyw}=((1,7)^w,(1,7)^{yw})^x,\\quad x,y\\in\\{0,1\\}\\] by induction on the length of $w$. From the above definition, it is also easy to see that $((1,7)^x,(1,7)^{xy})^z=(1,7)^{xyz}$ for $y,z\\in\\{0,1\\}$. Then we can prove $(1,7)^w=(1,7)^{\\overline{w}}$ by induction on the length of $w$ (let $w=xyz$ where $y,z\\in\\{0,1\\}$): \\[(1,7)^{\\overline{xyz}}=(1,7)^{zy\\overline{x}}=((1,7)^{\\overline{x}},(1,7)^{y\\overline{x}})^z=((1,7)^x,(1,7)^{xy})^z=(1,7)^{xyz}\\][/hide]"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Nov 28, 2013, 10:58 PM",
+                "year": 2013,
+                "month": 11,
+                "day": 28,
+                "hour": 22,
+                "minute": 58,
+                "formatted": "28.11.2013 22:58"
+            },
+            "text": "This is probably close to a record for the weirdest solution I've ever found on an olympiad problem.\n\nIt's equivalent to show that $A_n = B_n$ where $A_n = 2^na_n$, $B_n = 2^nb_n$.  In that case, $A_0 = B_0 = 1$, $A_1 = B_1 = 14$, and the recursion is $A_{n+1} = 8A_{n-1} + 6A_n$ or $A_{n+1} = 12A_{n-1} + 2A_n$.\n\n[asy][asy]\nsize(6cm);\nint n = 7;\nfor (int i=1; i <= n; ++i) {\n\tdraw( (i,0)--(i-1,0)--(i-1,1)--(i,1)--cycle );\n\tif (i <= 2) { MP(\"\\epsilon_\" + (string) i, (i,1), dir(90)); }\n\tif (i == n-2) { MP(\"\\epsilon_{n-2}\", (i,1), dir(90)); }\n\tif (i == n-1) { MP(\"\\epsilon_{n-1}\", (i,1), dir(90)); }\n}\n[/asy][/asy]\nConsider a mansion with $n$ rooms labelled $1, 2, \\dots, n$ arranged in a row. There are $n-1$ walls; we label the wall between rooms $i$ and $i+1$ with $\\epsilon_i$. Now, suppose we wish to paint each room of the mansion with one of fourteen colors, called, $\\star, 1, 2, \\dots, 13$. Note that each wall thus receives two colors.\n\nWe do this subject to two strange rules. Suppose $i,j \\neq \\star$ are two colors of a wall. For walls labelled zero, we dictate that \\[ i \\in \\left\\{ j-2, j-1, j, j+1, j+2 \\right\\} \\pmod{13}. \\] For walls labelled one, we dictate that $i = j$. If a wall is marked $\\star$, then there are no requirements.  Note also that this is symmetric in $i$ and $j$ (so the mansion retains symmetry).\n\nWe claim that $A_k$ counts the number of ways to paint the leftmost $k$ rooms of the mansion, while $B_k$ counts the number of ways to paint the rightmost $k$ rooms of the mansion. Let's look at just $A_k$ when $\\epsilon_k = 0$. Suppose we've painted the first $k-1$ rooms with the colors $c_1, \\dots, c_{k-1}$. Most of the time, we have $6$ colors we can select for $c_k$, five from the specified set plus the extra choice $\\star$. However, if $c_{k-1} = \\star$, we have an additional $8$ choices. This happens for $A_{k-2}$ mansions. The recursion $A_k = 6A_{k-1} + 8A_{k-2}$ follows.\n\nNow it's obvious $A_n = B_n$."
+        },
+        {
+            "author": {
+                "name": "darij grinberg",
+                "id": 432
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Dec 10, 2013, 2:54 AM",
+                "year": 2013,
+                "month": 12,
+                "day": 10,
+                "hour": 2,
+                "minute": 54,
+                "formatted": "10.12.2013 02:54"
+            },
+            "text": "\n\nv_Enhance wrote:\nThe recursion $A_k = 8A_{k-1} + 6A_{k-2}$ follows.\n\n\nI'm a bit confused, because this doesn't match $A_{n+1} = 8A_{n-1} + 6A_n$. Maybe you want to dictate \\[ i \\in \\left\\{ j-2, j-1, j, j+1, j+2 \\right\\} \\pmod{13} \\] for walls labelled zero, and \\[ i = j \\] for walls labelled one?\n\nOtherwise, this is a really nice solution!"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Dec 10, 2013, 2:58 AM",
+                "year": 2013,
+                "month": 12,
+                "day": 10,
+                "hour": 2,
+                "minute": 58,
+                "formatted": "10.12.2013 02:58"
+            },
+            "text": "Ah yes, I'm as careless as always. Thanks for pointing that out, I've edited the solution. "
+        },
+        {
+            "author": {
+                "name": "mathocean97",
+                "id": 83280
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Mar 31, 2014, 5:55 AM",
+                "year": 2014,
+                "month": 3,
+                "day": 31,
+                "hour": 5,
+                "minute": 55,
+                "formatted": "31.03.2014 05:55"
+            },
+            "text": "Here's my solution that I found a while ago. It's not very cool though...\nSo given a string $w$ and 2 starting terms $a_0$ and $a_1$, if we apply the $w$ recursion to $a_0, a_1$, after $k$ steps we will have the number $c_k a_0 + d_k a_1$ for some integer coefficients $c_k, d_k$. Similarly, if we apply the first $k$ terms of $w$ backwards, then we get the number $e_k a_0 + f_k a_1$, where $e_k, f_k$ would be the backwards coefficients. The coefficients are unique to the string $w$. We induct on the length of $w$ (which is $n-1$). Assume that it's true for all lengths that are at most $n-2$. Note that by the inductive hypothesis, $c_k+7d_k = e_k+7f_k$ for $k \\le n-2$.\n\nWe do casework on the last term of the sequence. Say it's $0$ ($1$ goes exactly the same way). Evaluating from the front, we would get that $a_{n-2} = c_{n-3}+7d_{n-3} = e_{n-3}+7f_{n-3}$ and $a_{n-1} = c_{n-2}+7d_{n-2} = e_{n-2}+7f_{n-2}$. Applying the $0$ to these, we get that $a_n = 2a_{n-2}+3a_{n-1} = 2(e_{n-3}+7f_{n-3}) + 3(e_{n-2}+7f_{n-2})$.\nNow, going backwards, we first apply to $0$, so we now have the terms $1, 7, 23$. Now, this is equivalent to starting a sequence with $7, 23$ and doing the first $n-2$ terms backwards. So $b_n = 7e_{n-2}+23f_{n-2}$.\n\nSo for $a_n = b_n$ to be true, $2(e_{n-3}+7f_{n-3}) + 3(e_{n-2}+7f_{n-2}) = 7e_{n-2}+23f_{n-2}$ and simplifying this gives $e_{n-3}+7f_{n-3} = 2e_{n-2}+f_{n-2}$. So proving this for any $w$ would finish this. But this is easy. Indeed, note that the RHS is equivalent to starting with $(2, 1)$ and evaluating the first $n-2$ steps backwards while the RHS is equivalent to starting a sequence with $(1, 7)$ and evaluating the first $n-3$ steps backwards. But starting with $(2, 1)$ gives the next term of $7$ under both operations, so we're done."
+        },
+        {
+            "author": {
+                "name": "MathPanda1",
+                "id": 223099
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Oct 27, 2015, 6:15 AM",
+                "year": 2015,
+                "month": 10,
+                "day": 27,
+                "hour": 6,
+                "minute": 15,
+                "formatted": "27.10.2015 06:15"
+            },
+            "text": "\n\nv_Enhance wrote:\nWe claim that $A_k$ counts the number of ways to paint the leftmost $k$ rooms of the mansion, while $B_k$ counts the number of ways to paint the rightmost $k$ rooms of the mansion. Let's look at just $A_k$ when $\\epsilon_k = 0$. Suppose we've painted the first $k-1$ rooms with the colors $c_1, \\dots, c_{k-1}$. Most of the time, we have $6$ colors we can select for $c_k$, five from the specified set plus the extra choice $\\star$. However, if $c_{k-1} = \\star$, we have an additional $8$ choices. This happens for $A_{k-2}$ mansions. The recursion $A_k = 6A_{k-1} + 8A_{k-2}$ follows.\n\n\nWhat if $\\epsilon_k = 1$? Wouldn't that add 1 more case?\nAlso, v_Enhance, what is the motivation for your very beautiful solution?\nThank you very much for all your help!"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Oct 28, 2015, 7:57 PM",
+                "year": 2015,
+                "month": 10,
+                "day": 28,
+                "hour": 19,
+                "minute": 57,
+                "formatted": "28.10.2015 19:57"
+            },
+            "text": "\n\nMathPanda1 wrote:\nWhat if $\\epsilon_k = 1$? Wouldn't that add 1 more case?\n\nYes, I just omitted it because this case is exactly the same; it gives you the other recursion.\n\nThe idea was just that I wanted to see if I could get the relation to be symmetric from left to right in the way I did... because I wanted a combinatorial interpretation, I did the doubling to get the coefficients to be $12+2=8+6$. From there it amounted to putting the right restrictions on the walls in order to get the desired cases."
+        },
+        {
+            "author": {
+                "name": "MathPanda1",
+                "id": 223099
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Oct 29, 2015, 12:02 AM",
+                "year": 2015,
+                "month": 10,
+                "day": 29,
+                "hour": 0,
+                "minute": 2,
+                "formatted": "29.10.2015 00:02"
+            },
+            "text": "Thank you very much for the motivation v_Enhance!\nBut I was wondering what the inspiration for using the walls and how you made such restrictions?\nThank you again and look forward for your reply!"
+        },
+        {
+            "author": {
+                "name": "andywu",
+                "id": 237175
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Sep 4, 2016, 9:56 AM",
+                "year": 2016,
+                "month": 9,
+                "day": 4,
+                "hour": 9,
+                "minute": 56,
+                "formatted": "04.09.2016 09:56"
+            },
+            "text": "there is my solution.\n\n$ b_{n-i+1}=(3-2\\varepsilon_{i})b_{n-i}+(2+\\varepsilon_{i})b_{n-i-1}=\\frac{-2a_{i+1}+7a_{i-1}}{-2a_{i}+a_{i-1}}b_{n-i}+\\frac{a_{i+1}-7a_{i}}{-2a_{i}+a_{i-1}}b_{n-i-1} $\n$ -2(a_{n-i}b_{i+1}-a_{n-i+1}b_{i})+(a_{n-i-1}b_{i+1}-a_{n-i+1}b_{i-1})-7(a_{n-i-1}b_{i}-a_{n-i}b_{i-1})=0 $\n$ 2(a_{n-i}b_{i+1}-a_{n-i+1}b_{i})-(a_{n-i-1}b_{i+1}-a_{n-i}b_{i})=(a_{n-i}b_{i}-a_{n-i+1}b_{i-1})-7(a_{n-i-1}b_{i}-a_{n-i}b_{i-1})=0 $\nplus them for $ i=1,2,\\dots n-2 $ and we can get $ 13(b_{n}-a_{n})=0 $\nwhich is $ b_{n}=a_{n} $"
+        },
+        {
+            "author": {
+                "name": "leminscate",
+                "id": 183609
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Nov 22, 2016, 2:56 PM",
+                "year": 2016,
+                "month": 11,
+                "day": 22,
+                "hour": 14,
+                "minute": 56,
+                "formatted": "22.11.2016 14:56"
+            },
+            "text": "Here's a really weird solution!\n\nWe define the sequence $P_0, \\cdots, P_n$ of multivariate polynomials as follows: $P_0=1, P_1=7$ and $P_{i+1} = (2+x_i)P_{i-1}+(3-2x_i)P_i$ for $i=1,\\cdots, n-1$. Note that $x_i=0$ corresponds to $\\varepsilon_i=0$ and $x_i=1$ corresponds to $\\varepsilon_i=1$. We're done if we can show that $P_n(x_1, \\cdots, x_{n-1}) = P_n(x_{n-1}, \\cdots, x_1)$. Now this follows if we can prove it with the restrictions that $x_i\\in \\left\\{-2, \\frac{3}{2}\\right\\}$, for all $i=1,\\cdots, n-1$. Observe that $P_0=1, P_1=7$, $P_{i+1}=7P_i$ if $x_i=-2$, and $P_{i+1}=\\frac{7}{2}P_{i-1}$ if $x_i = \\frac{3}{2}$. We want to show that $P_n$ is the same if we reverse the order of the $x_i$.\n\nLet $d_i$ be the power of $7$ in $P_i$. We have $d_0=0, d_1=1$, $d_{i+1}=d_i+1$ if $x_i=-2$, and $d_{i+1}=d_{i-1}+1$ if $x_i=\\frac{3}{2}$. This is an increasing sequence where the difference between consecutive terms is either $0$ or $1$. Consider the blocks of $-2$'s and $\\frac{3}{2}$'s. A $-2$ will always cause an increase by $1$ from the previous term. A block of $k$ $\\frac{3}{2}$'s, starting at $x_i$, will cause an increase of $\\left\\lfloor \\frac{k}{2} \\right\\rfloor$ from $d_i$. So if we reverse everything the amount of each increase is still the same, just occurs in a different order, so $P_n$ will have the same power of $7$. A similar argument can be done for powers of $2$, and we can then conclude that $P_n$ is the same upon reversing the $x_i$."
+        },
+        {
+            "author": {
+                "name": "solver6",
+                "id": 162946
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Dec 3, 2016, 12:28 AM",
+                "year": 2016,
+                "month": 12,
+                "day": 3,
+                "hour": 0,
+                "minute": 28,
+                "formatted": "03.12.2016 00:28"
+            },
+            "text": "From ideas similar to $\\textbf{darij grinberg}$ we see how to construct more similar problems :\n\nFirst we need to chose some symmetrical matrices $A_1, A_2, \\ldots, A_n$ and vector $v$. So we get relation $v^TA_1A_2\\ldots A_n v = v^TA_nA_{n-1}\\ldots A_1 v$.\n\nNext for every invertible $U$ we have $v_1^T A'_1A'_2\\ldots A_n v_2 = v_1^TA'_nA'_{n-1}\\ldots A'_1 v_2$, where $A'_i := UA_iU^{-1}, v_1^T := v^T U^{-1}, v_2 :=Uv$. And (conjecturally) all such examples can be constructed in  this way."
+        },
+        {
+            "author": {
+                "name": "MathStudent2002",
+                "id": 170877
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Feb 28, 2018, 2:52 AM",
+                "year": 2018,
+                "month": 2,
+                "day": 28,
+                "hour": 2,
+                "minute": 52,
+                "formatted": "28.02.2018 02:52"
+            },
+            "text": "Similar approach to lemniscate's. The problem itself is very similar to USAJMO 2011/4.\n\nDefine the polynomials $P_n$ inductively by $P_0 = 1$, $P_1 = 7$, and \\[\nP_n = (2+x_{n-1})P_{n-2} + (3-2x_{n-1})P_{n-1}\n\\]for $n\\geq 0$. We will show that $P_n(x_1,\\ldots, x_{n-1}) = P_n(x_{n-1},\\ldots, x_1)$ as well. We proceed by strong induction on $n$; the base cases of $n=1,2,3,4,5$ are easily checked by hand. For the inductive step, note that \\[\nP_n(x_1,\\ldots, x_{n-1}) = (2+x_{n-1})P_{n-2}(x_1,\\ldots, x_{n-3}) + (3-2x_{n-1})P_{n-1}(x_1,\\ldots, x_{n-2}).\n\\]Now, \\[\n\\begin{aligned}\nP_n(x_{n-1}, \\ldots, x_1) &= (2+x_1)P_{n-2}(x_{n-1},\\ldots, x_3) + (3-2x_1)P_{n-1}(x_{n-1},\\ldots, x_2)\\\\\n&= (2+x_1)P_{n-2}(x_3,\\ldots, x_{n-1}) + (3-2x_1)P_{n-1}(x_2,\\ldots, x_{n-1}). \\qquad \\qquad (\\spadesuit)\n\\end{aligned}\n\\]Now, \\[\nP_{n-1}(x_2,\\ldots, x_{n-1}) = (2+x_{n-1})P_{n-3}(x_2,\\ldots, x_{n-3}) + (3-2x_{n-1})P_{n-2}(x_2,\\ldots, x_{n-2}),\n\\]and\n\\[\nP_{n-2}(x_3,\\ldots, x_{n-1}) = (2+x_{n-1})P_{n-4}(x_3,\\ldots, x_{n-3}) + (3-2x_{n-1})P_{n-3}(x_3,\\ldots, x_{n-2}).\n\\]Substituting into $(\\spadesuit)$ and collecting $(2+x_{n-1})$ and $(3-2x_{n-1})$ terms, we see that \\[\nP_n(x_{n-1},\\ldots, x_1) = (2+x_{n-1})((2+x_1)P_{n-4}(x_3,\\ldots, x_{n-3})+(3-2x_1)P_{n-3}(x_2,\\ldots, x_{n-3}))\\]\\[+(3-2x_{n-1})((2+x_1)P_{n-3}(x_3,\\ldots, x_{n-2}) + (3-2x_1)P_{n-2}(x_2,\\ldots, x_{n-2})).\n\\]The first collapses into \\[\n(2+x_{n-1})((2+x_1)P_{n-4}(x_{n-3},\\ldots, x_{3})+(3-2x_1)P_{n-3}(x_{n-3},\\ldots, x_2))\\]\\[= (2+x_{n-1})P_{n-2}(x_{n-3},\\ldots, x_1) = (2+x_{n-1})P_{n-2}(x_1,\\ldots, x_{n-3}),\n\\]while the latter collapses into \\[\n(3-2x_{n-1})((2+x_1)P_{n-3}(x_{n-2},\\ldots, x_{3}) + (3-2x_1)P_{n-2}(x_{n-2},\\ldots, x_{2}))\\]\\[ = (3-2x_{n-1})P_{n-1}(x_{n-2},\\ldots, x_1) = (3-2x_{n-1})P_{n-1}(x_1,\\ldots, x_{n-2}),\n\\]which when summed equals $P_n(x_1,\\ldots, x_{n-1})$. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "tastymath75025",
+                "id": 150426
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Mar 2, 2018, 3:20 AM",
+                "year": 2018,
+                "month": 3,
+                "day": 2,
+                "hour": 3,
+                "minute": 20,
+                "formatted": "02.03.2018 03:20"
+            },
+            "text": "Another boring inductive solution: let $f_0 (a_{i-1}, a_i) = 2a_{i-1}+3a_i, f_1 (a_{i-1}, a_i) = 3a_{i-1}+a_i$. We'll abuse notation by letting a \"word\" be any sequence $W=f_{\\epsilon_k}f_{\\epsilon_{k-1}}...f_{\\epsilon_0}$ where $W(a_0, a_1)$ is the $k+1$th term of the sequence $\\{a_i\\}$ given by the corresponding choice of $\\epsilon_i$. Note that this matches with our earlier definition when $k=0$.\n\nWe'd like to show $W(1,7)=\\overline{W}(1,7)$, where $\\overline{W}$ denotes reversing the order. We'll induct on the length of $W$ with base cases $1,2$ obvious. For the inductive step, it's enough to show that if $A,B\\in \\{f_0, f_1\\}$, then $ABW(1,7) = \\overline{W}BA(1,7)$. Note that $\\overline{W}BA(1,7) = \\overline{W}(A(1,7), BA(1,7))$ and $ABW(1,7) = A(W(1,7), BW(1,7))=A(W(1,7), \\overline{W}B(1,7))$ so it's enough to show these latter quantities are equal. Suppose $W(a_0, a_1) = ua_0+va_1$ and $\\overline{W} (a_0, a_1) = u'a_0+v'a_1$; then by the inductive hypothesis, we have $u+7v = u'+7v'$.\n\nCase 1: $A=B=f_0$. Then $A(W(1,7), \\overline{W}B(1,7)) = A(u+7v, \\overline{W}(7,23)) = A(u+7v,  7u' + 23v') = 2(u+7v) + 3(7u' + 23v')$. Meanwhile $\\overline{W}BA(1,7) = \\overline{W}(23, 83) = 23u'+83v'$; utilizing the fact that $u+7v=u'+7v'$ proves the equality.\n\nCase 2: $A=B=f_1$. Then $A(W(1,7), \\overline{W}B(1,7)) = A(u+7v, \\overline{W} (7, 10)) = A(u+7v, 7u' + 10v') = 3(u+7v)+(7u'+10v')$; meanwhile $\\overline{W}BA(1,7) = \\overline{W} (10, 31) = 10u'+31v'$, so again the equality holds.\n\nCase 3: $A=f_0, B=f_1$. Then $A(W(1,7), \\overline{W}B(1,7)) = A(u+7v, \\overline{W}(7,10)) = A(u+7v, 7u' + 10v') = 2(u+7v) + 3(7u' + 10v')$; meanwhile $\\overline{W}BA(1,7) = \\overline{W} (23, 44) = 23u'+44v'$, so again the equality holds.\n\nCase 4: $A=f_1, B=f_0$. Then $A(W(1,7), \\overline{W}B(1,7)) = A(u+7v, \\overline{W} (7, 23)) = A(u+7v, 7u'+23v') = 3(u+7v) + (7u'+23v')$; meanwhile $\\overline{W}BA(1,7) = \\overline{W} (10, 44) = 10u'+44v'$, so again the desired equality holds.\n\nIn all four cases, we're done, so the inductive step is complete as desired."
+        },
+        {
+            "author": {
+                "name": "pandadude",
+                "id": 294313
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Jun 7, 2018, 10:31 PM",
+                "year": 2018,
+                "month": 6,
+                "day": 7,
+                "hour": 22,
+                "minute": 31,
+                "formatted": "07.06.2018 22:31"
+            },
+            "text": "I did the 4 case induction but I have a solution idea that involves combo:\nI realized that $7=3*1+2*2=1*1+3*2$(If we have 2,1 then the next term will always be 7), this gives an intuition to build a new sequence.\n\nThus, lets create a new sequence, $x_k=\\frac{a_k}{2^{n-k}}$ and $y_k=\\frac{b_k}{2^{n-k}}$\n\nNow we have $x_k=6x_{k-1}+8x_{k-2}$ if e is 0, and $x_k=2x_{k-1}+12x_{k-2}$ if e is 1. Same for $y_k$. This is nice because the 2 numbers sum to 14 in both cases. I think we need to do something with recursion that is symmetrical? If anybody has any ideas how to finish, please tell me."
+        },
+        {
+            "author": {
+                "name": "yayups",
+                "id": 177841
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Mar 5, 2020, 8:00 AM",
+                "year": 2020,
+                "month": 3,
+                "day": 5,
+                "hour": 8,
+                "minute": 0,
+                "formatted": "05.03.2020 08:00"
+            },
+            "text": "Terribly written up solution, but this is exactly how I thought of it when solving the problem.\n\nNote that \\[a_{i+1} = (2+\\varepsilon_i)a_{i-1} + (3-2\\varepsilon_i)a_i\\]and \\[a_{i+1} = (2+\\varepsilon_{n-i})a_{i-1} + (3-2\\varepsilon_{n-i})a_i.\\]Using these relations without plugging in $\\varepsilon_i=0,1$, we see that $a_n$ and $b_n$ are both $(n-1)$-degree polynomials in $\\varepsilon_1,\\ldots,\\varepsilon_{n-1}$. Furthermore, each term is squarefree by a trivial induction. It suffices to show that the polynomial for $a_n$ is symmetric under a $(\\varepsilon_1,\\ldots,\\varepsilon_{n-1})\\to(\\varepsilon_{n-1},\\ldots,\\varepsilon_1)$ interchange. It is intuitively clear that it suffices to show this for all $(\\varepsilon_1,\\ldots,\\varepsilon_{n-1})\\in\\{x,y\\}^{n-1}$ for some fixed $x$ and $y$, but we'll formally prove this by an application of Combinatorial Nullstellensatz.\n\nClaim:  Suppose we have a squarefree polynomial $P(x_1,\\ldots,x_m)$ of degree at most $m$ such that it is zero for all $(x_1,\\ldots,x_m)\\in\\{x,y\\}^m$ for some fixed $x$ and $y$. Then, $P$ is identically $0$.\n\nProof:  Suppose not, so let the degree be $d$, and let a term of maximal degree be $x_{i_1}\\cdots x_{i_d}$. By CNS, there is some $(x_1,\\ldots,x_n)\\in\\prod S_i$ where $S_{i_k}=\\{x,y\\}$ and $S_i=\\{x\\}$ for $i\\ne i_k$ for any $i$ such that \\[P(x_1,\\ldots,x_n)\\ne 0.\\]This is a contradiction, so we're done. $\\blacksquare$\n\nWe may now assume that $\\varepsilon_i\\in\\{-2,\\tfrac{3}{2}\\}$. We now have $a_{i+1}=7a_i$ if $\\varepsilon_i=-2$ and $a_{i+1}=\\frac{7}{2}a_{i-1}$ if $\\varepsilon_i=\\tfrac{3}{2}$. Let $\\delta_i=1$ if $\\varepsilon_i=-2$ and $\\delta_i=2$ if $\\varepsilon_i=\\tfrac{3}{2}$.\n\nThus, to find the value of $a_n$, we perform the following algorithm with $a_n$ initially set to $1$. Consider the number line and start at position $n$. From position $i$, jump to $i-\\delta_i$, and if $\\delta_i=1$, update $a_n$ to $7a_n$, and if $\\delta_i=2$, update $a_n$ to $7a_n/2$. If we stop at $1$, then update $a_n$ to $7a_n$, and if we stop at $0$, then we just output $a_n$ without any change. It suffices to show that this process gives the same value of $a_n$ if we reverse the initial sequence of $\\delta_i$s.\n\nIt's not hard to see that the final value of $a_n$ we get is $7^{n-x}2^{-x}$, where $x$ is the number of times we land on $i$ with $\\delta_i=2$. Thus, it suffices to show that the process gives the same value for $x$ if we flip the sequence. Indeed, it is not hard to see that \\[x=\\sum_{B}\\lceil f(B)/2\\rceil,\\]where $B$ ranges over all blocks of consecutive $2$s, and $f(B)$ is the size of the block. This stays the same if we flip the sequence, so we're done."
+        },
+        {
+            "author": {
+                "name": "pad",
+                "id": 177844
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Feb 8, 2022, 1:10 AM",
+                "year": 2022,
+                "month": 2,
+                "day": 8,
+                "hour": 1,
+                "minute": 10,
+                "formatted": "08.02.2022 01:10"
+            },
+            "text": "Nice problem. Probably a new solution.\n\nNote\n\\begin{align*}\na_{i+1} &= (3-2\\varepsilon_i)a_i+(2+\\varepsilon_i)a_{i-1}. \\qquad (\\spadesuit)\n\\end{align*}Starting with $a_0=1$ and $a_1=7$, using the above process we can write $a_k$ as a polynomial in $\\varepsilon_1,\\ldots,\\varepsilon_{k-1}$. It suffices to prove that this polynomial is invariant when we replace $\\varepsilon_1,\\ldots,\\varepsilon_{k-1}$ with $\\varepsilon_{k-1},\\ldots,\\varepsilon_1$, respectively (i.e. reverse the list of variables), since for all $n$, $b_n$ is constructed in the same way as $a_n$ but $\\varepsilon_{n-i}$ is used wherever $\\varepsilon_i$ is used instead. So now we can forget about the $b$ sequence entirely!\n\nExample: first few terms of polynomial sequence[hide]\\begin{align*}\na_0 &=1 \\\\\na_1 &= 7 \\\\\na_2 &= 23-13\\varepsilon_1 \\\\\na_3 &= 83-39\\varepsilon_1-\\varepsilon_2+26\\varepsilon_1 \\varepsilon_2 \\\\\na_4 &= 295-143\\varepsilon_1-117\\varepsilon_2-143\\varepsilon_3 \\\\\n&\\qquad +78\\varepsilon_1\\varepsilon_2+65\\varepsilon_1\\varepsilon_3+78\\varepsilon_2\\varepsilon_3-52\\varepsilon_1\\varepsilon_2\\varepsilon_3\n\\end{align*}[/hide]\n\nFix an arbitrary $n$.\nObservation 1. The polynomial for $a_n$ is squarefree in terms of the variables. This is clear since to generate $a_{i+1}$, we take a linear combination of the polynomials $a_i$ and $a_{i-1}$ whose coefficients are in terms of the new variable $\\varepsilon_i$.\nObservation 2. By Observation 1, each term in the polynomial form of $a_n$ has either 0 or 1 of each of $\\varepsilon_1,\\ldots,\\varepsilon_{n-1}$ multiplied together times some constant coefficient. So we can express $a_n$ as a table where each binary string of length $n-1$ has a corresponding coefficient.\n\nExample: first few tables[hide]The table for $a_1$ is:\n\\[\n\\begin{tabular}{cc} \n$a_1:$ & $\\emptyset$ \\\\ \n$~$ & $7$\n\\end{tabular}\n\\]The table for $a_2$ is:\n\\[\n\\begin{tabular}{ccc} \n$a_2:$ & $0$ & $1$ \\\\ \n$~$ & $23$ & $-13$\n\\end{tabular}\n\\]The table for $a_3$ is:\n\\[\n\\begin{tabular}{ccccc} \n$a_3:$ & $00$ & $10$ & $01$ & $11$ \\\\ \n$~$ & $83$ & $-39$ & $-39$ & $26$\n\\end{tabular}\n\\]The table for $a_4$ is:\n\\[\n\\begin{tabular}{ccccccccc} \n$a_4:$ & $000$ & $100$ & $010$ & $001$ & $110$ & $101$ & $011$ & $111$ \\\\ \n$~$ & $295$ & $-143$ & $-117$ & $-143$ & $78$ & $65$ & $78$ & $-52$\n\\end{tabular}\n\\][/hide]\n\nNow, let's analyze the recursive equation $(\\spadesuit)$ in terms of the binary table. We have\n\\[ a_{n+1} = 3a_n- 2\\varepsilon_n a_n + 2a_{n-1} + 1\\varepsilon_n a_{n-1}. \\]So to generate the table for $a_{n+1}$ from previous tables:\n\nTake the binary strings of $a_n$ and add $0$ to the end. Multiply the values all by $3$.\nTake the binary strings of $a_n$ and add $1$ to the end. Multiply the values all by $-2$.\nTake the binary strings of $a_{n-1}$ and add $00$ to the end. Multiply the values all by $2$.\nTake the binary strings of $a_{n-1}$ and add $01$ to the end. Multiply the values all by $1$.\n\nFinally, vector sum everything (sum up all the values for each specific binary string from the above process) to get the final table for $a_{n+1}$.\n\nWe can restate the problem as a combinatorics problem now similar to above:\n\nCombo problem wrote:\nDefine the function $f:\\text{binary strings} \\to \\mathbb{Z}$ as follows: $f(\\emptyset)=7$, $f(0)=23$, $f(1)=-13$, and\n\\begin{align*}\nf(S) &= \\mathbf{1}(\\text{$S$ ends in 0}) \\cdot 3f(S-0) \\\\\n&~ + \\mathbf{1}(\\text{$S$ ends in 1}) \\cdot (-2)f(S-1) \\\\\n&~ + \\mathbf{1}(\\text{$S$ ends in 00}) \\cdot 2f(S-00) \\\\\n&~ + \\mathbf{1}(\\text{$S$ ends in 01}) \\cdot 1f(S-01),\n\\end{align*}Prove $f(S)=f(\\overline{S})$ for all binary strings $S$.\n\n(Here, $S-S'$ denotes removing $S'$ from the end of $S$ if it's there. And $\\overline{S}$ denotes the reverse of $S$.)\n\nWe go by induction on the length of $S$. Brute force to prove the statement for all $S$ of length at most 4 (by writing out the table as shown in the example above).\nMain idea: We split into cases based on the first two and last two characters in the binary string. Use the inductive hypothesis heavily.\nSketch of finish. There's not much to the combo problem after this idea, so the remaining case-bash is a sketch. The first few cases are computed explicitly, but the rest can be filled in and are extremely similar to each other.\n\nCase 1: 00S00[hide]\\begin{align*}\nf(00S00) &= 3f(00S0)+2f(00S) \\\\\n&= 3f(0\\overline{S}00)+2f(\\overline{S}00) \\\\\n&= 3[3f(0\\overline{S}0)+2f(0\\overline{S})] + 2[3f(\\overline{S}0)+2f(\\overline{S})] \\\\\n&= 9f(0\\overline{S}0 + 6f(0\\overline{S}) + 6f(\\overline{S}0) + 4f(\\overline{S}). \n\\end{align*}[/hide] This is equal to $f(00\\overline{S}00)$ since the two middle terms have the same coefficient.\nCase 2: 00S01[hide]\\begin{align*} \nf(00S01) &= -2f(00S0)+f(00S) \\\\\n&= -2f(0\\overline{S}00)+f(\\overline{S}00) \\\\\n&= -2[3f(0\\overline{S}0)+2f(0\\overline{S})]+[3f(\\overline{S}0)+2f(\\overline{S})] \\\\\n&= -6f(0\\overline{S}0)-4(0\\overline{S})+3f(\\overline{S}0)+2f(\\overline{S}) \\\\\n\\end{align*}[/hide] 10S00[hide]$f(00\\overline{S}01)$ comes out to $-6f(0S0)-4(S0)+3f(0S)+2f(S)$, not going to write up, but very similar process to the rest (plug into rule and simplify).[/hide] These are equal.\nCase 3: 00S10[hide]Comes out to $9f(1\\overline{S})+6f(1\\overline{S})$. Not going to write up, but very similar process to the rest (plug into rule and simplify).[/hide] 01S00[hide]Comes out to $9f(0S1)+6f(S1)$. Not going to write up, but very similar process to the rest (plug into rule and simplify).[/hide] These are equal.\nCase 4: 00S11[hide]\\begin{align*}\nf(00S11) &= -2f(00S1) \\\\\n&= -2f(1\\overline{S}00) \\\\\n&= -2[3f(1\\overline{S}0)+2f(1\\overline{S})] \\\\\\\n&= -6f(1\\overline{S}0-4f(1\\overline{S}).\n\\end{align*}[/hide] 11S00[hide]$f(11\\overline{S}00)$ comes out to $-6f(0S1)-4f(S1)$. Not going to write up, but very similar process to the rest (plug into rule and simplify).[/hide] These are equal.\nCase 5: 01S01[hide]Not going to write up, but very similar process to the rest (plug into rule and simplify).[/hide] 10S10[hide]Not going to write up, but very similar process to the rest (plug into rule and simplify).[/hide] These are equal.\nCase 6: 01S10[hide]Not going to write up, but very similar process to the rest (plug into rule and simplify).[/hide] Equal to its reverse.\nCase 7: 01S11[hide]Not going to write up, but very similar process to the rest (plug into rule and simplify).[/hide] 11S10[hide]Not going to write up, but very similar process to the rest (plug into rule and simplify).[/hide] These are equal.\nCase 8: 10S01[hide]Not going to write up, but very similar process to the rest (plug into rule and simplify).[/hide] Equal to its reverse.\nCase 9: 10S11[hide]Not going to write up, but very similar process to the rest (plug into rule and simplify).[/hide] 11S01[hide]Not going to write up, but very similar process to the rest (plug into rule and simplify).[/hide] These are equal.\nCase 10: 11S11[hide]Not going to write up, but very similar process to the rest (plug into rule and simplify).[/hide] Equal to its reverse.\n\nThis finishes the induction, and the proof.\n\nRemarks[hide]I tried this problem a while back but didn't know what to do. The main keys to breaking into the problem were Observation 1 and Observation 2, which help to organize the information. It's actually kind of surprising but not really that the polynomials of $a_n$ and $b_n$ should be equal too. So the fact that $\\varepsilon_i \\in \\{0,1\\}$ is irrelevant, but it's used to write the initial nice recursive formula. This is expected by ``polynomial intuition'', and the examples I listed confirm it. Then the final case-bash works -- I omitted some of the writeups but they are very similar to each other and I included the first few. You have to make cases on both the first two and last two because of the reversing.\nSimilar idea in the finish to USAJMO 2011/4.[/hide]"
+        },
+        {
+            "author": {
+                "name": "CT17",
+                "id": 408441
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Sep 10, 2023, 7:05 PM",
+                "year": 2023,
+                "month": 9,
+                "day": 10,
+                "hour": 19,
+                "minute": 5,
+                "formatted": "10.09.2023 19:05"
+            },
+            "text": "We strong induct on $n$. The base cases $n=1,2$ are trivial and $n=3$ is easy to check.\n\nFirst, for two linear functions $k(x,y)$ and $\\ell(x,y)$, define their composition $k\\circ \\ell(x,y) = \\ell(y,k(x,y))$. Restating the problem, let $n\\ge 4$, $k_0(x,y) = 2x + 3y$ and $k_1(x,y) = 3x + y$. We have the linear functions $a = k_{\\epsilon_1}\\circ \\dots \\circ k_{\\epsilon_{n-1}}$ and $b = k_{\\epsilon_{n-1}}\\circ \\dots\\circ k_{\\epsilon_1}$ (with order of operations from left to right), and we want to show $a(1,7) = b(1,7)$. By the inductive hypothesis, $a'(1,7) = b'(1,7)$ and $a''(1,7) = b''(1,7)$ where $a' =  k_{\\epsilon_1}\\circ \\dots \\circ k_{\\epsilon_{n-2}}$, $a'' =  k_{\\epsilon_1}\\circ \\dots \\circ k_{\\epsilon_{n-3}}$, $b' =  k_{\\epsilon_{n-2}}\\circ \\dots\\circ k_{\\epsilon_1}$, and $b'' =  k_{\\epsilon_{n-3}}\\circ \\dots\\circ k_{\\epsilon_1}$.\n\nIf $\\epsilon_n = 0$, we have\n\n$$a(1,7) = 2a''(1,7) + 3a'(1,7) = 2b''(1,7) + 3b'(1,7) = 2b'(2,1) + 3b'(1,7) = b'(7,23) = k_{\\epsilon_n}\\circ b'(1,7) = b(1,7).$$\nIf $\\epsilon_n = 1$, we have\n\n$$a(1,7) = 3a''(1,7) + a'(1,7) = 3b''(1,7) + b'(1,7) = 3b'(2,1) + b'(1,7) = b'(7,10) = k_{\\epsilon_n}\\circ b'(1,7) = b(1,7).$$"
+        },
+        {
+            "author": {
+                "name": "HamstPan38825",
+                "id": 560465
+            },
+            "post_number": 25,
+            "attachments": [],
+            "date": {
+                "str": "Jan 5, 2025, 2:10 AM",
+                "year": 2025,
+                "month": 1,
+                "day": 5,
+                "hour": 2,
+                "minute": 10,
+                "formatted": "05.01.2025 02:10"
+            },
+            "text": "The arch $20\\%$ hint led me to this monstrosity, so at least I can divert some blame.\n\nLet $x_n = 2^n a_n$ and $y_n = 2^n b_n$ for each $n$. Then the existing recurrences read\n\\[x_n \\in \\{12x_{n-2} + 2x_{n-1}, 6x_{n-2} + 8x_{n-1}\\}.\\]This satisfies the important (!) property that $12+2=7 \\cdot 2 = 6+8$. In particular, we consider the following totally not contrived combinatorial problem:\n\nNew Problem wrote:\nWe have a line of $n$ cells delimited by $n-1$ walls, some of which are weak. We want to color some (not necessarily all) of the $n$ cells using $13$ different colors[hide]red, orange, yellow, chartreuse green, green, spring green, cyan, azure, blue, violet, magenta, rose, black[/hide], such that the following rules are satisfied:\n\nIf two colored cells are delimited by a weak wall, then they must be the same color;\nIf two colored cells are delimited by a strong wall, then they must be within two spaces of each other on the color wheel (we have to insert black somewhere random on the wheel unfortunately.)\n\n\n\nWe let wall $i$ from the left be weak if $\\varepsilon_i = 1$. We let $x_i$ denote the number of ways to color the first $i$ cells from the left, and $y_i$ the number of ways to color the first $i$ cells from the right. Then consider:\n\nIf the $i$th cell from the left is delimited by a weak wall from the $i-1$th cell, we can either leave it colorless, yielding $x_{i-1}$ colorings. If we color the cell, we have one of two cases:\n\nThe $i-1$th cell is colored that same color. Then our problem bijects to coloring the first $i-1$ cells in the obvious way, except that the $i-1$th cell cannot be left colorless. Hence, there are $x_{i-1} - x_{i-2}$ cases here.\nThe $i-1$th cell is left colorless. Then we just need to color the remaining $i-2$ cells, yielding $13x_{i-2}$ cases for the $13$ possible colorings of the last cell.\n\nSo this case yields $x_i = 2x_{i-1} + 12x_{i-2}$, which is what we want.\nIf the $i$th cell from the left is delimited by a strong wall from the $i-1$th wall, we can again either leave it colorless, yielding $x_{i-1}$ colorings. Otherwise:\n\nIf the $i-1$th cell is also colored, there are $5$ ways to color it and we have again a bijection to the $i-1$ case because the colors are symmetric! So there are $5\\left(x_{i-1}-x_{i-2}\\right)$ colorings here.\nIf the $i-1$th cell is left uncolored, there are again $13x_{i-2}$ ways total to color the first $i-2$ cells.\n\nThus this case yields $x_i = 6x_{i-1} + 8x_{i-2}$, which is also what we want.\n\nNow observe that both conditions are symmetric, so we get the same recursion for $\\{y_i\\}$. As $x_1 = y_1 = 14$, $x_n$ and $y_n$ both count the number of ways to color the entire line, which means that they are equal.\n\nRemark: The problem works (in the $\\{x_i\\}$ statement) in general as long as the recursion reads \\[x_n \\in \\{2a x_{n-1} + (k-2a)x_{n-2}, 2b x_{n-1} + (k-2b)x_{n-2}\\}.\\]In this case, the two types of walls permit colors with distance within $a-1$ and within $b-1$, respectively.\n\nRemark: Although this solution is slick, I think it's almost impossible to find. I was told to make the $x_n = 2^n a_n$ substitution, and even after embarking on the combinatorial construction route, finding the actual construction took me more than four hours. In particular, the idea of making a ``colorless\" color and making the other $13$ colors symmetric, which is the heart of the construction, is not natural at all to come by. In hindsight, the strong induction approach seems much easier, but my brain got hooked on ``hey this looks like a combinatorial recursion\" almost immediately, so oh well."
+        }
+    ]
+}

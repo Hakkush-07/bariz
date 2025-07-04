@@ -1,0 +1,171 @@
+{
+    "source": "2017 FKMO Day 1 Problem 2",
+    "tags": [
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "rkm0959",
+                "id": 222968
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 25, 2017, 1:42 PM",
+                "year": 2017,
+                "month": 3,
+                "day": 25,
+                "hour": 13,
+                "minute": 42,
+                "formatted": "25.03.2017 13:42"
+            },
+            "text": "For a positive integer $n$, $(a_0, a_1, \\cdots , a_n)$ is a $n+1$-tuple with integer entries.\nFor all $k=0, 1, \\cdots , n$, we denote $b_k$ as the number of $k$s in $(a_0, a_1, \\cdots ,a_n)$.\nFor all $k = 0,1, \\cdots , n$, we denote $c_k$ as the number of $k$s in $(b_0, b_1, \\cdots ,b_n)$.\nFind all $(a_0, a_1, \\cdots ,a_n)$ which satisfies $a_0 = c_0$, $a_1=c_1$, $\\cdots$, $a_n=c_n$."
+        },
+        {
+            "author": {
+                "name": "rkm0959",
+                "id": 222968
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Mar 25, 2017, 4:59 PM",
+                "year": 2017,
+                "month": 3,
+                "day": 25,
+                "hour": 16,
+                "minute": 59,
+                "formatted": "25.03.2017 16:59"
+            },
+            "text": "Seems like the answer is Spoilers[hide]$(1,2,1,0),(2,0,2,0),(2,1,2,0,0),(2,3,0,1,0,0),(3,1,1,1,0,0),(3,2,1,1,0,0)$, then just $(n-3,2,1, 0, \\cdots , 0, 1, 0, 0, 0), (n-3,3, 0, \\cdots 0, 1, 0, 0), (n-2,1,0,1,0, \\cdots , 1,0 \\cdots ). $[/hide]\n\nI have no idea how to solve this rip, I guess you need a good bound for $a_0=c_0$"
+        },
+        {
+            "author": {
+                "name": "SAUDITYA",
+                "id": 269760
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Mar 25, 2017, 5:09 PM",
+                "year": 2017,
+                "month": 3,
+                "day": 25,
+                "hour": 17,
+                "minute": 9,
+                "formatted": "25.03.2017 17:09"
+            },
+            "text": "Some Progress!\nClick to reveal hidden text[hide]See that as $a_i = c_i  => 0 \\le a_i \\le n+1$ , $\\forall i \\in(0, 1, \\cdots , n)$.\nIf $a_i =n+1$, $\\exists i \\in ( 0,1, \\cdots , n)$, then $c_i =n+1 => b_1 = b_2 = \\cdots = b_n =i$,contradiction.\nAs $0 \\le a_i \\le n$ , $\\forall i \\in(0, 1, \\cdots , n) => \\sum_{i=0}^n b_i = n+1 => \\sum_{i=0}^n c_i =n+1 => \\sum_{i=0}^n a_i =n+1$.\nBut,\n$\\sum_{i=0}^n a_i =\\sum_{i=0}^n i.b_i=>\\sum_{i=0}^n i.b_i =  \\sum_{i=0}^n b_i = n+1$\nLet $S_k = \\sum_{i=k}^n b_i$ and $S_0 = b_0$\n$=>\\sum_{i=1}^n S_k= S_1 +b_0 = n+1$\nCan anyone complete it from here?(I think there are many cases!!)[/hide]"
+        },
+        {
+            "author": {
+                "name": "talkon",
+                "id": 280046
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Mar 25, 2017, 6:06 PM",
+                "year": 2017,
+                "month": 3,
+                "day": 25,
+                "hour": 18,
+                "minute": 6,
+                "formatted": "25.03.2017 18:06"
+            },
+            "text": "My solution.[hide]Let $A=(a_0,a_1,\\ldots,a_n)$ and define $B,C$ similarly - so $C=A$.\nFirst it is clear that there is at least one zero in each of $A,B,C$, and the sum of numbers in each must be $n+1$.\nLet there be $k$ distinct numbers in $A$.\nThere will be $k$ non-zeros in $B$ and thus $n+1-k$ zeros.\nTherefore $c_0=n+1-k$, and $c_1+c_2+\\cdots+c_n=k$.\nSince $A=C$, there are also $k$ distinct numbers in $C$.\nLet these be $0, n+1-k, x_1,x_2,\\ldots,x_{k-2}$.\nThe sum of $x_i$s must be at least $1+2+\\cdots+(k-2)$ but at most $k$, and this implies $k\\leq 4$.\n\nThe rest is just some crazy case-bash (Warning: this will be long)\n\nCase 1: $k=1$\nThis is impossible since $C$ contains $0$ and $n+1-k$ and thus at least two distinct numbers.\n\nCase 2: $k=2$\nThis means $0$ and $n+1-k=n-1$ are the only two distinct numbers in $C$.\nHence $n-1\\mid c_0+c_1+\\cdots+c_n = n+1$ so $n=2,3$.\n- if $n=2$ then $C$ must be all $1$ which is impossible.\n- if $n=3$ then there must be two $2$s and two $0$s in $A$ so $B=(2,0,2,0)$ and $C=(2,0,2,0)=A$.\nThus we have an answer: $\\boxed{(2,0,2,0)}$.\n\nCase 3: $k=3$\nThis means there are three distinct numbers in $A$: $0, n-2$ and $t$.\nSome combination of these must sum to $n+1$ and these are the possible sub-cases:\n3.1 We use one n-2In this case, the $t$s sum to $3$, so there are two sub-sub-cases:\n- $t=3$ appears once\nWe calculate $B=(n-1,0,1,\\ldots,1,0,0)$ (here $\\ldots$ will always be all zeros)\nThus $C=(n-2,2,0,\\ldots,0,1,0)$ but this cannot be $A$ so no solution.\n- $t=1$ appears three times\nHere $B=(n-3,3,0,\\ldots,0,1,0)$ and so $C=(n-2,1,0,1,\\ldots,1,0,0,0)$.\nTo avoid the $1$s clashing, we must have $n=5$ or $n\\geq 7$, so we get the solutions $\\boxed{(3,1,1,1,0,0)}$ and $\\boxed{(n-2,1,0,1,\\ldots,1,0,0,0), n\\geq 7}$.\n3.2 We use at least two n-2'sSince $t\\geq 1$, $2(n-2)+1\\leq n+1$, so $n\\leq 4$.\n- $n=1,2$ impossible as $n-2>0$.\n- $n=3$ so $n-2=1$ and $A$ must consist of $0,1,1,2$ and this leads to the solution $\\boxed{(1,2,1,0)}$.\n- $n=4$ so $n-2=2$ and $A$ must consist of $0,0,1,2,2$ and this leads to the solution $\\boxed{(2,1,2,0,0)}$.\n\nCase 4: $k=4$\nThis means there are four distinct numbers in $A$: $0, n-3, t, u$ where WLOG $t<u$.\nSome combination of these must sum to $n+1$ and again we consider sub-cases based on the number of $n-3$ used.\n4.1 We use one n-3The $t$s and $u$s sum to $4$ so they must be $1,1,2$ or $1,3$\n- $1,1,2$\nWe calculate $B=(n-3,2,1,\\ldots,1,0,0,0)$ and $C=B$\nTo avoid the numbers clashing we must have $n\\geq 6$ and so we get the answer $\\boxed{(n-3,2,1,\\ldots,1,0,0,0), n\\geq 6}$.\n- $1,3$\nWe calculate $B=(n-2,1,0,1,\\ldots,1,0,0,0)$ and $C=(n-3,3,\\ldots,1,0,0)$\nAgain we can check that $n=5$ or $n\\geq 7$ so the answers are $\\boxed{(2,3,0,1,0,0)}$ and $\\boxed{(n-3,3,\\ldots,1,0,0), n\\geq 7}$.\n4.2 We use at least two n-3'sSince $t+u\\geq 3$, $2(n-3)+3\\leq n+1$ so $n\\leq 4$. It is easy to see that there are no solutions here.\n\nTo conclude, this is the list of solutions.\n$\\boxed{(1,2,1,0)}$ $\\boxed{(2,0,2,0)}$ $\\boxed{(2,1,2,0,0)}$\n$\\boxed{(2,3,0,1,0,0)}$ $\\boxed{(3,1,1,1,0,0)}$\n$\\boxed{(n-3,2,1,\\ldots,1,0,0,0), n\\geq 6}$\n$\\boxed{(n-3,3,\\ldots,1,0,0), n\\geq 7}$\n$\\boxed{(n-2,1,0,1,\\ldots,1,0,0,0), n\\geq 7}$[/hide]"
+        },
+        {
+            "author": {
+                "name": "math90",
+                "id": 209049
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Mar 25, 2017, 7:24 PM",
+                "year": 2017,
+                "month": 3,
+                "day": 25,
+                "hour": 19,
+                "minute": 24,
+                "formatted": "25.03.2017 19:24"
+            },
+            "text": "The problem can be much easier if you know this problem."
+        },
+        {
+            "author": {
+                "name": "babu2001",
+                "id": 287722
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Mar 25, 2017, 11:14 PM",
+                "year": 2017,
+                "month": 3,
+                "day": 25,
+                "hour": 23,
+                "minute": 14,
+                "formatted": "25.03.2017 23:14"
+            },
+            "text": "The solution has already been provided by @talkon but the configuration is exciting and here are some interesting (?) things I found.\n\nLet the uppercase letter denote the sequence, so $X=(x_i)_{0\\leq i\\leq n}$ as an example and similarly. We shall consider sequences having their elements ranging from $0$ to $n $, since $B $ and $C $ clearly satisfy this condition by definition hence so does $A=C $. Let $\\Gamma $ be the set of all $(n+1)$-tuple of integers all of whose elements are non-negative integers less than $(n+1) $. Henceforth all sequences $X $ that shall be considered $\\in \\Gamma $. Clearly $A,B,C\\in\\Gamma $ by previous observation. Let $f: \\Gamma\\longrightarrow\\Gamma $ be the function that replaces a sequence $X $ with $Y $ where $y_i= $ number of occurences of $i $ in $X $. Thus $B=f (A),A=f (B) $. So here are some interesting observations.\n\n$\\text {Lemma 1:}$ For a sequence $X\\in\\Gamma, f^{-1}(X) $ exists if and only if $\\sum_{i=0}^nx_i=(n+1).$\n\n$\\text {Proof}: $ Suppose there exists $Y\\in\\Gamma $ such that $f (Y)=X $, then $x_i $ is the number of occurences of $i $ in $Y $. Hence $\\sum_{i=0}^nx_i $ is equal to the number of elements of $Y $ that are smaller than $(n+1) $. Since all the elemnts of $Y $ satisfy this condition, $\\sum_{i=0}^nx_i $ is equal to the number of elements of $Y $ which is $(n+1) $.\nNow suppose $\\sum_{i=0}^nx_i=(n+1) $ then consider a sequence $Y $ which has $x_i $ occurences of $i$, this is clearly possible simply let $y_i=t\\forall \\sum_{r=0}^{t-1}x_r\\leq i <\\sum_{r=0}^{t}x_r$.\nHence the claim is proven.\n\n$\\text {Lemma 2}: $ For any $X\\in\\Gamma $ let $Y=f (X)$, then $\\sum_{i=0}^nx_i=\\sum_{i=0}^niy_i $.\n\n$\\text {Proof}:$ $y_i $ is the number of occurences of $i $ in $X $, hence $iy_i $ is the sum of all such occurences in $X $. Hence $\\sum_{i=0}^niy_i $ is the sum of all numbers in $X $ smaller than $(n+1) $, since all elements of $X $ are smaller than $(n+1) $, we conclude that tjis sum is equal to sum of elements of $X $ hence the claim follows.\n\n$\\text {Lemma 3}: $ For any $X\\in\\Gamma, f^{-1}(f^{-1}(X))$ exists if and only if $\\sum_{i=0}^nx_i=\\sum_{i=0}^nix_i=(n+1) $.\n\n$\\text {Proof}: $ Suppose $f^{-1}(f^{-1}(X)) $ exists. Put $f (Y)=X,f (Z)=Y $, then $\\text {Lemma 1} $ applied to $X $ and $Y $ tells us $\\sum_{i=0}^nx_i=\\sum_{i=0}^ny_i=(n+1) $. Applying $\\text {Lemma 2} $ to $X $ we obtain $\\sum_{i=0}^nix_i=\\sum_{i=0}^ny_i=(n+1) $.\nNow suppose $\\sum_{i=0}^nx_i=\\sum_{i=0}^nix_i=(n+1) $. Then $\\text {Lemma 1} $ tells us that $Y\\equiv f^{-1}(X)\\in\\Gamma$. Then $\\text {Lemma 2} $  applied to $Y $ tells us that $\\sum_{i=0}^ny_i=\\sum_{i=0}^nix_i=(n+1) $, hence $\\text {Lemma 1} $ applied to $Y $ tells us that $Z\\equiv f^{-1}(Y)\\in\\Gamma $, hence $Z\\equiv f^{-1}(f^{-1}(X)) $ exists.\nHence the claim is proven.\n\n\nThese are all the observations that I could make. Can someone find more properties amd completely characterise $f $ on $\\Gamma $?"
+        },
+        {
+            "author": {
+                "name": "tenplusten",
+                "id": 288210
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Aug 16, 2017, 3:13 PM",
+                "year": 2017,
+                "month": 8,
+                "day": 16,
+                "hour": 15,
+                "minute": 13,
+                "formatted": "16.08.2017 15:13"
+            },
+            "text": "This problem sems to be too similar to 2001 C5.But can anyone continue this idea.\nCounting in two ways we get\n$n+1=a_0+...+a_n=b_0+...+b_n=0*a_0+...+n*a_n=0*b_0+...+n*b_n $"
+        },
+        {
+            "author": {
+                "name": "vsathiam",
+                "id": 130234
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Oct 3, 2017, 11:47 PM",
+                "year": 2017,
+                "month": 10,
+                "day": 3,
+                "hour": 23,
+                "minute": 47,
+                "formatted": "03.10.2017 23:47"
+            },
+            "text": "\n\nrkm0959 wrote:\nSeems like the answer is Spoilers[hide]$(1,2,1,0),(2,0,2,0),(2,1,2,0,0),(2,3,0,1,0,0),(3,1,1,1,0,0),(3,2,1,1,0,0)$, then just $(n-3,2,1, 0, \\cdots , 0, 1, 0, 0, 0), (n-3,3, 0, \\cdots 0, 1, 0, 0), (n-2,1,0,1,0, \\cdots , 1,0 \\cdots ). $[/hide]\n\nI have no idea how to solve this rip, I guess you need a good bound for $a_0=c_0$\n\n\nHow did you get/think of the last two generalized n-tuples? I spent quite a while bashing with babu2001-like logic and kind of gave up after finding the other stuffs..."
+        },
+        {
+            "author": {
+                "name": "mathaddiction",
+                "id": 524652
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Oct 2, 2020, 7:23 AM",
+                "year": 2020,
+                "month": 10,
+                "day": 2,
+                "hour": 7,
+                "minute": 23,
+                "formatted": "02.10.2020 07:23"
+            },
+            "text": "If $n=0,1,2$ there are no solutions. When $n=3$ it is easy to check that the only solutions are $(1,2,1,0)$ and $(2,0,2,0)$. Now assume $n\\geq 4$.\nSuppose $a,b,c$ are such sequences. Now since $c_i$ are integers in the range $[0,n+1]$, $a_i$ are also integers in that range. If $c_i=n+1$ for some $i$ then $b$ is a constant sequence, which obviously yields no solution. Hence all the integers are in the range $[0,n]$. Therefore, we have\n$$b_0+b_1+...+b_n=n+1\\qquad(1)$$and similarly $$c_0+c_1+...+c_n=a_0+a_1+...+a_n=n+1\\qquad(2)$$$\\noindent\\rule{15.5cm}{0.01pt}$\nNow obviously $a_0,b_0,c_0$ are all positive.\nCLAIM. $a_0-1\\leq b_0\\leq a_0+1$\nProof. \nSuppose that there are $m$ integers which are positive among $a_1,...,a_n$. On one hand, each of those postive integer belongs to one of $b_1,b_2,...,b_n$, hence\n$$m=b_1+b_2+...+b_n-1=n-b_0 \\qquad(3)$$On the other hand each of those integer is at least $1$, hence\n$$m\\leq a_1+a_2+...+a_n=n+1-a_0\\qquad(4)$$This implies $a_0-1\\leq b_0$.\nBy symmetry we have $b_0-1\\leq c_0=a_0$. This proves the CLAIM. $\\blacksquare$\n$\\noindent\\rule{15.5cm}{0.01pt}$\nNow we are just left with some boring casework.\nCASE I: $b_0=a_0-1$\nLet $x_1,x_2,...,x_m$ be the positive integers among $b_1,b_2,...,b_m$. Then from $(3)$ $m=n-b_0$ while $x_1+x_2+...+x_m=a_1+a_2+...+a_n=n+1-a_0=n-b_0$, hence each of the $x_is$ equals $1$.\nHence $b_i=0$ for all $i\\neq a_0,1,0$. Therefore $a_0=c_0\\geq n-2\\neq 0,1$. THis implies $c_0=n-2=a_0$, hence $b_0=n-3$. Therefore $b_1=3$ and $b_{n-2}=1$, while all other numbers are $0$. This yields the solution $(a_0,a_1,...,a_n)=(n-2,1,0,1,0,...0,1,0,0,0)$, where $n\\geq 6$. When $n=5$ we have $(3,1,1,1,0,0), (3,2,1,1,0,0)$ as the other solution.\n\nCASE II: $b_0=a_0$\nSimilarly, $x_1+x_2+...+x_m=a_1+a_2+...+a_n=n+1-b_0$, while $m=n-b_0$. Therefore exactly one $x_i$ equals $2$ while the others are all equal to $1$. Hence $b_i=0$ for all $i\\neq a_0,2,1,0$. For all $n>5$ we have $a_0\\geq n-3\\neq 0,1,2$. Hence $a_0=n-3$, $b_1=2$, $b_1=1$. This yields the solution $(a_0,a_1,...,a_n)=(n-3,2,1,0,...0,,1,0,0,0)$. When $n=4$ we have another solution namely $(2,1,2,0,0)$.\n\nCASE III: $b_0=a_0+1$.\nSimilarly, $x_1+x_2+...+x_m=a_1+a_2+...+a_n=n+2-b_0$, while $m=n-b_0$. Therefore they are either $3,1,1,...,1$ or $2,2,1,...,1$. For the former, we have $a_0=n-3$ and $b_1=b_3=b_{n-3}=1$. This yields the solution $(a_0,a_1,...,a_n)=(n-3,3,0,...,0,1,0,0)$. For the latter we have $a_0=n-2$, which is impossible since $a_0+2+2>n+1$. For $n=5 $ we also have $(2,3,0,1,0,0)$."
+        }
+    ]
+}

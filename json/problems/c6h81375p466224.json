@@ -1,0 +1,84 @@
+{
+    "source": "Taiwan 1nd TST, 2nd day, problem 6",
+    "tags": [
+        "function",
+        "inequalities",
+        "combinatorics proposed",
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "k2c901_1",
+                "id": 7545
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 29, 2006, 2:26 PM",
+                "year": 2006,
+                "month": 3,
+                "day": 29,
+                "hour": 14,
+                "minute": 26,
+                "formatted": "29.03.2006 14:26"
+            },
+            "text": "Every square on a $n\\times n$ chessboard is colored with red, blue, or green. Each red square has at least one green square adjacent to it, each green square has at least one blue square adjacent to it, and each blue square has at least one red square adjacent to it. Let $R$ be the number of red squares. Prove that $\\displaystyle \\frac{n^2}{11} \\le R \\le \\frac{2n^2}{3}$."
+        },
+        {
+            "author": {
+                "name": "JellyWorld",
+                "id": 16674
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Mar 30, 2006, 8:52 PM",
+                "year": 2006,
+                "month": 3,
+                "day": 30,
+                "hour": 20,
+                "minute": 52,
+                "formatted": "30.03.2006 20:52"
+            },
+            "text": "\n\nk2c901_1 wrote:\nEvery square on a $n\\times n$ chessboard is colored with red, blue, or green. Each red square has at least one green square adjacent to it, each green square has at least one blue square adjacent to it, and each blue square has at least one red square adjacent to it. Let $R$ be the number of red squares. Prove that $\\displaystyle \\frac{n^2}{11} \\le R \\le \\frac{2n^2}{3}$.\n\nIs diagonal adjacency counted?"
+        },
+        {
+            "author": {
+                "name": "gauss2",
+                "id": 22202
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Sep 14, 2006, 10:25 AM",
+                "year": 2006,
+                "month": 9,
+                "day": 14,
+                "hour": 10,
+                "minute": 25,
+                "formatted": "14.09.2006 10:25"
+            },
+            "text": "who can slove it\ni think its not easy"
+        },
+        {
+            "author": {
+                "name": "redkimchi",
+                "id": 13743
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Sep 15, 2006, 4:17 PM",
+                "year": 2006,
+                "month": 9,
+                "day": 15,
+                "hour": 16,
+                "minute": 17,
+                "formatted": "15.09.2006 16:17"
+            },
+            "text": "I'll assume diagonal adjacency is not counted.\n\nLet X be the set of all cells in the chessboard. Then we know #X = $n^{2}$.\nLet R, G and B be the set of all RED cells, the set of all GREEN cells, and the set of all BLUE cells. you know #R+#G+#B = #X\nFor x in X, let N(x) = {y in X | y is adjacent to x }. I know #N(x) <= 4.\n\nThere exists a function F : X -> X satisfying the following three conditions :\n(1) If r $\\in$ R then F(r) $\\in$ G $\\cap$ N(r).\n(2) If g $\\in$ G then F(g) $\\in$ B $\\cap$ N(g).\n(3) If b $\\in$ B then F(b) $\\in$ R $\\cap$ N(b).\n\nF is fixed from now on.\n\nR_1 = { r in R | r, F(r) and F(F(r)) are either on the same row or on the same column }\nR_2 = R \\ R_1\n\nFor example, if r $\\in$ R_1 and g = F(r) and b = F(F(r)) then the arrangement of r, g and b must be one of the following 4 forms.\nr       b\ng       g       r g b       b g r\nb       r\n\nIf r $\\in$ R_2 then the arrangement must be one of the following 8 forms.\nr g     b   r       r\n  b   r g   g b   b g   ...  and the rest 4 cases.\n\nWe'll say a function f : Y -> Z is at-most-d to one if for each z $\\in$ Z we have $\\# f^{-1}(z)$ <= d. Remember that then we have #Y <= d #Z.\n\nClaim:  the six important inequalities.\n\n#R_1 <=   #G\n#R_2 <= 2 #G\n#R_1 <= 3 #B\n#R_2 <= 4 #B   (they are 1,2,3,4. beautiful)\n\n#R <= 3 #G\n#R <= 7 #B\n\nProof: 5th ineq follows from 1st and 2nd. 6th ineq follows from 3rd and 4th. Now we only have to prove the first 4 ineqs.\nLet $(F\\mid R_{1})$ be the restriction of F on R_1. Considering possible rgb arrangements, we can show that (F|R_1) is injective. Hence the 1st ineq.\nAlso we can show the function $(F\\mid R_{2})$ is at-most-2 to one, considering rgb arrangements. Hence the 2nd ineq.\n$(F^{2}\\mid R_{1})$ is at-most-3 to one (Considering that one of N(b) is red, thus blocking one possible pre-image of F^2. Hence at-most-3. ) Hence the 3rd ineq.\n$(F^{2}\\mid R_{2})$ is at-most-4 to one. Hence the 4th ineq.\nDone the six inequalities.\n\nApply the proof of 5th and 6th inequalities to cyclic permutations of R,G and B, we have another four ineqs.\n\n#G <= 3 #B\n#G <= 7 #R\n\n#B <= 3 #R\n#B <= 7 #G\n\nWe've collected enough ineqs to do the lower and the upper bound of #R.\n\nThe lower bound.\n11 #R = #R + 7 #R + 3 #R >= #R + #G + #B = #X\n\nThe upper bound.\nRecall the four inequalities which I called 'beautiful'.\nTo get the upper bound, we do   2 (1st ineq) + (2nd ineq) + (4th ineq).\n2 #R <= 2 #R_1 + #R_2 + #R_2 <=  2 #G + 2 #G + 4 #B = 4 (#G+#B) = 4 ( #X - #R)\nHence, 3 #R <= 2 #X .\n\nDone the 1/11 <= #R/#X <= 2/3. sloved it.\n\nI'm wondering if there is a nice at-most-2 to 1 function from R to G $\\cup$ B. That would make a delicious proof of #R/#X <= 2/3. Let's try to find it.\n\n- [edit]\nRemark: what's done to get the lower bound. If we apply it to get an upper bound, we get #R/#X <= 21/31. The motivation for partitioning R into R_1 and R_2 is to lower this upper bound from 21/31 to 2/3."
+        }
+    ]
+}

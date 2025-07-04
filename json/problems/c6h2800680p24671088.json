@@ -1,0 +1,174 @@
+{
+    "source": "Turkey TST 2022 P9 Day 3",
+    "tags": [
+        "combinatorics",
+        "combinatorics proposed",
+        "inequalities",
+        "graph theory"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "electrovector",
+                "id": 418027
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 13, 2022, 3:01 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 13,
+                "hour": 15,
+                "minute": 1,
+                "formatted": "13.03.2022 15:01"
+            },
+            "text": "In every acyclic graph with 2022 vertices we can choose $k$ of the vertices such that every chosen vertex has at most 2 edges to chosen vertices. Find the maximum possible value of $k$."
+        },
+        {
+            "author": {
+                "name": "L567",
+                "id": 554221
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Mar 13, 2022, 4:37 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 13,
+                "hour": 16,
+                "minute": 37,
+                "formatted": "13.03.2022 16:37"
+            },
+            "text": "Take the star graph so we have $k \\le 3$. To show we can always pick $3$, choose a leaf, its neighbour and an arbitrary other vertex, so nothing can be adjacent to all three of these, done."
+        },
+        {
+            "author": {
+                "name": "hakN",
+                "id": 682170
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Mar 13, 2022, 5:21 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 13,
+                "hour": 17,
+                "minute": 21,
+                "formatted": "13.03.2022 17:21"
+            },
+            "text": "Every chosen vertex must have at most 2 chosen neighbors, not every vertex."
+        },
+        {
+            "author": {
+                "name": "CahitArf",
+                "id": 790682
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Mar 14, 2022, 11:43 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 14,
+                "hour": 23,
+                "minute": 43,
+                "formatted": "14.03.2022 23:43"
+            },
+            "text": "I guess the answer is 1517 ,is it?"
+        },
+        {
+            "author": {
+                "name": "CANBANKAN",
+                "id": 426410
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Mar 17, 2022, 9:53 AM",
+                "year": 2022,
+                "month": 3,
+                "day": 17,
+                "hour": 9,
+                "minute": 53,
+                "formatted": "17.03.2022 09:53"
+            },
+            "text": "The answer is $1517$. In general, if $f(n)$ is the answer for $n$ vertices, then $f(4k+r)=3k+r$ where $r\\in \\{0,1,2,3\\}$. Another way of putting it is $f(n)=\\lceil \\frac{3n}{4} \\rceil$\n\nConstruction: $k$ star graphs of $4$ vertices plus $r$ isolated vertices. There are $4k+r$ vertices total and from each star tree we must miss at least one vertex.\n\nIt remains to prove that this bound is optimal. Since the more edges the harder, we can assume the graph is a tree. For integers $n,k$, let $R(n,k)$ denote the specific integer in $[0,k)$ such that $k\\mid n-R(n,k)$\n\n Claim: [Induction to prove that induction works]  Let $T$ be a tree on $n (n\\ge 4)$ vertices. There exists a vertex such that upon its removal, the tree is split into subtrees with sizes $s_1,\\cdots,s_k$ where $\\sum\\limits_{j=1}^k R(s_j,4)\\ge R(n,4)+3$.\n\nWe prove this claim by minimality, where $n=4,5,6,7,8$ can done by removing the centroid (the vertex such that upon its removal, splits into subtrees of size at most $\\frac n2$, so for $n=4,5,6,7$ the sum is simply $n-1$) of the tree. We just need $\\sum\\limits_{j=1}^k R(s_j,4)\\ge 3$ since $\\sum\\limits_{j=1}^k R(s_j,4) \\equiv \\sum s_j \\equiv n-1(\\bmod\\; 4)$\n\nCase 1: there exists an edge $e$ such that there are $4m$ vertices to one side (WLOG left).\n\nLet $R$ be the induced subgraph of the vertices on the right side. If $|R|\\ge 4$, then by inductive hypothesis we can split $R$ as needed, and the $4m$ vertices won't affect the subtree sizes mod $4$. It follows $|R|<4$. However, if I remove the vertex on the left of $e$ then the left subtrees form a sum $3$ mod 4, then the sum of the remainders is at least $3+R(|R|,4)=3+R(n,4)$, as needed.\n\nCase 2: such edge doesn't exist.\n\nThere exists vertices with degree at least 3, or we can take the entire tree. Remove it. After its removal, by definition of case 2, each subtree upon removal must have a size that is not a multiple of 4. Therefore, $\\sum R(s_j,4)\\ge \\sum 1 \\ge 3$\n\nArmed with this claim, we do another induction to prove that $f(4k+r)=3k+r$, or $f(n)=\\lceil \\frac{3n}{4} \\rceil$. We can remove a vertex (i.e. choose to NOT select) such that upon its removal, $\\sum\\limits_{j=1}^k R(s_j,4)\\ge R(n,4)+3$. This means if $s_j=4k_j+r_j$ then I am taking $3\\sum k_j + \\sum r_j$ while I need $3\\sum k_j + \\lceil 3(\\sum r_j+1)/4 \\rceil$. Since $x\\ge \\lceil 3(\\sum r_j+1)/4 \\rceil \\leftrightarrow x\\ge 3$, we are done.\n\nRemarks[hide]Induction is especially powerful in trees. Sometimes you can use induction to show you can induct down \n\nThis method is generalizable to solve the following problem: let $T$ be a tree with $n$ vertices, then we can select a set of vertices with size at least $\\lceil \\frac{n(k+1)}{k+2} \\rceil$ such that in its induced subgraph, no vertex has degree greater than $k$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "estetasks",
+                "id": 830018
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Mar 17, 2022, 6:09 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 17,
+                "hour": 18,
+                "minute": 9,
+                "formatted": "17.03.2022 18:09"
+            },
+            "text": "Is R(n,4) the Ramsey number?"
+        },
+        {
+            "author": {
+                "name": "CANBANKAN",
+                "id": 426410
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Mar 17, 2022, 6:20 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 17,
+                "hour": 18,
+                "minute": 20,
+                "formatted": "17.03.2022 18:20"
+            },
+            "text": "The remainder haha. Very sorry"
+        },
+        {
+            "author": {
+                "name": "799786",
+                "id": 799786
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Mar 17, 2022, 6:23 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 17,
+                "hour": 18,
+                "minute": 23,
+                "formatted": "17.03.2022 18:23"
+            },
+            "text": "\n\nestetasks wrote:\nIs R(n,4) the Ramsey number?\n\nIf it's the Ramsey number, then there's no exact answer to this problem by that approach lol"
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Oct 24, 2023, 4:09 PM",
+                "year": 2023,
+                "month": 10,
+                "day": 24,
+                "hour": 16,
+                "minute": 9,
+                "formatted": "24.10.2023 16:09"
+            },
+            "text": "induct to winduct\n\n\nLet the graph be $T$ and call a vertex subset good if the induced subgraph formed by it has maximum degree $2$. Replace $2022$ with $n$. Then the answer is $\\lceil \\tfrac{3}{4}n \\rceil$.\n\nConstruction: Let $n=4a+b$ with $0 \\leq b<4$. Then construct $a$ disjoint star graphs on $4$ vertices each, as well as $b$ isolated vertices. It is evident that we may choose at most $3$ vertices for each star graph, which means we can choose at most $3a+b$ vertices total. This clearly translates to $\\lceil \\tfrac{3}{4}n \\rceil$.\n\nBound: We use induction, with $n \\leq 4$ being manually verifiable. Let the graph be $T$ and WLOG let it be connected, since removing edges preserves the validity of a chosen set of vertices. Consider the longest path $v_0\\ldots v_m$ in $T$; clearly $m \\geq 2$. By deleting $v_1$ we get some number of connected components, two of which are $v_0$ and the connected component containing $v_1\\ldots v_m$. Then all the other connected components must be single vertices as well, else we get a longer path. Let $v_0=w_1$ and let $w_2,\\ldots,w_k$ be the other single-vertex components generated.\n\nIf $k=1$, then $\\deg v_1=1$, so we may take a maximal good subset of $T \\setminus \\{v_1\\}$ and add a vertex to it. By inductive hypothesis this is enough.\n\nIf $k=2$. Consider $T':=T \\setminus \\{v_1,w_1,w_2,v_2\\}$. This contains $n-4$ vertices, so by inductive hypothesis it has a good subset with at least $\\tfrac{3}{4}(n-4)=\\tfrac{3}{4}n-3$ vertices. Then we add $v_1,w_1,w_2$ to this good subset of $T'$, which yields a good subset of $T$ since none of these vertices are adjacent to $T'$, containing at least $\\tfrac{3}{4}n$ vertices.\n\nIf $k \\geq 3$, then consider $T':=T \\setminus \\{v_1,w_1,\\ldots,w_k\\}$, which contains $n-k-1$ vertices. By adding $w_1,\\ldots,w_k$ to a maximal good subset of $T'$, by inductive hypothesis this gives a good subset of $T$ containing at least\n$$\\frac{3}{4}(n-k-1)+k=\\frac{3}{4}n+\\frac{1}{4}k-\\frac{3}{4} \\geq \\frac{3}{4}n$$vertices, so we're done.\n\nCombining these cases finishes the problem. $\\blacksquare$\n\nRemark: I think the $k=2$ case is actually harder than the others. This writeup perhaps hides the actual idea behind the $k=2$ case.\n\nThe idea for $k \\geq 3$ actually works for $k=2$ as well, so long as $n \\not \\equiv 3 \\pmod{4}$. When $n \\equiv 3 \\pmod{4}$ we have to try to induct some other way. If I delete an edge $\\overline{vw}$\u2014which is potentially nice, since the number of vertices stays the same and we only have to worry about one possible \"collision\"\u2014and split $T$ into two subgraphs to apply inductive hypothesis on, this would work as long as one $v,w$ isn't chosen in the maximal good subset of its respective subgraph. The resulting subgraphs are either $1$ and $2$ mod $4$, or $3$ and $4$ mod $4$. Then the tricky, slick idea is that in the latter case we may actually delete the vertex in the $4 \\pmod{4}$ subgraph, resulting in something with $3 \\pmod{4}$ vertices, and apply inductive hypothesis on the result, the size of the good subset supplied doesn't change when we do this! So if we can delete an edge and split $T$ into subgraphs which are $3$ and $4$ mod $4$ then we just win. It turns out that there's a very easy way to do this: just look at the vertices we already know!\n\nOf course, I think it's also possible to arrive at this thought process by considering vertex deletions instead of this somewhat convoluted edge deletion, but I thought about this and got nowhere immediately; perhaps the idea is more concealed, especially since arbitrary vertex deletions would naturally be seen as producing multiple subgraphs, not just two, and therefore the idea to actually use the $n \\equiv 3 \\pmod{4}$ condition this way is less evident. This is similar to what CBK does in #6."
+        }
+    ]
+}

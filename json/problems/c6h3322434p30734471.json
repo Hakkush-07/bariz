@@ -1,0 +1,63 @@
+{
+    "source": "Serbia TST 2024, P6",
+    "tags": [
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "a_507_bc",
+                "id": 788312
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "May 18, 2024, 6:50 PM",
+                "year": 2024,
+                "month": 5,
+                "day": 18,
+                "hour": 18,
+                "minute": 50,
+                "formatted": "18.05.2024 18:50"
+            },
+            "text": "In the plane, there is a figure in the form of an $L$-tromino, which is composed of $3$ unit squares, which we will denote by $\\Phi_0$. On every move, we choose an arbitrary straight line in the plane and using it we construct a new figure. The $\\Phi_n$, obtained in the $n$-th move, is obtained as the union of the figure $\\Phi_{n-1}$ and its axial reflection with respect to the chosen line. Also, for the move to be valid, it is necessary that the surface of the newly obtained piece to be twice as large as the previous one. Is it possible to cover the whole plane in that process?"
+        },
+        {
+            "author": {
+                "name": "R8kt",
+                "id": 808409
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "May 25, 2024, 1:35 PM",
+                "year": 2024,
+                "month": 5,
+                "day": 25,
+                "hour": 13,
+                "minute": 35,
+                "formatted": "25.05.2024 13:35"
+            },
+            "text": "Bumpbump"
+        },
+        {
+            "author": {
+                "name": "YaoAOPS",
+                "id": 552480
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jun 8, 2024, 11:55 AM",
+                "year": 2024,
+                "month": 6,
+                "day": 8,
+                "hour": 11,
+                "minute": 55,
+                "formatted": "08.06.2024 11:55"
+            },
+            "text": "Here's a localization of the official solution as can be found at here.\n\nSolution[hide]The answer is in fact yes.\n\nFirst, construct the following figure consisting of four $2 \\times 3$ rectangles.\n\n[asy][asy]\nimport geometry;\nsize(10cm);\n\n  int W=5;\n  int H=6;\n  for (int i=-W; i<=W; ++i) {\n  draw( (i,-H+1)--(i,H), rgb(\"333333\")+dotted );\n  }\n  for (int i=-H+1; i<=H; ++i) {\n  draw( (-W,i)--(W,i), rgb(\"333333\")+dotted );\n  }\n\npen purpleL = purple+white+white;\npen pinkL = pink+white+white;\nvoid drawL(real a, real b, pen c=pinkL, pen d=pinkL) {\n    filldraw(shift(0,0.5+b*-0.5)*((2*a,2*b)--(4*a,2*b)--(4*a,4*b)--(3*a,4*b)--(3*a,3*b)--(2*a,3*b)--cycle), c);\n    filldraw(shift(0,0.5+b*-0.5)*((2*a,3*b)--(2*a,5*b)--(4*a,5*b)--(4*a,4*b)--(3*a,4*b)--(3*a,3*b)--cycle), d);\n}\n\ndrawL(1,1);\ndrawL(-1,1, purpleL);\ndrawL(1,-1);\ndrawL(-1,-1);\n\ndraw(line((0,0), (1,1)), dashed+red);\ndraw(line((0,0.5), (1, 0.5)), dashed+red+blue);\ndraw(line((0,0), (0, 1)), dashed+red+blue+blue);\n[/asy][/asy]\nThis can be done by reflecting about the red, pink, purple lines in that order starting from the purple $L$-tromino.\nFor simplicity, we can then take a scaling that instead makes it so we are considering $1 \\times 1$ squares that are placed as follows.\n[asy][asy]\nimport geometry;\nsize(5cm);\n\n  int W=3;\n  int H=3;\n  for (int i=-W; i<=W; ++i) {\n  draw( (i,-H+1)--(i,H), rgb(\"333333\")+dotted );\n  }\n  for (int i=-H+1; i<=H; ++i) {\n  draw( (-W,i)--(W,i), rgb(\"333333\")+dotted );\n  }\n\npen pinkL = pink+white+white;\nfilldraw(shift(1,1)*unitsquare, pinkL);\nfilldraw(shift(1,-1)*unitsquare, pinkL);\nfilldraw(shift(-2,-1)*unitsquare, pinkL);\nfilldraw(shift(-2,1)*unitsquare, pinkL);\n[/asy][/asy]\nAfterwords, we can then solve covering the plane vertically and horizontally separately now by reflecting along the red lines drawn and repeating.\n\nClaim: In the one dimensional case of covering $\\mathbb{Z}$ and reflecting across some real $r + x \\to r - x$, both the tuples $(1, 0, 1)$ and $(1, 0, 0, 1)$ tile where the tuples represent consecutive elements of $\\mathbb{Z}$.\nProof. The $(1, 0, 1)$ follows immediately by reflecting to get $(1, 1, 1, 1)$, and then reflecting to get a tuple $(\\underbrace{1, 1, \\dots, 1, 1}_{2^n \\ \\text{ones}})$. The $(1, 0, 0, 1)$ is a similar. Reflect to get $(1, 0, 1, 1, 0, 1)$, which then ends up repeating into $(1, 0, \\underbrace{1, 1, \\dots, 1, 1}_{2^n - 4 \\ \\text{ones}}, 0, 1)$. $\\blacksquare$\n\nHere's the first two reflections shown:\n\n[asy][asy]\nimport geometry;\nsize(5cm);\n\n  int W=4;\n  int H=3;\n  for (int i=-W; i<=W; ++i) {\n  draw( (i,-H)--(i,H), rgb(\"333333\")+dotted );\n  }\n  for (int i=-H; i<=H; ++i) {\n  draw( (-W,i)--(W,i), rgb(\"333333\")+dotted );\n  }\n\npen pinkL = pink+white+white;\npen purpleL = purple+white+white;\nfilldraw(shift(2,1)*unitsquare, purpleL);\nfilldraw(shift(2,-1)*unitsquare, purpleL);\nfilldraw(shift(-1,-1)*unitsquare, purpleL);\nfilldraw(shift(-1,1)*unitsquare, purpleL);\n\nfilldraw(shift(2,0)*unitsquare, pinkL);\nfilldraw(shift(2,-2)*unitsquare, pinkL);\nfilldraw(shift(-1,-2)*unitsquare, pinkL);\nfilldraw(shift(-1,0)*unitsquare, pinkL);\n\nfilldraw(shift(0,1)*unitsquare, purpleL+blue+purpleL);\nfilldraw(shift(0,-1)*unitsquare, purpleL+blue+purpleL);\nfilldraw(shift(-3,-1)*unitsquare, purpleL+blue+purpleL);\nfilldraw(shift(-3,1)*unitsquare, purpleL+blue+purpleL);\n\nfilldraw(shift(0,0)*unitsquare, pinkL+blue+pinkL);\nfilldraw(shift(0,-2)*unitsquare, pinkL+blue+pinkL);\nfilldraw(shift(-3,-2)*unitsquare, pinkL+blue+pinkL);\nfilldraw(shift(-3,0)*unitsquare, pinkL+blue+pinkL);\n\ndraw(line((0,0),(1,0)), red+dashed);\ndraw(line((0,0),(0,1)), red+dashed);\n[/asy][/asy][/hide]\n\nRemarks[hide]I overlooked the $(1, 0, 0, 1)$ case and thus died on this problem for an embarassing long period of time.\nIn hindsight, the fact that there's no good way of proving impossibility should've been a sign of the opposite.\nIt's not hard to convince yourself that it is impossible tough; if you trick yourself into believing that a construction is only possible if the reflected figure is continguous at some point in time, it's probably joever.\n\nBy considering adjacent $L$ trominos, it's not hard to prove that all reflections must be at multiples of $45^\\circ$ wrt the orientation of the base tromino.\n\nI want to say this is 40 MOHS but I mostly just skill issued majorly lmao.[/hide]"
+        }
+    ]
+}

@@ -1,0 +1,119 @@
+{
+    "source": "SRMC 2023, P2",
+    "tags": [
+        "combinatorics",
+        "Coloring",
+        "dominoes"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "mathuz",
+                "id": 177508
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Dec 28, 2023, 10:52 AM",
+                "year": 2023,
+                "month": 12,
+                "day": 28,
+                "hour": 10,
+                "minute": 52,
+                "formatted": "28.12.2023 10:52"
+            },
+            "text": "Let $n$ be a positive integer. Each cell of a $2n\\times 2n$ square is painted in one of the $4n^2$ colors (with some colors may be missing). We will call any two-cell rectangle a domino, and a domino is called colorful if its cells have different colors. Let $k$ be the total number of colorful dominoes in our square; $l$ be the maximum integer such that every partition of the square into dominoes contains at least $l$ colorful dominoes. Determine the maximum possible value of $4l-k$ over all possible colourings of the square."
+        },
+        {
+            "author": {
+                "name": "R8kt",
+                "id": 808409
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Feb 19, 2024, 3:08 PM",
+                "year": 2024,
+                "month": 2,
+                "day": 19,
+                "hour": 15,
+                "minute": 8,
+                "formatted": "19.02.2024 15:08"
+            },
+            "text": "Detone M as the total number of dominoes on the board (aka. 2*(2n)(2n-1)), so the total number of non colourful dominoes is M-k.\nIt\u2019s quite easy to prove, that there exist 4 partitions of the board into dominoes such that every domino is present in at least one partition. What follows, is that one partition, has at least (M-k)/4 no colourful dominoes and hence l <= 2n^2 - (M-k)/4. Plugging this value in we get a desired inequality. It holds, for instance, when the whole board is coloured the same."
+        },
+        {
+            "author": {
+                "name": "hellnish",
+                "id": 833952
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "May 23, 2024, 11:40 AM",
+                "year": 2024,
+                "month": 5,
+                "day": 23,
+                "hour": 11,
+                "minute": 40,
+                "formatted": "23.05.2024 11:40"
+            },
+            "text": "What is the answer?"
+        },
+        {
+            "author": {
+                "name": "sami1618",
+                "id": 603010
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Sep 28, 2024, 9:52 PM",
+                "year": 2024,
+                "month": 9,
+                "day": 28,
+                "hour": 21,
+                "minute": 52,
+                "formatted": "28.09.2024 21:52"
+            },
+            "text": "Answer: $4n$\n\nNotice that $4n$ is achieved when every cell is a different color, we now show it is the maximum. Consider the following four partitions (we set $n=4$ for illustration).\n[asy][asy]\nsize(400, 200);\npen gridPen = gray + linewidth(1); // Thicker gridlines\npen borderPen = black + linewidth(1); // Black border for the dominoes\npen dominoPen1 = lightgray;\npen dominoPen2 = lightblue;\npen dominoPen3 = lightgreen;\npen dominoPen4 = lightyellow;\n\n// Function to draw an empty 8x8 grid at position (xShift, yShift)\nvoid drawGrid(real xShift, real yShift) {\n    for (int i = 0; i <= 8; ++i) {\n        draw((i + xShift, 0 + yShift) -- (i + xShift, 8 + yShift), gridPen); // Vertical lines\n        draw((0 + xShift, i + yShift) -- (8 + xShift, i + yShift), gridPen); // Horizontal lines\n    }\n}\n\n// First square: Vertically placed dominoes\nvoid verticalDominoes(real xShift, real yShift, pen fillColor) {\n    drawGrid(xShift, yShift); // Draw grid first, so it's in the background\n    for (int i = 0; i < 8; ++i) {\n        for (int j = 0; j < 8; j += 2) {\n            filldraw((i + xShift, j + yShift) -- (i + 1 + xShift, j + yShift) -- (i + 1 + xShift, j + 2 + yShift) -- (i + xShift, j + 2 + yShift) -- cycle, fillColor, borderPen);\n        }\n    }\n}\n\n// Second square: Horizontally placed dominoes\nvoid horizontalDominoes(real xShift, real yShift, pen fillColor) {\n    drawGrid(xShift, yShift); // Draw grid first, so it's in the background\n    for (int i = 0; i < 8; i += 2) {\n        for (int j = 0; j < 8; ++j) {\n            filldraw((i + xShift, j + yShift) -- (i + 2 + xShift, j + yShift) -- (i + 2 + xShift, j + 1 + yShift) -- (i + xShift, j + 1 + yShift) -- cycle, fillColor, borderPen);\n        }\n    }\n}\n\n// Third square: Vertical dominoes in the first and last columns, horizontal dominoes in the inner columns\nvoid shiftedVerticalAndHorizontalDominoes(real xShift, real yShift, pen fillColor) {\n    drawGrid(xShift, yShift); // Draw grid first, so it's in the background\n    // Fill the first and last columns with vertical dominoes\n    for (int j = 0; j < 8; j += 2) {\n        filldraw((0 + xShift, j + yShift) -- (1 + xShift, j + yShift) -- (1 + xShift, j + 2 + yShift) -- (0 + xShift, j + 2 + yShift) -- cycle, fillColor, borderPen); // First column\n        filldraw((7 + xShift, j + yShift) -- (8 + xShift, j + yShift) -- (8 + xShift, j + 2 + yShift) -- (7 + xShift, j + 2 + yShift) -- cycle, fillColor, borderPen); // Last column\n    }\n    // Fill the inner columns with horizontal dominoes\n    for (int i = 1; i < 7; i += 2) {\n        for (int j = 0; j < 8; ++j) {\n            filldraw((i + xShift, j + yShift) -- (i + 2 + xShift, j + yShift) -- (i + 2 + xShift, j + 1 + yShift) -- (i + xShift, j + 1 + yShift) -- cycle, fillColor, borderPen);\n        }\n    }\n}\n\n// Fourth square: Horizontal dominoes in the top and bottom rows, vertical dominoes in the inner rows\nvoid shiftedHorizontalAndVerticalDominoes(real xShift, real yShift, pen fillColor) {\n    drawGrid(xShift, yShift); // Draw grid first, so it's in the background\n    // Fill the top and bottom rows with horizontal dominoes\n    for (int i = 0; i < 8; i += 2) {\n        filldraw((i + xShift, 0 + yShift) -- (i + 2 + xShift, 0 + yShift) -- (i + 2 + xShift, 1 + yShift) -- (i + xShift, 1 + yShift) -- cycle, fillColor, borderPen); // Top row\n        filldraw((i + xShift, 7 + yShift) -- (i + 2 + xShift, 7 + yShift) -- (i + 2 + xShift, 8 + yShift) -- (i + xShift, 8 + yShift) -- cycle, fillColor, borderPen); // Bottom row\n    }\n    // Fill the inner rows with vertical dominoes\n    for (int i = 0; i < 8; ++i) {\n        for (int j = 1; j < 7; j += 2) {\n            filldraw((i + xShift, j + yShift) -- (i + 1 + xShift, j + yShift) -- (i + 1 + xShift, j + 2 + yShift) -- (i + xShift, j + 2 + yShift) -- cycle, fillColor, borderPen);\n        }\n    }\n}\n\n// Draw the four grids with different colors and black borders\nverticalDominoes(0, 0, dominoPen1);                              // First grid with lightgray dominoes (vertical)\nhorizontalDominoes(10, 0, dominoPen2);                           // Second grid with lightblue dominoes (horizontal)\nshiftedVerticalAndHorizontalDominoes(0, -10, dominoPen3);        // Third grid with mixed directions\nshiftedHorizontalAndVerticalDominoes(10, -10, dominoPen4);       // Fourth grid with mixed directions\n\n[/asy][/asy]\n\nEach domino appears one time in these partitions, except for the $4n$ dominoes which lie along the border and who are at an 'even' position, which all appear twice. Thus there can be at most $k+4n$ colorful dominoes in these partitions. However these partitions must contain at least $4l$ colorful dominoes so $$4l\\leq k+4n\\iff 4l-k\\leq 4n$$"
+        },
+        {
+            "author": {
+                "name": "BR1F1SZ",
+                "id": 1136168
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Sep 28, 2024, 11:01 PM",
+                "year": 2024,
+                "month": 9,
+                "day": 28,
+                "hour": 23,
+                "minute": 1,
+                "formatted": "28.09.2024 23:01"
+            },
+            "text": "I might be misunderstanding the problem, but if  the grid is all one colour, shouldn't $k=l=0$?"
+        },
+        {
+            "author": {
+                "name": "sami1618",
+                "id": 603010
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Sep 28, 2024, 11:41 PM",
+                "year": 2024,
+                "month": 9,
+                "day": 28,
+                "hour": 23,
+                "minute": 41,
+                "formatted": "28.09.2024 23:41"
+            },
+            "text": "Yes, you are right. It should be that every cell is colored with a different color.  I fixed my mistake"
+        }
+    ]
+}

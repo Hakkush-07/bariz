@@ -1,0 +1,514 @@
+{
+    "source": "IMO Shortlist 2017 C3",
+    "tags": [
+        "IMO Shortlist",
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "Tsukuyomi",
+                "id": 413278
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 10, 2018, 3:34 PM",
+                "year": 2018,
+                "month": 7,
+                "day": 10,
+                "hour": 15,
+                "minute": 34,
+                "formatted": "10.07.2018 15:34"
+            },
+            "text": "Sir Alex plays the following game on a row of 9 cells. Initially, all cells are empty. In each move, Sir Alex is allowed to perform exactly one of the following two operations:\n\nChoose any number of the form $2^j$, where $j$ is a non-negative integer, and put it into an empty cell.\nChoose two (not necessarily adjacent) cells with the same number in them; denote that number by $2^j$. Replace the number in one of the cells with $2^{j+1}$ and erase the number in the other cell.\n\nAt the end of the game, one cell contains $2^n$, where $n$ is a given positive integer, while the other cells are empty. Determine the maximum number of moves that Sir Alex could have made, in terms of $n$.\n\nProposed by Warut Suksompong, Thailand"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 10, 2018, 3:41 PM",
+                "year": 2018,
+                "month": 7,
+                "day": 10,
+                "hour": 15,
+                "minute": 41,
+                "formatted": "10.07.2018 15:41"
+            },
+            "text": "In general, if there are $m$ cells and we wish to obtain $2^n$, the answer is \\[ T(2^n, m) = 2\\left[ \\binom n0 + \\dots + \\binom{n}{m-1} \\right] \t- 1.  \\]\nObviously, $T(2^0,m) = T(2^n,1) = 1$. So we will be done by induction if we prove the following recursion.\n\nClaim:  \tIf $n \\ge 1$ and $m \\ge 2$, then \t\\[ T(2^n, m) = T(2^{n-1}, m) + T(2^{n-1}, m-1) + 1. \\]\nProof.  \tThis is actually fairly intuitive; \twe write out the details below for rigor only.\n\nLower bound: \t\twe can construct $2^{n-1}$ using $T(2^{n-1},m)$ steps, \t\tthen construct another $2^{n-1}$ in the remaining \t\t$m-1$ cells using $T(2^{n-1},m-1)$ steps, \t\tthen merge the two.\n\nUpper bound: \t\tassume that the last move was a merge of two $2^{n-1}$'s \t\t(otherwise at most one step occurs). \t\tColor one of the $2^{n-1}$'s red, and the other one blue. \t\tThen we can color every number that appeared in the process \t\teither red and blue, such that we only \t\tmerge numbers of the same color. \t\t(This is done by recursively rewinding the process.)\n\nAssume WLOG the first number written was blue; \t\tthen at most $T(2^{n-1},m)$ moves take places in blue. \t\tMoreover, there is always at least one blue number, \t\tmeaning the red numbers occupy at most $m-1$ cells, \t\tand at most $T(2^{n-1},m-1)$ moves take place. \t\tThis concludes the proof. \\qedhere\n\n$\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "juckter",
+                "id": 173580
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jul 10, 2018, 10:52 PM",
+                "year": 2018,
+                "month": 7,
+                "day": 10,
+                "hour": 22,
+                "minute": 52,
+                "formatted": "10.07.2018 22:52"
+            },
+            "text": "The answer is $2\\sum_{i = 0}^8 \\binom{n}{i} - 1$.\n\nCall the two types of operations insertions and fuses. At any moment, the number of non-empty cells increases by 1 when performing an insertion and decreases by 1 when performing a fuse. Thus the number of insertions is one more than the number of fuses, and it is sufficient to find the maximum possible number of insertions. Notice that the sum of the numbers on the cells increases when performing an insertion, while it stays equal when a fuse is performed. Thus, finding the maximal number of insertions is equivalent to finding the maximal number of sums that may be achieved during the process.\n\nWe claim that at any point, the sum of the numbers in the cells is a number with at most $8$ binary digits equal to $1$. Indeed, after performing all possible fuses we obtain a state where all of the cells have different numbers on them, implying that the sum has at most $9$ binary digits equal to $1$, because there are only $9$ cells. However, if it had exactly nine, then no further moves would be possible, contradicting the fact that $2^n$ is reached at some point. Thus at any point the sum has at most eight non-zero binary digits.\n\nNow we show that it is possible to perform the process in such a way that every sum with at most eight non-zero binary digits is achieved at some point. Let $S$ be the sum at some point, and let $S'$ be the next smallest number with at most non-zero binary digits. It suffices to prove that $S' - S$ is a power of $2$. If $S$ ends in $1$ in binary then $S' = S + 1$. This also holds if $S$ ends in $0$ and has less than $8$ non-zero binary digits. Finally, if $S$ has eight nonzero binary digits, let the rightmost binary $1$ of $S$ be in the $i$-th position from the right. Then clearly $S' = S + 2^{i - 1}$. So $S' - S$ is a power of $2$ always, so because $S$ has at most eight binary ones, we can insert this power of $2$ to obtain a collection with sum $S'$.\n\nSo it is possible to achieve every one of these sums, of which there are $1 + \\sum_{i = 0}^{8} \\binom{n}{i}$, which implies that $\\sum_{i = 0}^{8} \\binom{n}{i}$ insertions are performed, giving the desired answer."
+        },
+        {
+            "author": {
+                "name": "Kayak",
+                "id": 345008
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jul 26, 2018, 11:24 PM",
+                "year": 2018,
+                "month": 7,
+                "day": 26,
+                "hour": 23,
+                "minute": 24,
+                "formatted": "26.07.2018 23:24"
+            },
+            "text": "Solution (same as #2)[hide]We work with the reversed version of the problem since then it's easier to write up (clearly the answer is same in this version too) .\n\nISL 2017 C3/reversed+generalized wrote:\nSir Alex plays the following game on a row of $m$ cells. Initially, one cell contains $2^n$ for a non-negative $n$, and all other cells are empty. In each move, Sir Alex is allowed to perform exactly one of the following two operations:\n\nChoose any cell filled up with a number of the form $2^j$, where $j$ is a non-negative integer, and erase the number in the cell.\nChoose a cell with $2^{j+1}$, where $j$ is a nonegative integer, and an empty cell. Now replace $2^{j+1}$ by $2^j$ and also write $2^j$ in the empty cell.\n\nAt the end of the game, all cells are empty. Determine the maximum number of moves that Sir Alex could have made, in terms of $n$ and $m$.\n\nLet $T(n,m)$ denote the number of ways to reach all cells empty starting from only one cell filled with $2^n$ operating on a $m$-cell box. Obviously $T(n,1) = T(1,m) = 1$ for all $n,m$, so assume $n, m > 1$.\nClaim: $T(n,m) \\geq 1 + T(n-1, m-1) + T(n-1, m)$\nConstructionSimple. First use one step to break $(2^n, 0, \\cdots, 0) \\overset{1}{\\rightarrow} (2^{n-1}, 2^{n-1}, 0, \\cdots, 0)$. Now operate on the last $m$ cells (and pretend that the first cell don't exist) for exactly $T(n-1, m-1)$ times to erase it completely. So we have $ (2^{n-1}, 2^{n-1}, 0, \\cdots, 0) \\overset{T(n-1, m-1)}{\\rightarrow} (2^{n-1}, 0, \\cdots, 0)$. Now operate on these $m$ cells for exactly $T(n-1, m)$ times to erase everything. So we have $(2^n, 0, \\cdots, 0) \\overset{1}{\\rightarrow} (2^{n-1}, 2^{n-1}, 0, \\cdots, 0)  \\overset{T(n-1, m-1)}{\\rightarrow} (2^{n-1}, 0, \\cdots, 0)  \\overset{T(n-1, m)}{\\rightarrow} (0, 0, \\cdots, 0)$, taking exactly $1+T(n-1, m)+T(n-1, m)$ steps, which proves the construction for this lower bound.\n\nClaim $T(n,m) \\leq 1+T(n-1, m-1) + T(n-1,m)$\nProofLet Sir Alex perform the optimal sequence of moves. Since by the previous claim $T(n,m) \\geq 1+T(n-1, m-1) + T(n-1, m) \\geq 3$ (as $n,m > 1$) at the first operation, we can't do operation #1 and delete everything, so the only possible opening is to split the $2^n$ into $2^{n-1}, 2^{n-1}$.\n\n(Now what follows is a terrible write up (possibly logically flawed/having holes) but I can't express it more clearly). Introduce Sir Alex's brother Sir Katappa. Sir Katappa comes and paint one $2^{n-1}$ in blue and one $2^{n-1}$ in red. When Sir Alex performs the second move, i.e when he splits a number of the same color, the produced smaller numbers are also colored same as the parent number. Assume in the optimal sequence, the green numbers gets completely erased from the board first. Since when the green numbers are still on the cell, there's atleast one red number too (otherwise the reds would get deleted first, a contradiction), the entire operation with the green numbers can be performed on a $m-1$ board.\n\nNow Sir Katappa has two boards, the first one containing $m-1$ cells and the number $2^{n-1}$ painted in green and the other containing $m$ cells containing the numbere $2^{n-1}$ painted in red. He mimicks what Sir Alex does. When Sir Alex is done, Sir Katappa is also done. But Sir Katappa takes at most $T(n-1, m) + T(n-1, m-1)$ moves, so Sir Alex takes at most $1+T(n-1, m) + T(n-1, m-1)$, which proves the desired bound.\nExample in case the above para is incomprehensibleLet's say $m = 3, n= 2$. Sir Alex want's to reduce $(4,0,0)$. First he splits $(4,0,0) \\overset{1}{\\rightarrow} (2,2,0)$. Now Sir Katappa color's it, so we have $(2,2,0) \\overset{\\text{color}}{\\rightarrow} (\\color{green}{2}, \\color{red}{2},$ $0)$. Now, Sir Alex operates as per he wishes $(\\color{green}{2}, \\color{red}{2},$ $0) \\rightarrow$ $(\\color{green}{1}, \\color{red}{2},\\color{green}{1}$ $) \\rightarrow$ $(0, \\color{red}{2},\\color{green}{1}$ $) \\rightarrow$ $(\\color{red}{1}, \\color{red}{1},\\color{green}{1} \\color{black}) \\rightarrow (\\color{red}{1}, \\color{black} 0, \\color{green}{1} \\color{black}) \\rightarrow (\\color{red}{1},$ $0, 0) \\rightarrow (0,0,0)$.\n\nNow what happens in Katappa's two boards, for the same sequence of moves $\\{ \\color{red}(2,0,0), \\color{green}(2,0) \\color{black} \\} \\rightarrow \\{ \\color{red}(2,0,0), \\color{green}(1,1) \\color{black} \\} \\rightarrow \\{ \\color{red}(2,0,0), \\color{green}(1,0) \\color{black} \\} \\rightarrow \\{ \\color{red}(1,1,0), \\color{green}(1,0) \\color{black} \\} \\rightarrow \\{ \\color{red}(1,0,0), \\color{green}(1,0) \\color{black} \\} \\rightarrow \\{ \\color{red}(1,0,0), \\color{green}(0,0) \\color{black} \\} \\rightarrow \\{ \\color{red}(0,0,0), \\color{green}(0,0) \\color{black} \\}$\n\nSo we combining the above two, we get the equility $T(n,m) = 1 + T(n-1, m-1) + T(n-1, m)$ to get the final answer to be the the function $T(n,m)$  recursively defined by\n\n$T(1,m) = T(n, 1)  = 1$ for all $m, n$\n$T(m,n) = 1+T(n-1, m-1) + T(n-1, m)$\n\n. The answer for the original question is $T(n, 9)$, whose values can be computed by the above recursion.[/hide]\nBy the way[hide]In case such problems comes in some Olympiad, is it needed to calculate the closed form or stating and proving the recursion would suffice ? Also I couldn't find the closed form for this one, how're you supposed to find it without using generating functions?[/hide]"
+        },
+        {
+            "author": {
+                "name": "yayups",
+                "id": 177841
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Aug 8, 2018, 7:50 AM",
+                "year": 2018,
+                "month": 8,
+                "day": 8,
+                "hour": 7,
+                "minute": 50,
+                "formatted": "08.08.2018 07:50"
+            },
+            "text": "It's much more natural to work backwards in this problem, so we define to moves, the delete (take any element and delete it, leaving an empty space), and the split (turn a $2^k$ into a $2^{k-1}$ and a $2^{k-1}$ in some cell that was blank). If some number was made from splitting some number $x$, then the split numbers are called the children of $x$. Future grandchildren or great-grandchildren are called descendants of $x$. The question is, starting with one $2^n$, what is the maximum number of moves that lead to everything blank?\n\nLet $f(m,n)$ be the answer where we have $m$ cells (the answer to the problem is $f(9,n)$). We claim\n\\[f(m,n)=f(m,n-1)+f(m-1,n-1)+1.\\]Claim 1: $f(m,n)\\le f(m,n-1)+f(m-1,n-1)+1$\nProof of claim 1: In other words, we have to show that if we get from one $2^n$ to all blank, we used at most $f(m,n-1)+f(m-1,n-1)+1$ moves. The first move is clearly a split, so now we have two $2^{n-1}$s. Let $A$ be the $2^{n-1}$ whose descendants are the last to disappear, and let $B$ be the other $2^{n-1}$. Then, whenever $B$'s family splits, there is always some $A$ around, so $B$'s splitting and eventual disappearing is done in at most $m-1$ spaces, so the amount of moves it takes for $B$ to split and die is at most $f(m-1,n-1)$. The amount of moves for $A$ is at most $f(m,n-1)$ trivially. Since there was one split move at the beginning, we have at most $1+f(m-1,n-1)+f(m,n-1)$ moves in total, as desired.\n\nClaim 2: $f(m,n)\\ge f(m,n-1)+f(m-1,n-1)+1$\nProof of claim 2: This is quite simple once we have proved claim 1. Split the $2^n$ into two children,  $A$ and $B$. Then let $B$ fully split and die in the max number of moves, and this takes $f(m-1,n-1)$ moves. Then let $A$ fully split and die, and this takes $f(m,n-1)$ moves, so we split and deleted the original $2^n$ in at most $1+f(m,n-1)+f(m-1,n-1)$ moves, as desired.\n\nTherefore, $f(m,n)=f(m,n-1)+f(m-1,n-1)+1$ with base cases $f(m,0)=f(1,n)=1$."
+        },
+        {
+            "author": {
+                "name": "pandadude",
+                "id": 294313
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Sep 1, 2018, 10:37 PM",
+                "year": 2018,
+                "month": 9,
+                "day": 1,
+                "hour": 22,
+                "minute": 37,
+                "formatted": "01.09.2018 22:37"
+            },
+            "text": "I got this:\n\nv_Enhance wrote:\nIf $n \\ge 1$ and $m \\ge 2$, then \t\\[ T(2^n, m) = T(2^{n-1}, m) + T(2^{n-1}, m-1) + 1. \\]\n\n\nv_Enhance wrote:\nThe answer is \\[ T(2^n, m) = 2\\left[ \\binom n0 + \\dots + \\binom{n}{m-1} \\right] \t- 1.  \\]\n\nBut how did you get this?\n\nI just bashed it and got the 8th degree polynomial "
+        },
+        {
+            "author": {
+                "name": "FISHMJ25",
+                "id": 346470
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Sep 25, 2018, 12:50 AM",
+                "year": 2018,
+                "month": 9,
+                "day": 25,
+                "hour": 0,
+                "minute": 50,
+                "formatted": "25.09.2018 00:50"
+            },
+            "text": "Can anyone show how from recursive formula to get closed form?"
+        },
+        {
+            "author": {
+                "name": "MarkBcc168",
+                "id": 276783
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Oct 5, 2018, 12:35 PM",
+                "year": 2018,
+                "month": 10,
+                "day": 5,
+                "hour": 12,
+                "minute": 35,
+                "formatted": "05.10.2018 12:35"
+            },
+            "text": "\n\nFISHMJ25 wrote:\nCan anyone show how from recursive formula to get closed form?\n\n\npandadude wrote:\nBut how did you get this?\n\nI just bashed it and got the 8th degree polynomial \n\n\nI solved it using recursive method on the TST by guessing the solution. Basically, I inducted that the answer must be a $8$-th degree polynomial satisfying $P(0) = 1, P(1) = 3, P(2) = 7,...,P(8) = 2^9-1$. Luckily, I know that $Q(x) = \\tbinom{x}{0} + \\tbinom{x}{1} + ... + \\tbinom{x}{8}$ satisfies $Q(n)=2^n$ for all $n=0,1,2,...,8$ (which is a standard problem). Modifying this to recover $P(x)$ gives the answer."
+        },
+        {
+            "author": {
+                "name": "Plops",
+                "id": 366161
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Dec 17, 2018, 1:27 AM",
+                "year": 2018,
+                "month": 12,
+                "day": 17,
+                "hour": 1,
+                "minute": 27,
+                "formatted": "17.12.2018 01:27"
+            },
+            "text": "Can someone further explain the bounds in yayups and kayaks solution. I'm having trouble understanding them."
+        },
+        {
+            "author": {
+                "name": "william122",
+                "id": 218650
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Apr 13, 2019, 1:42 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 13,
+                "hour": 1,
+                "minute": 42,
+                "formatted": "13.04.2019 01:42"
+            },
+            "text": "To form $2^n$, Sir Alex must either form two $2^{n-1}$s and combine them, or put $2^n$ into an empty cell. If he chooses the former, note that the formation of these two $2^{n-1}$s is completely disjoint, so assume he always finishes one of them before moving on to the next. Defining $f(n,x)$ to be the maximum number of moves he can make to form only $2^n$ given a row of $x$ cells, (and $-1$ if this is impossible) it is not hard to see that\n$$f(n,x)=\\max(0,f(n-1,x)+f(n-1,x-1))+1$$based on our previous observations. Now, we will induct upwards to find $f(n,9)$. I claim that $f(n,x)=2\\sum_{i=0}^{x-1}\\binom{n}{i}-1$.\n\nThe base case of $x=1$ is obvious, as we can always only make 1 move, as well as when $n=0$, since we can only place a single 1. Now, supposing that we have this formula for all pairs with $x<X$ and $x=X,n<N$, we have $$f(N,X)=2\\sum_{i=0}^{X-2}\\left(\\binom{N-1}{i+1}+\\binom{N-1}{i}\\right)+1=2\\sum_{i=0}^{X-1}\\binom{N}{i}-1$$as desired.\nSo, our answer is $2\\sum_{i=0}^{8}\\binom{n}{i}-1$"
+        },
+        {
+            "author": {
+                "name": "pad",
+                "id": 177844
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Sep 20, 2019, 10:13 AM",
+                "year": 2019,
+                "month": 9,
+                "day": 20,
+                "hour": 10,
+                "minute": 13,
+                "formatted": "20.09.2019 10:13"
+            },
+            "text": "There are two ways we can finish the game; either write $2^n$ directly in the beginning, or combine two $2^{n-1}$'s, provided there are no other numbers written. Also note that we can never write a number that is more than $2^n$, since if we did, we could never cancel it out or make it less, so it would be impossible to end with only an $2^n$. Furthermore, we cannot ever write an $2^n$ directly, since we would have to do it at the beginning, and then the game would be over. However, this is not optimal for maximizing the number of moves. Therefore, at the end, we must have two $2^{n-1}$'s only, which we must combine together to end with just one $2^n$.\n\nLet $f(n,N)$ be the maximum amount of time to end with an $2^n$, from $N$ cells. There are $f(n-1,N)$ moves to get the first $2^{n-1}$, and $f(n-1,N-1)$ moves to get the second $2^{n-1}$, since one cell it occupied by the $2^{n-1}$, and then one move to combine the two. So\n\\[ f(n,N) \\ge f(n-1,N) + f(n-1,N-1)+1. \\]Since the two $2^{n-1}$'s are completely disjoint, we can think of working backwards to see that this bound must be sharp. At the end, we must have had two $2^{n-1}$'s. We can then do the process and reverse and see that every number either contributed to the first $2^{n-1}$ or the second $2^{n-1}$. Therefore,\n\\[ f(n,N) = f(n-1,N) + f(n-1,N-1)+1. \\]The initial conditions are $f(0,N)=1$ and $f(n,1)=1$ for all $n,N$.\n\nWe claim that\n\\[ f(n,N)=2\\sum_{i=0}^{N-1} \\binom{n}{i}-1.\\]We prove this with induction on $n$. The base cases are satisfied (note that $\\binom{0}{0}=1$). We see that\n\\begin{align*}\n    f(n,N) &= 2\\sum_{i=0}^{N-1} \\binom{n}{i} - 1 \\\\\n    &= 2\\sum_{i=0}^{N-1} \\left(\\binom{n-1}{i} + \\binom{n-1}{i-1} \\right) -1\\\\\n    &= (f(n-1,N)+1) + (f(n-1,N-1)+1) - 1 \\\\\n    &= f(n-1,N)+f(n-1,N-1)+1,\n\\end{align*}as desired. Now plug in $N=9$ to get the answer.\n\nRemarks[hide]Getting to the recursion wasn't too hard. The main step was to realize that we must have two $2^{n-1}$'s to finish. Once we got the recursion, we see that it kind of looks like Pascal's Identity, so we try $k\\binom{n}{N}-1$. Then we get $k=2$, and that we in fact sum over binomial coefficients instead of just including one.\n\nAlso, this problem seems to be inspired from the game 2048. [/hide]"
+        },
+        {
+            "author": {
+                "name": "sriraamster",
+                "id": 295979
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Mar 20, 2020, 6:42 AM",
+                "year": 2020,
+                "month": 3,
+                "day": 20,
+                "hour": 6,
+                "minute": 42,
+                "formatted": "20.03.2020 06:42"
+            },
+            "text": "It's fairly easy to see that the optimal strategy involves combining two $2^{n-1}$s. Else, he can put $2^n$ into an empty cell, but this clearly does not maximize the moves taken. Now let $s_{x, y}$ denote the maximum number of moves that he can make to form $2^{x}$ given $y$ cells. It follows that $$s_{x, y} = s_{x-1, y} + s_{x-1, y-1} + 1.$$To see this, notice that the formation of both $2^{x-1}$s is disjoint. Now, the maximum amount of moves he can make to form the first $2^{x-1}$ is $s_{x-1, y}$. For the second, there are $y - 1$ cells left, and Sir Alex wants to form $2^{x-1}$.  He can do this in $s_{x-1, y-1}$ ways. Lastly, he needs to combine the two $2^{n-1}$s which accounts for one last move.\n\nNow suppose that $s_{x, y} = 2 \\sum_{i = 0}^{y-1} {x \\choose i} - 1$ for all pairs $x \\le a$ and $x < b$. This will follow by induction, the base case $x = 1$ being obvious. We have $$s_{a, b} = s_{a-1, b} + s_{a-1, b-1} + 1 = 2 \\left( \\sum_{i = 0}^{b-2} {a - 1 \\choose i+1} + {a - 1 \\choose i} \\right) + 1 = 2 \\sum_{i = 0}^{b-1} {a \\choose i} - 1$$and we are done. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "peatlo17",
+                "id": 526226
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Jul 26, 2020, 5:07 AM",
+                "year": 2020,
+                "month": 7,
+                "day": 26,
+                "hour": 5,
+                "minute": 7,
+                "formatted": "26.07.2020 05:07"
+            },
+            "text": "After spending some time on the problem, as many have mentioned, the key recurrence relation is quite intuitive. However, there is still something unsatisfying about \"guessing\" the general formula and applying induction, one wonders where solvers obtained the motivation for such a formula.\n\nIn my case, I found it very useful to compute the values of many such $T(2^n, m)$ (borrowing the notation of v_Enhance).\n\nIn particular, I noticed that\n\\begin{align*}\nT(2^8, 9) &= 2^9 - 1\\\\\nT(2^8, 8) &= 2^9 - 3\\\\\nT(2^8, 7) &= 2^9 - 19\\\\\nT(2^8, 6) &= 2^9 - 75\n\\end{align*}Where the differences between consecutive terms are $2, 16, 56 = 2\\cdot {8 \\choose 0}, 2\\cdot {8 \\choose 1}, 2\\cdot {8 \\choose 2}$\n\nThis helped me guess the general formula."
+        },
+        {
+            "author": {
+                "name": "mathleticguyyy",
+                "id": 409180
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Dec 16, 2020, 6:00 AM",
+                "year": 2020,
+                "month": 12,
+                "day": 16,
+                "hour": 6,
+                "minute": 0,
+                "formatted": "16.12.2020 06:00"
+            },
+            "text": "The answer is $2\\sum_{i=0}^{8}\\binom{n}{i}-1$; in general, if one replaces 9 with any $m$, we can substitute $m-1$ in place of $8$.\nLet the maximum amount of moves one can make to form $2^n$ in $m$ cells be equal to $f(n,m)$ for nonnegative integers $n$ and positive integers $m$.\nClaim: $f(n,m)=f(n-1,m)+f(n-1,m-1)+1$ for $n\\ge 1,m\\ge 2$\nProof:\nAdding $2^n$ obviously is suboptimal, so the final step must have been a merge between two $2^{n-1}$'s. Label them as A and B, and for every $2^j$ inserted into the row, denote it as an A-ancestor if it would eventually be merged into A and define a B-ancestor similarly. WLOG let the first $2^j$ be an A-ancestor; then, throughout the game, there are at most $n$ cells available for the formation of A, and at most $n-1$ (as there must be at least 1 A-ancestor at the board at any point in time) cells available for the formation of B, with the $+1$ accounting for merging A and B. To show that $f(n-1,m)+f(n-1,m-1)+1$ is achievable, we can simply form $2^{n-1}$ in $f(n-1,m)$ steps, and then another $2^{n-1}$ in $f(n-1,m-1)$ steps, and merge these two numbers to finish.\nOne can check that the given formula satisfies the recurrence and its base cases $n=0$ and $m=1$, and hence the proof is complete."
+        },
+        {
+            "author": {
+                "name": "TheUltimate123",
+                "id": 265663
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Apr 5, 2021, 9:11 PM",
+                "year": 2021,
+                "month": 4,
+                "day": 5,
+                "hour": 21,
+                "minute": 11,
+                "formatted": "05.04.2021 21:11"
+            },
+            "text": "Let \\(f(n,k)\\) be the maximum number of moves to obtain \\(2^n\\) using \\(k\\) cells, so that we desire \\(f(n,9)\\). I contend that \\[f(n,k)=2\\sum_{i=0}^{k-1}\\binom ni-1.\\]\nSince \\(f(n,1)=f(0,k)=1\\), it will suffice to show the recurrence \\[f(n,k)=f(n-1,k)+f(n-1,k-1)+1.\\]Indeed:\n\nClaim: \\(f(n,k)\\ge f(n-1,k)+f(n-1,k-1)+1\\) for all \\(n\\), \\(k\\).\n\nProof.      First we may construct a single cell containing \\(2^{n-1}\\) with \\(k\\) cells in \\(f(n-1,k)\\) moves, then another \\(2^{n-1}\\) with the remaining \\(k-1\\) cells in \\(f(n-1,k-1)\\) moves, and finally we may combine these two to form a single \\(2^n\\) in one move. \\(\\blacksquare\\)\n\nClaim: \\(f(n,k)\\le f(n-1,k)+f(n-1,k-1)+1\\) for all \\(n\\), \\(k\\).\n\nProof.      Without loss of generality, let the first number ever written be in the leftmost square, and say that whenever the leftmost number combines with another number, the result is written in the leftmost square.\n\nThen right before \\(2^n\\) is obtained, the leftmost square contains a \\(2^{n-1}\\), constructed in at most \\(f(n-1,k)\\) moves, and another square contains a \\(2^{n-1}\\), constructed in at most \\(f(n-1,k-1)\\) moves (since if the leftmost square were ever involved in creating the rightmost \\(2^{n-1}\\), the \\(2^{n-1}\\) be written in the leftmost square). The claim follows. \\(\\blacksquare\\)"
+        },
+        {
+            "author": {
+                "name": "Grizzy",
+                "id": 465380
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Apr 6, 2021, 6:58 PM",
+                "year": 2021,
+                "month": 4,
+                "day": 6,
+                "hour": 18,
+                "minute": 58,
+                "formatted": "06.04.2021 18:58"
+            },
+            "text": "Let $f(x, y)$ be the maximum number of moves needed to create $2^x$ with $y$ cells.\n\nWe see that the only way to make $2^x$ is to make $2^{x-1}$ with $y$ cells, then make $2^{x-1}$ with $y-1$ cells, and finally combine the two with one move. This results in the recurrence\n\n\\[f(x, y) = f(x-1, y) + f(x-1, y-1) + 1.\\]\nMoreover, we have $f(x, 1) = 1$ for all $x$, since there is only one way to create $2^x$ with one cell.\n\nNow, we claim that\n\n\\[f(x, y) = 2\\left(\\binom{x}{0} + \\binom{x}{1} + \\cdots + \\binom{x}{y-1}\\right) - 1.\\]\nWe prove this via induction. Note that $f(0, y) = 1$ for all $y$, so the base case is true.\n\nFor our inductive step, note that\n\n\\begin{align*}\nf(x-1, y) + f(x-1, y-1) + 1 & = 2\\left(\\binom{x-1}{0} + \\binom{x-1}{1} + \\cdots + \\binom{x-1}{y-1}\\right) - 1\\\\& + 2\\left(\\binom{x-1}{0} + \\binom{x-1}{1} + \\cdots + \\binom{x}{y-2}\\right) - 1\\\\\n& + 1\\\\\n& = 2\\left(\\binom{x}{0} + \\binom{x}{1} + \\cdots + \\binom{x}{y-1}\\right) - 1\\\\\n& = f(x, y).\n\\end{align*}\nThen our desired answer is $f(n, 16)$, which is\n\n\\[2\\left(\\binom{16}{0} + \\binom{16}{1} + \\cdots + \\binom{16}{n-1}\\right) - 1.\\]"
+        },
+        {
+            "author": {
+                "name": "hydo2332",
+                "id": 551750
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Apr 8, 2021, 4:00 AM",
+                "year": 2021,
+                "month": 4,
+                "day": 8,
+                "hour": 4,
+                "minute": 0,
+                "formatted": "08.04.2021 04:00"
+            },
+            "text": "\n\nGrizzy wrote:\nLet $f(x, y)$ be the maximum number of moves needed to create $2^x$ with $y$ cells.\n\nWe see that the only way to make $2^x$ is to make $2^{x-1}$ with $y$ cells, then make $2^{x-1}$ with $y-1$ cells, and finally combine the two with one move. This results in the recurrence\n\n\\[f(x, y) = f(x-1, y) + f(x-1, y-1) + 1.\\]\nMoreover, we have $f(x, 1) = 1$ for all $x$, since there is only one way to create $2^x$ with one cell.\n\nNow, we claim that\n\n\\[f(x, y) = 2\\left(\\binom{x}{0} + \\binom{x}{1} + \\cdots + \\binom{x}{y-1}\\right) - 1.\\]\nWe prove this via induction. Note that $f(0, y) = 1$ for all $y$, so the base case is true.\n\nFor our inductive step, note that\n\n\\begin{align*}\nf(x-1, y) + f(x-1, y-1) + 1 & = 2\\left(\\binom{x-1}{0} + \\binom{x-1}{1} + \\cdots + \\binom{x-1}{y-1}\\right) - 1\\\\& + 2\\left(\\binom{x-1}{0} + \\binom{x-1}{1} + \\cdots + \\binom{x}{y-2}\\right) - 1\\\\\n& + 1\\\\\n& = 2\\left(\\binom{x}{0} + \\binom{x}{1} + \\cdots + \\binom{x}{y-1}\\right) - 1\\\\\n& = f(x, y).\n\\end{align*}\nThen our desired answer is $f(n, 16)$, which is\n\n\\[2\\left(\\binom{16}{0} + \\binom{16}{1} + \\cdots + \\binom{16}{n-1}\\right) - 1.\\]\n\n\n\"We see that the only way to make $2^x$ is to make $2^{x-1}$ with $y$ cells, then make $2^{x-1}$ with $y-1$ cells, and finally combine the two with one move. This results in the recurrence\"\nThis only proves the lower bound \\[f(x, y) \\leq f(x-1, y) + f(x-1, y-1) + 1.\\], and not the whole recurrence, as you claimed."
+        },
+        {
+            "author": {
+                "name": "cmsgr8er",
+                "id": 342845
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Jul 8, 2021, 4:10 AM",
+                "year": 2021,
+                "month": 7,
+                "day": 8,
+                "hour": 4,
+                "minute": 10,
+                "formatted": "08.07.2021 04:10"
+            },
+            "text": "Let $f(n,m)$ denote the maximal number of moves to form one cell of $2^n$ given $m$ cells. We claim\n$$f(n,m) = -1 + 2\\sum_{k=0}^{m-1} \\binom nk.$$Note that if we use $m$ cells to produce $2^{n-1}$ and the remaining $m-1$ cells to produce another $2^{n-1},$ adjoining them together, we can create $2^n$ in $f(n-1,m) + f(n-1, m-1) + 1$ moves, so $f(n,m) \\ge f(n-1,m) + f(n-1, m-1) + 1.$ Moreover, note that any cell must be used to merge into exactly one $2^{n-1},$ so in fact the cells and moves used in $f(n-1, m)$ and $f(n-1,m-1)$ are distinct, so we have $f(n,m)$ must be exactly $f(n-1,m) + f(n-1, m-1) + 1.$\n\nFrom here, extracting the answer format follows from induction.\n\nRemark: Answer extraction is motivated/found by rewriting $g(n,m) = f(n,m) + 1,$ for which the recursion is then $g(n,m) = g(n-1,m) + g(n-1, m-1),$ resembling Pascal's Identity. Arranging $g(n,m)$ values in a pascal-like triangle makes the answer extraction much more obvious."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Mar 26, 2022, 4:27 AM",
+                "year": 2022,
+                "month": 3,
+                "day": 26,
+                "hour": 4,
+                "minute": 27,
+                "formatted": "26.03.2022 04:27"
+            },
+            "text": "Idk how to feel about the problem because it's both interesting and unsatisfying\n\nWe solve the general question: let $f(n,m)$ denote the answer for $2^n$ and $9$ replaced with $m$. Then, the answer is\n$$f(n,m)=2\\left(\\binom{n}{0}+\\cdots+\\binom{n}{m-1}\\right)-1.$$Clearly $f((0,m)=f(n,1)=1$ for all $m,n$. Now, the key claim is the following recursion:\n$$f(n,m)=f(n-1,m)+f(n-1,m-1)+1~\\forall n\\geq 1, m\\geq 2$$To prove that $f(n,m)$ is at least this value (construction), first create $2^{n-1}$ with the $m$ available cells. Then ignore the cell where $2^{n-1}$ is, and then create $2^{n-1}$ with the remaining $m-1$ cells. Finally, merge these to create $2^n$.\nTo prove that $f(n,m)$ is at most this value (bound), note that unless we just start by adding $2^n$ (in which case there is one move), we must finish by merging two copies of $2^{n-1}$. Then the numbers that merge into one of the $2^{n-1}$'s don't interact with those merging into the other one (this is intuitive to see), hence we can WLOG assume that we create one of the $2^{n-1}$'s first without making anything else, then create the next. Then we need at most $f(n-1,m)$ moves for the first $2^{n-1}$ and $f(n-1,m-1)$ moves for the second $2^{n-1}$, and one move to merge.\n\nFinally, note that\n\\begin{align*}\nf(n-1,m)+f(n-1,m-1)&=2\\left(\\binom{n-1}{0}+\\cdots+\\binom{n-1}{m-1}+\\binom{n-1}{0}+\\cdots+\\binom{n-1}{m-2}\\right)-2\\\\\n&=2\\left(\\binom{n-1}{1}+\\cdots+\\binom{n-1}{m-1}+\\binom{n-1}{0}+\\cdots+\\binom{n-1}{m-2}\\right)-2\\\\\n&=2\\left(\\binom{n}{0}+\\left(\\binom{n-1}{1}+\\binom{n-1}{0}\\right)+\\left(\\binom{n-1}{2}+\\binom{n-1}{1}\\right)+\\cdots+\\left(\\binom{n-1}{m-1}+\\binom{n-1}{m-2}\\right)\\right)-2\\\\\n&=2\\left(\\binom{n}{0}+\\binom{n}{1}+\\cdots+\\binom{n}{m-1}\\right)-2\\\\\n&=f(n,m)-1\n\\end{align*}by Pascal's identity, so we're done. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "DottedCaculator",
+                "id": 350053
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "Jul 19, 2022, 12:02 AM",
+                "year": 2022,
+                "month": 7,
+                "day": 19,
+                "hour": 0,
+                "minute": 2,
+                "formatted": "19.07.2022 00:02"
+            },
+            "text": "We claim the answer is $\\displaystyle\\sum_{i=0}^{8}2\\binom ni-1$. We will solve the general problem where there are $k$ total cells. In every move, the sum of the numbers either stays the same or increases by a power of $2$. Therefore, the sum has at most $k$ ones in binary. However, if all $k$ of the numbers are distinct, then it is impossible to make another move, so there must be at most $k-1$ ones in binary, so there can be at most $\\displaystyle\\sum_{i=0}^{k-1}\\binom ni$ moves of the first type. Then, since the second move decreases the number of numbered cells by one, there can be at most $\\displaystyle\\sum_{i=0}^{k-1}\\binom ni-1$ moves of the second type, which gives a total of $\\displaystyle\\sum_{i=0}^{k-1}2\\binom ni-1$ total moves. Now, we will show that this is achievable by induction on $n$.\n\nBase Case: $n=0$ or $k=1$\nThen, if $n=0$, writing $1$ in an empty cell works and takes $1$ move. We have $\\displaystyle\\sum_{i=0}^{k-1}2\\binom 0i-1=1$. If $k=1$, then writing $2^n$ works and takes $1$ move. We have $\\displaystyle\\sum_{i=0}^02\\binom ni-1=1$.\n\nInductive Step:\nFirst, we can write $2^{n-1}$ using $\\displaystyle\\sum_{i=0}^{k-1}2\\binom{n-1}i-1$ moves. Then, we can write $2^{n-1}$ again by using the $k-1$ remaining cells using $\\displaystyle\\sum_{i=0}^{k-2}2\\binom{n-1}i-1$ by the inductive hypothesis. Finally, we use one more move to turn the two $2^{n-1}$s into a $2^n$. The total number of moves is\n\\begin{align*}\n\\sum_{i=0}^{k-1}2\\binom{n-1}i-1+\\sum_{i=0}^{k-2}2\\binom{n-1}i-1+1&=1+\\sum_{i=1}^{k-1}2\\binom{n-1}i+\\sum_{i=0}^{k-2}2\\binom{n-1}i\\\\\n&=1+\\sum_{i=0}^{k-2}2\\left(\\binom{n-1}{i+1}+\\binom{n-1}i\\right)\\\\\n&=1+\\sum_{i=0}^{k-2}2\\binom n{i+1}\\\\\n&=\\sum_{i=0}^{k-1}2\\binom ni-1.\n\\end{align*}\nTherefore, if $k=9$, then the maximum number of moves is $\\boxed{\\displaystyle\\sum_{i=0}^{8}2\\binom ni-1}$."
+        },
+        {
+            "author": {
+                "name": "cj13609517288",
+                "id": 458242
+            },
+            "post_number": 25,
+            "attachments": [],
+            "date": {
+                "str": "Nov 17, 2022, 7:30 PM",
+                "year": 2022,
+                "month": 11,
+                "day": 17,
+                "hour": 19,
+                "minute": 30,
+                "formatted": "17.11.2022 19:30"
+            },
+            "text": "This is basically the game 2048, so I will call cells with numbers as \"tiles\", the first action as \"spawning a tile\", and the second action as \"merging tiles\".\n\nWe use recursion. Let $S_{n,k}$ be the maximum number of moves to make the tile $2^n$ with $k$ spaces. Clearly, $S_{n,1}$ for any $n$ is just $1$ because you have to just spawn the tile $2^n$. Also, $S_{1,k}$ for positive integers $k>1$ is just $3$ because you spawn two $1$s then merge them. Now, for $n,k>1$, we can see that $S_{n,k}=S_{n-1,k}+S_{n-1,k-1}+1$ because you first have to make a $2^{n-1}$, then make another $2^{n-1}$ with one less space, then merge them. At this point, it is clear that the base cases and recursion are sufficient for all positive integer values of $n,k$.\n\nSince $S_{n,1}$ is constant in $n$, we know that $S_{n,2}$ is at most linear in $n$, $S_{n,3}$ is at most quadratic in $n$, etc. Therefore, $S_{n,9}$ is at most $8$th degree in $n$. We can therefore bash out the first $9$ terms of the polynomial from our recurrence relation, which turns out to be $$3,7,15,31,63,127,255,511,1021$$for $n=1,2,3,4,5,6,7,8,9$. Our answer is therefore $$S_{n,9}=\\boxed{2\\sum_{i=0}^{8}\\binom{n}{i}-1}.$$QED."
+        },
+        {
+            "author": {
+                "name": "awesomeming327.",
+                "id": 456237
+            },
+            "post_number": 26,
+            "attachments": [],
+            "date": {
+                "str": "Mar 11, 2023, 2:23 AM",
+                "year": 2023,
+                "month": 3,
+                "day": 11,
+                "hour": 2,
+                "minute": 23,
+                "formatted": "11.03.2023 02:23"
+            },
+            "text": "We will solve the problem for general $n$ and $k$ where $k$ is the number of cells. Note that each time we use operation $1$, the sum of all values in the cells increases.\n\n$~$\nNote that the number in each cell must be a power of $2$. If all the numbers in the cells are different, then we are stuck. Therefore, the sum of all numbers has at most $k-1$ ones in its base $2$ representation. Thus, there are a total of \\[S=\\binom{n}{0}+\\binom{n}{1}+\\dots + \\binom{n}{k-1}\\]different possible sums less than $2^n$ itself. Therefore, the total number of possible times that operation $1$ was done is just $S$. Note that the number of operation $2$s is one less than the number of operation $2$s so, Sir Alex made at most $2S-1$ moves. It remains to show that we can achieve every possible sum described.\n\n$~$\nNow, consider any number which can be represented, $x$. We'll show that the next smallest such number differs by a power of $2$. If there are less than $k-1$ ones in binary, then the next largest is simply adding $1$, which cannot exceed $k-1$ ones. If there are $k-1$ ones in binary and there is a $1$ at the end also add $1$. If there are $k-1$ ones in binary and there is a $0$ at the end, then consider the rightmost $1$. If we change anything to the right of that, we might as well just not change them to get a smaller number that can be represented, so it is also just adding a $1$ if we disregard the zeroes. If we don't disregard the zeroes, it is a power of two. Therefore, the answer is $2S-1$."
+        },
+        {
+            "author": {
+                "name": "huashiliao2020",
+                "id": 610901
+            },
+            "post_number": 27,
+            "attachments": [],
+            "date": {
+                "str": "Aug 14, 2023, 7:55 AM",
+                "year": 2023,
+                "month": 8,
+                "day": 14,
+                "hour": 7,
+                "minute": 55,
+                "formatted": "14.08.2023 07:55"
+            },
+            "text": "Nice problem! I see that many people made a \"generalization\" but didn't specify the generalized explicit form, nor did they put it in a rigorous way..  I think my solution is pretty cool.\n\nWe can generalize to making $2^n$ with $k$ squares in the maximum number of moves in the following way: Let $W_{n,k}$ be those number of ways. Notice $W_{1,k}=3\\forall k>1,W_{n,1}=1$. It's obvious recursively, we have $$W_{n,k}=W_{n-1,k}+W_{n-1,k-1}+1\\stackrel{\\text{substitute $W_{n-1,k}$}}{=}W_{n-1,k-1}+W_{n-2,k-1}+W_{n-2,k}+2=\\dots$$$$=W_{n-1,k-1}+W_{n-2,k-1}+\\dots+W_{1,k-1}+W_{1,k}+n-1;$$in particular, we prove by induction that $W_{n,k}=2\\sum_{i=0}^{k-1}\\binom ni-1$. Note that W by definition is of the form of a polynomial, which will help with the induction.\n\nBase case: $$W_{n,2}=W_{n-1,1}+\\dots+W_{1,1}+W_{1,2}+n-1=2n+1=2\\sum_{i=0}^{1=k-1}\\binom ni-1,$$which holds. Assume henceforth $W_{i-1,k}$ is of this form, and we prove it for $W_{i,k}$. Indeed, $$W_{i,k}=W_{i-1, k} + W_{i-1, k-1} + 1 = 2\\left(\\binom{i-1}{0} + \\binom{i-1}{1} + \\cdots + \\binom{i-1}{k-1}\\right) - 1$$$$+ 2\\left(\\binom{i-1}{0} + \\binom{i-1}{1} + \\cdots + \\binom{i}{k-2}\\right) - 1 + 1= 2\\left(\\binom{i}{0} + \\binom{i}{1} + \\cdots + \\binom{i}{k-1}\\right) - 1.$$The inductive step is complete and plugging in k=16 for the OTIS version, or k=8 for the ISL version gives the answer."
+        },
+        {
+            "author": {
+                "name": "shendrew7",
+                "id": 1053834
+            },
+            "post_number": 28,
+            "attachments": [],
+            "date": {
+                "str": "Jan 8, 2024, 7:06 AM",
+                "year": 2024,
+                "month": 1,
+                "day": 8,
+                "hour": 7,
+                "minute": 6,
+                "formatted": "08.01.2024 07:06"
+            },
+            "text": "We solve a more general case by defining $f(2^n, k)$ as the maximal number of moves to reach $2^n$ with $k$ cells. We claim our recursion is\n\\[f(2^n, k) = f(2^{n-1}, k) + f(2^{n-1}, k-1) + 1.\\]\nOur construction is derived from building $2^{n-1}$ twice and merging the two. To show that this is an upper bound, we note that we must be merging two $2^{n-1}$ on the final step, or our process is simply spawning $2^n$ in a single step.\n\nUsing our base cases $f(1,k)=1$ and $f(2^n,1)=1$, we can easily induct to get our explicit form\n\\[f(2^n,k)=\\boxed{2\\left(\\binom{n}{0}+\\cdots+\\binom{n}{k-1}\\right)-1}.\\]"
+        },
+        {
+            "author": {
+                "name": "Cusofay",
+                "id": 788143
+            },
+            "post_number": 29,
+            "attachments": [],
+            "date": {
+                "str": "Feb 9, 2024, 2:50 PM",
+                "year": 2024,
+                "month": 2,
+                "day": 9,
+                "hour": 14,
+                "minute": 50,
+                "formatted": "09.02.2024 14:50"
+            },
+            "text": "Storage:[hide]Let $f_m(n)$ be the maximum number of moves to obtain $2^n$ in a grid of $m$ cells.\nObviously, the only way to generate a $2^n$ is by making a $2^{n-1}$ in a board with $m$ cells and combining this latter with a $2^{n-1}$ made in a board with $m-1$ cells. Thus we can conclude the following:\n$$f_m(n) = f_m(n-1) + f_{m-1}(n-1) + 1$$\nWe can easily prove that the following expression is the solution by strong induction :\n$$f_m(n) = -1 + 2\\sum_{i=0}^{m-1} \\binom ni$$\n$$\\mathbb{Q.E.D.}$$[/hide]"
+        },
+        {
+            "author": {
+                "name": "atdaotlohbh",
+                "id": 1120456
+            },
+            "post_number": 30,
+            "attachments": [],
+            "date": {
+                "str": "Jun 14, 2024, 6:36 PM",
+                "year": 2024,
+                "month": 6,
+                "day": 14,
+                "hour": 18,
+                "minute": 36,
+                "formatted": "14.06.2024 18:36"
+            },
+            "text": "Let $s(t)$ be the sum of all numbers in a row in moment $t$ in time.\nFirstly, note that $s(t)$ can be expressed as a sum of $\\leq 9$ powers of two, thus the sum of digits of $s(t)$ in binary is $\\leq 9$. Furthermore, if it is equal to $9$, then all $9$ cells are not empty, and different numbers lie in them, thus no next move is possible. Hence the sum of digits of $s(t)$ in binary is always $\\leq 8$.\nNote that the first operation decreases the number of empty cells by $1$, and the second operation increases it by one. In the start we have $9$ empty cells, in the end $8$, so the number of operations $2$ throughout the whole process is one less than the number of operations $1$. Now we will prove that the maximum number of operations $1$ is $\\sum_{i=0}^{8} {n \\choose i}$, from which the maximum total number of moves will be $2\\sum_{i=0}^{8} {n \\choose i}-1$\nFirstly, note that $0 \\leq s(t) \\leq 2^n$ for every time moment. There are exactly $\\sum_{i=0}^{8} {n \\choose i}+1$ numbers between $0$ and $2^n$ that in binary have at most $8$ non-zero digits, from which our bound follows.\nSecondly, we will show that the following algorithm goes through all such numbers, which would be our example for the desired value:\nWe will always keep our $9$ numbers in a row as a binary represantion of $s(t)$, where numbers decrease(so cell 1 has the biggest value, 9 - the smallest). Then at each step, if our number has $\\leq 7$ digits, just add a $1$ in the first empty cell, and then do elimination process(by that I mean if we have two equal numbers, put their sum in the left cell and make the right cell empty, until all non-zero numbers are different). If we have $8$ non-empty cells, put in the last cell the number, that lies in the $8$th cell, and once again do the elimination process\nI claim this algorithm will go through all numbers with $\\leq 8$ digits in binary. If we increased our sum by $1$, we couldn't go past any, and otherwise, if we had $8$ non-empty cells, in $8$th the number was $2^a$, then all numbers from $s(t)+1$ to $s(t)+2^a-1$ have the same $8$ digits and at least one more, but we should have $\\leq 8$ digits, so by adding $2^a$ we once again didn't skip any number. So our algorithm works\nFinally, we proved the answer is $2\\sum_{i=0}^{8} {n \\choose i}-1$"
+        },
+        {
+            "author": {
+                "name": "joshualiu315",
+                "id": 428306
+            },
+            "post_number": 31,
+            "attachments": [],
+            "date": {
+                "str": "Dec 3, 2024, 5:46 AM",
+                "year": 2024,
+                "month": 12,
+                "day": 3,
+                "hour": 5,
+                "minute": 46,
+                "formatted": "03.12.2024 05:46"
+            },
+            "text": "We will derive a more general formula where there are $k$ cells rather than $16$. Letting $f(n,k)$ be the maximum moves for $2^n$ on $k$ cells, the answer is\n\n\\[f(n,k) = 2 \\sum_{i=0}^{k-1} \\binom{n}{i} -1,\\]\nwhich we will show using a recursive sequence. Notice that\n\n\\[f(n,k) = f(n-1,k) + f(n-1,k-1)+1,\\]\nfor $n \\ge 1$ and $k \\ge 2$. A rigorous proof of this is shown as follows:\n\nConstruction: Form $2^{n-1}$ in $k$ cells and then form another $2^{n-1}$ in the remaining $k-1$ cells. Then combining the two of them leads to a valid construction.\nUpper bound: Note that the $2^n$ must be derived from two copies $2^{n-1}$ since the only other option is for it to be written in directly. Then, we may color the square with the very first number red and WLOG suppose that any number that is combined with the red square will be rewritten in the red square. We will construct $2^{n-1}$ in the red square in at most $f(n-1,k)$; then, the remaining $2^{n-1}$ takes at most $f(n-1, k-1)$ since it cannot involve the red square. Thus, we get $f(n,k) \\le f(n-1,k) + f(n-1,k-1)$, as desired.\n\n"
+        },
+        {
+            "author": {
+                "name": "onyqz",
+                "id": 1146788
+            },
+            "post_number": 32,
+            "attachments": [],
+            "date": {
+                "str": "Jan 2, 2025, 1:29 PM",
+                "year": 2025,
+                "month": 1,
+                "day": 2,
+                "hour": 13,
+                "minute": 29,
+                "formatted": "02.01.2025 13:29"
+            },
+            "text": "storage\nsolution[hide]Define $f(\\text{exponent we want}, \\text{number of available cells})=f(m,n)$.\n\nClaim: $f(m,n)\\leq f(m-1,n)+f(m-1,n-1)+1$\nProof: We will work backwards: suppose we have reached $2^m$. The move before we reached it had to be the combination of two $2^{m-1}$ s. Color one of them red and the other one blue. We call the two numbers $2^c$ we combined in order to reach $2^{c+1}, \\quad 0\\leq c \\leq m-2$ children of $2^{c+1}$, color these children in the same color as $2^{c+1}$. WLOG suppose that all red numbers have been deleted first, i.e. until we have deleted the last red number, we always had at least one blue number in one of the $n$ cells. It follows the deletion of red numbers took place in at most $n-1$ cells and therefore $f(m-1,n-1)$ moves. The deletion of the blue numbers also takes places in at most $f(m-1,n)$ moves. Since we also needed one move to split $2^m$ into two $2^{m-1}$, the inequality follows. $\\blacksquare$\n\nClaim: $f(m,n)\\geq f(m-1,n)+f(m-1,n-1)+1$\nProof: Create $2^{m-1}$ using $n$ cells in at most $f(m-1,n)$ moves. Then use the remaining $n-1$ cells to create another $2^{m-1}$, which takes place in at most $f(m-1,n-1)$ moves. Combine both $2^{m-1}$ s in one more move. The result follows. $\\blacksquare$\n\nNote that $f(m,1)=1=2{m \\choose 0}-1$. Using the claims from above we deduce $f(m,n)=f(m-1,n)+f(m-1,n-1)+1$.  By induction, suppose that $f(m,n)=2\\left(\\sum_{k=0}^{n-1}{m \\choose k}\\right)-1$.\nThen some computations show that indeed  $f(m,n+1)=f(m-1,n+1)+f(m-1,n)+1=2\\left(\\sum_{k=0}^n {m \\choose k}\\right)-1$.\nEspecially for $n=9$: $ f(m,9)=2\\left(\\sum_{k=0}^8 {m \\choose k}\\right)-1$.\nThis completes the problem. $\\square$[/hide]"
+        }
+    ]
+}

@@ -1,202 +1,185 @@
-from flask import Flask, make_response, render_template, redirect, url_for, request, send_file, flash
-from flask_login import UserMixin, LoginManager, login_user, logout_user, current_user, login_required
-from os import listdir, getenv
-import boto3
-from botocore.client import Config
-from dotenv import load_dotenv
-from hashlib import sha256
-
-load_dotenv(".env")
-
-s3 = boto3.client(
-    "s3",
-    aws_access_key_id=getenv("AWS_ACCESS_KEY"),
-    aws_secret_access_key=getenv("AWS_SECRET_ACCESS_KEY")
-)
+from flask import Flask, render_template, redirect, url_for, request
+from markupsafe import escape
+from os.path import isfile
+from json import load
+from requests import get
+from hashlib import sha1
+import re
+from random import choice
 
 app = Flask(__name__)
-app.secret_key = "kjhsdjsdfhjsvdhjf"
-login_manager = LoginManager(app)
-login_manager.login_view = "login"
-
-class Camp:
-    count = 0
-    dct = {}
-    def __init__(self, name, dates=None, id=None, lectures=None):
-        self.id = id if id else "camp" + str(Camp.count)
-        Camp.dct[self.id] = self
-        Camp.count += 1
-        self.name = name
-        self.dates = dates if dates else "Unknown"
-        self.lectures = lectures if lectures else []
-
-    @staticmethod
-    def find_by_id(id):
-        return Camp.dct[id]
-    
-    def add_lectures(self, *lectures):
-        self.lectures.extend(lectures)
-
-class Lecture:
-    count = 0
-    dct = {}
-    def __init__(self, name, lecturer=None, date=None, id=None, pdfs=None, source=None):
-        self.id = id if id else "lecture" + str(Lecture.count)
-        Lecture.dct[self.id] = self
-        Lecture.count += 1
-        self.name = name
-        self.lecturer = lecturer if lecturer else "Unknown"
-        self.date = date if date else "Unknown"
-        self.pdfs = pdfs if pdfs else []
-        self.source = source
-
-    @staticmethod
-    def find_by_id(id):
-        return Lecture.dct[id]
-
-class User(UserMixin):
-    def __init__(self, username):
-        self.username = username
-        self.id = username
-    
-    def exists_and_check_password(self, password):
-        try:
-            user = s3.get_object(Bucket=getenv("AWS_BUCKET_NAME"), Key=f"users/{self.username}.txt")
-            if str(user["Body"].read().decode("utf-8")).splitlines()[0] == sha256(password.encode('utf-8')).hexdigest():
-                return True
-            return False
-        except:
-            return False
-
-@login_manager.user_loader
-def load_user(username):
-    return User(username)
-
-camps = [
-    Camp("2025 Balkan Takım Kampı", id="2025-balkan-takim-kampi", dates="20-24 Nisan 2025", lectures=[
-        Lecture("Geometri Lemmaları", lecturer="Hakan Karakuş", date="24 Nisan 2025", pdfs=[
-            "2025-balkan-takim-kampi.pdf",
-            "2025-balkan-takim-kampi-sorular.pdf",
-        ], source="2025-balkan-takim-kampi.tex")
-    ]),
-    Camp("2025 EGMO Takım Kampı", id="2025-egmo-takim-kampi", dates="5-10 Nisan", lectures=[
-        Lecture("Geometri Lemmalar", lecturer="Hakan Karakuş", date="6 Nisan 2025", pdfs=[
-            "2025-egmo-takim-kampi.pdf",
-        ], source="2025-egmo-takim-kampi.tex")
-    ]),
-    Camp("2025 EGMO Takım Kampı Online", id="2025-egmo-takim-kampi-online", dates="20-28 Mart 2025", lectures=[
-        Lecture("Geometri Lemmalar", lecturer="Hakan Karakuş", date="22 Mart 2025", pdfs=[
-            "2025-egmo-takim-kampi-online.pdf",
-            "2025-egmo-takim-kampi-online-sorular.pdf",
-        ], source="2025-egmo-takim-kampi-online-sorular.tex")
-    ]),
-    Camp("2025 Kış Kampı", id="2025-kis-kampi", dates="26 Ocak - 7 Şubat 2025", lectures=[
-        Lecture("Geometri Büyük", lecturer="Hakan Karakuş", date="30-31 Ocak 2025", pdfs=[
-            "2025-kis-kampi-buyuk.pdf",
-        ], source="2025-kis-kampi-buyuk.tex"),
-        Lecture("Geometri Küçük - Çemberde Açı ve Kuvvet", lecturer="Hakan Karakuş", date="29-30 Ocak 2025", pdfs=[
-            "2025-kis-kampi-kucuk.pdf"
-        ], source="2025-kis-kampi-kucuk.tex"),
-        Lecture("Geometri Küçük - Degenerate", lecturer="Hakan Karakuş", date="2 Şubat 2025", pdfs=[
-            "2025-kis-kampi-kucuk-degenerate.pdf",
-        ], source="2025-kis-kampi-kucuk-degenerate.tex"),
-        Lecture("Ders Programı", pdfs=[
-            "2025-kis-kampi-program-lise.pdf",
-            "2025-kis-kampi-program-ortaokul.pdf",
-        ])
-    ]),
-]
 
 @app.route("/")
 def home():
     return render_template("index.html")
 
-@app.route("/login", methods=["GET", "POST"])
-def login():
-    if current_user.is_authenticated:
-        return redirect(url_for("home"))
-    if request.method == "GET":
-        return render_template("login.html", title="Giriş Yap")
-    elif request.method == "POST":
-        username = request.form["username"]
-        password = request.form["password"]
-        user = User(username)
-        if user.exists_and_check_password(password):
-            flash(f"Hoşgeldin, {username}")
-            login_user(user)
-            return redirect(url_for("home"))
-        flash("Hata")
-        return render_template("login.html", title="Giriş Yap")
-
-@app.route("/logout")
-def logout():
-    logout_user()
-    return redirect(url_for("home"))
-
-@app.route("/profile")
-@login_required
-def profile():
-    return render_template("profile.html", title="Profil")
-
 @app.route("/about")
 def about():
-    return render_template("about.html", title="Hakkında")
+    return render_template("about.html")
 
-@app.route("/news")
-def news():
-    return render_template("news.html", title="Haberler")
-
-@app.route("/other")
-@login_required
-def other_page():
-    return render_template("other.html", title="Diğer", others=[])
-
-@app.route("/camps")
-@login_required
-def camps_page():
-    return render_template("camps.html", title="Kamplar", camps=camps)
-
-@app.route("/camp/<camp_id>")
-@login_required
-def camp_page(camp_id: str):
-    return render_template("camp.html", title="Kamp", camp=Camp.find_by_id(camp_id))
-
-@app.route("/lecture/<lecture_id>")
-@login_required
-def lecture_page(lecture_id: str):
-    return render_template("lecture.html", title="Ders", lecture=Lecture.find_by_id(lecture_id))
-
-@app.route("/pdf/<pdf_name>")
-@login_required
-def pdf_page(pdf_name: str):
-    try:
-        pdf = s3.get_object(Bucket=getenv("AWS_BUCKET_NAME"), Key=pdf_name)
-        response = make_response(pdf["Body"].read())
-        response.headers["Content-Type"] = "application/pdf"
-        return response
-    except:
-        return render_template("error.html", error_message="This file does not exist")
-
-@app.route("/source/<source_name>")
-@login_required
-def source_page(source_name: str):
-    try:
-        source = s3.get_object(Bucket=getenv("AWS_BUCKET_NAME"), Key=source_name)
-        return send_file(source, download_name=source_name)
-    except:
-        return render_template("error.html", error_message="This file does not exist")
-
-@app.route("/upload", methods=["GET", "POST"])
-@login_required
-def upload():
+@app.route("/search", methods=["GET", "POST"])
+def search():
     if request.method == "GET":
-        return render_template("upload.html", title="Yükle")
+        return render_template("search.html", show=False, empty=True)
     elif request.method == "POST":
-        file = request.files["file"]
-        s3.upload_fileobj(file, getenv("AWS_BUCKET_NAME"), file.filename)
-        return redirect(url_for("home"))
+        if request.form["button"] == "Clear":
+            return render_template("search.html", show=False, empty=True)
+        post_text_1 = request.form["post_text_1"]
+        post_text_2 = request.form["post_text_2"]
+        post_text_3 = request.form["post_text_3"]
+        post_text_4 = request.form["post_text_4"]
+        post_text_5 = request.form["post_text_5"]
+        post_text_6 = request.form["post_text_6"]
+        post_text_7 = request.form["post_text_7"]
+        tag_1 = request.form["tag_1"]
+        tag_2 = request.form["tag_2"]
+        tag_3 = request.form["tag_3"]
+        source_1 = request.form["source_1"]
+        source_2 = request.form["source_2"]
+        source_3 = request.form["source_3"]
+        random_problem = "random" in request.form.keys()
+        problem_statement = "question" in request.form.keys()
+        values = {
+            "post_text_1": post_text_1,
+            "post_text_2": post_text_2,
+            "post_text_3": post_text_3,
+            "post_text_4": post_text_4,
+            "post_text_5": post_text_5,
+            "post_text_6": post_text_6,
+            "post_text_7": post_text_7,
+            "tag_1": tag_1,
+            "tag_2": tag_2,
+            "tag_3": tag_3,
+            "source_1": source_1,
+            "source_2": source_2,
+            "source_3": source_3,
+            "question": problem_statement,
+            "random": random_problem,
+        }
+        text_keywords = [a.lower() for a in [post_text_1, post_text_2, post_text_3] if a]
+        tag_keywords = [a.lower() for a in [tag_1, tag_2] if a]
+        source_keywords = [a.lower() for a in [source_1, source_2] if a]
+        results = []
+        with open("json/all_problems_national_a.json", "r+") as file:
+            json_national_a = load(file)
+        with open("json/all_problems_national_b.json", "r+") as file:
+            json_national_b = load(file)
+        with open("json/all_problems_national_c.json", "r+") as file:
+            json_national_c = load(file)
+        with open("json/all_problems_international_and_other_a.json", "r+") as file:
+            json_international_and_other_a = load(file)
+        with open("json/all_problems_international_and_other_b.json", "r+") as file:
+            json_international_and_other_b = load(file)
+        json = json_national_a | json_national_b | json_national_c | json_international_and_other_a | json_international_and_other_b
+        for aops_id, problem in json.items():
+            if not all([tag in list(map(lambda s: s.lower(), problem["tags"])) for tag in tag_keywords]):
+                continue
+            if tag_3 and (tag_3.lower() in list(map(lambda s: s.lower(), problem["tags"]))):
+                continue
+            if not all([source in problem["source"].lower() for source in source_keywords]):
+                continue
+            if source_3 and (source_3.lower() in problem["source"].lower()):
+                continue
+            contains_text_keywords = True
+            search_in = [problem["posts"][0].lower()] if problem_statement else list(map(lambda s: s.lower(), problem["posts"]))
+            for text in text_keywords:
+                if not any([text in post for post in search_in]):
+                    contains_text_keywords = False
+                    break
+            contains_kw4 = any([post_text_4.lower() in post for post in search_in])
+            contains_kw5 = any([post_text_5.lower() in post for post in search_in])
+            if post_text_4 and post_text_5:
+                if not (contains_kw4 or contains_kw5):
+                    continue
+            elif post_text_4:
+                if not contains_kw4:
+                    continue
+            elif post_text_5:
+                if not contains_kw5:
+                    continue
+            else:
+                pass
+            if post_text_6 and any([post_text_6.lower() in post for post in search_in]):
+                continue
+            if post_text_7:
+                q = post_text_7
+                special_characters = ["\\", "{", "}", "(", ")", "[", "]", ".", "^", "+", "$", "*", "?", "|"]
+                regex_specifier = "."
+                for special in special_characters:
+                    if special == regex_specifier:
+                        continue
+                    q = q.replace(special, f"\\{special}")
+                for special in special_characters:
+                    if special == regex_specifier:
+                        continue
+                    q = q.replace(f"\\{special}{regex_specifier}", f"{special}")
+                q = q.replace(f"\\{regex_specifier}", f"{regex_specifier}")
+                matched = False
+                for post in search_in:
+                    try:
+                        if re.search(q, post) is not None:
+                            matched = True
+                            break
+                    except:
+                        break
+                if not matched:
+                    continue
+            if contains_text_keywords:
+                px = {
+                    "id": aops_id,
+                    "source": problem["source"],
+                    "sources": problem["sources"],
+                    "tags": problem["tags"],
+                    "text": problem["posts"][0]
+                }
+                results.append(px)
+        if random_problem and results:
+            aops_id = choice(results)["id"]
+            return redirect(url_for("aops_page", aops_id=aops_id))
+        return render_template("search.html", show=True, results=results[:100], count=len(results), empty=False, values=values)
 
-@app.route("/imo")
-def imo():
-    # öğrenci ve ülke karşılaştırma
-    return render_template("imo.html", title="IMO")
+@app.route("/<aops_id>")
+def aops_page(aops_id):
+    if isfile(f"json/collections/{aops_id}.json"):
+        with open(f"json/collections/{aops_id}.json", "r+") as file:
+            collection = load(file)["countries"]
+        return render_template("collection.html", aops_id="c16", title="National Contests", countries=sorted(collection, key=lambda x: x["title"]))
+    elif isfile(f"json/countrys/{aops_id}.json"):
+        with open(f"json/countrys/{aops_id}.json", "r+") as file:
+            country = load(file)
+        return render_template("country.html", aops_id=escape(aops_id), title=country["title"], folders=country["folders"])
+    elif isfile(f"json/folders/{aops_id}.json"):
+        with open(f"json/folders/{aops_id}.json", "r+") as file:
+            folder = load(file)
+        return render_template("folder.html", aops_id=escape(aops_id), title=folder["title"], contests=folder["contests"])
+    elif isfile(f"json/contests/{aops_id}.json"):
+        with open(f"json/contests/{aops_id}.json", "r+") as file:
+            contest = load(file)
+        return render_template("contest.html", aops_id=escape(aops_id), title=contest["title"], problems=contest["problems"])
+    elif isfile(f"json/problems/{aops_id}.json"):
+        with open(f"json/problems/{aops_id}.json", "r+") as file:
+            problem = load(file)
+        for post in problem["posts"]:
+            post_content = []
+            text = post["text"]
+
+            for hide in re.findall(r"(.*)\[hide\]([\S\s]*?)\[/hide\]", post["text"]):
+                a, text = text.split(f"{hide[0]}[hide]{hide[1]}[/hide]", 1)
+                for asy in re.findall(r"\[asy\]([\S\s]+)\[/asy\]", a):
+                    preimage = asy.encode("utf-8")
+                    hsh = sha1(preimage).hexdigest()
+                    image_url = f"https://latex.artofproblemsolving.com/{hsh[0]}/{hsh[1]}/{hsh[2]}/{hsh}.png"
+                    r = get(image_url)
+                    if r.status_code != 200:
+                        preimage = "\n".join(map(lambda s: s.strip(), asy.split("\n"))).replace("\t", "").replace("        ", "").replace("    ", "").replace("  ", " ").encode("utf-8")
+                    hsh = sha1(preimage).hexdigest()
+                    image_url = f"https://latex.artofproblemsolving.com/{hsh[0]}/{hsh[1]}/{hsh[2]}/{hsh}.png"
+                    b, a = a.split(f"[asy]{asy}[/asy]", 1)
+                    post_content.append(("text", b))
+                    post_content.append(("asy", image_url))
+                post_content.append(("text", a))
+                post_content.append(("hide", hide))
+            post_content.append(("text", text))
+            post["content"] = post_content
+        return render_template("problem.html", aops_id=escape(aops_id), title="Problem", problem=problem)
+    return render_template("error.html", error_message="This page does not exist, you can request it from the request page")

@@ -1,0 +1,216 @@
+{
+    "source": "",
+    "tags": [
+        "modular arithmetic",
+        "combinatorics",
+        "IMO Shortlist",
+        "Chessboard",
+        "Chess rook"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "April",
+                "id": 22793
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 5, 2010, 2:45 PM",
+                "year": 2010,
+                "month": 7,
+                "day": 5,
+                "hour": 14,
+                "minute": 45,
+                "formatted": "05.07.2010 14:45"
+            },
+            "text": "On a $999\\times 999$ board a limp rook can move in the following way: From any square it can move to any of its adjacent squares, i.e. a square having a common side with it, and every move must be a turn, i.e. the directions of any two consecutive moves must be perpendicular. A non-intersecting route of the limp rook consists of a sequence of pairwise different squares that the limp rook can visit in that order by an admissible sequence of moves. Such a non-intersecting route is called cyclic, if the limp rook can, after reaching the last square of the route, move directly to the first square of the route and start over.\nHow many squares does the longest possible cyclic, non-intersecting route of a limp rook visit?\n\nProposed by Nikolay Beluhov, Bulgaria"
+        },
+        {
+            "author": {
+                "name": "jgnr",
+                "id": 44083
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jun 3, 2011, 5:13 PM",
+                "year": 2011,
+                "month": 6,
+                "day": 3,
+                "hour": 17,
+                "minute": 13,
+                "formatted": "03.06.2011 17:13"
+            },
+            "text": "Color the cells with four colors as follows. 4 2 4 2 4 2 ...\n3 1 3 1 3 1 ...\n4 2 4 2 4 2 ...\n3 1 3 1 3 1 ...\n... The order of the colors in the cycle must be either 1,3,4,2,1,3,4,2,... or 1,2,4,3,1,2,4,3,... The number of cells of each color in the cycle must be equal. There are $499^2$ cells of color 1. We will prove that not all cells of color 1 can be visited, then the upper bound will be $4(499^2-1)$.\n\nAssume all cells of color 1 are visited, call them \"good cells\". Color them with black and white. Since the number of cells is odd, then at some point the rook will move from a good cell to another good cell of the same color. Suppose the route is $(a,b)\\rightarrow(a,b+1)\\rightarrow(a+1,b+1)\\rightarrow(a+1,b+2)\\rightarrow(a+2,b+2)$ where the colors are 1,2,4,3,1 respectively. Consider the cell $(a,b+2)$. The rook must pass through $(a-1,b+2)\\rightarrow(a,b+2)\\rightarrow(a,b+3)$ because we must go to color 2 from color 1. Now we have to connect $(a,b+3)$ with $(a,b)$ and also $(a+2,b+2)$ with $(a-1,b+2)$. It is easy to see that the two paths will intersect, a contradiction.\n\nThe construction is not difficult. Try with small $n\\equiv3\\pmod4$, then construct inductively."
+        },
+        {
+            "author": {
+                "name": "conker23",
+                "id": 342538
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jan 29, 2018, 12:36 AM",
+                "year": 2018,
+                "month": 1,
+                "day": 29,
+                "hour": 0,
+                "minute": 36,
+                "formatted": "29.01.2018 00:36"
+            },
+            "text": "The solution above with the good coloring is very smart. Here's another proof, less smart and longer but using only straightforward observations.\n\nFirst, one can see that it's impossible to start or go through corners. Indeed, a few tries show trivially that the only valid path from a corner is a path of lenght 4 (the most little cycle) and that we can do (way) better...\n\nAssume in a first place that the maximum path start from the leftmost edge.Therefore, we'll show for $n$ odd the maximum path has a lenght of at most $n^2-2n-3$.\nTo see so, observe that each column must have an odd number of non-visited cells. Indeed, if one go through a column, he must go back to close the cycle and then visit an even number of cells on a column. But a column has an odd number of cells, then you must leave an odd number of non visited cells.\n\nObviously, the same is true for lines.\n\nTherefore, each column and each line has at least one non-visited cell.\n\nMoreover, consider a column and define $c_i$ the i-th case, counted from bottom. For instance, the first cell from bottom is $c_1$.\nObserve that a move in a column must visit exaxctly 2 adjacent cases before going out of the column. Then, if $c_i$ is the unvisited cell on this column and $i$ is even, there must be at least 2 other unvisited cells. Indeed, if $i$ is even, then the column is split into two columns with each an odd lenght.\n\nBut each line of height $i$(\"height\" is the number of the line, counted from bottom), with $i$ even, must have an unvisited cell. Therefore, for every one of them, one can associate 2 other  unvisited cells on a column.\n\nSo, if we focus only on columns to count, and recalling that the 4 corners can't be visited independantly with the remarks above, we have at least  $3 \\frac{n-1}{2} + \\frac{n+1}{2}+4 = 2n+3$ unvisited cells. ( $\\frac{n-1}{2}$ is the number of even numbers from 1 to n, and $\\frac{n+1}{2}$ the number of odd numbers)\n\nIn the beginning, we've assumed that we start on the edge. Observe that if we start on another cell visitng at any moment an edge,then we can rewrite the path starting on the edge. The only case where it's impossible is if we never go on an edge. Hopefully, the best we can do is $(n-2)^2$ (visiting all cells); which is less than what we've just found.\n\nTherefore one can visit at most  $n^2 - 2n-3$ , that is in the problem 996000 cases.\n\nThe construction is not as trivial as claimed by the previous post. I'll give one later."
+        },
+        {
+            "author": {
+                "name": "TheUltimate123",
+                "id": 265663
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Feb 22, 2020, 2:16 AM",
+                "year": 2020,
+                "month": 2,
+                "day": 22,
+                "hour": 2,
+                "minute": 16,
+                "formatted": "22.02.2020 02:16"
+            },
+            "text": "The answer is $996000$. We prove the answer for an $n\\times n$ board, with $n\\equiv3\\pmod4$ and $n\\ge7$, is $n^2-2n-3$.\n\nProof of lower bound.     We first show $n^2-2n-3$ is achievable. Shown below is a construction for $n=15$:\n\n\n[asy][asy]\n            size(7cm); defaultpen(fontsize(10pt));\n            fill( (.5,.5)--(15.5,.5)--(15.5,15.5)--(.5,15.5)--cycle,pink+white+white);\n            fill( (4.5,8.5)--(7.5,8.5)--(7.5,11.5)--(4.5,11.5)--cycle,purple+white+white);\n            fill( (.5,3.5)--(1.5,3.5)--(1.5,5.5)--(.5,5.5)--cycle,purple+white+white);\n            fill( (.5,.5)--(1.5,.5)--(1.5,1.5)--(.5,1.5)--cycle,purple+white+white);\n            fill( (13.5,.5)--(15.5,.5)--(15.5,2.5)--(14.5,2.5)--(14.5,1.5)--(13.5,1.5)--cycle,purple+white+white);\n            fill( (12.5,2.5)--(13.5,2.5)--(13.5,3.5)--(12.5,3.5)--cycle,purple+white+white);\n            fill( (14.5,14.5)--(14.5,15.5)--(15.5,15.5)--(15.5,14.5)--cycle,purple+white+white);\n            fill( (11.5,12.5)--(12.5,12.5)--(12.5,11.5)--(13.5,11.5)--(13.5,13.5)--(11.5,13.5)--cycle,purple+white+white);\n            fill(reflect( (0,0),(1,1))*( (13.5,.5)--(15.5,.5)--(15.5,2.5)--(14.5,2.5)--(14.5,1.5)--(13.5,1.5)--cycle),purple+white+white);\n            fill(reflect( (0,0),(1,1))*( (12.5,2.5)--(13.5,2.5)--(13.5,3.5)--(12.5,3.5)--cycle),purple+white+white);\n            fill( (2.5,6.5)--(4.5,6.5)--(4.5,7.5)--(3.5,7.5)--(3.5,8.5)--(2.5,8.5)--cycle,purple+white+white);\n            fill(shift(-4,4)*( (13.5,.5)--(15.5,.5)--(15.5,2.5)--(14.5,2.5)--(14.5,1.5)--(13.5,1.5)--cycle),purple+white+white);\n            fill(shift(-4,4)*( (12.5,2.5)--(13.5,2.5)--(13.5,3.5)--(12.5,3.5)--cycle),purple+white+white);\n            fill( (10.5,10.5)--(11.5,10.5)--(11.5,11.5)--(10.5,11.5)--cycle,purple+white+white);\n            fill( (7.5,10.5)--(8.5,10.5)--(8.5,11.5)--(7.5,11.5)--cycle,purple+white+white);\n\n            for (real i = 1; i <= 14+1e-9; i += 1) {\n                draw( (i+.5,.5)--(i+.5,15.5),gray);\n                draw( (.5,i+.5)--(15.5,i+.5),gray);\n            }\n            draw( (.5,.5)--(15.5,.5)--(15.5,15.5)--(.5,15.5)--cycle,linewidth(1));\n\n            draw( (1,2)--(2,2)--(2,1)--(3,1)--(3,2)--(4,2)--(4,1)--(5,1)--(5,2)--(6,2)--(6,1)--(7,1)--(7,2)--(8,2)--(8,1)--(9,1)--(9,2)--(10,2)--(10,1)--(11,1)--(11,2)--(12,2)--(12,1)--(13,1)--(13,2)--(14,2)--(14,3)--(15,3)--(15,4)--(14,4)--(14,5)--(15,5)--(15,6)--(14,6)--(14,7)--(15,7)--(15,8)--(14,8)--(14,9)--(15,9)--(15,10)--(14,10)--(14,11)--(15,11)--(15,12)--(14,12)--(14,13)--(15,13)--(15,14)--(14,14)--(14,15)--(13,15)--(13,14)--(12,14)--(12,15)--(11,15)--(11,14)--(10,14)--(10,15)--(9,15)--(9,14)--(8,14)--(8,15)--(7,15)--(7,14)--(6,14)--(6,15)--(5,15)--(5,14)--(4,14)--(4,15)--(3,15)--(3,14)--(2,14)--(2,13)--(1,13)--(1,12)--(2,12)--(2,11)--(1,11)--(1,10)--(2,10)--(2,9)--(1,9)--(1,8)--(2,8)--(2,7)--(1,7)--(1,6)--(2,6)--(2,5)--(3,5)--(3,6)--(4,6)--(4,5)--(5,5)--(5,6)--(6,6)--(6,5)--(7,5)--(7,6)--(8,6)--(8,5)--(9,5)--(9,6)--(10,6)--(10,7)--(11,7)--(11,8)--(10,8)--(10,9)--(11,9)--(11,10)--(10,10)--(10,11)--(9,11)--(9,10)--(8,10)--(8,9)--(9,9)--(9,8)--(8,8)--(8,7)--(7,7)--(7,8)--(6,8)--(6,7)--(5,7)--(5,8)--(4,8)--(4,9)--(3,9)--(3,10)--(4,10)--(4,11)--(3,11)--(3,12)--(4,12)--(4,13)--(5,13)--(5,12)--(6,12)--(6,13)--(7,13)--(7,12)--(8,12)--(8,13)--(9,13)--(9,12)--(10,12)--(10,13)--(11,13)--(11,12)--(12,12)--(12,11)--(13,11)--(13,10)--(12,10)--(12,9)--(13,9)--(13,8)--(12,8)--(12,7)--(13,7)--(13,6)--(12,6)--(12,5)--(13,5)--(13,4)--(12,4)--(12,3)--(11,3)--(11,4)--(10,4)--(10,3)--(9,3)--(9,4)--(8,4)--(8,3)--(7,3)--(7,4)--(6,4)--(6,3)--(5,3)--(5,4)--(4,4)--(4,3)--(3,3)--(3,4)--(2,4)--(2,3)--(1,3)--cycle);\n\n            draw( (.5,4.5)--(11.5,4.5)--(11.5,11.5)--(4.5,11.5)--(4.5,8.5)--(7.5,8.5)--(7.5,11.5),linewidth(1));\n        [/asy][/asy]\n\n\nThe route of the limp rook forms a ``snake'' that coils around the board, leaving only a $3\\times3$ square unfilled. Furthermore the two ends of the snake each leave $2$ squares unfilled, and each turn of the snake leaves $4$ squares unfilled.\n\nThis construction leaves a total of $2n+3$ squares unfilled, as desired.\n\nProof of upper bound.     We prove $n^2-2n-3$ is maximal. Color the squares in the grid as follows:\n\n\n[asy][asy]\n            size(3.5cm); defaultpen(fontsize(10pt));\n\n            for (real i = 0; i <= 6+1e-9; i += 2)\n            for (real j = 0; j <= 6+1e-9; j += 2) {\n                fill( (i,j)--(i,j+1)--(i+1,j+1)--(i+1,j)--cycle,lightred+white);\n            }\n            for (real i = 1; i <= 6+1e-9; i += 2)\n            for (real j = 0; j <= 6+1e-9; j += 2) {\n                fill( (i,j)--(i,j+1)--(i+1,j+1)--(i+1,j)--cycle,lightyellow+white);\n            }\n            for (real i = 0; i <= 6+1e-9; i += 2)\n            for (real j = 1; j <= 6+1e-9; j += 2) {\n                fill( (i,j)--(i,j+1)--(i+1,j+1)--(i+1,j)--cycle,lightgreen+white);\n            }\n            for (real i = 1; i <= 6+1e-9; i += 2)\n            for (real j = 1; j <= 6+1e-9; j += 2) {\n                fill( (i,j)--(i,j+1)--(i+1,j+1)--(i+1,j)--cycle,lightblue+white);\n            }\n\n            for (real i = 1; i <= 6+1e-9; i += 1) {\n                draw( (i,0)--(i,7),gray);\n                draw( (0,i)--(7,i),gray);\n            }\n            draw( (0,0)--(0,7)--(7,7)--(7,0)--cycle);\n        [/asy][/asy]\n\n\nLet $R$ denote the color red, and so on. The sequence of colors on the route of the limp rook must repeat in the pattern \\[R,\\ Y,\\ B,\\ G,\\ R,\\ Y,\\ B,\\ G,\\ \\ldots\\](or the above sequence reversed). It follows that the length of the sequence is $4T$, where $T$ is the number of blue squares on the limp rook's route.\n\nClaim:         The limp rook cannot pass through all the blue squares.\n\nProof.         Assume for contradiction the limp rook passes through all the blue squares. Say two blue squares are consecutive if the limp rook visits them without visiting any other blue square in between. Note that two consecutive blue squares must be either orthogonally adjacent or diagonally adjacent.\n\nCheckerboard color the blue squares periwinkle and navy blue. Since there is an odd number of blue squares, the number of periwinkle squares and the number of navy blue squares are unequal. Thus there is at least one pair of diagonally adjacent consecutive blue squares.\n\n\n[asy][asy]\n                size(3cm); defaultpen(fontsize(10pt));\n                for (real i = 0; i <= 4+1e-9; i += 2)\n                for (real j = i % 4; j <= 4+1e-9; j += 4) {\n                    filldraw( (i,j)--(i,j+1)--(i+1,j+1)--(i+1,j)--cycle,lightblue+white,gray);\n                }\n                for (real i = 0; i <= 4+1e-9; i += 2)\n                for (real j = (i+2) % 4; j <= 4+1e-9; j += 4) {\n                    filldraw( (i,j)--(i,j+1)--(i+1,j+1)--(i+1,j)--cycle,lightcyan+white,gray);\n                }\n\n\n                draw( (.5,2.5)--(1.4,2.5),Arrow());\n                draw( (1.5,2.4)--(1.5,1.6),Arrow());\n                draw( (1.6,1.5)--(2.4,1.5),Arrow());\n                draw( (2.5,1.4)--(2.5,0.5),Arrow());\n\n                draw( (2.5,3.5)--(2.5,2.6),Arrow());\n                draw( (2.6,2.5)--(3.5,2.5),Arrow());\n            [/asy][/asy]\n\n\nWithout loss of generality the limp rook moves \\[(a,b+2)\\to(a+1,b+2)\\to(a+1,b+1)\\to(a+2,b+1)\\to(a+2,b).\\]Then since the limp rook must move in the pattern $R$, $Y$, $B$, $G$, $\\ldots$, at some point in the sequence the limp rook moves $(a+2,b+3)\\to(a+2,b+2)\\to(a+3,b+2)$. Then the rook must eventually move from $(a+2,b)$ to $(a+2,b+3)$ and $(a+3,b+2)$ to $(a,b+2)$. It is clear these two paths must intersect, contradiction. $\\blacksquare$\n\n\nHence the length of the limp rook's route is at most \\[4\\left[\\left(\\frac{n-1}2\\right)^2-1\\right]=n^2-2n-3,\\]and we are done."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Sep 4, 2020, 1:22 AM",
+                "year": 2020,
+                "month": 9,
+                "day": 4,
+                "hour": 1,
+                "minute": 22,
+                "formatted": "04.09.2020 01:22"
+            },
+            "text": "Solution from Twitch Solves ISL:\n\nThe answer is $4 \\cdot (499^2-1)$.\n\nFirst consider the following coloring of the board: \\[ \t\\begin{array}{|ccccc} \t\t\\hline \t\tA & B & A & B & \\dots \\\\ \t\tD & C & D & C & \\dots \\\\ \t\tA & B & A & B & \\dots \\\\ \t\tD & C & D & C & \\dots \\\\ \t\t\\vdots & \\vdots & \\vdots & \\vdots & \\ddots \t\\end{array} \\]A limp rook must move $A \\to B \\to C \\to D \\to A \\to \\dots$ (or backwards, but then just reverse the path) so an immediate upper bound is given by four times the number of $C$'s, which is equal to $4 \\cdot 499^2$. We will improve this bound slightly.\n\nClaim:  \tThe path of the limp rook cannot move between \tnon-orthogonally adjacent letter $C$'s.\nProof.  \tAssume not. \tSince $C$ appears every four moves, the limp \trook must have reached a diagonally adjacent $C$. \tWe illustrate the situation below, \twith cells denoted by points rather than squares.\nConsider the $C$ which is wrapped around by the path \t(see illustration). \tThe path reaches this $C$ eventually to, \tand most do so via $B \\to C \\to D$ as shown. \t \t[asy][asy] \tsize(9cm);\ndraw( (0,2)--(1,2), red, EndArrow, Margins); \tdraw( (1,2)--(1,1), red, EndArrow, Margins); \tdraw( (1,1)--(2,1), red, EndArrow, Margins); \tdraw( (2,1)--(2,0), red, EndArrow, Margins);\ndraw( (2,3)--(2,2), deepcyan, EndArrow, Margins); \tdraw( (2,2)--(3,2), deepcyan, EndArrow, Margins);\ndraw( (3,2)..(1.5,-1)..(0,2), grey+dashed, EndArrow, Margins); \tdraw( (2,0)..(4,1.5)..(2,3), grey+dashed, EndArrow, Margins);\ndot(\"$C$\", (0,2), dir(45), red); \tdot(\"$D$\", (1,2), dir(45), red); \tdot(\"$A$\", (1,1), dir(45), red); \tdot(\"$B$\", (2,1), dir(45), red); \tdot(\"$C$\", (2,0), dir(45), red);\ndot(\"$B$\", (0,1), dir(45)); \tdot(\"$C$\", (0,0), dir(45)); \tdot(\"$D$\", (1,0), dir(45));\ndot(\"$B$\", (2,3), dir(135), deepcyan); \tdot(\"$C$\", (2,2), dir(225), deepcyan); \tdot(\"$D$\", (3,2), dir(90), deepcyan); \t[/asy][/asy]\nHowever, we now see there is no non-intersecting way \tthat we could unite these two paths (grey paths must intersection), \twhich gives a contradiction. $\\blacksquare$\nBecause of this, the number of $C$'s used must be even, so we have a bound of $4 \\cdot (499^2-1)$ now. The construction is achieved by a ``spiral path'' we illustrate below, here for a $15 \\times 15$ grid but which can be generalized readily.\n[asy][asy] size(14cm); pair P = (0,12); // current pointer\nfor (int i=-1; i<14; ++i) { for (int j=-1; j<14; ++j) { \tdot((i,j), rgb(0.8,0.8,0.8)); } }\npen rook = red; path wiggle = (0,0)--(1,0)--(1,1)--(2,1)--(2,0); path squiggle = (0,0)--(0,1)--(1,1)--(1,0)--(2,0);\nfor (int i=0; i<6; ++i) { \tdraw(shift(P) * wiggle, rook); \tP += (2,0); }\nfor (int i=0; i<6; ++i) { \tdraw(shift(P) * rotate(-90) * squiggle, rook); \tP += (0, -2); }\nfor (int i=0; i<6; ++i) { \tdraw(shift(P) * rotate(180) * wiggle, rook); \tP += (-2, 0); }\ndraw(shift(P) * rotate(90) * squiggle, rook); P += (0,2);\nfor (int i=0; i<5; ++i) { \tdraw(shift(P) * yscale(-1) * wiggle, rook); \tP += (2, 0); } for (int i=0; i<4; ++i) { \tdraw(shift(P) * yscale(-1) * rotate(-90) * squiggle, rook); \tP += (0, 2); }\nfor (int i=0; i<4; ++i) { \tdraw(shift(P) * xscale(-1) * wiggle, rook); \tP += (-2, 0); }\nfor (int i=0; i<2; ++i) { \tdraw(shift(P) * xscale(-1) * rotate(-90) * squiggle, rook); \tP += (0, -2); }\nfor (int i=0; i<2; ++i) { \tdraw(shift(P) * yscale(-1) * wiggle, rook); \tP += (2, 0); }\ndraw(shift(P) * yscale(-1) * rotate(-90) * squiggle, rook); P += (0,2);\ndraw(shift(P) * wiggle, rook); P += (2,0);\nfor (int i=0; i<2; ++i) { \tdraw(shift(P) * rotate(-90) * squiggle, rook); \tP += (0, -2); }\nfor (int i=0; i<4; ++i) { \tdraw(shift(P) * rotate(180) * wiggle, rook); \tP += (-2, 0); }\nfor (int i=0; i<4; ++i) { \tdraw(shift(P) * rotate(90) * squiggle, red); \tP += (0, 2); }\nfor (int i=0; i<7; ++i) { for (int j=0; j<7; ++j) { \tdot(\"$C$\", (2*i,2*j), dir(45), blue); } } [/asy][/asy]"
+        },
+        {
+            "author": {
+                "name": "SnowPanda",
+                "id": 408388
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Nov 26, 2020, 11:08 AM",
+                "year": 2020,
+                "month": 11,
+                "day": 26,
+                "hour": 11,
+                "minute": 8,
+                "formatted": "26.11.2020 11:08"
+            },
+            "text": "Solution[hide]Replace $999$ with $4n + 3$. Then the answer is $16n(n + 1)$.\n\nThe following construction works:\n\n[asy][asy]\n    unitsize(0.5cm);\n    void floodCell (int r, int c, pen p) {\n        fill((r, c)--(r + 1, c)--(r + 1, c + 1)--(r, c + 1)--cycle, p);\n    }\n    for (int r = 0; r < 15; ++r) {\n        for (int c = 0; c < 15; ++c) {\n            if ((r % 2 == 1) && (c % 2 == 1)) floodCell(r, c, palegreen+white+white);\n            if ((r % 2 == 0) && (c % 2 == 0)) floodCell(r, c, white);\n        }\n    }\n \nfor (int i = 0; i <= 15; ++i) {\n            draw((0, i)--(15, i), dotted);\n        }\n        for (int i = 0; i <= 15; ++i) {\n            draw((i, 0)--(i, 15), dotted);\n        }\n        pair move (pair P, int d) { \n            pair Q = P + (1, 0);\n            if (d == 2) Q = P + (0, 1);\n            if (d == 3) Q = P + (-1, 0);\n            if (d == 4) Q = P + (0, -1);\n            //arr(P, Q);\ndraw((P + (0.5, 0.5))--(Q + (0.5, 0.5)));\n            return Q;\n        }\n        pair P = (0, 2);\n        int[] moves1 = {2, 1, 2, 3, 2, 1, 2, 3, 2, 1, 2, 3, 2, 1, 2, 3, 2, 1, 2, 3, 2, 1, 2, 1};\n        int[] moves2 = {4, 1, 4, 3, 4, 1, 4, 3, 4, 1, 4, 3, 4, 1, 4, 3, 4, 1, 4, 3, 4, 1, 4, 1};\n        for (int j = 0; j < 2; ++j) {\n        for (int i = 0; i < moves1.length; ++i) {\n            P = move(P, moves1[i]);\n        }\n        for (int i = 0; i < moves2.length; ++i) {\n            P = move(P, moves2[i]);\n        }\n        }\n        for (int i = 0; i < moves1.length; ++i) {\n            P = move(P, moves1[i]);\n        }\n        int[] moves3 = {4, 1, 4, 3, 4, 1, 4, 1, 2, 1, 4, 1, 4, 3, 4, 3, 2, 3, 4, 3, 4, 1, 4, 1, 2, 1, 4, 1, 4, 3, 4, 3, 2, 3, 4, 3, 4, 1, 4, 1, 2, 1, 4, 1, 4, 3, 4, 3, 2, 3, 4, 3, 2, 3, 4, 3, 2, 3, 4, 3, 2, 3, 4, 3, 2, 3, 4, 3, 2, 3, 2, 3};\n        for (int i = 0; i < moves3.length; ++i) {\n            P = move(P, moves3[i]);\n        }\n[/asy][/asy]\n\nNow we show this is an upper bound. Label the rows and columns $0$ through $4n + 2$.\n\nThe main observation is that mod $2$, the path goes $(0, 0) \\to (0, 1) \\to (1, 1) \\to (1, 0) \\to (0, 0) \\to \\cdots$ (or the opposite, but we can choose the orientation to be this way). So then the path's length is $4k$ where $k$ is the number of $(1, 1)$ squares it visits. But there are only $(2n + 1)^2$ such squares.\n\nNow it suffices to show equality can't hold. For equality to hold, we need to visit all of the $(1, 1)$ cells. Color all these cells green, and draw an arrow from each green cell to the green cell we visit right after it. This must be adjacent or diagonally adjacent to it.\n\nNote that to visit every square, we must make at least one diagonal move (by checkerboard coloring the green squares otherwise). WLOG this diagonal move goes down-left. Then we will show it's impossible to visit the green cell $C$ under this diagonal in the same cycle.\n\n[asy][asy]\n\n    unitsize(0.5cm);\n    void floodCell (int r, int c, pen p) {\n        fill((r, c)--(r + 1, c)--(r + 1, c + 1)--(r, c + 1)--cycle, p);\n    }\n    for (int r = 0; r < 7; ++r) {\n        for (int c = 0; c < 7; ++c) {\n            if ((r % 2 == 1) && (c % 2 == 1)) floodCell(r, c, palegreen+white+white);\n        }\n    }\n\n\n    \n\n        for (int i = 0; i <= 7; ++i) {\n            draw((0, i)--(7, i), dotted);\n        }\n        for (int i = 0; i <= 7; ++i) {\n            draw((i, 0)--(i, 7), dotted);\n        }\n    label(\"$A$\", (3.5, 5.5));\n    label(\"$B$\", (1.5, 3.5));\n    label(\"$C$\", (3.5, 3.5));\n    label(\"$1$\", (5.5, 5.5));\n    label(\"$2$\", (5.5, 3.5));\n    label(\"$3$\", (5.5, 1.5));\n    label(\"$4$\", (3.5, 1.5));\n    label(\"$5$\", (1.5, 1.5));\n        draw((3.3, 5.3)--(1.7, 3.7), deepgreen, EndArrow(TeXHead));\n        draw((3.5, 5.5)--(3.5, 4.5)--(2.5, 4.5)--(2.5, 3.5)--(1.7, 3.5), EndArrow(TeXHead));\n[/asy][/asy]\n\nClaim: If we visit $C$, we must have $x \\to C \\to y$ with $x < y$ where both are numbered cells.\n\nProof: This is a case check using the fact that the rook moves vertically out of green cells. First note that if the rook goes $a \\to b$ where $a$ and $b$ are distinct green cells, then it passes through the midpoint of $a$ and $b$. Also, its path is fixed when it goes diagonally.\n\nFirst, the rook clearly can't go between $C$ and $A$, $B$, or the top-left corner cell (since all the midpoints are taken).\n\nThen when we go out of $C$, we must go down first. This means we can't go from $C$ to $1$, and we can't come in from $4$ or $5$, since those use the square below $C$ to come in. Also if $x = 1$ or $y = 4, 5$ then the conclusion is clear (since $x \\neq 5$). So the only remaining case is $3 \\to C \\to 2$, which is impossible because $3 \\to C$ passes through the midpoint of $C$ and $2$.\n\n(It's possible some of these squares don't exist, but that's only more restrictive.)\n\nNow we're going to show the path traps itself. Note that $BX$ and $AY$ intersect.\n\n[asy][asy]\n    unitsize(0.7cm);\n    draw((1, 1)--(0, 0), EndArrow(TeXHead));\n    draw((2, -1)--(1, 0)--(0, -1), EndArrow(TeXHead));\n    draw((0, 0)--(-2, 0)--(-2, 2)--(2,2)--(2, -1), deepgreen);\n    draw((2, -1)--(0, 0), deepgreen+dashed);\n    draw((1, 1)--(3, 1)--(3, -2)--(0, -2)--(0, -1), heavyblue);\n    draw((0, -1)--(1, 1), heavyblue+dashed);\n[/asy][/asy]\n\nDraw the path where we go in straight lines between green cells, which goes $AB\\ldots XCY\\ldots A$, and assume it doesn't intersect itself. Note that the path from $B$ to $X$ can't intersect segment $AY$ -- it can't contain $A$, $C$, or $Y$, so if it intersected $AY$ then it would have to intersect one of $AC$ and $CY$ in their interior, both of which are impossible. Similarly the path from $Y$ to $A$ can't intersect segment $BX$ -- it can't contain $B$, $X$, or $C$, and it can't intersect $BC$ or $CX$.\n\nBut then we can add segments $BX$ and $AY$ to get two loops. Then these loops intersect at $BX \\cap AY$, so they must intersect at a second point. But this can't be on $BX$ or $AY$, so then the actual path intersects itself, contradiction.\n\nSo the rook visits at most $(2n + 1)^2 - 1 = 4n^2 + 4n$ of the green cells, and $16n(n +1)$ total.[/hide]"
+        },
+        {
+            "author": {
+                "name": "Eyed",
+                "id": 305311
+            },
+            "post_number": 7,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/4/8/4e6704262b5c971f4ef4c188a5f0750d45089e.jpg",
+                    "name": "Capture.JPG"
+                }
+            ],
+            "date": {
+                "str": "Sep 1, 2021, 6:55 PM",
+                "year": 2021,
+                "month": 9,
+                "day": 1,
+                "hour": 18,
+                "minute": 55,
+                "formatted": "01.09.2021 18:55"
+            },
+            "text": "The answer is $4(499^2-1)$.\n\nConsider labeling the rows and columns from $1$ to $999$; color the square $(i,j)$ with $1$ if $i,j$ are odd, with $2$ if $i$ odd, $j$ even, with $3$ if $i$ odd, $j$ even, and $4$ if $i,j$ even. Observe that any cycle of the limp rook will go through colors $1,2,3,4$ in that order. Therefore, the number of squares that the rook visits is $4$ times the number of $4$s it passes through.\n\nObserve that there are $499^2$ $4$s, in a grid-like pattern that are $2$ spaces apart. I claim that we can not go through every single $4$. Assume for the sake of contradiction that we could. From any $4$, it can go to either an adjacent one on the same row/column or a $4$ that's diagonally across (every $4$ moves must contain exactly one $4$). Define an \"adjacent move\" as one that moves to an adjacent square, and a diagonal move otherwise. Consider a chessboard coloring of black and white on the $4$s. It's obvious that there must be an odd number of diagonal moves. If we go around this path in one direction, then denote the direction of a square as whether the path goes into the square horizontally or vertically. If a black square's direction is horizontal, then every black square's direction will be horizontal until we reach a diagonal, which switches the direction of black squares. However, since there are an odd number of diagonal moves, the direction of square $A$ will be different from the direction of square $A$ once we go around the entire path, a contradiction. Therefore, we can never pass $499^2$ $4$s.\n\nNow, for the construction. Consider going from the bottom left $4$, and going all the way across the row. Then, move up to the next row, and go all the way across to the 2nd element of that row. Keep doing this (so going from the 2nd element to the last and vice versa per row), until you reach the $2nd$ to last row. Now, we can alternate going across $1$ then up $1$, then across $1$, then down $1$, until we reach the first column. Go down to the bottom left element to complete the cycle.\n\nTherefore $4(499^2-1)$ is our answer.\n\nHere's a picture (for $5$ by $5$ grids of $4$s because I can't draw or something)"
+        },
+        {
+            "author": {
+                "name": "awesomeming327.",
+                "id": 456237
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jun 11, 2023, 10:03 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 11,
+                "hour": 22,
+                "minute": 3,
+                "formatted": "11.06.2023 22:03"
+            },
+            "text": "Color the squares as follows: color the top left square red, the one directly to the right of that blue, the one directly below blue as green, and the one directly to the left of green as yellow. Note that any four squares that a limp rook adjacently visits must be one of each color, so if the rook visits $k$ green squares then the limp rook visited $4k$ total squares. It suffices to maximize $k$.\n\nClearly, $k\\le 499^2$ since that's the number of green squares. In fact, we will prove one less, that the limp rook cannot visit every green square. Suppose otherwise. Then color the green squares as dark green or light green, like on chess.com, with dark green on the corners. Note that there is one more dark green than light green, so at some point, the limp rook goes from dark green to dark green after four moves. Clearly, after four moves the rook does not exceed more than two units from its original position horizontally or vertically.\n\nThus, let a moooove be a four-move sequence that takes one green square to another green square. Let a good moooove be a four-move sequence that takes a green square to a differently shaded green square, either vertically or horizontally, and let a bad moooove be a four-move sequence that takes a green square to a similarly shaded green square, diagonally.\n\nThere are $499^2$ mooooves and an odd number of which are bad. Note that the good moooove stays going in one direction until a bad moooove is reached, which changes the direction. Pick any good moooove, which clearly must exist, and the direction going in must be same as the direction going out, so there are even number of bad mooooves, contradiction. Construction for $k=499^2-1$ is omitted."
+        },
+        {
+            "author": {
+                "name": "YaoAOPS",
+                "id": 552480
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "May 25, 2024, 3:07 AM",
+                "year": 2024,
+                "month": 5,
+                "day": 25,
+                "hour": 3,
+                "minute": 7,
+                "formatted": "25.05.2024 03:07"
+            },
+            "text": "Another construction since why not.\n\nNote that we can partition the $499 \\times 499$ center pieces into $k \\times k$ \"frame\" using at most thickness $2$ for $k = 3, 5, \\dots 499$. Then this $499 \\times 499$ grid is a $1 \\times 1$ plus a bunch of frames.\n\nThere's actually two ways to place the frames, so take it such that adjacent frames have different \"parities\" at the corners.\n\nWe can connect the purple $k \\times k$ and $(k + 2) \\times (k + 1)$ frames together as seen below using the magenta connectors. Repeat this for each frame at different corners each time to finish.\n\n\n[asy][asy]\n    size(10cm);\n    int N = 11;\n    for (int i = 0; i <= N; ++i) {\n      draw((0,i)--(N,i));\n      draw((i,0)--(i,N));\n    }\n\n    for (int i = 0; i <= N/2 - 1; ++i) {\n      for (int j = 0; j <= N/2 - 1; ++j) {\n        fill(shift(1+2*i,1+2*j)*unitsquare, red+white+white);\n      }\n    }\n\n    path p1 = (1,1)--(0,1)--(0,2)--(1,2)--\n    (1,3)--(0,3)--(0,4)--(1,4)--\n    (1,5)--(0,5)--(0,6)--(1,6)--\n    (1,7)--(0,7)--(0,8)--(1,8)--\n    (1,9)--(2,9)--(2,10)--(3,10)--\n    (3,9)--(4,9)--(4,10)--(5,10)--\n    (5,9)--(6,9)--(6,10)--(7,10)--\n    (7,9)--(8,9)--(8,10)--(9,10)--\n    (9,9)--(10,9)--(10,8)--(9,8)--\n    (9,7)--(10,7)--(10,6)--(9,6)--\n    (9,5)--(10,5)--(10,4)--(9,4)--\n    (9,3)--(10,3)--(10,2)--(9,2)--\n    (9,1)--(8,1)--(8,0)--(7,0)--\n    (7,1)--(6,1)--(6,0)--(5,0)--\n    (5,1)--(4,1)--(4,0)--(3,0)--\n    (3,1)--(2,1)--(2,0)--(1,0)--cycle;\n\n    path p2 = \n    (3,3)--(3,4)--(2,4)--(2,5)--\n    (3,5)--(3,6)--(2,6)--(2,7)--\n    (3,7)--(3,8)--(4,8)--(4,7)--\n    (5,7)--(5,8)--(6,8)--(6,7)--\n    (7,7)--(7,6)--(8,6)--(8,5)--\n    (7,5)--(7,4)--(8,4)--(8,3)--\n    (7,3)--(7,2)--(6,2)--(6,3)--\n    (5,3)--(5,2)--(4,2)--(4,3)--\n    cycle;\n\n\n    draw(shift(0.5,0.5)*p1, purple+linewidth(1));\n    draw(shift(0.5,0.5)*p2, purple+linewidth(1));\n\n    path a1 = (7,7)--(7,8)--(8,8)--(8,7)--(9,7);\n    draw(shift(0.5,0.5)*a1, magenta+linewidth(1));\n    draw(shift(0.5,0.5)*((8,6)--(9,6)), magenta+linewidth(1));\n[/asy][/asy]"
+        },
+        {
+            "author": {
+                "name": "Kappa_Beta_725",
+                "id": 1102284
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Oct 11, 2024, 10:41 PM",
+                "year": 2024,
+                "month": 10,
+                "day": 11,
+                "hour": 22,
+                "minute": 41,
+                "formatted": "11.10.2024 22:41"
+            },
+            "text": "A sickle, a staircase, and an engineer!\nSolved with  NTguy  and  kotmhn .\n\nClaim: (Engineer's claim) the answer is $4\\left(\\lfloor  n/2 \\rfloor^2-1\\right )$ for an $n \\times n$ grid where $n \\equiv 3 \\pmod 4, n>3$.\n\nProof of maximality:\nLabel the rows from the bottom to the top as $1,2,...,n$ and the columns from left to right similarly. Label the odd-numbered rows as $1,2,1,2,1,2$... and the even rows as $3,4,3,4,...$ Observe that every $4$ can be connected by a sequence of sickles and staircases.\nimage of staircase and sickle[hide][/hide]\nObserve that each sickle and staircase contains a $1$,$2$, and $3$. Hence, the number of points in a cycle must be $4\\times$ number of $4$s in the grid. Color the $4$s black or white alternatively, with the first $4$ in the second row being white. There are a total of $\\lfloor n/2 \\rfloor ^2$. Observe that this is an odd number. Hence, the number of whites is $1$ more than the number of blacks. However, in a cycle constructed entirely out of sickles, the difference in the number of whites and the number of blacks must be an even number. In case there is a staircase, it is easy to see that there must be a $4$ which cannot belong to the cycle. Therefore, in either case we must have a $4$, which does not belong to the cycle $\\implies \\mathrm{maximum}\\le 4\\left(\\lfloor  n/2 \\rfloor^2-1\\right )$.\n\nConstruction:\nWe keep on creating an inward \"spiral\" as shown. It is easy to see that the desired number of squares are covered:\nspiral[hide][/hide]\n\nThe group solve, the jokes[hide]The reasoning behind the \"engineer's claim\" was that I had guessed $4\\left(\\lfloor  n/2 \\rfloor^2-1\\right )$ without any concrete reasoning. Here is a picture of the group solve: Also NTguy is too orz. Thanks to kotmhn for painstakingly drawing the diagrams. The whole solve took ~ 3.5 hours.\n[/hide]"
+        },
+        {
+            "author": {
+                "name": "math_comb01",
+                "id": 590560
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Nov 4, 2024, 8:03 PM",
+                "year": 2024,
+                "month": 11,
+                "day": 4,
+                "hour": 20,
+                "minute": 3,
+                "formatted": "04.11.2024 20:03"
+            },
+            "text": "Beautiful Problem!, solved with MathLuis\nWe claim that the answer is $996000$.\n\nConstruction:\nHere, the idea is to stack \"plusses\" in spiral like way, while leaving some squares, here is an illustration for $11 \\times 11$ grid.\n[asy][asy]\nsize(10cm);\nint N = 11;\nfor (int i = 0; i <= N; ++i) {\n    draw((0,i)--(N,i));\n    draw((i,0)--(i,N));\n}\n\n// Remove cell coloring\n\npath p1 = (1,1)--(0,1)--(0,2)--(1,2)--\n(1,3)--(0,3)--(0,4)--(1,4)--\n(1,5)--(0,5)--(0,6)--(1,6)--\n(1,7)--(0,7)--(0,8)--(1,8)--\n(1,9)--(2,9)--(2,10)--(3,10)--\n(3,9)--(4,9)--(4,10)--(5,10)--\n(5,9)--(6,9)--(6,10)--(7,10)--\n(7,9)--(8,9)--(8,10)--(9,10)--\n(9,9)--(10,9)--(10,8)--(9,8)--\n(9,7)--(10,7)--(10,6)--(9,6)--\n(9,5)--(10,5)--(10,4)--(9,4)--\n(9,3)--(10,3)--(10,2)--(9,2)--\n(9,1)--(8,1)--(8,0)--(7,0)--\n(7,1)--(6,1)--(6,0)--(5,0)--\n(5,1)--(4,1)--(4,0)--(3,0)--\n(3,1)--(2,1)--(2,0)--(1,0)--cycle;\n\npath p2 =\n(3,3)--(3,4)--(2,4)--(2,5)--\n(3,5)--(3,6)--(2,6)--(2,7)--\n(3,7)--(3,8)--(4,8)--(4,7)--\n(5,7)--(5,8)--(6,8)--(6,7)--\n(7,7)--(7,6)--(8,6)--(8,5)--\n(7,5)--(7,4)--(8,4)--(8,3)--\n(7,3)--(7,2)--(6,2)--(6,3)--\n(5,3)--(5,2)--(4,2)--(4,3)--\ncycle;\n\ndraw(shift(0.5,0.5)*p1, red+linewidth(1));\ndraw(shift(0.5,0.5)*p2, red+linewidth(1));\n\npath a1 = (7,7)--(7,8)--(8,8)--(8,7)--(9,7);\ndraw(shift(0.5,0.5)*a1, green+linewidth(1));\ndraw(shift(0.5,0.5)*((8,6)--(9,6)), green+linewidth(1));\n[/asy][/asy]\n\nBound:\nColor the table by four colours as follows;\nA B A B A B ...\nC D C D C D ...\nA B A B A B ...\nC D C D C D ...\nClaim: The limp rook cannot cover all the cells colored $D$.\nProof Firstly observe that the sequence of colors in limp rook's path must be  $ABDCABDC \\cdots$. We call two $D$ squares friends if they occur consecutively in the path of the limp rook, notice that any two friends must be othogonally or diagonally adjacent, Now chessboard color the squares colored with $D$, call the colors $D_1$ and $D_2$, the number of squares colored with $D_1$ is different from those colored with $D_2$, as there are odd number of squares colored $D$, therefore there exists atleast one pair of diagonally adjacent blue squares which are friends, WLOG the path of the limp rook is of the form $(a,b) \\rightarrow (a,b+1) \\rightarrow (a+1,b+1) \\rightarrow (a+1,b+2) \\rightarrow (a+2,b+2)$ where the colors of these cells are $A,B,C,D,A$ resp.  Now, notice that the rook's route must also contain:  $$(a-1,b+2)\\rightarrow(a,b+2)\\rightarrow(a,b+3)$$as we have to follow the order $ABDC \\cdots$ and so we have $(a,b+3)$ connected with $(a,b)$ and $(a+2,b+2)$ with $(a-1,b+2)$ , however note that these paths intersect, contradiction!\n\nNow, to finish, the length of limp rook's path is atmost $$4\\left(\\left(\\frac{n-1}{2}\\right)^2-1\\right)=996000$$\nRemarks[hide]this was quite beautiful, although easy for a nikolai grid combo, we got all the ideas pretty quickly finishing this problem in less than 30 minutes.[/hide]"
+        }
+    ]
+}

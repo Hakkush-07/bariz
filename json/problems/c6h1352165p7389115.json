@@ -1,0 +1,570 @@
+{
+    "source": "USA December TST for IMO 2017, Problem 1",
+    "tags": [
+        "TST",
+        "combinatorics",
+        "graph theory",
+        "hypergraph"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "zacchro",
+                "id": 198258
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Dec 12, 2016, 1:25 AM",
+                "year": 2016,
+                "month": 12,
+                "day": 12,
+                "hour": 1,
+                "minute": 25,
+                "formatted": "12.12.2016 01:25"
+            },
+            "text": "In a sports league, each team uses a set of at most $t$ signature colors. A set $S$ of teams is color-identifiable if one can assign each team in $S$ one of their signature colors, such that no team in $S$ is assigned any signature color of a different team in $S$.\n\nFor all positive integers $n$ and $t$, determine the maximum integer $g(n, t)$ such that: In any sports league with exactly $n$ distinct colors present over all teams, one can always find a color-identifiable set of size at least $g(n, t)$."
+        },
+        {
+            "author": {
+                "name": "ABCDE",
+                "id": 142393
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Dec 12, 2016, 1:31 AM",
+                "year": 2016,
+                "month": 12,
+                "day": 12,
+                "hour": 1,
+                "minute": 31,
+                "formatted": "12.12.2016 01:31"
+            },
+            "text": "The answer is $g(n,t)=\\left\\lceil\\frac nt\\right\\rceil=k$. Interpret the problem as a bipartite graph between the set $A$ of teams and the set $B$ of colors with $a\\in A$ connected to $b\\in B$ iff $b$ is a signature color of $a$. The condition says that $\\deg_{A-B}a\\le t$, $\\deg_{A-B}b>0$, and $|B|=n$. We will show the existence of a matching $a_1-b_1,a_2-b_2,\\ldots,a_k-b_k$ such that $a_i$ is not adjacent to $b_j$ for any $i\\ne j$, which proves that $g(n,t)\\ge k$. Take an edge $x-y$ with $x\\in A$ and $y\\in B$ such that $\\deg_{A-B}y=d$ is minimal, add $x-y$ to the matching, and delete $N_{A-B}(x,y)$ from the graph, creating a new bipartite graph between $A'\\subset A$ and $B'\\subset B$. No edge in $A'-B'$ will have a common neighbor edge with $x-y$, so we may add any edge in $A'-B'$ to our matching. Note that $|B'|=n-|N_{A-B}(x)|\\ge n-t$ and that for any $a'\\in A'$, $\\deg_{A'-B'}a'\\le\\deg_{A-B}a'\\le t$. We claim that for any $b'\\in B'$, $\\deg b'_{A'-B'}>0$. If $\\deg_{A'-B'}b'=0$, then we must have $N_{A-B}(b')\\subset N_{A-B}(b)$. Because $d$ is minimal, $N_{A-B}(b')=N_{A-B}(b)$. However, $b'\\not\\in N_{A-B}(a)$, so $a\\not\\in N_{A-B}(b')$. However, $a\\in N_{A-B}(b)$, a contradiction. Hence, $\\deg_{A'-B'}b'>0$, so we may repeat this process $k$ times, removing at most $t$ vertices from $B$ each time while maintaining positive degree for all vertices in $B$, and this results in the desired matching.\n\nTo prove that the bound is sharp, note that it is possible for $k$ teams to have pairwise disjoint signature color sets, resulting in any number of colors at most $kt\\ge n$. We clearly can't have a matching of size greater than $k$ if there are only $k$ teams, so we are done."
+        },
+        {
+            "author": {
+                "name": "suli",
+                "id": 193803
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Dec 12, 2016, 1:32 AM",
+                "year": 2016,
+                "month": 12,
+                "day": 12,
+                "hour": 1,
+                "minute": 32,
+                "formatted": "12.12.2016 01:32"
+            },
+            "text": "Solution[hide]The answer is $\\lceil \\frac{n}{t} \\rceil$.\n\nTo show the answer cannot be higher, simply have team $1$ have colors $1, 2, 3, \\dots, t$, team $2$ have colors $(t+1), (t+2), \\dots, 2t$, $\\dots$, team $k$ have colors $(k-1)t, (k-1)t + 1, \\dots, \\min(kt, n)$. Then there are $\\lceil \\frac{n}{t} \\rceil$ teams, so $g(n, t) \\le \\lceil \\frac{n}{t} \\rceil.$\n\nTo prove this, construct a function $f(i)$ taking colors to teams such that team $f(i)$ has $i$ as a signature color. (This function must exist because each color is the signature color of some team.) Let $S$ be the set of teams equal to $f(i)$ for some $i$. Now construct a bipartite graph with teams in $S$ as left vertices and colors as right vertices.\n\nThere are clearly at least $n$ edges, one for each color, so since each left vertex has degree at most $t$, there are at least $\\lceil \\frac{n}{t} \\rceil$ teams in this set. Furthermore, because $f$ is surjective from colors to teams, it is easy to verify that Hall's Marriage Theorem applies, so a perfect matching exists, and we are done.[/hide]"
+        },
+        {
+            "author": {
+                "name": "whatshisbucket",
+                "id": 199887
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Dec 12, 2016, 3:17 AM",
+                "year": 2016,
+                "month": 12,
+                "day": 12,
+                "hour": 3,
+                "minute": 17,
+                "formatted": "12.12.2016 03:17"
+            },
+            "text": "solution[hide]The answer is $g(n,t)=\\lceil \\frac{n}{t} \\rceil$.\nTo show that $g(n,t)\\le \\lceil \\frac{n}{t} \\rceil$, all we need to do is show that there is a possible league with $\\lceil \\frac{n}{t} \\rceil$ teams in which all $n$ colors are used by some team. This is easy; just have a league where each team is assigned a disjoint set of $t$ colors until there are $\\le t$ remaining, then give these all to the last team. Clearly this uses only $\\lceil \\frac{n}{t} \\rceil$ teams.\n\nTo show that $g(n,t)\\ge \\lceil \\frac{n}{t} \\rceil$, we can use an algorithm to construct a set of this many teams that is color-identifiable from any given sports league. Begin by taking the smallest set $A$ of teams which spans all $n$ colors (for this proof, we will say a set of teams \"spans\" a set of colors if each color is a signature color of at least one team). Clearly there must be a color used by exactly one team in $A$, else we could remove any team and the set would still span the $n$ colors, and thus $A$ would not be minimal.\n\nWe then begin to construct a color-identifiable set $B$ from $A$. First, add the team from $A$ to $B$ which has that unique color (if there is more than one such team, pick one), and use that color in the future color-identification. In each subsequent step, remove teams from $A$ until you have the smallest subset $A'$ of the original teams from $A$ which spans the set of colors not used by teams in $B$. Again, there must be a color used by only one team in $A'$ and was not used by any team in $B$. Then add that team to $B$, and have its color be the one that only it used. Repeat this process until $|B|=\\lceil \\frac{n}{t} \\rceil$.\n\nFor any team $T$ in $B$, the color that it used clearly cannot have been a color from a team in $B$ added before it, as those choices were not allowed in any iteration of the algorithm. That color can also not have been used by a team added to $B$ after it, as $T$ was the only team in $A'$ that had the color $T$ used. Thus $B$ is necessarily color-identifiable.\n\nAlso, since each iteration of this algorithm removes at most $t$ colors from the set being spanned by $A'$, we can iterate this algorithm at least $\\lceil \\frac{n}{t} \\rceil$ times. Thus we can always create a color-identifiable set of at least $\\lceil \\frac{n}{t} \\rceil$ teams.\n\nSince we can always create a set of at least this size, but not necessarily create a set larger than this size, we have $g(n,t)=\\lceil \\frac{n}{t} \\rceil \\forall n,t. \\blacksquare$[/hide]\n\nOops the one below is the same except with the realization that when you remove teams to make $A'$, you don't actually remove any teams."
+        },
+        {
+            "author": {
+                "name": "mathwizard888",
+                "id": 117144
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Dec 12, 2016, 4:24 AM",
+                "year": 2016,
+                "month": 12,
+                "day": 12,
+                "hour": 4,
+                "minute": 24,
+                "formatted": "12.12.2016 04:24"
+            },
+            "text": "Solution[hide]Use the same construction as the previous posters to show that $g(n,t)\\le \\left\\lceil\\frac{n}{t}\\right\\rceil$.\n\nLet $S$ be the set with $|S|$ minimal such that each of the $n$ colors is a signature color of some team in $S$. We claim that each team in $S$ has a signature color that is not a signature color of any other team in $S$. Indeed, if there was a team not satisfying this condition, we could remove it, contradicting the minimality of $|S|$.\n\nThus $S$ is a color-identifiable set. However, since the teams of $S$ cover all $n$ colors, $|S|\\ge \\left\\lceil\\frac{n}{t}\\right\\rceil$, so $g(n,t)\\ge \\left\\lceil\\frac{n}{t}\\right\\rceil$. The result follows.[/hide]"
+        },
+        {
+            "author": {
+                "name": "bobthesmartypants",
+                "id": 115581
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Dec 12, 2016, 6:10 AM",
+                "year": 2016,
+                "month": 12,
+                "day": 12,
+                "hour": 6,
+                "minute": 10,
+                "formatted": "12.12.2016 06:10"
+            },
+            "text": "solution[hide]I claim the answer is $g(n,t)=\\left\\lceil \\dfrac{n}{k}\\right\\rceil$.\n\nFirst, we show that anything bigger does not work. Consider a graph from $n$ vertices to $n$ vertices mapping $n$ teams to $n$ colors where edges represent a possible signature color. By symmetry, we may pick any team and any color at the start in our mapping; after this team is picked, $k-1$ team vertices cannot be used anymore, and $k-1$ color vertices cannot be used anymore. Thus, we are left with a graph mapping $n-k$ vertices to $n-k$ vertices. Apply the above step inductively to see that we can pick at most $\\left\\lceil \\dfrac{n}{j}\\right\\rceil$ team-color pairings.\n\nNow we show that for any set $T$ of teams, we can pick $\\left\\lceil \\dfrac{n}{k}\\right\\rceil$ teams and $\\left\\lceil \\dfrac{n}{k}\\right\\rceil$ colors such that they have a perfect matching. WLOG let all the teams in $T$ claim at least one color as their signature color.\nConsider the graph connecting $|T|$ points (representing teams) to $n$ points (representing colors) where an edge indicates that the team claims the color as its signature color.\nNumber the teams from $1$ to $|T|$. Starting with $i=1$ and ending with $i=|T|$, erase any edges of team $i$ that connect to any color that any team $j$ is already connected to, for all $1\\le j < i$.\nAfter this process is over, every color has at most one edge connected to it because any more edges are all erased. In addition, since every color starts out with at least one edge connected to it, every color will end up with exactly one edge connected to it after the process.\nThe graph is now divided into various subgraphs, with exactly one team per subgraph. Since teach time uses a set of at most $t$ signature colors, in each subgraph the unique team is connected to at most $t$ colors. Thus, there are at least $\\left\\lceil \\dfrac{n}{k}\\right\\rceil$ subgraphs. Now simply choose a color from each subgraph along with its unique team and we have found a perfect matching of size at least $\\left\\lceil \\dfrac{n}{k}\\right\\rceil$, done. $\\Box$[/hide]\n\nEDIT: misread, ignore for now "
+        },
+        {
+            "author": {
+                "name": "zacchro",
+                "id": 198258
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Dec 12, 2016, 6:26 AM",
+                "year": 2016,
+                "month": 12,
+                "day": 12,
+                "hour": 6,
+                "minute": 26,
+                "formatted": "12.12.2016 06:26"
+            },
+            "text": "It seems like there's been some misreading of this problem in particular, so I'll attempt to clarify:\n\nQuote:\nA set $S$ of teams is color-identifiable if one can assign each team in $S$ one of their signature colors, such that no team in $S$ is assigned any signature color of a different team in $S$.\n\nSo, if there are two teams $A$ and $B$ with signature color sets $\\{a,b\\}$ and $\\{a,c\\}$ respectively, $A\\to a$ and $B \\to c$ is not an acceptable color identification, because $A$'s color is one of $B$'s signature colors.\n\nThe other important part of this problem is that the set you choose of size $\\geq g(n,t)$ is any subset of the global set of teams; not all teams are part of this process."
+        },
+        {
+            "author": {
+                "name": "whatshisbucket",
+                "id": 199887
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Dec 12, 2016, 7:03 AM",
+                "year": 2016,
+                "month": 12,
+                "day": 12,
+                "hour": 7,
+                "minute": 3,
+                "formatted": "12.12.2016 07:03"
+            },
+            "text": "Wait but you can't necessarily use any color you want. For example, what if the first color you pick was a signature color of every team?\n\nYou're correct. I've deleted my incorrect solution which this referred to."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Dec 12, 2016, 4:01 PM",
+                "year": 2016,
+                "month": 12,
+                "day": 12,
+                "hour": 16,
+                "minute": 1,
+                "formatted": "12.12.2016 16:01"
+            },
+            "text": "\n\nwhatshisbucket wrote:\nWait but you can't necessarily use any color you want. For example, what if the first color you pick was a signature color of every team?\n\nYes, thanks. I've deleted the obviously wrong solution. Teaches me to not post late at night \n\nHere's the corrected solution, which I now see is the same as ABCDE's solution above, just phrased without bipartite graphs.\n\nThe idea is to greedy pick by color (rather than by team), taking at each step the least used color. Select the color $C_1$ with the fewest teams using it, and a team $T_1$ using it. Then delete all colors $T_1$ uses, and all teams which use $C_1$. Note that\n\nBy problem condition, \tthis deletes at most $t$ teams total.\nAny remaining color $C$ still has at least one user. Indeed, if not, then $C$ had the same set of teams as $C_1$ did (by minimality of $C$), but then it should have deleted as a color of $T_1$.\n\nNow repeat this algorithm with $C_2$ and $T_2$, and so on. This operations uses at most $t$ colors each time, so we select at least $\\left\\lceil n/t \\right\\rceil$ colors.\n\n\nTo explain the error: In my earlier solution I failed to delete the teams which used $C_1$, so I was picking the colors arbitrarily, hence the correct objection by whatshisbucket above. The solution by mathwizard888 is still shortest, though.\n\nOn a side note, I originally added this problem to my notes as \"most easy to mis-read\", but I think it's getting an honorable mention for \"most easy to fake-solve\" as well now."
+        },
+        {
+            "author": {
+                "name": "mathwizard888",
+                "id": 117144
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Dec 17, 2016, 11:16 PM",
+                "year": 2016,
+                "month": 12,
+                "day": 17,
+                "hour": 23,
+                "minute": 16,
+                "formatted": "17.12.2016 23:16"
+            },
+            "text": "\n\nmathwizard888 wrote:\nSolution[hide]Use the same construction as the previous posters to show that $g(n,t)\\le \\left\\lceil\\frac{n}{t}\\right\\rceil$.\n\nLet $S$ be the set with $|S|$ minimal such that each of the $n$ colors is a signature color of some team in $S$. We claim that each team in $S$ has a signature color that is not a signature color of any other team in $S$. Indeed, if there was a team not satisfying this condition, we could remove it, contradicting the minimality of $|S|$.\n\nThus $S$ is a color-identifiable set. However, since the teams of $S$ cover all $n$ colors, $|S|\\ge \\left\\lceil\\frac{n}{t}\\right\\rceil$, so $g(n,t)\\ge \\left\\lceil\\frac{n}{t}\\right\\rceil$. The result follows.[/hide]\n\n\nI've received a PM asking for motivation for this solution, so I'll share my thought process coming up with this during the test.\n\nInitially, I misread the problem, leading to the misinterpretation that zacchro mentioned. When I realized this, I tried to modify my original solution to actually work, but I couldn't. The idea I had then was to start with a set of teams and delete all shared signature colors. I would then hope that each team still had a signature color left, in which case the set would be color-identifiable. The key realization is that if a team does not have a signature color left after this procedure, it can be removed without really changing anything. This was what led to taking the set $S$ in my solution; it also supported my intuition that the answer would still be $\\left\\lceil\\frac{n}{t}\\right\\rceil$."
+        },
+        {
+            "author": {
+                "name": "liekkas",
+                "id": 342151
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Feb 13, 2018, 8:54 PM",
+                "year": 2018,
+                "month": 2,
+                "day": 13,
+                "hour": 20,
+                "minute": 54,
+                "formatted": "13.02.2018 20:54"
+            },
+            "text": "\n\nv_Enhance wrote:\n\nwhatshisbucket wrote:\nWait but you can't necessarily use any color you want. For example, what if the first color you pick was a signature color of every team?\n\nYes, thanks. I've deleted the obviously wrong solution. Teaches me to not post late at night \n\nHere's the corrected solution, which I now see is the same as ABCDE's solution above, just phrased without bipartite graphs.\n\nThe idea is to greedy pick by color (rather than by team), taking at each step the least used color. Select the color $C_1$ with the fewest teams using it, and a team $T_1$ using it. Then delete all colors $T_1$ uses, and all teams which use $C_1$. Note that\n\nBy problem condition, \tthis deletes at most $t$ teams total.\nAny remaining color $C$ still has at least one user. Indeed, if not, then $C$ had the same set of teams as $C_1$ did (by minimality of $C$), but then it should have deleted as a color of $T_1$.\n\nNow repeat this algorithm with $C_2$ and $T_2$, and so on. This operations uses at most $t$ colors each time, so we select at least $\\left\\lceil n/t \\right\\rceil$ colors.\n\n\nTo explain the error: In my earlier solution I failed to delete the teams which used $C_1$, so I was picking the colors arbitrarily, hence the correct objection by whatshisbucket above. The solution by mathwizard888 is still shortest, though.\n\nOn a side note, I originally added this problem to my notes as \"most easy to mis-read\", but I think it's getting an honorable mention for \"most easy to fake-solve\" as well now.\n\n\nA little mistake to point out: in any process we deleted at most $t$ colors, rather than teams."
+        },
+        {
+            "author": {
+                "name": "stroller",
+                "id": 407592
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Jan 5, 2019, 11:33 PM",
+                "year": 2019,
+                "month": 1,
+                "day": 5,
+                "hour": 23,
+                "minute": 33,
+                "formatted": "05.01.2019 23:33"
+            },
+            "text": "\n\nv_Enhance wrote:\nNote that\n\nBy problem condition, \tthis deletes at most $t$ teams total.\n\nOn a side note, I originally added this problem to my notes as \"most easy to mis-read\", but I think it's getting an honorable mention for \"most easy to fake-solve\" as well now.\n\n\n\n\nI probably misread the problem; why does this delete at most $t$ teams total again? (and I apologize in advance for my stupidity   )"
+        },
+        {
+            "author": {
+                "name": "sa2001",
+                "id": 301514
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Mar 29, 2019, 9:18 PM",
+                "year": 2019,
+                "month": 3,
+                "day": 29,
+                "hour": 21,
+                "minute": 18,
+                "formatted": "29.03.2019 21:18"
+            },
+            "text": "We claim that the answer is: $\\lceil n/t \\rceil$\n\nTo get this as an upper bound, consider a league of $\\lceil n/t \\rceil$ teams, with the sets of signature colors of the teams together covering the total of $n$ colors. This is obviously a valid possibility with the desired upper bound.\n\nTo get this as a lower bound, we use strong induction on $n$ with $t$ fixed.\nThe base cases $n = 1$ to $n = t$ are trivial. Now we suppose our hypothesis is true for all $n \\le k, k \\ge t$, and prove it for $n = k+1$.\nDelete teams from the league until the first instance where you find a team $A$ and a color $Red$ such that deleting $A$ would cause $Red$ to no longer be part of any set of signature colors. Now, temporarily delete $A$, and make all the signature colors of $A$ temporarily unavailable as signature colors for the leftover teams. This reduces the number of elements of the set of colors part of atleast one signature set by at least $1$ and at most $t$. Now, by induction hypothesis, there exists a color-identifiable set of atleast $\\lceil n/t \\rceil - 1$ teams with certain assigned colors, among the leftover teams, under the restrictions we've specified. Note that adding $A$ to this set with $Red$ as its assigned color still leaves the set as a color-identifiable one, so the induction step is over and we're done."
+        },
+        {
+            "author": {
+                "name": "yayups",
+                "id": 177841
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "May 24, 2019, 7:48 AM",
+                "year": 2019,
+                "month": 5,
+                "day": 24,
+                "hour": 7,
+                "minute": 48,
+                "formatted": "24.05.2019 07:48"
+            },
+            "text": "We claim that $g(n,t)=\\lceil n/t\\rceil$. To see that $g(n,t)\\le\\lceil n/t\\rceil$, consider a case where all the team colors are disjoint with as many teams as possible having exactly $t$ colors (it's possible to have one team with $n\\pmod{t}$ colors). It's easy to see that there are exactly $\\lceil n/t\\rceil$ teams, and picking them all leads to a color identifiable set. We can't pick any more teams as there are none, so $g(n,t)\\le\\lceil n/t\\rceil$.\n\nNow we show that $g(n,t)\\ge\\lceil n/t\\rceil$. To do this, we need to show that we can always pick a color identifiable set of size at least $\\lceil n/t\\rceil$. Start with $S$ containing all teams. Now do the following algorithm.\n\nFor each team $T\\in S$, if removing $T$ from $S$ makes it such that $S$ still contains all $n$ colors over all of its team signature colors, then delete $T$ from $S$, and repeat the process. Clearly this algorithm terminates as $|S|$ is finite, so consider the final $S$ after this algorithm is done.\n\nWe see that all $n$ colors are present in $S$, and further, for each team $T\\in S$, $T$ has a signature color $c$ that no other team in $S$ has (otherwise the algorithm would have deleted $T$). Assign this color $c$ to $T$ for each team $T$. This is color identifiable since the assigned colors are not present in any of the signature colors of any of the other teams in $S$. There are $n$ colors over $|S|$ teams with each team having at most $t$ colors, so $|S|\\ge\\lceil n/t\\rceil$, so we can pick $g(n,t)$ teams that are color identifiable, as desired. $\\blacksquare$\n\nRemarks Note that you are essentially forced into the algorithm I described since deleting teams in that way leads to a configuration in which the problem's premise still holds, and this situation is \"strictly harder\". I originally did this as an optimization to organize my thinking, but was extremely surprised when the problem just solved itself after doing this optimization."
+        },
+        {
+            "author": {
+                "name": "Aryan-23",
+                "id": 435766
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "May 5, 2020, 10:03 PM",
+                "year": 2020,
+                "month": 5,
+                "day": 5,
+                "hour": 22,
+                "minute": 3,
+                "formatted": "05.05.2020 22:03"
+            },
+            "text": "Solved with naman12\n\nSolution 1 using greedy algorithms[hide]Okay ,so consider the set $S$ of teams that uses every color atleast once . Further choose that set to be minimal . Now note that if there exists a team $X$  in $S$ ,such that every signature color of $X$ is \"taken\" by some other team in $S$ ,then we could just delete $X$  ,hence contradicting minimality of $S$ . Hence $S$ is colour identifiable. It is straightforward to note that $|S|$ is atleast $\\lceil n/t\\rceil$ .\n\nNow for the construction :- consider the case when the set of signature colors of every team is different from another. Then the entire set of teams is obviously identifiable and atmost\n$\\lceil n/t\\rceil$\n\nHence final answer is $g(n,t) = \\lceil n/t\\rceil$\n\nmotivationthe motivation stems from the idea that ,say I pick an arbitrary group of teams . I want them to have atleast one non intersecting signature color for each pair of team . In essence I can just delete the team X which offers no \"new\" color to the group. (Like every signature color of X is already \"taken\" by some other person )[/hide]\n\nSolution 2 independently found by naman12 using induction[hide]I claim that $g(n,t)=\\left\\lceil\\dfrac nt\\right\\rceil$. To achieve that, we simply note that we could assign the first team colors $1$ through $n$, the second $n+1$ through $2n$, and so on (until $(g(n,t)-1)n$ to $n$ and then we choose colors arbitrarily). We have used all $n$ colors and there are $\\left\\lceil\\dfrac nt\\right\\rceil$ teams, so this is our minimum.\n\n\nFor the rest, we can induct on $\\left\\lceil \\dfrac nt\\right\\rceil$. We will use the fact that for any integer $n$,\n\\[n+\\lceil x\\rceil=\\lceil n+x\\rceil\\]Base Case. $\\left\\lceil \\dfrac nt\\right\\rceil=1$, or $1\\leq n\\leq t$. This is done by taking any team and having them wear their colors.\\newline\nInduction Hypothesis. Suppose for $\\left\\lceil \\dfrac nt\\right\\rceil=k$, then $g(n,t)\\geq k$. Then, we will show that if $\\left\\lceil \\dfrac nt\\right\\rceil=k+1$, $g(n,t)\\geq k+1$.\nInduction Step. Consider the least used color. Then, choose one team $T$ out of these to join $S$ and delete every team that also uses that color. Then, delete every color that has $0$ users or is used by $S$. Then, we have at least $n-t$ remaining colors, as if there was another color that got completely deleted because it had $0$ users, it would have to had all its members deleted. However, by the minimality of our least used color, it was deleted when $T$ deleted all its colors. Now, we have at least $n-t$ colors and still at most $t$ colors per team, so the answer (by our hypothesis) is\n\\[g(n,t)\\geq 1+g(n-t,t)\\geq\\left\\lceil\\dfrac{n-t}{t}\\right\\rceil=\\left\\lceil \\dfrac nt\\right\\rceil\\]thus completing the induction.[/hide]\n\nRemark[hide]The first solution involves essentially looking at the teams,  whereas the second solution focuses on looking at the colors[/hide]"
+        },
+        {
+            "author": {
+                "name": "mathlogician",
+                "id": 322173
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Sep 13, 2020, 9:23 PM",
+                "year": 2020,
+                "month": 9,
+                "day": 13,
+                "hour": 21,
+                "minute": 23,
+                "formatted": "13.09.2020 21:23"
+            },
+            "text": "The answer is $\\boxed{g(n,t) = \\left \\lceil\\frac{n}{t}\\right\\rceil. }$ The upper bound is trivial.\n\nFor the lower bound, choose the smallest possible set $S$ such that each of the $n$ colors is a signature color of a team in $S$. Now suppose for the sake of contradiction that $S$ is not color-identifiable; now there must be a team in $S$ that does not have a signature color distinct from the rest of the teams in $S$. But simply delete this team; note that there still exist $n$ distinct colors in $S$ with one less element; this contradicts the minimality. Finally, remark that as each of the teams in $S$ has at most $t$ colors, we have $g(n,t) \\geq \\left \\lceil\\frac{n}{t}\\right\\rceil,$ as desired.\n\nRemarks: This problem was kind of silly. The main motivation for this solution is that the \"obvious\" greedy algorithm of choosing as many teams that satisfy the condition as possible fails; the reason being that there may exist a team $T_i \\in S$ and $T_j \\notin S$ such that there is only one choice of signature color for $T_i$, and that color is also present in $T_j.$ Thus we need to be more careful in choosing $S$ instead of picking teams arbitrarily; some experimentation leads to the above solution.\n\nAs an aside, I don't really understand why this is a \"circular optimization\" problem?"
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "May 8, 2021, 3:08 AM",
+                "year": 2021,
+                "month": 5,
+                "day": 8,
+                "hour": 3,
+                "minute": 8,
+                "formatted": "08.05.2021 03:08"
+            },
+            "text": "The answer is $g(n,t)=\\left\\lceil \\frac{n}{t}\\right\\rceil$, which we will call $k$. As a construction, take $k$ teams, with the first $k-1$ having $t$ colors, the last having $n-t(k-1)$, and all colors being disjoint. Clearly this gives us a color-identifiable set of size $k$ (which is just all of the teams), but we cannot have a color-identifiable set that's any larger because there aren't enough teams, implying the upper bound.\nNow, represent the signature colors of a team with sets in the obvious way, and let $T$ be the set of all teams present. Also, for any set $A$ of teams, let $c(S)$ denote the set of all colors over all teams in $A$.\nLet $S$ be the subset of $T$ with minimal size such that $c(S)=c(T)$. If there are multiple, just pick any one. I claim that for any team $t \\in S$, we have $c(S) \\neq c(S \\setminus t)$. Indeed, suppose otherwise. and let $t \\in S$ be a team with $c(S)=c(S \\setminus t)$. But this implies that $c(S \\setminus t)=c(T)$, and since $|S\\setminus t|=|S|-1$, $S$ is not minimal\u2014a contradiction. Hence $c(S) \\neq c(S \\setminus t)$ for all $t \\in S$, which implies that for each $t \\in S$ there exists some color $c_t \\in t$ (i.e. $c_t$ is a signature color of $t$) that no other team in $S$ has as a signature color, which implies $S$ is color-identifiable as desired. Since the minimal size (over all sports leagues) of such a set $S$ is $k$, since for $a<k$ we have $at<n$, we are done. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "Sprites",
+                "id": 788979
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Sep 28, 2021, 8:57 AM",
+                "year": 2021,
+                "month": 9,
+                "day": 28,
+                "hour": 8,
+                "minute": 57,
+                "formatted": "28.09.2021 08:57"
+            },
+            "text": "\n\nzacchro wrote:\nIn a sports league, each team uses a set of at most $t$ signature colors. A set $S$ of teams is color-identifiable if one can assign each team in $S$ one of their signature colors, such that no team in $S$ is assigned any signature color of a different team in $S$.\n\nFor all positive integers $n$ and $t$, determine the maximum integer $g(n, t)$ such that: In any sports league with exactly $n$ distinct colors present over all teams, one can always find a color-identifiable set of size at least $g(n, t)$.\n\n\nYeah!!400 posts!! \nWe claim that $\\text{g}(n,t)=\\left\\lceil \\frac{n}{t}\\right \\rceil$\nLet $\\mathbb{S}$ be the smallest set containing which contains all of the colours.\nFTSOC,assume that $\\mathbb{S}$ is not colour-identifiable which implies that there must be two teams which contain a common signature colour then we delete elements to form another set which contradicts minimality to $\\mathbb{S}$\nWe deduce that $\\text{g}(n,t)=\\left\\lceil \\frac{n}{t}\\right \\rceil$ from the fact there are $n$ colours and atmost $t$ colours for each team."
+        },
+        {
+            "author": {
+                "name": "VicKmath7",
+                "id": 467676
+            },
+            "post_number": 25,
+            "attachments": [],
+            "date": {
+                "str": "Nov 6, 2022, 12:24 AM",
+                "year": 2022,
+                "month": 11,
+                "day": 6,
+                "hour": 0,
+                "minute": 24,
+                "formatted": "06.11.2022 00:24"
+            },
+            "text": "The answer is $\\lceil {\\frac{n}{t}} \\rceil$ and the construction is obvious (take team $1$ to have signature colors $(1,2, \\cdots, t)$, team $2$ - $(t+1, \\cdots, 2t)$, etc). For the bound, take the minimal set $S$ of teams whose signature colors cover all $n$ colors. Obviously $|S| \\leq \\lceil {\\frac{n}{t}} \\rceil$ since each team has at most $t$ signature colors. To see the assignment in $S$ is possible, note that there can't be a team whose all signature colors are signature colors of other teams, done."
+        },
+        {
+            "author": {
+                "name": "Inconsistent",
+                "id": 478350
+            },
+            "post_number": 26,
+            "attachments": [],
+            "date": {
+                "str": "Dec 21, 2022, 7:34 AM",
+                "year": 2022,
+                "month": 12,
+                "day": 21,
+                "hour": 7,
+                "minute": 34,
+                "formatted": "21.12.2022 07:34"
+            },
+            "text": "By probabilistic method, if we remove as many teams without compromising the number of achievable signature colors, there exists a method to lose at most $t$ signature colors while selecting a signature color and removing all other teams containing that signature color. Details basically include looking at EV of colors with one instance plus those with multiple. All cases give EV at most $\\frac{t}{n}$. Thus the answer is $\\lceil \\frac{n}{t} \\rceil$, the equality case is disjoint teams of greedily maximal size."
+        },
+        {
+            "author": {
+                "name": "ricegang67",
+                "id": 534623
+            },
+            "post_number": 27,
+            "attachments": [],
+            "date": {
+                "str": "Mar 31, 2023, 2:35 AM",
+                "year": 2023,
+                "month": 3,
+                "day": 31,
+                "hour": 2,
+                "minute": 35,
+                "formatted": "31.03.2023 02:35"
+            },
+            "text": "The answer is $\\left\\lceil\\frac{n}{t}\\right\\rceil$. To show this, we perform strong induction on $n$.\nThe base case, where $n = 1$, is obvious, so let $n$ be arbitrary, and suppose that the statement is true for all $m < n$.\nPick the color that is shared by the smallest number of teams, and then choose one of the teams with this color. There are now at least $n - t$ colors left to pick from, since the chosen team can eliminate up to $t$ colors from the available ones. Moreover, each team has up to $t$ colors, so the inductive hypothesis suggests that we have at least \\[\\left\\lceil\\frac{n - t}{t}\\right\\rceil + 1 = \\left\\lceil\\frac{n}{t}\\right\\rceil\\]teams to choose.\nThis bound is sharp in the case where we have $n$ teams, where team $k$ has colors $k$ through $k + t$ (mod $n$)."
+        },
+        {
+            "author": {
+                "name": "john0512",
+                "id": 522745
+            },
+            "post_number": 28,
+            "attachments": [],
+            "date": {
+                "str": "Apr 15, 2023, 9:29 PM",
+                "year": 2023,
+                "month": 4,
+                "day": 15,
+                "hour": 21,
+                "minute": 29,
+                "formatted": "15.04.2023 21:29"
+            },
+            "text": "We claim that the answer is $\\lceil \\frac{n}{t} \\rceil$. By having team 1 have colors 1 through $t$, team 2 having $t+1$ through $2t$, and so on, clearly at most $\\lceil \\frac{n}{t} \\rceil$ is achievable.\n\nThe idea for the construction for $\\lceil \\frac{n}{t} \\rceil$ is that when assigning a color to a team, there is more damage being done if the assigned color is popular, as it would eliminate more teams. Therefore we can employ the following algorithm:\n\n-Select the least popular color $C$ (if there are ties, choose any). Then, give that color $C$ to one of the teams $X$ that want it.\n-After doing so, remove all teams that also want $C$ (since they are no longer relevant), and additionally remove all $t$ colors that team $X$ wants including $C$ (since all of those colors can also no longer be used).\n\nWe then claim that the all colors other than the $t$ colors that team $X$ wants are still wanted by at least one remaining non-removed team. Suppose FTSOC that there exists a color $D$ that was \"accidentally\" deleted. Then, all teams that want $D$ were deleted, so they also would have wanted $C$. However, since $C$ is not more popular than $D$ due to the way we chose it, the set of teams that want $C$ is the same as the set of teams that want $D$. However, since $D$ was not among the $t$ colors that were supposed to be deleted, it is not one of the colors that team $X$ wanted. Thus, $X$ wanted $C$ but not $D$, contradiction.\n\nThen, each iteration of this algorithm removes at most $t$  colors. Hence, we can always obtain at least $\\lceil \\frac{n}{t} \\rceil$, so we are done."
+        },
+        {
+            "author": {
+                "name": "NoctNight",
+                "id": 709005
+            },
+            "post_number": 29,
+            "attachments": [],
+            "date": {
+                "str": "Apr 25, 2023, 5:37 AM",
+                "year": 2023,
+                "month": 4,
+                "day": 25,
+                "hour": 5,
+                "minute": 37,
+                "formatted": "25.04.2023 05:37"
+            },
+            "text": "The answer is $g(n,t)=\\left\\lceil \\frac{n}{t} \\right\\rceil=k+1$. Let the colours be $\\{1,2,\\ldots, n\\}$; to show that no larger $g(n,t)$ is attainable, consider the sets of team colours $S_i=\\{(i-1)t+1, (i-1)t+2, \\ldots, it\\}$ for $i=1,\\ldots, k$ and $S_{k+1}=\\{kt+1, kt+2,\\ldots, n\\}$, each with at most $t$ colours and a union of $n$ colours. Thus, there are only $k+1$ teams to choose from so $g(n,t)\\leq k+1$.\n\nTo show we can always choose a colour-identifiable group of at least $g(n,t)=k+1$ teams, we use the following inductive strategy. Write $n=kt+a$ where $0<a\\leq t$. Choose $S_1$ arbitrarily and assign to it an arbitrary signature colour in its set. Inductively, given $S_1, \\ldots, S_m$ (with unique signature colours already assigned) their union has at most $\\lvert S_1\\rvert +\\ldots +\\lvert S_m\\rvert = tm$ colours.\n\nIf $m<k+1$ then $n=tm+a>tm$ so there exists a colour $1\\leq c\\leq n$ such that $c\\not\\in \\bigcup_{i=1}^m S_i$. But there exists some team $S_{m+1}$ containing this colour, since the union of all the teams' colours contains $c$. We choose this to be our next set and assign it signature colour $c$. This process terminates only when $m\\geq k+1$ so we can choose a colour-identifiable group of at least $k+1$ teams."
+        },
+        {
+            "author": {
+                "name": "HamstPan38825",
+                "id": 560465
+            },
+            "post_number": 30,
+            "attachments": [],
+            "date": {
+                "str": "Aug 27, 2023, 1:25 AM",
+                "year": 2023,
+                "month": 8,
+                "day": 27,
+                "hour": 1,
+                "minute": 25,
+                "formatted": "27.08.2023 01:25"
+            },
+            "text": "This problem comes very across as a bit superficial.\n\nAnswer is $g(n, t) = \\lfloor n/t \\rfloor$; construction is to make all teams disjoint.\n\nFor the bound, take a team $T$ that has a color $c$ used a minimal number of times (this detail will become important). Place $T$ in the set $S$, and first, delete all teams that use $c$.\n\nClaim. We don't lose any colors after this deletion.\n\nProof. Suppose a color $c_1$ was lost; then all teams with color $c_1$ also have color $c$ as a signature, contradicting minimality of $c$. $\\blacksquare$\n\nNow, note that we can delete at most $t$ colors (those in $T$), and repeat the process. We will always be able to find a new team $T$ until all colors are exhausted, which proves the bound."
+        },
+        {
+            "author": {
+                "name": "Shreyasharma",
+                "id": 785179
+            },
+            "post_number": 32,
+            "attachments": [],
+            "date": {
+                "str": "Dec 4, 2023, 1:07 AM",
+                "year": 2023,
+                "month": 12,
+                "day": 4,
+                "hour": 1,
+                "minute": 7,
+                "formatted": "04.12.2023 01:07"
+            },
+            "text": "The answer is $\\boxed{g(n,t)=\\left\\lceil \\frac{n}{t} \\right\\rceil}$.\n\nTo show this bound note that we are only guaranteed that $\\left\\lceil \\frac{n}{t} \\right\\rceil$ teams participate in the tournament. Then simply disjointly partition the colors amongst the teams.\n\nTo show that this is always attainable consider a set of all participating teams $P$. Call a color and a team connected, if the color is a signature color of the team. Now consider the following algorithm.\n\nConsider the least popular color $C$ and choose one of the $C$'s connected teams, call them $T$. Delete all of $T$'s signature colors, and delete all of the teams with signature color $C$. Place $T$ in $S$.\n\nNow we claim any color remaining in $P$ is still connected to some team. To see this assume some color still in $P$ has no remaining connected teams. Call this color $C'$. Clearly then the only teams that used $C'$ must have been teams that also liked $C$. However as $C$ was the least connected team, $C$ and $C'$ must have the exact same set of connections. However then $C'$ must have been deleted in the original algorithm as $T$ is connected to $C'$, which means it cannot be in $P$, contradiction.\n\nTherefore after one step of this algorithm, one team is placed in $S$, and there remain $n-t$ colors, as well as at least $\\left\\lceil \\frac{n-t}{t} \\right\\rceil$ teams in $P$. Repeating this algorithm $\\left\\lceil \\frac{n}{t} \\right\\rceil$ times, we have $\\left\\lceil \\frac{n}{t} \\right\\rceil$ teams placed in $S$."
+        },
+        {
+            "author": {
+                "name": "ihatemath123",
+                "id": 419930
+            },
+            "post_number": 33,
+            "attachments": [],
+            "date": {
+                "str": "Dec 30, 2023, 6:05 AM",
+                "year": 2023,
+                "month": 12,
+                "day": 30,
+                "hour": 6,
+                "minute": 5,
+                "formatted": "30.12.2023 06:05"
+            },
+            "text": "The answer is $\\left \\lceil \\tfrac{n}{t} \\right \\rceil$.\n\nThere could be as few as $\\left \\lceil \\tfrac{n}{t} \\right\\rceil$ teams altogether, so this lowerbound is clearly necessary.\n\nIt is sufficient for all possible color combinations; consider teams for which each of their colors also belong to another team. We delete each of these teams from consideration repeatedly \u2013 after each deletion, there are still $n$ distinct colors present over all remaining teams. When we stop we must be left with each team posessing a unique color that no other (remaining) team posesses. Thus we select all of these teams as our color-identifiable group to obtain at least $\\left \\lceil \\tfrac{n}{t} \\right\\rceil$."
+        },
+        {
+            "author": {
+                "name": "pi_is_3.14",
+                "id": 403382
+            },
+            "post_number": 34,
+            "attachments": [],
+            "date": {
+                "str": "Mar 9, 2024, 9:48 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 9,
+                "hour": 9,
+                "minute": 48,
+                "formatted": "09.03.2024 09:48"
+            },
+            "text": "Answer.  $\\lceil \\frac{n}{t} \\rceil$.\n\nConstruction. Consider the case where all teams have $t$ signature colors. A particular team's chosen color removes $t$ of the $n$ colors as possibilities for the chosen colors of other teams. In this case, a color identifiable set exists of size at most $\\lceil \\frac{n}{t} \\rceil$.\n\nBound.  We do induction. Base case where $n = t$ is trivial.\n\nSuppose this is true for $1$ to $n - 1$ colors. Consider any team. If the team does not have any unique colors, simply delete the team. Keep doing so until a team is picked that has unique colors. For that team, pick the unique color and add the team to the color identifying set of size $\\lceil \\frac{n}{t} \\rceil$ from the remaining teams (since as at most $t$ colors can not be picked amongst the other teams)."
+        },
+        {
+            "author": {
+                "name": "shendrew7",
+                "id": 1053834
+            },
+            "post_number": 35,
+            "attachments": [],
+            "date": {
+                "str": "Mar 11, 2024, 12:33 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 11,
+                "hour": 0,
+                "minute": 33,
+                "formatted": "11.03.2024 00:33"
+            },
+            "text": "Consider the smallest set $R$ of teams such that the union of the signature colors of each team comprises of all $n$ colors. This set must be color-identifiable; otherwise, we simply remove the bad teams to get a smaller set. With $n$ colors in this set, and each team having at most 1 color, we have the bound $g(n,t) \\ge \\boxed{\\lceil \\tfrac nt \\rceil}$, which can be achieved by giving each team $t$ colors distinct from all other teams. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "joshualiu315",
+                "id": 428306
+            },
+            "post_number": 36,
+            "attachments": [],
+            "date": {
+                "str": "Sep 30, 2024, 8:24 AM",
+                "year": 2024,
+                "month": 9,
+                "day": 30,
+                "hour": 8,
+                "minute": 24,
+                "formatted": "30.09.2024 08:24"
+            },
+            "text": "The answer is $\\boxed{\\lceil\\tfrac{n}{t} \\rceil}$.\n\nAn upper bound is easily constructed by considering the case where every team has $t$ colors. Since a particular team's chosen color removes $t$ colors from the possibilities for the chosen colors of other teams, a color identifiable set exists of size at most $\\lceil \\tfrac{n}{t} \\rceil$.\n\nTo prove a lower bound, we apply a greedy algorithm based on color. At each step, select the color $C_1$ with the fewest teams using it, and consider a team $T_1$ using $C_1$. Then, delete all of the colors $T_1$ uses and all teams that use $C_1$.\n\nWe claim that any other color $D$ still has at least one team using it. Suppose FTSOC otherwise; all the teams that used $D$ were deleted, which means that they used $C_1$. Evidently, this means that the set of teams that use $C_1$ and the teams that use $D$ are the same. However, $D$ itself was not removed, implying that $T_1$ used $C$ but not $D$, a contradiction.\n\nNow, we can repeat this algorithm with the next color and team, $C_2$, and $T_2$. On top of this, we know that the algorithm grabs at most $t$ colors per step. Hence, we can always obtain at least $\\lceil \\tfrac{n}{t} \\rceil$ colors, so we are done."
+        },
+        {
+            "author": {
+                "name": "Saucepan_man02",
+                "id": 771140
+            },
+            "post_number": 37,
+            "attachments": [],
+            "date": {
+                "str": "Nov 24, 2024, 10:11 AM",
+                "year": 2024,
+                "month": 11,
+                "day": 24,
+                "hour": 10,
+                "minute": 11,
+                "formatted": "24.11.2024 10:11"
+            },
+            "text": "We claim that the answer is $g(n, t) = \\lceil \\tfrac{n}{t} \\rceil$.\n\nConstruction:  Take $\\lceil \\tfrac{n}{t} \\rceil$ teams and for each team, either give them $t$ new colours or finish the set of $n$ colours by giving them whatever colours are left out.\n\nNow, we will prove that, this is the maximum integer $g(n, t)$.\n\nIf we have a team $T$ such that, for every colour $c$ in the set of signature colours for team $T$, colour $c$ is also a signature colour of some other team, then we remove it from the sports league, which doesnt change the value of $g(n, t)$ as it involves mainly two conditions: $n$ colours are involved and each team has at-most $t$ signature colours and this condition is preserved when we remove teams like $T$.\n\nConsider the resulting sports league $L$. For every team $T \\in L$, there exists a colour $c \\in T$ but $c \\notin R$ for every other team $R \\in L$ ($R \\neq T$). Thus, for this team $T$, we assign it with colour $c$. We proceed this process till we get a set of teams $S$.\nNote that every colour is present in at-least one team in set $S$ (else, we can always take a team which has that colour as signature colour, assign it that colour and add it to $S$). Therefore, there are at-least $\\lceil \\tfrac{n}{t} \\rceil$ teams in the set $S$ and we are done."
+        },
+        {
+            "author": {
+                "name": "PEKKA",
+                "id": 581349
+            },
+            "post_number": 38,
+            "attachments": [],
+            "date": {
+                "str": "Dec 26, 2024, 1:16 AM",
+                "year": 2024,
+                "month": 12,
+                "day": 26,
+                "hour": 1,
+                "minute": 16,
+                "formatted": "26.12.2024 01:16"
+            },
+            "text": "I claim the answer is $g(n,t)=\\left \\lceil \\frac nt \\right \\rceil$\nProof: When constructing $S,$ every team $T_i$ we take can eliminate at most $t$ colors available to everyone else. This is done by choosing $t$ colors that are signature to $T_i$ and then letting no other team have those signature colors. Now we create two cases.\nCase 1: t does not divide n\nIf $t \\nmid n$ we can simply assign $t \\lfloor \\frac nt \\rfloor$ colors to  $\\lfloor \\frac nt \\rfloor$ teams, let this set of teams be $T_u$. Then the rest of the colors gets assigned to team $T_a.$ then every team not touched so far gets assigned the same color $C_x$, and this color has already been assigned to $T_a.$ then choosing any sig color for all elements of $T_u$ and assigning $C_x$ to $T_a$ fulfills this bound.\nCase 2: t divides n\nIf $t \\mid n$ then for $\\frac nt -1$ teams we assign them $t$ colors each such that no two teams share a sig color. Call this set $T_v$\nThen choose a team $T_b$ and assign it the remaining $t$ colors, one of them being $C_y.$ Then for every team without a color we give it $C_y$ as their sig color. Then choosing elements of $T_v$ with arbitrary colors and choosing $T_b$ with $C_y$ makes the bound work.\nWe cannot do better because of the definition of $t.$"
+        }
+    ]
+}

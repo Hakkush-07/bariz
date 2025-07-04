@@ -1,0 +1,283 @@
+{
+    "source": "2019 ISL C7",
+    "tags": [
+        "combinatorics",
+        "IMO Shortlist",
+        "IMO Shortlist 2019",
+        "game",
+        "Combinatorial games"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "naman12",
+                "id": 311437
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Sep 23, 2020, 2:24 AM",
+                "year": 2020,
+                "month": 9,
+                "day": 23,
+                "hour": 2,
+                "minute": 24,
+                "formatted": "23.09.2020 02:24"
+            },
+            "text": "There are 60 empty boxes $B_1,\\ldots,B_{60}$ in a row on a table and an unlimited supply of pebbles. Given a positive integer $n$, Alice and Bob play the following game.\nIn the first round, Alice takes $n$ pebbles and distributes them into the 60 boxes as she wishes. Each subsequent round consists of two steps:\n(a) Bob chooses an integer $k$ with $1\\leq k\\leq 59$ and splits the boxes into the two groups $B_1,\\ldots,B_k$ and $B_{k+1},\\ldots,B_{60}$.\n(b) Alice picks one of these two groups, adds one pebble to each box in that group, and removes one pebble from each box in the other group.\nBob wins if, at the end of any round, some box contains no pebbles. Find the smallest $n$ such that Alice can prevent Bob from winning.\n\nCzech Republic"
+        },
+        {
+            "author": {
+                "name": "yayups",
+                "id": 177841
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Sep 23, 2020, 2:25 AM",
+                "year": 2020,
+                "month": 9,
+                "day": 23,
+                "hour": 2,
+                "minute": 25,
+                "formatted": "23.09.2020 02:25"
+            },
+            "text": "Rename the players Zeus and Athena.\n\nWe'll solve the problem with $m$ boxes, the problem given is the $m=60$ case. We have the following lemma that will be useful throughout the solution.\n\nLemma:  Suppose that given a position, Zeus decides to add a positive number of stones to the boxes, and suppose after doing so, he has a winning strategy. Then, he also had a winning strategy before adding the stones.\n\nConversely, if Athena decides to remove a positive number of stones to the boxes, and then has a winning strategy, she must have had one before removing the stones as well.\n\nProof:  Trivial. $\\blacksquare$\n\nLet $g(m)$ denote the configuration of stones given by \\[\\lfloor m/2\\rfloor+1,\\lfloor m/2\\rfloor,\\ldots,2,1,2,\\ldots,\\lfloor m/2\\rfloor,(\\lfloor m/2\\rfloor+1\\text{ if }m\\text{ odd}),\\]and let $f(m)$ be the total number of stones in $g(m)$. We claim the answer is $f(m)$.\n\nZeus's Strategy. We show that if there are fewer than $f(m)$ stones, then Zeus wins. The proof is by induction on $m$, with the $m=2$ easy to check. Now suppose that Zeus can win with $m-1$ boxes and fewer than $f(m-1)$ stones. This means that in the $m$-box case, if any set of $m-1$ boxes has fewer than $f(m-1)$ stones, then Zeus wins by just focusing on those boxes. So WLOG suppose every set of $m-1$ boxes has at least $f(m-1)$ stones. It is easy to verify that \\[f(m) = f(m-1)+\\lfloor m/2\\rfloor +1,\\]so in fact, since there are total fewer than $f(m)$ stones, but every $m-1$ boxes have at least $f(m-1)$ stones, we have that every box has at most $\\lfloor m/2\\rfloor$ stones.\n\nThe following claim then finishes the induction.\n\nClaim:  If every box has at most $\\lfloor m/2\\rfloor$ stones, then Zeus has a winning strategy.\n\nProof:  Call position $A$ strictly smaller than position $B$ if $A$ can be made by removing a positive number of stones from $B$.\n\nLet $(\\star)$ be the following statement: Athena never makes a move which leads to a position strictly smaller than some position that appeared before.\n\nWe first show that if Zeus can win under the assumption $(\\star)$, then he can win without the assumption. Indeed, if Athena plays to a position strictly smaller than something played before, then by the lemma Zeus can still win from this position, as it just backtracks in his strategy. The only thing that we have to worry about is Athena setting up an infinite loop, but this can't happen since she can only backtrack to a given position in Zeus's strategy finitely many times, and since Zeus has a finite strategy, Athena can only backtrack finitely many times.\n\nThus, it suffices to show Zeus can win under the assumption $(\\star)$. Zeus is to play as close to the middle as possible. WLOG Zeus plays $k=\\lfloor m/2\\rfloor$ and Athena decrements $B_1,\\ldots,B_k$ (the other cases are similar). Now, Zeus plays $k=\\lfloor m/2\\rfloor-1$. Athena is forced to decrease $B_1,\\ldots,B_k$ again now, under threat of violating $(\\star)$. Now Zeus plays $k=\\lfloor m/2\\rfloor-1$, and again, Athena is forced to decrease $B_1,\\ldots,B_k$ again. Zeus keeps going till $k=1$, and $B_1$ is decreased $\\lfloor m/2\\rfloor$ times, so to start, $B_1$ must have had at least $\\lfloor m/2\\rfloor+1$, which is a contradiction. Thus, Zeus wins, as desired. $\\blacksquare$\n\nThis completes the Zeus strategy part of the problem.\n\nAthena's Strategy. We show that Athena can win with the configuration $g(m)$. Similar to before, call position $A$ weakly better than position $B$ if $A$ can be made from $B$ by adding a nonnegative number of stones.\n\nSimilar to before, let $(\\star\\star)$ be the following statement: Zeus never plays a move which would allow Athena to get a position which is weakly better than something that appeared before. Call such a move weak.\n\nWe first show that if Athena can stall under the assumption $(\\star\\star)$, she can stall without the assumption. Indeed, if Zeus ever plays a weak move, then by the lemma, Athena can still win from that position. Note that there is no infinite loop analysis here since Athena's only goal is to stall forever.\n\nThus, it suffices to show Athena can stall Zeus under the assumption $(\\star\\star)$. By possibly flipping $g(m)$, suppose Zeus's first move is $k_0\\le\\lfloor m/2\\rfloor$. Athena should decrease $B_1,\\ldots,B_{k_0}$. BY $(\\star\\star)$, Zeus is forced to play $k_1<k_0$, and again, Athena should decrease $B_1,\\ldots,B_{k_1}$. Zeus's next move needs to be $k_2<k_1$, and this continues till Zeus is at the very end with no moves left (in reality, his next move is forced to be weak). It's easy to see that Athena survives this, so we're done."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Sep 23, 2020, 2:27 AM",
+                "year": 2020,
+                "month": 9,
+                "day": 23,
+                "hour": 2,
+                "minute": 27,
+                "formatted": "23.09.2020 02:27"
+            },
+            "text": "The answer is $31+30+\\dots+2+1+2+\\dots+\\dots+30 = 960$.\n\nA chop refers to a Bob-move. After each chop, Alice either adds left and subtracts right, or subtracts left and adds right.\n\\medskip\nSufficiency (strategy for Alice): To show that this is sufficient, let Alice keep a history of all the moves Bob makes. If Bob ever makes the same chop twice, then Alice responds in the opposite way and the two moves cancel out. Hence it is enough to consider the case where each chop is used at most once.\nNow, Alice distributes the pebbles in the V-shape $31+30+29+\\dots+2+1+2+3+\\dots+30$, and uses the following strategy.\n\nIf Bob chops at $k \\le 30$, Alice adds right and subtracts left.\nIf Bob chops at $k \\ge 31$, Alice adds left and subtracts right.\n\nThis works, and now motivates the necessity proof.\n\\medskip\nNecessity (strategy for Bob): Assume there is some minimal $n$. For convenience we will allow Bob to chop at $k=0$ and $k=60$ and require Alice to add right when $k=0$, and add left when $k=60$.\nNow consider possible placements $h$ for Bob's first move, and Alice's response to them. By ``discrete intermediate value'', we find that there is some $h$ such that Alice adds right on an $h$-chop but adds left on an $(h+1)$-chop.\n[asy][asy] \nusepackage(\"amssymb\");\n\tunitsize(10mm);\n\tlabel(\"$\\ge 7$\", (0,2));\n\tlabel(\"$\\ge 6$\", (1,2));\n\tlabel(\"$\\ge 5$\", (2,2));\n\tlabel(\"$\\ge 4$\", (3,2));\n\tlabel(\"$\\ge 3$\", (4,2));\n\tlabel(\"$\\ge 2$\", (5,2));\n\tlabel(\"$\\bigstar$\", (6,2), blue);\n\tlabel(\"$\\bullet$\", (7,2));\n\tlabel(\"$\\bullet$\", (8,2));\n\tlabel(\"$\\bullet$\", (9,2));\n\n\tlabel(\"$\\bullet$\", (0,0));\n\tlabel(\"$\\bullet$\", (1,0));\n\tlabel(\"$\\bullet$\", (2,0));\n\tlabel(\"$\\bullet$\", (3,0));\n\tlabel(\"$\\bullet$\", (4,0));\n\tlabel(\"$\\bullet$\", (5,0));\n\tlabel(\"$\\bigstar$\", (6,0), blue);\n\tlabel(\"$\\ge 2$\", (7,0));\n\tlabel(\"$\\ge 3$\", (8,0));\n\tlabel(\"$\\ge 4$\", (9,0));\n\n\tdraw( (5.5,2.5)--(5.5,1.5) );\n\tdraw( (6.5,0.5)--(6.5,-0.5) );\n\tlabel(\"$h$\", (5.5,2.5), dir(90));\n\tlabel(\"$h+1$\", (6.5,0.5), dir(90));\n\tlabel(\"($-1$)\", (2.5,2.4), lightred);\n\tlabel(\"($+1$)\", (7.5,2.4), deepgreen);\n\tlabel(\"($+1$)\", (2.5,0.4), deepgreen);\n\tlabel(\"($-1$)\", (7.5,0.4), lightred);\n[/asy][/asy]\nWe now go as follows.\nClaim:  \tThere are at least $2+3+\\dots+(h+1)$ stones \tamong the first $h$ boxes. \tIn fact, there were at least $2$ stones in the $h$th box, \t$3$ stones in the $(h-1)$st box, etc.\nProof.  \tBob starts the game by chopping at $h$, \tand as promised Alice subtracts left.\nNow, Bob now implements the following stack-based procedure. \tInitially, Bob positions his thunderbolt (blade, etc.) at $h-1$.\n\nBob chops at the position of his thunderbolt.\nIf Alice subtracts left (the expected case), \t\the moves the thunderbolt one box to the left. \t\t(So for example, if Alice always subtracts left, \t\tthen Bob chops at $h-3$, $h-4$, \\dots.)\nHowever, suppose unexpectedly Alice subtracted right at $h-k$ \t\t(but had subtracted left the previous turn). \t\tWe call such an event a cancellation \t\tas the previous two moves, in tandem, \t\tdo nothing but destroy $2$ stones. \t\tWhen this event occurs, Bob rewinds one step \t\tand now chops at $h-k+1$ instead, \t\tas if the previous two moves had not happened \t\t(but the total number of stones has decreased by $2$ for large $k$, \t\talthough there may still be more than $n$).\n\nThe thunderbolt can never rewind all the way back to $h$, \tbecause if it did so, the number of stones total would now be \t$n-2c < n$, where $c$ is the number of cancellations. \tHowever, there can also be at most a finite number of cancellations, \tsince each cancellation destroyed two stones. \tSo eventually, the thunderbolt reaches all the way to the left.\nIgnoring the cancellations as we may (since they each do nothing \tbut destroy $2$ stones), we find the desired claim. $\\blacksquare$\n\nRemark:  \tThe stack-based procedure is a bit roundabout. \tYou can be more succinct and more general by simply arguing as follows: \tif $k < \\ell$, and on one round Bob chopped at $\\ell$ \tto see Alice subtracting left, \tthen you may as well assume Alice subtracts right \tif Bob then chops at $k$. \tFor otherwise, Alice simply destroyed some stones \t(as in cancellation above), \tand this position is strictly worse than the one before these two moves.\nBy exactly the same token, the $(h+1)$st box has at least $2$ stones, etc.\nThus the number of stones is at least $1 + (2 + \\dots + (h+1)) + (2 + 3 + \\dots + (60-h))$ which can be checked to be at least $960$."
+        },
+        {
+            "author": {
+                "name": "SnowPanda",
+                "id": 408388
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Sep 23, 2020, 4:47 AM",
+                "year": 2020,
+                "month": 9,
+                "day": 23,
+                "hour": 4,
+                "minute": 47,
+                "formatted": "23.09.2020 04:47"
+            },
+            "text": "Solution[hide]Replace $60$ with $2m$, then the answer is $m(m + 2)$ (so the answer here is $960$). Say Alice performs $L_k$ if she subtracts $1$ from $B_1, \\ldots, B_k$ and adds $1$ to $B_{k + 1}, \\ldots, B_m$, and $R_k$ if she does the opposite. Note that any two moves $L_k$ and $R_k$ (no matter what times they happened at) cancel each other out.\n\nFor the construction, Alice takes boxes with $m + 1, m, m - 1, \\ldots, 2, 1, 2, \\ldots, m$ pebbles respectively. Then for $1 \\leq k \\leq m$, Alice performs $L_k$ the first time Bob splits there, $R_k$ the second time, $L_k$ the third time, and so on. For $m < k \\leq 2m - 1$, Alice performs $R_k$ on the first split, $L_k$ on the second, and so on.\n\nThen, since any $2$ consecutive moves at $k$ cancel each other out, at any time the boxes have been decreased by at most $m, m - 1, m - 2, \\ldots, 1, 0, 1, \\ldots, m - 1$ respectively (we can assume that each of the moves at $k$ has happened $0$ or $1$ times, and then we get this by considering the worst-case scenario for each box).\n\nNow we show that if $n < m(m + 2)$, then Bob wins. We are going to show that if $a_1 + a_{2m} < 2m + 1$ (where these are the starting values of the edges), then Bob wins (then we can induct down). Assume for contradiction that Bob doesn't win.\n\nBob uses the following strategy -- in a turn, he splits at $k$. Then if Alice plays $L_k$, Bob splits at $k - 1$, while if Alice plays $R_k$, Bob splits at $k + 1$.\n\nClaim: Bob can choose the starting value of $k$ so that the above strategy is always valid (so Bob doesn't ever end up splitting out of bounds).\n\nProof: Note that if the boxes currently have $b_1, b_{2m}$, then the values of $k - b_1$ and $k + b_{2m}$ remain constant at the start of each round (where $k$ is the value of $k$ Bob will use in this coming round) -- if Alice plays $L_k$, then this decreases $b_1$ and $k$ by $1$ and increases $b_{2m}$ by $1$, while if she plays $R_k$ this does the opposite.\n\nBut then Bob can choose $k = a_1$ at the start. This means $k - b_1 = 0$ at all times, so since $b_1 \\geq 1$ at all times by assumption, $k \\geq 1$ as well. Also, $k + b_{2m} = a_1 + a_{2m} \\leq 2m$ at all times, which means $k \\leq 2m - 1$ at all times.\n\nClaim: This process can't go on forever.\n\nProof: Assume that it does. Note that Alice must turn around infinitely many times, meaning that she plays $L_k$ and then $R_{k - 1}$, or $R_k$ and then $L_{k + 1}$ (because otherwise, $k$ would become $0$ or $2n$, which we showed will never happen unless Alice has already lost). Whenever she does this, it creates a strictly worse position -- $L_k, R_{k - 1}$ means that $B_k$ is decreased by $2$ and the rest do not change, and similarly for the other direction.\n\nSo then we can take a sequence with at least $N$ times Alice turns around, and keep deleting consecutive turnarounds until none are left -- this increases the sum by at least $2N$ (at least is because deleting a turnaround can create another one). However, then there are finitely many possible positions, as this means the sequence of moves have been either $L_k, L_{k - 1}, \\ldots, L_r$ (for some $r \\leq k$) or $R_k, R_{k + 1}, \\ldots, R_r$ (for some $r \\geq k$). So then the sum of all numbers, before deleting all turnarounds, was at most $c - 2N$ for some $c$ out of these finitely many values, contradiction because we can take $N$ arbitrarily large and make this negative.\n\nSo then for Alice to win, we need $a_1 + a_{2m} \\geq 2m + 1$.\n\nNow we can induct -- for the base case $m = 1$, we need at least $3$ (since $1, 1$ loses). Assume Alice needs at least $(m - 1)(m + 1)$ to win with $2(m - 1)$ boxes. Alice needs $a_1 + a_{2m} \\geq 2m + 1$, and she also needs to be able to win with the middle $2(m - 1)$ numbers (Bob could just ignore the edges and play only on the middle numbers if he wanted to), so those need sum at least $(m - 1)(m + 1)$. This means the total sum is at least $m(m + 2)$.\n\nComments: The motivation for both strategies is that $L_k$ and $R_k$ cancel out, $L_k$ and $R_{m}$ is strictly worse for Alice if $m < k$, and strictly better if $m > k$. This makes both strategies almost forced -- if Alice plays left the first move and Bob keeps moving left, Alice will keep having to move left as well in order to not end up in a strictly worse position. Similarly, if Alice plays left one turn, then Bob cannot move $k$ right the next turn, as then Alice plays right there and ends up in the same or a strictly better position. Then it makes sense to have Bob take steps of length $1$, since we want enough steps to the left edge to force Alice to turn around before Bob does.[/hide]"
+        },
+        {
+            "author": {
+                "name": "MellowMelon",
+                "id": 29126
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Sep 23, 2020, 6:55 AM",
+                "year": 2020,
+                "month": 9,
+                "day": 23,
+                "hour": 6,
+                "minute": 55,
+                "formatted": "23.09.2020 06:55"
+            },
+            "text": "Solution[hide]Generalize to $n$ boxes where $n$ is even. The answer is $(n/2 + 1)^2 - 1$, which is 960 when $n = 60$. Let box $B_i$ have $b_i$ coins.\n\nClaim: If Alice can avoid the game ending, then for all $x,y$ with $1 \\leq x,y \\leq n$, we must have $b_x + b_y \\geq |x-y+2|$.\nProof: We show the contrapositive. WLOG, $x = 1$ and $y = n$, since we won't need the other boxes. Then we want to show that $b_1 + b_n \\leq n$ implies Bob can win. We'll have Bob split the boxes at $k = b_1$ each move. We claim that regardless of Alice's choice, $S = b_1(n - b_1) + T$ decreases by one each move, where $T$ is the total number of coins in all the boxes from $B_1$ to $B_n$. To show this, we just compute how $S$ changes for each of Alice's options, and the arithmetic is easily checked. Since $S \\geq b_1b_n + T$, $S$ is always positive while the game is being played. But since $S$ decreases by one each move, it cannot always stay positive, so Bob must eventually win. $\\blacksquare$\n\nThe claim implies that if Alice can survive, then $i = 1, 2, \\ldots, n/2$, $b_i + b_{2n+1-i} \\geq 2n+3-2i$. Therefore,\n\\[ \\sum_{i=1}^{n} b_i \\geq \\sum_{i=1}^{n/2} (2n+3-2i) = (n/2 + 1)^2 - 1. \\]So Alice needs to place at least $(n/2 + 1)^2 - 1$ coins, as we claimed.\n\nWe now show this many coins are enough. Alice will place $n+1, n, n-1, \\ldots, 2$ coins in the first $n$ boxes and $1, 2, 3, \\ldots, n$ coins in the last $n$ boxes, which gives the right total. Alice will also mark $m = n+1$ as the pivot, which will change over time, and maintain the invariant that each box $i$ will have at least $|i-m| + 1$ coins. When Alice has to make a move, she will always increase the number of coins in the pivot. Moreover, if Alice added a coin to box 1, she decreases the pivot $m$ by one, and otherwise she increases the pivot $m$ by one. It is easy to check that this will maintain the invariant, which shows that she can keep every box from being emptied.\n\n(Odd $n$ is solved in exactly the same way and was just omitted for brevity.)[/hide]"
+        },
+        {
+            "author": {
+                "name": "L567",
+                "id": 554221
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "May 27, 2021, 5:21 PM",
+                "year": 2021,
+                "month": 5,
+                "day": 27,
+                "hour": 17,
+                "minute": 21,
+                "formatted": "27.05.2021 17:21"
+            },
+            "text": "Very nice problem! yay I solved a C7\n\nThe answer for $n = 2c$ boxes is $c^2 + 2c$. For the problem, with $c = 30$, the answer is $960$ pebbles.\n\nCall Bob splitting the boxes into $B_1, ..., B_k$ and $B_{k+1}, ..., B_{2k}$ a k-partition. Say Alice moves right if she adds pebbles to the right partition and say she moves left if she removes pebbles from the right partition.\n\nFirst, for Alice's strategy with $c^2 + ck$ pebbles. Alice places the pebbles as $c+1, c, c-1, ..., 2,1,2, 3, ..., c-1, c$ in the boxes, which is a total of $\\frac{(c+1)(c+2)}{2} + \\frac{c(c+1)}{2}- 1 = c^2 + 2c$\n\nSuppose Bob partitions at $k$ for the second time, then Alice just moves in the reverse direction as she did the previous turn. This is equivalent to Alice not having moved either time and so we can ignore the two moves. So assume a k-partition occurs at most once.\n\nAlice uses the following strategy: If $k \\le c$, then she moves right and if $k > c$, then she moves left. Its easy to see that this works since a box containing $n$ pebbles can lose at most $n-1$ of them.\n\nNow, we will show the converse. Suppose Alice can prevent Bob from winning with $n$ stones and further suppose this $n$ is the minimal such number of pebbles. We will show that $n = c^2 + 2c$\n\nObserve that if Bob begins by partitioning at $1 \\le k \\le c-1$, then Alice has to move right since if she moves left, then the number of pebbles decreases and Alice must still have a strategy to prevent Bob from winning, which is impossible since we assumed $n$ was the minimum number of pebbles. Similarly, if Bob begins by partitioning at $c+1 \\le k \\le 2c$, then Alice has to move left. WLOG assume that when Bob partitions at $c$, Alice moves right.\n\nI will prove by induction that $B_{c-i}$ has at least $i+2$ pebbles in it. The base case for $i = 0$ is obvious since if $B_c$ had only one pebble, then Alice cannot move right for a c-partition\n\nSo now, suppose boxes $B_{c-i}$ for $0 \\le i \\le z$ have at most $i+2$ pebbles in them. Bob partitions at $c$ and then moves leftward by partitioning at $k-1, k-2$ and so on. If Alice keeps moving right, then we have no problem and we can complete the induction easily.\n\nThe problem arises when Alice decides to change her mind(How like a girl!) and moves left, suppose when Bob partitions at $B_z$. Then consider this move and the previous move where Bob partitioned at $B_{z+1}$ and Alice moved right. Observe that these two moves together effectively do nothing but reduce the number of pebbles in $B_z$ by $2$. Now, even a blind cat can see that no sane person who wants to prevent Bob from winning would do this. Indeed, suppose Alice did this, then Bob just partitions at $B_{z+1}$ and continues the algorithm. This can easily be seen to work since this does not make Alice's job any easier.\n\nAgain, a problem arises, if in this manner, Alice forces Bob to go all the way back to $B_c$. But then, the total number of pebbles have decreased, which is impossible since $n$ was minimal. So, the induction is complete and every $B_{c-i}$ has at least $i+2$ pebbles.\n\nIn a similar way, you can show that $B_{c+i}$ has at least $i$ pebbles by inducting rightward instead of leftward.\n\nSo, this means that the boxes have a total of $(2+3+...+c+1)+1+(2+3+...+c) = c^2 + 2c$ pebbles, as desired. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "squareman",
+                "id": 311064
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Dec 29, 2021, 5:51 AM",
+                "year": 2021,
+                "month": 12,
+                "day": 29,
+                "hour": 5,
+                "minute": 51,
+                "formatted": "29.12.2021 05:51"
+            },
+            "text": "The answer is $31+30+\\dots+2+1+2+\\dots+30 = 960$.\n\nStrategy for Alice:\n\nDistribute the pebbles in the order $31,30, \\dots 2,1,2, \\dots , 30$ from left to right. Suppose Bob chooses an integer $k \\ge 31,$ add to $B_1,\\ldots,B_k$ if this is the $2n-1$th time Bob has made this choice for an integer $n.$ Otherwise, add to $B_{k+1},\\ldots,B_{60}$. We can now assume that each integer has been toggled at most once, and it is easy to verify her strategy works.\n\nStrategy for Bob:\n\nSuppose for a positive integer $k$ there are $2k$ boxes with at most $k$ each. We claim Bob can win.\n\nFirst, Bob does a $k, k$ split. Assume WLOG Alice adds to the left.\n\nNow do a $k+1, k-1$ split. If Alice adds to the right, then the net effect after the last two rounds is that the $k+1$th box has one less pebble and the rest of the boxes are unaffected.\n\nOtherwise Alice adds to the left again. Now do a $k+2, k-2$ split. If Alice adds to the right, then the net effect after the last two rounds is that the $k+2$th box has one less pebble and the rest of the boxes are unaffected.\n\nOtherwise Alice adds to the left again. Now do a $k+3, k-3$ split, a $k+4, k-4$ split, and so on. Bob will continue performing moves in this way, and each time we may assume Alice adds to the left (otherwise she worsens her position). By the time he completes the $2k-1$ split, the rightmost box will be empty.\n\nIf Bob cannot win, than for any positive integer $k < 60$ there are at least $60-2k+1$ boxes contain more than $k$ (and obviously each box has at least one pebble); so we need at least $60+59+57+ \\cdots + 1 = 960$ pebbles."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Aug 6, 2022, 4:15 PM",
+                "year": 2022,
+                "month": 8,
+                "day": 6,
+                "hour": 16,
+                "minute": 15,
+                "formatted": "06.08.2022 16:15"
+            },
+            "text": "The answer is $31+30+\\cdots+2+1+2+\\cdots+30=960$.\n\nAfter Bob moves \"on $k$\", Alice can either choose to \"add left/subtract right\" or \"add right/subtract left\". The meanings of these definitions should be obvious.\n\nFor a construction: let the boxes contain $(31,30,\\ldots,2,1,2,\\ldots,30)$ pebbles after distribution, so $B_{31}=1$. Alice will employ the following strategy: she keeps track of Bob's moves by writing them down. Initially, if Bob moves on $k \\leq 30$, Alice adds right, otherwise she adds left. However, if $k$ is (nonstrictly) less than some previous term $x\\geq 31$ that Bob has moved on (so Bob added left on $x$), then Alice adds right and erases both $k$ and $x$ from the list. This effectively cancels out the move on $x$ and then some: if these two moves had never occurred, then the pebble count would be nonstrictly lower everywhere. Similarly, if Bob moves on $k$ is (nonstrictly) greater than some previous term $x \\leq 30$ that Bob has moved on, Alice can cancel the two moves out. Thus, if Bob plays optimally, he should either start at $k \\leq 30$ and move (strictly) leftwards until he cannot, or start at $k \\geq 31$ and move (strictly) rightwards until he cannot. In both cases, it is clear that Bob cannot make a box zero by doing this, so we're done. $\\blacksquare$\n\nWe now prove that Alice cannot start with less than $960$ pebbles and win.\nI claim the following: we can start with at most $2n-1$ boxes with pebble count at most $n$. To prove this, ignore anything that starts with pebble count greater than $n$, and thus allow Bob to make a move either on the left of all of the remaining boxes or on the right. Suppose that Alice could win while having $2n$ boxes with pebble count exactly $n$, and renumber these boxes $1,\\ldots,2n$. Bob should start by moving on $n$ (so the two groups are $1,\\ldots,n$ and $n+1,\\ldots,2n$), and WLOG Alice adds left in response. Then Bob moves on $n+1$: if Alice adds right, then the number of pebbles in each box has nonstrictly decreased from our position two moves ago, and Bob moves on $n$ again. Otherwise, Alice adds left and Bob moves on $n+2$ and so on. Formally, if Alice has added left on $n,n+1,\\ldots,n+i$ already, Bob moves on $n+i+1$. If Alice also adds left, continue, else Bob goes back one step and moves on $n+i-1$. On one hand, if Alice never adds right, then she removes a pebble from box $2n$ at least $n$ times: once for every number in $\\{n,\\ldots,2n-1\\}$, and thus loses. On the other hand, if Alice at some point adds left, her state is strictly worse than it was two moves ago, since we've removed some (nonzero) number of pebbles. Since we have finitely many pebbles, she cannot stall like this forever without losing, so she must eventually remove $n$ pebbles from box $2n$, which also results in her losing (note that she could also lose by removing $n$ pebbles from box $1$, but these two cases are symmetrical and more or less independent, so we don't consider it separately).\nTo finish, from our claim it follows by induction on $n$ that the sum of the pebble counts among the boxes that start with at most $n$ pebbles (subject only to our claim, and not any other restriction) is $n+(n-1)+\\cdots+2+1+2+\\cdots+(n-1)+n$: this is clear for $n=1$, and if the claim holds true for some $n-1$, then:\n\nWe need at least two boxes with $n$ pebbles\nIf we have three (or more) boxes with $n$ pebbles, then we can remove a pebble from a box with $n$: the claim still holds, as we previously had at most $2(n-1)-2$ boxes with at most $n-1$ pebbles,\n\nso there are at least $2n+(n-1)+(n-2)+\\cdots+2+1+2+\\cdots+(n-2)+(n-1)$ pebbles among the boxes with at most $n$ pebbles, as desired. Thus, there are at most $59$ boxes with at most $30$ pebbles in them, which contain at least $30+\\cdots+2+1+2+\\cdots+30$ pebbles among them, so there are at least $31+30+\\cdots+2+1+2+\\cdots+30=960$ pebbles in total, as desired. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "JAnatolGT_00",
+                "id": 778875
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Oct 15, 2022, 5:54 PM",
+                "year": 2022,
+                "month": 10,
+                "day": 15,
+                "hour": 17,
+                "minute": 54,
+                "formatted": "15.10.2022 17:54"
+            },
+            "text": "We claim that the answer is $n=960=31+30+...+2+1+2+3+...+30$ $(\\diamondsuit)$. We say that Alice picks either left or right group.\n\nStrategy (Alice).\nLet Alice distributes all $n\\geq 960$ pebbles in a style of $(\\diamondsuit)$ (we use exactly $960$ pebbles, other can be ignored). On move when Bob chooses some $k$ for the first time, say that Alice picks right group if $k<31,$ and picks left otherwise. If Bob chooses $k$ for the second time, say that Alice pick group opposite to first time of choosing $k.$ Thus we may assume, that each $1\\leq k\\leq 59$ was choosed at most once, and this strategy clearly works $\\Box$\n\nStrategy (Bob).\nLemma. If there are at least $2k$ boxes containing at most $k$ pebbles for some $k\\in \\mathbb{Z}^+,$ then Bob can force a win.\nProof. Let Bob firstly chooses $k$ and WLOG Alice picks left group. Then Bob will consequently choose $k+1,k+2,...,2k-1.$ If on two consecutive moves of Bob Alice responded by picking left and right groups respectively, then as a result there will be the number of pebbles lessen by $2.$ But if Bob has winning strategy for $n=N,$ he also have it for every $n<N,$ so we may suppose that on each move Alice picked left group. Then the number of pebbles in most right box with at most $k$ pebbles was lessening on each move and thus we are done $\\Box$\n\nNow by lemma Bob has winning strategy for $n<1+2\\cdot 2+2\\cdot 3+...+2\\cdot 30+31=30+30\\cdot 31=960$ $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "anurag27826",
+                "id": 808514
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Feb 5, 2023, 5:08 PM",
+                "year": 2023,
+                "month": 2,
+                "day": 5,
+                "hour": 17,
+                "minute": 8,
+                "formatted": "05.02.2023 17:08"
+            },
+            "text": "The answer is $960$ which is achieved by the construction $31,30 \\dots 2, 1, 2 \\dots, 30$. We'll prove that this works, if Bob moves twice in some place, note that Alice can just reverse the order to negate the effect. Now if Bob fixes the partition at $k \\leq 30$, subtract from left and add to right, and if Bob fixes the partition at $k > 30$, do the opposite, in this way a box with $k$ coins will atmost lose $k-1$ coins.\n\nNow, other claim, consider the minimal possible arrangement of coins, if $m < 31$, we can atmost have 2 boxes with $m$ coins, it is easy to see this, note that if we have 3 or more boxes with $m$ coins, we can basically make one of them to be 0 easily (you can induct or whatever, its pretty easy to see this) and if one of them doesn't reaches 0, Bob can make Alice reduce the number of coins globally, which is just a contradiction, which just completes the proof for minimality. So, we're done."
+        },
+        {
+            "author": {
+                "name": "anurag27826",
+                "id": 808514
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Mar 11, 2023, 11:25 AM",
+                "year": 2023,
+                "month": 3,
+                "day": 11,
+                "hour": 11,
+                "minute": 25,
+                "formatted": "11.03.2023 11:25"
+            },
+            "text": "the latter part is a fakesolve, ignore"
+        },
+        {
+            "author": {
+                "name": "Rexaria112",
+                "id": 956627
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Apr 29, 2023, 6:30 PM",
+                "year": 2023,
+                "month": 4,
+                "day": 29,
+                "hour": 18,
+                "minute": 30,
+                "formatted": "29.04.2023 18:30"
+            },
+            "text": "The answer is $31+30+...+2+1+2+...+28+29+30=960$.\nfor two different \"distributions\" $A_1,A_2$, we say that $A_1$ is contained in $A_2$ iff for any box there is more pebbles in $A_2$ than those in $A_1$. Throughout the solution I'll work with general $2n$ case. Say that Bob \"cuts\" at k if he splits the boxes into $B_1,B_2,...,B_k$ and $B_{k+1},B_{k+2},...,B_{2n}$, and Alice \"adds/subtracts\" left or right as the obvious meaning.\n\nAlice Strategy:\nAlice starts with $n,n-1,...,2,1,2,...,n-1,n,n+1$. We say that a distribution is good if it contains a distribution of the form $k,k-1,...,2,1,2...,2n-k+1$. We claim the following:\nClaim: Starting with a good distribution, Alice can ensure staying in a good distribution.\nProof: we can assume WLOG that the initial distribution is $k,k-1,...,2,1,2...,2n-k+1$. Assume WLOG that Bob cuts at $l\\geq k$, of course Alice will add left, hence the following distribution is contained in $k+1,k,...,2,1,2,...,2n-k-1,2n-k$ and the claim is proved. (if the distribution was $2n,2n-1,...,1$ then assume WLOG it is $1,2,...,2n$ then continue as above) . $\\square$\n\nBob Strategy:\nClaim: If we start with a distribution contained in $n,n,...,n,n$ then Bob can win.\nProof: Indeed we can assume that Bob cuts at $n,n+1,...,2n-2,2n-1$ respectively and Alice always subtracts right hence Bob will win .[hide][/hide]. Why this? say that Alice keeps subtracting right until Bob cuts at $l>n$ (WLOG after the first cut Alice subtract right), where Alice subtract left, then notice that this distribution is strictly contained[hide]that is, not the same distribution[/hide] in a distribution before two steps. So Bob cuts at $l-1$ and completes cutting to the right as nothing happens. if Alice keeps adding to the right then Bob repeats that process until one box becomes empty (if $l=n+1$ then notice that Bob maybe will cut to the left instead of the right, which doesn't affect the process). $\\square$\nBack to our $2n$ boxes, we proved that Bob can win if the distribution is contained in $n,n,...,n$ distribution, hence to prevent Bob from winning one box should contain at least $n+1$ Now burn this box, from the remaining boxes one box should contain at least $n$, keep burning boxes until one box is left which contains at least $1$.\nHence we need at least $(n+1)+n+n+(n-1)+(n-1)+...+2+2+1=n(n+2)$. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "dkedu",
+                "id": 307285
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Jan 24, 2024, 6:25 AM",
+                "year": 2024,
+                "month": 1,
+                "day": 24,
+                "hour": 6,
+                "minute": 25,
+                "formatted": "24.01.2024 06:25"
+            },
+            "text": "I claim the answer is $960$ achievable with the construction $31, 30, \\dots, 2, 1, 2, \\dots, 30$.\n\nAlice: Notice that if Bob ever picks the same $k$ twice, then Alice will add to the opposite side she added the first time. So WLOG we can assume that every $k$ is picked at most once. Now, for any sequence of these $k$, Alice will add to the left if $k \\ge 31$ and add to the left if $k \\le 30$. Now, this wins since box $i$ will be operated at most $\\text{max}(31 - i, i - 31)$ times.\n\nBob: AFTSOC that the minimal configuration has $n < 960$ stones. Now notice that Alice must add stones to the left if $k \\le 29$ and add stones to the right if $k \\ge 31$. Otherwise, it would contradict the minimality of the configuration. WLOG that Alice adds stones to the left if $k = 30$. Now start with $k = 30$, and then pick $k = 29$. Now if she adds to the right for $k= 29$, then we have the original configuration but with two stones removed, contradiction. Now if for some $m < 30$, Alice adds to the right for $m$ but to the left for $m+1$, then taking the original configuration but with two stones removed from box $m$. This will contradict the minimality of $n$. This is because Bob can choose $m + 2, \\dots, 30$ and if Alice decides to add to the right for any of these moves this just deletes two stones and we just continue the process of \"undoing\" the moves until we reach box $30$. So we get that there must be $31 + 30 + \\dots + 2$ stones in the first $30$ boxes and by symmetry at least $2 + 3 + \\dots 30$ in the last $29$ boxes which gives the bound."
+        },
+        {
+            "author": {
+                "name": "thdnder",
+                "id": 1043711
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "May 3, 2024, 7:35 PM",
+                "year": 2024,
+                "month": 5,
+                "day": 3,
+                "hour": 19,
+                "minute": 35,
+                "formatted": "03.05.2024 19:35"
+            },
+            "text": "Answer: The minimum required $n$ is $31 + 30 + 29 + \\dots + 1 + 2 + \\dots + 30 = 960$.\n\nWe say that Bob makes a $k-$chop if he splits the boxes into $\\{B_1, B_2, \\dots, B_k\\}$, $\\{B_{k+1}, B_{k+2}, \\dots, B_{60}\\}$\n\nSufficiency: \n\nWe'll show that the configuration $(31, 30, 29, \\dots, 1, 2, \\dots, 30)$ works.\n\nIf Bob did $k$-chop twice, then Alice just need to do in the opposite way and the two chops cancel out. Thus, we may assume Bob will do $k$-chops at most $1$.\n\nAssume Bob did $k$-chop. If $k \\le 30$, Alice adds right and subtracts left, else Alice adds left and subtracts right.\n\nIt's clear that the above strategy works.\n\nNecessity: \n\nSay that one configuration is weaker than another if, for every box, that box contains less or equal number of pebbles than other one.\n\nAssume there is some minimal $n$. Since Alice can prevent from creating $0$, so there exists a positive integer $a$ such that, for every moment and for each box, the number of pebbles in that box is at least $a$. We may assume that at some point, there exists a box that contains exactly $a$ pebbles. Since we can't have $a-1$ pebbles in any box, the part that includes a box that has $a$ pebbles must be added and other part must be subtracted. This implies that $a$ has exactly same property as $1$, so we may assume $a = 1$.\n\nNow, assume at some point, we get a configuration $(b_{59-k}, b_{58-k}, \\dots, b_1, 1, a_1, a_2, \\dots, a_k)$. Then, we'll prove that $a_i, b_i \\ge i + 1$ for all $i$, which immediately implies the necessity part. We only have to prove $a_i \\ge i + 1$ as the other one is exactly same. Now Bob will do $60-k, 61-k, \\dots$ chops.\n\nConsider the consecutive rounds. Suppose that in the first round, Bod made a $k$-chop and Alice added the left group, and the second round, Bob makes $k+1$-chop. Then, we may assume Alice again adds the left group, otherwise we will obtain a weaker configuration than previous one.\n\nTherefore, in the $59-k+i$-chop, Alice adds left group, which means that after $59-k+i$-chop, $a_i$ becomes $a_i-i$. Since $a_i-i \\ge 1$, which implies  $a_i \\ge i+1$. Hence, the total number of pebbles must be at least $(60-k) + (59-k) + \\dots + 2 + 1 + 2 + \\dots + k+1 \\ge 31 + \\dots + 2 + 1 + 2 + \\dots + 30 = 960$, as needed. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "lnzhonglp",
+                "id": 555305
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Jun 6, 2024, 11:29 AM",
+                "year": 2024,
+                "month": 6,
+                "day": 6,
+                "hour": 11,
+                "minute": 29,
+                "formatted": "06.06.2024 11:29"
+            },
+            "text": "The answer is $960$.\n\nConstruction:\n\\[\n    31, 30, \\dots, 2, 1, 2, \\dots, 30\n\\]If Bob splits the boxes at the same place twice, then Alice can just do the reverse of what she did the first time and there is no change, so WLOG suppose Bob only divides the boxes at each place once. Alice's strategy is to add pebbles such that the box that starts with one pebble always increases. Then a box starting with $k$ pebbles will only decrease at most $k-1$ times, thus no box will be empty.\n\nProof that $n \\geq 960$:\n\nClaim: Any set of $2k$ boxes must contain a box with $\\geq 2k+1$ pebbles.\n\nProof. We ignore all other boxes. First, split the boxes after the $k$th box. WLOG, suppose Alice then adds to the boxes on the right. Next, split the boxes after the $k-1$th box, then the $k-2$th box, etc. If Alice ever adds pebbles to the left, then we are in the same position as two moves ago but two pebbles less. Then repeat the process starting at the $k$th box. Since the number of pebbles always decreases, we will eventually have an empty box. So assume Alice always adds pebbles to the right. Then the first box will be decreased by $k$ pebbles. Since it must be nonempty, it must have at least $2k+1$ pebbles.\n\nIn the $60$ boxes, one must have $31$ pebbles. Then out of the other boxes two must have $30$ pebbles, etc.\nTherefore, there must be at least\n\\[\n    31 + 2\\cdot 30 + 2 \\cdot 29 + \\dots + 2 \\cdot 2 + 1 = 960\n\\]pebbles."
+        }
+    ]
+}

@@ -1,0 +1,101 @@
+{
+    "source": " Russian TST 2020, Day 6 P2",
+    "tags": [
+        "number theory",
+        "inequalities",
+        "greatest common divisor"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "oVlad",
+                "id": 738252
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 21, 2023, 11:38 PM",
+                "year": 2023,
+                "month": 3,
+                "day": 21,
+                "hour": 23,
+                "minute": 38,
+                "formatted": "21.03.2023 23:38"
+            },
+            "text": "Given a natural number $n{}$ find the smallest $\\lambda$ such that\\[\\gcd(x(x + 1)\\cdots(x + n - 1), y(y + 1)\\cdots(y + n - 1)) \\leqslant (x-y)^\\lambda,\\]for any positive integers $y{}$ and $x \\geqslant y + n$."
+        },
+        {
+            "author": {
+                "name": "starchan",
+                "id": 454455
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Mar 31, 2023, 1:04 PM",
+                "year": 2023,
+                "month": 3,
+                "day": 31,
+                "hour": 13,
+                "minute": 4,
+                "formatted": "31.03.2023 13:04"
+            },
+            "text": "what a problem!\nprogress[hide]This \"progress\" proves that the $\\gcd$ above divides $(n-1)! \\cdot \\text{lcm}(x-y-(n-1), \\dots, x-y, \\dots, x-y+(n-1))$. In particular, this shows that the optimal $\\lambda \\leqslant 2n-2+\\log_n n!$ for all positive integer. This bound, for large $n$ may be approximated to roughly $\\sim (2+1/e)n = 2.37n$. For large $x-y$ with fixed $n$, this bound shows that $\\lambda = 2n$ suffices. Suppose that $K = \\gcd(x(x+1)\\dots(x+n-1), y(y+1)\\dots (y+n-1))$. The main claim is\n\nClaim: For any prime $p$, we have $g_p \\overset{\\text{def}}{=} \\nu_p(K)-\\nu_p((n-1)!)$ such that $p^{g_p}$ divides some $(x-y)+m$, where $m$ is an integer with $|m| < n$.\n\nFirst, observe that the claim clearly implies the bound. Now let us prove the claim. Fix any prime $p$ and let $\\ell_1$ be maximal such that $p^{\\ell_1} \\mid x+u$ for some $u \\in \\{1, 2, \\dots, n\\}$. Define $\\ell_2$ for $y$ similarily.  Using a similar idea to the proof of Legendre's, we observe that \\[\\nu_p(x(x+1)\\dots (x+n-1)) = \\sum_{k \\geqslant 1} \\left\\lfloor \\frac{x+n-1}{p^k} \\right\\rfloor - \\left\\lfloor \\frac{x-1}{p^k} \\right\\rfloor\\]Observe that the summands in the above sum vanish when $k > \\ell_1$, so we may restrict ourselves to $1 \\leq k \\leq \\ell_1$. We have \\[\\sum_{k \\geqslant 1}\\left \\lfloor \\frac{x+n-1}{p^k} \\right\\rfloor - \\left\\lfloor \\frac{x-1}{p^k}\\right \\rfloor = \\nu_p(n!) + \\sum_{1 \\leqslant k \\leqslant \\ell_1} \\left( \\left\\lfloor \\frac{x+n-1}{p^k} \\right\\rfloor - \\left\\lfloor \\frac{x-1}{p^k} \\right\\rfloor - \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor \\right)\\]Now, each summand in the above sum is either $0$ or $1$. Further, for $k \\leq \\nu_p(n)$ each summand is zero (as can be easily checked). It follows that $\\sum_{k \\geqslant 1} \\left \\lfloor \\frac{x+n-1}{p^k} \\right\\rfloor - \\left\\lfloor \\frac{x-1}{p^k}\\right \\rfloor \\leqslant \\nu_p(n!) + \\ell_1 - \\nu_p(n) = \\nu_p((n-1)!) + \\ell_1$. Using a similar bounding on $y(y+1)\\dots (y+n-1)$ we obtain that $g_p  = \\nu_p(K)-\\nu_p((n-1)!) \\leqslant \\min(\\ell_1, \\ell_2)$. Now, $p^{\\min(\\ell_1, \\ell_2)}$ divides some $x+i$ and $y+j$ for $1 \\leq i, j < n$. Therefore, $p^{g_p} \\mid p^{\\min(\\ell_1, \\ell_2)} \\mid (x-y)+(i-j)$ and $i-j \\in \\mathbb{Z}$ with $|i-j| < n$. Hence, the claim is proven and the bound is true.[/hide]\nremarks[hide]The above bounding approach seems rather weak as I believe the correct asymptotics of $\\lambda$ should be roughly $(1+1/e)n$, or maybe even less. Another difficulty of the problem is in obtaining a lower bound on $\\lambda$. While it is obviously true that $n!$ divides the $\\gcd$ and so $\\lambda \\geqslant \\sim n/e$, this is too weak to be practical here. Another idea could be to fix $x-y = D$ and observe both $x(x+1)\\dots (x+n-1)$ and $(x+D)(x+D+1)\\dots (x+D+n-1)$ as polynomials over $\\mathbb{Z}[x]$ and try to carefully bound $\\gcd(f(n), g(n))$ for integer inputs (in particular, observe that since $\\gcd(f, g) = 1$, this sequence is eventually periodic). We require $\\gcd$ of the two quantities to be large in terms of $x-y$, but this seems hard.\n\nAnother note: the above bounding can probably be slightly improved by estimating $\\text{lcm}$ of consecutive positive integers more carefully. While even after some research I could not find strong bounds on such an $\\text{lcm}$ I do believe some easy optimisations with small primes, say $p < 10$ can easily be made for large $n$. All in all, what a beautiful problem. Knowing this problem is Russian, the intended solution is probably some clever ingenious trick, yet very difficult to find...[/hide]"
+        },
+        {
+            "author": {
+                "name": "hyay",
+                "id": 581421
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2023, 11:48 AM",
+                "year": 2023,
+                "month": 4,
+                "day": 18,
+                "hour": 11,
+                "minute": 48,
+                "formatted": "18.04.2023 11:48"
+            },
+            "text": "The answer is $\\lambda = 2n - 1$. We start with the following lemma.\n\nLemma. Let\n\\[ A = \\prod_{i=0}^k \\gcd(x+i, y), \\quad B = \\gcd(x(x+1)...(x+k), y) \\]for any positive integers $x, y, k$, then we have\n\\[ A \\geq B \\geq \\frac{A}{k!}. \\]For the first part, we have for each prime $p$,\n\\[ v_p(A) = \\sum_{i=0}^k \\min\\{v_p(x+i), v_p(y)\\} \\geq \\min\\left\\{ \\sum_{i=0}^k v_p(x+i), v_p(y) \\right\\} = v_p(B) \\]and so $B \\mid A \\implies A \\geq B$. For the second part, consider $0 \\leq j \\leq k$ for which the value of $v_p(x+j)$ is the largest (remember this idea as it will be used again). For each $i \\neq j$, we have $v_p(x+i) = v_p((x+i) - (x+j)) = v_p(i-j)$ if $v_p(x+i) < v_p(x+j)$, but if $v_p(x+i) = v_p(x+j)$ then we still have $v_p(x+i) = v_p(i-j)$ since $|i-j| < p^{v_p(x+i) + 1}$ (because otherwise, between $x+i$ and $x+j$ there is a multiple of $p^{v_p(x+j) + 1}$, which is absurd). This means\n\\begin{align*}\nv_p(A) &= \\min\\{v_p(x+j), v_p(y)\\} + \\sum_{i=1}^{k-j} \\min\\{v_p(i), v_p(y)\\} + \\sum_{i=1}^{j} \\min\\{v_p(i), v_p(y)\\} \\\\\n&\\leq v_p(B) + v_p((k-j)!) + v_p((j)!) = v_p(B) + \\sum_{i=1}^{\\infty} \\left\\lfloor \\frac{k-j}{p^i} \\right\\rfloor + \\sum_{i=1}^{\\infty} \\left\\lfloor \\frac{j}{p^i} \\right\\rfloor \\\\\n&\\leq v_p(B) + \\sum_{i=1}^{\\infty} \\left\\lfloor \\frac{(k-j) + j}{p^i} \\right\\rfloor = v_p(B) + v_p(k!)\n\\end{align*}Hence, we get $A \\mid k! B \\implies B \\geq \\frac{A}{k!}$. $\\square$\n\nNow let $x - y = d$. We use this lemma to show that\n\\begin{align*}\n\\gcd\\left( \\prod_{i=0}^{n-1} x+i, \\prod_{i=0}^{n-1} y+i \\right) &\\geq c_1 \\prod_{i=0}^{n-1} \\gcd(x(x+1)...(x+n-1), y+i) \\\\\n&= c_1 \\prod_{i=0}^{n-1} \\gcd((d-i)(d-i+1)...(d+n-i-1), y+i) \\\\\n&\\geq c_2 \\prod_{i=0}^{n-1} \\gcd(d-i, y+i) \\cdot \\gcd(d-i+1, y+i) \\cdot ... \\cdot \\gcd(d+n-i-1, y+i) \\\\\n&\\geq c_2 \\gcd\\left( d, \\prod_{j=0}^{n-1} y+j \\right) \\cdot \\prod_{i=1}^{n-1} \\gcd\\left( d+i, \\prod_{j=0}^{n-j-1} y+j \\right) \\cdot \\prod_{i=1}^{n-1} \\gcd\\left( d-i, \\prod_{j=i}^{n-1} y+j \\right)\n\\end{align*}for some constants $c_1, c_2$. Let the final expression above be $c_2 S$. We will show that $\\gcd\\left( \\prod_{i=0}^{n-1} x+i, \\prod_{i=0}^{n-1} y+i \\right) \\leq S$. First note that\n\\[ \\gcd\\left( \\prod_{i=0}^{n-1} x+i, \\prod_{i=0}^{n-1} y+i \\right) \\leq \\prod_{i=0}^{n-1} \\gcd(x(x+1)...(x+n-1), y+i) = \\prod_{i=0}^{n-1} \\gcd((d-i)(d-i+1)...(d+n-i-1), y+i) \\]so it suffices to show for all primes $p$ that\n\\[ \\sum_{j=0}^{n-1} \\min\\left\\{ \\sum_{i=-j}^{n-i-1} v_p(d+i), v_p(y+j) \\right\\} \\leq \\min\\left\\{ v_p(d), \\sum_{j=0}^{n-1} v_p(y+j) \\right\\} + \\sum_{i=1}^{n-1} \\min\\left\\{ v_p(d+i), \\sum_{j=0}^{n-j-1} v_p(y+j) \\right\\} + \\sum_{i=1}^{n-1} \\min\\left\\{ v_p(d-i), \\sum_{j=i}^{n-1} v_p(y+j) \\right\\} \\]Take $j'$ such that $v_p(y+j')$ is largest. Note that $n! \\mid (d-j)(d-j+1)...(d+n-j-1)$ (since $\\binom{d-j}{n} \\in \\mathbb{Z}$), so for each $j \\neq j'$ we have $v_p(y+j) = v_p(j-j') \\leq v_p(n!) \\leq \\sum_{i=-j}^{n-j-1} v_p(d+i)$.\n\nIf $v_p(y+j') \\leq \\sum_{i=-j'}^{n-j'-1} v_p(d+i)$, then $LHS = \\sum_{j=0}^{n-1} v_p(y+j)$. Consider the smallest values of $k, l \\geq 0$ such that $v_p(d+k) \\geq \\sum_{j=0}^{n-k-1} v_p(y+j)$ and $v_p(d-l) \\geq \\sum_{j=l}^{n-1} v_p(y+j)$. Then,\n\\[ RHS \\geq \\sum_{0 \\leq j \\leq n-k-1 \\vee l \\leq j \\leq n-1}^{n-k-1} v_p(y+j) + \\sum_{i=-l+1}^{k-1} v_p(d+i). \\]It suffices to show that\n\\[ \\sum_{i=-l+1}^{k-1} v_p(d+i) \\geq \\sum_{j=n-k}^{l-1} v_p(y+j). \\]If $k+l \\leq n$ then the summation on the right is nonexistent and we are done, so assume $k+l > n$. Take $j''$ such that $v_p(y+j'')$ is largest for $n-k\\leq j'' \\leq l-1$. Then,\n\\[ \\sum_{j=n-k}^{l-1} v_p(y+j) = v_p(y+j'') + v_p((l-1-j'')!) + v_p((j''-n+k)!) \\leq \\sum_{i=-j''}^{n-j''-1} v_p(d+i) + v_p((l-1-j'')!) + v_p((j''-n+k)!)) \\]Notice that $-j'' \\geq -l+1$ and $n-j''-1 \\leq k-1$, so it remains to show\n\\[ \\sum_{i=-l+1}^{-j''-1} v_p(d+i) + \\sum_{i=n-j''}^{k-1} v_p(d+i) \\geq v_p((l-1-j'')!) + v_p((j''-n+k)!)) \\]which is true since $(l-1-j'')! \\mid \\prod_{i=-l+1}^{-j''-1} d+i$ and $(j''-n+k)! \\mid \\prod_{i=n-j''}^{k-1} d+i$.\nIf $v_p(y+j') > \\sum_{i=-j'}^{n-j'-1} v_p(d+i)$, we consider two cases: if $j' \\neq j''$ then $LHS \\leq \\sum_{j=0}^{n-1} v_p(y+j)$ and we proceed exactly the same way as we did. If $j' = j''$ then $LHS = \\sum_{j=0}^{n-1} v_p(y+j) + \\sum_{i=-j'}^{n-j'-1} v_p(d+i) - v_p(y+j')$ and we instead want to prove\n\\[ \\sum_{i=-l+1}^{k-1} v_p(d+i) \\geq \\sum_{j=n-k}^{j'-1} v_p(y+j) + \\sum_{j=j'+1}^{l-1} v_p(y+j) + \\sum_{i=-j'}^{n-j'-1} v_p(d+i) \\]which is still equivalent to what we did before.\n\nFinally, we have shown that $c_2 S \\leq GCD \\leq S$, therefore\n\\[ GCD \\leq S \\leq (d-n+1)(d-n+2)...(d)(d+1)...(d+n-1) \\leq d^{2n-1} \\]which proves that $\\lambda = 2n-1$ works. It remains to prove that, for infinitely many positive integers $d$, there is $y$ so that $S \\geq cd^{2n-1}$ for some constant $c \\geq 0$ (this proves $\\lambda \\geq 2n-1$).\n\nWe can take $d = (2n)!k$ where $k \\in \\mathbb{N}$ is not divisible by any prime $p \\leq 2n$, which asserts that $v_p(d+i)$ is largest for $i = 0$ and $v_p(d) = v_p((2n)!)$ (for each $p \\leq 2n$). Reusing our main idea, we have\n\\[ v_p((d-n+1)(d-n+2)...(d+n-1)) = v_p((2n)!) + 2v_p((n-1)!) = \\text{const} \\]for primes $p \\leq 2n$. Meanwhile, for $p > 2n$, notice that at most one of $d+i$ is divisible by $p$ ($-n+1 \\leq i \\leq n-1$): if $i \\geq 0$ then take $y$ so that $v_p(d+i) = v_p(y)$, otherwise take $y$ so that $v_p(d+i) = v_p(y+n-1)$. This guarantees for each summand $v_p(\\gcd(d+i, ...)) = v_p(d+i)$. Construct $y$ with CRT, and we get\n\\[ v_p(S) = v_p((d-n+1)(d-n+2)...(d+n-1)) \\text{ for } p > 2n \\implies S \\geq c(d-n+1)(d-n+2)...(d+n-1) \\]for some constant $c$. Hence, we are done.\n\nRemarks[hide]Incredible problem, as expected from a Russian TST  \n\nObserving the $n=2$ case is very helpful. One can show that the GCD is exactly $(d-1, y+1) \\cdot (d, y(y+1)) \\cdot (d+1, y)$, and that the maximum possible value is $d(d-1)(d+1)$. This is the main motivation behind the lemma and the steps for obtaining the lower bound $c_2 S$.\n\nThe lemma basically shows our desired GCD is $O(d^{2n-1})$, but this is not enough, as we are demanded to prove it is strictly $\\leq d^{2n-1}$, which I think is the hardest part. I wished it were a bit shorter and easier to write, but I couldn't find a better way to do it.[/hide]"
+        },
+        {
+            "author": {
+                "name": "math90",
+                "id": 209049
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2023, 9:47 PM",
+                "year": 2023,
+                "month": 4,
+                "day": 19,
+                "hour": 21,
+                "minute": 47,
+                "formatted": "19.04.2023 21:47"
+            },
+            "text": "We can simplify the proof for the upper bound. The main lemma below can be also used for proving the lower bound.\n\nLet us prove that $\\lambda\\le 2n-1$. The main lemma is as follows.\n\nLemma 1. Let $x,n$ be positive integers. Let $p$ is a prime. Let $a\\in\\{0,\\ldots,n-1\\}$ such that $v_p(x+a)=\\max_{0\\le i\\le n-1}v_p(x+i)$. Then\n$$v_p\\left(\\prod_{i=0}^{n-1}(x+i)\\right)=v_p(x+a)+v_p(a!)+v_p((n-1-a)!).$$\nProof. First pick an integer $i\\in\\{0,\\ldots,n-1\\}\\setminus\\{a\\}$. We will prove that $v_p(x+i)=v_p(a-i)$. First, observe that\n$$v_p(a-i)=v_p((x+a)-(x+i))\\ge\\min(v_p(x+a),v_p(x+i))=v_p(x+i).$$Hence, it remains to prove that $v_p(a-i)\\le v_p(x+i)$. Assume not; that is, $v_p(a-i)>v_p(x+i)$. Therefore\n$$v_p(x+a)=v_p((a-i)+(x+i))=v_p(x+i).$$It follows that $v_p(a-i)>v_p(x+i)=v_p(x+a)$. But then there exists a multiple of $p^{v_p(x+a)+1}$ between $x+a$ and $x+i$, contradiction. As a result,\n\\begin{align*}\nv_p\\left(\\prod_{i=0}^{n-1}(x+i)\\right)&=\\sum_{i=0}^{n-1}v_p(x+i)\\\\\n&=v_p(x+a)+\\sum_{i=0}^{a-1}v_p(a-i)+\\sum_{j=a+1}^{n-1}v_p(j-a)\\\\\n&=v_p(x+a)+v_p(a!)+v_p((n-1-a)!)\n\\end{align*}as desired. $\\square$\n\nCorollary 2. Let $x,n$ be positive integers. Let $p$ is a prime. Then\n$$v_p\\left(\\prod_{i=0}^{n-1}(x+i)\\right)\\le\\max_{0\\le i\\le n-1}v_p(x+i)+v_p((n-1)!).$$Proof. Let $a\\in\\{0,\\ldots,n-1\\}$ such that $v_p(x+a)=\\max_{0\\le i\\le n-1}v_p(x+i)$. From lemma 1, it suffices to prove that $v_p(a!)+v_p((n-1-a)!)\\le v_p((n-1)!)$. This follows from the fact that $\\frac{(n-1)!}{a!(n-1-a)!}=\\binom{n-1}{a}$ is an integer. $\\square$\n\nRemark[hide]It follows that\n$$\\prod_{i=0}^{n-1}\\left(x+i\\right)\\le (n-1)!\\cdot\\text{lcm}(x,x+1,\\ldots,x+n-1)$$though we won't use this fact.[/hide]\n\nBack to the main problem. Let $d=x-y$. Let $p$ be an arbitrary prime. Let $a,b\\in\\{0,\\ldots,n-1\\}$ such that $v_p(x+a)=\\max_{0\\le i\\le n-1}v_p(x+i)$ and $v_p(y+b)=\\max_{0\\le j\\le n-1}v_p(y+j)$. Let $t=a-b\\le |n-1|$. Then by corollary 2 we have\n\\begin{align*}\n\\min\\left(v_p\\left(\\prod_{i=0}^{n-1}(x+i)\\right),v_p\\left(\\prod_{j=0}^{n-1}(y+j)\\right)\\right)&\\le\\min(v_p(x+a),v_p(y+b))+v_p((n-1)!)\\\\\n&\\le v_p(d+t)+v_p((n-1)!).\n\\end{align*}Since the segments $[d-n+1,d-1]$ and $[d+1,d+n-1]$ are disjoint, at least one of them does not contain $d+t$. Hence, the set $\\{d-n+1,\\ldots,d+n-1\\}\\setminus\\{d+t\\}$ contains a block of $n-1$ consecutive integers, so $(n-1)!(d+t)\\mid\\prod_{k=1-n}^{n-1}(d+k)$. It follows that\n\\begin{align*}\n\\min\\left(v_p\\left(\\prod_{i=0}^{n-1}(x+i)\\right),v_p\\left(\\prod_{j=0}^{n-1}(y+j)\\right)\\right)&\\le v_p((n-1)!(d+t))\\\\\n&\\le v_p\\left(\\prod_{k=1-n}^{n-1}(d+k)\\right).\n\\end{align*}\nSince $p$ was arbitrary, we conclude that\n$$\\left.\\gcd\\left( \\prod_{i=0}^{n-1} (x+i), \\prod_{i=0}^{n-1} (y+i) \\right)\\right |\\prod_{k=1-n}^{n-1}(d+k).$$\nSince $d\\ge n$, we obtain that\n$$\\gcd\\left( \\prod_{i=0}^{n-1} (x+i), \\prod_{i=0}^{n-1} (y+i) \\right)\\le\\prod_{k=1-n}^{n-1}(d+k).$$Moreover,\n$$\\prod_{k=1-n}^{n-1}(d+k)=d\\prod_{i=1}^{n-1}(d^2-i^2)\\le d^{2n-1}.$$\nTherefore\n$$\\gcd\\left( \\prod_{i=0}^{n-1} (x+i), \\prod_{i=0}^{n-1} (y+i) \\right)\\le d^{2n-1}$$as desired."
+        },
+        {
+            "author": {
+                "name": "Ru83n05",
+                "id": 787419
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jun 7, 2023, 4:18 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 7,
+                "hour": 16,
+                "minute": 18,
+                "formatted": "07.06.2023 16:18"
+            },
+            "text": "The answer is $\\boxed{\\lambda=2n-1}$. We will first prove the upper bound, and then the lower bound by looking for equality in the already used ideas.\n\nLet $f(x, y)$ denote the gcd, and let $d=x-y$. The key is to consider the quantity $$0<P=P(d):=\\prod_{i=1-n}^{n-1} (d+i)\\leq d^{2n-1}.$$\nProof that $\\lambda=2n-1$ works: The relevance of $P$ is justified in the following lemma.\n\nLemma:It holds that $f(x, y)\\mid P(d)$.\n\nNote that, if we have proven this, then it is clear that $\\lambda=2n-1$ is valid.\n\nProof of the lemma:\nFor each prime $p$, let\n$$a_p:= \\min \\left(\\max_{0\\leq i \\leq n-1}(\\nu_p(x+i)), \\max_{0\\leq j\\leq n-1}(\\nu_p(y+j))\\right).$$\nBy definition it is true that $x-y\\in \\pm \\{0, 1, \\cdots, n-1\\} \\pmod {p^{a_p}}$, and hence $p^{a_p}\\mid P$.\n\nFor primes $p>n$ it holds that $a_p=\\nu_p(d)$, so the conclusion follows.\n\nThe case $p<n$ remains. If $a_p\\leq \\log_{p}(2n-1)$, then it is not hard to see that $\\nu_p(2n-1)!\\geq \\nu_p(f(x, y))$, and since $(2n-1)!\\mid P$, the conclusion again follows. Else $p^{a_p}>2n-1$, so there is exactly one index $1-n\\leq i \\leq n-1$ such that $p^{a_p} \\mid d+i$.\nWithout loss of generality, let $a_p=\\nu_p(x+k)$ for some index $k$. Then the conclusion follows by taking everything modulo $p^{a_p}$ to note that, in fact\n$$\\nu_p(x(x+1)\\cdots (x+n-1))\\leq \\nu_p(P).$$$\\square$\n\nThus, this direction of the proof is concluded. $\\blacksquare$\n\nProof that $\\lambda=2n-1$ is minimal: The key is that the \"converse\" of the above lemma also holds.\n\nLemma: Let $d=x-y$ be fixed, and consider a prime $p>2n-1$ such that $p^t\\mid P(d)$. Then, we can choose $x, y \\pmod{p^t}$ such that $p^t\\mid f(x, y)$.\n\nProof: This is quite clear. Since $p>2n-1$, there is exactly one index $i$ such that $p\\mid d+i$, so we will in fact have $p^t\\mid d+i$. If $i\\geq 0$ we may choose $x\\equiv -i \\pmod{p^t}$, $y\\equiv 0\\pmod{p^t}$. If $i< 0$ we may choose $x\\equiv 0 \\pmod{p^t}$, $y\\equiv i\\pmod{p^t}$. $\\square$\n\nHence, with a fixed $d$, by solving the CRT system for $x, y$ we can find $x, y$ such that\n$$f(x, y)\\geq \\prod_{p\\mid P(d), \\quad p>2n-1} p^{\\max_{1-n\\leq i \\leq n-1}(\\nu_p(d+i))}$$so it suffices to find values of $d$ such that the above product is of the order $O(d^{2n-1})$.\n\nWe can do this by bounding the $\\nu_p$ of primes $p<2n-1$: for every prime $p<2n-1$, we choose $d$ such that\n$$d-n+1\\equiv 1 \\pmod {p^{\\lceil\\log_p(2n-1)\\rceil+100}}$$and solve for $x-y$ using CRT. Like so, we achieve that all $2n-1$ factors of $P$ have their $\\nu_p$ bounded by $\\lceil\\log_p(2n-1)\\rceil+100>\\log_p(2n-1)$, so it holds that\n$$\\prod_{p\\mid P, \\quad p>2n-1} p^{\\max_{1-n\\leq i \\leq n-1}(\\nu_p(d+i))}\\geq \\frac{\\prod_{i=1-n}^{n-1} (d+i)}{\\left(\\prod_{p<n} p^{\\log_p(2n-1)}\\right)^{2n-1}} = O(d^{2n-1}),$$which is the desired conclusion. $\\blacksquare$"
+        }
+    ]
+}

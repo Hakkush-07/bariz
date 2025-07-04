@@ -1,0 +1,657 @@
+{
+    "source": "USA TSTST 2017, Problem 5, proposed by Ray Li",
+    "tags": [
+        "geometry",
+        "TSTST 2017",
+        "Tstst",
+        "Monge d Alembert"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "62861",
+                "id": 62861
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jun 29, 2017, 6:01 AM",
+                "year": 2017,
+                "month": 6,
+                "day": 29,
+                "hour": 6,
+                "minute": 1,
+                "formatted": "29.06.2017 06:01"
+            },
+            "text": "Let $ABC$ be a triangle with incenter $I$. Let $D$ be a point on side $BC$ and let $\\omega_B$ and $\\omega_C$ be the incircles of $\\triangle ABD$ and $\\triangle ACD$, respectively. Suppose that $\\omega_B$ and $\\omega_C$ are tangent to segment $BC$ at points $E$ and $F$, respectively. Let $P$ be the intersection of segment $AD$ with the line joining the centers of $\\omega_B$ and $\\omega_C$. Let $X$ be the intersection point of lines $BI$ and $CP$ and let $Y$ be the intersection point of lines $CI$ and $BP$. Prove that lines $EX$ and $FY$ meet on the incircle of $\\triangle ABC$.\n\nProposed by Ray Li"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jun 29, 2017, 6:02 AM",
+                "year": 2017,
+                "month": 6,
+                "day": 29,
+                "hour": 6,
+                "minute": 2,
+                "formatted": "29.06.2017 06:02"
+            },
+            "text": "First Solution (homothety): Let $Z$ be the diametrically opposite point on the incircle. We claim this is the desired intersection.\n\n[asy][asy]size(8cm); pair A = dir(110); pair B = dir(210); pair C = dir(330);\n\ndraw(A--B--C--cycle,red); draw(incircle(A, B, C),  lightblue);\n\npair D = 0.35*B+0.65*C; draw(A--D, red);\n\npair I_B = incenter(A, B, D); pair I_C = incenter(A, C, D); pair E = foot(I_B, B, C); pair F = foot(I_C, B, C);\n\ndraw(incircle(A, B, D), heavygreen); draw(incircle(A, C, D), heavygreen); pair I = incenter(A, B, C);\n\npair P = extension(I_B, I_C, A, D); draw(I_B--I_C, heavygreen);\n\npair X = extension(B, I, C, P); pair Y = extension(C, I, B, P); pair Z = extension(E, X, F, Y); draw(B--I--C, red); draw(X--C, dotted+heavygreen); draw(Y--B, dotted+heavygreen); draw(E--Z--F, dashed+heavygreen);\n\npair T = extension(B, C, I_B, I_C); draw(I_C--T, dotted+heavygreen); draw(C--T, dotted+red); pair W = foot(I, B, C);\n\ndot(\"$A$\", A, dir(A)); dot(\"$B$\", B, dir(270)); dot(\"$C$\", C, dir(270)); dot(\"$D$\", D, dir(D)); dot(\"$I_B$\", I_B, dir(170)); dot(\"$I_C$\", I_C, dir(30)); dot(\"$E$\", E, dir(E)); dot(\"$F$\", F, dir(F)); dot(\"$I$\", I, dir(90)); dot(\"$P$\", P, dir(250)); dot(\"$X$\", X, dir(160)); dot(\"$Y$\", Y, dir(20)); dot(\"$Z$\", Z, dir(140)); dot(\"$T$\", T, dir(T)); dot(\"$W$\", W, dir(W));\n [/asy][/asy]\n\nNote that:\n\n$P$ is the insimilicenter of $\\omega_B$ and $\\omega_C$\n$C$ is the exsimilicenter of $\\omega$ and $\\omega_C$.\n\nThus by Monge theorem, the insimilicenter of $\\omega_B$ and $\\omega$ lies on line $CP$.\n\nThis insimilicenter should also lie on the line joining the centers of $\\omega$ and $\\omega_B$, which is $\\overline{BI}$, hence it coincides with the point $X$. So $X \\in \\overline{EZ}$ as desired.\n\nSecond Solution (harmonic): Let $T = \\overline{I_B I_C} \\cap \\overline{BC}$, and $W$ the foot from $I$ to $\\overline{BC}$. Define $Z = \\overline{FY} \\cap \\overline{IW}$. Because $\\angle I_B D I_C = 90^{\\circ}$, we have \\[ -1 = (I_B I_C; PT) \\overset{B}{=} (I I_C; YC) \t\\overset{F}{=} (I\\infty; ZW) \\]So $I$ is the midpoint of $\\overline{ZW}$ as desired.\n\nThird Solution (outline, barycentric, Andrew Gu): Let $AD = t$, $BD = x$, $CD = y$ (so with Stewart). We then have $D = (0:y:x)$ and so \\[ \\overline{AI_B} \\cap \\overline{BC} = \\left( 0 : y + \\frac{tx}{c+t} : \\frac{cx}{c+t} \\right) \\]hence intersection with $BI$ gives $I_B = (ax : cy+at : cx)$. Similarly, $I_C = (ay : by : bx+at)$.\n\nThen, we can compute \\[ P = \\left( 2axy : y(at+bx+cy) : x(at+bx+cy) \\right) \\]since $P \\in \\overline{I_B I_C}$, and clearly $P \\in \\overline{AD}$. Intersection now gives \\begin{align*} \tX &= \\left( 2ax : at+bx+cy : 2cx \\right) \\\\ \tY &= \\left( 2ay : 2by : at+bx+cy \\right). \\end{align*}From here one can check that the antipode \\[ Q = \\left( 4a^2 : -a^2+2ab-b^2+c^2 : -a^2+2ac-c^2+b^2 \\right) \\]lies on each of lines $EX$ and $FY$ (using Stewart's Theorem)."
+        },
+        {
+            "author": {
+                "name": "WizardMath",
+                "id": 277552
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jun 29, 2017, 3:48 PM",
+                "year": 2017,
+                "month": 6,
+                "day": 29,
+                "hour": 15,
+                "minute": 48,
+                "formatted": "29.06.2017 15:48"
+            },
+            "text": "My solution ( Basically the same as v_Enhance's solution ) :\n\nObserve that $P$ is the insimilicenter of $\\omega_B$ and $\\omega_C$, and $C$ is the exsimilicenter of $\\omega_C$ and $\\omega$. So the line joining them contains the insimilicenter of $\\omega$ and $\\omega_B$, which must be on $BI$. So $X$ is the insimilicenter of the mentioned circles. By the negative homothety at $X$, tangents to the circles at sent to parallel tangents to the other circle, so noticing that $BC$ is sent to the tangent to the incircle parallel to it, $E$ is sent to the antipode of the incircle touchpoint with $BC$ with respect to $\\omega$."
+        },
+        {
+            "author": {
+                "name": "FabrizioFelen",
+                "id": 247583
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jun 30, 2017, 8:09 PM",
+                "year": 2017,
+                "month": 6,
+                "day": 30,
+                "hour": 20,
+                "minute": 9,
+                "formatted": "30.06.2017 20:09"
+            },
+            "text": "Let $I_B$ and $I_C$ the centers of $\\omega_B$ and $\\omega_C$, let $r_b$ and $r_c$ the radius of $\\omega_B$ and $\\omega_C$, let $r$ the inradius of $\\triangle ABC$ and $G$ the foot of the perpendicular of $I$ in $BC$ and $H$ is the reflection of $G$ in $I$. By the Menalaus' theorem in $\\triangle II_BI_C$ wrt $\\overline {XPC}$ we get: $$1=\\frac{IX}{XI_B}\\cdot \\frac{I_BP}{PI_C}\\cdot \\frac{CI_C}{CI}=\\frac{IX}{XI_B}\\cdot\\frac{r_b}{r_c}\\cdot \\frac{r_c}{r} \\Longrightarrow \\frac{IX}{XI_B}=\\frac{r}{r_b}$$$\\Longrightarrow$ $\\frac{IH}{I_BE}=\\frac{r}{r_b}=\\frac{IX}{XI_B}$, so from $IH\\parallel I_BE$ we get $E$, $X$ and $H$ are collinear, similarly $F$, $Y$ and $H$ are collinear, hence  $EX$ and $FY$ meet on the incircle of $\\triangle ABC$."
+        },
+        {
+            "author": {
+                "name": "Aiscrim",
+                "id": 145173
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jul 6, 2017, 2:16 PM",
+                "year": 2017,
+                "month": 7,
+                "day": 6,
+                "hour": 14,
+                "minute": 16,
+                "formatted": "06.07.2017 14:16"
+            },
+            "text": "Let $O_B,O_C$ be the centers of $\\omega_B$ and $\\omega_C$, $\\{T\\}=EX\\cap FY,\\ \\{Q\\}=O_B O_C\\cap BC,\\ \\{R\\}=IP\\cap BC$ and $J$ the tangency point of $(I)$ with $BC$. $P,Q$ are the centers of similitude between $\\omega_B$ and $\\omega_C$ so $\\dfrac{PO_B}{PO_C}=\\dfrac{O_B E}{O_C F}=\\dfrac{QO_B}{QO_C}$ or equivalently $(Q,P,O_B,O_C)=-1$.\n\nWe have that $I(Q,P,O_B,O_C)=-1 \\Leftrightarrow (Q,R,B,C)=-1$, so $Q-X-Y$ are collinear. Therefore $\\triangle{O_B XE}$ and $\\triangle{O_CYF}$ are perspective so by Desargues we have $TI\\perp BC$, implying $T-I-J$ collinear.\n\nFinally, $P(Q,R,B,C)=-1\\Leftrightarrow (O_B,I,B,X)=-1\\Leftrightarrow E(O_B,I,B,X)=-1\\Leftrightarrow (EO_B,EI,EJ,ET)=-1$, implying that $I$ is the midpoint of $JT$ and thereby $T\\in (I)$."
+        },
+        {
+            "author": {
+                "name": "Vo Duc Dien",
+                "id": 60780
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jul 8, 2017, 12:34 AM",
+                "year": 2017,
+                "month": 7,
+                "day": 8,
+                "hour": 0,
+                "minute": 34,
+                "formatted": "08.07.2017 00:34"
+            },
+            "text": "This problem could be derived from problem 4 of Romanian Masters in Mathematics 2015 https://artofproblemsolving.com/community/c6h1058212p4575366"
+        },
+        {
+            "author": {
+                "name": "EulerMacaroni",
+                "id": 213625
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jul 8, 2017, 1:36 AM",
+                "year": 2017,
+                "month": 7,
+                "day": 8,
+                "hour": 1,
+                "minute": 36,
+                "formatted": "08.07.2017 01:36"
+            },
+            "text": "I heard you can affine transform to a right isosceles triangle and use mass points, can someone confirm?"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Jul 8, 2017, 6:58 PM",
+                "year": 2017,
+                "month": 7,
+                "day": 8,
+                "hour": 18,
+                "minute": 58,
+                "formatted": "08.07.2017 18:58"
+            },
+            "text": "I don't see how  affine transforms don't preserve circles?"
+        },
+        {
+            "author": {
+                "name": "absurdist",
+                "id": 351866
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Jul 8, 2017, 7:00 PM",
+                "year": 2017,
+                "month": 7,
+                "day": 8,
+                "hour": 19,
+                "minute": 0,
+                "formatted": "08.07.2017 19:00"
+            },
+            "text": "\n\nEulerMacaroni wrote:\nI heard you can affine transform to a right isosceles triangle and use mass points, can someone confirm?\n\n\ncare to explain the inside joke?"
+        },
+        {
+            "author": {
+                "name": "linpaws",
+                "id": 136331
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Jul 8, 2017, 9:06 PM",
+                "year": 2017,
+                "month": 7,
+                "day": 8,
+                "hour": 21,
+                "minute": 6,
+                "formatted": "08.07.2017 21:06"
+            },
+            "text": "All you care about is ratios inside triangle BIC (specifically IY:IC) which can be done with mass points. Or, affine transform BIC to a right isosceles triangle and use coordinates to easily calculate ratios.\n\n(Circles in this problem are pretty irrelevant, only centers and ratios are relevant)"
+        },
+        {
+            "author": {
+                "name": "EulerMacaroni",
+                "id": 213625
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Jul 8, 2017, 9:21 PM",
+                "year": 2017,
+                "month": 7,
+                "day": 8,
+                "hour": 21,
+                "minute": 21,
+                "formatted": "08.07.2017 21:21"
+            },
+            "text": "\n\nlinpaws wrote:\nAll you care about is ratios inside triangle BIC (specifically IY:IC) which can be done with mass points. Or, affine transform BIC to a right isosceles triangle and use coordinates to easily calculate ratios.\n\n(Circles in this problem are pretty irrelevant, only centers and ratios are relevant)\n\n\ncould u be more explicit im not sure I get it"
+        },
+        {
+            "author": {
+                "name": "e_plus_pi",
+                "id": 394210
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Jul 22, 2019, 9:02 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 22,
+                "hour": 21,
+                "minute": 2,
+                "formatted": "22.07.2019 21:02"
+            },
+            "text": "Easy for a TSTST/5\n\nCantonMathGuy wrote:\nLet $ABC$ be a triangle with incenter $I$. Let $D$ be a point on side $BC$ and let $\\omega_B$ and $\\omega_C$ be the incircles of $\\triangle ABD$ and $\\triangle ACD$, respectively. Suppose that $\\omega_B$ and $\\omega_C$ are tangent to segment $BC$ at points $E$ and $F$, respectively. Let $P$ be the intersection of segment $AD$ with the line joining the centers of $\\omega_B$ and $\\omega_C$. Let $X$ be the intersection point of lines $BI$ and $CP$ and let $Y$ be the intersection point of lines $CI$ and $BP$. Prove that lines $EX$ and $FY$ meet on the incircle of $\\triangle ABC$.\n\nProposed by Ray Li\n\n\nLet $D_1$ be the tangency point of $\\omega = \\text{incircle}$ of $\\triangle ABC$ with side $BC$ and $D_1^{\\prime}$ be its antipode. Also let $T = \\overline{XE} \\cap \\overline{YF}$.\nClaim : $D_1 - I - T$\nProof. Let $O_bO_c \\cap BC = Q \\implies Q$ is the ex-similicenter of $\\{\\omega_B , \\omega_C\\}$ by Monge's theorem. Next, notice that $X$ lies on the line joining $C$ and $P$ which are respectively the ex-similicenter $\\{\\omega_C , \\omega\\}$ and in-similicenter $\\{\\omega_B , \\omega_C\\}$. So it follows that $X$ is the in-similicenter of $\\{\\omega , \\omega_B\\}$. Similarly $Y$ is the in-similicenter of $\\{\\omega , \\omega_C\\}$. Again by Monge's theorem it follows that $X - Y - Q$. Therefore $\\triangle XO_BE$ and $\\triangle YO_CF$ are perspective $\\implies D_1-I-T$.\n\nNow observe that $$-1 = (BX ; O_BI) \\overset{E}{=} (D_1T ; P_{\\infty}I) \\iff T \\equiv D_{1}^{\\prime} \\blacksquare$$"
+        },
+        {
+            "author": {
+                "name": "Wizard_32",
+                "id": 376213
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Jul 25, 2019, 5:08 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 25,
+                "hour": 17,
+                "minute": 8,
+                "formatted": "25.07.2019 17:08"
+            },
+            "text": "\n\nCantonMathGuy wrote:\nLet $ABC$ be a triangle with incenter $I$. Let $D$ be a point on side $BC$ and let $\\omega_B$ and $\\omega_C$ be the incircles of $\\triangle ABD$ and $\\triangle ACD$, respectively. Suppose that $\\omega_B$ and $\\omega_C$ are tangent to segment $BC$ at points $E$ and $F$, respectively. Let $P$ be the intersection of segment $AD$ with the line joining the centers of $\\omega_B$ and $\\omega_C$. Let $X$ be the intersection point of lines $BI$ and $CP$ and let $Y$ be the intersection point of lines $CI$ and $BP$. Prove that lines $EX$ and $FY$ meet on the incircle of $\\triangle ABC$.\n\nProposed by Ray Li\n\nAssume wlog that $\\angle BAD>\\angle CAD.$ Let $I_1, I_2$ be the centers of $\\omega_B, \\omega_C$ respectively. Then if we define $R=I_1I_2 \\cap BC,$ then since $\\angle I_1DI_2=\\pi/2$ and $\\angle PDI_2=\\angle I_2DR,$ hence $(I_1I_2,PR)$ is harmonic. So if $Z$ is the projection of $I$ on $BC,$ then $IZ \\parallel I_1E$ and so\n$$-1=(I_1,I_2;P,R) \\overset{C}{=} (I_1,I;X,B) \\overset{E}{=} (\\infty_{IZ},I; EX \\cap IZ,Z)$$Thus $T=EX \\cap IZ$ is the antipode of $Z$ in the incircle of $\\triangle ABC.$ By symmetry, $T$ also lies on $YF$ and we are done. $\\blacksquare$\n[asy][asy]\n/* Geogebra to Asymptote conversion, documentation at artofproblemsolving.com/Wiki go to User:Azjps/geogebra */\nimport graph; size(16cm); \nreal labelscalefactor = 0.5; /* changes label-to-point distance */\npen dps = linewidth(0.7) + fontsize(10); defaultpen(dps); /* default pen style */ \npen dotstyle = black; /* point style */ \nreal xmin = -9.401867100381406, xmax = 17.60638226813475, ymin = -7.24686478196417, ymax = 10.356037993900335; /* image dimensions */\npen ccqqqq = rgb(0.8,0,0); \n\ndraw((-4.9353553756032955,6.763246990843965)--(-8.359312698021085,-4.138474826097646)--(5.741495268796465,-4.198737197957057)--cycle, linewidth(0.5) + ccqqqq); \n/* draw figures */\ndraw((-4.9353553756032955,6.763246990843965)--(-8.359312698021085,-4.138474826097646), linewidth(0.5) + ccqqqq); \ndraw((-8.359312698021085,-4.138474826097646)--(5.741495268796465,-4.198737197957057), linewidth(0.5) + ccqqqq); \ndraw((5.741495268796465,-4.198737197957057)--(-4.9353553756032955,6.763246990843965), linewidth(0.5) + ccqqqq); \ndraw(circle((-3.230543029067621,-0.39035122349809714), 3.770007905953076), linewidth(0.3)); \ndraw((-4.9353553756032955,6.763246990843965)--(-0.42705741031257904,-4.172374764239953), linewidth(0.3)); \ndraw((-3.230543029067622,-0.3903512234980968)--(-8.359312698021085,-4.138474826097646), linewidth(0.5)); \ndraw((-3.230543029067622,-0.3903512234980968)--(5.741495268796465,-4.198737197957057), linewidth(0.5)); \ndraw((-3.214431360561245,3.379622254536814)--(-3.246654697573999,-4.160324701533008), linewidth(0.5)); \ndraw((-4.582165957649537,-1.378122195374543)--(0.928961667422766,-2.1559477157223137), linewidth(0.5)); \ndraw((-8.359312698021085,-4.138474826097646)--(-0.5232238819912558,-1.5395344888620424), linewidth(0.3)); \ndraw((-4.008920274189146,-0.9591921566027632)--(5.741495268796465,-4.198737197957057), linewidth(0.5)); \ndraw((-4.582165957649537,-1.378122195374543)--(-4.594031597970489,-4.1545664408718075), linewidth(0.5)); \ndraw((0.928961667422766,-2.1559477157223137)--(0.920319490083911,-4.178133024901154), linewidth(0.3)); \ndraw((-3.214431360561245,3.379622254536814)--(-4.594031597970489,-4.1545664408718075), linewidth(0.5)); \ndraw((-3.214431360561245,3.379622254536814)--(0.920319490083911,-4.178133024901154), linewidth(0.3)); \ndraw((-3.230543029067622,-0.3903512234980968)--(1.6128121198397856,-4.18109251831901), linewidth(0.5)); \ndraw((-4.582165957649537,-1.378122195374543)--(15.70441978108841,-4.241315570996378), linewidth(0.5)); \ndraw((15.70441978108841,-4.241315570996378)--(5.741495268796465,-4.198737197957057), linewidth(0.3)); \ndraw((-4.582165957649537,-1.378122195374543)--(-0.42705741031257904,-4.172374764239953), linewidth(0.3)); \ndraw((-0.42705741031257904,-4.172374764239953)--(0.928961667422766,-2.1559477157223137), linewidth(0.3)); \n/* dots and labels */\ndot((-4.9353553756032955,6.763246990843965),dotstyle); \nlabel(\"$A$\", (-5.058961160058637,7.09243412158677), NE * labelscalefactor); \ndot((-8.359312698021085,-4.138474826097646),dotstyle); \nlabel(\"$B$\", (-8.810820729804934,-4.954190958228612), NE * labelscalefactor); \ndot((5.741495268796465,-4.198737197957057),dotstyle); \nlabel(\"$C$\", (5.811152524891254,-4.985469972802015), NE * labelscalefactor); \ndot((-3.230543029067622,-0.3903512234980968),linewidth(4pt) + dotstyle); \nlabel(\"$I$\", (-2.9774500288980192,-0.1800060033324345), NE * labelscalefactor); \ndot((-0.42705741031257904,-4.172374764239953),dotstyle); \nlabel(\"$D$\", (-0.4333808685905981,-4.861167641087948), NE * labelscalefactor); \ndot((-3.246654697573999,-4.160324701533008),linewidth(4pt) + dotstyle); \nlabel(\"$Z$\", (-3.3629150531870224,-4.8569816313723475), NE * labelscalefactor); \ndot((-3.214431360561245,3.379622254536814),linewidth(4pt) + dotstyle); \nlabel(\"$T$\", (-3.105938370327687,3.5975512346998024), NE * labelscalefactor); \ndot((-4.582165957649537,-1.378122195374543),linewidth(4pt) + dotstyle); \nlabel(\"$I_{1}$\", (-5.161751833202371,-1.1051220616260435), NE * labelscalefactor); \ndot((0.928961667422766,-2.1559477157223137),linewidth(4pt) + dotstyle); \nlabel(\"$I_{2}$\", (0.979990887135747,-1.5933777590587817), NE * labelscalefactor); \ndot((-1.3934766857464047,-1.8281651014509321),linewidth(4pt) + dotstyle); \nlabel(\"$P$\", (-1.8411712780294747,-2.74140081249459), NE * labelscalefactor); \ndot((-0.5232238819912558,-1.5395344888620424),linewidth(4pt) + dotstyle); \nlabel(\"$Y$\", (-0.40768320030466454,-1.3364010761994458), NE * labelscalefactor); \ndot((-4.008920274189146,-0.9591921566027632),linewidth(4pt) + dotstyle); \nlabel(\"$X$\", (-4.467914789482165,-0.6168663641933054), NE * labelscalefactor); \ndot((-4.594031597970489,-4.1545664408718075),linewidth(4pt) + dotstyle); \nlabel(\"$E$\", (-4.801984477199301,-4.831283963086413), NE * labelscalefactor); \ndot((0.920319490083911,-4.178133024901154),linewidth(4pt) + dotstyle); \nlabel(\"$F$\", (0.8001072091342122,-4.882679299658281), NE * labelscalefactor); \ndot((15.70441978108841,-4.241315570996378),linewidth(4pt) + dotstyle); \nlabel(\"$R$\", (15.601964141831935,-5.036865309373882), NE * labelscalefactor); \ndot((1.6128121198397856,-4.18109251831901),linewidth(4pt) + dotstyle); \nlabel(\"$Q$\", (1.776618603999687,-4.8569816313723475), NE * labelscalefactor); \nclip((xmin,ymin)--(xmin,ymax)--(xmax,ymax)--(xmax,ymin)--cycle); \n/* end of picture */\n[/asy][/asy]"
+        },
+        {
+            "author": {
+                "name": "amar_04",
+                "id": 459895
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Feb 28, 2020, 11:24 AM",
+                "year": 2020,
+                "month": 2,
+                "day": 28,
+                "hour": 11,
+                "minute": 24,
+                "formatted": "28.02.2020 11:24"
+            },
+            "text": "IMO it was really easy for a P5.\n\nUSTSTST 2017 P5 wrote:\nLet $ABC$ be a triangle with incenter $I$. Let $D$ be a point on side $BC$ and let $\\omega_B$ and $\\omega_C$ be the incircles of $\\triangle ABD$ and $\\triangle ACD$, respectively. Suppose that $\\omega_B$ and $\\omega_C$ are tangent to segment $BC$ at points $E$ and $F$, respectively. Let $P$ be the intersection of segment $AD$ with the line joining the centers of $\\omega_B$ and $\\omega_C$. Let $X$ be the intersection point of lines $BI$ and $CP$ and let $Y$ be the intersection point of lines $CI$ and $BP$. Prove that lines $EX$ and $FY$ meet on the incircle of $\\triangle ABC$.\n\nProposed by Ray Li\n\n\nLet $I_BI_C\\cap BC=T$. Note that $\\{T,P\\}$ are the exsimillicenter and insimillicenter of $\\{\\omega_B,\\omega_C\\}$ respectively. Hence, $(TP;I_BI_C)$ is harmonic. So, $(TP;I_BI_C)\\overset{X}{=}(YC;I_CI)\\overset{T}{=}(XB;I_BI)$.So, by the so-called Prism Lemma we get that $\\{XY,I_BI_C,BC\\}$ concurs at a point $T$. Let $M\\in BC$ such that $IM\\perp BC$ and let $IM\\cap YF=K'$. So, $(YC;II_C)\\overset{F}{=}(K'M;I'\\infty_{MK'})\\implies K\\in\\odot(I)$. Let $XE\\cap IM=K'''$. So, $(BX;II_B)\\overset{E}{=}(MK''';I\\infty_{MK'''})\\implies K'''\\in\\odot(I)$. So, $K'\\equiv K'''\\equiv K\\in\\odot(I).$ $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "AlastorMoody",
+                "id": 378952
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Mar 19, 2020, 4:50 PM",
+                "year": 2020,
+                "month": 3,
+                "day": 19,
+                "hour": 16,
+                "minute": 50,
+                "formatted": "19.03.2020 16:50"
+            },
+            "text": "Solution (with aops29)[hide]\nUSA TSTST 2017 P5 wrote:\nLet $ABC$ be a triangle with incenter $I$. Let $D$ be a point on side $BC$ and let $\\omega_B$ and $\\omega_C$ be the incircles of $\\triangle ABD$ and $\\triangle ACD$, respectively. Suppose that $\\omega_B$ and $\\omega_C$ are tangent to segment $BC$ at points $E$ and $F$, respectively. Let $P$ be the intersection of segment $AD$ with the line joining the centers of $\\omega_B$ and $\\omega_C$. Let $X$ be the intersection point of lines $BI$ and $CP$ and let $Y$ be the intersection point of lines $CI$ and $BP$. Prove that lines $EX$ and $FY$ meet on the incircle of $\\triangle ABC$.\n\nSolution: Let $EX \\cap FY=T$ and $EF \\cap I_1I_2=Z$ (where $I_1,I_2$ are Incenters of $\\omega_B$ and $\\omega_C$). Notice, $\\angle I_1DI_2=90^{\\circ}$ and $DI_2$ bisects $\\angle PDZ$\n\\begin{align*} \\implies -1=(I_1, I_2; P,Z) \\stackrel{I}{=} (B,C;IP \\cap BC, Z) \\end{align*}Thus, $XY$ passes through $Z$. Applying Desargues' on $\\Delta XI_1E$ and $\\Delta YI_2F$ $\\implies$ $TI \\perp BC$. Let $TI$ $\\cap$ $BC$ $=$ $U$,\n\\begin{align*} -1= (I_1,I_2 ; P,Z) \\stackrel{B}{=} (I, I_2; Y, C) \\stackrel{F}{=} (I, \\infty_{TI} ; T, U ) \\implies TI=IU \\end{align*}Thus, $T$ $\\in$ $(I)$ $\\qquad \\blacksquare$[/hide]"
+        },
+        {
+            "author": {
+                "name": "mathlogician",
+                "id": 322173
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Jun 12, 2020, 6:42 AM",
+                "year": 2020,
+                "month": 6,
+                "day": 12,
+                "hour": 6,
+                "minute": 42,
+                "formatted": "12.06.2020 06:42"
+            },
+            "text": "Sorry for bumping an old thread, but what are affine transformations, insimilicenter and exsimilicenter?"
+        },
+        {
+            "author": {
+                "name": "Stormersyle",
+                "id": 386801
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Jun 12, 2020, 7:07 AM",
+                "year": 2020,
+                "month": 6,
+                "day": 12,
+                "hour": 7,
+                "minute": 7,
+                "formatted": "12.06.2020 07:07"
+            },
+            "text": "The insimilicenter and exsimilicenter between two circles are the intersection of the internal common tangents and the intersection of the external common tangents, respectively. The insimilicenter is the center of the negative homothety between the two circles, and the exsimilicenter is the center of the positive homothety.\n\nNot sure what an affine transformation is but it seems to have something to do with projective geometry. However, projective isn't really needed for this problem, as Monge's theorem pretty much kills it."
+        },
+        {
+            "author": {
+                "name": "Idio-logy",
+                "id": 433534
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Aug 1, 2020, 9:59 AM",
+                "year": 2020,
+                "month": 8,
+                "day": 1,
+                "hour": 9,
+                "minute": 59,
+                "formatted": "01.08.2020 09:59"
+            },
+            "text": "An affine transformation (on the real projective plane) is a bijection that preserves collinearity and ratios (of parallel segments). (It is a projective transformation that preserves the line at infinity.) In general there exists a unique affine transformation sending any triangle to any other triangle.\n\nSolution[hide]Let $I_1,I_2$ be the centers of $\\omega_B,\\omega_C$. We will prove that $E,X,G$ are collinear, where $G$ is on the incircle such that $GI\\perp BC$. Notice that $K=\\overline{I_1I_2}\\cap\\overline{BC}$ and $P$ are the two points that are centers of homotheties sending $\\omega_B$ to $\\omega_C$, so we have\n\\[ -1 = (I_1,I_2;P,K) \\stackrel{C}{=} (I_1,I;X,B)\\]so $\\frac{I_1X}{XI} = \\frac{I_1B}{BI} = \\frac{I_1E}{IG}$, done.[/hide]"
+        },
+        {
+            "author": {
+                "name": "Ainulindale",
+                "id": 584942
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Aug 3, 2020, 3:27 AM",
+                "year": 2020,
+                "month": 8,
+                "day": 3,
+                "hour": 3,
+                "minute": 27,
+                "formatted": "03.08.2020 03:27"
+            },
+            "text": "eaSy fOR p5\n\nLet $I_1$ and $I_2$ be the centres of $\\omega_B$ and $\\omega_C$ respectively. Define $Q=I_1I_2\\cap BC$, and let $R$ be the perpendicular foot from $I$ to $BC$, and let $Z=EX\\cap IR$. (We assume $Q,B,C$ lie in that order; the other case is similar.) Then $$-1=(Q,P;I_1,I_2)\\stackrel{C}{=}(B,X;I_1,I)\\stackrel{E}{=}(R,Z;I_\\infty,I).$$(the first equality holds since $I_1D\\perp I_2D$ and $I_1D$ bisects $\\angle PDQ$). If $Z'=FY\\cap IR$, we similarly have $$-1=(Q,P;I_1,I_2)\\stackrel{B}{=}(C,Y;I_2,I)\\stackrel{F}{=}(R,Z';I_\\infty,I).$$It follows that $Z=Z'$ is the point diametrically opposite $R$ on the incircle. Hence $EX$ and $FY$ concur on the incircle as desired."
+        },
+        {
+            "author": {
+                "name": "Aryan-23",
+                "id": 435766
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Sep 27, 2020, 10:02 PM",
+                "year": 2020,
+                "month": 9,
+                "day": 27,
+                "hour": 22,
+                "minute": 2,
+                "formatted": "27.09.2020 22:02"
+            },
+            "text": "Assume that $J$ is the exsimilicenter of $\\omega_B$ and $\\omega_C$. We will to show that $-1=(O_BO_C;PJ)$. Note that $DO_B$ and $DO_C$ bisect angles $\\angle PDJ$ internally and externally respectively. Hence we have $-1=(O_BO_C;PJ)$. This means that $P$ is the insimilicenter of $\\{\\omega_B,\\omega_C\\}$. Denote by $\\omega$ the incircle of $'\\triangle ABC$ and by $R$ the antipode of the point of tangency of $\\omega$ with $BC$ wrt $\\omega$. Cross ratio chase gives :\n$$-1=(O_bO_C;PJ) \\overset{B}{=} (IO_C;CY)$$Note that since $C$ is the exsimilicenter of $\\omega$ and $\\omega_C$ , hence $Y$ is the insimilicenter of $\\omega$ and $\\omega_C$.\nSimilarly , $X$ is the insimilicenter of $\\omega$ and $\\omega_B$.\n\nWe are ready to finish. Note that the negative homothety at $X$ carrying $\\omega_B\\mapsto \\omega$ sends $E\\mapsto R$  so $X\\in ER$. Similarly $Y \\in RF$ and we are done. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "AwesomeYRY",
+                "id": 315365
+            },
+            "post_number": 35,
+            "attachments": [],
+            "date": {
+                "str": "Nov 28, 2021, 8:20 PM",
+                "year": 2021,
+                "month": 11,
+                "day": 28,
+                "hour": 20,
+                "minute": 20,
+                "formatted": "28.11.2021 20:20"
+            },
+            "text": "Let $\\omega_Z$ be the incircle, and if $\\omega_Z$ is tangent to $BC$ at $S$, let $Z$ be the antipode of $S$. Let $X'$ be the center of negative homothety from $\\omega_B$ to $\\omega_Z$. Consider the maps\n\\begin{align}\n    h_{12}\\colon \\omega_B \\to \\omega_Z \\text{ centered at } X'\\\\\n    h_{23}\\colon \\omega_Z\\to \\omega_C \\text{ centered at } C\\\\\n    h_{13}\\colon \\omega_B \\to \\omega_C \\text{ centered at } P\n\\end{align}Thus, $X'$ lies on $PC$, and $X'$ also lies on $BI$ the line between the centers of the circle, so $X'=PC\\cap BI=X$.\n\nTo finish, we claim that $EX,FY$ concur at $Z$. To see this, note that in homothety $h_{12}$ $E$ is sent to $Z$, so $X$ lies on $EZ$ and we're done. $\\blacksquare$."
+        },
+        {
+            "author": {
+                "name": "Axelsen",
+                "id": 849821
+            },
+            "post_number": 36,
+            "attachments": [],
+            "date": {
+                "str": "Dec 3, 2021, 11:16 AM",
+                "year": 2021,
+                "month": 12,
+                "day": 3,
+                "hour": 11,
+                "minute": 16,
+                "formatted": "03.12.2021 11:16"
+            },
+            "text": "it can be easily proved by Monge Theroem"
+        },
+        {
+            "author": {
+                "name": "Nuterrow",
+                "id": 592699
+            },
+            "post_number": 37,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/8/6/82b21652d7f00b40a16f0b11e7b83178ea9544.png",
+                    "name": "TSTST 20175.PNG"
+                }
+            ],
+            "date": {
+                "str": "Dec 9, 2021, 10:02 AM",
+                "year": 2021,
+                "month": 12,
+                "day": 9,
+                "hour": 10,
+                "minute": 2,
+                "formatted": "09.12.2021 10:02"
+            },
+            "text": "Let $\\omega$ be the incircle, $A_1$ be the $BC$ contact point of the incircle, $T=I_1I_2 \\cap BC$ and $Z = \\omega \\cap EX$.\n\nClaim: $Z$ is the antipode of $A_1$.\nProof: $$-1=(I_1I_2;PT) \\stackrel{B}= (II_2;YC) \\stackrel{F}= (IP_{\\infty};ZA_1)$$$\\blacksquare$\nSymmetrically $FY \\cap \\omega$ also is the antipode so they indeed are concurrent on the incircle.\nHere is a super accurate diagram..."
+        },
+        {
+            "author": {
+                "name": "SPHS1234",
+                "id": 527878
+            },
+            "post_number": 38,
+            "attachments": [],
+            "date": {
+                "str": "Jan 15, 2022, 7:34 PM",
+                "year": 2022,
+                "month": 1,
+                "day": 15,
+                "hour": 19,
+                "minute": 34,
+                "formatted": "15.01.2022 19:34"
+            },
+            "text": "Let $M$ be the point where the incircle touches $BC$, and $N$ be the $M-$ antipode w.r.t the incircle.We Claim that the required concurrency point on the incircle is precisely $N$.Let $\\omega_B$ and $\\omega_C$ denote the incircles.\nLet $r_1$ and $r_2$ be the radius of the incircles of $ABD$ and $ACD$ , respectively.Then since $P$ lies on $I_BI_C$ and also the internal common tangent , $$\\frac{I_BP}{I_CP}= \\frac{r_1}{r_2}$$Let $I_BI_C \\cap BC =L$.Then  similarity gives that $$\\frac{LI_B}{LI_C}= \\frac{r_1}{r_2} \\implies -1= (L,P;I_B,I_C) \\stackrel{C}=(B,X;I_B,I)$$\n\nNow , if $X$ were the intersection of $I_BI$ and $EN$ (which is what we claimed), then $X$ would also lie on the line through $M$ and the $E-$ antipode in $\\omega_B$.Then , similarity ratios would give that $$\\frac{I_BX}{IX}=\\frac{r_1}{r}$$showing which alone would be sufficient to prove our claim.\n\nBut $$-1 =(B,X;I_B,I) \\implies \\frac{I_BX}{IX}=\\frac{BI_B}{BI} =\\frac{r_1}{r}$$as desierd .\n\nThus $EX$ and $FY$ intersect on the $M-$ antipode w.r.t the incircle of $\\triangle ABC$."
+        },
+        {
+            "author": {
+                "name": "Mogmog8",
+                "id": 584086
+            },
+            "post_number": 39,
+            "attachments": [],
+            "date": {
+                "str": "Feb 25, 2022, 5:36 AM",
+                "year": 2022,
+                "month": 2,
+                "day": 25,
+                "hour": 5,
+                "minute": 36,
+                "formatted": "25.02.2022 05:36"
+            },
+            "text": "Let $I,I_B,I_C,$ be the centers of $\\omega,\\omega_B,\\omega_C,$ let $Z=\\omega\\cap\\overline{BC},$ and let $Z'$ be the antipode of $Z.$ Notice $P$ is the insimilicenter of $\\omega_B$ and $\\omega_C.$\n\nClaim: $X$ is the insimilicenter of $\\omega$ and $\\omega_B.$\nProof. By Monge on $\\omega_B,\\omega_C,\\omega,$ taking the insimilicenters of $(\\omega,\\omega_C),(\\omega_B,\\omega_C),$ and the exsimilicenter of $(\\omega,\\omega_B),$ we know the insimilicenter of $(\\omega,\\omega_B)$ lies on $\\overline{CP}.$ It suffices that $X=\\overline{CP}\\cap\\overline{II_B}.$ $\\blacksquare$\n\nSimilarly, $Y$ is the insimilicenter of $(\\omega,\\omega_C).$ Consider the negative homothety $\\varphi$ at $X$ such that $\\varphi(\\omega_B)=\\omega.$ Note $\\varphi(E)=Z'$ so $Z'$ lies on $\\overline{EX}.$ Similarly, $Z'$ lies on $\\overline{FY}.$ $\\square$"
+        },
+        {
+            "author": {
+                "name": "kamatadu",
+                "id": 784223
+            },
+            "post_number": 40,
+            "attachments": [],
+            "date": {
+                "str": "Jan 17, 2023, 6:57 PM",
+                "year": 2023,
+                "month": 1,
+                "day": 17,
+                "hour": 18,
+                "minute": 57,
+                "formatted": "17.01.2023 18:57"
+            },
+            "text": "dont call a problem easy bro, it really demotivates the one who cant solve it like me 1 year back[hide]\nAxelsen wrote:\nit can be easily proved by Monge Theroem\n[/hide]\n\n\n\nAnyways, really nice problem.\n\n$I_1,I_2$ be the centers of $\\omega_B$ and $\\omega_C$. $\\odot(I)$ denote the incircle. Also let $T=I_1I_2\\cap BC$.\n\nNow as $AD$ is a common internal tangent to both circles, so $P=I_1I_2\\cap AD$ becomes the insimilicenter of $\\{\\omega_B,\\omega_C\\}$. Also note that $B$ and $C$ are the exsimilicenters of $\\{\\omega_B,\\odot(I)\\}$ and $\\{\\omega_C,\\odot(I)\\}$.\n\nEasy to notice that $\\overline{B-I_1-I}$ and $\\overline{C-I_2-I}$ are collinear. So Monge-D-Alembert gives $\\overline{\\text{in}(\\omega_B,\\odot(I))-\\text{in}(\\omega_B,\\omega_C)-\\text{ex}(\\omega_C,\\odot(I))}$ are collinear $\\implies\\overline{\\text{in}(\\omega_B,\\odot(I))-P-C}$ are collinear and from the fact $\\overline{\\text{in}(\\omega_B,\\odot(I))-B-I}$ are collinear $\\implies \\text{in}(\\omega_B,\\omega_C)=PC\\cap BI=X$.\n\nSimilarly, $Y\\equiv \\text{in}(\\omega_C,\\odot(I))$. Also, by Monge-D-Alembert, we have $\\overline{\\text{in}(\\omega_B,\\odot(I))-\\text{in}(\\omega_C,\\odot(I))-\\text{ex}(\\omega_B,\\omega_C)}$ are collinear but as $\\text{ex}(\\omega_B,\\omega_C)=I_1I_2\\cap BC\\implies T=BC\\cap I_1I_2\\cap XY$.\n\nNow $\\{r_1,r_2,r\\}$ be the radiuses of $\\{\\omega_B,\\omega_C,\\odot(I)\\}$.\n\nNow we construct two homotheties $\\Phi$ and $\\Psi$. $\\Phi$ has center $X$ and scale $\\dfrac{-r}{r_1}$ and $\\Psi$ has center $Y$ and scale $\\dfrac{-r_2}{r}$.\n\nNow note that $\\omega_B\\xmapsto{\\Phi}\\odot(I)$ and $\\odot(I)\\xmapsto{\\Psi}\\omega_C$. So center of $\\Phi\\circ\\Psi\\in I_1I_2$ and has scale $\\dfrac{-r}{r_1}\\cdot\\dfrac{-r_2}{r}=\\dfrac{r_2}{r_1}$. Now see that $\\omega_B\\xmapsto{\\Phi}\\odot(I)\\xmapsto{\\Psi}\\omega_C$. Thus the center of $\\Phi\\circ\\Psi$ is either the insimilicenter or the exsimilicenter of $\\{\\omega_B,\\omega_C\\}$ and as the scale is positive, we conclude that it is the exsimilicenter.\n\nThus $\\Phi\\circ\\Psi$ has center $T$ and maps $\\omega_B\\xmapsto{\\Phi\\circ\\Psi}\\omega_C$, also $BC\\xmapsto{\\Phi\\circ\\Psi}BC\\implies E\\xmapsto{\\Phi\\circ\\Psi}F$.\n\nNow as $\\Phi(E)\\in \\odot(I)$ and $\\Psi^{-1}(F)\\in \\odot(I)$ to finish, notice we have $\\Psi(\\Phi(E))=F\\implies \\Phi(E)=\\Psi^{-1}(F)$ and thus they concur at some point on the incircle."
+        },
+        {
+            "author": {
+                "name": "NoctNight",
+                "id": 709005
+            },
+            "post_number": 41,
+            "attachments": [],
+            "date": {
+                "str": "May 10, 2023, 10:33 AM",
+                "year": 2023,
+                "month": 5,
+                "day": 10,
+                "hour": 10,
+                "minute": 33,
+                "formatted": "10.05.2023 10:33"
+            },
+            "text": "Monge (two in, one out) gets that $X$ is the insimilicentre of $\\omega_B$ and $\\omega$, the incircle of $\\triangle ABC$. Thus, a dilation centred at $X$ swapping $\\omega_B$ and $\\omega$ swaps $E$ with the 'top' point of $\\omega$, say $T$ (because tangent lines to $E$ and $T$ are parallel). Thus, $E, X, T$ are collinear and similarly $F,Y,T$ are collinear."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 42,
+            "attachments": [],
+            "date": {
+                "str": "Jul 15, 2023, 10:28 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 15,
+                "hour": 22,
+                "minute": 28,
+                "formatted": "15.07.2023 22:28"
+            },
+            "text": "\n\nIAmTheHazard wrote:\nOnly about half of this solution is mine, since I got the idea for homothety from the first part of a walkthrough (it's not too difficult to motivate, but knowing myself I would've taken at least an hour to get there). This solution is mostly written to store whatever I found out about compositions of homotheties.\n\nLet $Z$ denote the antipode of the tangency point from the incircle $\\omega$ to $\\overline{BC}$. I claim that $Z$ is the desired intersection point. Clearly, the positive homothety sending $\\omega$ to $\\omega_B$ is centered at $B$. Further, by dropping perpendiculars from the centers $I_B,I_C$ (resp.) of $\\omega_B,\\omega_C$ to $\\overline{AD}$ and using similar triangles, we find that $\\tfrac{PI_B}{PI_C}=\\tfrac{I_BE}{I_CF}$, so $P$ is the center of the negative homothety sending $\\omega_B$ to $\\omega_C$. Now consider the negative homothety sending $\\omega$ to $\\omega_C$; I claim that the center of this homothety is $Y$. It is known that the composition of two homotheties is a homothety (which can be proved easily with complex), so this homothety is the composition of the positive homothety sending $\\omega$ to $\\omega_B$ and the negative homothety sending $\\omega_B$ to $\\omega_C$. Given this, I will now prove the following claim about compositions of homotheties.\n\nClaim: Given a homothety $\\mathcal{H}_1$ centered at $A$ sending some point $X$ to $Y$, and a homothety $\\mathcal{H}_2$ centered at $B$ sending $Y$ to $Z$, the homothety $\\mathcal{H}_1 \\circ \\mathcal{H}_2$ is centered at $\\overline{AB} \\cap \\overline{XZ}$.\nProof: Note that $\\mathcal{H}_1$ sends $A$ to $A$, then $\\mathcal{H}_2$ sends $A$ to some point on $\\overline{AB}$, so the center of $\\overline{H}_1 \\circ \\overline{H}_2$ lies on $\\overline{AB}$. Since this center also obviously lies on $\\overline{XZ}$ we're done. $\\blacksquare$\n\nGiven this claim, it follows that the center of the homothety sending $\\omega$ to $\\omega_C$ is the intersection of $\\overline{BP}$ and $\\overline{II_C}$, which is just $Y$. The negative homothety sending $\\omega$ to $\\omega_C$ sends $Z$ to $F$, hence $F,Y,Z$ are collinear. Likewise, $E,X,Z$ are collinear, so $\\overline{EX} \\cap \\overline{FY}=Z$ as desired. $\\blacksquare$\n\n\nThis is the fourth problem in 3 days I have done twice, without remembering that I did it the first time. Thankfully it turns out I actually learned something in blue class geo this year so I solved it entirely by myself \n\nLet the incircle be $\\omega$. By Monge on $\\omega$, $\\omega_B$, and the \"negative radius\" $\\omega_C$, we find that the insimilicenter of $\\omega$ and $\\omega_B$ lies on $\\overline{CP}$. Since it also lies on $\\overline{BI}$, which joins the incenter to the center of $\\omega_B$, it follows that the insimilicenter is actually $X$. Likewise, $Y$ is the insimilicenter between $\\omega$ and $\\omega_C$.\n\nTherefore if $Z$ is the point on $\\omega$ such that the tangent to $\\omega$ at $Z$ is parallel to $\\overline{BC}$, then a homothety at $X$ sending $\\omega_B$ to $\\omega$ sends $E$ to $Z$, hence $E,X,Z$ collinear. Likewise, $F,Y,Z$ is collinear, so $\\overline{EX}$ and $\\overline{FY}$ meet at $Z \\in \\omega$. $\\blacksquare$\n\nRemark: Motivation for considering homothety was something like \"well how are we going to find $\\overline{EX} \\cap \\overline{FY}$ and prove it lies on the incircle without using homothety\". Then I noticed that $P$ was the insimilicenter of $\\omega_B$ and $\\omega_C$ since tangency things so now we found quite a few insimilicenters and then we find more with Monge"
+        },
+        {
+            "author": {
+                "name": "huashiliao2020",
+                "id": 610901
+            },
+            "post_number": 43,
+            "attachments": [],
+            "date": {
+                "str": "Aug 29, 2023, 2:14 AM",
+                "year": 2023,
+                "month": 8,
+                "day": 29,
+                "hour": 2,
+                "minute": 14,
+                "formatted": "29.08.2023 02:14"
+            },
+            "text": "This one's cool, it has a pretty short solution.\n\nIt's evident that C and P are the respective trivial homothety centers between incircle with w_c (ex), and w_c to w_b (in); in particular, the homothety from w_b to incircle must lie on BI by definition and CP by Monge's, which is X; since X is the insimilicenter, E goes to J, where J=incircle with FY, as desired. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "shendrew7",
+                "id": 1053834
+            },
+            "post_number": 44,
+            "attachments": [],
+            "date": {
+                "str": "Dec 23, 2023, 2:55 AM",
+                "year": 2023,
+                "month": 12,
+                "day": 23,
+                "hour": 2,
+                "minute": 55,
+                "formatted": "23.12.2023 02:55"
+            },
+            "text": "Consider Monge's on the incircle, $\\omega_B$, and $\\omega_C$.\n\nExsimilicenter of $\\omega_C$ and the incircle is $C$, insimilicenter of $\\omega_B$ and $\\omega_C$ is $P$.\nInsimilicenter of $\\omega_B$ and the incircle should lie $BI$, but also $CP$ by Monge's, hence it is the point $X$.\n\nAs a result, homothety at $X$ will send the bottom point of $\\omega_B$, or $E$, to the top point of the incircle. Thus $EX$ will pass through this top point, as does $FY$ by symmetry. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "Shreyasharma",
+                "id": 785179
+            },
+            "post_number": 45,
+            "attachments": [],
+            "date": {
+                "str": "Jan 9, 2024, 9:40 AM",
+                "year": 2024,
+                "month": 1,
+                "day": 9,
+                "hour": 9,
+                "minute": 40,
+                "formatted": "09.01.2024 09:40"
+            },
+            "text": "Let $\\omega$ be the incircle. Orient $\\overline{BC}$ horizontally and denote the north pole and south pole of any circle as the highest and lowest points respectively.\n\nNote that $P$ is the insimilicenter of $\\omega_b$ and $\\omega_c$. Then Monge on $\\omega_b$, $\\omega_c$ and $\\omega$ tells us that the insimilicenter of $\\omega_b$ and $\\omega$ lies on $\\overline{CP}$. Similarly, the insimilicenter of $\\omega_c$ and $\\omega$ lies on $\\overline{BP}$. However then it follows that the aforementioned insimilicenters are exactly $X$ and $Y$. However then $E$ and $F$ both map to the north pole of $\\omega$ under the homotheties at $X$ and $Y$ respectively hence we are done."
+        },
+        {
+            "author": {
+                "name": "Pyramix",
+                "id": 963359
+            },
+            "post_number": 46,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/a/c/d0eef717a4fb13f6c27f7670ffe1af989ec71c.png",
+                    "name": "USATSTST 2017 P5.png"
+                }
+            ],
+            "date": {
+                "str": "Apr 10, 2024, 8:49 AM",
+                "year": 2024,
+                "month": 4,
+                "day": 10,
+                "hour": 8,
+                "minute": 49,
+                "formatted": "10.04.2024 08:49"
+            },
+            "text": "Let $I_B,I_C$ be the incenters of $\\triangle ABD, \\triangle ACD$, respectively. Let $D_0$ be the in-touch point of side $\\overline{BC}$. Let $Z=EX\\cap FY$.\n\nClaim: $XY,I_BI_C,BC$ intersect at one point $J$.\nProof. Let $S_B,S_C$ be the intersections of $AI_B,AI_C$ with line $BC$, respectively. Define $J$ to be the intersection of $I_BI_C$ and $BC$. Note that by internal angle bisector theorem, $\\frac{S_BD}{BD}=\\frac{AD}{AB+AD}$ and $\\frac{DS_C}{DC}=\\frac{AD}{AC+AD}$. So, $\\frac{S_BD}{DS_C}=\\frac{BD}{DC}\\cdot\\frac{AC+AD}{AB+AD}$. However, a corollary of internal angle bisector theorem tells us $\\frac{AI_B}{I_BS_B}=\\frac{AB+AD}{BD}$ and $\\frac{AI_C}{I_CS_C}=\\frac{AC+AD}{DC}$, and Menelaus' Theorem gives\n\\[\\frac{S_BJ}{S_CJ}=\\frac{AI_C}{I_CS_C}\\cdot\\frac{I_BS_B}{AI_B}=\\frac{BD}{DC}\\cdot\\frac{AC+AD}{AB+AD}=-\\frac{S_BD}{S_CD}\\]and hence $(S_BS_C;JD)=-1$. Taking perspective at $A$, we get $(I_BI_C;PJ)=-1$. However, since $P=BY\\cap CX\\cap I_BI_C$, we have that $I_BI_C,XY,BC$ are concurrent at $J$. $\\blacksquare$\n\nClaim: $Z,I,D_0$ are collinear.\nProof. We use a lemma:\nFor any triangle $abc$, if there are fixed points $d,e,f,g$ on sides $ab,ac,bc,bc$ and variable points $p,q$ on $ab,ac$ such that $de,pq,bc$ concur (at a fixed point), then locus of $fp\\cap gq$ is the line joining $a$ and $fd\\cap ge$.\n\nFrom this lemma, we have that $EI_B\\cap FI_C,I,Z$ are collinear. However, we know that $FI_C\\cap EI_B=\\infty_{ID_0}$, which means $I,D_0,Z$ are collinear. $\\blacksquare$\n\nClaim: $Z$ is the reflection of $D_0$ in $I$ (or incircle), and hence lies on the incircle.\nProof. We showed that $(I_BI_C;PJ)=-1$, taking perspective at $Y$ and projecting onto line $BI$, we get $(BXI_BI)=-1$. Taking perspective at $E$ and projecting onto line $ID_0$, we get $(ZD_0;I\\infty_{ID_0})=-1$, which means $I$ is the mid-point of $\\overline{ZD_0}$, as claimed.\n\nThe proof is complete. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "john0512",
+                "id": 522745
+            },
+            "post_number": 47,
+            "attachments": [],
+            "date": {
+                "str": "May 4, 2024, 8:31 AM",
+                "year": 2024,
+                "month": 5,
+                "day": 4,
+                "hour": 8,
+                "minute": 31,
+                "formatted": "04.05.2024 08:31"
+            },
+            "text": "Note that since $P$ lies on an common internal tangent of $\\omega_B$ and $\\omega_C$ as well as the line joining their centers, it is the center of negative homothety betwen $\\omega_B$ and $\\omega_C$.\n\nFurthermore, clearly $C$ is the center of positive homothety between $\\omega$ and $\\omega_C$. Thus, by Monge, the center of negative homothety of $\\omega_B$ and $\\omega$ lies on $CP$. However, it also clearly lies on $II_B$, so it is $X$. Similarly, $Y$ is the center of negative homothety of $\\omega$ and $\\omega_C$.\n\nSince $E$ is the \"bottom\" point (closest to $BC)$ of $\\omega_B$, the second intersection of $EX$ with the incircle would be the \"top\" point of the incircle, since it is the image of $E$ under a negative homothety at $X$ sending $\\omega_B$ to $\\omega$. Similarly, $FY$ also passes through the \"top\" point of the incircle, as desired."
+        },
+        {
+            "author": {
+                "name": "OronSH",
+                "id": 411040
+            },
+            "post_number": 48,
+            "attachments": [],
+            "date": {
+                "str": "Jun 18, 2024, 6:33 PM",
+                "year": 2024,
+                "month": 6,
+                "day": 18,
+                "hour": 18,
+                "minute": 33,
+                "formatted": "18.06.2024 18:33"
+            },
+            "text": "Notice $P$ is the insimilicenter of $\\omega_B$ and $\\omega_C$ by its definition. Then by insimilicenter monge on $\\omega_B,\\omega_C$ and the incircle of $\\triangle ABC,$ we get $X$ is the insimilicenter of $\\omega_B$ and the incircle, and similarly $Y$ is the insimilicenter of $\\omega_C$ and the incircle. Then by homothety, $EX$ passes through the top of the incircle, and similarly so does $FY,$ which finishes."
+        },
+        {
+            "author": {
+                "name": "Maximilian113",
+                "id": 871434
+            },
+            "post_number": 49,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/8/4/23fe4936e099cd0b7186a86b3b96c80fa8529a.png",
+                    "name": "Screenshot 2024-12-26 180628.png"
+                }
+            ],
+            "date": {
+                "str": "Dec 27, 2024, 2:08 AM",
+                "year": 2024,
+                "month": 12,
+                "day": 27,
+                "hour": 2,
+                "minute": 8,
+                "formatted": "27.12.2024 02:08"
+            },
+            "text": "Let $Z$ be the top of the incircle $\\omega.$ We claim that $EX, FY$ pass through $Z,$ thus finishing the problem.\n\nNotice that $P$ is the insimilicenter of $\\omega_B, \\omega_C,$ and $B$ is the exsimilicenter of $\\omega, \\omega_B.$ Therefore by Monge d'Alembert $Y$ is the insimilicenter of $\\omega_C, \\omega.$ Hence, by homothety since $E$ is the bottom of $\\omega_B$ it follows that $EX$ passes through $Z.$ By similar reasoning $FY$ passes through $Z,$ so we are done.\n\nQED"
+        }
+    ]
+}

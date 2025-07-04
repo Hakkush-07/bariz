@@ -1,0 +1,67 @@
+{
+    "source": "Balkan MO SL 2020 C3",
+    "tags": [
+        "combinatorics",
+        "game",
+        "combinatorial game theory",
+        "winning strategy",
+        "game strategy"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "Jalil_Huseynov",
+                "id": 786361
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Sep 14, 2021, 9:04 PM",
+                "year": 2021,
+                "month": 9,
+                "day": 14,
+                "hour": 21,
+                "minute": 4,
+                "formatted": "14.09.2021 21:04"
+            },
+            "text": "Odin and Evelyn are playing a game, Odin going first. There are initially $3k$ empty boxes, for some given positive integer $k$. On each player\u2019s turn, they can write a non-negative integer in an empty box, or erase a number in a box and replace it with a strictly smaller non-negative integer. However, Odin is only ever allowed to write odd numbers, and Evelyn is only allowed to write even numbers. The game ends when either one of the players cannot move, in which case the other player wins; or there are exactly $k$ boxes with the number $0$, in which case Evelyn wins if all other boxes contain the number $1$, and Odin wins otherwise. Who has a winning strategy?\n\n$Agnijo \\ Banerjee \\ , United \\ Kingdom$"
+        },
+        {
+            "author": {
+                "name": "Ainulindale",
+                "id": 584942
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Sep 15, 2021, 1:43 PM",
+                "year": 2021,
+                "month": 9,
+                "day": 15,
+                "hour": 13,
+                "minute": 43,
+                "formatted": "15.09.2021 13:43"
+            },
+            "text": "The official `valuation' solution is nicer, but here's a sketch of one that, although quite bashy, isn't too hard to come up with.\n\nWe claim that Evelyn has a winning strategy; by inducting down it suffices to prove this for $k=1$. Abbreviate Odin and Evelyn to O and E, and say that person X wins on $(a,b,c)$ if, when the boxes contain the numbers $a,b,$ and $c$, X can move so that they are guaranteed to win. A player loses on $(a,b,c)$ if they do not win on it.\n\nDefine statements $A, B,$ and $C$ as follows:\n$$\\begin{cases} A(i): &\\text{E wins on } (2i-1,2i-1,(2i-2)^+) \\\\ B(i): &\\text{O loses on } (2i-1,2i,(2i-2)^+)   \\\\ C(i): &\\text{O loses on }(i,i+1,i+1)\\end{cases}$$where $k^+$ denotes any positive integer greater than $k$. It's easy to verify that these three statements are all true for $i=1$.\n\nWe now present the following claims, where $n$ is an arbitrary positive integer in each instance:\n\nClaim 1: If $B(i)$ holds for $1\\leq i\\leq n$, then $C(2n)$ holds.\nClaim 2: If $C(2n)$ holds, then $A(n+1)$ holds.\nClaim 3: If $B(i)$ holds for $1\\leq i\\leq n$, and $A(n+1)$ holds, then $C(2n+1)$ holds.\nClaim 4: If $B(i)$ holds for $1\\leq i\\leq n$, and $A(n+1)$ and $C(2n+1)$ hold, then $B(n+1)$ holds.\n\nThe proof of these claims is routine by analysing E or O's possible moves. We then have from the four claims above that $B(i)$ inductively holds for any positive integer $i$, and so $A(i)$ and $C(i)$ hold for any positive integer $i$ (having taken care of the base cases). It's then relatively straightforward to exhaustively check, using the fact that these statements all hold, that no matter how O plays, E can win from her starting position."
+        },
+        {
+            "author": {
+                "name": "SnowPanda",
+                "id": 408388
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jan 22, 2022, 5:54 AM",
+                "year": 2022,
+                "month": 1,
+                "day": 22,
+                "hour": 5,
+                "minute": 54,
+                "formatted": "22.01.2022 05:54"
+            },
+            "text": "Solution[hide]Evelyn wins for all $k$. We solve $k = 1$ first.\n\nFirst consider positions where all three boxes are filled.\n\nClaim: If before Odin's turn the smallest number is odd, or the position is $(x, x + 1, x + 1)$ for some even $x \\geq 0$, then Evelyn wins.\n\nProof. It suffices to show that if Odin can move, then Evelyn can move and restore this condition.\n\nFirst, if the smallest number is odd before Odin's turn, then after Odin's turn the smallest number will still be an odd number $x$, and the position cannot be $(x, x + 1, x + 1)$. If the position is $(x, x, x)$ or $(x, x, x + 1)$, then Evelyn can go to the position $(x - 1, x, x)$. Otherwise, some number is at least $x + 2$ and Evelyn can replace it with $x + 1$, so $x$ remains the smallest number.\n\nMeanwhile, if the position is $(x, x + 1, x + 1)$ before Odin's turn, for $x$ even, then the number Odin writes must be at most $x - 1$ and will be the new smallest number. Then Evelyn replaces an $x + 1$ with $x$ (at least one of them must remain), and the smallest number is odd. $\\blacksquare$\n\nNow if Odin starts by placing an odd number $a$ in the first box, Evelyn places $a + 3$ in the second box. If Odin places an odd number in the third box, then Evelyn replaces $a + 3$ with $a + 1$. On the other hand, if Odin replaces the number in the first or second box, then Evelyn places $a + 3$ in the third box. Either way, now all three boxes are filled, the smallest number is odd, and it's Odin's turn. So Evelyn wins.\n\nFor general $k$, Evelyn splits the boxes into $k$ sets of three. Whenever Odin plays in one set, Evelyn plays in the same set following the $k = 1$ strategy in that set. Note that Odin cannot move in the position $011$, so eventually Odin must get stuck on each set, and if Evelyn ever writes a $0$ in a set then its other two entries are both $1$'s. So Evelyn wins.\n\nRemark: The motivation for the claim is that for the $k = 1$ case, we can inductively determine who wins every position where all three numbers are filled. We find that if the position is $(x, x + 1, x + 1)$ for any $x$ then whoever is to move loses; otherwise, Evelyn wins if the smallest number is odd and Odin wins if the smallest number is even.[/hide]"
+        }
+    ]
+}

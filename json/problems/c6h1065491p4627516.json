@@ -1,0 +1,280 @@
+{
+    "source": "2015 Final Korean Mathematical Olympiad Day 2 Problem 5",
+    "tags": [
+        "number theory",
+        "Recurrence"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "rkm0959",
+                "id": 222968
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 22, 2015, 7:21 AM",
+                "year": 2015,
+                "month": 3,
+                "day": 22,
+                "hour": 7,
+                "minute": 21,
+                "formatted": "22.03.2015 07:21"
+            },
+            "text": "For a fixed positive integer $k$, there are two sequences $A_n$ and $B_n$.\nThey are defined inductively, by the following recurrences.\n$A_1 = k$, $A_2 = k$, $A_{n+2} = A_{n}A_{n+1}$\n$B_1 = 1$, $B_2 = k$, $B_{n+2} = \\frac{B^3_{n+1}+1}{B_{n}}$\nProve that for all positive integers $n$, $A_{2n}B_{n+3}$ is an integer."
+        },
+        {
+            "author": {
+                "name": "rkm0959",
+                "id": 222968
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Mar 22, 2015, 9:20 AM",
+                "year": 2015,
+                "month": 3,
+                "day": 22,
+                "hour": 9,
+                "minute": 20,
+                "formatted": "22.03.2015 09:20"
+            },
+            "text": "Hints[hide]My proof involves canceling powers of $k$, and then induction on $n$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "rkm0959",
+                "id": 222968
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jun 6, 2015, 9:18 PM",
+                "year": 2015,
+                "month": 6,
+                "day": 6,
+                "hour": 21,
+                "minute": 18,
+                "formatted": "06.06.2015 21:18"
+            },
+            "text": "Wrong Solution[hide]Let $F_n$ be the Fibonacci Sequence, which satisfies $F_1 = 1$, $F_2 = 1$, and $F_{n} = F_{n-1} + F_{n-2}$\n\nBefore we startWhenever we say that $f(k)$ and $g(k)$ are relatively prime, we mean that they are relatively prime as polynomials.\nFor example, say $k=2$ and $f(k)=3k+5$ and $g(k)=5k^2+13$.\nEven though $f(k) = 11$ and $g(k) = 33$, $f(k)$ and $g(k)$ are relatively prime because as polynomials, they don't share a factor.\n\nClaim 1. $A_{n} = k^{F_{n}}$ for all positive integers $n$\nProof of Claim 1 We induct on $n$.\nBase Case $n=1$, $n=2$ is given in the problem statement.\nAssume that the result holds when $n=k-2$, $n=k-1$. We will show that the result will hold when $n=k$.\nSince $k^{F_{k}} = k^{F_{k-1}} \\times k^{F_{k-2}}$ and $A_{k} = A_{k-1}A_{k-2}$, we are done by induction. $\\blacksquare$\n\nNow, write $B_{n}$ as a fraction of polynomials.\nWrite $B_{n} = \\frac{f_n(k)}{g_n(k)} \\times k^{-C_n}$, where $k$ does not divide $f_n(k)$ and $g_n(k)$, and $f_n(k)$ and $g_n(k)$ are relatively prime polynomials.\n\nClaim 2. $C_{n} = 3C_{n-1} - C_{n-2}$ for all $n$.\nProof of Claim 2. Directly applying the given recursion, we can get that\n$\\frac{f_n(k)}{g_n(k)} \\times k^{-C_n}$ = $\\frac{(f^3_{n-1}(k)+g^3_{n-1}(k) \\times k^{3C_{n-1}}) \\times g_{n-2}(k)}{f_{n-2}(k) \\times g^3_{n-1}(k)} \\times k^{-(3C_{n-1}-C_{n-2})}$.\nSince $(f^3_{n-1}(k)+g^3_{n-1}(k) \\times k^{3C_{n-1}}) \\times g_{n-2}(k)$ and $f_{n-2}(k) \\times g^3_{n-1}(k)$ are relatively prime to k, we are done. $\\blacksquare$\n\nClaim 3. $C_{n+3} = F_{2n}$ for all n.\nProof of Claim 3. Calculate $C_1$ and $C_2$ by hand and use Claim 2 to check that the claim works for $n=1,2,3,4$\nWe proceed with induction on $n$.\n$F_{2n} = 3F_{2n-2} - F_{2n-4}$ and $C_{n} = 3C_{n-1} - C_{n-2}$ gives that $C_{n+3} = F_{2n}$ for all $n$ $\\blacksquare$\n\nLet $D_{n} = B_{n} \\times k^{C_{n}}$. It suffices to show that $D_{n}$ is an integer.\nClaim 4. $D_{n+2} =\\frac{D^3_{n+1}+k^{3C_{n+1}}}{D_{n}}$\nProof of Claim 4 Direct from the recurrence of $B_{n}$, Claim 2, and the definition for $D_{n}$ $\\blacksquare$\n\nClaim 5. If $D_{i}$ are all integers for all $i\\le n$, the gcd of $D_{i}$ and $D_{i-1}$ is $1$ for all $i\\le n$.\nProof of Claim 5. From Claim 4, it suffices to show that gcd of $D_{i}$ and $k$ is 1.\nThis is straightforward by induction and Claim 4.\nCheck that $D_3 = k^3+1$ and the recurrence for $D_{n}$ will finish the proof. $\\blacksquare$\n\nClaim 6. $D_3, D_4, D_5, D_6$ are all integers.\nProof of Claim 6. Bash!\n\nProof. We proceed with induction. The base cases are solved in Claim 6.\nWe induct from $n-2$ to $n+2$.\n$D_{n+2}$ is an integer $\\iff$ $D_{n+1} \\equiv -k^{3C_{n+1}} \\mod{D_{n}}$\n$\\iff$ $(D^3_{n}+k^{3C_{n}}) \\equiv -D^3_{n-1} \\times k^{3C_{n+1}} \\mod{D_{n}}$ (Claim 5)\n$\\iff$ $k^{9C_{n}} \\equiv -k^{3C_{n+1}} \\times D^3_{n-1} \\mod{D_{n}}$\n$\\iff$ $k^{3C_{n-1}} \\equiv -D^3_{n-1} \\mod{D_{n}}$ (Claim 3)\n$\\iff$ $D_{n-2}$ is an integer. We are done. $\\blacksquare$[/hide]\nThis was my solution at the contest, can you guys verify this?\n(My solution was more rigorous than this in the actual contest though)"
+        },
+        {
+            "author": {
+                "name": "rkm0959",
+                "id": 222968
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jun 6, 2015, 9:47 PM",
+                "year": 2015,
+                "month": 6,
+                "day": 6,
+                "hour": 21,
+                "minute": 47,
+                "formatted": "06.06.2015 21:47"
+            },
+            "text": "This took me an hour to write... Need to practice with LATEX more...."
+        },
+        {
+            "author": {
+                "name": "VyasR",
+                "id": 237429
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jun 6, 2015, 9:51 PM",
+                "year": 2015,
+                "month": 6,
+                "day": 6,
+                "hour": 21,
+                "minute": 51,
+                "formatted": "06.06.2015 21:51"
+            },
+            "text": "WOW! NICE LATEX!!!!!"
+        },
+        {
+            "author": {
+                "name": "polya78",
+                "id": 110389
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jun 11, 2015, 11:18 PM",
+                "year": 2015,
+                "month": 6,
+                "day": 11,
+                "hour": 23,
+                "minute": 18,
+                "formatted": "11.06.2015 23:18"
+            },
+            "text": "Let $B_n(x)=P_n(x)/Q_n(x)$.   Then,\n$B_n(x)=\\frac{Q_n(x)}{Q_{n+1}^3(x)}\\frac{P_{n+1}^3(x)+Q_{n+1}^3(x)}{P_n(x)}$\n\nIf $n\\ge 3$ then if $B_n(x)=0, B_{n-1}(x)=v$, where $v^3+1=0$, and $B_{n+1}(x)=-v^2$, also a third root of $-1$.  So if $z$ is a kth root of $P_n(x)=0$, $z$ is a kth root of $P_{n-1}(x)-vQ_{n-1}(x)=0$, for one of the three possible values of $v$, and also a kth root of  $P_{n+1}(x)+v^2Q_{n+1}(x)=0$.  Hence $P_n(x)$ divides $P_{n+1}^3(x)+Q_{n+1}^3(x)$.\n\nI won't bother to repeat the induction argument that shows that both the Q's and A's are powers of $x$ with Fibonacci exponents."
+        },
+        {
+            "author": {
+                "name": "shinichiman",
+                "id": 109227
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Mar 13, 2016, 11:20 AM",
+                "year": 2016,
+                "month": 3,
+                "day": 13,
+                "hour": 11,
+                "minute": 20,
+                "formatted": "13.03.2016 11:20"
+            },
+            "text": "\n\nrkm0959 wrote:\nClaim 5. If $D_{i}$ are all integers for all $i\\le n$, the gcd of $D_{i}$ and $D_{i-1}$ is $1$ for all $i\\le n$.\nProof of Claim 5. From Claim 4, it suffices to show that gcd of $D_{i}$ and $k$ is 1.\nThis is straightforward by induction and Claim 4.\nCheck that $D_3 = k^3+1$ and the recurrence for $D_{n}$ will finish the proof. $\\blacksquare$\n\nI don't think it's true. Take $\\gcd \\left(  D_i,D_{i-1} \\right)=2$ with $2 \\mid k$  and it still satisfies the condition. We will have $2 \\nmid D_3$ but $2 \\mid D_i$ with $i \\ge 4$.\nWe can prove that $\\gcd \\left( D_i,D_{i-1} \\right) \\in \\{ 1,2 \\}$."
+        },
+        {
+            "author": {
+                "name": "rkm0959",
+                "id": 222968
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Mar 13, 2016, 12:23 PM",
+                "year": 2016,
+                "month": 3,
+                "day": 13,
+                "hour": 12,
+                "minute": 23,
+                "formatted": "13.03.2016 12:23"
+            },
+            "text": "Yep.. I realized that my proof was flawed very recently "
+        },
+        {
+            "author": {
+                "name": "shinichiman",
+                "id": 109227
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Mar 13, 2016, 12:46 PM",
+                "year": 2016,
+                "month": 3,
+                "day": 13,
+                "hour": 12,
+                "minute": 46,
+                "formatted": "13.03.2016 12:46"
+            },
+            "text": "\n\nrkm0959 wrote:\nYep.. I realized that my proof was flawed very recently \n\n\nNeed time to check this[hide]Let me finish it off for you. \n\nProve that $\\gcd \\left( D_i,D_{i-1} \\right)=2^w$ is possible. Using your recursion in Claim 4, if $\\gcd (D_{n+2},D_{n+1})=d>1$ then let $p$ be any prime divisor of $d$, we will have that $p \\mid k$. From this and $D_{n+1}D_{n-1}=D_n^3+k^{3C_n}$ so $p \\mid D_n$. This will continue until $p \\mid D_5,D_4$ but we have $D_4= (k^3+1)^3+1$ so $p=2$. Hence, $\\gcd \\left( D_i,D_{i-1} \\right)=2^w, \\; (i \\ge 5)$.\n\nWe need another claim in order to prove that $D_{n+3}$ is an integer for the case $\\gcd (D_i,D_{i-1})=2^w$.\n\nClaim 7. If $\\gcd (D_i,D_{i-1})=2^w$ for $i \\ge 5$ then $v_2(D_{i+1})=3v_2(D_i)-v_2(D_{i-1})$ and $v_2(D_{i+1})< C_{i+1}$.\nProof.We proceed with induction on $n$. Since $2 \\mid k$ and $D_4=(k^3+1)^3+1$ so $v_2(D_4)=1$. We have $D_5= (k^3+1)^2+1$ so $v_2(D_5)=1< C_5=3$.\n\nIf it true till $n$, which means $v_2(D_n)=3v_2(D_{n-1})-v_2(D_{n-2})$ and $v_2(D_n)<C_n$. then applying the recursion in Claim 4, note that $$v_2\\left( D_{n}^3 \\right)= 3v_2(D_{n})<3C_{n} \\le v_2 \\left( k^{3C_{n}} \\right),$$so from $D_{n+1}D_{n-1}=D_n^3+k^{3C_n}$ we have $$v_2(D_{n+1})= 3v_2(D_{n})-v_2(D_{n-1}).$$Now we need to prove $v_2(D_{n+1})<C_{n+1}$. Note that from Claim 2 we also have $C_n=3C_{n-1}-C_{n-2}$ and $C_4= 1, C_5= 3$. $v_2(D_{n+1})$ is also a recursion (with $D_4=1,D_5=1$) so the idea is to find the closed form of these two and prove the inequality (hope someone can find a better way to prove this).   $\\blacksquare$\n\nBack to the problem.\n\nWe will prove $D_{n+3}$ is an integer with $\\gcd (D_i,D_{i-1})=2^w$. We induct on $n$, assume that $D_n,D_{n+1},D_{n+2}$ are all integers. We have $D_{n+3}= \\frac{D_{n+2}^3+k^{3c_{n+2}}}{D_{n+1}}$ so it suffices to prove $D_{n+1} \\mid D_{n+2}^3+k^{3c_{n+2}}$.\n\nNow, we have $$\\begin{aligned} D_{n+2}^3+k^{3c_{n+2}} & = \\left( \\frac{D_{n+1}^3+k^{3c_{n+1}} }{D_n} \\right)^3+k^{3c_{n+2}}, \\\\ & = \\frac{D_{n+1}^3 \\cdot L + k^{3c_{n+2}} \\left( D_n^3+ k^{9c_{n+1}-3c_{n+2}} \\right) }{D_n^3}, \\\\ & = \\frac{D_{n+1}^3 \\cdot L + k^{3c_{n+2}} \\left( D_n^3+ k^{3c_{n}} \\right)}{D_n^3} \\end{aligned}$$We can see that $D_{n+1} \\mid D_n^3+k^{3c_n}$ from Claim 4 so if $D_{n+1}=2^m \\cdot X$ with $2 \\nmid X$ then from above, we obtain $X \\mid D_{n+2}^3+k^{3c_{n+2}}$. The rest is to prove that $v_2 \\left( D_{n+2}^3+k^{3c_{n+2}} \\right)> v_2(D_{n+1})$, which is true since $c_{n+2}>v_2(D_{n+2})>v_2(D_{n+1})$.\nHence, $D_{n+1} \\mid D_{n+2}^3+k^{3c_{n+2}}$.\n\nThus, if $\\gcd (D_i, D_{i-1})=2^w$ for $i \\ge 5$ then the statement is still true.[/hide]"
+        },
+        {
+            "author": {
+                "name": "freefrom_i",
+                "id": 234232
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Oct 7, 2016, 4:55 PM",
+                "year": 2016,
+                "month": 10,
+                "day": 7,
+                "hour": 16,
+                "minute": 55,
+                "formatted": "07.10.2016 16:55"
+            },
+            "text": "Instead of $k$ we can put $x $ and assume that $D_i$ is a polynomial with integer coefficient for each  $i$ then we have $\\gcd (D_i, D_{i-1})=1$"
+        },
+        {
+            "author": {
+                "name": "ScienceHouse",
+                "id": 277433
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Feb 5, 2017, 11:52 AM",
+                "year": 2017,
+                "month": 2,
+                "day": 5,
+                "hour": 11,
+                "minute": 52,
+                "formatted": "05.02.2017 11:52"
+            },
+            "text": "\n\nshinichiman wrote:\nClaim 7. If $\\gcd (D_i,D_{i-1})=2^w$ for $i \\ge 5$ then $v_2(D_{i+1})=3v_2(D_i)-v_2(D_{i-1})$ and $v_2(D_{i+1})< C_{i+1}$.\nProof.[hide]We proceed with induction on $n$. Since $2 \\mid k$ and $D_4=(k^3+1)^3+1$ so $v_2(D_4)=1$. We have $D_5= (k^3+1)^2+1$ so $v_2(D_5)=1< C_5=3$.\n\nIf it true till $n$, which means $v_2(D_n)=3v_2(D_{n-1})-v_2(D_{n-2})$ and $v_2(D_n)<C_n$. then applying the recursion in Claim 4, note that $$v_2\\left( D_{n}^3 \\right)= 3v_2(D_{n})<3C_{n} \\le v_2 \\left( k^{3C_{n}} \\right),$$so from $D_{n+1}D_{n-1}=D_n^3+k^{3C_n}$ we have $$v_2(D_{n+1})= 3v_2(D_{n})-v_2(D_{n-1}).$$Now we need to prove $v_2(D_{n+1})<C_{n+1}$. Note that from Claim 2 we also have $C_n=3C_{n-1}-C_{n-2}$ and $C_4= 1, C_5= 3$. $v_2(D_{n+1})$ is also a recursion (with $D_4=1,D_5=1$) so the idea is to find the closed form of these two and prove the inequality (hope someone can find a better way to prove this).   $\\blacksquare$[/hide]\n\n\nI think $D_5$ should be $(k^3+1)^8+3(k^3+1)^5+3(k^3+1)^2+1$, so $v_2(D_5)$ is at least $3$."
+        },
+        {
+            "author": {
+                "name": "for63434",
+                "id": 278834
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Mar 19, 2017, 6:37 PM",
+                "year": 2017,
+                "month": 3,
+                "day": 19,
+                "hour": 18,
+                "minute": 37,
+                "formatted": "19.03.2017 18:37"
+            },
+            "text": "My solution...\nIt is easy to see that $A_n=k^{F_n}$\nstep 1. Let $B_t=C_t/k^{F_{2t-3}}$,, then  we only need to show that $C_n$ is an integer\nstep 2. using the recurrence formular of $B_n$, find the recurrence formular of $C_n$\nstep 3. using the formular, find $gcd(C_n,C_{n-1})=1$\nstep 4. Now, by induction we can see that $C_n$ is an integer using the property we proved in step 3..\n(It is kind of a bash, but not much... I solved this problem in 30 minutes including bashing)"
+        },
+        {
+            "author": {
+                "name": "EagleEye",
+                "id": 233440
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Jul 7, 2020, 11:56 PM",
+                "year": 2020,
+                "month": 7,
+                "day": 7,
+                "hour": 23,
+                "minute": 56,
+                "formatted": "07.07.2020 23:56"
+            },
+            "text": "\n\nrkm0959 wrote:\nYep.. I realized that my proof was flawed very recently \n\n\nshinichiman wrote:\nClaim 7. If $\\gcd (D_i,D_{i-1})=2^w$ for $i \\ge 5$ then $v_2(D_{i+1})=3v_2(D_i)-v_2(D_{i-1})$ and $v_2(D_{i+1})< C_{i+1}$.\n\n\nSome nasty problems with $2$ can be easily solved by dropping $2$ from $k$. More precisely,\nif we let $k = 2^l m$, $l\\geq 0$, $m$ is odd, and $D_n = m^{F_{2n}} B_{n+3}$. Then we get\n$$D_{n+1} = \\frac{D_n^3 + m^{3F_{2n}}}{D_{n-1}}$$Since $m$ is odd, we can prove that $\\gcd(D_n,D_{n-1}) = \\gcd(D_n,m)=1$ for every non-negative integer $n$ by \"rkm0959\"'s original arguments.\n\n\nfreefrom_i wrote:\nInstead of $k$ we can put $x $ and assume that $D_i$ is a polynomial with integer coefficient for each  $i$ then we have $\\gcd (D_i, D_{i-1})=1$\n\nThis idea does not work unless additional arguments are provided. To apply this idea on \"rkm0959\"'s proof directly, we need $P, Q\\in\\mathbb{Z}[x]$ s.t. $PD_i + QD_{i-1}=1$. But we cannot guarantee that, even though $D_i$ and $D_{i-1}$ don't have any common factor."
+        },
+        {
+            "author": {
+                "name": "yayups",
+                "id": 177841
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2020, 4:54 AM",
+                "year": 2020,
+                "month": 7,
+                "day": 17,
+                "hour": 4,
+                "minute": 54,
+                "formatted": "17.07.2020 04:54"
+            },
+            "text": "Solved with pinetree1.\n\nLet $f_n(X)$ be the sequence of rational functions satisfying $f_1=1$, $f_2=X$, and \\[f_{n+2}=\\frac{f_{n+1}^3+1}{f_n}.\\]We have the following key claim.\n\nClaim:  For each $n$, we have that $f_n$ is actually a Laurent polynomial (i.e. a finite integer linear combination of $X^m$ where $m$ ranges over all integers). Furthermore, $X^Nf_n$ and $X^Nf_{n-1}$ share no non-monomial polynomial factor where $N$ is large enough such that $X^Nf_n$ and $X^N f_{n-1}$ are integer polynomials.\n\nProof:  The proof is by induction, with the base cases of $n\\le 4$ verified by hand.\n\nNow suppose it is true for $1,\\ldots,n$, we'll show it for $n+1$. Indeed, we have \\[f_{n+1} = \\frac{f_n^3+1}{f_{n-1}} = \\frac{(f_{n-1}^3+1)^3+f_{n-2}^3}{f_{n-1}f_{n-2}^3}=:\\frac{P}{Q}.\\]To show that this is a Laurent polynomial, it suffices to show that any polynomial factor of the numerator of $Q$ that is an irreducible polynomial to some power divides the numerator of $P$. Indeed, since the numerators of $f_{n-1}$ and $f_{n-2}$ don't share any factors (by the inductive hypothesis), it suffices to show that $P/f_{n-1}$ and $P/f_{n-2}^3$ are Laurent polynomials.\n\nIndeed, we have \\[P/f_{n-1} = f_{n-1}^2(3+3f_{n-1}^3+f_{n-1}^6) + \\frac{1+f_{n-2}^3}{f_{n-1}} = f_{n-1}^2(3+3f_{n-1}^3+f_{n-1}^6)+f_{n-3},\\]which is clearly a Laurent polynomial. Furthermore, \\[P/f_{n-2}^3 = 1+f_n^3,\\]which is also clearly a Laurent polynomial. Thus, $f_{n+1}$ is a Laurent polynomial.\n\nNow we show that $f_{n+1}$ and $f_n$ share no non-monomial factors in their numerator. Indeed, suppose they shared a factor $g$, which is an integer polynomial. We see that \\[1=f_{n+1}f_{n-1}-f_n^3,\\]so $g$ must divide $1$, which is not possible. This proves the claim entirely. $\\blacksquare$\n\nGiven the claim, we have the following bound.\n\nClaim:  Let $a_n$ be the least non-negative integer such that $x^{a_n}f_n$ is an integer polynomial. Then, \\[a_{n+1}\\le 3a_n-a_{n-1}.\\]\nProof:  We have \\[f_{n+1}f_{n-1}=f_n^3+1,\\]so \\[(f_{n+1}\\cdot x^{3a_n-a_{n-1}})\\cdot(f_{n-1}\\cdot x^{a_{n-1}})=(f_n\\cdot x^{a_n})^3 + 1.\\]Note that $f_{n-1}\\cdot x^{a_{n-1}}$ has nonzero constant term, so if $f_{n+1}\\cdot x^{3a_n-a_{n-1}}$ is not a polynomial, then neither is $(f_n\\cdot x^{a_n})^3 + 1$, which is clearly false, so $f_{n+1}\\cdot x^{3a_n-a_{n-1}}$ is a polynomial. Thus, \\[a_{n+1}\\le 3a_n-a_{n-1},\\]as desired. $\\blacksquare$\n\nNow by plugging in $k$ into $f_n$, we see that we'd be done as long as $a_n\\le F_{2n}$. We show this now. The main claim is that we can iterate the inequality from the claim to get that \\[a_{n+1}\\le F_{2k} a_{n-k+2} - F_{2k-2}a_{n-k+1}\\]for all $2\\le k\\le n-2$. Indeed, taking $k=n-2$ gives the desired result since $a_4=1$ and $a_3=0$, so in fact, we have $a_{n+1}\\le F_{2n-4}$, so $a_n\\le F_{2n-6}$, so we're done."
+        },
+        {
+            "author": {
+                "name": "mathaddiction",
+                "id": 524652
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Oct 7, 2020, 10:37 AM",
+                "year": 2020,
+                "month": 10,
+                "day": 7,
+                "hour": 10,
+                "minute": 37,
+                "formatted": "07.10.2020 10:37"
+            },
+            "text": "Let $C_n=A_{2n}B_n$. Now\n$$\\frac{C_{n+2}}{A_{2(n+2)}}=\\frac{\\left(\\frac{C_{n+1}}{A_{2(n+1)}}\\right)^3+1}{\\frac{C_{n}}{A_{2n}}}$$Notice that $A_{2n+4}=\\frac{A_{2n+2}^3}{A_{2n}}$. Hence the terms with $A$ cancelled. and we have\n$$C_{n+2}=\\frac{C_{n+1}^3+A_{2n+2}^3}{C_n}\\qquad (1)$$Now we have\n$$C_{n+1}=\\frac{C_{n}^3+A_{2n}^3}{C_{n-1}}\\qquad (2)$$and\n$$C_{n}=\\frac{C_{n-1}^3+A_{2n-2}^3}{C_{n-2}}\\qquad(3)$$Now assume $C_1,C_2,...,C_{n+1}$ are all integers. Then from $(2)$\n$$C_{n+1}^3\\equiv A_{2n}^9C_{n-1}^{-3}\\pmod {C_n}$$From $(3)$, $C_{n-1}^3\\equiv -A_{2n-2}^3\\pmod{C_n}$\nHence $C_{n+1}^3+A_{2n+2}^3\\equiv -A_{2n+2}^3+A_{2n+2}^3\\equiv 0\\pmod{C_n}$\nThis compeltes the proof."
+        }
+    ]
+}

@@ -1,0 +1,624 @@
+{
+    "source": "2016 IMO Shortlist C5",
+    "tags": [
+        "combinatorics",
+        "IMO Shortlist",
+        "Extremal combinatorics",
+        "Hi"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "cjquines0",
+                "id": 171325
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 19, 2017, 7:32 PM",
+                "year": 2017,
+                "month": 7,
+                "day": 19,
+                "hour": 19,
+                "minute": 32,
+                "formatted": "19.07.2017 19:32"
+            },
+            "text": "Let $n \\geq 3$ be a positive integer. Find the maximum number of diagonals in a regular $n$-gon one can select, so that any two of them do not intersect in the interior or they are perpendicular to each other."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 19, 2017, 8:35 PM",
+                "year": 2017,
+                "month": 7,
+                "day": 19,
+                "hour": 20,
+                "minute": 35,
+                "formatted": "19.07.2017 20:35"
+            },
+            "text": "The answer is $n-3$ when $n$ is odd, and $n-2$ when $n$ is even.\n\nFirst, if $n$ is odd, then there are no perpendicular diagonals at all! (Look at the intercepted arcs.) Then, the maximum is just $n-3$, achieved at any triangulation.\n\nNow assume $n$ is even. We prove that $n-2$ is a maximum. Let $\\mathcal P$ denote the polygon. Paint red any diagonal which intersects another diagonal inside $\\mathcal P$. If we consider two intersecting red diagonals $d_1$ and $d_2$, we observe that they partition $\\mathcal P$ into four regions, each of which does not contain a diameter of $\\mathcal P$. So any other diagonal intersecting $d_1$ or $d_2$ must be perpendicular to them. Consequently, all the red diagonals are parallel to either $d_1$ or $d_2$, i.e.\\ they all ``go in the same direction''.\n\n[asy][asy] int N = 20; pair[] A = new pair[N]; size(7cm);\n\nfor (int i=0; i<N; ++i) { \tA[i] = dir(360*i/N); }\n\ndraw(unitcircle, lightblue); for (int i=0; i<N-1; ++i) { \tdraw(A[i]--A[i+1], lightblue); } draw(A[N-1]--A[0], lightblue);\n\n\n\ndraw(A[6]--A[14], red); draw(A[10]--A[0], red); draw(A[7]--A[13]--A[17]--A[3]--cycle, red); draw(A[8]--A[12]--A[18]--A[2]--cycle, red);\n\ndraw(A[8]--A[10], grey); draw(A[12]--A[10], grey); draw(A[4]--A[6]--A[3], grey); draw(A[0]--A[2], grey); draw(A[0]--A[18], grey); draw(A[15]--A[17]--A[14], grey);\n\nfor (int i=0; i<N; ++i) { \tdot((string) i, A[i], A[i], blue); } [/asy][/asy]\n\nNow a double-count will finish from here. Suppose that there are $k$ red diagonals. Note that the longest red diagonals in each direction are not the vertices of a red rectangle. So at most $n-(k+2)$ vertices touch no red diagonal. Each such vertex can contribute an additional diagonal in the region of the mesh. So the total number is at most $k + \\left( n-(k+2) \\right) = n-2$.\n\nIn particular, equality is sharp as long as only two red diagonals are not part of a red rectangle, and each of the remaining regions is triangulated as much as possible. Some particular examples:\n\nFor even $n$, one may take just two red diagonals.\nWhen $4 \\mid n$, one may take all diagonals \tparallel to two perpendicular major diagonals.\n\\dots\n\n\n\n\nRemark:  \tThis is a very global problem, \twith multiple equality cases motivating the double-counting. \t(Thus it is pretty rigid.)\n\nRemark:  \tThere is not much special about a regular $n$-gon in this solution. \tIn fact, any cyclic polygon has at most $n-2$ diagonals as described."
+        },
+        {
+            "author": {
+                "name": "anantmudgal09",
+                "id": 243741
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Sep 25, 2017, 9:54 PM",
+                "year": 2017,
+                "month": 9,
+                "day": 25,
+                "hour": 21,
+                "minute": 54,
+                "formatted": "25.09.2017 21:54"
+            },
+            "text": "\n\ncjquines0 wrote:\nLet $n \\geq 3$ be a positive integer. Find the maximum number of diagonals in a regular $n$-gon one can select, so that any two of them do not intersect in the interior or they are perpendicular to each other.\n\n\nSolution[hide]Answer. Let $f(n)$ denote the desired maximum number. Then $$f(n)=\\begin{cases} n-3 \\qquad \\text{if} \\, \\, \\, n \\equiv 1 \\pmod{2} \\\\ n-2 \\qquad \\text{otherwise} \\end{cases}$$for all $n \\ge 3$.\n\nConstruction. For $n$ odd consider a vertex-triangulation. For $n$ even, again consider a vertex-triangulation and append the diagonal joining adjacent vertices.\n\nBound. For $n$ odd, no two diagonals of the polygon can be perpendicular. Now an easy induction shows that no more than $n-3$ pairwise non-intersecting diagonals can be drawn in an $n$-gon, proving the claim.\n\nFor $n$ even, pick a bunch of $h$ horizontal and $v$ vertical diagonals (henceforth dubbed aligned) intersecting strictly within the polygon, with $(h+v)$ as large as possible. These split the polygon in several arcs, of which say $N$ are non-empty. Note that any diagonal we may draw must be either\n\nA:  among the aligned diagonals; or\nB: join two points within the same arc; or\nC:  perpendicular to aligned diagonal, with one vertex inside an arc.\n\nNote that any non-empty arc with $a$ inner points can contribute no more than $(a-1)$ diagonals to $B$ so $|B| \\le (n-2(h+v)-N)$.\n\nClaim. $|C|+2 \\le (h+v)$ if $\\min(h,v)>0$.\n\n(Proof) Note that each diagonal in $C$ arises uniquely from a vertex of an aligned diagonal. Suppose both vertices of $\\overline{XY}$ contribute a diagonal to $C$; then we have a rectangle $WXYZ$ with $\\overline{WX}, \\overline{YZ}$ in $C$. Now we may append $\\overline{WZ}$ to the set of aligned diagonals, but that contradicts maximality of $(h+v)$.\n\nTo conclude, we remark that the longest horizontal/vertical diagonal contributes nothing to $C$. Hence $|C|+2 \\le (h+v)$. $\\blacksquare$\n\n\nFinally, we see that $$f(n)=|A|+|B|+|C| \\le (h+v)+(n-2(h+v)-N)+(h+v-2)=(n-2)-N \\le (n-2)$$proving the claim. $\\blacksquare$[/hide]"
+        },
+        {
+            "author": {
+                "name": "Kayak",
+                "id": 345008
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jul 29, 2018, 9:33 PM",
+                "year": 2018,
+                "month": 7,
+                "day": 29,
+                "hour": 21,
+                "minute": 33,
+                "formatted": "29.07.2018 21:33"
+            },
+            "text": "Long and possibly wrong solution[hide](Some steps are not properly explained, but that would double the length of this).  I claim the answer is $n - 3$ for $n$ odd and $n-2$ for $n$ even. Number the vertices $v_1, \\cdots, v_n$ and let $\\omega$ be the circumcircle of the regular $n$-gon. The proofI claim that there's no perpendicular diagonals. Indeed, if there's two perpendicular diagonals $v_av_b$ and $v_cv_d$, sending $\\omega$ to the unit circle and letting $\\zeta := e^{\\frac{i \\pi}{n}}$, we see $\\zeta^a\\zeta^b+ \\zeta^c \\zeta^d = 0$, or $\\zeta^{a+b-c-d} = -1$. But as $n$ is odd, it's impossible to find integer $k$ such that $\\zeta^k = -1$, a contradiction.\n\nSo the question for odd $n$ is asking for the maximum number of nonintersecting diagonals in a regular $n$-gon. It's well known to be $n-3$, hence done. for $n$ odd is easy, so assume $n$ is even. The construction achieving $n-2$ is join $v_1$ to $v_3, v_4, \\cdots, v_{n-2}$ and also join $v_{\\frac{n}{2}}v_{\\frac{n}{2}+2}$.\n\nDefine the core of the $n$-gon as the regular polygon minus it's boundary, i.e the \"interior\" of the polygon. Now through the solution, a diagonal refers to a diagonal of a $n$-gon which is part of the configuration (not any arbitrary diagonal of the $n$-gon). If no two diagonals interesect in the core, then the answer is $n-3$. But as the construction shows, it's not optimal, so in the optimal configuration atleast two diagonals, $v_av_b$ and $v_cv_d$ intersects in the interior (and hence $v_av_b \\perp v_cv_d$).\n\nDefine a diagonal to be horizontal if it's parallalel to $v_av_b$ and there's atleast one diagonal with which it intersect in the core (note that if a diagonal is parallel to $v_av_b$ but doesn't intersect any other diagonal inside the core it wouldn't be called horizontal). Define a diagonal to be vertical if it's parallel to $v_cv_d$ and there's atleast one diagonal with which it intersect in the core. Call a diagonal to be smelly if it's neither horizontal, not vertical.\n\nIt can be checked easily that all intersecting diagonals are either horizontal or vertical, smelly diagonals don't intersect with horizontal or vertical diagonals.\n\nColor a vertex $v$ black if there's either a horizontal or a vertical diagonal emanting from $v$, white otherwise.\n\n Claim-1  $ \\text{Number of smelly diagonals} \\leq \\text{Number of white vertices}$\nProofThe proof of this is kinda similar to this proof - we assign a white vertex to each of the smelly segments such that no white vertex is assigned to two smelly diagonals. Let $S = \\{d_1, \\cdots, d_m \\}$ be the set of smelly diagonals, with $d_1 \\leq d_2 \\leq \\cdots d_m$ (in terms of length), and $W = \\{w_1, \\cdots, w_k \\}$ be the set of white vertices.\n\nIt can be easily checked that for any $j$, if $d_{j} = v_pv_q$ then the minor arc $\\widehat{v_pv_q}$ doesn't contain any black vertex inside (not counting the boundary since $v_p, v_q$ might be black) the arc, and it contains more than one vertex $w$ (which then must be white) of the regular polygon other than $v_p, v_q$.\n\nLet $d_1 = v_pv_q$, then by the above para we can find $w$ inside the minor arc $\\widehat{v_pv_q}$ with $w \\neq v_p, w \\neq v_q$. Assign $w$ to $d_1$.\n\nNow suppose you have inductively (and injectively) assigned vertices to $d_1, \\cdots, d_{i}$. For the inductive step for $d_{i+1} = v_pv_q$, it's easy to see (just check that atleast one of the immediate neighbor of $v_p, v_q$ in $\\widehat{v_pv_q}$ - must be white and not previously assigned if $i < m$) you can find $w' \\in \\widehat{v_pv_q}$ such that $w' \\neq v_p, v_q$ and $w'$ is not assigned to any of $d_1, \\cdots, d_i$. Assign $w'$ to $d_{i+1}$. We're done by induction\n\nCall a black vertex $v$ to be tasty if there's both a horizontal and a vertical diagonal emanting from $v$.\n\nClaim-2 $\\text{Number of horizontal diagonals + Number of vertical diagonals} \\geq 2 + \\text{Number of tasty vertices}$\nProof Lemma  Let $G$ be a bipartite graph with for all $w \\in G$, $\\text{deg}[w] \\leq 2$. Then $|V_G| - |E_G| \\geq 0$.\nProofWe induct on the number of connected components of $G$. By the degree condition, it's well known that $G$ can be written as union of disjoint (even) cycles and paths and disjoint vertices.\n\nIf there's only one connected component, then it's either a cycle (then $|V_G| - |E_G| = 0$) or a path/only one vertex (then $|V_G| - |E_G| = 1$). In either way, we're done for the base case.\n\nFor the inductive step, if there's cycle then delete this cycle and the vertices part of this cycle (this keeps $|V_G| - |E_G|$ invariant), or if there's no cycle then delete any path/disjoint vertex (then $|V_G| - |E_G|$ decreases by exactly one). In either way, we're done.\n\nLet $H_1, \\cdots, H_h$ be the horizontal diagonals, and $V_1, \\cdots, V_v$ be the vertical diagonals. Now construct a bipartite graph $G$ with $H_iV_j$ joined iff the diagonals $H_i, V_j$ intersect on a vertex on the regular polygon. It's clear that the number of edges of $G$ is the number of tasty vertices in the polygon, so we need to prove $|V_G| - |E_G| \\geq 2$, and it's also clear that for all $i, j$, we have $\\text{deg}[H_i], \\text{deg}[V_j] \\leq 2$.\n\nThere's atleast one $H_i$ such that $\\text{deg}H_i = 0$. Indeed, pick a $V_j = v_xv_y$ such that the lenght of $V_j$ is smallest. Then by definition, there's atleast one horizontal diagonal (say $H_k$) which intersects $V_j$ in the core. If $\\text{deg}[H_k]  = 2$, it's easy to see that would imply there's a $V_f$ with endpoints in the minor/major arc $\\widehat{v_xv_y}$ such that the length of $V_f$ is smaller than $V_j$,  a contradiction. Hence $\\text{deg}[H_k] = 0$.\n\nBy a similar arguement, we can find $V_e$ such that $\\text{deg}V_e = 0$. Now, let $G'$ be the graph created by deleting $H_i, V_e$  from $G$. Since $|E_{G'}| = |E_G|$ and $|V_{G'}|  = |V_G| - 2$, by applying the above lemma to $G'$, we have $|V_G| - 2 = |V_{G'}| \\leq |E_{G'}| = |E_G|$, or $|V_G| \\geq |E_G| + 2$, as desired.\n\nNow we're almost done. A standard double counting gives $2*[\\text{Number of horizontal diagonals + Number of vertical diagonals}] - \\text{Number of tasty vertices} = \\text{Number of black vertices}$. Now as clearly $\\text{Number of white vertices} = n - \\text{Number of black vertices}$, hence Claim-1 gives $\\text{Number of smelly diagonals} \\leq n - \\text{Number of black vertices}$ $$= n + \\text{Number of smelly vertices} - 2*[\\text{Number of horizontal diagonals + Number of vertical diagonals}]$$\nSo $$\\text{Total number of diagonals} = \\text{Number of smelly diagonals} + \\text{Number of horizontal diagonals} + \\text{Number of vertical diagonals} $$$$\\leq n + \\text{Number of tasty vertices} - 2*[\\text{Number of horizontal diagonals + Number of vertical diagonals}] + \\text{Number of horizontal diagonals} + \\text{Number of vertical diagonals}  $$$$ =  n + (\\text{Number of tasty vertices} - [\\text{Number of horizontal diagonals + Number of vertical diagonals}]) $$$$ \\overset{\\text{Claim-2}}{\\leq} n - 2$$, as desired.[/hide]\n\n@v_enhance[hide]What's meant by \"global\" and \"rigid\" in the remark ? Also  I don't understand (what is \"points\" and how can \"points\" \"touch\" diagonals ?) this\n\nv_Enhance wrote:\nSo at most $n-(k+2)$ points touch no red diagonal. Each such point can contribute an additional diagonal in the region of the mesh.\n\ncan you please explain a bit ? Thanks.[/hide]"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Aug 9, 2018, 11:33 PM",
+                "year": 2018,
+                "month": 8,
+                "day": 9,
+                "hour": 23,
+                "minute": 33,
+                "formatted": "09.08.2018 23:33"
+            },
+            "text": "@Kayak: by \"points\" I mean vertices of the $n$-gon. The claim is at most $n-(k+2)$ vertices are not the endpoint of any red diagonal.\n\nThe \"global\"/\"rigid\" is, err, a bit hard to describe. Sorry, I copy-pasted that from my internal notes... hadn't meant to post that. (I'll try to explain but it may not make sense: roughly \"global\" means that you 're taking a big sum over an entire space, and the \"rigid\" means there's not much freedom and that all the constructions achieving equality are of a certain shape, and you want to understand that shape pretty well.)"
+        },
+        {
+            "author": {
+                "name": "Kayak",
+                "id": 345008
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Aug 9, 2018, 11:56 PM",
+                "year": 2018,
+                "month": 8,
+                "day": 9,
+                "hour": 23,
+                "minute": 56,
+                "formatted": "09.08.2018 23:56"
+            },
+            "text": "Thanks for replying  !\n\nSome days after I posted the above post I came across one of your blog posts which clarifies what global means to some extend .\n\nv_enhance wrote:\nFor example, one of the unusual themes I teach is called Global. It\u2019s about the idea that to solve a problem, you can just kind of \u201cadd up everything at once\u201d, for example using linearity of expectation, or by double-counting, or whatever. In particular these kinds of approach ignore the \u201clocal\u201d details of the problem. It\u2019s hard to make this precise, so I\u2019ll just give two recent examples.\n\n\nYou also wrote about \"rigid\" there, I'm putting this up so people don't have to go through the link\n\nv_enhance wrote:\nThese thoughts led to the recent development of a class which I named Rigid, which is all about problems where the point is not to immediately try to prove what the question asks for, but to first step back and understand completely how a particular rigid structure (like the {\\varphi} in this problem) behaves, and to then solve the problem using this understanding.\n\n\nAnd since this is an extremal combinatorics and also a problem with a \"random condition\", I think you mean by rigid is what David Yang meant by\n\npythag011,http://artofproblemsolving.com/community/c5h420845p2384302 wrote:\nExceedingly Random Condition => Don't try to use that condition at the start\nExtremely Unflexible Structure => Extremal principle\n\n(BTW, Also please post such remarks on AoPS too (instead of confining them to your notes) so that after someone searches your posts using the keywords \"global\" or \"rigid\" one can find such problems and see the connection between them  )"
+        },
+        {
+            "author": {
+                "name": "shankarmath",
+                "id": 198826
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Feb 23, 2019, 1:56 AM",
+                "year": 2019,
+                "month": 2,
+                "day": 23,
+                "hour": 1,
+                "minute": 56,
+                "formatted": "23.02.2019 01:56"
+            },
+            "text": "Cool[hide]We claim that the answer, for even $n$, is $n-2$; equality holds in several cases (one being when we have $\\frac{n-2}{2}$ parallel lines in one direction $K$ and $\\frac{n-2}{2}$ parallel lines perpendicular to the direction $K$).\n\n\nLemma 1: The maximum number of diagonals we can draw in a convex polygon with $n$ sides such that no two diagonals intersect in the interior is $n-3$. Proof: Use strong induction. Case is trivial for $n=3$; assume that it holds and then draw an arbitrary diagonal splitting a $k$-side polygon (assuming that the result holds for $3,4,\\cdots k-1$. Then, there are $(a+1-3)+(k+1-a-3)+1=k-3$ so we are done. $\\square$\n\nLemma 2: It is not possible for two diagonals to intersect in the interior of a $n$-gon with an odd number of sides and be perpendicular.\n\nProof: Drawing some lines we have that $k(\\frac{180}{n})=90$ for some integer $k$; this leads to a contradiction because $v_2(k(\\frac{180}{n}))>v_2(90)$. Therefore, for odd $n$ it reduces to finding the maximum number of diagonals which do not intersect in the interior of the polygon. This can be easily resolved as $n-3$ applying Lemma 1 $\\square$\n\nPaint any diagonal blue if it intersects another diagonal in the interior of a polygon. Call the circumcircle of the polygon $\\Omega$.\n\nLemma 3: Any pair of blue diagonals is either parallel or perpendicular to another (not necessarily intersecting inside of the polygon). Proof: Consider any two intersecting diagonals, say $A$ and $B$. We note that these two split the circle into four regions, none of which contain a diameter of $\\Omega$. Because for any given diameter of a circle, one of two perpendicular chords must intersect the diagonal, it then follows that at least one of these diagonals will intersect $A$ or $B$; therefore, they must be perpendicular to $A$ or $B$ as desired. $\\square$\n\n\n\nThe blue lines creates a mesh-like structure of some parallel lines from left to right and some parallel lines from up to down. If there are $M$ blue lines in total (and we may assume that the number of blue lines in the left-right direction and the number of blue lines in the up-down direction are both nonzero; otherwise, this just results in a triangulation so the desired answer would be $n-3$, they must split the circle into $2M$ regions; this is true unless there are a nonzero number of diagonals in one direction and $\\frac{n}{2}-1$ diagonals in the other direction, in which case the circle is split into $n$ regions. Another exception to this case is where there are some blue rectangles  Assume that all of the blue lines are already drawn; i.e., we will not color any lines within any of these regions blue.\n\nNow color all of the blue rectangles green. Suppose that at this point there are $K$ blue lines and $L$ green rectangles (therefore there are $4L$ green lines, as a line obviously cannot be a part of multiple rectangles). These form exactly $4L+2K$ regions.\n\n\nThen, in order to maximize the number of diagonals, we can simply triangulate each region; if a region has $k$ vertices then there are $k-3$ more diagonals (this also follows from Lemma 1). Now if there $4L+2K$ regions, and let region $i$ have $a_i$ vertices. Then, we have that $$\\sum_{i=1}^{4L+2K} a_i=n+4L+2K$$If a region has $a_i$ vertices, then there are $a_i+1-3$ possible diagonals per region. Therefore, the total number of diagonals is $$\\sum_{i=1}^{4L+2K} (a_i+1-3)+4L+K=n+4L+2K-8L-4K+4L+K=n-K \\le n-2$$The last inequality follows from the fact that $K \\ge 2$; if this is not true then the desired answer is $n-3$ by Lemma 1.\n\nOn the other hand if there are already $n$ regions in the circle, we can maximize the number of diagonals (which is $n-2$), and because no further triangulations are possible, $n-2$ is the maximum in this case as well, so we are done. $\\blacksquare$[/hide]"
+        },
+        {
+            "author": {
+                "name": "mastermind.hk16",
+                "id": 354898
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Feb 23, 2019, 6:21 AM",
+                "year": 2019,
+                "month": 2,
+                "day": 23,
+                "hour": 6,
+                "minute": 21,
+                "formatted": "23.02.2019 06:21"
+            },
+            "text": "I claim that the answer is $n-3$ when $n$ is odd and $n-2$ when $n$ is even.\nFor that the following constructions work,\n\n[asy][asy]\n /* Geogebra to Asymptote conversion, documentation at artofproblemsolving.com/Wiki go to User:Azjps/geogebra */\nimport graph; size(5cm); \nreal labelscalefactor = 0.5; /* changes label-to-point distance */\npen dps = linewidth(0.7) + fontsize(10); defaultpen(dps); /* default pen style */ \npen dotstyle = black; /* point style */ \nreal xmin = -7.14, xmax = 12.58, ymin = 1.91, ymax = 13.77;  /* image dimensions */\npen rvwvcq = rgb(0.08235294117647059,0.396078431372549,0.7529411764705882); pen wrwrwr = rgb(0.3803921568627451,0.3803921568627451,0.3803921568627451); \n\ndraw((-5.08,7.41)--(-3.62,7.37)--(-2.678431629987527,8.486534372328975)--(-2.9643150770764732,9.91882996147269)--(-4.262374274649304,10.588338975300422)--(-5.595144171351539,9.990907470904885)--(-5.959021851415031,8.576413556477673)--cycle, linewidth(2) + rvwvcq); \ndraw((-0.06,7.43)--(1.38,7.45)--(2.3840916292848964,8.48237590053236)--(2.3640916292848964,9.922375900532359)--(1.3317157287525372,10.926467529817256)--(-0.10828427124746232,10.906467529817256)--(-1.1123759005323592,9.874091629284896)--(-1.0923759005323594,8.434091629284897)--cycle, linewidth(2) + rvwvcq); \n /* draw figures */\ndraw((-5.08,7.41)--(-3.62,7.37), linewidth(2) + rvwvcq); \ndraw((-3.62,7.37)--(-2.678431629987527,8.486534372328975), linewidth(2) + rvwvcq); \ndraw((-2.678431629987527,8.486534372328975)--(-2.9643150770764732,9.91882996147269), linewidth(2) + rvwvcq); \ndraw((-2.9643150770764732,9.91882996147269)--(-4.262374274649304,10.588338975300422), linewidth(2) + rvwvcq); \ndraw((-4.262374274649304,10.588338975300422)--(-5.595144171351539,9.990907470904885), linewidth(2) + rvwvcq); \ndraw((-5.595144171351539,9.990907470904885)--(-5.959021851415031,8.576413556477673), linewidth(2) + rvwvcq); \ndraw((-5.959021851415031,8.576413556477673)--(-5.08,7.41), linewidth(2) + rvwvcq); \ndraw((-4.262374274649304,10.588338975300422)--(-5.08,7.41), linewidth(2) + wrwrwr); \ndraw((-4.262374274649304,10.588338975300422)--(-3.62,7.37), linewidth(2) + wrwrwr); \ndraw((-4.262374274649304,10.588338975300422)--(-2.678431629987527,8.486534372328975), linewidth(2) + wrwrwr); \ndraw((-4.262374274649304,10.588338975300422)--(-5.959021851415031,8.576413556477673), linewidth(2) + wrwrwr); \ndraw((-0.06,7.43)--(1.38,7.45), linewidth(2) + rvwvcq); \ndraw((1.38,7.45)--(2.3840916292848964,8.48237590053236), linewidth(2) + rvwvcq); \ndraw((2.3840916292848964,8.48237590053236)--(2.3640916292848964,9.922375900532359), linewidth(2) + rvwvcq); \ndraw((2.3640916292848964,9.922375900532359)--(1.3317157287525372,10.926467529817256), linewidth(2) + rvwvcq); \ndraw((1.3317157287525372,10.926467529817256)--(-0.10828427124746232,10.906467529817256), linewidth(2) + rvwvcq); \ndraw((-0.10828427124746232,10.906467529817256)--(-1.1123759005323592,9.874091629284896), linewidth(2) + rvwvcq); \ndraw((-1.1123759005323592,9.874091629284896)--(-1.0923759005323594,8.434091629284897), linewidth(2) + rvwvcq); \ndraw((-1.0923759005323594,8.434091629284897)--(-0.06,7.43), linewidth(2) + rvwvcq); \ndraw((-0.06,7.43)--(2.3840916292848964,8.48237590053236), linewidth(2) + wrwrwr); \ndraw((-0.10828427124746232,10.906467529817256)--(-1.0923759005323594,8.434091629284897), linewidth(2) + wrwrwr); \ndraw((-0.10828427124746232,10.906467529817256)--(-0.06,7.43), linewidth(2) + wrwrwr); \ndraw((-0.10828427124746232,10.906467529817256)--(1.38,7.45), linewidth(2) + wrwrwr); \ndraw((-0.10828427124746232,10.906467529817256)--(2.3840916292848964,8.48237590053236), linewidth(2) + wrwrwr); \ndraw((-0.10828427124746232,10.906467529817256)--(2.3640916292848964,9.922375900532359), linewidth(2) + wrwrwr); \n /* dots and labels */\ndot((-5.08,7.41),dotstyle); \ndot((-3.62,7.37),dotstyle); \ndot((-2.678431629987527,8.486534372328975),dotstyle); \ndot((-2.9643150770764732,9.91882996147269),dotstyle); \ndot((-4.262374274649304,10.588338975300422),dotstyle); \ndot((-5.595144171351539,9.990907470904885),dotstyle); \ndot((-5.959021851415031,8.576413556477673),dotstyle); \ndot((-0.06,7.43),dotstyle); \ndot((1.38,7.45),dotstyle); \ndot((2.3840916292848964,8.48237590053236),dotstyle); \ndot((2.3640916292848964,9.922375900532359),dotstyle); \ndot((1.3317157287525372,10.926467529817256),dotstyle); \ndot((-0.10828427124746232,10.906467529817256),dotstyle); \ndot((-1.1123759005323592,9.874091629284896),dotstyle); \ndot((-1.0923759005323594,8.434091629284897),dotstyle); \nclip((xmin,ymin)--(xmin,ymax)--(xmax,ymax)--(xmax,ymin)--cycle); \n /* end of picture */\n[/asy][/asy]\n\n\nNow we will prove these bounds are maximal.\n\nCase 1: $n$ is odd\n\nClaim 1: In any regular odd polygon, no two diagonals are perpendicular.\nProof: AFSOC, two diagonals are perpendicular. Reflect the diagonals across two lines of symmetry to form a rectangle. Then the number of vertices are even. Contradiction.\n\nClaim 2: The maximum number of diagonals in any cyclic polygon such that no two intersect in its interior is $n-3$.\n\nProof: We will prove this by strong induction. The base case is trivial. Assume Claim 2 holds for all cyclic polygons with less than $g$ sides. Now draw a diagonal in a cyclic $g$-gon. It divides it into an $l$-gon and an $m$-gon such that $m+l=g+2$. Apply the Induction hypothesis on these smaller polygons. We have at maximum $m-3 + l-3 +1 = g-3$ diagonals. So our claim is proved.\n\nBy Claim 1, no two diagonals can intersect in the interior of the polygon. We are done by Claim 2.\n\nCase 2: $n$ is even\nConsider the following set of diagonals $\\mathcal{S}$, such that if $\\ell_1 \\in \\mathcal{S}$, then $\\exists \\ \\ell_2 \\in \\mathcal{S}$ such that $\\ell_1 \\perp \\ell_2$ and $\\ell_1, \\ell_2$ intersect in the interior of the polygon.\nDefine a \\textit{region} to be a set of consecutive vertices such that the first and last vertices are endpoints of some diagonals and all other vertices have no diagonals emanating from them.\nFor a fixed $|\\mathcal{S}|=k$ we want to find the minimal number of regions, say $r_k$.\n\nNote the following observations:\n1.  Diagonals of $\\mathcal{S}$ can only have one of two directions; N-S or E-W\n2.  Call a vertex \\textit{occupied} if it is one of the endpoints of any diagonal in $S$ and \\textit{unoccupied} otherwise. Suppose we have a set $\\mathcal{S}$ of diagonals with $|\\mathcal{S}|=k$ and we want to draw a new diagonal so that $|\\mathcal{S}|=k+1$. Then, if the new diagonal has $\\epsilon$ unoccupied endpoints, then $r_{k+1}= r_k + \\epsilon$ where $\\epsilon \\in \\{ 0,1,2 \\}$.\n\nSuppose we are constructing $\\mathcal{S}$ with $|\\mathcal{S}|=i$. To minimize $r_i$ we need to minimize the number of vertices that act as endpoints of the diagonals in $\\mathcal{S}$. To do this, classify three types of rectangles (shown in solid line);\n\n[asy][asy]\n /* Geogebra to Asymptote conversion, documentation at artofproblemsolving.com/Wiki go to User:Azjps/geogebra */\nimport graph; size(15cm); \nreal labelscalefactor = 0.5; /* changes label-to-point distance */\npen dps = linewidth(0.7) + fontsize(10); defaultpen(dps); /* default pen style */ \npen dotstyle = black; /* point style */ \nreal xmin = -9.31, xmax = 20.27, ymin = -4.71, ymax = 13.08;  /* image dimensions */\npen rvwvcq = rgb(0.08235294117647059,0.396078431372549,0.7529411764705882); pen wrwrwr = rgb(0.3803921568627451,0.3803921568627451,0.3803921568627451); \n\ndraw((-4.68,0.17)--(-2.92,0.21)--(-1.4157952893393881,1.1246410161513771)--(-0.5704363054907651,2.6688457268119894)--(-0.6104363054907651,4.428845726811989)--(-1.5250773216421414,5.933050437472601)--(-3.069282032302754,6.778409421321224)--(-4.829282032302753,6.738409421321224)--(-6.333486742963366,5.823768405169848)--(-7.178845726811989,4.2795636945092355)--(-7.13884572681199,2.519563694509237)--(-6.224204710660613,1.0153589838486234)--cycle, linewidth(2) + rvwvcq); \ndraw((4.48,0.335)--(6.24,0.375)--(7.744204710660612,1.2896410161513772)--(8.589563694509234,2.83384572681199)--(8.549563694509235,4.593845726811989)--(7.634922678357858,6.098050437472601)--(6.090717967697245,6.943409421321224)--(4.330717967697246,6.903409421321225)--(2.8265132570366336,5.988768405169848)--(1.9811542731880105,4.444563694509235)--(2.0211542731880097,2.6845636945092366)--(2.935795289339387,1.1803589838486235)--cycle, linewidth(2) + rvwvcq); \ndraw((13.48,0.335)--(15.24,0.375)--(16.74420471066061,1.2896410161513772)--(17.589563694509234,2.83384572681199)--(17.549563694509235,4.593845726811989)--(16.634922678357857,6.098050437472601)--(15.090717967697245,6.943409421321224)--(13.330717967697247,6.903409421321225)--(11.826513257036634,5.988768405169848)--(10.981154273188011,4.444563694509235)--(11.02115427318801,2.6845636945092366)--(11.935795289339387,1.1803589838486235)--cycle, linewidth(2) + rvwvcq); \n /* draw figures */\ndraw((-4.68,0.17)--(-2.92,0.21), linewidth(2) + rvwvcq); \ndraw((-2.92,0.21)--(-1.4157952893393881,1.1246410161513771), linewidth(2) + rvwvcq); \ndraw((-1.4157952893393881,1.1246410161513771)--(-0.5704363054907651,2.6688457268119894), linewidth(2) + rvwvcq); \ndraw((-0.5704363054907651,2.6688457268119894)--(-0.6104363054907651,4.428845726811989), linewidth(2) + rvwvcq); \ndraw((-0.6104363054907651,4.428845726811989)--(-1.5250773216421414,5.933050437472601), linewidth(2) + rvwvcq); \ndraw((-1.5250773216421414,5.933050437472601)--(-3.069282032302754,6.778409421321224), linewidth(2) + rvwvcq); \ndraw((-3.069282032302754,6.778409421321224)--(-4.829282032302753,6.738409421321224), linewidth(2) + rvwvcq); \ndraw((-4.829282032302753,6.738409421321224)--(-6.333486742963366,5.823768405169848), linewidth(2) + rvwvcq); \ndraw((-6.333486742963366,5.823768405169848)--(-7.178845726811989,4.2795636945092355), linewidth(2) + rvwvcq); \ndraw((-7.178845726811989,4.2795636945092355)--(-7.13884572681199,2.519563694509237), linewidth(2) + rvwvcq); \ndraw((-7.13884572681199,2.519563694509237)--(-6.224204710660613,1.0153589838486234), linewidth(2) + rvwvcq); \ndraw((-6.224204710660613,1.0153589838486234)--(-4.68,0.17), linewidth(2) + rvwvcq); \ndraw((-6.333486742963366,5.823768405169848)--(-1.5250773216421414,5.933050437472601), linewidth(2) + wrwrwr); \ndraw((-1.5250773216421414,5.933050437472601)--(-1.4157952893393881,1.1246410161513771), linewidth(2) + wrwrwr); \ndraw((-1.4157952893393881,1.1246410161513771)--(-6.224204710660613,1.0153589838486234), linewidth(2) + wrwrwr); \ndraw((-6.224204710660613,1.0153589838486234)--(-6.333486742963366,5.823768405169848), linewidth(2) + wrwrwr); \ndraw((-7.178845726811989,4.2795636945092355)--(-0.6104363054907651,4.428845726811989), linewidth(2) + linetype(\"2 2\") + wrwrwr); \ndraw((-4.829282032302753,6.738409421321224)--(-4.68,0.17), linewidth(2) + linetype(\"2 2\") + wrwrwr); \ndraw((4.48,0.335)--(6.24,0.375), linewidth(2) + rvwvcq); \ndraw((6.24,0.375)--(7.744204710660612,1.2896410161513772), linewidth(2) + rvwvcq); \ndraw((7.744204710660612,1.2896410161513772)--(8.589563694509234,2.83384572681199), linewidth(2) + rvwvcq); \ndraw((8.589563694509234,2.83384572681199)--(8.549563694509235,4.593845726811989), linewidth(2) + rvwvcq); \ndraw((8.549563694509235,4.593845726811989)--(7.634922678357858,6.098050437472601), linewidth(2) + rvwvcq); \ndraw((7.634922678357858,6.098050437472601)--(6.090717967697245,6.943409421321224), linewidth(2) + rvwvcq); \ndraw((6.090717967697245,6.943409421321224)--(4.330717967697246,6.903409421321225), linewidth(2) + rvwvcq); \ndraw((4.330717967697246,6.903409421321225)--(2.8265132570366336,5.988768405169848), linewidth(2) + rvwvcq); \ndraw((2.8265132570366336,5.988768405169848)--(1.9811542731880105,4.444563694509235), linewidth(2) + rvwvcq); \ndraw((1.9811542731880105,4.444563694509235)--(2.0211542731880097,2.6845636945092366), linewidth(2) + rvwvcq); \ndraw((2.0211542731880097,2.6845636945092366)--(2.935795289339387,1.1803589838486235), linewidth(2) + rvwvcq); \ndraw((2.935795289339387,1.1803589838486235)--(4.48,0.335), linewidth(2) + rvwvcq); \ndraw((2.8265132570366336,5.988768405169848)--(7.634922678357858,6.098050437472601), linewidth(2) + wrwrwr); \ndraw((7.634922678357858,6.098050437472601)--(7.744204710660612,1.2896410161513772), linewidth(2) + wrwrwr); \ndraw((2.935795289339387,1.1803589838486235)--(2.8265132570366336,5.988768405169848), linewidth(2) + wrwrwr); \ndraw((1.9811542731880105,4.444563694509235)--(8.549563694509235,4.593845726811989), linewidth(2) + linetype(\"2 2\") + wrwrwr); \ndraw((4.330717967697246,6.903409421321225)--(4.48,0.335), linewidth(2) + linetype(\"2 2\") + wrwrwr); \ndraw((2.0211542731880097,2.6845636945092366)--(8.589563694509234,2.83384572681199), linewidth(2) + wrwrwr); \ndraw((13.48,0.335)--(15.24,0.375), linewidth(2) + rvwvcq); \ndraw((15.24,0.375)--(16.74420471066061,1.2896410161513772), linewidth(2) + rvwvcq); \ndraw((16.74420471066061,1.2896410161513772)--(17.589563694509234,2.83384572681199), linewidth(2) + rvwvcq); \ndraw((17.589563694509234,2.83384572681199)--(17.549563694509235,4.593845726811989), linewidth(2) + rvwvcq); \ndraw((17.549563694509235,4.593845726811989)--(16.634922678357857,6.098050437472601), linewidth(2) + rvwvcq); \ndraw((16.634922678357857,6.098050437472601)--(15.090717967697245,6.943409421321224), linewidth(2) + rvwvcq); \ndraw((15.090717967697245,6.943409421321224)--(13.330717967697247,6.903409421321225), linewidth(2) + rvwvcq); \ndraw((13.330717967697247,6.903409421321225)--(11.826513257036634,5.988768405169848), linewidth(2) + rvwvcq); \ndraw((11.826513257036634,5.988768405169848)--(10.981154273188011,4.444563694509235), linewidth(2) + rvwvcq); \ndraw((10.981154273188011,4.444563694509235)--(11.02115427318801,2.6845636945092366), linewidth(2) + rvwvcq); \ndraw((11.02115427318801,2.6845636945092366)--(11.935795289339387,1.1803589838486235), linewidth(2) + rvwvcq); \ndraw((11.935795289339387,1.1803589838486235)--(13.48,0.335), linewidth(2) + rvwvcq); \ndraw((10.981154273188011,4.444563694509235)--(17.549563694509235,4.593845726811989), linewidth(2) + wrwrwr); \ndraw((11.02115427318801,2.6845636945092366)--(17.589563694509234,2.83384572681199), linewidth(2) + wrwrwr); \ndraw((13.330717967697247,6.903409421321225)--(13.48,0.335), linewidth(2) + wrwrwr); \ndraw((15.090717967697245,6.943409421321224)--(15.24,0.375), linewidth(2) + wrwrwr); \ndraw((11.935795289339387,1.1803589838486235)--(11.826513257036634,5.988768405169848), linewidth(2) + linetype(\"2 2\") + wrwrwr); \ndraw((11.826513257036634,5.988768405169848)--(16.634922678357857,6.098050437472601), linewidth(2) + linetype(\"2 2\") + wrwrwr); \nlabel(\"Awesome rectangle\",(-5.98,-0.24),SE*labelscalefactor); \nlabel(\"Good rectangle\",(3.65,-0.06),SE*labelscalefactor); \nlabel(\"Bad rectangle\",(13.01,0.12),SE*labelscalefactor); \n /* dots and labels */\ndot((-4.68,0.17),dotstyle); \ndot((-2.92,0.21),dotstyle); \ndot((-1.4157952893393881,1.1246410161513771),dotstyle); \ndot((-0.5704363054907651,2.6688457268119894),dotstyle); \ndot((-0.6104363054907651,4.428845726811989),dotstyle); \ndot((-1.5250773216421414,5.933050437472601),dotstyle); \ndot((-3.069282032302754,6.778409421321224),dotstyle); \ndot((-4.829282032302753,6.738409421321224),dotstyle); \ndot((-6.333486742963366,5.823768405169848),dotstyle); \ndot((-7.178845726811989,4.2795636945092355),dotstyle); \ndot((-7.13884572681199,2.519563694509237),dotstyle); \ndot((-6.224204710660613,1.0153589838486234),dotstyle); \ndot((4.48,0.335),dotstyle); \ndot((6.24,0.375),dotstyle); \ndot((7.744204710660612,1.2896410161513772),dotstyle); \ndot((8.589563694509234,2.83384572681199),dotstyle); \ndot((8.549563694509235,4.593845726811989),dotstyle); \ndot((7.634922678357858,6.098050437472601),dotstyle); \ndot((6.090717967697245,6.943409421321224),dotstyle); \ndot((4.330717967697246,6.903409421321225),dotstyle); \ndot((2.8265132570366336,5.988768405169848),dotstyle); \ndot((1.9811542731880105,4.444563694509235),dotstyle); \ndot((2.0211542731880097,2.6845636945092366),dotstyle); \ndot((2.935795289339387,1.1803589838486235),dotstyle); \ndot((13.48,0.335),dotstyle); \ndot((15.24,0.375),dotstyle); \ndot((16.74420471066061,1.2896410161513772),dotstyle); \ndot((17.589563694509234,2.83384572681199),dotstyle); \ndot((17.549563694509235,4.593845726811989),dotstyle); \ndot((16.634922678357857,6.098050437472601),dotstyle); \ndot((15.090717967697245,6.943409421321224),dotstyle); \ndot((13.330717967697247,6.903409421321225),dotstyle); \ndot((11.826513257036634,5.988768405169848),dotstyle); \ndot((10.981154273188011,4.444563694509235),dotstyle); \ndot((11.02115427318801,2.6845636945092366),dotstyle); \ndot((11.935795289339387,1.1803589838486235),dotstyle); \nclip((xmin,ymin)--(xmin,ymax)--(xmax,ymax)--(xmax,ymin)--cycle); \n /* end of picture */\n[/asy][/asy]\nIt is clear that, we need to maximize the number of awesome rectangles. Good rectangles and bad rectangles unnecessarily add vertices to $\\mathcal{S}$. Furthermore, no rectangles are just as bad as bad rectangles since all endpoints of all diagonals are unoccupied.\nNote that the dotted diagonals are prerequisites by the definition of $\\mathcal{S}$ for having any rectangle. So, by default, we always have $4$ regions made by the two dotted lines. Then we start constructing as many awesome rectangles as possible, $\\lfloor \\frac{i-2}{4} \\rfloor$. Each rectangle adds 4 additional regions. With the remaining diagonals, start forming a new awesome rectangle. We are ready to compute $r_i$.\nIf $i \\not \\equiv 2 \\mod 4$\n$$r_i = 4+4  \\lfloor \\frac{i-2}{4} \\rfloor +4 \\{\\frac{i-2}{4} \\}+1 = i+3$$If $i \\equiv 2 \\mod 4$\n$$r_i = i+2$$Now, for each region, we will draw diagonals $\\not \\in \\mathcal{S}$. Hence, all diagonals must be contained within the region. Apply Claim 1. If a region has $u$ vertices than, the number of diagonals $\\not \\in \\mathcal{S}$ that can be drawn is $u-3+1 =u-2$, since one side of the $u$-gon is not drawn. Let $u_j$ denote the number of vertices in each region. Since endpoints are counted twice,\n$\\sum_{j=1} ^{r_i} u_j = n+r_i$. So the the maximal number of diagonals is $$\\sum_{j=1} ^{r_i} (u_j-2) + i = n - r_i +i \\leq n- (i+2)+i = n-2$$Of course we cannot have $n< r_i $. When $i$ is large enough, $r_i =n $, then $$n-r_i + i = i \\leq r_i-2 = n-2 $$And so we are done."
+        },
+        {
+            "author": {
+                "name": "yayups",
+                "id": 177841
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Aug 31, 2019, 11:40 AM",
+                "year": 2019,
+                "month": 8,
+                "day": 31,
+                "hour": 11,
+                "minute": 40,
+                "formatted": "31.08.2019 11:40"
+            },
+            "text": "We claim that the answer for $n$ odd is $n-3$ and for $n$ even is $n-2$. The equality case for $n$ odd is any triangulation, and for $n$ even is connecting $P_0$ to $P_2,\\ldots,P_{n-2}$ and also connecting $P_{n/2-1}$ to $P_{n/2+1}$ where we label the vertices $P_0,\\ldots,P_{n-1}$ in order.\n\nWe claim that no two chords can be perpendicular if $n$ is odd. Indeed, each chord has an angle a multiple of $\\pi/n$ to some given reference chord, which can never be $\\pi/2$. Thus, we can only add diagonals that never intersect each other, which means that we have at most $n-3$ diagonals (this can easily be proven by induction, and it's quite standard, so we leave the proof out here).\n\nThe interesting case is when $n$ is even. Firstly, suppose that we have at least one interior intersection point, since otherwise we have the trivial triangulation bound of $n-3$, which is obviously at most $n-2$. Note that each of the four split regions we get on the circle due to the chords in this intersection are strictly smaller than a half circle, so any other intersection of perpendicular chords would have to intersect this fundamental pair. Thus, all intersecting chords are in one of two perpendicular directions, call them horizontal and vertical. Call the intersecting chords the prominent chords, so we have horizontal and vertical prominent chords.\n\nLet there be $x$ vertical prominent chords and $y$ horizontal prominent chords. Furthermore, let the number of vertices where a horizontal prominent chord and a vertical prominent chord meet is $p$. Note that there $2x+2y-p$ regions along the circumference of the circle. In any region with $r$ points, we see that there are at most $r$ diagonals that we can add that don't intersect any other diagonals. However, if this region is bounded by a single prominent chord, then there are at most $r-1$ diagonals that can be formed.\n\nNaively, we see that the number of total diagonals is at most $(x+y)+[n-(2x+2y-p)]=n-(x+y-p)$. Suppose there are at least $n-1$ diagonals. If $x+y-p\\ge 2$, then we have $\\le n-2$ diagonals, so $x+y-p\\le 1$. Similarly, if there are two regions bounded by single prominent chords, then the total number of diagonals is at most\n\\[(x+y)+[n-(2x+2y-p)-2]\\le n-(x+y-p)-2,\\]so we have $\\le n-2$ diagonals (we'll show that $x+y-p\\ge 0$ in a moment). So we have further that there is at most one region bounded by a single prominent chord.\n\nConsider the set of rectangles formed by prominent chords. Note that deleting them doesn't change the value of $x+y-p$, so eventually we have no rectangles. Now, removing a diagonal at a point where two prominent chords meet on the circle makes $x+y-p$ not change, so we may assume now that $p=0$. At this point, $x,y\\ge 0$, so $x+y-p\\ge 0$.\n\nAgain, consider the set of rectangles formed by prominent chords, and suppose $R_1$ is the narrowest one, so the one with smallest horizontal length. If there is no vertical chord cutting its horizontal edges, then we have two regions bounded only by a single prominent chord, which is a contradiction. Thus, there is a vertical chord cutting through its horizontal edges. Similarly, there is a horizontal chord cutting through the vertical edges of the widest rectangle. Repeating the rectangle deleting argument, we may assume for the purposes of computing $x+y-p$ that we have removed all the rectangles. Now, remove chords touching at one of the remaining $p$ points, but never deleting the two special horizontal and vertical chords we got just now. Thus, at the end, we have $p=0$, and $x,y\\ge 1$, so $x+y-p\\ge 2$, which is a contradiction.\n\nThus, we always get a contradiction, so there are at most $n-2$ diagonals in the $n$ even case, as desired."
+        },
+        {
+            "author": {
+                "name": "Wizard_32",
+                "id": 376213
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Sep 13, 2019, 6:02 AM",
+                "year": 2019,
+                "month": 9,
+                "day": 13,
+                "hour": 6,
+                "minute": 2,
+                "formatted": "13.09.2019 06:02"
+            },
+            "text": "I am posting my solution since it uses a different algebra-based approach (though similar in spirit).\n\ncjquines0 wrote:\nLet $n \\geq 3$ be a positive integer. Find the maximum number of diagonals in a regular $n$-gon one can select, so that any two of them do not intersect in the interior or they are perpendicular to each other.\n\nHidden due to length[hide]We claim that for odd $n,$ the answer is $n-3,$ and for even $n,$ the answer is $n-2.$ The constructions are easy, draw all the diagonals from one vertex $v.$ For odd $n$ that's enough, and for even $n,$ also join the vertices adjacent to the antipode of $v.$\n\nLemma: Let the vertices be labelled $0,1,\\cdots n-1.$ Then $(i,j) \\perp (k,l) \\Leftrightarrow |(i+j)-(k+l)|=\\tfrac{n}{2}.$ In particular, for odd $n,$ we can't have any perpendicular diagonals.\n\\end{tcolorbox}\nProof: Consider the circle as the unit circle and the polygon's vertices as the $n$th roots of unity, labelling $i$ by $\\zeta^i.$ Since $AX \\perp BC \\Leftrightarrow ax+bc=0,$ hence if two diagonal $(i,j),(k,l)$ are perpendicular, then this is equivalent to $\\zeta^{i+j}+\\zeta^{k+l}=0.$ Then $\\zeta^{|(i+j)-(k+l)|}=-1.$ Squaring (and a bit of bounding) gives the result. Further, it can be checked that $|(i+j)-(k+l)|=\\tfrac{n}{2}$ gives $\\zeta^{i+j}+\\zeta^{k+l}=0.$ Hence we have the lemma. $\\square$\n\nSo, for odd $n$ it suffices to show that $n-3$ is the maximum number of non-intersecting diagonals, $d(n).$ This can be done inductively. The base cases are obvious. Let a diagonal $d$ be drawn, and let the number of vertices by $a,b$ on its right, left. Then, the number of non-intersecting diagonals is\n$$d(n) \\le d(a+2)+d(b+2)+1 \\le (a-1)+(b-1)+1=(a+b+2)-3=n-3$$Hence the induction is complete.\n(Also notice that this proof is independent of the parity of $n,$ hence $d(n) \\le n-3$ for even $n$ also)\n\nNow, we claim the following:\nLemma: Consider any two pairs of perpendicular diagonals. The they must be \"aligned\" in the same way. More rigorously, if $(d_1,d_2),(\\ell_1,\\ell_2)$ are two perpendicular diagonal pairs, then $d_1 \\parallel \\ell_1$ or $d_1 \\parallel \\ell_2.$\n\nProof: Assume not, any let $d_1,d_2$ divide the circle into $4$ regions $c_1,c_2,c_3,c_4.$ Then $\\ell_1,\\ell_2$ must be contained completely within one of these regions, else it would intersect one of the diagonals $d_1,d_2$ and hence must be perpendicular to that diagonal (and hence parallel to the other one). Now clearly no diameter is contained in any of these $4$ regions, and so we have a contradiction. $\\square$\n\n[asy][asy]\n /* Geogebra to Asymptote conversion, documentation at artofproblemsolving.com/Wiki go to User:Azjps/geogebra */\nimport graph; size(8cm); \nreal labelscalefactor = 0.5; /* changes label-to-point distance */\npen dps = linewidth(0.7) + fontsize(10); defaultpen(dps); /* default pen style */ \npen dotstyle = black; /* point style */ \nreal xmin = -9.853856796518068, xmax = 27.212369513095883, ymin = -12.044714962940073, ymax = 9.764615768626538;  /* image dimensions */\npen qqzzff = rgb(0,0.6,1); pen zzttff = rgb(0.6,0.2,1); pen ttffcc = rgb(0.2,1,0.8); \n /* draw figures */\ndraw(circle((3.79,-0.47), 5.836437269430727), linewidth(0.5) + qqzzff); \ndraw((-1.7685315823968102,1.3095298950838719)--(9.372419936924146,1.2331111671971977), linewidth(0.5) + zzttff); \ndraw((4.36594504963793,5.337950352731811)--(4.286218075146182,-6.285304602675445), linewidth(0.5) + zzttff); \ndraw((-2.0154562570861883,0.130564440388227)--(-0.5979645419731208,-4.3183460315292095), linewidth(0.5) + ttffcc); \ndraw((-1.758875068309595,-2.2794157831444326)--(2.6218377807069926,-6.188338659909574), linewidth(0.5) + ttffcc); \n /* dots and labels */\ndot((4.286218075146182,-6.285304602675445),linewidth(4pt) + dotstyle); \nlabel(\"$b$\", (4.4576486741353105,-7.147945739936648), NE * labelscalefactor); \ndot((-1.7685315823968102,1.3095298950838719),linewidth(4pt) + dotstyle); \nlabel(\"$c$\", (-2.6269062595482775,1.1389575424553776), NE * labelscalefactor); \ndot((9.372419936924146,1.2331111671971977),linewidth(4pt) + dotstyle); \nlabel(\"$d$\", (9.714370642560973,0.9425982019624471), NE * labelscalefactor); \ndot((4.36594504963793,5.337950352731811),linewidth(4pt) + dotstyle); \nlabel(\"$a$\", (4.086127794792551,5.592685006773284), NE * labelscalefactor); \ndot((-2.0154562570861883,0.130564440388227),linewidth(4pt) + dotstyle); \nlabel(\"$i$\", (-2.755385380205518,-0.38523476329547857), NE * labelscalefactor); \ndot((-0.5979645419731208,-4.3183460315292095),linewidth(4pt) + dotstyle); \nlabel(\"$j$\", (-1.1493963719900089,-5.363800688763556), NE * labelscalefactor); \ndot((-1.758875068309595,-2.2794157831444326),linewidth(4pt) + dotstyle); \nlabel(\"$k$\", (-2.4663073587267266,-3.1475358574261536), NE * labelscalefactor); \ndot((2.6218377807069926,-6.188338659909574),linewidth(4pt) + dotstyle); \nlabel(\"$l$\", (2.2874201055911807,-7.323107278786477), NE * labelscalefactor); \nclip((xmin,ymin)--(xmin,ymax)--(xmax,ymax)--(xmax,ymin)--cycle); \n /* end of picture */\n[/asy][/asy]\nNow, assume that there are $k$ diagonals, which are intersected by some other diagonal. Notice that $k \\ge 2,$ else the \"intersected\" part won't be true. Then it is easy to see that the circumference is divided into $2k$ regions. Let $a_1, a_2, \\cdots a_{2k}$ be the number of points in all of these regions (these do not contain the diagonal endpoints). Then clearly $a_1+a_2+\\cdots+a_{2k}=n-2k.$ Further, no small region can have any intersecting diagonals. For each region with $a_i$ points, there are two more points $u,v$ (that are the endpoints of diagonals). In this cases, notice that the maximum number of non-intersecting diagonals in this sub region is $(a_{i}+2)-2=a_i,$ where we subtract $2$ instead of $3$ because $u,v$ can also be joined. Hence, the total number of diagonals in the main polygon is\n$$(a_1+a_2+\\cdots+a_{2k})+k=n-k \\le n-2$$and so we are done. $\\blacksquare$[/hide]"
+        },
+        {
+            "author": {
+                "name": "pad",
+                "id": 177844
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Oct 17, 2019, 10:25 AM",
+                "year": 2019,
+                "month": 10,
+                "day": 17,
+                "hour": 10,
+                "minute": 25,
+                "formatted": "17.10.2019 10:25"
+            },
+            "text": "We claim that the maximum number of diagonals is $n-2$ if $n$ is even and $n-3$ if $n$ is odd.\n\nIf $n$ is odd, we cannot have any perpendicular diagonals in the interior, so we simply triangulate the $n$-gon. There are $n-3$ diagonals.\n\nAssume $n$ is even. There will be a central axis to the diagram. Call the direction parallel to the central axis vertical and the direction perpendicular to the central axis horizontal. Call a diagonal criss-crossed if it intersects with another diagonal in the interior (perpendicularly), and up-and-down otherwise. If there are no criss-crossed diagonals, we connect vertices which are symmetric about the central axis and connect these lines with one of the adjacent lines. There are $n-2$ diagonals in this configuration. Otherwise, there exists a criss-crossed diagonal. (Assume WLOG that it is horizontal). Now, note that every other criss-crossed diagonal is either parallel or perpendicular to the original criss-crossed diagonal.\n\nNotice that for any any configuration, we can decompose it into sets of (1) up-and-down diagonals, and (2) a set of criss-crossed diagonals. In other to maximize the number of diagonals in (2), we create a mesh, which is basically where we make rectangles symmetric about the central axis, starting at the top and making them succesively wider, till we stop at a certain point. Note that the central axis is included in the mesh. In order to maximize the number of diagonals in (1), we triangulate these ``outer'' regions.\n\nNow comes the key part of the argument. We claim that we can have no more than $n-2$ diagonals total in the above description. Suppose the mesh contains $m$ vertices. Then, since each of the vertices in the mesh is part of one horizontal and one vertical criss-cross diagonal, excpet for the diagonal on the central axis, there are $m-2$ criss-cross diagonals in the mesh. There are $n-m$ vertices not connetced to a criss-cross diagonal. Say some outer region has $x$ vertices, which are not part of the mesh. Then we can triangulate this outer region with these $x$ vertices, and we can take one more vertex from an adjacent criss-crossed diagonal. (This would be clearer with a diagram, but oh well). We can triangulate this with $x$ diagonals, since we have $x$ vertices and one vertex adjacent to it from the mesh. So the total number of diagonals in the outer regions is $\\sum_{\\text{outer regions}} x = n-m$. Therefore, the total number of diagonals is at most $(n-m)+(m-2) = n-2$.\n\nNote that we achieve equality for $n$ even when there are no outer regions, just the full mesh."
+        },
+        {
+            "author": {
+                "name": "william122",
+                "id": 218650
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Apr 28, 2020, 9:46 PM",
+                "year": 2020,
+                "month": 4,
+                "day": 28,
+                "hour": 21,
+                "minute": 46,
+                "formatted": "28.04.2020 21:46"
+            },
+            "text": "If $n$ is odd, there are no perpendicular diagonals, so the best we can do is a triangulation, which gives $n-3$ edges.\n\nIf $n$ is even, note that all intersecting diagonals must be perpendicular with each other since a pair of intersecting diagonals takes up more than half of the perimeter of the $n$-gon. So, if we consider only the diagonals which intersect with others, they form a perpendicular mesh. Clearly, once this mesh has been determined, the number of diagonals is maximized by triangulating the portions of the perimeter the mesh splits the n-gon into. For a region of size $k$, this takes $k-2$ edges. Suppose there are $x$ vertices which are endpoints of exactly 1 mesh diagonal, and $y$ which are part of 2. Then, we have $\\frac{x+2y}{2}$ mesh diagonals, which split the figure into $x+y$ parts. Thus, we need $\\frac{x+2y}{2}+n+x+y-2(x+y)=n-\\frac{x}{2}$ diagonals. Of course, $x\\ge 4$, since we need a lone vertical and lone horizontal diagonal in order to ensure that all diagonals in the mesh indeed intersect another diagonal. Thus, the maximum is $n-2$ diagonals, which is easily constructible."
+        },
+        {
+            "author": {
+                "name": "sriraamster",
+                "id": 295979
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "May 13, 2020, 6:56 AM",
+                "year": 2020,
+                "month": 5,
+                "day": 13,
+                "hour": 6,
+                "minute": 56,
+                "formatted": "13.05.2020 06:56"
+            },
+            "text": "Finally I make diagrams.\n\nThe answer is $n - 3$ if $n$ is odd and $n - 2$ if $n$ is even.\n\nThink instead of the $n$ points as $n$ equally spaced points along a circle. Label these points $1, \\dots n,$ and let the diagonal from $i \\to j$ be denoted as $ij.$ Suppose that diagonals $ac$ and $bd$ intersect within the circle, where $a < b < c < d < n.$ Notice that, in order for $ac$ to be perpendicular to $bd$, we must need $(b - a) + (d - c) = \\frac{n}{2}$ by inscribed angle theorem. This can only be the case if $n$ is even, so if $n$ is odd, no diagonals may intersect within the circle. Then the optimal amount of diagonals is clearly $n - 3$ via triangulation.\n\nOtherwise suppose that $n$ is even. Suppose that two diagonals $d_1$ and $d_2$ have the same orientation if they are parallel. I claim that, given a set of $2$ perpendicular diagonals, all other intersecting diagonals must have the same orientation as the first $2$ perpendicular diagonals.\n\nProof: Suppose that $ac$ and $bd$ intersect within the circle. This splits the circle into $4$ arcs. If we take diagonals $a'c'$ and $b'd'$ which intersect within the circle, assume for the sake of contradiction that $a'c' \\not \\perp bd$ or $a'c' \\not \\perp ac.$ WLOG $a'c' \\not \\perp bd.$ Now, $a'c'$ cannot intersect $bd$, meaning that both $a'$ and $c'$ must lie on either major or minor arc $bd.$ Moreover, it must lie on either major or minor arc $ac$, meaning that it is restricted to a quadrant of the region split by the diagonals. Moreover, since $b'd' \\perp a'c'$, we must need for $b'd'$ to not intersect either $ac$ or $bd.$ However, this implies that $a'c'$ and $b'd'$ intersect outside of the circle, contradiction.\n\nNow, consider the following diagram:\n[asy][asy]\n /* Geogebra to Asymptote conversion, documentation at artofproblemsolving.com/Wiki go to User:Azjps/geogebra */\nimport graph; size(5cm); \nreal labelscalefactor = 0.5; /* changes label-to-point distance */\npen dps = linewidth(0.3) + fontsize(10); defaultpen(dps); /* default pen style */ \npen dotstyle = black; /* point style */ \nreal xmin = -9.407683663103391, xmax = 12.75463264302359, ymin = -3.695196482299611, ymax = 8.868246462667162;  /* image dimensions */\npen rvwvcq = rgb(0.08235294117647059,0.396078431372549,0.7529411764705882); pen hotpink = rgb(0.3803921568627451,0.3803921568627451,0.3803921568627451); \n\ndraw((-3.46,5.91)--(-4.66,4.41)--(-4.749142514811227,2.4911322056866125)--(-3.693378133618435,0.8863388945700068)--(-1.8959729659257687,0.20859656657824344)--(-0.043474694237122025,0.7167797553896964)--(1.156525305762878,2.2167797553896955)--(1.2456678205741056,4.135647549703084)--(0.1899034393813137,5.740440860819689)--(-1.6075017283113529,6.4181831888114536)--cycle, linewidth(0.5) + heavycyan); \n /* draw figures */\ndraw((-3.46,5.91)--(-4.66,4.41), linewidth(0.5) + heavycyan); \ndraw((-4.66,4.41)--(-4.749142514811227,2.4911322056866125), linewidth(0.5) + heavycyan); \ndraw((-4.749142514811227,2.4911322056866125)--(-3.693378133618435,0.8863388945700068), linewidth(0.5) + heavycyan); \ndraw((-3.693378133618435,0.8863388945700068)--(-1.8959729659257687,0.20859656657824344), linewidth(0.5) + heavycyan); \ndraw((-1.8959729659257687,0.20859656657824344)--(-0.043474694237122025,0.7167797553896964), linewidth(0.5) + heavycyan); \ndraw((-0.043474694237122025,0.7167797553896964)--(1.156525305762878,2.2167797553896955), linewidth(0.5) + heavycyan); \ndraw((1.156525305762878,2.2167797553896955)--(1.2456678205741056,4.135647549703084), linewidth(0.5) + heavycyan); \ndraw((1.2456678205741056,4.135647549703084)--(0.1899034393813137,5.740440860819689), linewidth(0.5) + heavycyan); \ndraw((0.1899034393813137,5.740440860819689)--(-1.6075017283113529,6.4181831888114536), linewidth(0.5) + heavycyan); \ndraw((-1.6075017283113529,6.4181831888114536)--(-3.46,5.91), linewidth(0.5) + heavycyan); \ndraw(circle((-1.7517373471185596,3.3133898776948465), 3.108141795106381), linewidth(0.5) + green); \ndraw((-3.46,5.91)--(-3.693378133618435,0.8863388945700068), linewidth(0.5) + pink); \ndraw((-4.749142514811227,2.4911322056866125)--(1.156525305762878,2.2167797553896955), linewidth(0.5) + pink); \ndraw((-1.6075017283113529,6.4181831888114536)--(-1.8959729659257687,0.20859656657824344), linewidth(0.5) + pink); \ndraw((0.1899034393813137,5.740440860819689)--(-0.043474694237122025,0.7167797553896964), linewidth(0.5) + pink); \ndraw((-4.66,4.41)--(1.2456678205741056,4.135647549703084), linewidth(0.5) + pink); \ndraw((-3.46,5.91)--(0.1899034393813137,5.740440860819689), linewidth(0.5) + pink); \n /* dots and labels */\ndot((-3.46,5.91),dotstyle); \nlabel(\"$1$\", (-3.6368467548196777,6.076370252674545), NE * labelscalefactor); \ndot((-4.66,4.41),dotstyle); \nlabel(\"$10$\", (-4.946438172909,4.435783201441771), NE * labelscalefactor); \ndot((-4.749142514811227,2.4911322056866125),dotstyle); \nlabel(\"$9$\", (-5.16230489017647,2.248333799798072), NE * labelscalefactor); \ndot((-3.693378133618435,0.8863388945700068),dotstyle); \nlabel(\"$8$\", (-3.8814957010561444,0.5357911761428071), NE * labelscalefactor); \ndot((-1.8959729659257687,0.20859656657824344),dotstyle); \nlabel(\"$7$\", (-1.9818685891024033,-0.05424451772161172), NE * labelscalefactor); \ndot((-0.043474694237122025,0.7167797553896964),dotstyle); \nlabel(\"$6$\", (0.14801635460330687,0.42066226026682296), NE * labelscalefactor); \ndot((1.156525305762878,2.2167797553896955),dotstyle); \nlabel(\"$5$\", (1.3424788568166441,2.0900315404685936), NE * labelscalefactor); \ndot((1.2456678205741056,4.135647549703084),dotstyle); \nlabel(\"$4$\", (1.3568699713011423,4.104787568298317), NE * labelscalefactor); \ndot((0.1899034393813137,5.740440860819689),dotstyle); \nlabel(\"$3$\", (0.24875415599479314,5.889285764376071), NE * labelscalefactor); \ndot((-1.6075017283113529,6.4181831888114536),dotstyle); \nlabel(\"$2$\", (-1.550135154567462,6.5656681451474785), NE * labelscalefactor); \nclip((xmin,ymin)--(xmin,ymax)--(xmax,ymax)--(xmax,ymin)--cycle); \n /* end of picture */\n[/asy][/asy]\n\nIf we have a total of $k$ diagonals, and $m$ vertices containing these diagonals. Notice that $m \\ge k + 2$, so at most $n - m = n - k - 2$ vertices contain no red diagonal. Thus there are at most $k + n - k - 2 = n - 2$ diagonals as requested."
+        },
+        {
+            "author": {
+                "name": "LTH-0-",
+                "id": 592428
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Aug 27, 2020, 3:35 PM",
+                "year": 2020,
+                "month": 8,
+                "day": 27,
+                "hour": 15,
+                "minute": 35,
+                "formatted": "27.08.2020 15:35"
+            },
+            "text": "Quite easy for a C5. Set all the perpendicular/parallel diagonals first, say that they divide the length of the circle in x subsets. Then the maximum number of diagonals able to be chosen in each subset of size k is\n[k-1/2], which their sum is maximized when all k are odd.\nFrom then on it\u2019s simple calculating."
+        },
+        {
+            "author": {
+                "name": "tigershark22",
+                "id": 281224
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Oct 7, 2020, 8:22 AM",
+                "year": 2020,
+                "month": 10,
+                "day": 7,
+                "hour": 8,
+                "minute": 22,
+                "formatted": "07.10.2020 08:22"
+            },
+            "text": "Outline[hide]I claim that the answer is $n-2$ for $n$ even and $n-3$ for $n$ odd. When $n$ is odd it is easy to see that none of its diagonals will be perpendicular. Thus none of them can intersect in the interior, which means that the polygon is cut up into smaller polygons. The maximum number of diagonals that can be drawn is the amount that triangulates it, which is $n-3$. When $n$ is even, if no diagonals intersect the bound is $n-3$ which is less than $n-2$, so assume otherwise. Draw in all of the $k$ diagonals that intersect first. It is easy to show that they partition the polygon's vertices into $V\\geq k+2$ sets where each is bounded by the vertices of the diagonals. It is straightforward to show each of these regions is bounded by endpoints of different diagonals, so we can calculate that each region with $x$ vertices has at most $x-2$ extra diagonals by a similar argument to above. This gives a maximum of $n+V-2V+k=n-V+k$ diagonals, which is obviously maximized when there are exactly $k+2$ vertices giving $n-2$ as desired. A construction for this is to draw in all the diagonals from one point and the diagonal connecting the two points adjacent to its antipode.[/hide]"
+        },
+        {
+            "author": {
+                "name": "fukano_2",
+                "id": 525230
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Nov 9, 2020, 5:11 AM",
+                "year": 2020,
+                "month": 11,
+                "day": 9,
+                "hour": 5,
+                "minute": 11,
+                "formatted": "09.11.2020 05:11"
+            },
+            "text": "We claim the answer is $n-2$ for even $n$ and $n-3$ for odd $n.$ For simplicity, let the $n$-gon be centered at the origin and symmetric across the $x$ and $y$-axis and color all lines that are perpendicular to some other line blue and all lines that are not perpendicular to any other line red.\n\nFor odd $n,$ we cannot have any perpendicular lines, so taking a triangulation of the $n$ vertices gives that the maximum number of lines in the n-gon is $n-3$\n\nPart 1: If $n = 4k$\nLet $H$ be the number of lines that are perpendicular to some other line in the interior, and let $S$ be the number of lines that are not perpendicular to any other line in the interior. Then, a construction for the equality case is when all lines in the interior are perpendicular to some other line also in the interior. To prove that $n-2$ is maximal, notice that every time we add $k$ red lines, we must remove at least $k$ blue lines, so the number of lines in the interior are constant or decreasing as $S$ gets larger.\n\nPart 2: If $n \\equiv 2 \\bmod 4$\nWe will use the definitions of $H$ and $S$ in part 1. Note that $H$ is maximized when all lines parallel and perpendicular to the $y$-axis is drawn; let the polygon when H is maximized be called $\\mathcal{P}$. Similarly, $S$ is maximized when we take a triangulation of the $n$-gon. Call the rectangle centered in the middle of the n-gon with two of its pairs of vertices spaced apart by 2 side lengths the $\\textit{center rectangle}$. Then, the construction is as follows: Consider $\\mathcal{P}$. Remove all blue lines except for the sides of the $\\textit{center rectangle}$, the line that passes through the circumcenter of the $\\textit{center rectangle}$ and the line adjacently(?) parallel to one of the shorter sides of the $\\textit{center rectangle}.$ Below is the construction for $n = 14$\n[asy][asy]\n /* Geogebra to Asymptote conversion, documentation at artofproblemsolving.com/Wiki go to User:Azjps/geogebra */\nimport graph; size(5cm); \nreal labelscalefactor = 0.5; /* changes label-to-point distance */\npen dps = linewidth(0.7) + fontsize(5); defaultpen(dps); /* default pen style */ \npen dotstyle = black; /* point style */ \nreal xmin = -50.52218633629442, xmax = 76.562626678386, ymin = -42.81931672155241, ymax = 32.65205457619989;  /* image dimensions */\n\n\ndraw((18.47703163272235,10.220904572353366)--(12.960893326923475,17.567960590407306)--(4.803256305735296,21.794066619799413)--(-4.380159371943386,22.062190531619457)--(-12.770465603946182,18.319227096807502)--(-18.705859340671847,11.306516128062103)--(-21.010763059734707,2.4130110379992153)--(-19.228662311785328,-6.599820418612106)--(-13.712524005986454,-13.946876436666045)--(-5.554886984798277,-18.17298246605815)--(3.6285286928804066,-18.441106377878203)--(12.018834924883205,-14.698142943066244)--(17.954228661608866,-7.685431974320846)--(20.25913238067173,1.2080731157420406)--cycle, linewidth(1) + blue); \n /* draw figures */\ndraw((18.47703163272235,10.220904572353366)--(12.960893326923475,17.567960590407306), linewidth(1) + blue); \ndraw((12.960893326923475,17.567960590407306)--(4.803256305735296,21.794066619799413), linewidth(1) + blue); \ndraw((4.803256305735296,21.794066619799413)--(-4.380159371943386,22.062190531619457), linewidth(1) + blue); \ndraw((-4.380159371943386,22.062190531619457)--(-12.770465603946182,18.319227096807502), linewidth(1) + blue); \ndraw((-12.770465603946182,18.319227096807502)--(-18.705859340671847,11.306516128062103), linewidth(1) + blue); \ndraw((-18.705859340671847,11.306516128062103)--(-21.010763059734707,2.4130110379992153), linewidth(1) + blue); \ndraw((-21.010763059734707,2.4130110379992153)--(-19.228662311785328,-6.599820418612106), linewidth(1) + blue); \ndraw((-19.228662311785328,-6.599820418612106)--(-13.712524005986454,-13.946876436666045), linewidth(1) + blue); \ndraw((-13.712524005986454,-13.946876436666045)--(-5.554886984798277,-18.17298246605815), linewidth(1) + blue); \ndraw((-5.554886984798277,-18.17298246605815)--(3.6285286928804066,-18.441106377878203), linewidth(1) + blue); \ndraw((3.6285286928804066,-18.441106377878203)--(12.018834924883205,-14.698142943066244), linewidth(1) + blue); \ndraw((12.018834924883205,-14.698142943066244)--(17.954228661608866,-7.685431974320846), linewidth(1) + blue); \ndraw((17.954228661608866,-7.685431974320846)--(20.25913238067173,1.2080731157420406), linewidth(1) + blue); \ndraw((20.25913238067173,1.2080731157420406)--(18.47703163272235,10.220904572353366), linewidth(1) + blue); \ndraw((12.960893326923475,17.567960590407306)--(12.018834924883205,-14.698142943066244), linewidth(1) + linetype(\"2 2\") + blue); \ndraw((-13.712524005986454,-13.946876436666045)--(12.018834924883205,-14.698142943066244), linewidth(1) + red); \ndraw((-12.770465603946182,18.319227096807502)--(12.960893326923475,17.567960590407306), linewidth(1) + red); \ndraw((18.47703163272235,10.220904572353366)--(-18.705859340671847,11.306516128062103), linewidth(1) + linetype(\"2 2\") + blue); \ndraw((20.25913238067173,1.2080731157420406)--(-21.010763059734707,2.4130110379992153), linewidth(1) + linetype(\"2 2\") + blue); \ndraw((-19.228662311785328,-6.599820418612106)--(17.954228661608866,-7.685431974320846), linewidth(1) + blue); \ndraw((18.47703163272235,10.220904572353366)--(17.954228661608866,-7.685431974320846), linewidth(1) + linetype(\"2 2\") + blue); \ndraw((-18.705859340671847,11.306516128062103)--(-19.228662311785328,-6.599820418612106), linewidth(1) + linetype(\"2 2\") + blue); \ndraw((-18.705859340671847,11.306516128062103)--(12.960893326923475,17.567960590407306), linewidth(1) + red); \ndraw((-12.770465603946182,18.319227096807502)--(4.803256305735296,21.794066619799413), linewidth(1) + red); \ndraw((-19.228662311785328,-6.599820418612106)--(12.018834924883205,-14.698142943066244), linewidth(1) + red); \ndraw((-13.712524005986454,-13.946876436666045)--(3.6285286928804066,-18.441106377878203), linewidth(1) + red); \n /* dots and labels */\ndot((18.47703163272235,10.220904572353366),dotstyle); \ndot((12.960893326923475,17.567960590407306),dotstyle); \ndot((4.803256305735296,21.794066619799413),dotstyle); \ndot((-4.380159371943386,22.062190531619457),dotstyle); \ndot((-12.770465603946182,18.319227096807502),dotstyle); \ndot((-18.705859340671847,11.306516128062103),dotstyle); \ndot((-21.010763059734707,2.4130110379992153),dotstyle); \ndot((-19.228662311785328,-6.599820418612106),dotstyle); \ndot((-13.712524005986454,-13.946876436666045),dotstyle); \ndot((-5.554886984798277,-18.17298246605815),dotstyle); \ndot((3.6285286928804066,-18.441106377878203),dotstyle); \ndot((12.018834924883205,-14.698142943066244),dotstyle); \ndot((17.954228661608866,-7.685431974320846),dotstyle); \ndot((20.25913238067173,1.2080731157420406),dotstyle); \nclip((xmin,ymin)--(xmin,ymax)--(xmax,ymax)--(xmax,ymin)--cycle); \n /* end of picture */\n[/asy][/asy]\nWe now prove that $n-2$ is maximal. Note that if there were any more red lines, that would lessen the amount of lines in total. If the blue lines that pass through the space in between the red lines of length difference 1 are added back, then we would have to remove $k+1$ red lines and add $k$ blue lines, causing the overall number of lines to decrease."
+        },
+        {
+            "author": {
+                "name": "kevinmathz",
+                "id": 302522
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Nov 22, 2020, 7:43 PM",
+                "year": 2020,
+                "month": 11,
+                "day": 22,
+                "hour": 19,
+                "minute": 43,
+                "formatted": "22.11.2020 19:43"
+            },
+            "text": "Lets look at the case if $n$ is odd. Here, we have that we let $O$ be the circumcenter of the $n$-gon. Now, if $n=3$ our answer is obviously $0$; Otherwise, consider a convex quadrilateral $ABCD$ whose sides are on the $n-gon$. We see that $AC$ meets $BD$ at a right angle if and only if $\\angle ACD + \\angle BDC = 90^{\\circ}$ which means $\\angle AOD + \\angle BOC = 180^{\\circ}$. However, two arcs cannot sum up to a $180^{\\circ}$ arc if $n$ is odd, because if they can, then that means an even number of arcs sum up to $360^{\\circ}$. Now if $n$ is odd, we have that two lines cannot intersect each other in the interior of the polygon, meaning that because a diagonal is in the interior of the polygon, we see we can draw a diagonal taking one vertex to another two spots away. This means that each additional diagonal takes away one or two points; thus, because we already have three spots taken by a diagonal and with one spot remaining it is impossible to draw a diagonal, the number of diagonals we have is going to be at most $1+\\frac{(n-1-3)}{1}=n-3$ if $n$ is odd.\n\nNow we check the case if $n$ is even. Consider a convex quadrilateral $ABCD$ whose sides are on the $n$-gon. Then, if $AC \\perp BD$, that means that if minor arc $AB$ is the largest arc of the cyclic quadrilateral, since $\\angle ACB + \\angle DBC = 90^{\\circ}$, then $\\angle ACB < 90^{\\circ}$ meaning arc $AB$ is less than $180$ degrees. As a result of this, we cannot have two perpendicular intersections by four lines all of different angles. So, if we let two chosen lines $AC$ and $BD$ be perpendicular, this means that if we make another perpendicular line, it takes up one or two more points, similar with non-perpendicular lines. Now, we see that the perpendicularity condition allows us to make up to one more line than before, so our answer is the maximum number of diagonals possible is $\\boxed{2\\left\\lfloor\\frac n2 \\right\\rfloor-2}$."
+        },
+        {
+            "author": {
+                "name": "rcorreaa",
+                "id": 409482
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Nov 26, 2020, 7:13 AM",
+                "year": 2020,
+                "month": 11,
+                "day": 26,
+                "hour": 7,
+                "minute": 13,
+                "formatted": "26.11.2020 07:13"
+            },
+            "text": "The answer is $n-3$ if $n$ is odd and $n-2$ if $n$ is even. Indeed, if $n$ is odd, there aren't perpendicular diagonals, so the best we can do is triangularize the polygon. This gives us at most $(n-3)$ diagonals, as desired (for the example, just triangulate the polygon).\n\nNow, suppose that $n$ is even. Let $a_n$ the answer. $a_n \\geq n-2$ by triangularizing the whole polygon around one single vertex $v$ and adding one edge between the $\\frac{n-2}{2},\\frac{n+2}{2}$ vertices after $v$ in the clockwise.\n\nThen, we prove the upper bound.\n\nTake a pair of perpendicular diagonals (they exist, otherwise the best we could do was a triangularization, but we already have an example for $n-2$). Call it $D_1,D_2$.\n\nNow, take the two most smaller drawn diagonals $d_{1,a};d_{1,b}$ that are parallel to $D_1$. Define $d_{2,a};d_{2,b}$ similarly.\n\nSuppose that $d_{1,a}$ and $d_{2,a}$ have endpoints $A_1,A_2$ and $A_3,A_4$, respectively. Define $B_1,B_2,B_3,B_4$ similarly. Suppose that these points are placed in the order $A_1,A_3,B_1,B_3,A_4,A_2,B_4,B_2$ clockwise.\n\nPick a region between two consecutive points $(A_i,B_j)$,$(A_i,A_j)$ or $(B_i,B_j)$, and suppose that there are $k$ points between them. Among these $\\binom{k+2}{2}$ possible diagonals, we cannot have any $2$ drawn diagonals intersecting each other, because since none of them are parallel to $D_{1,a};D_{1,b};D_{2,a};D_{2,b}$ (due to the minimal length) $(\\spadesuit)$, this would implie that we would have a diagonal intersecting one of $D_{1,a};D_{1,b};D_{2,a};D_{2,b}$, and not perpendicular to it, a contradiction.\n\nHence, the best we can do in this region is to triangulate it, using $k$ edges. $\\qquad (\\star)$\n\nSince the circle was splitted into $2l \\leq 8$ regions $R_1,R_2,...,R_{2l}$ with an amount of $r_1,r_2,...,r_{2l}$ points  in it, respectively:\n\n$\\implies$ from $(\\star)$, $r_1+r_2+...+r_{2l}=n-2l \\geq$ #[Amount of diagonals among the regions] $\\qquad (\\star \\star)$\n\nSince we also cannot have a diagonal connecting $2$ distinct reguins (due to $(\\spadesuit)$ and also because if it was possible, we could erase it and add one diagonal in each region, increasing the number of diagonals, a contradiction when we take the maximal example).\n\nThus, from $(\\star \\star)$, the number of diagonals is at most $n-2l+l=n-l$, and since $l \\geq 2$, we can have at most $(n-2)$ diagonals, as desired.\n\n$\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "L567",
+                "id": 554221
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Sep 1, 2021, 9:22 AM",
+                "year": 2021,
+                "month": 9,
+                "day": 1,
+                "hour": 9,
+                "minute": 22,
+                "formatted": "01.09.2021 09:22"
+            },
+            "text": "Nice problem!, although I overcomplicated it quite a bit \n\nFor odd $n$, there are no perpendicular diagonals, so the best is $n-3$ by triangulating the figure.\n\nFor even $n$, first I will show that every intersecting diagonal has to have the same orientation (mod $90^\\circ$). If $AC \\perp BD$, say the span of this pair is the measure of arc $ABCD$. Note that each pair must span $> 180^\\circ$. So, if there is another pair of perpendicular diagonals, then since those span $> 180^\\circ$ too, they must intersect this pair and hence must be perpendicular to this.\n\nNow, suppose some configuration of diagonals achieves the maximum and draw all the perpendicular diagonals. They divide the arc into many subparts, call each a region. If a region has $k$ vertices, then see that it can have at most $k$ diagonals in it (by triangulating). But also note that this is possible only when the diagonal connecting the border vertices has not been drawn yet.\n\nCall a diagonal sad if it is not part of a rectangle(say $s$ of them) and call a region bad if it does not have as many diagonals in it as vertices (Say there are $b$ of them). Also, say there are $z$ rectangles. I will now count the number of diagonals.\n\nThe number of perpendicular diagonals are $2z+s$. See that the number of vertices part of a perpendicular diagonal is exactly $4z+2s$, so there are $n-4z-2s$ vertices not part of a perpendicular diagonal. Now, each region has as many diagonals as vertices except for bad regions, so the diagonals among the regions are $n-4z-2s-b$. So, the total diagonals is at most $(4z+s)+(n-4z-2s-b) = n-s-b$.\n\nClaim: $b+s \\ge 2$\n\nProof: Orient the polygon so that the perpendicular diagonals are parallel to the $x$ and $y$ axes and consider the rectangle with the topmost side (which also has the lowermost side). And consider the region above the topmost side and below the lowermost side. Either there is a sad diagonal connecting the top and the bottom, or the region is bad. So either way, there is a contribution of at least $1$ to $b+s$. Similarly considering the leftmost and rightmost side, we see that again there is a sad diagonal or bad region, so $b+s \\ge 2$, as claimed.$\\square$\n\nSo, we have proved that there are at most $n-2$ diagonals. For a construction, call the vertices $A_1, A_2, ..., A_{2m}$. Draw the diagonals $A_1A_3, A_1A_4, \\cdots A_1A_{2m-1}$ and the diagonal $A_mA_{m+2}$, which works (There are many other possible equality cases though), so we are done.$\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "guptaamitu1",
+                "id": 601913
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Sep 8, 2021, 2:34 PM",
+                "year": 2021,
+                "month": 9,
+                "day": 8,
+                "hour": 14,
+                "minute": 34,
+                "formatted": "08.09.2021 14:34"
+            },
+            "text": "A different Solution: (though, the main ideas are same)\n\nThe answer is $n-3$ for odd $n$ and $n-2$ for even $n$.\n\nConstruction: Suppose $V_1,V_2,\\ldots,V_n$ are the $n$ vertices in that order. Consider all the $n-3$ diagonals passing through $V_1$. If $n$ is odd, then we are just done and if $n$ is even, add one more diagonal $\\overline{V_{\\frac{n}{2}}V_{\\frac{n}{2} + 2}}$.\n\nProving our upper bounds are indeed the most optimal:\nThe case when $n$ is odd is easy as there are no perpendicular diagonals and it is not hard to see that any partition into non-intersecting diagonals can have at most $n-3$ diagonals.\nNow assume $n$ is even and let $\\mathcal P$ be our polygon. We color a diagonal red if it intersects some other diagonal. If no diagonal is red, then we are done. So assume $d_1,d_2$ are two intersecting red diagonals. Observe that $d_1,d_2$ partition $\\mathcal P$ into four regions, each of which does not contain a diameter of $\\mathcal P$. So any other diagonal intersecting $d_1$ or $d_2$ must be perpendicular to them. Now let $d_1(\\text{max})$ be the diagonal of maximum length parallel to $d_1$ and define $d_2(\\text{max})$ similarly. Now, let $X,Y$ be the set of all red diagonals which are parallel to $d_2,d_1$, respectively and $Z$ be the set of the non-red diagonals. Let $x,y,z$ be the respective cardinalities. We want to prove $x+y+z \\le n-2$. So it suffices to show $$\\boxed{x+z \\le (n-2)-x ~ \\text{and} ~ y+z \\le (n-2)-y}$$Now it is enough to show $x+z \\le 2(n-2) - x$ (as the other part follows analogously).\nIt is not hard to prove that any diagonal in $X$ must intersect $d_1(\\text{max})$ in the interior of $\\mathcal P$. Now the $x$ diagonals in $X$ along with $d_1(\\text{max})$ divide $\\mathcal P$ into $2(x+1)$ arcs. Note that any diagonal of $Z$ must have both it endpoints in some arc. Now it is easy to note that any arc containing $t$ points can give at most $t-2$ non-intersecting diagonals. So it not hard to obtain that $z \\le n - 2(x+1)$.\nThis completes the proof of the problem. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "squareman",
+                "id": 311064
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Mar 2, 2022, 1:44 AM",
+                "year": 2022,
+                "month": 3,
+                "day": 2,
+                "hour": 1,
+                "minute": 44,
+                "formatted": "02.03.2022 01:44"
+            },
+            "text": "Nice problem!\n\nThe answer is $n-3$ for odd $n$ and $n-2$ for even $n$. For odd $n,$ no two diagonals can be perpendicular to each other so the best we can do is to triangulate the polygon, yielding $n-3.$\n\nFor even $n,$ note that if two selected perpendicular diagonals intersect, any other two selected perpendicular intersecting diagonals must be oriented in the same way. Consider the set $S$ of selected diagonals where a diagonal is in $S$ iff it intersects some other selected diagonal. The longest diagonal in either direction must not share an endpoint with any other diagonal in $S,$ because then that diagonal would have to intersect an even longer diagonal.\n\nThis implies that there are at least $|S|+2$ points that are an endpoint of a diagonal in $S.$ Any other selected diagonal not in $S$ must be \"contained within\" some arc bounded by points that are endpoints of some diagonals in $S.$ The maximum number of nonintersecting diagonals we can fit in each one of these arcs is the number of points that lie (strictly) between the two endpoints. If we sum this number over all arcs we will get $n - |S|-2$ points, and thus a maximum of $n-|S|-2$ diagonals not in $S,$ and so at most $n-|S|-2+|S| = n-2$ in total.\n\nA valid construction for a $2n$-gon $A_1A_2 \\dots A_{2n}$ would be choosing the diameter $A_1A_n,$ then $A_2A_{2n}$ (perpendicular to the diameter), then join $A_2$ to all the vertices on its side of the diameter ($n-2$ in total), and similarly for $A_{2n}$ ($n-2$ as well). $2+2(n-2) = 2n-2$ so it works. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "awesomeming327.",
+                "id": 456237
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Aug 14, 2022, 7:24 AM",
+                "year": 2022,
+                "month": 8,
+                "day": 14,
+                "hour": 7,
+                "minute": 24,
+                "formatted": "14.08.2022 07:24"
+            },
+            "text": "We claim that the answer is $f(n)=n-2$ when $n$ is even and $f(n)=n-3$ when $n$ is odd. For $n$ odd just take all diagonals protruding from one vertex. There are no intersections on the inside.\n\n$~$\nFor $n$ even take all the diagonals protruding from one vertex and an additional one which connects the two vertices adjacent to the antipode of the vertex we chose before.\n\n$~$\nThe bound holds for odd $n$ because no two diagonals are perpendicular, so there are no intersections in the middle. Thus, the maximum number of edges is reached during a complete triangulation.\n\n$~$\nNow let's prove the bound for even $n$. Put the regular $n$-gon on a circle and consider two intersecting diagonals, $AB$ and $CD$. Since they intersect inside the circle, major arc $AC$ contains $B$ and $D.$ Thus, any point which intersects the major arc $AC$ will intersect either $AB$ or $CD$ and therefore must be parallel to one of them.\n\n$~$\nIn particular, if there are two other intersection diagonals, neither of them $AB$ or $CD$, then one of them will be parallel to either $AB$ or $CD$. Thus, the other one will follow the same rule. Generally, this means that any diagonal which intersects another will have one of two directions, lets call them vertical and horizontal.\n\n$~$\nOf those diagonals, suppose $a$ are vertical and $b$ are horizontal, then the circumference of this circle is divided into $2a+2b$ arcs. Let the interior of these arcs have $a_1,a_2,\\dots,a_{2a+2b}$ points. If an arc has $k$ points then we can draw at most one more point in this arc. Thus, if we join all of them then the maximal number of diagonals is $n-(2a+2b)+(a+b)=n-(a+b)\\le n-2$ as desired."
+        },
+        {
+            "author": {
+                "name": "JAnatolGT_00",
+                "id": 778875
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "Dec 25, 2022, 9:22 PM",
+                "year": 2022,
+                "month": 12,
+                "day": 25,
+                "hour": 21,
+                "minute": 22,
+                "formatted": "25.12.2022 21:22"
+            },
+            "text": "We claim the answer $n-3$ for odd $n$ and $n-2$ for even $n.$\n\nThe construction. Denote the vertices of polygons as $A_1,A_2,\\dots,A_n$ anticlockwise. For odd $n$ we just select all diagonals $A_1A_i$ for $i=3,4,\\dots,n-2.$ For even $n=2k$ we also select segment $A_kA_{k+2}$, which intersect only diagonal $A_1A_{k+1}.$\n\nThe upper bound. By the parity argument, there are no perpendicular diagonals for odd $n,$ so by trivial induction we can select at most $n-3$ segments (each doesn't intersect others in the interior).\n\nFor even $n$ we paint red every selected diagonal, which intersects some other selected segment; define $m$ as a number of red segments. Pair of intersecting red diagonals $d_1,d_2$ are perpendicular, and moreover - they divide the circumscribed circle of polygon on four arcs, none of which contains two antipodal points. Therefore we conclude that all red segments are parallel to one of $d_1,d_2.$ Next, the longest of red segments on each direction hasn't any common endpoint with other red diagonals, so the set of such endpoints has a cardinality at least $m+2.$ Finally divide the circle on disjoint arcs by endpoints of red segments; if arc contains $l$ vertices of polygon in the interior, then the respective segment contains at most $l$ selected diagonals - paint all such segments blue. But it's obvious, that all selected diagonals are either red or blue, and so there are at most $m+n-(m+2)=n-2$ of them as desired."
+        },
+        {
+            "author": {
+                "name": "HamstPan38825",
+                "id": 560465
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Mar 11, 2023, 7:03 PM",
+                "year": 2023,
+                "month": 3,
+                "day": 11,
+                "hour": 19,
+                "minute": 3,
+                "formatted": "11.03.2023 19:03"
+            },
+            "text": "Cool problem!\n\nThe answer is $n-3$ for $n$ odd and $n-2$ for $n$ even. Notice that the $n$ odd case is tautological as no diagonals can be perpendicular.\n\nCall a drawn diagonal interesting if it intersects some other drawn diagonal in the interior of the $n$-agon.\n\nClaim. [Housekeeping] Every pair of interesting diagonals consists of two diagonals that are parallel or perpendicular to each other.\n\nProof. Suppose there exist two interesting diagonals that do not satisfy the condition, say $d_1$ and $d_2$. Let $\\ell_1 \\perp d_1$ and $\\ell_2 \\perp d_2$ be diagonals which we know exist by definition. The condition means that $\\ell_1 \\cup d_1$ and $\\ell_2 \\cup d_2$ are disjoint; but this obviously cannot happen as it means that $\\ell_2 \\cup d_2$ is contained in a less than $180^\\circ$ arc-section of the $n$-gon. $\\blacksquare$\n\nNow, notice that the interesting diagonals partition the $n$-gon into some number of continuous sections of points on which no point except for the endpoints is an endpoint of an interesting diagonal. We will call these sections blobs.\n\nLet there be $\\ell$ points which are an endpoint of an interesting diagonal, and thus $\\ell$ blobs. Observe that in any blob with $n$ points, we can draw at most $n-2$ non-interesting (and thus non-intersecting) diagonals. This means that the number of non-interesting diagonals (which we will denote by $k$) is upper bounded by $$k \\leq \\sum_{B \\text{ blob}} |B| - 2 = (n+\\ell) - 2\\ell = n - \\ell.$$To finish, we have the following claim:\n\nClaim. There exists at least two endpoints with exactly one interesting diagonal emanating from them, unless the interesting diagonals form precisely a union of rectangles.\n\nProof. By the previous claim, this means that any endpoint with at least two interesting diagonals passing through them harbors exactly two interesting diagonals that intersect perpendicularly. On the other hand, this means that the interesting diagonals must form unions of rectangles, as needed. $\\blacksquare$\n\nThus, when not in the rectangular case, the number $i$ of interesting diagonals is at most $\\ell - 2$ by double counting, so $k + i \\leq n-2$, as needed. If we in the rectangular case, observe that there exists a pair of sides of one of the rectangles that intersects no other diagonals in its interior. Thus, for those two blobs bounded by the $n$-gon and one of these two diagonals, the bound is $n-3$ instead of $n-2$; thus, we have $k \\leq n - \\ell - 2$ and $i \\leq \\ell$, which yields the conclusion. For a construction for $n$ even, make all diagonals interesting by drawing all $\\frac{n-2}2$ parallel diagonals in one direction and the corresponding $\\frac{n-2}2$ parallel diagonals in a direction perpendicular to that direction."
+        },
+        {
+            "author": {
+                "name": "sman96",
+                "id": 575977
+            },
+            "post_number": 25,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2023, 3:10 PM",
+                "year": 2023,
+                "month": 5,
+                "day": 2,
+                "hour": 15,
+                "minute": 10,
+                "formatted": "02.05.2023 15:10"
+            },
+            "text": "First, if no two diagonal intersects in the interior of the polygon then, at most we can draw diagonals that ar required for a triangulation which is $n-3$.\nNow, if $n$ is odd then, we can't have two diagonals perpendicular to each other. so the answer will be $n-3$.\nNow for $n$ even we will show that the answer is at most $n-2$.\nFirst, if no two diagonals intersects then we can draw at most $n-3$ of them which is clearly not the maximum.\nNow we label the vertices by $1,2,\\dots, 2k$ in clockwise order. Let, $(x, y)$ means the diagonal between $x$ and $y$ in the polygon.\n\nSo assume that two diagonals $d_1=(a,b)$ and $d_2 = (c, d)$ are perpendicular to each other where $a < c < b < d$.\nThen clearly, $d(a, c) + d(b, d) = d(c,b) + d(d,a) = n/2 = k$ because of the perpendicular property.\nLet, $d(x, y)$ be the clockwise distance from $x$ to $y$ in the polygon.\n\n\\textbf{Claim:} If any other two diagonals $e_1 = (x, y)$ and $e_2 = (z, w)$ where $x < z < y < w$ intersects then they also intersects with $d_1$ or $d_2$.\n\\underline{Proof:} If they don't then, they must all lie on one of the minor arc $(a,c), (c,b), (b,d), (d,a)$ but all of them have length strictly less than $k$.\nBut then $d(x, z) + d(y,w) < k$ therefore they aren't perpendicular which is a contradiction. $\\square$\n\nSo, all the diagonals that intersects with some other diagonal are all connected [if we consider a graph].\nAnd we can partition them into two groups one $G_1$ with all diagonals parallel with $d_1$ and other $G_2$ with all diagonals parallel with $d_2$.\nNow, let there are a total of $m$ diagonals of them. Then, let all of their endpoints be, $x_1, x_2, \\dots, x_{2m}$ in increasing order and define $x_{2m+1} = x_1$ and similar.\nNow notice that for any other diagonal their both endpoints must lie between $x_i$ and $x_{i+1}$ for some $i$.\nNow, for each minor arc $(x_i, x_{i+1})$ we can add at most $d(x_i, x_{i+1}) - 1$ diagonals between them by using triangulation as there can't be any intersections [Here we assumed that $m > 1$ so diagonal $(x_i, x_i+1)$ can't be already drawn].\nSo we can add at most $\\displaystyle \\sum_{i=1}^{2m} d(x_i, x_{i+1}) - 1 = 2k - 2m$ diagonals.\nSo in total we get at most $2k - 2m + m = n-m$ diagonals.\nAnd, $m > 1$ as we assumed at least one intersection. So, $n-m \\leq n-2$.\nAnd, we can draw $n-2$ diagonals like this,\n\n\n\nSo the answer is $n-2$ for even $n$ and $n-3$ for odd $n$. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "YaoAOPS",
+                "id": 552480
+            },
+            "post_number": 26,
+            "attachments": [],
+            "date": {
+                "str": "Jun 20, 2023, 9:57 AM",
+                "year": 2023,
+                "month": 6,
+                "day": 20,
+                "hour": 9,
+                "minute": 57,
+                "formatted": "20.06.2023 09:57"
+            },
+            "text": "If $n$ is odd, then no diagonals can intersect, so there are at most $n - 3$ which occurs with constructing all diagonals to one point. This is optimal due to triangulations.\nIf $n$ is even, then we can construct an additional diagonal on the points next to the opposite point to get $n - 2$ diagonals.\nLet $T$ be the set of diagonals that intersect another. Then, since diagonals in $T$ must come with a perpendicular one, it follows that all diagonals in $T$ are mutually parallel or perpendicular.\nThe two longest diagonals in $T$ can not share an endpoint with other diagonals in $T$, or else that leads to a contradiction of maximality.\nAs such, there are at most $n - (k + 2)$ remaining points that are not endpoints of red diagonals. Inductively it follows that on an arc with $c$ points in between the red diagonal end points, there is at most $c$ diagonals not in $T$. This gives the bound of \\[ n - (k + 2) + k = n - 2. \\]"
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 27,
+            "attachments": [],
+            "date": {
+                "str": "Aug 26, 2023, 5:59 PM",
+                "year": 2023,
+                "month": 8,
+                "day": 26,
+                "hour": 17,
+                "minute": 59,
+                "formatted": "26.08.2023 17:59"
+            },
+            "text": "The answer is $n-3$ when $n$ is odd and $n-2$ when $n$ is even.\n\nIf $n$ is odd, then no diagonals can be perpendicular (use complex numbers), so the diagonals must dissect the $n$-gon into polygons, so the maximum is $n-3$ achieved with a triangulation.\n\nNow suppose that $n$ is even, and let $\\mathcal{P}$ be the polygon. Label the vertices $A_1,\\ldots,A_n$, and draw every edge from $A_1$, as well as $\\overline{A_2A_n}$, which is a construction for $n-2$. We now show that it is maximal.\n\nConsider every diagonal which intersects some other diagonal inside $\\mathcal{P}$; I claim that they must all be parallel or perpendicular to some fixed line. Indeed, pick two perpendicular diagonals intersecting inside $\\mathcal{P}$, which divide the interior of the polygon into four regions. Then if some perpendicular diagonals not parallel or perpendicular to these two diagonals intersect in the interior of $\\mathcal{P}$, it must be in one of these regions, but it's easy to see that the diagonals intersect the boundary of the region containing their intersection point: contradiction.\n\nTherefore consider every diagonal parallel or perpendicular to this fixed line and call such diagonals blobby. Inscribe $\\mathcal{P}$ in a circle, and consider the regions bounded by the circumference of the circle and these diagonals. For any region that contains two straight edges and $v$ vertices on the circumference but not the straight edges, we can draw at most $v$ vertices inside its interior, and for any region that contains one straight edges and $v$ vertices on the circumference but not the straight edge, we can draw at most $v-1$ vertices inside its interior.\n\nIf there are $k$ blobby diagonals, the circumference is divided into regions collectively containing at most $n-k$ vertices that don't lie on diagonals, hence we immediately get that there are at most $n$ diagonals total. We now dispel the possibility of $n$ or $n-1$ diagonals by examining equality cases:\n\nIf there are $n$ diagonals, then every vertex on a blobby diagonal lies on two blobby diagonals, which clearly implies that the blobby diagonals form \"rectangles\". Furthermore, we need every region to contain two straight edges, but this fails by considering the \"skinniest\" rectangle.\nIf there are $n-1$ diagonals, and every vertex lies on two blobby diagonals (hence they form \"rectangles\"), then at most one region contains exactly one straight edge, but this fails for the same reason.\nOtherwise, if there are $n-1$ diagonals, then the blobby diagonals all form \"rectangles\" with the exception of one \"connected component\", which is a path, and every region contains two straight edges. If there are no rectangles at all then this clearly cannot happen. Otherwise, superimpose the natural \"completion\" of this connected component to a rectangle (by taking the vertices contained within it and drawing perpendicular edges until we get a rectangle). Either the \"skinniest\" or \"fattest\" rectangle is not superimposed (i.e. actually exists), so for the same reason as before we can still find some region containing one straight edge.\n\nThis eliminates all possibilities, so we must have at most $n-2$ diagonals in total. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "asdf334",
+                "id": 417382
+            },
+            "post_number": 28,
+            "attachments": [],
+            "date": {
+                "str": "Nov 20, 2023, 12:31 AM",
+                "year": 2023,
+                "month": 11,
+                "day": 20,
+                "hour": 0,
+                "minute": 31,
+                "formatted": "20.11.2023 00:31"
+            },
+            "text": "First note that all perpendicular diagonals must be oriented in two directions. To see this, suppose otherwise. If two pairs of perpendicular diagonals don't intersect, then one pair must be entirely contained within one of the four \"regions\" of the other pair. As a consequence the region must have at least half the vertices of the $n$-gon (angle chase!) which can't happen.\n\nSuppose there are $h$ horizontal and $v$ vertical intersecting diagonals. These split the polygon into $2(h+v)$ regions (it's a bit annoying to prove that the regions are separated from each other so I'll ignore). By trivial induction a region of size $s$ (meaning it has $s$ vertices not including endpoints, excuse the weird definition) can contribute $s$ extra edges.\n\nSo the sum of all regions' sizes plus $h+v$ should be the maximum count. This is precisely $n-h-v$.\n\nBut wait! We assumed $h$ and $v$ were positive. For $n$ even we can set $h=v=1$ and find a trivial construction for $n-2$. For $n$ odd we can never have perpendicular diagonals, so $h=v=0$ and we resort to any triangulation giving $n-3$. Done!\n\n(my writing sucks._)"
+        },
+        {
+            "author": {
+                "name": "joshualiu315",
+                "id": 428306
+            },
+            "post_number": 29,
+            "attachments": [],
+            "date": {
+                "str": "Dec 22, 2023, 11:56 PM",
+                "year": 2023,
+                "month": 12,
+                "day": 22,
+                "hour": 23,
+                "minute": 56,
+                "formatted": "22.12.2023 23:56"
+            },
+            "text": "The answer is $\\boxed{n-2}$ if $n$ is even and $\\boxed{n-3}$ otherwise.\n\nFirst, consider if $n$ is odd: None of the diagonals can be perpendicular, so the optimal diagonals will just be a triangulation of the polygon, resulting in $n-3$ diagonals.\n\nIf $n$ is even, the optimal configuration of a polygon $\\mathcal{P}$ is as follows: Take a point $A$ and its antipode $B$ w.r.t. the circumcircle of $\\mathcal{P}$. Draw all diagonals with point $A$ in it, and then the diagonal connecting the adjacent points to $B$ on either side. This results in $n-2$ diagonals in total.\n\nTo see that this is the maximum, we denote a diagonal as intersecting if the diagonal intersects with another diagonal.\n\n\nClaim: All intersecting diagonals are either parallel or perpendicular to a fixed line $\\ell$.\n\nProof: Take a pair of intersecting diagonals and set one of them to be $\\ell$. This pair splits the polygon into $4$ sections, so FTSOC let there be another pair of intersecting diagonals that are not properly oriented to $\\ell$. It is clear they must lie completely in one of the regions, but a simple angle chase yields that the region they are contained in must have at least $\\tfrac{n}{2}$ points, an impossibility. Hence, all intersecting diagonals are either parallel or perpendicular to a fixed line $\\ell$.\n\n\nDenote an intersecting diagonal as rectangular if it forms a rectangle with three other intersecting diagonals, denote a point as red if it lies on a rectangular diagonal, and denote the point as blue otherwise. In order to maximize the number of diagonals, we need to minimize the number of red points, as each blue point accounts for $1$ more diagonal.\n\nLet there be $k$ intersecting diagonals. It is clear that the largest intersecting diagonal of each orientation cannot be rectangular, and they account for $4$ red points. To minimize the number of red points, every other intersecting diagonal needs to be rectangular, which accounts for $k-2$ points.\n\nHence, the number of blue points is at most $n-4-(k-2)=n-k-2$, which means the maximal number of diagonals is\n\n\\[(n-k-2)+k = n-2.\\]"
+        },
+        {
+            "author": {
+                "name": "thdnder",
+                "id": 1043711
+            },
+            "post_number": 31,
+            "attachments": [],
+            "date": {
+                "str": "Jan 22, 2024, 10:01 AM",
+                "year": 2024,
+                "month": 1,
+                "day": 22,
+                "hour": 10,
+                "minute": 1,
+                "formatted": "22.01.2024 10:01"
+            },
+            "text": "Answer: $n-3$, if $n$ is odd and $n-2$, if $n$ is even.\n\nFirst consider the case $n$ is odd. Then no two diagonals can be perpendicular, so it suffices to prove that we can select at most $n-3$ diagonals. In the maximal case, these diagonals should divide the $n$-gon into $n-2$ triangles, so we can select at most $n-3$ diagonals. Construction is obvious.\n\nNow consider the case $n$ is even. If no two diagonal are intersect each other, the proof of odd case works. Suppose there are two perpendicular diagonals are selected. Call them $k, l$.\n\nClaim: If the diagonals $x, y$ are selected and perpendicular to each other, then $x$ is either parallel to $k$ or $l$.\n\nProof. Let $P = x \\cap y$. If $P$ lies on either $k$ or $l$, then $x$ is either perpendicular to $k$ or $l$. Hence we can assume $P$ doesn't lie on $k$ and $l$. Thus the points $x \\cap k$, $x \\cap l$ cannot lie inside of the polygon. Similarly $y \\cap k, y \\cap l$ cannot lie inside of the polygon. Therefore $x, y$ lie on one side of $k$ (and $l$), so the angle between $x, y$ is greater than $90^{\\circ}$, a contradiction. $\\blacksquare$\n\nColor black any diagonal that intersects another diagonal inside of the polygon. Let $k$ be the number of the black diagonals. It's clear that the longest diagonal of each direction are not the sides of a black rectangle. Hence there are at least $k+2$ points that are incident to some black diagonal, which means there are most most $n-k-2$ points that are not incident to the black diagonal. Thus there are at most $n-k-2$ diagonals which are not black and adding the black diagonals, we get there are at most $n-k-2+k = n-2$ diagonals, as required. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "Shreyasharma",
+                "id": 785179
+            },
+            "post_number": 32,
+            "attachments": [],
+            "date": {
+                "str": "Feb 5, 2024, 5:01 AM",
+                "year": 2024,
+                "month": 2,
+                "day": 5,
+                "hour": 5,
+                "minute": 1,
+                "formatted": "05.02.2024 05:01"
+            },
+            "text": "The answers are $\\boxed{n-2}$ and $\\boxed{n-3}$ for even and odd $n$ respectively. Constructions have already been presented above, just consider triangulating. For even $n$, simply add one minimal perpendicular diagonal.\n\nBegin with $n$ even. Consider drawing in all diagonals that intersect some other diagonal inside the $n$-gon. Note that we should only have $2$ ``classes\" of lines at the end of this process, say vertical lines and horizontal lines. It is easy to see that given two diagonals, one horizontal and the other vertical, they must intersect within the $n$-gon.\n\nNow say we draw $m$ such diagonals and call them special. All other diagonals are boring. For each vertex $v_i$ give it a counter $c_i$ for the number of diagonals emitting from said vertex. Then observe that the $m$ diagonals divide the $n$-gon into distinct convex regions that have no special diagonals in their interior. Call a region internal if it contains at most $1$ vertex of the $n$-gon and external otherwise.\n\nClaim: Boring diagonals exist only in external regions.\nProof. Note that no boring diagonals may intersect an internal region, as this contradicts the perpendicularity criteria. Thus boring diagonals may only exist in external regions. Moreover each boring diagonal is contained within a single external region. $\\square$\n\nFinally in all external regions we find that the maximal number of boring diagonals is simply the number of points that lie strictly between the two endpoints on the $n$-gon. Thus say we draw $m$ special diagonals.\n\nClaim: There are at most $n - m - 2$ boring diagonals.\nProof. Begin by noting that the longest diagonals in each class, either vertical or horizontal, do not share endpoints with any other diagonals. Now let $S$ denote the set of vertices that do not lie on a special segment. It is clear,\n\\begin{align*}\n(\\# \\text{ boring}) = n - |S|\n\\end{align*}Hence we will now attempt to minimize $|S|$. To minimize make groups of $4$ diagonals. In each of these groups, let the $4$ diagonals form a rectangle so that we use at most $4$ points for any group. Recall that we may do this for all diagonals, except for the longest horizontal and vertical diagonals. Thus we have a bound of at least $m + 2$ vertices used in special diagonals. Subtracting we have a total of $n - (m + 2)$ boring diagonals, proving our claim. $\\square$\n\nThen,\n\\begin{align*}\n(\\# \\text{ diagonals}) &= (\\# \\text{ boring}) + (\\# \\text{ special})\\\\\n&\\leq (n - m - 2) + (m)\\\\\n&= n - 2\n\\end{align*}proving our original claim.\n\nFor odd $n$ we cannot have perpendicular diagonals, thus proving our claim upon triangulation. $\\square$"
+        },
+        {
+            "author": {
+                "name": "OronSH",
+                "id": 411040
+            },
+            "post_number": 34,
+            "attachments": [],
+            "date": {
+                "str": "Jul 26, 2024, 12:08 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 26,
+                "hour": 12,
+                "minute": 8,
+                "formatted": "26.07.2024 12:08"
+            },
+            "text": "The answer is $n-3$ if $n$ is odd and $n-2$ if $n$ is even. If $n$ is odd then no two diagonals are perpendicular and triangulation is maximal (otherwise there is some non-triangle that we can split).\n\nIf $n$ is even, one such construction is to pick a vertex and draw all diagonals from it, then take the two vertices second-farthest from it and draw the diagonal between them.\n\nTo do this, first notice that any two pairs of perpendicular intersecting diagonals must intersect (e.g. each splits the circumcircle into halves, two of each of the halves must intersect, then zoom in at where they intersect). Thus all intersecting diagonals must have one of two perpendicular orientations.\n\nNow consider all lines that intersect another line in the interior of the polygon. Suppose there are $k$ lines. These lines cut up the circumcircle into $r$ arcs. Suppose one of these arcs has $m$ vertices of the polygon, counting endpoints of the arc. Then it has at most $m-2$ diagonals within it, e.g. since the diagonals are at most a triangulation of the $m$ vertices plus one additional point. Summing this across all arcs, we get $n+r-2r=n-r$ of these diagonals, since no nonintersecting diagonal can have endpoints in two different arcs, and the $+r$ is because the $m$ sum to $n+r$ since each arc endpoint is counted twice. Adding back the $k$ lines, we get $n-r+k$ diagonals.\n\nNow let $p$ be the number of right angles at a polygon vertex formed by two of these $k$ lines. We can see that $r=2k-p$ for example by induction. Now we claim $k-p\\ge 2$ which would finish after rearranging. To do this, first consider the shortest line of one orientation. Then the line that intersects it cannot form right angles on the circumcircle, and similarly for the other orientation, so we have found $2$ lines without right angles at polygon vertices. Then all other lines are either parts of rectangles which give $k-p=0$ or broken lines with $k-p=1$ so summing these we finish."
+        },
+        {
+            "author": {
+                "name": "ihatemath123",
+                "id": 419930
+            },
+            "post_number": 35,
+            "attachments": [],
+            "date": {
+                "str": "Jan 9, 2025, 9:14 PM",
+                "year": 2025,
+                "month": 1,
+                "day": 9,
+                "hour": 21,
+                "minute": 14,
+                "formatted": "09.01.2025 21:14"
+            },
+            "text": "The answer is $n-3$ when $n$ is odd and $n-2$ when $n$ is even. For odd $n$, regular $n$-gons don't have perpendicular diagonals (each diagonal is adjacent to one side, and no two sides are perpendicular), so no two diagonals can intersect. So, at best, we can triangulate the polygon, which is $n-3$ diagonals.\n\nFor even $n$, we can attain $n-2$ diagonals by drawing every diagonal coming out of a vertex $P$, and then drawing the diagonal connecting the two points adjacent to the antipode of $P$. We now show that $n-2$ is optimal.\n\nClaim: In a valid selection of diagonals, all pairs of intersecting/perpendicular diagonals have the same orientation.\nProof: It suffices to show that any two pairs of intersecting diagonals intersect each other (i.e. they bound a rectangle). It's easy to see that given any pair of intersecting/perpendicular diagonals, the sum of the minor arcs of the diagonals is more than $180^{\\circ}$. So, given two pairs of intersecting diagonals, there must be one minor arc from the first pair that intersects the first minor arc from the second pair, meaning those two diagonals intersect.\n\nIn a valid set of polynomials, call a diagonal a \"rib\" if it intersects another diagonal, and \"residual\" otherwise. All ribs must be horizontal or vertical, and these diagonals partition the polygon's perimeter into some arcs. No residual diagonals may cross between two arcs, and we can triangulate each arc at best. So, in an arc of length $k$, we can draw in $k-1$ residual diagonals.\n\nCall a vertex \"coincidential\" if two ribs meet at the vertex, and let $C$ be the number of such vertices. If $R$ is the total number of ribs, there are $2R - C$ arcs, so we can draw at most $n - (2R - C)$ residual diagonals. So, it suffices to show that $C \\leq R-2$.\n\nEach rib could be the end of up to two coincidential vertices, and each coincidential vertex connects two ribs. So, we just need to identify four vertices that are the endpoint of exactly one rib. Consider the highest horizontal rib; since a vertical rib intersects it, the top endpoint of this vertical rib, by assumption, only connects to this vertical rib. Similarly, there is such an endpoint underneath the lowest horizontal rib , an endpoint to the right of the rightmost vertical rib and an endpoint to the left of the leftmost vertical rib. Thus, $C \\leq R-2$, as desired."
+        },
+        {
+            "author": {
+                "name": "shendrew7",
+                "id": 1053834
+            },
+            "post_number": 36,
+            "attachments": [],
+            "date": {
+                "str": "Jan 15, 2025, 9:48 PM",
+                "year": 2025,
+                "month": 1,
+                "day": 15,
+                "hour": 21,
+                "minute": 48,
+                "formatted": "15.01.2025 21:48"
+            },
+            "text": "Our answer is\n\\[\\begin{cases} n-2 & \\quad n \\equiv 0 \\pmod 2 \\\\ n-3 & \\quad n \\equiv 1 \\pmod 2. \\end{cases}\\]\nWe can construct $n$ odd using the $n-3$ diagonals from one vertex, and $n$ even similarily but adding the furthest chord from our vertex perpendicular to the drawn diameter. Notice there are no perpendicular diagonals when $n$ is odd, so no diagonals can intersect internally, and thus induction just gives our desired answer. We now focus on $n$ even.\n\nDefine the \\emph{diagonal web} to be the set of diagonals which internally intersect another diagonal. We first show that every diagonal in this web has one of two perpendicular orientations; indeed, the arc that each pair of perpendicular diagonals inscribes is greater than 180 degrees, so we can't have two disjoint pairs.\n\nNext, observe that a diagonal of maximum length in each direction cannot be part of a rectangle in the web, since the other two sides in the rectangle would not be part of the web. Thus if we have $w$ diagonals in our web, at least $w+2$ vertices are incident on some diagonal in our web, so at most $n-w-2$ are not.\n\nWe now consider the diagonals which do not internally intersect. Our web cuts our $n$-gon into several disjoint arcs which do not have a chord connecting their endpoints by definition. Suppose an arc had $w+2$ arcs, including endpoints. Using the same argument as the $n$ odd case, we can draw $((w+2)-3)+1 = w$ diagonals along this arc, where now include the longest edge is able to be counted as a diagonal.\n\nSumming across all of these disjoint arcs, we get at most $n-w-2$ more diagonals on top of the $w$ in our web, giving our desired upper bound of $n-2$. $\\blacksquare$"
+        }
+    ]
+}

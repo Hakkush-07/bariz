@@ -1,0 +1,128 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<h2><a class="article-title" href="https://artofproblemsolving.com/community/{{ aops_id }}">{{ title }}</a></h2>
+
+<p><b>Source:</b> {{ problem.source }}</p>
+<p><b>Tags:</b> {{ ', '.join(problem.tags) }}</p>
+
+<button onclick="toggle('problem')" class="btn btn-primary">Toggle Solutions</button><br><br>
+ 
+<script>
+    function toggle(element_id) {
+        var x = document.getElementById(element_id);
+        if (x.style.display === "none") {
+            x.style.display = "block";
+        } else {
+            x.style.display = "none";
+        }
+    }
+</script>
+
+<article class="media content-section">
+    <div class="media-body">
+        <div class="article-metadata">
+            <a class="mr-2" href="https://artofproblemsolving.com/community/user/{{ problem.posts[0].author.id }}">{{ problem.posts[0].author.name }}</a>
+            <p style="font-size:10px" align="right" class="text-muted">{{ problem.posts[0].date.formatted }}</p>
+        </div>
+        {% for post_content_type, post_content in problem.posts[0].content %}
+            {% if post_content_type == "asy" %}
+                <a href="{{ post_content_or_image_url }}"><img class="scaled" title="asy-image" src="{{ post_content_or_image_url }}"></a>
+            {% elif post_content_type == "hide" %}
+                HIDE: {{ post_content[0] }} {{ post_content[1] }}
+            {% else %}
+                <p class="article-content math display">{{ post_content }}</p>
+            {% endif %}
+        {% endfor %}
+        {% if problem.posts[0].attachments %}
+            <br>
+            <b>Attachments:</b>
+            {% for attachment in problem.posts[0].attachments %}
+                <br>
+                {% if attachment.name.split(".")[-1].lower().startswith("png") %}
+                    <a href="{{ attachment.url }}">
+                        <img class="scaled" title="{{ attachment.name }}" src="{{ attachment.url }}">
+                    </a>
+                {% elif attachment.name.split(".")[-1].lower().startswith("jpg") %}
+                    <a href="{{ attachment.url }}">
+                        <img class="scaled" title="{{ attachment.name }}" src="{{ attachment.url }}">
+                    </a>
+                {% elif attachment.name.split(".")[-1].lower().startswith("jpeg") %}
+                    <a href="{{ attachment.url }}">
+                        <img class="scaled" title="{{ attachment.name }}" src="{{ attachment.url }}">
+                    </a>
+                {% elif attachment.name.split(".")[-1].lower().startswith("gif") %}
+                    <a href="{{ attachment.url }}">
+                        <img class="scaled" title="{{ attachment.name }}" src="{{ attachment.url }}">
+                    </a>
+                {% else %}
+                    <a href="{{ attachment.url }}">
+                        {{ attachment.name }}
+                    </a>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    </div>
+</article>
+
+<div id="problem" style="display: none;">
+
+{% for post in problem.posts[1:] %}
+
+{% set outer_loop = loop %}
+
+<article class="media content-section">
+    <div class="media-body">
+        <div class="article-metadata">
+            <a class="mr-2" href="https://artofproblemsolving.com/community/user/{{ post.author.id }}">{{ post.author.name }}</a>
+            <p style="font-size:10px" align="right" class="text-muted">{{ post.date.formatted }}</p>
+        </div>
+        {% for post_content_type, post_content in post.content %}
+            {% if post_content_type == "asy" %}
+                <a href="{{ post_content_or_image_url }}"><img class="scaled" title="asy-image" src="{{ post_content_or_image_url }}"></a>
+            {% elif post_content_type == "hide" %}
+                <button onclick="toggle('{{ outer_loop.index0 }}-{{ loop.index0 }}')" class="btn btn-outline-primary">{{ post_content[0] }}</button><br><br>
+                <div id="{{ outer_loop.index0 }}-{{ loop.index0 }}" style="display: none;">
+                    {{ post_content[1] }}
+                </div>
+            {% else %}
+                <p class="article-content math display">{{ post_content }}</p>
+            {% endif %}
+        {% endfor %}
+        {% if post.attachments %}
+            <br>
+            <b>Attachments:</b>
+            {% for attachment in post.attachments %}
+                <br>
+                {% if attachment.name.split(".")[-1].lower().startswith("png") %}
+                    <a href="{{ attachment.url }}">
+                        <img class="scaled" title="{{ attachment.name }}" src="{{ attachment.url }}">
+                    </a>
+                {% elif attachment.name.split(".")[-1].lower().startswith("jpg") %}
+                    <a href="{{ attachment.url }}">
+                        <img class="scaled" title="{{ attachment.name }}" src="{{ attachment.url }}">
+                    </a>
+                {% elif attachment.name.split(".")[-1].lower().startswith("jpeg") %}
+                    <a href="{{ attachment.url }}">
+                        <img class="scaled" title="{{ attachment.name }}" src="{{ attachment.url }}">
+                    </a>
+                {% elif attachment.name.split(".")[-1].lower().startswith("gif") %}
+                    <a href="{{ attachment.url }}">
+                        <img class="scaled" title="{{ attachment.name }}" src="{{ attachment.url }}">
+                    </a>
+                {% else %}
+                    <a href="{{ attachment.url }}">
+                        {{ attachment.name }}
+                    </a>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    </div>
+</article>
+
+{% endfor %}
+
+</div>
+
+{% endblock content %}

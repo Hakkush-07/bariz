@@ -1,0 +1,101 @@
+{
+    "source": "2023 Taiwan TST Round 1 Independent Study 2-C",
+    "tags": [
+        "graph theory",
+        "Taiwan",
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "USJL",
+                "id": 217315
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 16, 2023, 8:12 AM",
+                "year": 2023,
+                "month": 3,
+                "day": 16,
+                "hour": 8,
+                "minute": 12,
+                "formatted": "16.03.2023 08:12"
+            },
+            "text": "There are $n$ cities on each side of Hung river, with two-way ferry routes between some pairs of cities across the river. A city is \u201cconvenient\u201d if and only if the city has ferry routes to all cities on the other side. The river is \u201cclear\u201d if we can find $n$ different routes so that the end points of all these routes include all $2n$ cities.\n\nIt is known that Hung river is currently unclear, but if we add any new route, then the river becomes clear. Determine all possible values for the number of convenient cities.\n\nProposed by usjl"
+        },
+        {
+            "author": {
+                "name": "sn6dh",
+                "id": 601424
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Mar 16, 2023, 9:39 AM",
+                "year": 2023,
+                "month": 3,
+                "day": 16,
+                "hour": 9,
+                "minute": 39,
+                "formatted": "16.03.2023 09:39"
+            },
+            "text": "Solution[hide]Construct a graph whose vertices are cities and edges are ferry routes.\n\nThe answer is $n-1$.\n\nLet $A, B$ be the set of the cities on the left side and the right side of Hung river, respectively.\nLet $C, D$ be the set of convenient cities in $A, B$, respectively.\nLet $N(V)$ denote the union of the neighbors of vertices in $V$.\n\nBy Hall Theorem: Hung river is clear $\\iff\\forall S\\subseteq A,\\ |N(S)|\\geq|S|$.\n\nSince Hung river is unclear, $\\exists S\\subseteq A$ s.t. $|N(S)|<|S|$.\nClearly, $S\\subseteq A-C$.\nIf $S\\neq A-C$, there exists $v\\in A-C-S$.\nSince $N(v)\\subsetneq B$, after adding an edge from $v$ to $u\\in B-N(v)$, $N(S)$ is still the same, and Hung river is still unclear, contradiction.\nTherefore, $S=A-C$.\nSince adding an edge will increase $|N(S)|$ by at most $1$, $|N(S)|=|S|-1$.\nSince after adding an edge, $|N(S)|\\geq|S|$, which should increase by at least $1$. We should not be able to add an edge between $S$ and $N(S)$, which means the induced graph from $S\\cup N(S)$ is $K_{S, N(S)}$.\n$\\Rightarrow N(S)\\subseteq D$ since all vertices in $N(S)$ should be connected to vertices in both $S(=A-C)$ and $C$.\nOn the other hand, $D\\subseteq N(S)$ since every vertex in $D$ is connected to every vertex in $A$ including those in $S$.\n$\\therefore$ the number of convenient cities $=|C|+|D|=|C|+|N(S)|=|C|+|S|-1=|C|+|A-C|-1=|A|-1=n-1$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "PhilippineMonkey",
+                "id": 995560
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Mar 16, 2023, 9:51 AM",
+                "year": 2023,
+                "month": 3,
+                "day": 16,
+                "hour": 9,
+                "minute": 51,
+                "formatted": "16.03.2023 09:51"
+            },
+            "text": "The answer is $\\boxed{n-1}$.Just use Hall theorem.\nIt's too easy for a TST exam."
+        },
+        {
+            "author": {
+                "name": "USJL",
+                "id": 217315
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Mar 16, 2023, 4:21 PM",
+                "year": 2023,
+                "month": 3,
+                "day": 16,
+                "hour": 16,
+                "minute": 21,
+                "formatted": "16.03.2023 16:21"
+            },
+            "text": "\n\nPhilippineMonkey wrote:\nThe answer is $\\boxed{n-1}$.Just use Hall theorem.\nIt's too easy for a TST exam.\n\n\nI agree that this is an easy application of Hall's theorem. Is it too easy for TST though? I would believe that at least 1/3 of the 37 students this year did not solve this completely. People tend to underestimate the importance of easy problems in those team selection tests, especially in this case where there are 42 problems in total."
+        },
+        {
+            "author": {
+                "name": "CrazyInMath",
+                "id": 694150
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Aug 27, 2023, 10:02 AM",
+                "year": 2023,
+                "month": 8,
+                "day": 27,
+                "hour": 10,
+                "minute": 2,
+                "formatted": "27.08.2023 10:02"
+            },
+            "text": "Some people might not know Hall's Marrige Theorem. Let's use spoiler[hide]K\u0151nig's Theorem[/hide]\nsolution[hide]Assume that $k$ is a possible value, let's prove $k\\geq n-1$.\nProof: Induct on $n$, base case is trivival ($k\\geq 0$).\nIf $k<x-1$ won't work for $n=x$, that means adding one edge won't give a perfect matching. When $n=x+1$ we can find a subgraph with $x$ vertices with less than $x-1$ edges, so $k<x$ won't work for $n=x+1$.\nNow we prove that $k=n-1$ works. The construction is a graph with a $K_{n,n-1}$ subgraph and a vertex with degree $0$.\nNow we prove that $k\\leq n-1$.\nProof: Assume $k>n-1$, if all convenient cities are on the same side, then the graph is $K_{n,n}$ which is not okay.\nNow let the two sides have $\\ell,m$ convenient cities each and $\\ell+m>n-1$, and color them red and blue respectively. Now pick all red point on a side and all uncolored and some blue points on the other side, they form a $K_{\\ell,\\ell}$. The rest of the point form a $K_{n-\\ell,n-\\ell}$. Notice the size of the minimal vertex cover in the two subgraph is $\\ell$ and $n-\\ell$, respectively. Moreover, they does not intersect. So the original graph has a minimal vertex cover of size $n$, which means there's a perfect matching by K\u0151nig's.[/hide]"
+        }
+    ]
+}

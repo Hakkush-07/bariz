@@ -1,0 +1,48 @@
+{
+    "source": "SRMC 2016 P4",
+    "tags": [
+        "binary representation",
+        "number theory",
+        "power of 2",
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "parmenides51",
+                "id": 167643
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Sep 2, 2018, 10:52 AM",
+                "year": 2018,
+                "month": 9,
+                "day": 2,
+                "hour": 10,
+                "minute": 52,
+                "formatted": "02.09.2018 10:52"
+            },
+            "text": "Let $P(n)$   be the number of ways to split a natural number $n$  to the sum of powers of two, when the order does not matter. For example $P(5) = 4$, as $5=4+1=2+2+1=2+1+1+1=1+1+1+1+1$. Prove that for any natural the identity $P(n) + (-1)^{a_1} P(n-1) + (-1)^{a_2} P(n-2) + \\ldots + (-1)^{a_{n-1}}\nP(1) + (-1)^{a_n} = 0,$ is true, where  $a_k$ is the number of units in the binary number record $k$ .\n\nsource"
+        },
+        {
+            "author": {
+                "name": "Pathological",
+                "id": 426228
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Mar 5, 2019, 1:40 AM",
+                "year": 2019,
+                "month": 3,
+                "day": 5,
+                "hour": 1,
+                "minute": 40,
+                "formatted": "05.03.2019 01:40"
+            },
+            "text": "Nice generating function problem!\n\n(Note: In above, \"number of units in the binary record of $k$\" just means sum of digits of $k$ when expressed in binary)\n\nNotice that $P(n) = P(n-1)$ if $n$ is odd and $P(n) = P(n-1) + P(\\frac{n}{2})$ if $n$ is even, which can easily be seen by casework on whether one of the powers of $2$ is $2^0 = 1$. Therefore, this implies that the generating function $F(x) = \\sum_{i = 1}^{\\infty} P(i)x^i$ satisfies the recursion $F(x^2) + xF(x) = F(x) - x,$ i.e. $F(x^2) = (1-x)F(x) -x$. Now, consider the generating function $Q(x) = \\sum_{i = 0}^{\\infty} (-1)^{a_i} x^i,$ where we let $a_0 = 0$ by convention. Observe that for the problem at hand, it would suffice to show that $(1+F(x)) (Q(x)) = 1,$ as then the problem would follow by considering the $x^n-$coefficient of both sides. Letting $R(x) = (1+F(x))Q(x),$ it's easy to see that its constant term is simply $1$. Therefore, it would suffice to show that $R(x^2) = R(x),$ since then there would exist no nonconstant term of $R(x)$ with nonzero coefficient, as then considering such a term with minimal degree would lead to a contradiction.\n\nSo let us show this. Notice that $Q(x^2)$ is simply $\\sum_{i = 0} ^{\\infty} (-1)^{a_{2i}} x^{2i},$ where we used that $a_i = a_{2i}.$ Therefore, since this is just the even terms, we know that $Q(x^2) = \\frac{Q(x) + Q(-x)}{2}.$ Therefore, we know that:\n\n$$R(x^2) = (F(x^2) + 1)(Q(x^2)) = (1 + (1-x)F(x) - x)(\\frac{Q(x) + Q(-x)}{2}),$$which implies that:\n\n$$R(x^2) = (1-x) (1+F(x)) (\\frac{Q(x) + Q(-x)}{2}).$$\nHence, as $R(x) = (1+F(x))Q(x),$ we only need to show that $(1-x) \\frac{Q(x) + Q(-x)}{2} = Q(x),$ which is equivalent to:\n\n$$(1+x)Q(x) = (1-x) Q(-x),$$in other words, we want to show that $(1+x)Q(x)$ is even. But this is immediate upon noticing that $a_{2i+1} = a_{2i} + 1$ for $i \\geq 0$, and noticing that $(x^{2i+1} - x^{2i})(1+x) = x^{2i} - x^{2i+2}$, so we're done.\n\n$\\square$"
+        }
+    ]
+}

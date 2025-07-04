@@ -1,0 +1,446 @@
+{
+    "source": "USA IMO TST 2020 #5, by Carl Schildkraut",
+    "tags": [
+        "number theory",
+        "TST",
+        "Polynomials",
+        "Integer Polynomial",
+        "inequalities",
+        "TST2020"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jan 27, 2020, 8:03 PM",
+                "year": 2020,
+                "month": 1,
+                "day": 27,
+                "hour": 20,
+                "minute": 3,
+                "formatted": "27.01.2020 20:03"
+            },
+            "text": "Find all integers $n \\ge 2$ for which there exists an integer $m$ and a polynomial $P(x)$ with integer coefficients satisfying the following three conditions:\n\n$m > 1$ and $\\gcd(m,n) = 1$;\nthe numbers $P(0)$, $P^2(0)$, $\\ldots$, $P^{m-1}(0)$ \t\tare not divisible by $n$; and\n$P^m(0)$ is divisible by $n$.\n\nHere $P^k$ means $P$ applied $k$ times, so $P^1(0) = P(0)$, $P^2(0) = P(P(0))$, etc.\n\nCarl Schildkraut"
+        },
+        {
+            "author": {
+                "name": "MarkBcc168",
+                "id": 276783
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jan 27, 2020, 8:25 PM",
+                "year": 2020,
+                "month": 1,
+                "day": 27,
+                "hour": 20,
+                "minute": 25,
+                "formatted": "27.01.2020 20:25"
+            },
+            "text": "(Pretty Long) Solution[hide]The answer is $n$ works if and only if the set of prime divisor of $n$ is not the set of first $k$ primes for some $k$.\n\nPart A : Necessity\n\nWe prove a critical lemma about cycle modulo $p^t$.\n\nLemma: Consider mapping from $\\mathbb{Z}/p^t\\mathbb{Z}$ to itself defined by $x\\mapsto P(x)$. Then the length of each cycle in this mapping must be $p$-smooth. (i.e. each prime factor does not exceed $p$.)\n\nProof: Induct on $t$. The base case $t=1$ is obvious as the length of each $1,2,\\hdots,p$. Assume this is true for $t-1$. Consider a cycle\n$$a\\to P(a)\\to P(P(a))\\to\\hdots P^{(n)}(a)=a$$and let $m$ be the smallest integer which $p^{t-1}\\mid P^{(m)}(a)-a$ (i.e. length of cycle viewed in modulo $p^{t-1}$). Clearly $m\\mid n$ and $m$ is $p$-smooth. Let $T(x) = P^{(m)}(x)$. Then notice that $T(a), T(T(a)),\\hdots$ must congruent to $a$ modulo $p^{t-1}$. There are $p$ such residues that congurent to $a\\pmod{p^{t-1}}$ so $m/n\\in\\{1,2,\\hdots,p\\}$ which implies the claim. $\\blacksquare$\n\nNow order all primes $p_1 < p_2 < \\hdots $ from the increasing order and suppose that $n=p_1^{a_1}p_2^{a_2}\\hdots p_k^{a_k}$ works where $a_1,a_2,\\hdots,a_k > 0$. Since $m>1$, there exists index $i$ which length $\\ell$ of the cycle of $P$ in $\\pmod{{p_i}^{a_i}}$ that contains $0$ is $>1$. However, by the lemma, that $\\ell$ must be $p_i$-smooth which is forced to be not coprime to $n$, contradiction.\n\nPart B : Sufficiency\n\nLet $p$ be the largest prime divisor of $n$ and $t=\\nu_p(n)$. Due to the condition of $n$, there exists a prime $q<p$ that does not divide $n$. Take $m=q$. First, we construct this polynoimial on modulo $p^t$.\n\nClaim: There exists a polynomial $Q\\in\\mathbb{Z}[x]$ which length of the cycle that contains $0$ in $\\pmod{p^t}$ is exactly $q$.\n\nProof: Take any integers $x_1,x_2,\\hdots,x_{q-1}$ of your choice such that they are distinct modulo $p$. Set $x_0=x_q=0$. Take the Lagrange Interpolation polynomial\n$$Q(x) = \\sum_{i=0}^{q-1}x_{i+1}\\left(\\prod_{\\substack{j\\ne i \\\\ j\\in\\{0,1,\\hdots,q-1\\}}}\\frac{x-x_j}{x_i-x_j}\\right) \\pmod{p^t}$$so that $f(x_i)=x_{i+1}$ for all $i=0,1,2,\\hdots,q-1$. Fractions are okay since the denominators are not divisible by $p$ so we use inverses modulo $p^t$ and we are done. $\\blacksquare$\n\nTake $Q$ from above and let $\\sum_{i=0}^{d}a_ix^i$. We construct $b_i$ such that\n\\begin{align*}\nb_i&\\equiv 0\\pmod{\\frac{n}{p^t}} \\\\\nb_i&\\equiv a_i\\pmod{p^t}\n\\end{align*}and let $P(x) = \\sum_{i=0}^d b_ix^i$. It's clear that in modulo $\\frac{n}{p^t}$, $P$ maps $0$ to itself while in mod $p^t$, it takes $q$ applications of $P$ to get back to $0$. Hence $m=q$ works and we are done.[/hide]"
+        },
+        {
+            "author": {
+                "name": "spartacle",
+                "id": 335202
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jan 27, 2020, 8:25 PM",
+                "year": 2020,
+                "month": 1,
+                "day": 27,
+                "hour": 20,
+                "minute": 25,
+                "formatted": "27.01.2020 20:25"
+            },
+            "text": "Solution, found 30 min after TST was over :([hide]The answer is all $n$ such that the set $\\{p \\mid p \\text{ is a prime dividing } n\\}$ is not equal to the set $\\{p \\mid p \\text{ is a prime } \\le k\\}$ for any $k$.\n\nFor such $n$, let $p, q$ be primes with $p \\mid n, q \\nmid n, q < p$. Let $n = p^ij$, $p \\nmid j$. Set $m=q$. By the lagrange interpolation formula, we can find a polynomial with $Q(0) = 1, Q(1) = 2, \\ldots, Q(m-2) = m-1, Q(m-1) = n$. Then, replacing each fraction in the formula with an integer equivalent mod $p^i$ gives a polynomial $Q$ with $Q(0) \\equiv 1, Q(1) \\equiv 2, \\ldots, Q(m-2) \\equiv m-1, Q(m-1) \\equiv n \\pmod{p^i}$. Then let $r$ be an integer such that $rj \\equiv 1 \\pmod{p^i}$. Then let $P(x) = rjQ(x)$.\n\nOn the other hand, for some prime $p$ dividing $n$ with $\\nu_p(n) = i$, it is clear that\n\nIf $m_1$ is the smallest integer with $p \\mid P^{m_1}(0)$, then clearly $p \\mid P^k(0) \\iff m_1 \\mid k$. Also, clearly $m_1 \\le p$.\nIf $m_2$ is the smallest integer with $p^2 \\mid P^{m_2}(0)$, then clearly $m_1 \\mid m_2$ and $p^2 \\mid P^k(0) \\iff m_2 \\mid k$. Also, clearly $\\frac{m_2}{m_1} \\le p$.\n$\\ldots$\nIf $m_i$ is the smallest integer with $p^i \\mid P^{m_i}(0)$, then clearly $m_{i-1} \\mid m_i$ and $p^i \\mid P^k(0) \\iff m_i \\mid k$. Also, clearly $\\frac{m_i}{m_{i-1}} \\le p$.\n\n\nThus every prime factor of $m_i$ is $\\le p$. As $m$ is the lowest common multiple of $m_i$ across all primes dividing $n$, every prime divisor of $m$ is at most the largest prime factor of $n$. Thus if the set of prime divisors of $n$ is of the form described above, this prevents $m$ from having any prime factors, contradiction.\n\nIn contest, I used the $p=2$ case of the above claim and mistakenly said it solved the problem (with an answer of all odd $n$). *sigh*[/hide]"
+        },
+        {
+            "author": {
+                "name": "IndoMathXdZ",
+                "id": 377323
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jan 29, 2020, 4:55 AM",
+                "year": 2020,
+                "month": 1,
+                "day": 29,
+                "hour": 4,
+                "minute": 55,
+                "formatted": "29.01.2020 04:55"
+            },
+            "text": "Define a period modulo $n$ as $p$ if $p$ is the smallest positive integer such that $P^p(0) \\equiv 0 \\ (\\text{mod} \\ n)$.\nCall the set of possible periods modulo $n$ as $P_n$.\n\nClaim 01. Given a number $N$. Let $\\nu_{p_i}(N) = \\alpha_i$, for every prime $p_i$ dividing $N$. Then, we have\n\\[ P_N = \\text{lcm} \\left( \\ P_{p_1^{\\alpha_1}}, P_{p_2^{\\alpha_2}}, \\dots, P_{p_n^{\\alpha_n}} \\right) \\]Proof Break apart to primes by the definition of $P_N$ and it follows immediately.\n\nThus, the conditions become $m \\in P_n$ and $(m,n) = 1$\n\nClaim 02. The set of residues $\\{ 0, P(0), \\dots, P^{p - 1}(0) \\}$ must all be distinct.\nProof. Suppose otherwise, there exists a cycle. Obviously this cycle doesn't pass through $0$ or otherwise this contradicts the minimality of $p$, and therefore the cycle will never pass $0$, eventually, and hence $P^k (0) \\equiv 0 \\ (\\text{mod} \\ 2020)$ has no solution in $k$.\n\nClaim 03. $P_p = \\{ 1 , 2 , \\dots, p \\}$.\nProof. Notice that the construction\n\\[ P(x) = x -2k + (2k + 2)(x - 2k)^{p - 1} \\]fits the bill for having period of $k + 1$.\nThis forces $P(x) = x - 2k + (2k + 2) = x + 2$ for $x \\not= 2k$, and $P(x) = x - 2k$ when $x = 2k$.\nfits the construction for each of $k = 2, 3, \\dots, p- 1$.\nFor $k = 1$, take $P(x) = x$.\nA similar construction works for showing $\\{1 , 2 , \\dots, p \\} \\subseteq P_{p^e}$. Use:\n\\[ P(x) = x - 2k + (2k + 2)(x  -2k)^{p^{e - 1}(p - 1)} \\]\n\nClaim 04. If $m \\in P_n$, then $\\forall q | m$, we have $q \\in P_n$.\nProof. Notice that since we have $m \\in P_n$, let $m = aq$, for $a \\in \\mathbb{N}$, we have\n\\[ 0 \\to P^a (0) \\to P^{2a} (0) \\to \\dots \\to P^{qa} (0) = 0 \\]which is a cycle of length $q$. By Claim 02, all of the members are distinct modulo $n$ as well. So this fits the original condition.\n\nClaim 05. If $P(a) \\equiv b \\cdot p^x \\ (\\text{mod} \\ p^{x + 1})$, then $P(a') \\equiv b \\cdot p^x \\ (\\text{mod} \\ p^{x + 1})$, if $a \\equiv a' \\ (\\text{mod} \\ p)$.\nProof. Since $P \\in \\mathbb{Z}[x]$, then we have\n\\[ p^{x + 1} | p^x (a' - a) | P(a') - P(a) \\]\n\nClaim 06. If $q$ is a prime such that $q > p_k$, then $q \\notin P_{p_k^{\\alpha_k}}$\nProof. Suppose otherwise, that there exists a prime number $q$ such that $q > p_k$ and $q \\in P_{p_k^{\\alpha_k}}$.\nThen we have $0 \\to P(0) \\to P^2(0) \\to \\dots P^{q - 1}(0)$ are are all distinct modulo $p_k^{\\alpha_k}$.\nNotice that this gives us\n\\[ 0 \\to P(0) \\to \\dots \\to P^q (0) = 0\\]a cycle modulo $p_k$ as well.\nSince $q > p_k$, then we have some of the residues are the same in the cycle. If that cycle doesn't contain $0$, this is impossible as it won't reach $P^q(0)$. Otherwise, then let $k$ be the length of its cycle. We then have $k | q$. This forces $k = 1$.\nNow, induct on $\\alpha_k$. We claim that if the cycle is constant modulo $p_k^a$. It is also constant modulo $p_k^{a + 1}$.\nProceed as follow: Since each element of the cycle is $0 \\ (\\text{mod} \\ p_k^a)$, we can write everything as $p_k^a \\cdot t_i$ in modulo $p_k^{a + 1}$ where there are $p_k$ residues possible for $t_i$.\nSince $q > p_k$, there are residues that cycles.\nNotice that by Claim 05, these residues must cycle through $0$, let the period be $k$. Hence, $k | q$, forces $k = 1$ as well.\n\nTherefore, we can eventually lift the power of the prime and get that in modulo $p_k^{\\alpha_k}$, they are constant which is a contradiction.\n\nHence, by all the claim together, we have\n\\[ P_N = \\\n\\text{LCM}_{i \\in \\mathbb{N}} \\{ 1, 2, \\dots, p_i \\}^{\\alpha_i} \\]\nNow, we want to find all $n$ such that there exists $m$ such that we can find $(m,n) = 1$ and\n\\[ m = \\text{LCM}_{i \\in \\mathbb{N}} \\{ 1, 2, \\dots, p_i \\}^{\\alpha_i} \\]This can only be done if $\\boxed{\\text{ there exists a prime number } P < \\max \\{ p_1, p_2, \\dots, p_k \\} \\text{which doesn't divide } n. }$\nThe construction is easy; using Chinese Remainder Theorem on: \\[ P(x) \\equiv x \\ (\\text{mod} \\ p_i^{\\alpha_i}) \\]Everywhere except for $p_i = \\max \\{ p_1, p_2, \\dots, p_k \\}$. Where in that case, use\n\\[ P(x) \\equiv (x - 2P) + (2P + 2)(x - 2P)^{p_i^{\\alpha_i - 1} \\cdot (P - 1)} \\ (\\text{mod} \\ p_i^{\\alpha_i} ) \\]"
+        },
+        {
+            "author": {
+                "name": "niksic",
+                "id": 415674
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Apr 24, 2020, 3:08 PM",
+                "year": 2020,
+                "month": 4,
+                "day": 24,
+                "hour": 15,
+                "minute": 8,
+                "formatted": "24.04.2020 15:08"
+            },
+            "text": "I will just provide the construction, as the first part is proven above rather simply \n\nConsider a prime number $p$ not dividing $n$, such that there exist at least one prime number greater than $p$ dividing $n$ (assuming it such $p$ exists)\n\nConsider a prime $q | n, g > p$. It is well known that every function from $\\mathbb{Z}_q$ to itself can be represented as a polynomial in $\\mathbb{Z}_q$. Using the following construction, there is a polynomial $Q$ with coefficients mod $q$ such that $Q(i)=i+1$ for $0\\leq i\\leq p-2$, $Q(p-1)=0$, $Q(i)=i$ for $p\\leq i \\leq q-1$ all mod $q$. Considering all prime numbers $q>p$ that divide $n$, and using CRT on the coefficients, we can conclude there is a polynomial (mod product of all those primes, but that is not important) $Q$ that satisfies the above condition for every such prime simultaneously.\nUnnecessary proof of the above lemma[hide]Let $f$ be any function from $\\mathbb{Z}_p$ to itself for any prime number $p$. Using Legrange interpolation formula, set $P(x)=\\sum_{i=0}^{p-1}f(i)\\prod_{j\\neq i}\\frac{x-j}{i-j}$, of course mod $p$. It is well known that every non-zero residue has an inverse mod $p$, and having $i\\neq j$ in the above formula, $\\frac{1}{i-j}$ is congruent to some integer mod $p$. Then it is obvious that $P$ can have integer coefficients, done[/hide]\n\nTake $N = \\prod_{q|n, q<p}q^{v_q(n)}$ and $M = \\prod_{q|n, q>p}q$ and consider the polynomial $P(x)= N^{\\phi(M)}(Q(x))^{(\\phi(M)+1)^k}$, where $k$ is any integer sufficiently large, we can just choose it later. We have $P(x)\\equiv N^{\\phi(M)}(Q(x))^{(\\phi(M)+1)^k} \\equiv (Q(x))^{(\\phi(M)+1)^k} \\equiv Q(x) (\\text{mod } q|M)$, using Fermat's little theorem. This also implies $P^n(x)\\equiv Q^n(x) (\\text{mod }q|M)$. From here it follows that obviously $n|P^k(0)$ first time when $k=p$, and $gcd(n,p)=1$, so we have our $m$ and $P$ (exponent $k$ in the expression of $P$ is just to make $v_q(P)$ larger than $v_p(n)$)."
+        },
+        {
+            "author": {
+                "name": "themathematicalmantra",
+                "id": 538278
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "May 23, 2020, 10:14 AM",
+                "year": 2020,
+                "month": 5,
+                "day": 23,
+                "hour": 10,
+                "minute": 14,
+                "formatted": "23.05.2020 10:14"
+            },
+            "text": "I dont know about all n but all odd n satisfy this\nfor each odd n choose m=2 then we have the first condition complete.then choose P(x)=(n-1)X^q + 1. for Q an positive integer\nwe see that P(0)=1 which is not divisible by n and then we see that P^m(x)=P^2(x)=P(1)=n-1+1=n which is divisible by n.\nHence all odd n satisfy this"
+        },
+        {
+            "author": {
+                "name": "mathaddiction",
+                "id": 524652
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Sep 14, 2020, 7:48 AM",
+                "year": 2020,
+                "month": 9,
+                "day": 14,
+                "hour": 7,
+                "minute": 48,
+                "formatted": "14.09.2020 07:48"
+            },
+            "text": "For each integer $n>1$, let $f(n)$ be the smallest prime that is not divisble by $n$. We call $n$ bad if all prime factors of $n$ are smaller than $f(n)$, and call it good otherwise.\nWe claim that $n$ satisfies the condition of the problem if and only if $n$ is good.\n\nSuppose $n$ is bad. Suppose on the contrary that there exists $m$ and $P(x)$ satisfying those conditions. Let $a_0=0$ and $P^{i}(0)=a_i$. We consider all numbers mod $n$, moreover since the sequence is periodic with period $m$, we may consider all the indices mod $m$. Now let $p$ be a prime dividing $n$.\nCLAIM 1. Let $d$ be a fixed integer, then the number\n$$v_p(a_{i+d}-a_i)$$is a fixed value, which does not depend on $i$.\nProof. \nIndeed, we have\n$$v_p(a_{i+d+1}-a_{i+1})=v_p(P(a_{i+d})-P(a_i))\\geq v_p(a_{i+d}-a_i)$$Therefore, since the sequence is periodic we must have that the quantity is a fixed value. $\\blacksquare$\nCLAIM 2. Let $v_p(n)=k$, then for all $i\\leq k$ we have $p^{i}|a_j$ for each $1\\leq j\\leq m$\nProof. \nWe proceed by induction on $i$, the case $i=0$ is trivial. Suppose $p^{i-1}|a_j$ for all $j$, let $d$ be the smallest integer such that $v_p(a_d)\\geq j$. By pigenohle principle there exists some $1\\leq x<y\\leq p$ such that $v_p(a_{y}-a_{x})\\geq j$. Therefore from CLAIM 1 we have $d<y-x<p$. Meanwhile since $v_p(a_m)=v_p(n)=k>j$, we have $d|m$. However, since $n$ is bad, we have $(n,d)>1$, hence $(m,d)>1$ as well, contradiction. $\\blacksquare$\nCLAIM 2 implies that $n|a_j$ for all $j$, which is obviously a contradiction.\n\nFor the construction, we firstly show the following lemma.\nLemma. Let $n$ be an integer, and $a_0,a_1,...,a_k$ be integers such that\n$$(a_i-a_j,n)=1$$for each $0\\leq i<j\\leq k$, then for any integers $b_0,b_1,...,b_k$ there exists a polynomial $P$ with integer coefficients such that $f(a_i)\\equiv f(b_i)\\pmod n$ for all $0\\leq i\\leq k$\nProof. \nWe proceed by induction on $k$. The base case $k=0$ is trivial. Suppose all smaller cases holds, then by inductive hypothesis there exists a polynomial $g$ such that\n$$g(a_i)=(b_i-b_0)(a_i-a_0)^{-1}\\pmod n$$We complete the inductive step by taking $f(x)=(x-a_0)g(x)+b_0$ $\\blacksquare$\nNow let $f(n)=p$ and $n=qr$, such that all prime factors of $q$ are greater than $p$ and all prime factors of $r$ are smaller than $p$. By the lemma there exists a polynomial $P_1$ such that\n\\begin{align*}\nP_1(0)&\\equiv q\\pmod r\\\\\nP_1(q)&\\equiv 2q\\pmod r\\\\\n&...\\\\\nP_1((p-2)q)&\\equiv (p-1)q\\pmod r\\\\\nP_1((p-1)q)&\\equiv 0\\pmod r\n\\end{align*}Now we are done by taking $P=pP_1$"
+        },
+        {
+            "author": {
+                "name": "GeronimoStilton",
+                "id": 180207
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Sep 19, 2020, 5:55 PM",
+                "year": 2020,
+                "month": 9,
+                "day": 19,
+                "hour": 17,
+                "minute": 55,
+                "formatted": "19.09.2020 17:55"
+            },
+            "text": "Enumerate the list of primes $p$ as $\\{p_i\\}_{i=1}^{\\infty}$ with $p_1<p_2<\\cdots$. We claim that such a $P$ does not exist for $n$ iff the set $Q$ of all primes $p\\mid n$ is $\\{p_1,\\dots , p_k\\}$ for some integer $k$.\n\nWe first show that if the set $Q$ of primes $p\\mid n$ is $\\{p_1,\\dots , p_k\\}$ for some integer $k$, then no $P$ exists. Suppose otherwise. Let $n=p_1^{e_1}\\cdots p_k^{e_k}$.\n\nClaim: The value of $m$ such that $P(0),\\dots,P^{m-1}(0)$ are all nonzero modulo $p_i^{e_i}$ and $P^m(0)$ is $1$ for each $i$.\n\nSolution: The following stupid argument works. First, note $P$ repetitively applied to $0$ has order $1$ modulo $p_i$; otherwise, some $1<r<p_i$ would have to divide the order of $P$ modulo $n$, but $r$ must have some prime divisor in $\\{p_1,\\dots,p_k\\}$, so the order of $P$ repetitively applied to $0$ modulo $n$ would not be relatively prime to $n$. Similarly, $P$ must have order $1$ modulo $p_i^2$ for the same reason, as $P^k(0)$ can only take values $1\\pmod{p}$. Iterating shows that $P$ has order $1$ modulo $p_i^{e_i}$ as desired. $\\fbox{}$\n\nThis implies that $P(0)\\equiv 0\\pmod{n}$, so we have a contradiction because the problem mandated that $m>1$.\n\nWe now apply the sophisticated technique of ``Haha Lagrange Interpolation go brr.'' First, if $2\\nmid n$, take $P(x)=(n-1)x+1$, which clearly works. Now, let the prime divisors of $n$ be $2=p_1<\\cdots<p_i<p_{i+1}<\\cdots<p_k$ where there is a prime $q$ between $p_i$ and $p_{i+1}$. Let $n=p_1^{e_1}\\cdots p_k^{e_k}$. Let $p_{i+1}=p$ for ease of typing. We set\n\\[P(X)=p_1^{{(p-1)\\cdot p^{e_{i+1}}\\left\\lceil \\displaystyle\\frac{e_1}{p-1}\\right\\rceil}}\\cdots p_i^{{(p-1)\\cdot p^{e_{i+1}}\\left\\lceil \\displaystyle\\frac{e_i}{p-1}\\right\\rceil}}p_{i+2}^{{(p-1)\\cdot p^{e_{i+1}}\\left\\lceil \\displaystyle\\frac{e_{i+2}}{p-1}\\right\\rceil}}\\cdots p_k^{{(p-1)\\cdot p^{e_{i+1}}\\left\\lceil \\displaystyle\\frac{e_k}{p-1}\\right\\rceil}}Q(X)\\]for some polynomial $Q$ we determine now. This definition ensures that $P(0)\\equiv 0$ modulo any $p_j^{e_j}$ with $j\\ne i+1$, and moreover ensures that $P(X)\\equiv Q(0)\\pmod{p^{e_{i+1}}}$.\nNow, define the polynomial $\\overline{Q}(X)$ with degree $q$ such that\n\\[\\overline{Q}(0)=1,\\overline{Q}(1)=2,\\dots,\\overline{Q}(q)=0.\\]By Lagrange Interpolation, this polynomial exists and is moreover rational, and can be written as\n\\[\\frac{R(X)}{k}\\]for some integer $k$ and $R(X)\\in\\mathbb{Z}[x]$, with $p\\nmid k$. Hence, we can define the polynomial $Q(X)$ to be $R(X)\\cdot c$ where $c$ is a positive integer such that $ck\\equiv1\\pmod{p^{e_{i+1}}}$. Now, note that $Q$ satisfies the same properties as $\\overline{Q}$ over $\\mathbb{Z}/p^{e_{i+1}}\\mathbb{Z}$, so our definition of $Q$ works and hence our polynomial $P$ works."
+        },
+        {
+            "author": {
+                "name": "amuthup",
+                "id": 214404
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Dec 21, 2020, 10:39 PM",
+                "year": 2020,
+                "month": 12,
+                "day": 21,
+                "hour": 22,
+                "minute": 39,
+                "formatted": "21.12.2020 22:39"
+            },
+            "text": "Say a positive integer is $\\emph{tight}$ if its prime factors are the first $k$ primes for some $k$ and $\\emph{loose}$ otherwise. The answer is $\\boxed{\\text{all loose }n}.$\n\n$\\textbf{Claim: }$ All tight $n$ don't work.\n\n$\\emph{Proof: }$ Suppose FTSOC there exists $m,P(x)$ satisfying the condition, and let $p$ be the largest prime dividing $n.$ Since $P(x+p)\\equiv P(x)\\pmod{p}$ for all $x,$ we know $P$ is a function on $\\mathbb{F}_p.$ Therefore, cycles have length at most $p,$ so every element of $\\mathbb{F}_p$ has order at most $p.$\n\nThis implies that $m\\le p,$ which is a contradiction as all numbers less than $p$ are divisible by a prime less than $p.$ $\\blacksquare$\n\n$\\textbf{Claim: }$ All loose $n$ work.\n\n$\\emph{Proof: }$ Let $n=p_{1}^{e_1}p_{2}^{e_2}\\dots p_{c}^{e_c},$ where $p_1<p_2<\\dots<p_c.$ Choose a prime $p$ such that $p_k<p<p_{k+1}$ for some $k<m.$\n\nFor $a\\in\\{0,1,\\dots,p-1\\}$ and $b\\in\\{k+1,k+2,\\dots,c\\},$ choose $x_{ab}$ such that $$x_{ab}\\equiv a\\pmod{p_{b}^{e_b}},$$$$x_{ab}\\equiv -1\\left(\\bmod\\frac{p_{k+1}p_{k+2}\\dots p_c}{p_b}\\right).$$By construction, $p_{k+1},p_{k+2},\\dots,p_c\\nmid x_{a_1b_1}-x_{a_2b_2}$ for all $a_1,b_1,a_2,b_2.$ Therefore, we can choose $y_{ab}$ such that $$\\left(\\prod_{(i,j)\\ne (a,b)}(x_{ab}-x_{ij})\\right)\\mid y,$$\\[\ny_{ab}\\equiv\n\\begin{cases}\na+1\\pmod{p_b^{e_b}} & a\\ne p-1\\\\\n0\\pmod{p_b^{e_b}} & a=p-1\n\\end{cases} \n\\]By Lagrange Interpolation, the polynomial $P$ passing through $(x_{ab},y_{ab})$ for all $a,b$ has integer coefficients. Moreover, for $i\\in\\{k+1,k+2,\\dots,c\\},$ $$0\\to 1\\to 2\\to\\dots\\to p-1\\to 0$$is a cycle of $P$ over $\\mathbb{Z}/p_{i}^{e_i}\\mathbb{Z}.$\n\nTo finish, use CRT to change the constant term of $P$ such that it is divisible by $p_{1}^{e_1}p_{2}^{e_2}\\dots p_{k}^{e_k}.$ $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "Eyed",
+                "id": 305311
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Dec 28, 2020, 7:01 PM",
+                "year": 2020,
+                "month": 12,
+                "day": 28,
+                "hour": 19,
+                "minute": 1,
+                "formatted": "28.12.2020 19:01"
+            },
+            "text": "The answer is odd $n$ and even $n$ such that there exists a prime $p | n$ where some $i < p$ exists and $\\gcd(n, i) = 0$. $n$ odd works, since we can choose $m = 2, P(x) = (n-1)x + 1$, so our attention goes to $n$ even.\n\nOur even condition is necessary because, if no such prime existed, then for each $p | n$, let $v_{p}(n) = k$. Consider the graph with vertices as residues $\\mod p^{k}$. Draw an arrow between $x$ and $P(x)\\mod p^{k}$ for each $x$. I claim the length of the cycle containing $0$ only contains prime divisors less than or equal to $p$. For each residue in that cycle, consider those residues $\\mod p^{k-1}$. Each residue $\\mod p^{k-1}$ can appear at most $p$ times in that cycle, and each residue $\\mod p^{k-1}$ appears the same amount of times. Now, we can do the same for $p^{k-2}$, all the way to $p$, to show that the length of the cycle is a product of numbers all less than or equal to $p$. If the length of the cycle was greater than $1$, then it divides $m$ (since $p^{k} | P^{m}(0)$ and we're going around the cycle $m$ times) but this is a contradiction, since the gcd of the length of the cycle with $n$ is greater than $1$, which contradicts $\\gcd(m ,n) = 1$. Thus, the length of the cycle is $1$, and this holds for all $p$, which means $n | P(0)$, another contradiction. This means that this condition is necessary.\n\nNow I will prove sufficiency. Let $p$ be the prime that satisfies the condition (if there are multiple, choose any). Furthermore, let $m$ be the number such that $m < p, \\gcd(m, n) = 1$ (possible by our condition). I claim we can choose a rational polynomial $Q$ such that\n\\[Q^{m}(0)\\equiv 0\\mod p^{k}, Q^{i}(0)\\equiv i, Q(i)\\equiv i+1 \\mod p^{k} \\]By Lagrange Interpolation, this polynomial exists and is rational; multiply the coefficients by some factor $k$ to get an integer polynomial. Furthermore, $p\\not | k$, which means this new polynomial, let's denote as $R$, satisfies\n\\[R^{m}(0)\\equiv 0\\mod p^{k}, R^{i}(0)\\not\\equiv 0\\mod p^{k} \\text{ for } 0 < i < m\\]Now, consider all the other prime divisors of $n$. For each coefficient of $p$, we can keep adding $p^{k}$ to it until, for all $q | n, q\\neq p$, we have that coefficient is divisible by $q^{v_{q}(n)}$. This is possible by the chinese remainder theorem. I claim this polynomial as $P(x)$ works. Clearly, $\\mod p^{k}$ is still only $0$ at $P^{m}(0)$, since we can still just take $\\mod p^{k}$. For all other primes that divide $n$, if $q^{k} | n$, then by our construction, $P(0)\\equiv 0\\mod q^{k}$, so $P(P(0)) \\equiv 0\\mod q^{k}$, and so on. This means that the only time possible for $n| P^{i}(0)$ is at $i = m$, and since all other primes also work at that stage, this polynomial satisfies the condition."
+        },
+        {
+            "author": {
+                "name": "analysis90",
+                "id": 106717
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Feb 13, 2021, 10:58 AM",
+                "year": 2021,
+                "month": 2,
+                "day": 13,
+                "hour": 10,
+                "minute": 58,
+                "formatted": "13.02.2021 10:58"
+            },
+            "text": "\n\namuthup wrote:\nMoreover, for $i\\in\\{k+1,k+2,\\dots,c\\},$ $$0\\to 1\\to 2\\to\\dots\\to p-1\\to 0$$is a cycle of $P$ over $\\mathbb{Z}/p_{i}^{e_i}\\mathbb{Z}.$\n\nTo finish, use CRT to change the constant term of $P$ such that it is divisible by $p_{1}^{e_1}p_{2}^{e_2}\\dots p_{k}^{e_k}.$ $\\blacksquare$\n\nWhat's \"a cycle of P\"?  \"CRT to change the constant term of $P$ such that it is divisible by $p_{1}^{e_1}p_{2}^{e_2}\\dots p_{k}^{e_k}.$\" You can detail?"
+        },
+        {
+            "author": {
+                "name": "BOBTHEGR8",
+                "id": 459454
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Jun 21, 2021, 10:20 PM",
+                "year": 2021,
+                "month": 6,
+                "day": 21,
+                "hour": 22,
+                "minute": 20,
+                "formatted": "21.06.2021 22:20"
+            },
+            "text": "A shorter solution (I hope?)\nLet $\\omega(n)$ be smallest prime not dividing $n$ and $\\Omega(n)$ be the largest prime dividing $n$, we claim that the answer is all $n$ such that $\\omega(n)<\\Omega(n)$\n\n Neccessity - Let $n,m,P$ satisfy given conditions.\nAs $n$ does not divide $P(0)$ we must have a prime $q$ dividing $n$ such that $\\nu_q(P(0))< \\nu_q(n)$, let $n' = q^{\\nu_q(P(0))+1}$, so $n'|n$ .\nLet $m'$ be smallest number such that $P^{m'}(0)$ is divisible by $n'$ (so $m'>1)$, then we have $m' | m$ and hence gcd$(m',n)=1$.\nModulo $n' ; 0,P(0),\\cdots,P^{m'-1}(0)$ are all distinct. But $\\frac{n'}{q}$ divides $P(0)$ implies it divides all $P^k(0)$ and hence we have at most $q$ possibilities for $0,P(0),\\cdots,P^{m'-1}(0)$ mod $n'$.\nHence we get $m' \\leq q$, so if a prime $r$ divides $m'$ we have $r<q$ and $r$ does not divide $n$.\nHence $\\omega(n)\\leq r < q \\leq \\Omega(n)$ as required .\n\n Sufficiency - Let $\\omega(n) = r < q = \\Omega(n)$\nLet $\\nu_q(n) = \\alpha$ , and find an integer $u$ such that $n| uq^\\alpha$ and $u \\equiv 1$ ( mod $q^{\\alpha}$) .\nWe will find a $Q(x)$ such that modulo $q^{\\alpha}$, $Q(0) = 1, Q(1) = 2 , .... , Q(r-1) = r, Q(r) = 0$, this is just langrange interpolation and using that all factors in denominator are less than $r$ and hence invertible mod $q^{\\alpha}$.\nNow define $P(x) = u Q(x) $, so that $P(x) = Q(x)$ mod $q^{\\alpha}$ and $P(x)$ is always divisible by $u$.\nTherefore the least $m$ such that $P^m(0)$ is divisible by $n$ is $r$ and we ofcourse have gcd$(r,n) = 1$.\nHence proved ."
+        },
+        {
+            "author": {
+                "name": "Nuterrow",
+                "id": 592699
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Jan 8, 2022, 10:34 PM",
+                "year": 2022,
+                "month": 1,
+                "day": 8,
+                "hour": 22,
+                "minute": 34,
+                "formatted": "08.01.2022 22:34"
+            },
+            "text": "We start with the following claim.\nClaim: If $n$ is divisible by the first $k$ primes for any $k$, then it doesn't satisfy our conditions.\nProof: Let $n=p_1^{\\alpha_1}p_2^{\\alpha_2}\\cdots p_k^{\\alpha_k}$. We look at cycles modulo powers of the primes. Say we pick some prime $p_i$, now the residues of $p_i^{\\alpha_{i}-1}$ occur atmost $p_i$ times if we consider the residues of the cycles of iterations of $P(0) \\pmod{p_i^{\\alpha_{i}}}$. Then we look at residues $\\pmod{p_i^{\\alpha_{i}-2}}$ and so on and realize that the length of the cycle is divisible by all these numbers less than and equal to $p$ and since $m$ would be the lcm of the lengths of cycles of all the primes we have a contradiction to the fact that $gcd(m, n)=1$. $\\blacksquare$\n\nNow for the construction, we pick $m=q$ to be the prime which is coprime to $m$ and is less than some other prime dividing $m$. We begin with the following claim\nClaim: $0, P(0), P^2(0), \\cdots P^{q-1}(0)$ are distinct residues $\\pmod{q}$.\nProof: FTSOC, $P^i(0) \\equiv P^j(0) \\pmod{q}$ for some $i<j \\leq q$, then clearly the length of the cycle doesnt remain $q$ which is clearly a contradiction. $\\blacksquare$\n\nNow, suppose $r$ is some random prime greater than $q$ dividing $n$, we consider the lagrange interpolation polynomial $\\pmod{r^{\\nu_r (n)}}$\n$$P(x)_= \\sum_{0 \\leq i \\leq q} y_i \\prod_{i \\neq j} \\frac{(x-x_j)}{(x_i-x_j)} \\pmod{r^{\\nu_r (n)}}$$where $x_i$ are distinct modulo $r$. Now we can just use inverses $\\pmod{r^{\\nu_r (n)}}$ to fix the fractions and we have a nice polynomial $P(x) \\in \\mathbb{Z}[x]$. $\\blacksquare$\n\nComments[hide]This took me days, one hell of a problem, I think it's a really instructive arrows problem but it nevertheless shall give me depression for the rest of my life. Also apparently my second claim is just useless, I don't even know if I used it but its pretty cool in spite of how obvious it is, also I realized my solution is eyed's necessity+ markbcc's construction    And also I apologize for my trashy writeups.  [/hide]"
+        },
+        {
+            "author": {
+                "name": "squareman",
+                "id": 311064
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Jan 11, 2022, 6:13 AM",
+                "year": 2022,
+                "month": 1,
+                "day": 11,
+                "hour": 6,
+                "minute": 13,
+                "formatted": "11.01.2022 06:13"
+            },
+            "text": "Nice problem! Solved with rama1728.\n\nFor any positive integer $n,$ call the orbit of $P(x)$ mod $n$ the smallest $l > 0$ where $P^l(0) \\equiv 0 \\pmod{n}.$ For some integer $n$ with prime factorization $p_1^{a_1}p_2^{a_2} \\dots p_k^{a_k},$ note the orbit of $P(x)$ mod $n$ is the LCM of the orbits of $P(x)$ mod all the $p_i^{a_i},$ by CRT.\n\nWe claim $n$ works if $p_1,p_2, \\dots p_k$ are not the $k$ smallest primes. For a construction, let $p_k$ be the largest prime dividing $n$ WLOG. Take a prime $q$ less than $p_k$ not dividing $n.$ Then, take any polynomial $P(x)$ such that\n\n$$P(x) \\equiv  x+1-q\\cdot \\frac{x(x-1) \\cdots (x-q+2)}{(q-1)!} \\pmod{p_k^{a_k}}$$\nand note $P(0),P^2(0), \\dots P^{q-1}(0),P^{q}(0)$ correspond to $1,2, \\dots q-1, 0 \\pmod{p_k^{a_k}}$ respectively. So the orbit of $P(x)$ mod $p_k^{a_k}$ is $q.$ Setting the orbit of $P(x)$ mod any of the other $p_i^{a_i}$ as 1 gives us an orbit mod $n$ of $q,$ as desired.\n\nSuppose $p_1,p_2, \\dots p_k$ are the $k$ smallest primes. If the orbit of $P(x) \\pmod{n}$ is greater than $1$ and relatively prime with $n,$ then the orbit of $P(x)$ mod some $p_i^{a_i}$ is an integer greater than $1$ but sharing no factors with $n.$\n\nWe show that for any prime power $p^a,$ the orbit of $P(x)$ mod $p^{a}$ cannot have a prime factor greater than $p.$ That would mean the orbit of $P(x)$ mod $p_i^{a_i}$ has some prime factor at most $p_i,$ contradiction. We induct on $a.$ For the base case of $a=1,$ note the sequence $0, P(0), P^2(0), \\dots $ can only take at most $p$ values mod $p,$ so the orbit of $P(x)$ mod $p$ cannot be larger than $p$ by PHP.\n\nFor the inductive step, suppose $a > 1.$  Let $j$ be the orbit of $P(x)$ mod $p^{a-1}.$ So by the inductive hypothesis $j$ has no prime factors greater than $p.$ Then the orbit of $P(x)$ mod $p^{a}$ is just $j$ times the orbit of the polynomial $P^j(x)$ mod $p^a.$ But the sequence $0, P^j(0), P^{2j}(0), \\dots $ can only take at most $p$ values mod $p^a,$ so the orbit of $P^j(x)$ mod $p^{a}$ cannot be larger than $p$ by PHP, which finishes. $\\square$"
+        },
+        {
+            "author": {
+                "name": "megarnie",
+                "id": 663515
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Jan 23, 2022, 1:27 AM",
+                "year": 2022,
+                "month": 1,
+                "day": 23,
+                "hour": 1,
+                "minute": 27,
+                "formatted": "23.01.2022 01:27"
+            },
+            "text": "The answer is all $n$ such that the set of prime factors of $n$ is not the set of the first $k$ primes for positive integer $k$.\n\nLet $n = \\prod_{i=1}^t  p_i^{a_i}$, where $p_1, p_2, \\ldots, p_t$ are the distinct prime divisors of $n$, and also let $\\mathrm{ord}_(a)$ denote the smallest positive integer $k$ with $P^k(0) \\equiv 0\\pmod k$. We have $m = \\mathrm{ord}(N) = \\mathrm{lcm}_{i=1}^t (\\mathrm{ord} p_i^{a_i})$.\n\nProof of sufficiency: Choose $q<p_t$ not dividing $n$. Consider the polynomial \\[P(x)=x+1-(q+cp_t^{a_t})\\cdot \\frac{x(x-1)(x-2)\\cdots (x-(q-2))}{(q-1)!} + d p_t^{a_t}\\]in such a way that $P(0) \\equiv 0\\pmod{p_i^{a_i}}$ for any $1\\le i\\le t-1$ and $(q-1)\\mid q + cp_t^{a_t}$ (this is possible by CRT).\n\nNotice this polynomial satisfies $\\mathrm{ord}(p_i^{a_i}) = 1$ for any $1\\le i\\le t-1$. We claim that $\\mathrm{ord}(p_t^{a_t})$ is equal to $q$. Note that $a\\equiv b\\pmod{p_t^{a_t}}$ implies that $P(a)\\equiv P(b)\\pmod{p_t^{a_t}}$, so we can take everything modulo $p_t^{a_t}$. We have $P(0)\\equiv 1, P(1)\\equiv 2, P(2)\\equiv 3, \\ldots, P(q-1)\\equiv 0$, hence $\\mathrm{ord}(p_t^{a_t}) = q$, which means we can set $m=q$ and this polynomial works.\n\nProof of necessity: Suppose $p_1, p_2, \\ldots, p_t$ are the first $t$ primes. We prove the following crucial claim:\n\n\nClaim: For any prime $p$ and positive integer $k$, $\\mathrm{ord}(p^k)$ (if it exists) does not contain a prime factor larger than $p$.\nProof: We will induct on $k$. First we prove the base case $k=1$. Suppose $\\mathrm{ord}(p)$ existed and contained a prime factor larger than $p$. We have $P(0), P^2(0), \\ldots, P^p(0)$ are all nonzero modulo $p$. This implies for some distinct $i,j \\in \\{1,2,\\ldots, p\\}$, $P^i(0)\\equiv P^j(0) \\pmod p$. Thus the sequence $(P(0), P(P(0)), \\ldots, )$ eventually cycles modulo $p$, and the cycle does not contain $0$, which means $\\mathrm{ord}(p)$ doesn't exist, absurd.\n\nNow assume its true for $k-1$ and below. If $\\mathrm{ord}(p^{k-1})$ doesn't exist, the result is obvious, so assume it does, and set it equal to $o$. Suppose that $\\mathrm{ord}(p^k)$ exists and contains a prime factor greater than $p$. The idea is that $(P^{o}(0), P^{2o}(0), \\ldots, P^{p \\cdot o}(0))$ are all nonzero mod $p^k$ and divisible by $p^{k-1}$. Hence by Pigeonhole Principle, we have distinct $i,j \\in \\{1,2,\\ldots, p\\}$ such that $P^{i\\cdot o}(0)\\equiv P^{j\\cdot o}(0) \\pmod{p^k}$. We notice that the sequence $(P^o(0), P^{2o}(0), \\ldots,)$ eventually cycles modulo $p^k$ and the cycle does not contain $0$, which means $\\mathrm{ord}(p^k)$ doesn't exist, contradiction. $\\square$\n\nNow, $\\mathrm{ord}(n)$ does not contain any prime factors greater than $n$, so it cannot be relatively prime to $n$, done."
+        },
+        {
+            "author": {
+                "name": "Sprites",
+                "id": 788979
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Apr 1, 2022, 9:15 AM",
+                "year": 2022,
+                "month": 4,
+                "day": 1,
+                "hour": 9,
+                "minute": 15,
+                "formatted": "01.04.2022 09:15"
+            },
+            "text": "The answer is all $n$ which are not of the form $2^{a_1}3^{b_1}........p_i^{a_i}$.Let the $\\text{orb}_n(P)$ denote the smallest positive integer s.t $P^{\\text{orb}_m(P)}(0) \\equiv 0 \\pmod m$ where $P^k(0)=\\underbrace{P(P.....P(0))))...)}_{k}$.\nLet $P^k(0)=a_k$.Note that $a_{k+\\text{orb}_n(P)} \\equiv a_k \\pmod n$.Also $\\text{orb}_n(P)=\\text{lcm}(\\text{orb}_{p_1^{a_1}}(P),...........,\\text{orb}_{p_n^{a_n}}(P))-(1)$.\nClaim:- $\\text{orb}_{p^n}(P)$ has a prime factor $<p$.\nProof:- Use induction on $n$:-For $n=1$ we must have $\\text{orb}_p(P)<p$ so it is right;now we prove it for $n=k+1$.\nBy induction $\\text{orb}_{p^k}(P)$ has a factor which is less than $p$.Consider $P^{\\text{orb}_{p^k}(P)},..........,P^{p \\cdot \\text{orb}_{p^k}(P)}$.By $(1)$ $\\text{orb}_{p^{k+1}}(P) \\in \\{ \\text{orb}_{p^k}(P),2 \\cdot {\\text{orb}_{p^k}(P)},.........,p \\cdot \\text{orb}_{p^k}(P) \\}$.\nAll these numbers are $<p$ and so they must have a prime factor less than $p$, which finishes the induction.\nThis proves that $\\gcd(m,n)>1$ whenever $n=2^{a_1}3^{b_1}........p_i^{a_i}$\nFor the construction use Lagrange Interpolation."
+        },
+        {
+            "author": {
+                "name": "Inconsistent",
+                "id": 478350
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Nov 3, 2022, 1:35 AM",
+                "year": 2022,
+                "month": 11,
+                "day": 3,
+                "hour": 1,
+                "minute": 35,
+                "formatted": "03.11.2022 01:35"
+            },
+            "text": "The answer is all $n$ such that $\\text{rad}(n) \\neq \\text{rad}(k!)$ for all $k$.\n\nBy CRT each prime power $p^k \\mid n$ is independent. Then notice the period mod $p^k$ is a multiple of the period mod $p$, which is from $1$ to $p$ by Lagrange interpolation, so since the overall period is the lcm of all these periods by CRT, having periods that are multiples of these strictly harms the process. All these can be constructed simply by Lagrange interpolation for periods $1$ to $p-1$ and $x+p^{k-1}$ for period $p$. It is also pointless to construct LCM if any divisor of the LCM exists already.\n\nFinding a solution thus requires and is equivalent (just take period $1$ in modulo every prime power other than the largest) to find a number less than the largest prime dividing $n$ which is coprime to $n$. This condition is equivalent to the claim, so we are done."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Jul 15, 2023, 6:58 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 15,
+                "hour": 18,
+                "minute": 58,
+                "formatted": "15.07.2023 18:58"
+            },
+            "text": "The answer is any $n$ such that the prime divisors of $n$ are not the first $k$ primes for any $k$.\n\nTo see that this is necessary, suppose that the prime divisors of $n$ are precisely the first $k$ primes for some $k$. By constructing an arrow graph on $\\mathbb{Z}/n\\mathbb{Z}$, it is clear that there must exist a \"minimal period\", i.e. some $i>0$ such that $P^i(0) \\equiv 0 \\pmod{n}$ and if $P^j(0) \\equiv 0 \\pmod{n}$, then $i \\mid j$. This minimal period must therefore not be divisible by any of the first $k$ primes, since otherwise $\\gcd(m,n) \\neq 1$. But by constructing an arrow graph on $\\mathbb{Z}/p\\mathbb{Z}$, where $p$ is a divisor of $n$, it is clear that the minimal $i_{p1}>0$ such that $P^{i_{p1}}(0) \\equiv 0 \\pmod{p}$ is at most $p$. But since $i$ has no divisors in the first $k$ primes, it follows that $i_{p1}$ must be exactly $1$. Now draw the arrow graph on $\\mathbb{Z}/p^2\\mathbb{Z}$ and note that by our previous result the only vertices which $0$ is connected to are those divisible by $p$, of which there are $p$, so the minimal $i_{p2}>0$ such that $P^{i_{p2}}(0) \\equiv 0 \\pmod{p^2}$ is at most $p$, hence it must be $1$. Repeating this, we find that for every prime power power $p^e$ dividing $n$, the minimal $i_{pe}$ such that $P^{i_{pe}}(0) \\equiv 0 \\pmod{p^e}$ is $1$, so by CRT $P(0) \\equiv 0 \\pmod{n}$, contradicting the fact that $m>1$.\n\nFor a construction, pick a prime $p \\nmid n$ and a prime $q>p$ dividing $n$. Let $e=\\nu_q(n)$ and let $K=\\frac{n}{q^e}$. Let $C$ be an integer such that $C(p-1)!K^{p-1} \\equiv pK \\pmod{q^e}$, which exists since $q \\nmid (p-1)!K^{p-1}$. Take\n$$P(x)=(x+K)-Cx(x-K)\\ldots(x-(p-2)K).$$Then $P(0)=K$, $P^2(0)=P(K)=2K$, and in general for $i \\leq p-1$ we have $P^{p-1}(0)=(p-1)K$, which is never divisible by $q$. Now, observe that clearly $P^p(0) \\equiv P(0) \\equiv 0 \\pmod{K}$. On the other hand, we also have\n$$P^p(0)=P((p-1)K)=pK-C((p-1)K)((p-2)K)\\ldots(K)=pK-C(p-1)!K^{p-1} \\equiv 0 \\pmod{q^e},$$so $P^p(0) \\equiv 0 \\pmod{n}$ and taking $m=p$ works. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "HamstPan38825",
+                "id": 560465
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Sep 16, 2023, 10:18 PM",
+                "year": 2023,
+                "month": 9,
+                "day": 16,
+                "hour": 22,
+                "minute": 18,
+                "formatted": "16.09.2023 22:18"
+            },
+            "text": "As long as there exists a prime $p' < p$ for some $p \\mid n$, the integer $n$ works.\n\nFor sufficiency, we can pick such a pair of primes $(p', p)$, and first set all $q^\\alpha \\mid P(0)$ for $\\nu_q(n) = \\alpha$ and $q \\neq p$. Then, we can just do a quasi-Lagrange interpolation: set $$P(x) \\equiv \\frac{x(x-1)\\cdots (x-p' + 2)}{(p'-1)!} - 1 \\pmod p.$$\nOn the other direction, it suffices to show that the order of $P$ mod any prime power $p^\\alpha$ has factors which are at most $p$; from here the result will follow by CRT. This follows by induction: for the base case, notice that $P^i(0) \\equiv 0 \\pmod p$ for some $i \\leq p-1$, or else by cyclicity the order will not exist.\n\nNow observe that if $P^i(0) \\equiv 0 \\pmod {p^r}$, then $P^{ki}(0) \\equiv 0 \\pmod {p^r}$ for every $k$. In particular, set $Q(x) = P^i(x)$ and repeat the argument for $Q$ to produce another prime factor of the order. In particular, all these factors are less than $p$, as needed."
+        },
+        {
+            "author": {
+                "name": "GrantStar",
+                "id": 430450
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Jan 19, 2024, 8:41 AM",
+                "year": 2024,
+                "month": 1,
+                "day": 19,
+                "hour": 8,
+                "minute": 41,
+                "formatted": "19.01.2024 08:41"
+            },
+            "text": "The answer is all $n$ such that, if $p$ is the largest prime dividing $n$, there there is another prime $q$ such that $q$ doesnt divide $n$.\n\nSuch $n$ as described above work. I claim that for such $n$, $q$ as described above works as $m$. First, notice that $\\gcd(n,q)=1$ trivially. Then, let $n=\\prod_{i=1}^k p_i^{e_i}$ where $p_1<p_2<\\dots<p_k$, and we aim to construct $P(x)$ that works. For brevity, let $K=p_k^{e_k}$\nFirst, take $P(x)\\equiv 0 \\pmod{p_i^{e_i}}$ for $1\\leq i \\leq k-1$ so \\[P(x)\\equiv 0 \\pmod {p_1^{e_1}\\dots p_{k-1}^{e_{k-1}}}\\qquad (1)\\]Then, we choose \\[P(x)\\equiv c\\cdot x(x-1)(x-2)\\dots(x-(q-2))+x+1 \\pmod{K}.\\]Here, $P(i)=i+1$ for $i=0,1,\\dots,q-2$ so we can see $P^{q-1}(0)\\equiv q-1 \\pmod K$. Thus, $P^q(0)\\equiv c\\cdot (q-1)!+q \\pmod K$. As $q<p_k$, we see that $\\gcd((q-1)!,K)=1$ so $(q-1)!$ has an inverse. This guarantees that we can pick such $c$ such that $c\\cdot (q-1)!+q\\equiv 0 \\pmod K$. Therefore, we have $P^i(0)=i$ for $i<q$ and $p^q(0)=0$. Combining this with $(1)$ by crt on each coefficient, we get a working $P(x)$.\n\nAll other $n$ fail Suppose that $(n,m)$ worked with $p_k$ being the maximal prime divisor of $n$ and all primes less than $p_k$ divide $n$. Given a polynomial $P$ and integer $p$, say the $p$ cycle of $P$ is equal to the smallest $k$ such that $P^k(0)\\equiv 0 \\pmod p$.\n\nClaim: For an integer $N$, its $N$ cycle has length at most $N$\nProof. If this cycle has length $k$, then note no two $P^a(0)\\equiv p^b(0) \\pmod{N}$ for $a,b<k$ since otherwise we'd get trapped in a mini cycle. The result follows since there are only $p_i$ residues to choose from. $\\blacksquare$\n\nClaim: For any prime $p_i$ dividing $n$, we have that the $p_i^{e_i}$ cycle of $p$ is $1$ or it has a divisor les than or equal to $p$.\nProof. First, if the $p$ cycle is not $1$, then it is $k$ such that $k\\leq p$ by the claim. Then, in this case $k$ clearly divides the cycle in question.\nIf the $p$ cycle is $1$, take the arrows graph approach and the problem is equivalent to the one with $p_i^{e_i}-1$ and we can induct downwards. $\\blacksquare$\nNote that clearly $m$ must be the least common of all $p_i^{e_i}$ cycles of $P$ for $p \\mid n$. But as all $p$ cycles are less than the largest prime divisor of $n$ this is a contradiction and we finish.\n\nRemark: Most of this was done in spanish class lol"
+        },
+        {
+            "author": {
+                "name": "starchan",
+                "id": 454455
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Jan 19, 2024, 11:02 AM",
+                "year": 2024,
+                "month": 1,
+                "day": 19,
+                "hour": 11,
+                "minute": 2,
+                "formatted": "19.01.2024 11:02"
+            },
+            "text": "nice problem\nsolution[hide]We call a positive integer $n$ sustained if the following is true:\n\nLet $p$ be the largest prime divisor of $n$.\nAll primes $q \\leq p$ divide $n$.\n\nWe show that the set of such positive integers $n \\geq 2$ is precisely the set of positive integers that are not sustained.\n\nFirst, let $n$ be a positive integer which is sustained. Let us show that no such pair $(m, P)$ can exist. Proceeding by contradiction let $m > 1$ and $P \\in \\mathbb{Z}[x]$ be a contradictory pair.\n\nLet $d = \\gcd(P(0), n)$. Define a polynomial $Q(x) = \\frac{P(dx)}{d}$. Note that since $d \\mid P(0)$ we have $Q \\in \\mathbb{Z}[x]$. Moreover, \\[Q(0) = \\frac{P(0)}{d}, Q^2(0) = \\frac{P^2(0)}{d}, \\dots, Q^m(0) = \\frac{P^m(0)}{d}\\]It follows that the numbers $Q(0), Q^2(0), \\dots, Q^{m-1}(0)$ are not divisible by $n/d$ whereas $Q^m(0)$ is. Note that this means $m$ is the order of $x \\mapsto P(x)$ in $\\mathbb{Z}/(n/d)\\mathbb{Z}$.\n\nSince $n \\nmid P(0)$ it follows that $d < n$ or that $n/d > 1$. Let $p$ denote any prime dividing $n/d$. Let $t$ denote the smallest positive integer such that $p \\mid Q^t(0)$. From a simple order argument, we know that $t \\mid m$. Consider the digraph formed by $x \\mapsto Q(x)$ in $\\mathbb{Z}/p\\mathbb{Z}$. Then, we know that $0$ lies in a cycle of length $t$. Since there are at most $p$ vertices, we obtain $t \\leq p$.\n\nNow, take any prime divisor $q$ of $t$. Then $q \\leq p \\leq p_{\\text{max}}$ and since $n$ is sustained, we obtain $q \\mid n$. Thus $\\gcd(t, n) > 1$. Since $t \\mid m$ this would imply $\\gcd(m, n) > 1$; a contradiction. Therefore $t = 1$. But now $p \\mid Q(0)$ which was supposed to be coprime to $n/d$! Contradiction.\n\nIt suffices to now show that $n$ is not sustained, then there does exist such a $(m, P)$ pair. Let $p$ denote the largest prime divisor of $n$ and $q$ the smallest prime not dividing $n$. Note that $p > q$. Now we first construct a function on $\\mathbb{Z}/p\\mathbb{Z}$ with:\n\n$f(0) = 1, f(1) = 2, \\dots, f(q-1) = q$\n$f(q) = 0$\n$f(t) = t$ for all $q+1 \\leq t \\leq p-1$. (if there is no such $t$, no such values are assigned)\n\nSince $p$ is prime, by Lagrange Interpolation over $\\mathbb{F}_p$ we may find a polynomial $Q \\in \\mathbb{Z}[x]$ such that $Q(x) \\equiv f(x) \\pmod p$ for all $x \\in \\mathbb{Z}/p\\mathbb{Z}$. Note that now we have \\[Q(0), Q^2(0), \\dots, Q^{q-1}(0)\\]all nonzero mod $p$ and $Q^q(0) \\equiv 0 \\pmod p$.\n\nSet $d = n/p$. We now try to find a polynomial $P \\in \\mathbb{Z}[x]$ such that $P(dx) \\equiv dQ(x) \\pmod n$ for all $x$.\n\nIn order to use Lagrange interpolation validly (since we'll divide by terms like $\\prod \\limits_{i \\ne j} (x_i-x_j)$) we need only ensure that \\[\\gcd(n, dx-dy) \\mid \\gcd(n, dQ(x)-dQ(y))\\]For all integers $x, y$. This is the same as requiring $\\gcd(p, x-y) \\mid \\gcd(p, Q(x)-Q(y))$. This is clear from $x-y \\mid Q(x)-Q(y)$.\n\nNow with the given $P$ we can inductively observe that $d \\mid P^i(0)$ and that \\[P(0) = d, P^2(0) = 2d, \\dots, P^{q-1}(0) = qd, P^q(0) = 0\\]modulo $n$. Since $q < p$, none of the $P^i(0)$ for $1 \\leq i < q$ is divisible by $n$. Moreover $P^q(0) \\equiv 0 \\pmod n$. Since $\\gcd(n, q) = 1$ it follows that $(q, P)$ is a \"$(m, P)$\" pair as required.\n\nTo conclude, we can find such a pair $(m, P)$ if and only if $n$ is not sustainable. $\\square$[/hide]"
+        },
+        {
+            "author": {
+                "name": "signifance",
+                "id": 1073965
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Mar 23, 2024, 1:29 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 23,
+                "hour": 1,
+                "minute": 29,
+                "formatted": "23.03.2024 01:29"
+            },
+            "text": "Hi, someone please check this. The construction seems simpler than the random ones i looked through (but didn't look through everything).\n\nTake the usual ideas of order and arrows mod $p^k$ in a graph, and note the very important fact that if $m>p$ where $p\\in\\{p_i\\}_{i=1}^{l}$ is an arbitrary prime dividing n, \\[0\\not\\in\\{P(0), P^2(0), ..., P^p(0)\\}\\pmod p\\implies\\exists i\\ne j \\in \\{1,2,..., p\\}:P^i(0)\\equiv P^j(0)\\implies (P(0), P^2(0), ...,)\\]cycles and doesn't contain 0 mod p, so order wrt mod p doesn't exist, contradiction, and this argument can extend by induction to any powers of p,[hide]$P^{\\text{ ord}(p^k)}(0), P^{2\\text{ ord}(p^k)}(0),...,P^{p\\text{ ord}(p^k)}(0)$ are all nonzero mod $p^k$ and divisible by $p^{k-1}$[/hide] which now by lcm(ord($p_i^{e_i}$s))=ord(n)=m implies that m doesn't have any prime factors >the $p_i$s; our answer that we claim is that n cannot be the product of a group of powers of block of consecutive primes, which satisfies the necessity as in the earlier argument gcd(m,n)$\\ne1$. For the sufficiency, $m=q<p_{l}<n\\implies i\\nmid n\\forall i\\in[1,m-1]\\cap\\mathbb Z\\implies P(0)=1,P(1)=2,...,P(m-2)=m-1,P(m-1)=n$ works."
+        },
+        {
+            "author": {
+                "name": "N3bula",
+                "id": 1055493
+            },
+            "post_number": 25,
+            "attachments": [],
+            "date": {
+                "str": "Oct 18, 2024, 10:51 AM",
+                "year": 2024,
+                "month": 10,
+                "day": 18,
+                "hour": 10,
+                "minute": 51,
+                "formatted": "18.10.2024 10:51"
+            },
+            "text": "Let $g(n)$ be the smallest prime which does not divide $n$ and let $f(n)$ be the largest prime which does divide $n$, suppose that\n$g(n)>f(n)$, than we note that for the result to hold if we consider modulo every prime dividing $n$, the length of each cycle cannot be $1$ and thus must be\ndivisible by a value that is not coprime to $n$ for at least one of the cycles, thus we get that the result is impossible. Now I will prove that for any\nprime power $p^n$ we can obtain such a $P$ for any value $1\\leq m\\leq P$, we can operate modulo $p^n$, thus we can choose $m$ distinct values modulo $P$,\nwith the final value being $0$ and legrange interpolate it, as these values are all distinct none of the denominators in the legrange interpolation are $0$,\nthis means we can turn the rational polynomial into an integer polynomial, and this polynomial will work. Now let a value $n=p_1^{\\alpha_1}\\dots$ such that $p_1$,\nis the largest prime dividing $n$ and such that $g(n)<p_1$, now let the polynomial such that it creates a cycle where every $k$ values it is divisible by $p_i^j$\nbe denote $P_{k,p_i^j}$, now consider the polynomial $\\frac{n}{p_1^{\\alpha_1}}P_{g(n)+p_1^{\\alpha_1}}+\\frac{n}{p_2^{\\alpha_2}}P_{1, p_2^{\\alpha_2}}+\\frac{n}{p_3^{\\alpha_3}}P_{1, p_3^{\\alpha_3}}+\\dots$\nclearly this polynomial works with $m=g(n)$."
+        },
+        {
+            "author": {
+                "name": "cj13609517288",
+                "id": 458242
+            },
+            "post_number": 26,
+            "attachments": [],
+            "date": {
+                "str": "Oct 24, 2024, 10:55 PM",
+                "year": 2024,
+                "month": 10,
+                "day": 24,
+                "hour": 22,
+                "minute": 55,
+                "formatted": "24.10.2024 22:55"
+            },
+            "text": "The answer is when $\\operatorname{rad}n$ is not a primorial.\n\nLet $p$ be the smallest prime that does not divide $n$. Note that all prime factors of $m$ are at least $p$, so $m\\ge p$. Note that we are saying there is a cycle of length $m$ starting from $0$ mod $n$.\n\nNow consider any prime $q<p$, so by definition it divides $n$. Now consider the length of the cycle, say $\\ell$, of $0$ mod $q$. This has to exist, because otherwise it will never cycle mod $n$. But note that when it cycles back to $0$ mod $n$, it also has to cycle back to $0$ mod $p$. So $\\ell\\mid m$, meaning that $\\ell=1$.\n\nThis suffices to show that such $m$ does not exist when $\\operatorname{rad}n$ is a primorial.\n\nOtherwise, I claim that we can construct such a polynomial where $m=p$, and where the entire cycle stays $0$ mod any prime power $q^r\\mid n$ where $q<p$ but goes in the order $0,1,2,\\dots,p-1,0$ for any prime power $q^r\\mid n$ where $q>p$. This clearly suffices, so we can construct the polynomial multiplicatively by CRT. It is easy to do this when $q<p$ so we will focus on when $q>p$.\n\nSo basically, we want to construct a polynomial $P$ over the integers mod $q^r$ such that $P(0)=1,P(1)=2,\\dots,P(p-2)=p-1,P(p-1)=0$. Clearly this is possible mod $q$ by polynomial interpolation. But we can lift to mod $q^2$ by adding on $q$ times some polynomial to fix everything (utilizing polynomial interpolation mod $q$ and not mod $q^2$), and then lift to mod $q^3$, etc. $\\blacksquare$"
+        }
+    ]
+}

@@ -1,0 +1,189 @@
+{
+    "source": "",
+    "tags": [
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "reaganchoi",
+                "id": 240302
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jun 24, 2021, 10:03 AM",
+                "year": 2021,
+                "month": 6,
+                "day": 24,
+                "hour": 10,
+                "minute": 3,
+                "formatted": "24.06.2021 10:03"
+            },
+            "text": "Let $n$ and $k$ be positive integers. Two infinite sequences $\\{s_i\\}_{i\\geq 1}$ and $\\{t_i\\}_{i\\geq 1}$ are equivalent if, for all positive integers $i$ and $j$, $s_i = s_j$ if and only if $t_i = t_j$. A sequence $\\{r_i\\}_{i\\geq 1}$ has equi-period $k$ if $r_1, r_2, \\ldots $ and $r_{k+1}, r_{k+2}, \\ldots$ are equivalent.\n\nSuppose $M$ infinite sequences with equi-period $k$ whose terms are in the set $\\{1, \\ldots, n\\}$ can be chosen such that no two chosen sequences are equivalent to each other. Determine the largest possible value of $M$ in terms of $n$ and $k$."
+        },
+        {
+            "author": {
+                "name": "CANBANKAN",
+                "id": 426410
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jun 24, 2021, 10:13 AM",
+                "year": 2021,
+                "month": 6,
+                "day": 24,
+                "hour": 10,
+                "minute": 13,
+                "formatted": "24.06.2021 10:13"
+            },
+            "text": "The answer is $n^k$.\n\nThe key idea is to rephrase the equivalent condition. Two sequences are equivalent if there is a bijection between them, i.e. there exist a bijection $\\pi$ such that $\\pi(s_i)=t_i$, where the domain of the bijection is all integers showing up at least once in $s_i$ and the range is all integers showing up at least once in $t_i$.\n\nIt suffices to show if there are $m$ distinct numbers that are one of $x_1,\\cdots,x_k$ then there are $\\frac{n!}{(n-m)!}$ pairwise unequivalent sequences starting with $x_1,\\cdots,x_k$. Why?\n\nFor each $x_1,\\cdots, x_k$, we can biject this to each of the $\\frac{n!}{(n-m)!}$ sequences equivalent to it, so that the number of pairwise unequivalent sequences is bijected to  $(x_1,\\cdots,x_k) \\in \\{1,\\cdots,n\\}^k$.\n\nTo prove this, we note there exist a permutation $\\pi$ mapping the set of numbers in $x_i$ to itself. Each $\\pi$ corresponds to a sequence, though those sequences may not be different. We are counting the number of such permutations mapping $\\{1,\\cdots,n\\}$ to itself. The key observation is that we can basically swap any of the terms that are not one of $x_1,\\cdots,x_k$, i.e. each permutation is equivalent to $(n-m)!-1$ other ones. We are done.\n\n(Here is an example:\n\nSay $n=k=3$\n\nthen $111333222$ is equivalent to $111222333$)"
+        },
+        {
+            "author": {
+                "name": "starchan",
+                "id": 454455
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jun 24, 2021, 10:35 AM",
+                "year": 2021,
+                "month": 6,
+                "day": 24,
+                "hour": 10,
+                "minute": 35,
+                "formatted": "24.06.2021 10:35"
+            },
+            "text": "I got a partial attempt quite close I believe but then my brain stopped working. Like @above has already said, it's important to basically transfer the equivalent condition to a hash type of a sequence the equality of which implies an equivalence relation between the 2 sequences.\nPartial Attempt :([hide]Replace the words 'equivalent', 'equi-period' with similar and power. We will use $\\sim$ to denote this \"similar\" relation.(that is $a \\sim b$ implies that sequences $a,b$ are similar)\nLet $\\mathcal X$ denote the set of all infinite sequences with elements in $T := \\{1, 2, \\cdots, n\\}$ and power $k$. For each sequence $x \\in \\mathcal X$, we define the $\\textit{weirdo}$, denoted $w(x)$ as an infinite sequence constructed with the following algorithm:\nWe initialize $3$ quantities. A set $R$ which is empty originally, a number $curr = 0$ and a sequence of $n$ numbers $\\ell$. Now we process the elements of the infinite sequence as follows:\nWe check if $x_i \\in R$. If $x_i \\in R$, then we set $w(x)_i = \\ell_{x_i}$, otherwise we increase $curr$ by $1$, set $\\ell_{x_i} = curr$, add $x_i$ to $R$ and again set $w(x)_i = \\ell_{x_i}$.\nThis algorithm does not terminate, but since the elements of $x$ are bounded from above by $n$, we may assume that after all distinct elements of the sequence have been processed, the algorithm essentially \"stops\", since all following elements will simply be assigned their respective $\\ell$ values.\nWe prove the following lemma, which discusses properties of the $\\textit{weirdo}$ of a infinite sequence $r \\in \\mathcal X$.\n$\\textbf{Lemma:}$\nFor any number $t \\geqslant 1$ in $w(r)$ if $i$ is the minimal such that $w(r)_i = r$, then all numbers from the set $\\{1, 2, \\cdots, t-1\\}$ have appeared among the elements of the sequence before $w(r)_i$. Also these are the only numbers that could have appeared.\n$\\textbf{Proof:}$\nWe show this by induction on $t$. The base case $t = 1$ is trivial. Suppose, we have shown it for all $1 \\leqslant i < t$ and we would like to do the same for $t$.Consider the point of time when $r_i$ was processed. Since this was the first time it was processed, $curr$ must have increased and become equal to $t$ which means it was earlier $t-1$ and in one of the earlier steps $t-1$ was inserted. Before that we can apply the inductive hypothesis on $t-1$ to conclude that numbers from $1$ to $i-2$ had appeared. Moreover nothing greater than $t$ could have been inserted, since $curr$ was $t-1$ and anything inserted would have been bounded by $t-1$. Thus we have shown the result through induction.\nWe will now show that $a \\sim w(a)$. After constructing $w(a)$ consider the sequence $\\ell$. This sequence enjoys the property that $\\ell_{a_i} = w(a_i)$, as is clear from the algorithm. Also, $\\ell$ gives distinct values for distinct values, which is also clear from the algorithm. Thus $a \\sim w(a)$, since $a_i = a_j$ if and only if $\\ell_{a_i} = \\ell_{a_j}$ which is the same as $w(a)_i = w(a)_j$.\nNow we claim that $a \\sim b$ if and only if $w(a) = w(b)$.\nTrivially, $\\sim$ is an equivalence relation ($a \\sim b$ and $b \\sim c$ implies $c \\sim a$), and so $a \\sim b$ if and only if $w(a) \\sim w(b)$.\nWe want to show that $w(a)_i = w(b)_i$ for all positive integers $i$. Let us show this by induction on $i$. For $i = 1$ everything is clear, since the first term of any $\\textit{weirdo}$ is always $1$. Now suppose for all $1 \\leqslant j < i$, we have shown $w(a)_j = w(b)_j$ and we would like to show it for $i$. If $w(a)_i$ has appeared before in $w(a)$ i.e. there is $j$ such that $w(a)_i = w(a)_j$ and $j < i$. If this is the case, then since $w(a) \\sim w(b)$, $w(a)_i = w(a)_j$ we must have $w(b)_i = w_b(j)$ which concludes since $w(a)_j = w(b)_j$ by the inductive hypothesis. So, assume that this is the first time $w(a)_i$ has appeared in $w(a)$. Similarily, we may assume $w(b)_i$ is also the first appearance in $w(b)$. Then using the lemma, we have that $w(a)_i$ is equal to one more than the size of the set induced by the first $i-1$ elements. Similar equality holds for $w(b)_i$. But since the first $i-1$ terms are known to be identical in both sequences $w(a), w(b)$ it follows that $w(a)_i = w(b)_i$, proving the inductive hypothesis.\nNow we try to characterize all sequences in $\\mathcal X$.\nFix some $r \\in \\mathcal X$ and define $f(r)$ as the sequence $r$ shifted by $k$. Thus we have $r \\sim f(r)$. Since $w(r) \\sim r$, it follows that $f(w(r)) \\sim f(r)$ since $f$ is only a shift of $k$ elements. So $w(r) \\sim r \\sim f(r) \\sim f(w(r))$. So, if $r$ satisfies $r \\sim f(r)$, then even its $\\textit{weirdo}$ satisfies the same.\nOur aim is to count maximum number of sequences $\\in \\mathcal X$ we could have such that no $2$ of these sequences were in the same class the relation $\\sim$ induces. Note that each $\\textit{weirdo}$ is part of a unique equivalence class since the similarity of $2$ $\\textit{weirdo}$ implies they are one and the same. So, we infact want to enumerate: $|w({\\mathcal X})|$. However, since every sequence with power $k$ has a $\\textit{weirdo}$ with power $k$, we only want to count the number of $\\textit{weirdos}$ that we have with power $k$, given that it's elements are bounded by $n$. (my brain stopped working at this point  )[/hide]"
+        },
+        {
+            "author": {
+                "name": "Rg230403",
+                "id": 427947
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jun 24, 2021, 11:08 AM",
+                "year": 2021,
+                "month": 6,
+                "day": 24,
+                "hour": 11,
+                "minute": 8,
+                "formatted": "24.06.2021 11:08"
+            },
+            "text": "Begin by observing that we can divide any equi-period $k$ sequence $\\{a_i\\}_{i\\ge 1}$ into $k$ sequences $S_i=\\{a_{jk+i}\\}_{j\\ge 0}$ where $i$ is in $\\{1,2,\\cdots k\\}$. Now, any sequence $S_i$ is periodic and within any period no terms are repeated. Also, $S_i, S_j$ are just either rotations of each other or completely disjoint.\n\nThese two conditions completely classify all equi-period $k$ sequences. Thus, we can just talk about sequences in terms of $S_1,\\cdots S_k$.\n\nNow, equivalence only means the sequences are distinct up to bijection. So, we claim that the answer is $n^k$ and induct on $k$. For base case, $k=1$, the result is immediate since $S_1$ can be $1,2,\\cdots n$ cycle. Now, let's say we are done till $k=m$. For $k=m$, let some sequence upto equivalence be $S=\\{S_1,S_2,\\cdots S_m\\}$. Now, we try to add a sequence $S_{m+1}$. Let $i$ distinct numbers be used in $S_1,\\cdots S_m$. Now, if we pick the first term of $S_{m+1}$ from these $i$ things, the entire sequence would be forced due to the cycle condition. Now, if $S_{m+1}$ starts with some other term then it can be a $1, 2,\\cdots n-i$ cycle which are $n-i$ more options. Thus, we can form $n$ sequences from every sequence $S$ upto equivalence. All these sequences are clearly non-equivalent and more sequences cannot be found either. Thus, we are done."
+        },
+        {
+            "author": {
+                "name": "TheUltimate123",
+                "id": 265663
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jun 24, 2021, 12:38 PM",
+                "year": 2021,
+                "month": 6,
+                "day": 24,
+                "hour": 12,
+                "minute": 38,
+                "formatted": "24.06.2021 12:38"
+            },
+            "text": "The answer is \\(n^k\\).\n\nWe'll construct a bijection between \\((a_1,\\ldots,a_k)\\in[n]^k\\) and equivalence classes of sequences \\((s_i)\\) of equi-period \\(k\\).\n\nFirst direction: Suppose we are given \\((a_1,\\ldots,a_k)\\in[n]^k\\). Define a counter \\(C=0\\). For each \\(i=1,2,\\ldots,k\\):\n\nIf \\(a_i\\le n-C\\), then let \\(s_i=C+1\\), \\(s_{k+i}=C+2\\), \\(s_{2k+i}=C+3\\), \\(\\ldots\\), \\(s_{(a-1)k+i}=C+a_1\\), and increment \\(C\\) by \\(a_i\\).\nOtherwise let \\(s_i=n+1-a_i\\le C\\), which will determine \\(s_{k+i}\\), \\(s_{2k+i}\\), \\(\\ldots\\) through previously-known cycles using numbers \\(\\le C\\).\n\n\nSecond direction: Suppose we are given \\((s_i)\\). Keep a running counter \\(C=0\\), that we will use to number off the distinct values of observe. For each \\(i=1,2,\\ldots,k\\):\n\nIf all of \\(s_i\\), \\(s_{k+i}\\), \\(s_{2k+i}\\), \\(\\ldots\\) are greater than \\(C\\) (i.e.\\ we've never seen them before), then let \\(a_i\\) be the period of this sequence. Without loss of generality (up to equivalence) we may let \\(s_i=C+1\\), \\(s_{k+i}=C+2\\), \\(\\ldots\\), \\(s_{(a_i-1)k+i}=C+a_i\\), and increment \\(C\\) by \\(a_i\\).\nIf any of \\(s_i\\), \\(s_{k+i}\\), \\(s_{2k+i}\\), \\(\\ldots\\) is \\(\\le C\\), then all of them are determined by a previously-known cycle and each term \\(\\le C\\), so we may let \\(a_i=n+1-s_i\\).\n\n\nIt is easy to see that the above two operations are inverses of each other, so we have established the desired bijection."
+        },
+        {
+            "author": {
+                "name": "ubermensch",
+                "id": 426104
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jun 24, 2021, 2:03 PM",
+                "year": 2021,
+                "month": 6,
+                "day": 24,
+                "hour": 14,
+                "minute": 3,
+                "formatted": "24.06.2021 14:03"
+            },
+            "text": "Really nice problem. Since my solution was quite long, I'll leave a sketch:\n\nDefine first a process called normalisation, which is essentially to mark the first element encountered as $a_1$, the second as $a_2$, and so on. This isn't really necessary, but it reduces equivalency to distinctness, which simplifies some arguments later on. Also note that each term in an equi-periodic sequence with terms chosen from ${1,2,...,n}$ appear infinitely many times (not hard to prove).\n\nDenote an arbitrary normalised sequence by $r_1,r_2,r_3,...$. Observe that the equi-periodic condition is the same as saying $r_{k+1},r_{k+2},...$ normalises to $r_1,r_2,...$. Consider the graph obtained by considering $a_1,a_2,...,a_t$ as vertices (where there are $t$ distinct terms in the sequence), making the directed edge $a_i \\rightarrow a_j$ if the term $a_i$ on normalisation of $r_{k+1},r_{k+2},...$ changes to $a_j$. It's easy to see that the graph is composed entirely of disjoint cycles. Moreover, from a constructive viewpoint, this is the same as applying the inverse of this graph to the first $k$ terms of a normalised sequence to obtain the next $k$ terms, applying it again to get the next $k$ terms and so on, with the constraint that each of the disjoint cycles must contain at least one of the first $k$ terms. There is another constraint to preserve normalisation, but we can ignore via a recursive approach.\n\nFinally, before starting with the recursion, observe that $M_{n,1}=n$ - this is easy to observe from our graph structure with the given constraint, as we can essentially choose our cycle length to be one of $1,2,...,n$.\n\nNow, we arrive to our main claim, which is- $M_{n,k+1}=n \\cdot M_{n,k}$. We seek to produce all $(k+1)-$periodic sequences from $k-$periodic sequences (as each $(k+1)-$periodic sequence with its $r(k+1) ^{\\text{th}}$ term removed for all natural $r$ gives a $k-$periodic sequence). We'll ignore normalisation here, for the most part. Now, say some arbitrary $k-$periodic sequence has $t$ distinct terms\u2014$a_1,a_2,...,a_t$. As we'll be inserting a term at all of the $r(k+1)^{\\text{th}}$ positions (aka between $(k,k+1),(2k,2k+1),...$ in the current sequence), let's first insert an element at the $(k+1)^{\\text{th}}$ position. If it's one of $a_1,a_2,...,a_t$, we immediately get exactly one corresponding sequence for each term since the graph structure for these elements is already established. If it's a distinct element, then we still can't interfere with the established graph structure without changing the original $k-$periodic sequence. However, we can choose our cycle length outside the structure\u2014aka it can be any one of $1,2,3,...,n-t$. Hence, from any single $k-$periodic sequence one can generate $n$ new $k+1$-periodic sequences.\n\nIt's easy to verify that all such obtained sequences are non-equivalent, and as we've used all $k-$periodic sequences, we have indeed generated all possible non-equivalent $(k+1)-$periodic sequences. Thus, we get $M_{n,k}=n^k$.\n\nHence proved."
+        },
+        {
+            "author": {
+                "name": "AnonymousBunny",
+                "id": 197132
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jun 25, 2021, 8:06 AM",
+                "year": 2021,
+                "month": 6,
+                "day": 25,
+                "hour": 8,
+                "minute": 6,
+                "formatted": "25.06.2021 08:06"
+            },
+            "text": "\"Being equivalent\" is an equivalence relation, so the answer is simply the number of congruence classes.\n\nLet $F(k,t)$ be the number of surjective maps from $[n]$ to $[t]$. We start off with the following observation.\n\nLemma: Two sequences $s,t$ are equivalent iff there exists a permutation $\\pi: [n] \\rightarrow [n]$ such that $s_i = \\pi(t_i)$\nProof: If direction is obvious, so we only prove the only-if direction. Call an index $i$ \"first in $s$\" if $s_j \\neq s_i$ for all $j<i$ (i.e., $i$ is the first occurence of some character in $s$). The set of indices first in $s$ and first in $t$ are equal if they are equivalent, say it is $\\{i_1, i_2, \\cdots , i_u\\}$. Consider the permutation which sends $s_{i_1}$ to $t_{i_1}$, $s_{i_2}$ to $t_{i_2}$, ..., $s_{i_u}$ to $t_{i_u}$. This does the job.\n\nBy the lemma, for any $k$-equiperiodic sequence there exists a permutation $\\pi: [n] \\rightarrow [n]$ such that $s_{i+k} = \\pi(s_i)$. So if we fix the first $k$ numbers and $\\pi$, rest of the sequence is uniquely determined.\n\nSuppose we fix the first $k$ numbers of a $k$-equiperiodic sequence. By relabelling them appropriately, we can find another sequence in the same equivalence class whose image restricted to first $k$ indices is $\\{1, 2, \\cdots , t\\}$ for some $t$ and the first occurence of 1 appears before the first occurence of 2, which appears before the first occurence of 3, and so on. It is easy to check that if two such sequences differ in their first $k$ elements, they are not equivalent. Suppose in such a sequence, $t = \\max_{i \\leq k} s_i$.  The number of such sequences is $F(k,t)/t!$ (because in any such surjective map, each ordering of the numbers according to their first occurence is equally likely). We count the number of non-equivalent ways to extend this via a permutation $\\pi$. Two permutations $\\pi_1, \\pi_2$ give rise to equivalent sequences if and only if:\n(1) The permutations restricted to $\\{1, 2, \\cdots , t\\}$ are the same (i.e., delete all other vertices from the functional graph in the natural manner). Call it $\\phi$.\n(2) The number of nodes in the path from $i$ to $\\phi(i)$ in the functional graph is same for both permutations, for each $i$.\n\nThe details are easy to check. There are $t!$ ways to select the internal permutation. There are $\\dbinom{n}{t}$ non-equivalent ways to fill in the remaining permutation (let $a_i$ be the distance between $i$ and $\\phi(i)$ in the graph, then we are looking for the number of non-negative integer solutions to $a_1 + a_2 + \\cdots + a_t \\leq n-t$). The number of equivalence classes thus is\n$$ \\displaystyle \\sum_t \\dfrac{F(k,t)}{t!} t! \\dbinom{n}{t} = \\displaystyle \\sum_t F(k,t) \\dbinom{n}{t}$$However, this is imply the number of maps from $[k]$ to $[n]$ (first fix the image set of the map, say $S$, then number of such maps is $F(k, |S|)$), which is $n^k$."
+        },
+        {
+            "author": {
+                "name": "GeronimoStilton",
+                "id": 180207
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jun 30, 2021, 1:31 AM",
+                "year": 2021,
+                "month": 6,
+                "day": 30,
+                "hour": 1,
+                "minute": 31,
+                "formatted": "30.06.2021 01:31"
+            },
+            "text": "Denote the answer by $M(n,k)$.\n\nThe crux of the problem is the following observation: the sequences with equi-period $1$ and finitely many different term values are equivalent to $1, 2, \\dots, m, 1, 2, \\dots, m, \\dots$ for some positive integer $m$. To see this, WLOG the terms before the first repetition are $1, 2, \\dots, m$. If the next term is $i$, the fact that the sequence has equi-period $1$ implies that $m = i-1$ or $i=1$. The former case is absurd, so $i=1$ and the fact that the sequence has equi-period $1$ finishes.\n\nNow, observe that by considering the sets of indices of terms congruent to $1, 2, \\dots, k$ we get a partition of the full sequence $\\{r_i\\}_{i\\ge 1}$ into sequences that essentially have equi-period $1$, so we can apply our characterization. Now suppose two of these sequences corresponding to the residues $i\\ne j$ contain a common term. That is, for some $a$ and $b$, $r_{ak+i} = r_{bk + j}$. WLOG $a>b$. Then $r_{(a-b)k+i} = r_j$ by the equi-period $k$ condition, so one sequence is a cyclic shift of the other. So either two sequences are cyclic shifts, or they are disjoint. Look at the last sequence. There are two possibilities: it is a cyclic shift of a previous sequence, or it is disjoint from every previous sequence. If it is a cyclic shift, there are $t$ choices for it where $t$ is the number of distinct elements of the previous sequence. If it is disjoint from every previous sequence, there are essentially $n-t$ choices for it where $t$ is the number of distinct elements of the previous sequence, corresponding to the possible numbers of elements of this new sequence. So the overall sum is $nM(n,k-1)$. Thus because $M(n,1)$ is clearly $n$, we see that $M(n,k) = n^k$ for all $n$ and $k$."
+        },
+        {
+            "author": {
+                "name": "Chus",
+                "id": 579028
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Jun 30, 2021, 4:53 PM",
+                "year": 2021,
+                "month": 6,
+                "day": 30,
+                "hour": 16,
+                "minute": 53,
+                "formatted": "30.06.2021 16:53"
+            },
+            "text": "My rather tedious solution:\nI claim that $M(n,k)=n^k$. Denote the proposition \"sequences $A$ and $B$ are equivalent\" by $A \\cong B$, and the set $\\{1,2,3,...,n\\}$ by $[n]$. The proof consists of 3 steps.\n\n$\\underline{\\textit{\\textbf{Step I: Characterizing equivalent and equi-periodic sequences}}}$\nNote that, if $\\{a_i\\} \\cong \\{b_i\\}$, then there exists a bijection $f_a: [n] \\rightarrow [n]$ such that $f(a_i)=b_i$ for all $i$.\nHence, if $\\{a_i\\}$ has equi-period $k$, then there exists a bijection $f_a: [n] \\rightarrow [n]$ such that $f(a_i)=a_{k+i}$ for all $i$. That means each sequence $\\{a_i\\}$ of equi-period $k$ can be characterized by the $k$ numbers $a_1,a_2,...,a_k$ and a bijection $f_a$. However, note that this characterization is not unique; different combinations of the $k$ numbers and the bijection may refer to the same equi-periodic sequence.\nAt last, note also that equivalence is transitive, that is, if $A \\cong B$ and $B \\cong C$, then $A \\cong C$ as well.\n\n$\\underline{\\textit{\\textbf{Step II: Setting up a recursion}}}$\nLet the total number of infinite sequences with equi-period $k$, whose terms are in the set $[n]$, and whose terms include all elements of $[n]$ be $P(n,k)$. Note that in our definition, equivalent sequences are counted separately.\nThe key equation is as follows:\n\\[P(n,k)=n^k \\times n! - \\binom{n}{1}(1!)P(n-1,k) - \\binom{n}{2}(2!)P(n-2,k) - ... - \\binom{n}{n-1}((n-1)!)P(1,k)\\]Firstly, $n^k \\times n!$ is the number of combinations of $k$ numbers and a bijection from $[n]$ to $[n]$, hence the presence of this term on the right. Then, all sequences counted in $P(n,k)$ are counted exactly once in $n^k \\times n!$, as any 2 bijections lead to different sequences, if all elements of $[n]$ are used in those sequences.\nHowever, we have to deduct the number of sequences counted in $n^k \\times n!$ containing only $i$ of the elements in $[n]$, for $i=1,2,...,n-1$. Firstly, there are a total of $\\binom{n}{n-i}P(i,k)$ sequences with equi-period $k$, whose terms are in the set $[n]$ and exactly $i$ of the elements of $[n]$ are used. Each of these sequences are counted $(n-i)!$ times in the term $n^k \\times n!$. This is because:\n\nThere is only 1 possible choice of $a_1,a_2,...,a_k$.\nConsider a graph G with vertices $1,2,...,n$, and where there is a directed edge from $x$ to $y$ whenever $f_a(x)=y$. The directed edges starting from vertices $a_1,a_2,...,a_k$ (note that $\\vert \\{a_1,a_2,...,a_k\\} \\vert = i$) must lead to vertices $a_1,a_2,...,a_k$ themselves, and these edges are already uniquely determined by the sequence. However, the edges among $[n] \\setminus \\{a_1,a_2,...,a_k\\}$ can be freely chosen, and will still describe the same sequence. Hence, there are $(n-i)!$ possible choices of the bijection $f_a$.\n\nThis proves the validity of the equation.\n\n$\\underline{\\textit{\\textbf{Step III: Finishing}}}$\nSimplifing the equation in part II yields\n\\[\\frac{P(n,k)}{n!}=n^k - \\frac{P(n-1,k)}{(n-1)!} - \\frac{P(n-2,k)}{(n-2)!} - ... - \\frac{P(1,k)}{(1)!}\\]which easily gives (by replacing $n$ by $n-1$ and substituting into the original equation)\n\\[\\frac{P(n,k)}{n!}=n^k - (n-1)^k\\]Now, due to our characterization of the equivalence between sequences, for each sequence containing exactly $i$ distinct terms, there are $i!$ sequences (including itself) that are equivalent to it.\nHence, we have\n\\[M(n,k) = \\frac{P(n,k)}{n!} + \\frac{P(n-1,k)}{(n-1)!} + ... + \\frac{P(1,k)}{(1)!}\\]and so\n\\[M(n,k) = [n^k - (n-1)^k] + [(n-1)^k - (n-2)^k] + ... + [1^k] = n^k\\]So we are done. \\(\\blacksquare\\)\nComment: Recursion is a common technique in counting problems, especially when the answer is in terms of other integer variables. So it is natural to go in this direction immediately after seeing the problem."
+        },
+        {
+            "author": {
+                "name": "CT17",
+                "id": 408441
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "May 13, 2024, 3:59 PM",
+                "year": 2024,
+                "month": 5,
+                "day": 13,
+                "hour": 15,
+                "minute": 59,
+                "formatted": "13.05.2024 15:59"
+            },
+            "text": "Note that each residue class mod $k$ contains a repeating pattern in which the terms of the smallest repeating block are all distinct. Moreover, two residue classes are disjoint or contain the same repeating pattern, possibly cyclic shifted.\n\nNow we build the residue classes one at a time. In the first residue class, there are simply $n$ choices for the length of the repeating pattern. Now, suppose at some point we have built repeating patterns of length $a_1, a_2, \\dots, a_r$ and have $n-a_1-\\dots-a_r = b$ unused values. We can choose any of the $a_i$ cyclic shifts of the $i^{\\text{th}}$ repeating pattern for some $i$, or build a new repeating pattern of any length $1\\le j\\le b$. Hence, there are a total of $a_1 + \\dots + a_r + b = n$ ways to fill in each residue class, so there are a total of $n^k$ unequivalent sequences."
+        }
+    ]
+}

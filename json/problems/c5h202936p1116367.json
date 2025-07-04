@@ -1,0 +1,606 @@
+{
+    "source": "USAMO 2008 Problem 3",
+    "tags": [
+        "algorithm",
+        "reflection",
+        "symmetry",
+        "AMC"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "worthawholebean",
+                "id": 8797
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "May 1, 2008, 11:31 PM",
+                "year": 2008,
+                "month": 5,
+                "day": 1,
+                "hour": 23,
+                "minute": 31,
+                "formatted": "01.05.2008 23:31"
+            },
+            "text": "Let $n$ be a positive integer. Denote by $S_n$ the set of points $(x, y)$ with integer coordinates such that \\[ \\left\\lvert x\\right\\rvert + \\left\\lvert y + \\frac{1}{2} \\right\\rvert < n. \\] A path is a sequence of distinct points $(x_1 , y_1), (x_2, y_2), \\ldots, (x_\\ell, y_\\ell)$ in $S_n$ such that, for $i = 2, \\ldots, \\ell$, the distance between $(x_i , y_i)$ and $(x_{i-1} , y_{i-1} )$ is $1$ (in other words, the points $(x_i, y_i)$ and $(x_{i-1} , y_{i-1} )$ are neighbors in the lattice of points with integer coordinates). Prove that the points in $S_n$ cannot be partitioned into fewer than $n$ paths (a partition of $S_n$ into $m$ paths is a set $\\mathcal{P}$ of $m$ nonempty paths such that each point in $S_n$ appears in exactly one of the $m$ paths in $\\mathcal{P}$)."
+        },
+        {
+            "author": {
+                "name": "MellowMelon",
+                "id": 29126
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "May 1, 2008, 11:46 PM",
+                "year": 2008,
+                "month": 5,
+                "day": 1,
+                "hour": 23,
+                "minute": 46,
+                "formatted": "01.05.2008 23:46"
+            },
+            "text": "Suppose you have a partition of less than $ n$ paths. Then start from $ (0,n - 1)$ and work your way down to $ (0, - n)$ along the right edge of $ S_n$ performing the following algorithm when going from each point.\n\n(example of described path for $ S_4$)\n...V...\n..o>V..\n.ooo>V.\nooooo>V\noooooV<\n.oooV<.\n..oV<..\n...X...\n\n\nIf a path already has the point you're coming from and the point you're going to as adjacent in the path, do nothing.\n\nIf not the first case, and the point you're coming from and the point you're going to are both endpoints of paths, join them (one less path).\n\nIf not the first case, and there is exactly one endpoint among the point you're coming from and the point you're going to, remove a segment from the one in the middle of a path (paths +1) and now you have two endpoints; join them (paths -1). If the point in the middle of the path is the one you're coming from, remove the segment that doesn't come from the point that came before it. The number of paths remains the same.\n\nIf not the first case, and both points are in the middle of a path... well this is impossible. Since the two points are in the middle of the path, they are adjacent to two other points. But they are also adjacent to each other, so both are adjacent to at least three points. And now you can prove, looking at the path we're going to, that no two points adjacent to at least three others are travelled consecutively.\n\nSo given any configuration we can create the path shown above without increasing the number of paths. The remaining points form $ S_{n-1}$. Now suppose for some positive integer $ n$, we have a partition into less than $ n$ paths. Apply the algorithm to make the path shown above. Then the remaining points are partitioned into less than $ n-1$ paths. Apply the algorithm again. Repeat until we show that $ S_1$ is partitioned into less than $ 1$ path. This is absurd, and we're done."
+        },
+        {
+            "author": {
+                "name": "Math Geek",
+                "id": 29190
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "May 1, 2008, 11:48 PM",
+                "year": 2008,
+                "month": 5,
+                "day": 1,
+                "hour": 23,
+                "minute": 48,
+                "formatted": "01.05.2008 23:48"
+            },
+            "text": "Vague, very unrigorous and unelegant proof overview[hide]Um, my proof was lke 10% rigorous.  I just proved that the generalized formula for the number of lattice points was $ 2n^2$, and then I proved that the maximum number of segments for one path was 2n-1, meaning the maximum number of points was 2n.  Dividing, I got that there could be at least $ \\frac {2n^2} {2n}=n$ paths.  I know I'm making seriously wrong assumptions, but oh well.  Can't remember my actual proof though.[/hide]\n\nCan anyone give me an estimation of how many points out of 7 that would be? \n\nMaybe 1 or 2?"
+        },
+        {
+            "author": {
+                "name": "MellowMelon",
+                "id": 29126
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "May 1, 2008, 11:59 PM",
+                "year": 2008,
+                "month": 5,
+                "day": 1,
+                "hour": 23,
+                "minute": 59,
+                "formatted": "01.05.2008 23:59"
+            },
+            "text": "\n\nMellowMelon in other topic wrote:\nYou may as well face it that score estimates from people on this forum will almost certainly suck. Just don't worry about it.\n\n\nI won't estimate your score, but I can tell you your lemma that one path has at most $ 2n$ points is false. For $ S_3$, take the following path:\n\n$ (0,2) (0,1) (1,1) (1,0) (2,0) (2, - 1) (1, - 1) (0, - 1)$\n$ (0,0) ( - 1,0) ( - 2,0) ( - 2, - 1) ( - 1, - 1) ( - 1, - 2) (0, - 2) (0, - 3)$\n\nThis path contains $ 16$ points, which is greater than $ 2 \\cdot 3 = 6$."
+        },
+        {
+            "author": {
+                "name": "Math Geek",
+                "id": 29190
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2008, 12:01 AM",
+                "year": 2008,
+                "month": 5,
+                "day": 2,
+                "hour": 0,
+                "minute": 1,
+                "formatted": "02.05.2008 00:01"
+            },
+            "text": "Oh...  Wow, that's disappointing...  Well...  I stand corrected..."
+        },
+        {
+            "author": {
+                "name": "solafidefarms",
+                "id": 2112
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2008, 1:20 AM",
+                "year": 2008,
+                "month": 5,
+                "day": 2,
+                "hour": 1,
+                "minute": 20,
+                "formatted": "02.05.2008 01:20"
+            },
+            "text": "So, suppose we have a valid pathing of S_i-1 with at least i-1 paths, as Mellow says. Then, how do we know the paths can't just be extended into the points in S_i but not S_i-1, and/or two paths in S_i-1 can be joined with no more than one new path? I don't quite follow your proof."
+        },
+        {
+            "author": {
+                "name": "runeknightx",
+                "id": 28431
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2008, 1:28 AM",
+                "year": 2008,
+                "month": 5,
+                "day": 2,
+                "hour": 1,
+                "minute": 28,
+                "formatted": "02.05.2008 01:28"
+            },
+            "text": "Mellow, I didnt read most of your proof, but I think i had the same general idea as you did."
+        },
+        {
+            "author": {
+                "name": "matt276eagles",
+                "id": 9526
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2008, 2:39 AM",
+                "year": 2008,
+                "month": 5,
+                "day": 2,
+                "hour": 2,
+                "minute": 39,
+                "formatted": "02.05.2008 02:39"
+            },
+            "text": "Solution Outline[hide]I proved this the same way as in the official solution.  Basically, color all the points in $ S_{n}$ white or black such that each row of points starts and ends with a white point.  This is essentially a checkerboard pattern, except that the middle two rows are identical.  We have $ 2n$ more white points than black points, and we can only \"recover\" white points by having paths whose endpoints are both white (this can only happen $ n - 1$ times, once for each path) or by using the adjacent white squares in the middle two rows (there are only $ n$ such pairs).  Therefore we can't make up for those $ 2n$ extra white points, so there's no partition into fewer than $ n$ paths.[/hide]\n\nDon't worry, my actual proof was a lot more rigorous.  "
+        },
+        {
+            "author": {
+                "name": "SamE",
+                "id": 8426
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2008, 2:48 AM",
+                "year": 2008,
+                "month": 5,
+                "day": 2,
+                "hour": 2,
+                "minute": 48,
+                "formatted": "02.05.2008 02:48"
+            },
+            "text": "This solution is different from the official so please critique it.\nMy proof[hide]We induct on $ n$ to prove that an $ n-1$-path partition is impossible. This can be restated as saying that we cannot fit $ 2n^2-n+1$ edges into the graph with each vertex having degree at most 2. The base case is trivial (2 edges when there only is 1). Suppose it was possible for $ n+1$, and we'll prove it's possible for $ n$.\n\nCall the 'complete' network (graph) of points $ G_{n+1}$ and the $ n$-path partition for $ n+1$ is a subgraph of $ G_{n+1}$, $ H_{n+1}$. There are a total of $ 2(n+1)^2-n=2n^2+3n+2$ edges in $ H_{n+1}$ out of $ 4n^2+4n+1$ in $ G_{n+1}$ (not hard to prove), and each vertex has maximum order 2. Now consider the complement of $ H_{n+1}$ in $ G_{n+1}$, that is, take all the edges in $ G_{n+1}$ that are not in $ H_{n+1}$ and of course all the vertices. Call this $ F_{n+1}$ We will trim $ F_{n+1}$ down a bit to get $ H_n$.\n\nFirst, call the points in $ S_{n+1}$ but not $ S_n$ exterior points, and the points in $ S_n$ interior points. $ F_{n+1}$ has $ 2n^2+n-1$ edges. Since the interior points have degree 4 in $ G_{n+1}$, they have degree at least 2 in $ F_{n+1}$, for a total degree of $ 4n^2+m$ where $ 0\\le m\\le 2n-2$ since the total overall degree is $ 2(2n^2+n-1)=4n^2+2n-2$. This makes the total degree of the exterior points $ 2n-2-m$. Since the exterior points are not connected in $ G_{n+1}$, these $ 2n-2-m$ edges must connect on exterior point to an interior point.\n\nI then take away $ 2n-2$ edges and the exterior points, yielding $ 2n^2-n+1$ edges and the interior points, which is $ H_n$, as follows: First take away those $ 2n-2-m$ interior-exterior edges and shave off all the exterior points. Then the total degree (now just of the interior points) must be $ 4n^2-2n+2+2m$.\n\nLet the number of 0-degree vertices be $ a$, 1-degree vertices be $ b$, 2-degree vertices be $ c$, 3-degree vertices be $ d$, and 4-degree vertices be $ e$. Since all the vertices began as 2-degree or higher, $ 2a+b\\le2n-2-m$. Moreover, the total degree is $ b+2c+3d+4e=2(2n^2)+(d+2e)-(b+2a)=4n^2-2n+2+2m$. So $ d+2e=b+2a-(2n-2+2m)\\le (2n-2-m)-(2n-2-2m)=m$ So we can use our last $ m$ edges to remove any excess degree on vertices with degree 3 or 4, yielding $ H_n$.[/hide]\nI know that solution is much longer than the official one, but does it work?"
+        },
+        {
+            "author": {
+                "name": "nealth",
+                "id": 11411
+            },
+            "post_number": 10,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/5/2/896b07dbea3297467ed84c249c2d2fe20b6dc2.pdf",
+                    "name": "#3.pdf (1976kb)"
+                }
+            ],
+            "date": {
+                "str": "May 4, 2008, 12:36 AM",
+                "year": 2008,
+                "month": 5,
+                "day": 4,
+                "hour": 0,
+                "minute": 36,
+                "formatted": "04.05.2008 00:36"
+            },
+            "text": "This is my scanned solution. I purposefully cut off the top so that people won't know my student number.  \nI know it has a hole, but I hope it's worth 2 or 3 points"
+        },
+        {
+            "author": {
+                "name": "greentreeroad",
+                "id": 30838
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "May 4, 2008, 4:30 AM",
+                "year": 2008,
+                "month": 5,
+                "day": 4,
+                "hour": 4,
+                "minute": 30,
+                "formatted": "04.05.2008 04:30"
+            },
+            "text": "Very good solution, I didn't see the \"hole\" :"
+        },
+        {
+            "author": {
+                "name": "Sean Gu",
+                "id": 42925
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "May 4, 2008, 4:49 AM",
+                "year": 2008,
+                "month": 5,
+                "day": 4,
+                "hour": 4,
+                "minute": 49,
+                "formatted": "04.05.2008 04:49"
+            },
+            "text": "\n\nnealth wrote:\nThis is my scanned solution. I purposefully cut off the top so that people won't know my student number.  \nI know it has a hole, but I hope it's worth 2 or 3 points\n\n\n I've finally found a proof that is close to mine except that in the end I especially mentioned when N=2or 3, it takes at least 2,3 paths relatively...(and that my answer wasn't that full-proofed for I only had 15 minutes to write up the thing  )"
+        },
+        {
+            "author": {
+                "name": "fwolth",
+                "id": 64866
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Jul 2, 2009, 12:25 AM",
+                "year": 2009,
+                "month": 7,
+                "day": 2,
+                "hour": 0,
+                "minute": 25,
+                "formatted": "02.07.2009 00:25"
+            },
+            "text": "This is pretty much MellowMelon's proof, except a lot less concise and much less clear (as I didn't include diagrams and felt the need to explain everything).\n\nIt is evident that the set of lattice points satisfying this is composed of two isosceles triangular grids: one with a base with midpoint $ (0,0)$, base length $ 2(n-1)$, height $ n-1$, with its vertex at $ (0,n-1)$, and another which is the first one reflected over $ y=-\\frac{1}{2}$ - that is, base midpoint at $ (0,-1)$, base length $ 2(n-1)$, height $ n-1$, and vertex at $ (0,-n)$.\n\nNow we define a side path to be a path between two side points of our figure (i.e. $ (x,y)$ is a side point of our figure if there are only two points which are in the figure out of $ (x+1,y),(x-1,y),(x,y+1),(x,y-1)$) with certain restrictions. Letting the two points be $ (a,b),(c,d)$ and letting the line through them be $ y=f(x)$ we need that every side point $ (x,y)$ satisfying $ y \\le f(x)$ be in the path or every side point satisfying $ y\\ge f(x)$ be in the path if the points are noncollinear. If they're collinear, then the side points in the path are either the ones on the line through them and between the two points, or the complement of that set. In addition, regardless of collinearity, the only other points in our path can be the points bordering at least two side points within the path.\n\nThis (absolutely ridiculous, I'm sorry) definition is not as complicated as it sounds; it just means that every side point on the side of the figure \"between\" the two points is in the path, and the side path moves in a staircase fashion betwene them. Noting that by definition, each pair of side points has two possible side paths between them, we prove the following lemma:\n\nLemma: Both side paths of a pair of side points $ (a,b),(c,d)$ are actually possible iff the two points are the vertices of the isosceles triangles. Otherwise, one path is achievable iff the two points are on the same side of the $ y$-axis.\n\nProof: We prove the result that no side path can travel through points on both sides of the $ y$-axis, which quickly gives the desired result, because the second part is immediately equivalent and for the first part, two side points on the same side of the $ y$ axis have a line through them which self-evidently does not intersect the $ y$-axis within the boundaries of our figure; hence the path on the side of that line which doesn't contain the $ y$-axis is attainable while the other is not. The side path between the two vertices of the triangles is also easily shown to be attainable; move in a staircase fashion from top one (down one, right one, etc.) until one reaches $ (n-1,-1)$, then repeat the same process except as a reflection across $ y=-\\frac{1}{2}$.\n\nOn to the proof of our intermediate result: Suppose a side path went through side points on both sides of the $ y$-axis. Then it would have to pass through one of the vertices of the two isoceles triangles as they are the only side points linking the two side of our figure. WLOG, let the one it passes through be $ (0,-n)$. It must then also pass through $ (-1,-n+1)$ and $ (1,-n+1)$. But the only point adjacent to our triangle vertex is $ (0,-n+1)$ and from here only one of these two points can be reached, WLOG choose $ (1,-n+1)$ (since by definition going up again to $ (0,-n+2)$ would result in a non-side path). However, after the side path passes through $ (1,-n+1)$, by definition it can only travel along the side and bordering-side points, and so for the side path to reach $ (-1,-n+1)$ it must cross the $ y$-axis at the other end; through $ (0,n-1)$. But to get there, it must pass through $ (0,n-2)$, and then once it reaches that point, there are no other points bordering $ (0,n-1)$, so we're \"stuck\". Contradiction (and none too soon!).\n\nNow we prove another lemma:\n\nLemma: Consider one of the side paths connecting the two isosceles triangles' vertices (WLOG the on the positive side of the $ y$-axis) and the side path connecting $ (-1,n-2)$ and $ (-1,-n+1)$. The minimal number of paths which our figure can be partitioned into can be attained with these in place.\n\nProof: Consider a partition which attains the minimum, and specifically the path containing $ (-0,-n)$. It of course must connect to the point directly above it, or the partition wouldn't be optimal. Now, we show by a \"smoothing\" process that it is possible to change the partition to one with a side path from $ (-0,-n)$ to $ (0,n-1)$. without increasing the number of paths.\n\nConsider each successive point so that the paths in the given partition differ from a partition with such a side path; in particular consider the path that contains the point which would otherwise be in the side path.\n\nCase 1: The point which would otherwise be in the side path is a side point.\n\nIn this case, this point must simply be connected to the next point in the side path (since each side point borders only two points), s we can simply connect the preceding point in the path to it. If the preceding point is already connected to another non-side path point, disconnect it - we can do this, as we merged two paths without disconnecting anything earlier.\n\nCase 2: The point is a point which borders the side points.\n\nIf this point is connected to the side point following it on the would-be path, then we can simply use our above logic. If it's not connected to it but is also connected to only at most one of the non-side points it borders, we can disconnect it and connect it to the path without increasing the number of side paths.\n\nFinally, if it's connected to both of the non-side points it borders, we can't disconnect it without splitting a path in two, but we can compensate by linking it to both the existing side path and the next point in the side path, hence connecting two existing paths. We can do this without forming a loop because each side point only borders two other points.\n\nWe can apply the same logic to the other path (by symmetry), and so our lemma follows.\n\nFinally, we prove our claim by induction. We have two base cases; note that when $ n=1$ or $ 2$, by inspection (if I could draw a diagram I would be more rigorous, I swear) we can't partition the figure $ S_n$ into fewer than $ n$ paths.\n\nNow, suppose that we can't partition $ S_n$ into fewer than $ n$ paths for $ n=k-2$. By our lemma, if it were possible to partition $ S_k$ into fewer than $ k$ paths, we could do it with the side paths (call them $ a,b$) mentioned in our lemma in place. However, $ S_k\\setminus (a\\cup b)$ is just $ S_{k-2}$, which means that $ S_{k-2}$ could be partitioned into fewer than $ k-2$ paths - contradiction.\n\nThe result follows."
+        },
+        {
+            "author": {
+                "name": "ophiophagous",
+                "id": 64629
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Feb 19, 2011, 8:18 PM",
+                "year": 2011,
+                "month": 2,
+                "day": 19,
+                "hour": 20,
+                "minute": 18,
+                "formatted": "19.02.2011 20:18"
+            },
+            "text": "Does this proof work? It's pretty similar to MellowMelon's.\n\nAssume that it is possible to partition the region into fewer than $n-1$ paths.\n\nConsider the staircase-shaped path, $P$, formed along the right edge of the region. If any unit segment of $P$ is not joined in the partition, then draw it in. Then, if necessary, erase the segment that now sticks out from a point in $P$ to an adjacent point to the left. Clearly the number of paths does not increase. Then, we are left with $S_{n-1}$ which is partitioned with fewer than $n-2$ paths. Then keep going, until you have one point left, but no paths, a contradiction."
+        },
+        {
+            "author": {
+                "name": "luie1168e",
+                "id": 91150
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Feb 20, 2011, 12:25 AM",
+                "year": 2011,
+                "month": 2,
+                "day": 20,
+                "hour": 0,
+                "minute": 25,
+                "formatted": "20.02.2011 00:25"
+            },
+            "text": "which USAMO is this?"
+        },
+        {
+            "author": {
+                "name": "ophiophagous",
+                "id": 64629
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Feb 20, 2011, 12:56 AM",
+                "year": 2011,
+                "month": 2,
+                "day": 20,
+                "hour": 0,
+                "minute": 56,
+                "formatted": "20.02.2011 00:56"
+            },
+            "text": "\n\nluie1168e wrote:\nwhich USAMO is this?\n\n\nIt's from 2008. Sorry for reviving it. I keep thinking my solution is too simple, so I was hoping someone could tell me if I'm missing something obvious."
+        },
+        {
+            "author": {
+                "name": "MellowMelon",
+                "id": 29126
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Feb 20, 2011, 9:45 AM",
+                "year": 2011,
+                "month": 2,
+                "day": 20,
+                "hour": 9,
+                "minute": 45,
+                "formatted": "20.02.2011 09:45"
+            },
+            "text": "Here's the major problem I see with your solution: \"Clearly the number of paths does not increase.\"\n\nIt's true (as the me of almost 3 years ago showed in the first reply), but to say it's \"clearly\" true is handwaving."
+        },
+        {
+            "author": {
+                "name": "timwu",
+                "id": 33122
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2011, 1:21 AM",
+                "year": 2011,
+                "month": 4,
+                "day": 19,
+                "hour": 1,
+                "minute": 21,
+                "formatted": "19.04.2011 01:21"
+            },
+            "text": "Click to reveal hidden text[hide]Let $G_n$ be the graph whose vertices are lattice points in $S_n$ and where edges are drawn between neigboring lattice points. Denote the left-most and right-most edges $l$ and $r$, their neighbors to the top $a$ and $b$, and their neighbors to the bottom $c$ and $d$, respectively. Now, each partition $P$ of $S_n$ into $m$ paths is equivalent to a partition $Q$ of $G_n$ into $m$ Hamiltonian paths. Since there are $2n^2$ vertices in total, the number of edges in $Q(G_n)$ is $2n^2-m$.\n\nClaim: number of edges in $Q(G_n)$ is at most $2n^2-n$, with maximality only if (i) $l$ and $r$ are connected (ii) $a$ or $b$ is connected (iii) $c$ or $d$ is connected.\nProof: We proceed by induction. For $n=1$ this may be manually checked. Assume the claim true for $n-1$. Let $X, Y$ be the $G_{n-1}$ inside $G_n$ sharing the same top vertex and the same bottom vertex, respectively, and $Q(X), Q(Y)$ to be the respective graphs under $Q$. Note $Q(X), Q(Y)$ only consists of Hamiltonian paths, so they may be seen as some partition of $G_{n-1}$. We calculate to find there are $8(n-1)$ edges and $2n-3$ degree-4 vertices in $G_n/X$, of which no two share an edge. Therefore at least $2(2n-3)$ edges have been removed in $Q(G_n)/Q(X)$, which means the number of edges in $Q(G_n)/Q(X)$ is at most $4n-2$, with equality only if all edges not connected to a degree-4 vertex remains; in particular, $l, r, a, b$ must all remain.\nIf $Q(X)$ does not have maximal number of edges, then the number of edges in $Q(G_n)$ is at most $2(n-1)^2-(n-1)-1+4n-2 = 2n^2-n$. If $Q(X)$ has the maximal number of edges, then either $a$ or $b$ will have its top-right and right neighbors both connected, so it cannot be connected, which means the number of edges in $Q(G_n)/Q(X)$ is at most $4n-3$, and so the number of edges in $Q(G_n)$ is also at most $2(n-1)^2-(n-1)+4n-3 = 2n^2-n$, completing our proof for the upper bound. Note in both cases maximality are achieved only if $l, r$ and either of $a$ or $b$ are connected. By the same reasoning on $Q(Y)$, maximality is achieved only if $c$ or $d$ are connected, completing our proof for maximality condition.[/hide]"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Dec 26, 2013, 12:57 AM",
+                "year": 2013,
+                "month": 12,
+                "day": 26,
+                "hour": 0,
+                "minute": 57,
+                "formatted": "26.12.2013 00:57"
+            },
+            "text": "A bit easy for a #3, seeing that I got this during while trying to sleep on a train ride to visit my grandmother (and I normally suck at combo). This is more or less equivalent to MellowMelon's solution, but here's how I phrased it in my head.\n\nWe proceed by induction on $n$. The base case $n=1$ is clear, so suppose $n > 1$. Let $A$ denote the set of points\n\\[ A = \\left\\{ (x,y) : x + \\left\\lvert y+\\frac12 \\right\\rvert \\ge n - 2  \\right\\}. \\]\nAn example when $n=4$ is displayed below.\n[asy][asy]\n\tint n = 4;\n\tfor (int a=-4; a<=4; ++a) {\n\t\tfor (int b=-4; b<=4; ++b) {\n\t\t\tif (abs(a) + abs(b+0.5) < n) {\n\t\t\t\tif (a + abs(b+0.5) > n-2) dot( (a,b), red+4 );\n\t\t\t\telse dot( (a,b), black+3 );\n\t\t\t}\n\t\t}\n\t}\n\tdraw((0,3)--(0,2)--(1,2)--(1,1)--(2,1)--(2,0)--(3,0)--(3,-1)--(2,-1)--(2,-2)--(1,-2)--(1,-3)--(0,-3)--(0,-4), red);\n[/asy][/asy]\nFor any minimal partition $\\mathcal P$ of $S_n$, let $P$ denote the path passing through $(n-1,0)$. Pick $\\mathcal P$ such that $\\left\\lvert P \\cap A \\right\\rvert$ is maximal.  We claim that in this case $P = A$.\n\nAssume not. Starting from $(n-1,0)$, walk along $P$ in any direction until we encounter a vertex $v$ such that $v$ is not adjacent to any vertex in $A$ we have not already seen.  We consider three cases.\n\nIf $v = (0,n-1)$ or $v = (0,-n)$, then this is clearly an endpoint of $P$. In that case $P$ spans all of $A$, as desired.\nIf $v$ is an endpoint other than that, then let $a$ be the \"next\" vertex in $A$. By minimality of $\\mathcal P$, $a$ must not be an endpoint. Now delete any vertex adjacent to $a$, and add the edge $av$. This increases $\\left\\lvert P \\cap A \\right\\rvert$ without affecting the number of paths, contradiction.\nIf $v$ is not an endpoint, again let $a$ be the \"next\" vertex in $A$. Delete the edge joining $v$ to the vertex not in $A$, and add the edge $va$. We again arrive at a contradiction.\n\nThis forces $A \\subseteq P$.  Clearly this implies $P=A$. The remainder of $S_n$ is just $S_{n-1}$, and hence this requires at least $n-1$ paths to cover by the inductive hypothesis.  So $S_n$ requires at least $n$ paths.\n\nMoral of the story: look at maximal things."
+        },
+        {
+            "author": {
+                "name": "toto1234567890",
+                "id": 211185
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Jan 21, 2016, 4:10 PM",
+                "year": 2016,
+                "month": 1,
+                "day": 21,
+                "hour": 16,
+                "minute": 10,
+                "formatted": "21.01.2016 16:10"
+            },
+            "text": "There's a very short proof by coloring the points. \nLet's color the points that $ y \\geq 0 $ by coloring the most outside points black and coloring the inside points\nto have no white points next to a white point and no black point next to a black point alternatively. \nAnd color the points that $ y < 0 $ by doing the same thing above.\nNow let's say the number of paths are $ m $ and $ k $ be the number of $ x $ that there exist a path that\ngoes through the segment $ (x,0),(x,-1) $.\nNow let's delete the segments $ (x,0),(x,-1) $. Then, we get total $ m+k $ paths and no path goes through the line\n$ y=0 $ and $ y=-1 $. So, the maximum number of black points - white points on each path is at most 1, so the paths on\n$ y \\geq 0 $ and $ y<0 $ must be at least $ n $. Which means that $ m+k \\geq 2n $.\nBut,we know that $ k \\leq n $. So, we get $ m \\geq n $. "
+        },
+        {
+            "author": {
+                "name": "DrMath",
+                "id": 195619
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Apr 13, 2016, 11:17 PM",
+                "year": 2016,
+                "month": 4,
+                "day": 13,
+                "hour": 23,
+                "minute": 17,
+                "formatted": "13.04.2016 23:17"
+            },
+            "text": "Let $A$ be the point $(0,n-1)$ and take some partition of $S_n$. We will give a series of steps that does not increase the number of paths while shifting the path through $A$ to the rightmost one; i.e. the series of steps $(0,n-1), (0,n-2), (1,n-2), (1,n-3),..., (n-1,0)$.\n\nLet $P$ be the path containing $(0,n-1)$ and suppose that $P$ goes through $(x,n-1-x)$ but not $(x,n-2-x)$ for some $x$. Then deleting the edges out of $(x,n-2-x)$ will add at most one path to the partition. However, now connect $(x+1,n-2-x), (x, n-2-x), (x,n-1-x)$. This connects two paths in the partition, decreasing the size of the partition by one, and thus after this algorithm the size of the partition does not increase.\n\nNow suppose that $P$ goes through $(x, n-2-x)$ but not $(x+1,n-2-x)$ for some $x$. Deleting the edges out of $(x,n-2-x)$; this adds at most one path to the partition. But then by connecting $(x,n-2-x)$ to $(x+1,n-2-x)$ will connect two paths, reducing the size of the partition by one yet again.\n\nBy repeating this process, we eventually get a path from $(0,n-1)$ to $(n-1,0)$. Similarly, we can get a path from $(0,-n)$ to $(n-1,-1)$. If $(n-1,-1)$ and $(n-1,0)$ are not connected, then we can simply connect them to decrease the number of paths by one (as those two vertices cannot be connected to any other vertex).\n\nBut now we have a path $P$ such that when taken out, the graph $S_{n-1}$ remains. It's easy to check that $S_1$ has needs at least $1$ path in its partition, so by induction it follows that $S_n$ cannot be partitioned into fewer than $n$ parts."
+        },
+        {
+            "author": {
+                "name": "62861",
+                "id": 62861
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2018, 3:04 PM",
+                "year": 2018,
+                "month": 5,
+                "day": 2,
+                "hour": 15,
+                "minute": 4,
+                "formatted": "02.05.2018 15:04"
+            },
+            "text": "Color the points of (rotated) $S_n$ as follows.\n[asy][asy]\nint n = 5;\nfor (int i = -n; i < n; ++i)\nfor (int j = -n; j < n; ++j) {\nif (abs(j) + abs(i+1/2) < n) {\ndot((i, j), (abs(2*j) + abs(2*i+1) - 2*n - 1) % 4 == 0 ? red : black);\n}}\nfor (int i = -(n-1); i <= (n-1); i += 2) {\ndraw((0, i)--(-1, i), dotted);\n}\n[/asy][/asy]\nThen there are $2n$ more black points than red ones, and $n$ black-black dotted segments. This is the only information about $S_n$ we will use.\n\nFor each path $P$, let $f(P)$ denote $\\#(\\text{black points on } P) - \\#(\\text{red points on } P)$ and $g(P)$ denote the number of dotted segments used by $P$.\n\nThe main idea is to use the following (obvious) inequality: for any path $P$,\n\\[g(P) \\ge f(P) - 1.\\]Considering $S_n = P_1 \\sqcup \\dots \\sqcup P_k$, summing the above inequality\n\\[\\big(g(P_1) + \\dots + g(P_k)\\big) \\ge \\big(f(P_1) + \\dots + f(P_k)\\big) - k\\]or $g(P_1) + \\dots + g(P_k) \\ge 2n - k$. But the sum of the $g$'s is at most $n$ (number of dotted segments), so $k \\ge n$ as desired."
+        },
+        {
+            "author": {
+                "name": "pad",
+                "id": 177844
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "Oct 6, 2020, 11:35 AM",
+                "year": 2020,
+                "month": 10,
+                "day": 6,
+                "hour": 11,
+                "minute": 35,
+                "formatted": "06.10.2020 11:35"
+            },
+            "text": "Induct on $n$, base case $n=1$ trivial. Assume we need at least $n-1$ paths for $S_{n-1}$. Suppose we have a configuration of less than $n$ paths for $S_n$.\n\nClaim:  There exists a configuration with the same number of paths, one of whose paths is the rightmost double-staircase: the path that starts at $(0,n-1)$ and ends at $(0,-n)$ sticking to the right edge of $S_n$.\n\nProof:  The main idea is to construct the rightmost staircase by rearranging paths to get what we need.\n\nSuppose we have the staircase from $(0,n-1)$ till $A$. Say we need to add horizontal edge $AB$, assuming it doesn't already exist. Rearrange by deleting the next edge coming out of $A$ and instead connecting $AB$; this creates one new path and joins two paths, keeping the total number of paths invariant.\n[asy][asy] size(10cm); dot((0,1)); dot((0,2)); dot((1,1)); dot((1,0)); dot((-1,2)); dot((-1,3)); dot((-1,1)); dot((0,0)); dot((-1,0)); dot((2,0)); dot((2,-1)); dot((1,-1)); draw((-1,3)--(-1,2)--(0,2)--(0,1)--(-1,1)--(-1,0),blue); draw((1,1)--(1,0)--(1,-1)--(2,-1),red); label(\"$\\cdots$\",(2,-1),E); label(\"$\\vdots$\",(-1,0),S); label(\"$\\ddots$\",(-1.2,3),NW); label(\"$A$\",(0,1),NE); label(\"$B$\",(1,1),NE);\n\nlabel(\"$\\longrightarrow$\", (4.5,1));\n\ndot((8,1)); dot((8,2)); dot((9,1)); dot((9,0)); dot((7,2)); dot((7,3)); dot((7,1)); dot((8,0)); dot((10,0)); dot((7,0)); dot((10,-1)); dot((9,-1)); draw((7,3)--(7,2)--(8,2)--(8,1)--(9,1),blue); draw((7,1)--(7,0),blue); draw((9,1)--(9,0)--(9,-1)--(10,-1),red); label(\"$\\cdots$\",(10,-1),E); label(\"$\\vdots$\",(7,0),S); label(\"$\\ddots$\",(6.8,3),NW); label(\"$A$\",(8,1),NE); label(\"$B$\",(9,1),NE); [/asy][/asy]\nThe edge containing $B$ in its path must have been vertically below, since we assumed $AB$ is empty initially. So this process also adds the necessary vertical edge after $B$ to continue the staircase. (Alternatively, a similar rearrangement works for getting necessary vertical edges.)\n\nWe end this process with the staircase from $(0,n-1)$ to $(n-1,0)$. Similarly, make the staircase from $(0,-n)$ to $(n-1,-1)$. Finally connect the two staircases if they aren't already; this will not increase the number of paths. $\\blacksquare$\n\nNow remove the double-staircase and we are left with $S_{n-1}$, which by induction needs at least $n-1$ paths. Adding the one path implies we need at least $n$ paths, contradiction.\n\nMotivation[hide]The ``rearranging paths'' idea basically pushes the paths along the right edge of $S_n$ by clever rearranging. The main point is that rearranging works well since deleting the double-staircase leaves $S_{n-1}$, and if we can somehow push the remaining paths into $S_{n-1}$ by rearranging, then by induction there must be at most $n-1$. The problem is basically general enough that it gives us this information, and allows to just focus on pushing/rearranging to create the double-staircase. Related to circular optimization?[/hide]\nRemark[hide]I found this similar to USAMO 2017/4, where this local messing around solution works, but there is also a much nicer global solution (like the one above) which shows really what's going on in the problem.[/hide]"
+        },
+        {
+            "author": {
+                "name": "GeronimoStilton",
+                "id": 180207
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Feb 2, 2021, 5:53 PM",
+                "year": 2021,
+                "month": 2,
+                "day": 2,
+                "hour": 17,
+                "minute": 53,
+                "formatted": "02.02.2021 17:53"
+            },
+            "text": "My approach is similar to Cantonmathguy's except expressed less elegantly.\n\nWhat a magical problem.\n\nDefine $T_n$ to be the set of points $(x,y)$ satisfying $n-1<|x|+|y+1/2|<n$, so $S_n=T_n\\cup T_{n-1}\\cup\\cdots \\cup T_1$. Observe that any two points in $S_n$ with distance $1$ from each other must be in some $T_i$ and $T_{i-1}$ unless they are the pair $(i,0),(i,-1)$ or $(-i,0),(-i,-1)$. Draw an edge between any two adjacent elements of a path. Then, the total number of edges, $E$, is upper-bounded by\n\\[2|T_{n-1}|+2|T_{n-3}|+\\cdots + \\varepsilon\\]where $\\varepsilon$ is the sum of the number of pairs of points with distance $1$ away from each other in each of $T_n,T_{n-2},\\dots$ because every edge is either counted by $\\sum_i 2|T_{n-2i-1}|$ or by $\\varepsilon$ and any edge between adjacent elements of some $T_{n-2i-1}$ is counted twice by this sum. Observe that if $n=2k$ then $\\varepsilon=2k$ and if $n=2k+1$ then $\\varepsilon=2k+1$, so $\\varepsilon=n$. Remark that the number of paths is $2n^2-|E|$ because there are $2n^2$ points in $S_n$ so the result follows by viewing $S_n$ as a forest with edges $E$. Hence it suffices to demonstrate\n\\[n^2-n\\ge |T_{n-1}|+|T_{n-3}|+\\cdots .\\]Remark that each $T_i$ contains $4i-2$ elements: $2i-1$ with $y\\ge 0$ and $2i-1$ with $y<0$. If $n$ is even and equal to $2k$, this sum is\n\\[\\sum_{i=1}^k (4(2i-1)-2)=\\sum_{i=1}^k (8i-6)=4(k^2+k)-6k=4k^2-2k=n^2-n.\\]If $n$ is odd and equal to $2k+1$, this sum is\n\\[\\sum_{i=1}^k (4\\cdot 2k-2)=4(k^2+k)-2k=4k^2+2k=(2k+1)^2-2k-1=n^2-n.\\]Either way, we are done."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 25,
+            "attachments": [],
+            "date": {
+                "str": "Feb 2, 2021, 6:42 PM",
+                "year": 2021,
+                "month": 2,
+                "day": 2,
+                "hour": 18,
+                "minute": 42,
+                "formatted": "02.02.2021 18:42"
+            },
+            "text": "Redacted"
+        },
+        {
+            "author": {
+                "name": "Number1048576",
+                "id": 513543
+            },
+            "post_number": 26,
+            "attachments": [],
+            "date": {
+                "str": "Jul 10, 2022, 6:24 PM",
+                "year": 2022,
+                "month": 7,
+                "day": 10,
+                "hour": 18,
+                "minute": 24,
+                "formatted": "10.07.2022 18:24"
+            },
+            "text": "hint[hide]Use a colouring argument, focusing on the lower and upper halves of the collection of lattice points.[/hide]\nsolution[hide]Note that $S_n$ is invariant under reflection in the line $y = - \\frac{1}{2}$, as $|y + \\frac{1}{2}| = |-y-1 + \\frac{1}{2}|$, and the part with $y \\geq 0$ has $2n-1-2y$ lattice points at each value where on each successive $y$ value the two outer points are removed.\nNow, colour the lattice points with red and blue, where lattice points with an odd/even sum are coloured red and the rest are coloured blue.\nThen in the upper half of the figure there are $n$ more (WLOG) red points than blue points, and in the lower half there are $n$ more blue points than red points. Let a lower-path\nbe a subsection of a path in one of the partitions which is only in the lower half of the $S_n$, and for which there is no subsection of a path in the same partition such that the subsection is only in the lower half and contains it; let an upper-path be the equivalent version for the upper half of $S_n$.\nThen note that there must be at least $n$ lower paths starting and ending on a blue lattice point, and $n$ upper paths starting and ending on a red lattice point, as a lower/upper path will always contain at most one more of one colour than the other, with equality iff it starts and ends on that colour, as if a path is on one colour, either it moves to a lattice point of the other colour or stops, so since we need that the upper paths in total pass through $n$ more red points than blue points, there must be at least $n$ upper-paths and at least $n$ lower-paths. However, since we want that it is possible to partition $S$ into $n-1$ paths or less, the total number of times a path crosses from the lower section to the upper section across a boundary containing a red lattice point in the upper section and a blue lattice point in the lower section must be at least $n+1$, as if we cross such a boundary $k$ times, then there are at most $n-1+k$ possible upper/lower paths starting and ending on the desired colour, as if a path crosses from the upper section to the lower section then the upper path ends on the point where it crosses, and the lower path starts on that crossing point, so since if we cross any boundary between the upper path and the lower path $k$ times then there are at most $n-1+k$ upper/lower paths, and since only paths starting at the crossing point of the correct colour are counted, the result follows. However, on the boundary between the lower half and the upper half there are only $n$ red lattice points in the upper half, so we are done.[/hide]"
+        },
+        {
+            "author": {
+                "name": "YaoAOPS",
+                "id": 552480
+            },
+            "post_number": 27,
+            "attachments": [],
+            "date": {
+                "str": "Jul 13, 2023, 2:09 AM",
+                "year": 2023,
+                "month": 7,
+                "day": 13,
+                "hour": 2,
+                "minute": 9,
+                "formatted": "13.07.2023 02:09"
+            },
+            "text": "Note that $S_n$ can be thought of as the manhattan metric semicircle with radius $n - 1$, reflected across $y = -\\frac{1}{2}$.\nNote that if we create a path along the sides of the diagonal with length two edges by zigzagging up then down, this allows us to induct to the case of $n - 1$.\nIt remains to show that any optimal partition into paths contains this edge path.\nNote that we can WLOG assume that the length two edges are in the same path by connecting if needed.\n\nClaim: Consider the two points on the border a zig-zag apart. Take an optimal config. It is possile to connect the two points into the same path while not disconnecting any two other border points while remaining optimal, under the assumption that neither point is on the edge.\nProof. Suppose a partition is optimal and does not have the two points in the same path.\nConsider the common neighbor of both of them. We can disconnect this common neighbor from neighbor paths and connect them to the two points. If this point connects either to one of the two points or only once, it can be seen that the number of paths is preserved.\nElse, this breaks a path through the common neighbor point with its other two neighbors. However, this can just be repeated by connecting those two neighbors with their other common neighbor point until this is finished. $\\blacksquare$\nIn the case of one of the point being a corner, this could break the corner point connecting to another point.\nThen, we can repeat this to connect all the zig-zags on the edge. This then must be the edge path, so we induct downward and finish."
+        },
+        {
+            "author": {
+                "name": "HamstPan38825",
+                "id": 560465
+            },
+            "post_number": 28,
+            "attachments": [],
+            "date": {
+                "str": "Aug 28, 2023, 12:43 AM",
+                "year": 2023,
+                "month": 8,
+                "day": 28,
+                "hour": 0,
+                "minute": 43,
+                "formatted": "28.08.2023 00:43"
+            },
+            "text": "Even though this problem doesn't look that interesting, someone dropped me a word[hide]\"coloring\"[/hide], and this immediately became one of my favorite problems.\n\nColor the points in the region black and white such that the points around the outer rim are black, and except for $n$ vertical segments in the middle two rows, every black point only borders white points.\n\nThe argument here becomes clear: consider taking paths away from the region, and look at $\\Delta$, the difference between the number of black and white points. Originally, $\\Delta = 2n$.\n\nFor some path $P$, denote by $f(P)$ the number of vertical black segments in $P$. For $g(P)$ the change in $\\Delta$ after removing $P$, we have $g(P) \\leq f(P) + 1$. Suppose we have a partition into $k$ paths; then, $$2n = \\sum_{i=1}^k g(P_i) \\leq \\sum_{i=1}^k f(P_i) + k = n+k.$$Therefore $k \\geq n$."
+        },
+        {
+            "author": {
+                "name": "signifance",
+                "id": 1073965
+            },
+            "post_number": 29,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/2/5/7d708de1e14576cd6d2ee5192ae8d110699ec6.png",
+                    "name": "sdjvnk.png"
+                },
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/3/c/239f8f1b3c66c6ec98efb855d3f140781c44f5.png",
+                    "name": "skdjvn.png"
+                },
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/e/4/3f8e075c69b47e8f26a132eb10fd4c72b8bca3.png",
+                    "name": "nsdijvsdk.png"
+                }
+            ],
+            "date": {
+                "str": "Oct 14, 2023, 7:29 AM",
+                "year": 2023,
+                "month": 10,
+                "day": 14,
+                "hour": 7,
+                "minute": 29,
+                "formatted": "14.10.2023 07:29"
+            },
+            "text": "Does this work? I feel like i phrased it differently\n\nThe idea is to induct down, base case n=1 trivial. Now look locally: In the diagram, we can change the paths slightly to not make more paths, but have the path stay along the right staircase.  and um oops i understnad that the graph is not correct, jstu ingnore the rightmost and leftmost two corners. so basically since this does not change \\# of paths, you can keep perturbing that it stays in shape of staircase. so now indicuct down to at least n-1."
+        },
+        {
+            "author": {
+                "name": "asdf334",
+                "id": 417382
+            },
+            "post_number": 30,
+            "attachments": [],
+            "date": {
+                "str": "Dec 16, 2023, 7:20 PM",
+                "year": 2023,
+                "month": 12,
+                "day": 16,
+                "hour": 19,
+                "minute": 20,
+                "formatted": "16.12.2023 19:20"
+            },
+            "text": "Welp I'm not very good at combo (this took a while)\n\nLabel the topmost point $A_1$ and the bottommost point $A_{4n-2}$. Traveling along the left edge of $S_n$, label the $i$th point from the top $A_i$.\n\nThe idea is to split and merge paths while not increasing the number of paths to obtain a path $A_1\\to A_2\\to \\dots\\to A_{4n-2}$. This will complete the question by induction (the base case of $n=1$ is easy).\n\nTurns out it's not very difficult to do so. Assume that we currently have a path $A_1\\to A_2\\to \\dots \\to A_k \\to B_1\\to B_2\\to \\dots \\to B_{\\ell}$ where $B_1\\neq A_{k+1}$. The goal is to show we can modify the paths to have $B_1=A_{k+1}$. In particular, it's possible to have $A_{k+1}\\in \\{B_2,B_3,\\dots,B_{\\ell}\\}$.\n\nWhen $k$ is odd, then $\\ell=0$. This is trivial as the only location for $B_1$ otherwise is the point $A_{k+1}$. Now split a path so that $A_{k+1}$ is an endpoint. This increases the path count by at most $1$. Evidently $A_{k+1}$ is not a part of our current path ($\\ell=0$) hence we can merge $A_k\\to A_{k+1}$ and decrease the path count by $1$. This is fine.\nWhen $k$ is even, then $A_{k+1}$ is an endpoint of its path. Now if $B_{\\ell}=A_{k+1}$, it turns out that removing $A_k\\to B_1$ and replacing with $A_k\\to B_{\\ell}=A_{k+1}$ suffices.\n\nOtherwise $A_{k+1}$ is not part of our current path, hence remove the edge $A_k\\to B_1$. The path count has increased by at most $1$, and now $A_k$ and $A_{k+1}$ are endpoints of their own (distinct) paths. So merge these, decreasing the path count by $1$.\n\nAll cases are exhausted, done!\n\nActually, we need to handle the case where $A_k$ is at the middle of $S_n$. Luckily, the same concepts work."
+        },
+        {
+            "author": {
+                "name": "BlizzardWizard",
+                "id": 350576
+            },
+            "post_number": 31,
+            "attachments": [],
+            "date": {
+                "str": "Mar 18, 2024, 4:52 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 18,
+                "hour": 4,
+                "minute": 52,
+                "formatted": "18.03.2024 04:52"
+            },
+            "text": "Color the points on or above the $x$-axis black and white in a checkerboard pattern, and separately color the points below the $x$-axis black and white in a checkerboard pattern, such that both of the leftmost points in $S$ are white. Cut each path at any point where it has two consecutive white points. There are only $n$ pairs of consecutive white points, so the number of paths increases by at most $n$. The final number of paths is at least $2n$, because there are $2n$ more white than black points, and each path has at most one more white than black point on it. This finishes the proof."
+        },
+        {
+            "author": {
+                "name": "pi_is_3.14",
+                "id": 403382
+            },
+            "post_number": 32,
+            "attachments": [],
+            "date": {
+                "str": "Sep 1, 2024, 11:05 AM",
+                "year": 2024,
+                "month": 9,
+                "day": 1,
+                "hour": 11,
+                "minute": 5,
+                "formatted": "01.09.2024 11:05"
+            },
+            "text": "Definitions, problem restatement:\nWith $m$ paths, notice that there are $2m$ points with degree 1 and the remaining points have degree 2. Notice that any configuration of edges such that each point has a degree of at most 2 produces a valid partition of $\\mathcal{P}$ into paths. Therefore, it suffices to maximize the number of edges to minimize the number of paths (since less points with degree 1). Color all the points with the highest x value for each y value red. For all red points, number them starting from 1 for the topmost point such that points with the numbers $l$ and $l + 1$ are adjacent.\n\nActual Solution:\nWe induct. The base case where $n = 1$ is trivial (line). Induction, assume true for $n$, will prove for $n + 1$\n\nConsider a random partition of points into paths. If there is not an edge connecting points $k$ and $k + 1$, then simply draw this edge.\n\nIf $k$ is odd, point $k$ can't have a degree of more than 2 and so we simply remove an edge connected to point $k + 1$ if its degree is greater than 2.\nLikewise, if $k + 1$ is odd, point $k + 1$ can't have a degree of more than 2 so we simply remove an edge connected to point $k$ if its degree is greater than 2.\n\nDo this process repeatedly to eventually arrive at a new partition of $\\mathcal{P}$ with the same or more edges as compared to the original partition and with all red points connected. Now, the min number of paths for the remaining points is $n$ so the minimum overall is $n + 1$."
+        }
+    ]
+}

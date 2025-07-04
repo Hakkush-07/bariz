@@ -1,0 +1,338 @@
+{
+    "source": "",
+    "tags": [
+        "AMC",
+        "USA(J)MO",
+        "USAMO",
+        "modular arithmetic",
+        "number theory unsolved",
+        "number theory"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "Mrdavid445",
+                "id": 86424
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Aug 16, 2011, 10:39 PM",
+                "year": 2011,
+                "month": 8,
+                "day": 16,
+                "hour": 22,
+                "minute": 39,
+                "formatted": "16.08.2011 22:39"
+            },
+            "text": "Prove that there exists a positive integer $k$ such that $k\\cdot2^n+1$ is composite for every integer $n$."
+        },
+        {
+            "author": {
+                "name": "AwesomeToad",
+                "id": 61542
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Sep 25, 2011, 5:56 PM",
+                "year": 2011,
+                "month": 9,
+                "day": 25,
+                "hour": 17,
+                "minute": 56,
+                "formatted": "25.09.2011 17:56"
+            },
+            "text": "I think $k=47$ works. Does anyone know how to prove that $47\\cdot2^n + 1$ is always composite?\n\nEdit: Um... thanks, AIME15. "
+        },
+        {
+            "author": {
+                "name": "AIME15",
+                "id": 41047
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Sep 25, 2011, 6:10 PM",
+                "year": 2011,
+                "month": 9,
+                "day": 25,
+                "hour": 18,
+                "minute": 10,
+                "formatted": "25.09.2011 18:10"
+            },
+            "text": "Mathematica says: $k=47$ does not work; taking $n = 583$ yields 1487939695262196876907983166454197495251350196192890428923003345454869706240895712896623468784438158657419591298913094265537812046389415279164757669092989298186306341246574002177, which is prime."
+        },
+        {
+            "author": {
+                "name": "fractals",
+                "id": 83393
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Sep 19, 2013, 8:57 AM",
+                "year": 2013,
+                "month": 9,
+                "day": 19,
+                "hour": 8,
+                "minute": 57,
+                "formatted": "19.09.2013 08:57"
+            },
+            "text": "$k = 78557$. http://mathworld.wolfram.com/SierpinskisCompositeNumberTheorem.html\nHere's an outline of a (reasonable) solution:\nSolution[hide]Consider the primes $F_0 = 3, F_1 = 5, F_2 = 17, F_3 = 257, F_4 = 65537, p_1 = 641, p_2 = 6700417$. By way of Chinese remainder theorem construct $k$ such that $k \\equiv 1 \\pmod{28778071877862015}$ (that is, mod $F_0F_1F_2F_3F_4p_2$) and $k \\equiv -1 \\pmod{p_1}$. Then if $v_2(n) = a$ with $0 \\le a \\le 4$ then $F_a|k\\cdot 2^n + 1$ by construction. And if $v_2(n) = 5$ then $p_2|k\\cdot 2^n + 1$ and if $v_2(n) \\ge 6$ then $p_1|k\\cdot 2^n + 1$.\n\nAs one can see, it only relies on the fact that not all of $2^{2^n} + 1$ has two prime factors.[/hide]"
+        },
+        {
+            "author": {
+                "name": "GeronimoStilton",
+                "id": 180207
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Feb 20, 2021, 4:01 AM",
+                "year": 2021,
+                "month": 2,
+                "day": 20,
+                "hour": 4,
+                "minute": 1,
+                "formatted": "20.02.2021 04:01"
+            },
+            "text": "Solution with awang11.\n\nThe following prime factorizations are well-known:\n\\begin{align*}\n2^{2^0}+1&=3\\\\\n2^{2^1}+1&=5\\\\\n2^{2^2}+1&=17\\\\\n2^{2^3}+1&=257\\\\\n2^{2^4}+1&=65537\\\\\n2^{2^5}+1&=641\\cdot 6700417.\n\\end{align*}Then take $k$ to be $1$ modulo $3,5,17,257,65537,641$ and $-1$ modulo $6700417$, which we can do by the Chinese Remainder Theorem. Observe that if $\\nu_2(k)=0$ the expression is divisible by $3$, if $\\nu_2(k)=1$ the expression is divisible by $5$, and so on until if $\\nu_2(k)=5$ the expression is divisible by $641$. Then if $\\nu_2(k)\\ge 6$, the expression is divisible by $6700417$, so done."
+        },
+        {
+            "author": {
+                "name": "programjames1",
+                "id": 289554
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Apr 2, 2021, 6:15 PM",
+                "year": 2021,
+                "month": 4,
+                "day": 2,
+                "hour": 18,
+                "minute": 15,
+                "formatted": "02.04.2021 18:15"
+            },
+            "text": "\n\nMrdavid445 wrote:\nProve that there exists a positive integer $k$ such that $k\\cdot2^n+1$ is composite for every integer $n$.\n\n\nLet $c_n = k\\cdot 2^{n} + 1$, so that $c_0 = k+1$ and $c_{n+1} = 2c_{n} - 1.$ Suppose that $c_i\\equiv 0\\pmod{p}.$ Then,\n\\begin{align*}\nc_{i+1}&\\equiv -1\\pmod{p},\\\\\nc_{i+2}&\\equiv -3\\pmod{p},\\\\\nc_{i+3}&\\equiv -7\\pmod{p},\\\\\n&\\dots\\\\\nc_{i+n}&\\equiv 1-2^{n}\\pmod{p},\\\\\n\\end{align*}and so the order of $c$ in $p$ is the same as $2^n$. By Fermat's Last Theorem this divides $p-1$. It suffices to find a set of primes s.t. the orders $q$ have $v_p(q_i) = x_{pi}$ and\n$$\\sum \\frac{1}{p^{x_{pi}}} \\ge 1.$$for all the primes $p | \\prod q.$ Then we will be able to do some Chinese Remainder Theorem magic on the orders to find what our $k$ has to be. This motivates us to look for primes that only have $2$ as a prime divisor of their order: factors of Fermat primes. And then you get the solution above mine."
+        },
+        {
+            "author": {
+                "name": "blackbluecar",
+                "id": 364823
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Aug 27, 2022, 8:16 AM",
+                "year": 2022,
+                "month": 8,
+                "day": 27,
+                "hour": 8,
+                "minute": 16,
+                "formatted": "27.08.2022 08:16"
+            },
+            "text": "Goodness me.\n\nWe claim that there exists primes $p_1,p_2,...,p_{N+1}$ where $\\text{ord}_{p_i}(2)=2^i$ for $i=1,...,N$ and $\\text{ord}_{p_{N+1}}(2)=2^N$. Indeed, by Zsigmondy's theorem, we have that there exists $q$ where $2^{2^A} \\equiv 1$ (mod $q$) and $2^{2^a} \\not \\equiv 1$ (mod $q$) for every $a<A$. Clearly, for reasons, we don't always multiply by just a prime to get from $2^{2^n}+1$ to $2^{2^{n+1}}+1$ so we will eventually get two such $q$'s which satisfy the conditions which gives us our $p_{N}$ and $p_{N+1}$. Now, by CRT, for any positive integers $r_1,r_2, \\ldots, r_{N+1}$ we have that there exists $k$ where \\[ k \\cdot 2^{r_i} \\equiv -1 \\text{ }(\\text{mod } p_i) \\]But notice that \\[ k \\cdot 2^{r_i} \\equiv k \\cdot 2^{r_i+\\text{ord}_{p_i}(2)} \\text{ }(\\text{mod } p_i) \\]But by our choices of $\\text{ord}_{p_i}(2)$ we can choose $r_i$ such that every positive integer is covered by an arithmetic progression in the form $r_i+m \\cdot \\text{ord}_{p_i}(2)$. Thus, $k \\cdot 2^n \\equiv -1$ (mod $p_i$) for every $n$. So, $k \\cdot 2^n+1$ is never prime."
+        },
+        {
+            "author": {
+                "name": "Arslan",
+                "id": 229790
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Nov 25, 2022, 8:01 PM",
+                "year": 2022,
+                "month": 11,
+                "day": 25,
+                "hour": 20,
+                "minute": 1,
+                "formatted": "25.11.2022 20:01"
+            },
+            "text": "\n\nGeronimoStilton wrote:\nSolution with awang11.\n\nThe following prime factorizations are well-known:\n\\begin{align*}\n2^{2^0}+1&=3\\\\\n2^{2^1}+1&=5\\\\\n2^{2^2}+1&=17\\\\\n2^{2^3}+1&=257\\\\\n2^{2^4}+1&=65537\\\\\n2^{2^5}+1&=641\\cdot 6700417.\n\\end{align*}Then take $k$ to be $1$ modulo $3,5,17,257,65537,641$ and $-1$ modulo $6700417$, which we can do by the Chinese Remainder Theorem. Observe that if $\\nu_2(k)=0$ the expression is divisible by $3$, if $\\nu_2(k)=1$ the expression is divisible by $5$, and so on until if $\\nu_2(k)=5$ the expression is divisible by $641$. Then if $\\nu_2(k)\\ge 6$, the expression is divisible by $6700417$, so done.\n\n\nWhat is $\\nu_2(k)$?"
+        },
+        {
+            "author": {
+                "name": "programmeruser",
+                "id": 818443
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Nov 25, 2022, 8:04 PM",
+                "year": 2022,
+                "month": 11,
+                "day": 25,
+                "hour": 20,
+                "minute": 4,
+                "formatted": "25.11.2022 20:04"
+            },
+            "text": "\n\nArslan wrote:\n\n\nGeronimoStilton wrote:\nSolution with awang11.\n\nThe following prime factorizations are well-known:\n\\begin{align*}\n2^{2^0}+1&=3\\\\\n2^{2^1}+1&=5\\\\\n2^{2^2}+1&=17\\\\\n2^{2^3}+1&=257\\\\\n2^{2^4}+1&=65537\\\\\n2^{2^5}+1&=641\\cdot 6700417.\n\\end{align*}Then take $k$ to be $1$ modulo $3,5,17,257,65537,641$ and $-1$ modulo $6700417$, which we can do by the Chinese Remainder Theorem. Observe that if $\\nu_2(k)=0$ the expression is divisible by $3$, if $\\nu_2(k)=1$ the expression is divisible by $5$, and so on until if $\\nu_2(k)=5$ the expression is divisible by $641$. Then if $\\nu_2(k)\\ge 6$, the expression is divisible by $6700417$, so done.\n\n\nWhat is $\\nu_2(k)$?\n\n\n$v_2(k)$ is the 2-adic valuation of $k$, which is the largest power of $2$ that divides $k$. More generally, $v_p(k)$ is the $p$-adic valuation of $k$. You can find more information about this online. (I believe there was also a great handout by Leo.Euler about this in Contests & Programs sometime ago.)"
+        },
+        {
+            "author": {
+                "name": "Arslan",
+                "id": 229790
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Nov 25, 2022, 8:25 PM",
+                "year": 2022,
+                "month": 11,
+                "day": 25,
+                "hour": 20,
+                "minute": 25,
+                "formatted": "25.11.2022 20:25"
+            },
+            "text": "\n\nprogrammeruser wrote:\n\n\nArslan wrote:\n\n\nGeronimoStilton wrote:\nSolution with awang11.\n\nThe following prime factorizations are well-known:\n\\begin{align*}\n2^{2^0}+1&=3\\\\\n2^{2^1}+1&=5\\\\\n2^{2^2}+1&=17\\\\\n2^{2^3}+1&=257\\\\\n2^{2^4}+1&=65537\\\\\n2^{2^5}+1&=641\\cdot 6700417.\n\\end{align*}Then take $k$ to be $1$ modulo $3,5,17,257,65537,641$ and $-1$ modulo $6700417$, which we can do by the Chinese Remainder Theorem. Observe that if $\\nu_2(k)=0$ the expression is divisible by $3$, if $\\nu_2(k)=1$ the expression is divisible by $5$, and so on until if $\\nu_2(k)=5$ the expression is divisible by $641$. Then if $\\nu_2(k)\\ge 6$, the expression is divisible by $6700417$, so done.\n\n\nWhat is $\\nu_2(k)$?\n\n\n$v_2(k)$ is the 2-adic valuation of $k$. More generally, $v_p(k)$ is the $p$-adic valuation of $k$. You can find more information about this online. (I believe there was also a great handout by Leo.Euler about this in Contests & Programs sometime ago.)\n\n\nYou could simply say the biggest power of $2$ dividing $k$."
+        },
+        {
+            "author": {
+                "name": "programmeruser",
+                "id": 818443
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Nov 25, 2022, 8:40 PM",
+                "year": 2022,
+                "month": 11,
+                "day": 25,
+                "hour": 20,
+                "minute": 40,
+                "formatted": "25.11.2022 20:40"
+            },
+            "text": "\n\nArslan wrote:\nYou could simply say the biggest power of $2$ dividing $k$.\n\nyes, that's the definition of 2-adic valuation\nsorry, i forgot to add that, i'll add it right now if anyone else sees this thread in the future"
+        },
+        {
+            "author": {
+                "name": "Arslan",
+                "id": 229790
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Nov 25, 2022, 8:45 PM",
+                "year": 2022,
+                "month": 11,
+                "day": 25,
+                "hour": 20,
+                "minute": 45,
+                "formatted": "25.11.2022 20:45"
+            },
+            "text": "\n\nGeronimoStilton wrote:\nSolution with awang11.\n\nThe following prime factorizations are well-known:\n\\begin{align*}\n2^{2^0}+1&=3\\\\\n2^{2^1}+1&=5\\\\\n2^{2^2}+1&=17\\\\\n2^{2^3}+1&=257\\\\\n2^{2^4}+1&=65537\\\\\n2^{2^5}+1&=641\\cdot 6700417.\n\\end{align*}Then take $k$ to be $1$ modulo $3,5,17,257,65537,641$ and $-1$ modulo $6700417$, which we can do by the Chinese Remainder Theorem. Observe that if $\\nu_2(k)=0$ the expression is divisible by $3$, if $\\nu_2(k)=1$ the expression is divisible by $5$, and so on until if $\\nu_2(k)=5$ the expression is divisible by $641$. Then if $\\nu_2(k)\\ge 6$, the expression is divisible by $6700417$, so done.\n\n\nShould not it be $v_2(n)$ not $v_2(k)$?!"
+        },
+        {
+            "author": {
+                "name": "programmeruser",
+                "id": 818443
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Nov 25, 2022, 8:47 PM",
+                "year": 2022,
+                "month": 11,
+                "day": 25,
+                "hour": 20,
+                "minute": 47,
+                "formatted": "25.11.2022 20:47"
+            },
+            "text": "i'm pretty sure variable letter names are an arbitrary choice\ni don't think it matters as long as you're consistent"
+        },
+        {
+            "author": {
+                "name": "john0512",
+                "id": 522745
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Jan 4, 2023, 10:55 AM",
+                "year": 2023,
+                "month": 1,
+                "day": 4,
+                "hour": 10,
+                "minute": 55,
+                "formatted": "04.01.2023 10:55"
+            },
+            "text": "wow was that ugly\n\nFirst, we make $k=1\\pmod 3$, to cut out all odd $n$.\n\nThen, we make $k\\equiv 1\\pmod 5,$ to cut out all $n$ that are 2 mod 4, since the order of 2 mod 5 is 4 and $1\\cdot4+1=5.$\n\nThen, we make $k\\equiv 1\\pmod {17}$, to cut out all $n$ that are 4 mod 8, since the order of 2 mod 17 is 8 and $1\\cdot 2^4+1=17$.\n\nThen, we make $k\\equiv 1\\pmod {257}$, to cut out all $n$ that are 8 mod 16, since the order of 2 mod 255 is 16 and $1\\cdot 2^8+1=257$.\n\nThen, we make $k\\equiv 1\\pmod {65537}$, to cut out all $n$ that are 16 mod 32, since the order of 2 mod 65537 is 32 and $1\\cdot 2^{16}+1=65536$.\n\nThen, we reach a crucial point. At this point, the only possible $n$ to produce a prime are multiples of 32. It is well known that $2^{32}+1$ is a semiprime. Let $p<q$ be primes such that $2^{32}+1=pq.$\n\nNote that the order 2 mod both $p$ and $q$ is 64 (since neither of them are factors of $2^{32}-1=65537\\cdot257\\cdot17\\cdot15$). We then make $$k\\equiv -\\frac{1}{2^{32}}\\pmod p.$$Since the order of 2 mod $p$ is 64, this causes $k\\cdot 2^n +1$ to be a multiple of $p$ when $n\\equiv 32\\pmod {64}.$ Finally, we make $$k\\equiv -1\\pmod q$$which causes $k\\cdot 2^n +1$ to be a multiple of $q$ when $n\\equiv 0\\pmod {64}$. Now, we have successfully cut out all possible values of $n$ from making $k\\cdot 2^n +1$ prime. Finally, since $3,5,17,257,65537,p,q$ are all primes, by Chinese Remainder Theorem, there exists $k$ such that $$k\\equiv 1\\pmod 5$$$$k\\equiv 1\\pmod {17}$$$$k\\equiv 1\\pmod {257}$$$$k\\equiv 1\\pmod {65537}$$$$k\\equiv -\\frac{1}{2^{32}}\\pmod p$$$$k\\equiv -1\\pmod q,$$so we are done."
+        },
+        {
+            "author": {
+                "name": "Marinchoo",
+                "id": 522319
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Mar 30, 2023, 10:44 AM",
+                "year": 2023,
+                "month": 3,
+                "day": 30,
+                "hour": 10,
+                "minute": 44,
+                "formatted": "30.03.2023 10:44"
+            },
+            "text": "Let $k = x^4$ for $3\\nmid x$ where we specify how we pick $x>1$ later. Then for all odd $n$ we have:\n\\[k\\cdot 2^{n}+1\\equiv 1\\cdot 2+1\\equiv 0\\pmod 3\\]and $k\\cdot 2^{n}+1>3$, so this number isn't prime. Also, if $n = 4m+2$, then by the Sophie-Germain identity:\n\\[k\\cdot 2^{n} + 1 = 4(x\\cdot 2^{m})^4 + 1 = (x^2 2^{2m+1}+x\\cdot 2^{m+1}+1)(x^2 2^{2m+1}-x\\cdot 2^{m+1}+1)\\]Hence $k\\cdot 2^{n}+1$ is not prime as both brackets are positive integers $>1$. Now we fix the case $4\\mid n$, so we want $f(s) = 16^{s}x^4+1$ not to be prime which requires some care:\n\nLet $x\\equiv 1\\pmod{17}$. Then if $s$ is odd, we have $16^{s}x^4+1\\equiv (-1)^{s}+1\\equiv 0\\pmod{17}$ and as $16^{s}x^4+1>17$ we conclude that the expression isn't prime. Now we only need to consider $256^{s}x^4+1$.\nLet $x\\equiv 1\\pmod{257}$. Then if $s$ is odd, we have $256^{s}x^4+1\\equiv (-1)^{s}+1\\equiv 0\\pmod{257}$ and as $256^{s}x^4+1>257$ we conclude that the expression isn't prime. Now we only need to consider $(2^{2^{4}})^{s}x^4+1$.\nLet $x\\equiv 1\\pmod{2^{2^{4}}+1}$. Similar to above, we only need to deal with the even $s$ case.\nHere actually $2^{2^{5}}+1$ isn't prime (this is the famous folklore counterexample to $2^{2^{n}}+1$ not being prime for all $n$) and we know that $641\\mid 2^{2^{5}}+1$. So let $x\\equiv 1\\pmod p$ where $p=\\frac{2^{2^{5}}+1}{641}$ is prime, so the odd case for $s$ is dealt with as before and pick $x$ such that $x^{4}\\equiv -1\\pmod{641}$. Such an $x$ exists as if $g$ is a primitive root $\\pmod{641}$, then $g^{320}\\equiv -1\\pmod{641}$, so picking $x\\equiv g^{80}\\pmod{641}$ suffices to deal with the even cases.\n\nAn $x$ satisfying all bullets exists due to the Chinese Remainder Theorem, the end."
+        },
+        {
+            "author": {
+                "name": "Ritwin",
+                "id": 571790
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Nov 12, 2023, 1:24 PM",
+                "year": 2023,
+                "month": 11,
+                "day": 12,
+                "hour": 13,
+                "minute": 24,
+                "formatted": "12.11.2023 13:24"
+            },
+            "text": "Different construction :D[hide]Take any value of $k$ satisfying the $6$ modular congruences \\begin{align*} k \\cdot 2^1 + 1 &\\equiv 0 \\pmod{3},  \\\\ k \\cdot 2^2 + 1 &\\equiv 0 \\pmod{5},  \\\\ k \\cdot 2^4 + 1 &\\equiv 0 \\pmod{17}, \\\\ k \\cdot 2^2 + 1 &\\equiv 0 \\pmod{7},  \\\\ k \\cdot 2^4 + 1 &\\equiv 0 \\pmod{13}, \\\\ k \\cdot 2^0 + 1 &\\equiv 0 \\pmod{241}. \\end{align*}We claim this value of $k$ works.\n\nTo prove, we just analyze cases based on $n \\bmod 24$. Let $a_n = k \\cdot 2^n + 1$.\n\nIf $n \\equiv 1 \\pmod{2}$, then $2^n \\equiv 2^1 \\pmod{3}$ so $3 \\mid a_n$.\nIf $n \\equiv 2 \\pmod{4}$, then $2^n \\equiv 2^2 \\pmod{5}$ so $5 \\mid a_n$.\nIf $n \\equiv 4 \\pmod{8}$, then $2^n \\equiv 2^4\\pmod{17}$ so $17\\mid a_n$.\nIf $n \\equiv 2 \\pmod{3}$, then $2^n \\equiv 2^2 \\pmod{7}$ so $7 \\mid a_n$.\nIf $n \\equiv 4\\pmod{12}$, then $2^n \\equiv 2^4\\pmod{13}$ so $13\\mid a_n$.\nIf $n \\equiv 0\\pmod{24}$, then $2^n \\equiv2^0\\pmod{241}$ so $241\\mid a_n$.\n\n(These are true since the orders of $2$ mod $(3, 5, 17, 7, 13, 241)$ are $(2, 4, 8, 3, 12, 24)$, in that order; we can find that the prime $241 \\mid 2^{24}-1$ by factoring the expression on the right.)\n\nThe only remaining possibility after the first three cases above is $8 \\mid n$, and the last three cases deal with $n \\bmod 24 \\in \\{8, 16, 0\\}$ in that order. Hence all cases of $n \\bmod 24$ have been dealt with, so $n$ works. $\\blacksquare$\n\nRemark: The smallest value of $k$ this produces is $1518781$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "Cali.Math",
+                "id": 983948
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Nov 17, 2024, 10:37 PM",
+                "year": 2024,
+                "month": 11,
+                "day": 17,
+                "hour": 22,
+                "minute": 37,
+                "formatted": "17.11.2024 22:37"
+            },
+            "text": "We uploaded our solution https://calimath.org/pdf/USAMO1982-4.pdf on youtube https://youtu.be/fdVjrj2USAA."
+        },
+        {
+            "author": {
+                "name": "YaoAOPS",
+                "id": 552480
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Jan 15, 2025, 7:06 AM",
+                "year": 2025,
+                "month": 1,
+                "day": 15,
+                "hour": 7,
+                "minute": 6,
+                "formatted": "15.01.2025 07:06"
+            },
+            "text": "Yall have less than $10$ residues?  \n\nFor each prime $p \\ge 3$, note that by taking $k \\equiv \\frac{-1}{2^a} \\pmod{p}$ we can\nmake all $n \\equiv a \\pmod{p-1}$ composite.\n\nThen we may note that $3, 5, 7, 11, 13, 19, 31, 37, 41, 61, 73, 181$ are prime, and that\nthe residues\n\\begin{align*}\n  &0 \\pmod{2},\\ 1 \\pmod{4},\\ 3 \\pmod{6},\\ 1 \\pmod{10}, \\\\\n  &7 \\pmod{12},\\ 5 \\pmod{18},\\ 23 \\pmod{30},\\ 11 \\pmod{36}, \\\\\n  &19 \\pmod{40},\\ 35 \\pmod{60},\\ 71 \\pmod{72},\\ 107 \\pmod{180}\n\\end{align*}form a complete residue set $\\pmod{360}$ so all $n$ are thus composite."
+        }
+    ]
+}

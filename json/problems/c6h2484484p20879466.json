@@ -1,0 +1,100 @@
+{
+    "source": "Peru EGMO TST 2020 #6",
+    "tags": [
+        "chess",
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "mathisreal",
+                "id": 363632
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 11, 2021, 11:51 PM",
+                "year": 2021,
+                "month": 3,
+                "day": 11,
+                "hour": 23,
+                "minute": 51,
+                "formatted": "11.03.2021 23:51"
+            },
+            "text": "A table $110\\times 110$ is given, we define the distance between two cells $A$ and $B$ as the least quantity of moves to move a chess king from the cell $A$ to cell $B$. We marked $n$ cells on the table $110\\times 110$ such that the distance between any two cells is not equal to $15$. Determine the greatest value of $n$."
+        },
+        {
+            "author": {
+                "name": "NTFEGAC",
+                "id": 772739
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Mar 19, 2021, 12:25 AM",
+                "year": 2021,
+                "month": 3,
+                "day": 19,
+                "hour": 0,
+                "minute": 25,
+                "formatted": "19.03.2021 00:25"
+            },
+            "text": "Hit:\nColouring the chessboard black-white now we can see that ....\nSo we can have $110^2/2$\n\nNow prove that we can not have more than this(How?)\nIf we make $110^2/2$ sets by two square Which have distance $15$ we are done"
+        },
+        {
+            "author": {
+                "name": "naman12",
+                "id": 311437
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Mar 19, 2021, 7:45 PM",
+                "year": 2021,
+                "month": 3,
+                "day": 19,
+                "hour": 19,
+                "minute": 45,
+                "formatted": "19.03.2021 19:45"
+            },
+            "text": "A bit of a narrative from yesterday:\nSpacesam: its so nice whenever you encounter a grids problem that isnt just\nSpacesam: \"HAHA PULL COLORING FROM THIN AIR GO BRRR\"\n[10 hours later and after problem is solved]\nMe: Yea it was basically \"PULL COLORING FROM THIN AIR\"\n\nBack to the problem, solved by me, Spacesam, tigershark22, and LYC.\n\nWe can note clearly $\\frac{110^2}2$ is achievable, by putting everything on a black square (note a knight move switches square parity).\n\nNow, to show this is the maximal, we'll have to show the following two moves are only possible with at least 15 moves. Both will share the following base move, which will transpose a square to the right by 24 squares, moving only below the current row, and takes exactly 12 moves:\n[asy][asy]\nsize(8cm);\npath sq = (0,0)--(0,1)--(1,1)--(1,0)--cycle;\nfor (int i=0;i<5;++i) {\nfor (int j=0;j<3;++j) {\nif ((i+j)%2==0)\nfill(shift(i,j)*sq,black);\nelse\nfill(shift(i,j)*sq,green);\n}\n}\ndraw((0.5, 2.5)--(0.5, 1.5)--(2.5,1.5),red,EndArrow);\ndraw((2.5, 1.5)--(4.5, 1.5)--(4.5,2.5),red,EndArrow);\ndot((6, 1.5));\ndot((7, 1.5));\ndot((8, 1.5));\nfor (int i=9;i<14;++i) {\nfor (int j=0;j<3;++j) {\nif ((i+j)%2==0)\nfill(shift(i,j)*sq,black);\nelse\nfill(shift(i,j)*sq,green);\n}\n}\ndraw((9.5, 2.5)--(9.5, 1.5)--(11.5,1.5),red,EndArrow);\ndraw((11.5, 1.5)--(13.5, 1.5)--(13.5,2.5),red,EndArrow);\n[/asy][/asy]\nOur first move will finish in the following way:\n[asy][asy]\nsize(4cm);\npath sq = (0,0)--(0,1)--(1,1)--(1,0)--cycle;\nfor (int i=0;i<5;++i) {\nfor (int j=0;j<3;++j) {\nif ((i+j)%2==0)\nfill(shift(i,j)*sq,black);\nelse\nfill(shift(i,j)*sq,green);\n}\n}\ndraw((0.5, 2.5)--(0.5, 1.5)--(2.5,1.5),red,EndArrow);\ndraw((2.5, 1.5)--(4.5, 1.5)--(4.5,0.5),red,EndArrow);\ndraw((4.5, 0.5)--(3.5, 0.5)--(3.5,2.5),red,EndArrow);\n[/asy][/asy]\nthis will take us a total of 27 moves to the right. The second will finish in the following way:\n[asy][asy]\nsize(4cm);\npath sq = (0,0)--(0,1)--(1,1)--(1,0)--cycle;\nfor (int i=0;i<5;++i) {\nfor (int j=0;j<6;++j) {\nif ((i+j)%2==0)\nfill(shift(i,j)*sq,black);\nelse\nfill(shift(i,j)*sq,green);\n}\n}\ndraw((0.5, 5.5)--(0.5, 4.5)--(2.5,4.5),red,EndArrow);\ndraw((2.5, 4.5)--(2.5, 2.5)--(3.5,2.5),red,EndArrow);\ndraw((3.5, 2.5)--(3.5, 0.5)--(4.5,0.5),red,EndArrow);\n[/asy][/asy]\nThis will take us 28 squares right and 5 squares down.\n\nTo show these are optimal, note we can move at most 2 squares in a direction per move, implying that we must have at least 14 moves for both of them. We finish by noting that parity forces at least 15 moves.\n\nNow, we can form a $54\\times 10$ square such that $(x,y)\\mapsto ((x+27)\\pmod{54},y)$, and a $56\\times 10$ square such that $(x,y)\\mapsto((x+28)\\pmod{56},(y+5)\\pmod{10})$ can each be divided into pairs of squares such that two squares in a pair are exactly 15 moves away. Repeating this 11 times below (flipping the direction from moving below to above if needed, as symmetry holds), we can repeat this to form our $110\\times 110$ grid, such that we can pair up squares that are exactly 15 squares away. Thus, we're done, as we can have at most 1 of these squares per pair."
+        },
+        {
+            "author": {
+                "name": "Oksutok",
+                "id": 778151
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Apr 4, 2021, 4:53 PM",
+                "year": 2021,
+                "month": 4,
+                "day": 4,
+                "hour": 16,
+                "minute": 53,
+                "formatted": "04.04.2021 16:53"
+            },
+            "text": "But, the chess king can move diagonally.\nand solution above considers that the chess king not is Knight."
+        },
+        {
+            "author": {
+                "name": "naman12",
+                "id": 311437
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Apr 4, 2021, 7:49 PM",
+                "year": 2021,
+                "month": 4,
+                "day": 4,
+                "hour": 19,
+                "minute": 49,
+                "formatted": "04.04.2021 19:49"
+            },
+            "text": "Full disclaimer: I read \"king\" as knight! My eyes don't work."
+        }
+    ]
+}

@@ -1,0 +1,99 @@
+{
+    "source": "Azerbaijan IMO TST 2016, D3 P3",
+    "tags": [
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "IstekOlympiadTeam",
+                "id": 243907
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "May 26, 2018, 2:23 PM",
+                "year": 2018,
+                "month": 5,
+                "day": 26,
+                "hour": 14,
+                "minute": 23,
+                "formatted": "26.05.2018 14:23"
+            },
+            "text": "During a day $2016$ customers visited the store. Every customer has been only once at the store(a customer enters the store,spends some time, and leaves the store). Find the greatest integer $k$ that makes the following statement always true.\n\nWe can find $k$ customers such that either all of them have been at the store at the same time, or any two of them have not been at the same store at the same time."
+        },
+        {
+            "author": {
+                "name": "babu2001",
+                "id": 287722
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "May 28, 2018, 8:12 PM",
+                "year": 2018,
+                "month": 5,
+                "day": 28,
+                "hour": 20,
+                "minute": 12,
+                "formatted": "28.05.2018 20:12"
+            },
+            "text": "We are going to define an order $<$ on the set of $2016$ people, which we label as $X$ as follows, $x<y,(x,y)\\in X\\times X\\iff$ person $x$ left the shop before $y$ even entered the shop. Clearly this order satisfies all conditions for a partial order. Going with the usual definition, a chain wrt this order is a set of people no two of which have been at the store at the same time while an antichain is a set of people all of which have been at the store at the same time. Let the length of greatest chain and antichain be $a$ and $b$ respectively, then by definition $k=\\max(a,b)$. By Dilworth's Theorem the length of the greatest antichain is equal to the minimum number of chains required to cover the whole set $X$. Thus $\\exists$ chains $X_i,1\\leq i\\leq b$ such that $\\sum_{i=1}^b|X_i|=|X|=2016$. Now by definition $a$ is the length of the greatest chain, so $|X_i|\\leq a\\implies ab\\geq 2016$. This gives $k^2\\geq ab\\geq 2016\\implies k\\geq 45$. To show that there is indeed a case where $k$ achieves the value $45$, we let the people numbered from $45i-44$ to $45i$ enter and leave the shop at same time $\\forall 1\\leq i\\leq 44$ and let people numbered $45\\cdot44+1$ to $2016$ enter the shop together at last. None of the other entry timings should have even a moment in common. Then clearly $k=45$.\n\nThus the required greatest integer is $\\lceil\\sqrt{2016}\\rceil=45$."
+        },
+        {
+            "author": {
+                "name": "Yaghi",
+                "id": 362075
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "May 31, 2018, 9:46 AM",
+                "year": 2018,
+                "month": 5,
+                "day": 31,
+                "hour": 9,
+                "minute": 46,
+                "formatted": "31.05.2018 09:46"
+            },
+            "text": "Lemma:\nAmong any $mn+1$ closed intervals,there are either $m$ intervals that share a common point,or $n$ intervals that are pairwise disjoint.\nProof:\nWe proceed by induction on $n$.base cases are trivial.Let the intervals be $[a_1,b_1],\\dots [a_{mn+1},b_{mn+1}]$ with $b_1 \\leq b_2 \\leq \\dots \\leq b_{mn+1}$.\nAssume that among any $m$ intervals,two of them are disjoint,so there are at most $m-1$ number of $a_i$'s that are smaller than $b_1$.Put these intervals($[a_1,b_1]$ and intervals having $a_i$ smaller than $b_1$) away.There are at least $m(n-1)+1$ other intervals and we can choose $n-1$ of them that are pairwise disjoint;so these $n-1$ intervals and $[a_1,b_1]$ are $n$ disjoint intervals and we are done.\n\nIn the main problem,consider 2016 intervals $A_i=[a_i,b_i],i=1,2,\\dots 2016$ such that $A_i$ is the period of time that customer $i$ is in the store.By lemma,if we write $2016=mn+1$ there are at least $min(m,n)$ customers that satisfy the condition,so the maximum of $k$ is achieved by letting $m=n$ which is $\\lceil{\\sqrt{2015}}\\rceil=45$.\nTo show that this bound is optimal,we can easily make the equality case using the algorithm in the proof of the lemma."
+        },
+        {
+            "author": {
+                "name": "onyqz",
+                "id": 1146788
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Nov 21, 2024, 9:24 PM",
+                "year": 2024,
+                "month": 11,
+                "day": 21,
+                "hour": 21,
+                "minute": 24,
+                "formatted": "21.11.2024 21:24"
+            },
+            "text": "basically the same as above\n\nsolution[hide]We first prove the following well-known theorem, that can also be used to prove Erd\u00f6s-Szekeres:\n\nTheorem: In a poset $P$ with $ab+1$ elements we have a chain with length $a+1$ or an antichain with length $b+1$.\nProof: Suppose we don't have a chain of length at least $a+1$, so it has length at most $a$. Then by Mirsky the minimum number of antichains whose union is $P$ is at most $a$. Remove the elements of these antichains s.t. the resulting antichains are disjoint. Then we have $ab+1$ elements in at most $a$ antichains, then by pigeonhole we have some antichain with length $b+1$. $\\blacksquare$\n\nNow consider poset $(S,<)$, where $S=\\{I_1,\\dots,I_{2016}\\}$, $I_i=[a_i,b_i], \\quad 1\\leq i \\leq 2016$ are the time intervals for each person and $I_m<I_n$ iff $b_m<a_n$.\nBy our theorem, $2016=ab+1 \\leq k^2+1$, which gives that $k\\geq\\left\\lceil \\sqrt{2015} \\right\\rceil=45$.\nFinally we prove that $k=45$ by considering the groups of people $45m+1,\\dots45(m+1), \\quad 0\\leq m\\leq43$ and persons $44\\cdot 45 +1, \\dots, 2016$ entering and leaving the store at the same time. Every two groups of people don't face each other in the store.\n\nTherefore we always have a chain or an antichain of length $45$ in poset $(S,<)$. $\\square$[/hide]"
+        },
+        {
+            "author": {
+                "name": "tobiSALT",
+                "id": 1060154
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Nov 22, 2024, 7:29 AM",
+                "year": 2024,
+                "month": 11,
+                "day": 22,
+                "hour": 7,
+                "minute": 29,
+                "formatted": "22.11.2024 07:29"
+            },
+            "text": "Let $n$ be the number of customers, which is $2016$. Let $I_i = [a_i, b_i]$ be the time interval when customer $i$ is in the store. We want to find the largest integer $k$ such that there exist $k$ customers who are either all present at the same time or no two of them are present at the same time.\n\nBy Mirsky's theorem (a consequence of Dilworth's Theorem), if we have a poset of size $n$, then the size of the largest antichain is equal to the minimum number of chains needed to cover the poset.\nDefine a partial order on the intervals $I_i$ by $I_i \\le I_j$ if $b_i \\le a_j$, i.e., interval $I_i$ ends before interval $I_j$ begins.\nA chain is a set of intervals such that any two are comparable (disjoint in this case), and an antichain is a set of intervals such that any two are incomparable (intersecting in this case).\n\nWe seek the largest $k$ such that there exist $k$ intervals that form a chain or $k$ intervals that form an antichain.\nBy Erd\u0151s-Szekeres theorem, if we have a sequence of $n$ distinct numbers, there is an increasing subsequence of length $\\lceil \\sqrt{n} \\rceil$ or a decreasing subsequence of length $\\lceil \\sqrt{n} \\rceil$.\nIn this context, we want to find the largest $k$ such that in any sequence of $n$ intervals, there exists a chain of length $k$ or an antichain of length $k$.\nBy the generalization of Erd\u0151s-Szekeres theorem, if $n > rs$, then any sequence of $n$ distinct numbers has an increasing subsequence of length $r+1$ or a decreasing subsequence of length $s+1$.\nWe are looking for $k$ such that $k^2 > n$. We have $n=2016$.\nWe want $k$ such that $k^2 > 2016$.\nWe have $44^2 = 1936$ and $45^2 = 2025$.\nThus, we must have $k=45$.\nTherefore, there are either 45 pairwise disjoint intervals or 45 intervals that have a common intersection.\n\nSo our answer is $\\boxed{45}$"
+        }
+    ]
+}

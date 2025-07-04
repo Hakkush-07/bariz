@@ -1,0 +1,357 @@
+{
+    "source": "USA Winter Team Selection Test #2 for IMO 2018, Problem 1",
+    "tags": [
+        "combinatorics",
+        "TST"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "62861",
+                "id": 62861
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jan 22, 2018, 8:00 PM",
+                "year": 2018,
+                "month": 1,
+                "day": 22,
+                "hour": 20,
+                "minute": 0,
+                "formatted": "22.01.2018 20:00"
+            },
+            "text": "Let $n$ be a positive integer and let $S \\subseteq \\{0, 1\\}^n$ be a set of binary strings of length $n$. Given an odd number $x_1, \\dots, x_{2k + 1} \\in S$ of binary strings (not necessarily distinct), their majority is defined as the binary string $y \\in \\{0, 1\\}^n$ for which the $i^{\\text{th}}$ bit of $y$ is the most common bit among the $i^{\\text{th}}$ bits of $x_1, \\dots,x_{2k + 1}$. (For example, if $n = 4$ the majority of 0000, 0000, 1101, 1100, 0101 is 0100.)\n\nSuppose that for some positive integer $k$, $S$ has the property $P_k$ that the majority of any $2k + 1$ binary strings in $S$ (possibly with repetition) is also in $S$. Prove that $S$ has the same property $P_k$ for all positive integers $k$.\n\nProposed by Joshua Brakensiek"
+        },
+        {
+            "author": {
+                "name": "62861",
+                "id": 62861
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jan 22, 2018, 8:02 PM",
+                "year": 2018,
+                "month": 1,
+                "day": 22,
+                "hour": 20,
+                "minute": 2,
+                "formatted": "22.01.2018 20:02"
+            },
+            "text": "There is probably some much easier solution, but I'm going to embarrass myself and post this one.\n\nIt's easy to show that if $S$ has $P_k$, then $S$ has $P_1$. (Simply pick strings multiple times.) So we show that if $S$ has $P_1$, then it has $P_k$ for all $k$.\n\nTo this end, we demonstrate that given the 3-majority function $f_1: \\{0, 1\\}^3 \\to \\{0, 1\\}$, we can construct the $2k + 1$-majority function $f_k: \\{0, 1\\}^{2k + 1} \\to \\{0, 1\\}$ for any $k$.\n\nBy induction, it is enough to show that given the $2k + 1$-majority function $f_k$, we may construct the $2k + 3$-majority function $f_{k + 1}$. Our candidate for $f_{k + 1}$ will be a uniformly randomly chosen nested series of $f_k$s with $\\ell$ layers, for some $\\ell$ to be chosen later; we contend that for $\\ell$ sufficiently large, the probability of the candidate failing is less than 1, settling the conclusion.\n\nLet $(a_1, \\dots, a_{2k + 3}) \\in \\{0, 1\\}^{2k + 3}$ be the input vector. If there are at most $k$ 0s among $a_1, \\dots, a_{2k + 3}$, then every application of the $2k + 1$-majority function will return 1, so our candidate is valid in this case. Similar remarks hold when there are at most $k$ 1s.\n\nThus, it is enough to examine the case of $k + 1$ 0s and $k + 2$ 1s: we are aiming for our candidate to return 1. By elementary counting, there are $\\tbinom{k + 1}{k + 1} \\tbinom{k + 2}{k} = \\tfrac{(k + 2)(k + 1)}{2}$ $2k + 1$-subsets of $\\{a_1, \\dots, a_{2k + 3}\\}$ with a majority of 0. Thus, if $\\ell = 1$, the probability of our random candidate failing is $\\tfrac{(k + 2)(k + 1)/2}{(2k + 3)(2k + 2)/2} = \\tfrac{k + 2}{4k + 6} < \\tfrac{1}{3}$ for each input.\n\nWe will show that for $\\ell$ sufficiently large, the probability of our candidate failing for each input is less than $\\tbinom{2k + 3}{k + 1}^{-1}$; this implies the conclusion. Suppose that for a tower of length $\\ell$, the candidate has at most $p_{\\ell}$ chance of failure (so $p_1 < \\tfrac{1}{3}$).\n\nThen by a series of straightforward but lengthy computations, one can deduce $p_{\\ell} \\to 0$ as one would expect. (If $p_1 < \\tfrac{1}{3}$, composing more of them will lead to negligible probabilities of zero outputs.)\n\nDetails, hidden for length[hide]By summing probabilities, letting $p = p_{\\ell}$,\n\\begin{align*}\np_{\\ell + 1} & \\le \\sum_{r = k + 2}^{2k + 3} \\binom{2k + 3}{r} p^r (1 - p)^{2k + 3 - r}\\\\\n& = 1 - \\sum_{r = 0}^{k + 1} \\binom{2k + 3}{r} p^r (1 - p)^{2k + 3 - r}\\\\\n& = 1 - \\sum_{r = k + 2}^{2k + 3} \\binom{2k + 3}{r} p^{2k + 3 - r} (1 - p)^r\\\\\n& = 1 - \\sum_{r = k + 2}^{2k + 3} \\binom{2k + 3}{r} p^{r} (1 - p)^{2k + 3 - r} \\left(\\frac{1 - p}{p}\\right)^{2r - (2k + 3)}\\\\\n& = 1 - \\sum_{r = k + 2}^{2k + 3} \\binom{2k + 3}{r} p^{r} (1 - p)^{2k + 3 - r} \\left( \\frac{1 - p}{p} - \\frac{1 - p}{p} + \\left(\\frac{1 - p}{p}\\right)^{2r - (2k + 3)} \\right)\\\\\n& = 1 - \\sum_{r = k + 2}^{2k + 3} \\binom{2k + 3}{r} p^{r} (1 - p)^{2k + 3 - r} \\frac{1 - p}{p} + \\sum_{r = k + 2}^{2k + 3} \\binom{2k + 3}{r} p^{r} (1 - p)^{2k + 3 - r} \\left(\\frac{1 - p}{p} - \\left(\\frac{1 - p}{p}\\right)^{2r - (2k + 3)} \\right)\\\\\n& = 1 - \\frac{1 - p}{p} p_{\\ell + 1} + \\frac{1 - p}{p} \\sum_{r = k + 2}^{2k + 3} \\binom{2k + 3}{r} p^{r} (1 - p)^{2k + 3 - r} \\left(1 - \\left(\\frac{1 - p}{p}\\right)^{2r - (2k + 4)} \\right)\\\\\n\\end{align*}\nAdd $\\frac{1 - p}{p} p_{\\ell + 1}$ to both sides to obtain\n\\begin{align*}\n\\frac{1}{p} p_{\\ell + 1} & \\le 1 + \\frac{1 - p}{p} \\sum_{r = k + 2}^{2k + 3} \\binom{2k + 3}{r} p^{r} (1 - p)^{2k + 3 - r} \\left(1 - \\left(\\frac{1}{p} - 1\\right)^{2r - (2k + 4)} \\right)\n\\end{align*}\nSince $p < \\tfrac{1}{3}$, observe\n\\begin{align*}\n\\frac{1}{p} p_{\\ell + 1} & \\le 1 + \\frac{1 - p}{p} \\sum_{r = k + 2}^{2k + 3} \\binom{2k + 3}{r} p^{r} (1 - p)^{2k + 3 - r} \\left(1 - 2^{2r - (2k + 4)} \\right)\\\\\n& = 1 + \\frac{1 - p}{p} \\sum_{r = k + 3}^{2k + 3} \\binom{2k + 3}{r} p^{r} (1 - p)^{2k + 3 - r} \\left(1 - 2^{2r - (2k + 4)} \\right)\\\\\n& \\le 1 + \\frac{1 - p}{p} \\sum_{r = k + 3}^{2k + 3} \\binom{2k + 3}{r} p^{r} (1 - p)^{2k + 3 - r} (-3)\\\\\n& = 1 - \\frac{3(1 - p)}{p} \\sum_{r = k + 3}^{2k + 3} \\binom{2k + 3}{r} p^{r} (1 - p)^{2k + 3 - r}\\\\\n& \\le 1 - \\frac{3(1 - p)}{p} \\binom{2k + 3}{k + 3} p^{k + 3} (1 - p)^k\\\\\n& = 1 - 3 \\binom{2k + 3}{k} p^{k + 2} (1 - p)^{k + 1}\\\\\n& \\le 1 - 3 p^{k + 2} (1 - p)^{k + 1}\n\\end{align*}and so $p_{\\ell + 1} \\le p_{\\ell} - 3p_{\\ell}^{k + 3} (1 - p_{\\ell})^{k + 1}$. It follows $p_1, p_2, \\dots$ is a decreasing sequence bounded below (by zero), so it converges to a limit $L \\in [0, \\tfrac{1}{3})$. Then $L \\le L - 3L^{k + 3}(1 - L)^{k + 1}$, or $L^{k + 3}(1 - L)^{k + 1} \\le 0$, forcing $L = 0$.[/hide]\n\nIn particular, some $\\ell$ will force $p_{\\ell} < \\tbinom{2k + 3}{k + 1}^{-1}$, implying the conclusion by the union bound.\n\nRemark. This Schweitzer problem describes the set of all functions obtainable by composing 3-majority functions. The result implies that given the 3-majority function, we can construct the $2k + 1$-majority function for every $k$."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jan 22, 2018, 8:49 PM",
+                "year": 2018,
+                "month": 1,
+                "day": 22,
+                "hour": 20,
+                "minute": 49,
+                "formatted": "22.01.2018 20:49"
+            },
+            "text": "My solution was just induction. You can also use binary AND to get the construction of $(2k+1)$-majority from $3$-majority without probability, although that uses exponentially many gates I think.\nLet $M$ denote the majority function (of any length).\n\nFirst solution (induction) We prove all $P_k$ are equivalent by induction on $n \\ge 2$, with the base case $n = 2$ being easy to check by hand. (The case $n=1$ is also vacuous; however, the inductive step is not able to go from $n=1$ to $n=2$.)\n\nFor the inductive step, we proceed by contradiction; assume $S$ satisfies $P_{\\ell}$, but not $P_{k}$, so there exist $x_1, \\dots, x_{2k+1} \\in S$ whose majority $y = M(x_1, \\dots, x_k)$ is not in $S$. We contend that:\n\nClaim:  \tLet $y_i$ be the string which differs from $y$ \tonly in the $i$th bit. \tThen $y_i \\in S$.\n\nProof.  \tFor a string $s \\in S$ \twe let $\\hat s$ denote the string $s$ with the $i$th bit deleted \t(hence with $n-1$ bits). \tNow let \\[ T = \\left\\{ \\hat s \\mid s \\in S \\right\\}. \\]Since $S$ satisfies $P_\\ell$, so does $T$; \tthus by the induction hypothesis on $n$, $T$ satisfies $P_{k}$.\n\nConsequently, $T \\ni M(\\hat{x}_1, \\dots, \\hat{x}_{2k+1}) = \\hat y$. \tThus there exists $s \\in S$ such that $\\hat s = \\hat y$. \tThis implies $s = y$ or $s = y_i$. \tBut since we assumed $y \\notin S$ it follows $y_i \\in S$ instead. $\\blacksquare$\n\nNow take any $2\\ell+1$ copies of the $y_i$, about equally often (i.e.\\ the number of times any two $y_i$ are taken differs by at most $1$). We see the majority of these is $y$ itself, contradiction.\n\nSecond solution (circuit construction) Note that $P_k \\implies P_1$ for any $k$, since \\[ M( \\underbrace{a,\\dots,a}_k, \\underbrace{b,\\dots,b}_k, c ) \t= M(a,b,c) \\]for any $a$, $b$, $c$.\n\nWe will now prove $P_1 + P_k \\implies P_{k+1}$ for any $k$, which will prove the result. Actually, we will show that the majority of any $2k+3$ strings $x_1$, \\dots, $x_{2k+3}$ can be expressed by $3$ and $(2k+1)$-majorities. WLOG assume that $M(x_1, \\dots, x_{2k+3}) = 0\\dots0$, and let $\\odot$ denote binary AND.\n\nClaim:  \tWe have $M(x_1, x_2, M(x_3, \\dots, x_{2k+3})) = x_1 \\odot x_2$.\n\nProof.  \tConsider any particular bit. \tThe result is clear if the bits are equal. \tOtherwise, if they differ, \tthe result follows from the original hypothesis that \t$M(x_1, \\dots, x_{2k+3}) = 0\\dots0$ \t(removing two differing bits does not change the majority). $\\blacksquare$\n\nBy analogy we can construct any $x_i \\odot x_j$. Finally, note that \\[ M(x_1 \\odot x_2, x_2 \\odot x_3, \\dots, \tx_{2k+1} \\odot x_{2k+2}) = 0\\dots0, \\]as desired. (Indeed, if we look at any index, there were at most $k+1$ $1$'s in the $x_i$ strings, and hence there will be at most $k$ $1$'s among $x_i \\odot x_{i+1}$ for $i=1,\\dots,2k+1$.)\n\nRemark:  \tThe second solution can be interpreted in circuit language \tas showing that all ``$2k+1$-majority gates'' are equivalent. See also https://cstheory.stackexchange.com/a/21399/48303, \tin which Valiant gives a probabilistic construction to prove \tthat one can construct $(2k+1)$-majority gates from a \tpolynomial number of $3$-majority gates. \tNo explicit construction is know for this."
+        },
+        {
+            "author": {
+                "name": "qwerty137",
+                "id": 135971
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jan 23, 2018, 5:01 AM",
+                "year": 2018,
+                "month": 1,
+                "day": 23,
+                "hour": 5,
+                "minute": 1,
+                "formatted": "23.01.2018 05:01"
+            },
+            "text": "I'm not sure if this works; it seems to?\n\nThe gist of this solution is induction, and using the $2k+1$-majority function cyclically to replace our old strings with newer strings while preserving the majority of the $2k+3$ strings, and showing that eventually we can make the strings all be equal. (Obviously, if this were implemented in code or something like that, this would be really, really inefficient.)\n\nLet $M$ denote the majority function, where we can use it for any odd number of strings. We use the following to generate an algorithm:\n\nClaim: Let $k$ be a positive integer and $a_1, \\dots, a_{2k+3}$ be any set of binary strings, and denote the $j$th bit of $a_i$ as $a_{i,j}$. Then, define the $2k+3$ strings $b_i=M(a_{i+2}, a_{i+3}, \\dots, a_{i+2k+2})$ (indices taken mod $2k+3$), and denote the $j$th bit of $b_i$ as $b_{i,j}$. Then, for some bit place $j$,\n\n\nif at least $k+3$ of the $a_{i,j}$ ($i=1, \\dots, 2k+3$) are $1$'s (similarly $0$'s), then all of the $b_{i,j}$ are $1$'s (similarly $0$'s), and\n\nif $k+2$ of the $a_{i,j}$ are $1$'s (similarly $0$'s), then at least $k+2$ of the $b_{i,j}$ are $1$'s (similarly $0$'s).\n\n\nThis immediately implies that $M(a_1, \\dots, a_{2k+3})=M(b_1, \\dots, b_{2k+3})$.\n\nProof: Consider each bit place $j$. WLOG let more of the $a_{i,j}$'s be $1$s than $0$s (the proof is similar if it's the other way around).\n\nIf at least $k+3$ of the $a_{i,j}$ are $1$'s, then note that at least $(k+3)-2=k+1$ out of any $(2k+3)-2=2k+1$ consecutive strings have a $1$ in the $j$th bit, meaning that the majority of any $2k+1$ consecutive strings will have a $1$ in the $j$th bit, meaning that all of the $b_{i,j}$ (which are the $j$th bit of strings that are the majority of $2k+1$ consecutive strings) are $1$'s.\n\nNow, if $k+2$ of the $a_{i,j}$ are $1$'s, then note that $b_{i,j}=0$ if and only if both $a_{i,j}$ and $a_{i+1,j}$ are $1$'s (easy to show). The number of such $i$ such that both $a_{i,j}$ and $a_{i+1,j}$ are $1$'s is at most $k+2$ (since $k+2$ of the $a_{i,j}$ are $1$'s), but if there are $k+2$ such $i$ then that means that all of the $a_{i,j}$'s that are $1$'s must also have $a_{i-1, j}$ be $1$'s, meaning that all of the strings that have a $1$ in the $j$th bit must be adjacent, but note that the first and last strings are not adjacent because $k+2<2k+3$, contradiction. Thus, there are at most $k+1$ such $i$, meaning that at least $k+2$ of the $b_{i,j}$ are $1$'s, as desired. $\\blacksquare$\n\nNow, to get $P_1$ from $P_k$ is fairly obvious; stuff like $$M(\\underbrace{a, \\dots, a}_{k}\\underbrace{b, \\dots, b}_{k},c)=M(a,b,c)$$works (or you can take $\\left\\lfloor\\frac{2k+1}{3}\\right\\rfloor$ copies of $a$, $\\left\\lfloor\\frac{2k+2}{3}\\right\\rfloor$ copies of $b$, and $\\left\\lfloor\\frac{2k+3}{3}\\right\\rfloor$ copies of $c$).\n\nNow, we will show that $P_k\\implies P_{k+1}$; after this, the induction will follow easily. Let $a_1, \\dots, a_{2k+3}$ be any $2k+3$ strings. The nice thing about our claim from above is that the majority in the bits in a certain bit place will be nondecreasing, we can reorder the strings however we want, and if $P_k$ is true, then all of the $b_i$ are in $S$. Thus, for a permutation $\\sigma$, define the function/algorithm $A(\\sigma)$ to return $(b_1, ..., b_{2k+3})$ where $b_i=M(a_{\\sigma(i+2)}, \\dots, a_{\\sigma(i+2k+2)})$. Now, we follow the following procedure, for $j=1, ..., n$:\n\n\nIf all the strings already agree on the $j$th bit, then go to the next bit.\n\nElse, if $k+2$ of the strings have a certain bit on the $j$th bit, WLOG $1$, then choose a permutation $\\sigma$ such that the sequence $a_{\\sigma(1),j}, \\dots, a_{\\sigma(2k+3),j}$ looks like $1, 0, 1, 0, \\dots, 1, 0, 1$, and then apply $A(\\sigma)$ to get $(b_1, \\dots, b_{2k+3})$, which will replace our $a_i$'s. This will ensure that all the $b_{i,j}$ except for $b_{2k+3, j}$ are $1$s (since $2k+3$ is the only integer $i$ satisfying $a_{\\sigma(i), j}=a_{\\sigma(i+1), j}=1$). Because $2k+2$ of the strings agree on the $j$th bit, move on to the last condition.\n\nNow, if between $k+3$ and $2k+2$ of the strings have a certain bit on the $j$th bit, WLOG $1$, then let $\\sigma$ be the identity permutation and apply $A(\\sigma)$ to get $(b_1, \\dots, b_{2k+3})$, which will replace our $a_i$'s. Due to the first part of our claim, now all of the strings agree on the $j$th bit, so we move on to the next bit.\n\n\n\nEventually, when the procedure terminates at $j=n$, we note that all the strings are equal, the majority was preserved the whole time, and the majority of the strings, all of which are in $S$, must be in $S$ (since the majority of $x$ equal strings is $x$ itself). Thus, the majority of any $2k+3$ strings is in $S$, completing the inductive step.\n\n(Note that this should still work if $n$ is replaced by infinity, because while it's possible that infinitely many bit places have exactly $k+2$ strings agree, there's only finitely many combinations of $k+2$ strings that can agree on a certain bit place, and we can apply $A(\\sigma)$ enough times to cover all such combinations, and then a last application of $A(\\sigma)$ will make all the strings equal.)"
+        },
+        {
+            "author": {
+                "name": "P_ksAreAllEquivalent",
+                "id": 396686
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jan 24, 2018, 10:10 PM",
+                "year": 2018,
+                "month": 1,
+                "day": 24,
+                "hour": 22,
+                "minute": 10,
+                "formatted": "24.01.2018 22:10"
+            },
+            "text": "Solution?[hide]We will prove that $P_k$ is equivalent to $P_1$, for all $k \\in \\mathbb{N}$, which implies the problem.\n\nWe'll first show the forward implication, that is $P_k$ implies $P_1$. Assume that $P_k$ is true. We will show that for any three strings $s_1, s_2, s_3 \\in S$, their majority is also in $S$. By $P_k$, we know that the majority of $s_1, s_1,\\cdots, s_1, s_2, s_2, \\cdots, s_2, s_3$ is also in $S$, where there are $k$ $s_1$'s and $k$ $s_2$'s. We claim that this is actually the majority of $s_1, s_2, s_3$. We will show that they match in the $i$th bit, for all $i = 1, 2, \\cdots, n$. Let $a_i$ be the $i$th bit of the majority of $s_1, s_2, s_3$. Then, by definition at least two of $s_1, s_2, s_3$ have $a_i$ as their $i$th bit. Therefore, in the first majority, at least $k+1$ of them have $a_i$ as their $i$th bit, and so therefore so does their majority. Therefore, $P_k$ implies $P_1$.\n\nNow, we will show that $P_1$ implies $P_k$. Assume that $P_1$ holds. Let $f(a, b, c)$ be the majority of $a, b, c$, for all $n$-digit binary strings $a, b, c$.\nConsider any $2k+1$ strings $s_1, s_2, \\cdots, s_{2k+1} \\in S$. We wish to show that their majority is in $S$ as well.\nBy toggling the $i$th bits for particular $i$, we may assume, WLOG, that $000\\cdots0$ is their majority.\nWe will now use $P_1$ to prove that $000\\cdots0 \\in S$.\nWe will define the following multisets $M_0, M_1,\\cdots$ of $n$-digit binary strings as follows:\nLet $M_0$ = ${s_1, s_2, \\cdots, s_{2k+1}}$.\nFor $x \\geq 0$, let $M_{x+1} = \\{f(a, b, c) | a, b, c \\in M_x\\}$.\nIn this way, $|M_{x+1}| = |M_x|^3$, for all $x \\geq 0$.\nFurthermore, by induction and $P_1$, if $e \\in M_x$ for any $x$, then $e \\in S$.\nWe will show the following lemma:\nLemma. For any $\\epsilon > 0$, $i = 1, 2, \\cdots, n$, there is a $C$ so that at least $(1 - \\epsilon)|M_x|$ of the elements of $M_x$ have $0$ as their $i$th bit, for all $x \\geq C$.\n\nProof. Fix some $1 \\leq i \\leq n$. Let $N_x \\subset M_x$ be the subset of elements of $M_x$ with $0$ as their $i$th digit. Let $n_x = \\frac{|N_x|}{|M_x|}$, for each $x \\geq 0$. By assumption, $n_0 > 1/2$, $n_0 \\leq 1$.\nIf $n_0 = 1$, then $n_x = 1$ for all $x$, and the lemma is proven.\nElse, let $n_0 < 1$.\nBy a counting argument, $n_{x+1} = n_x^3 + 3n_x^2(1 - n_x) = 3n_x^2 - 2n_x^3$,                     (1)\nso that       $\\frac{n_{x+1}}{n_x} = 3n_x - 2n_x^2$. Note that the quadratic $f(t) = 3t - 2t^2$ is $>1$ on the interval $(1/2, 1)$.\nTherefore, it follows by induction that $1/2 < n_x < n_{x+1} < 1$ for all $x \\geq 0$.\nThus, since the sequence $\\{n_i\\}$ is strictly increasing and bounded above, it converges to its supremum, say $l$.\nBy (1), we have that $l = 3l^2 - 2l^3$, which gives $l = 0, l = 1,$ or $l = 1/2$ after factoring.\nSince $l \\geq n_0 > 1/2$, we must have $l = 1$.\nTherefore, there is a $C$ with $n_C \\geq 1-\\epsilon$.\nSince $\\{n_i\\}$ is increasing, this $C$ satisfies the conditions of the lemma, and the lemma is proven.\n$\\blacksquare$\n\nSelect $C_1, C_2, \\cdots, C_n$ to satisfy the conditions of the lemma for $i = 1, 2, \\cdots, n$,$ \\epsilon = \\frac{1}{2n}$.\nLet $B = \\max(C_1, C_2, \\cdots, C_n)$.\nThen, at most $n * \\frac{1}{2n} = \\frac{1}{2}$ of the elements of $M_B$ contain a $1$.\nIn other words, at least half of the elements of $M_B$ are $000\\cdots0$.\nIn particular, $000\\cdots0 \\in M_B$, so that $000\\cdots0 \\in S$, as desired\nThus, we have shown that $P_1$ implies $P_k$, for all $k \\in \\mathbb{N}$, as desired.\n\n$\\square$[/hide]"
+        },
+        {
+            "author": {
+                "name": "dgrozev",
+                "id": 96532
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Dec 31, 2018, 9:11 PM",
+                "year": 2018,
+                "month": 12,
+                "day": 31,
+                "hour": 21,
+                "minute": 11,
+                "formatted": "31.12.2018 21:11"
+            },
+            "text": "Let $m$ is an odd positive integer. By $V_m(x_1,x_2,\\dots,x_m), x_i\\in\\{0,1\\},i=1,2,\\dots,m$ we denote the boolean function (a vote function), which value equals the most common value among its arguments. It's enough to prove the following claim:\n\nLet $m_0$ be odd integer, $m_0\\geq 3$. Then for any other odd $m\\geq 3$, the function $V_m$ can be represented as composition of functions $V_{m_0}$.\nIndeed if it's true, it can be applied bitwise, at every step (of the composition) we don't leave $S$.\n\nProof of the claim: Two steps. First, $V_3$ can be represented as a composition of $V_{m_0}$. Second step, $V_m$ is a composition of some $V_3$ functions.\n1-th step) It can be checked $V_3(x_1,x_2,x_3)=V_{m_0}(x_1,x_2,x_3,x_1,x_2,x_3,\\dots)$.\n2-nd step) Let $m=2k-1, k\\geq 3$. For $k$-odd it holds:\n\\begin{align*}\n\t&V_{2k-1}(x_1,x_2,\\dots,x_{2k-1})=\\\\\n\t&V_{k}(V_3(x_1,x_2,V_{2k-3}(x_3,\\dots,x_{2k-1})),V_3(x_3,x_4,V_{2k-3}(x_1,x_2,x_5,\\dots,x_{2k-1})),\\dots\\\\\n\t&\\dots, V_3(x_{2k-3},x_{2k-2},V_{2k-3}(x_{2k-1},x_1,\\dots,x_{2k-4}))).\n\t\\end{align*}For $k$-even, it can be checked:\n\\begin{align*}&V_{2k-1}(x_1,x_2,\\dots,x_{2k-1})=\\\\\n\t&V_{k}(V_3(x_1,x_2,V_{2k-3}(x_3,\\dots,x_{2k-1})),V_3(x_3,x_4,V_{2k-3}(x_1,x_2,x_5,\\dots,x_{2k-1})),\\dots\\\\\n\t&\\dots, V_3(x_{2k-3},x_{2k-2},V_{2k-3}(x_{2k-1},x_1,\\dots,x_{2k-4})), V_3(x_{2k-2},x_{2k-1},V_{2k-3}(x_1,\\dots,x_{2k-3}))).\n\t\\end{align*}Applying consecutively the above recurrence formula, yields the result.\n\n\nComment. The problem can be generalized in the following way. Instead of the used operation \"majority\", we can consider a more general operation, which can be called a \"decision making (function)\". A boolean function $f(x_1,x_2,\\dots,x_m)$ is called a desision function if:\n(a) the value of the function changes if we change all of its arguments;\n(b) the values does not change if we replace any of the arguments by the function value.\n\nThe problem still holds if the operation \"majority\" is substituted with some \"decision\" operation. See this Miklos Schweitzer 2002 problem."
+        },
+        {
+            "author": {
+                "name": "mathaddiction",
+                "id": 524652
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Sep 16, 2020, 1:50 PM",
+                "year": 2020,
+                "month": 9,
+                "day": 16,
+                "hour": 13,
+                "minute": 50,
+                "formatted": "16.09.2020 13:50"
+            },
+            "text": "CLAIM 1. If $S$ has property $P_k$ then $S$ has property $P_{k-1}$\nProof.\nLet $a_1,a_2,...,a_{2k-1}$ be $2k-1$ elements of $S$. By shifting we can WLOG assume that $00...0$ is their major. Now notice that in each digit, there are totally at least $k$ zeros in that digit.\nNow WLOG assume $a_1=00...011...1$, with $m$ zeros and $n$ ones. Now we show by induction that there exists in $S$ a number $b_i$ with the property that its first $m+i$ digits are zero. Indeed if $b_i\\in S$, then since $a_1,a_2,...,a_{2k-1}$ have major $00...0$, there exists some $1\\leq j\\leq 2k-1$ such that the $m+i+1$ digit of it is zero. Now, the numbers\n$$a_1,a_2,...,a_{2k-1},b_i,a_j$$has at least $k+1$ zeros in each of its $m+i+1$ digits. This completes the proof of CLAIM 1. $\\blacksquare$\n\nCLAIM 2. If $S$ has property $P_k$ then $S$ has property $P_{k+1}$\nProof.\nLet $a_1,a_2,...,a_{2k+3}$ be $2k+3$ elements of $S$. Again by shifting we can WLOG assume that $00..0$ is their major. Now WLOG assume $a_{2k+3}=11...100...0$, where its first $m$ digits are all ones, and the last $n$ digits are all zeros.\nNow if there is a digit such that the value of every a's is zero then we can remove that digit.\nOtherwise, for each $m+1\\leq i\\leq m+n$, there exists some $f(i)$ such that the $i^{th}$ digit of $a_{f(i)}$ is one.\nTherefore, the major of the numbers $\\{a_{1},a_{2},...,a_{2k+2}\\}\\setminus\\{a_{f(i)}\\}$ has its first $m$ digits and the $i^{th}$ digit being zero. Denote this number by $b_i$. Now from CLAIM 1 $S$ has property $P_1$. Therefore, the major of $a_{2k+3},b_{m+1},b_{m+2}$ will have its first $m+2$ digits being zero. Let this number be $c_2$. Then for each $i$, define $c_{i+1}$ by the major of $a_{2k+3},c_{i}$ and $b_{m+i}$. It is easy to see that $c_{n}=00...0$, so we are done."
+        },
+        {
+            "author": {
+                "name": "RodwayWorker",
+                "id": 603898
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Nov 16, 2020, 2:14 PM",
+                "year": 2020,
+                "month": 11,
+                "day": 16,
+                "hour": 14,
+                "minute": 14,
+                "formatted": "16.11.2020 14:14"
+            },
+            "text": "\n\nUSA TST 2018 Problem 4 wrote:\nLet $n$ be a positive integer and let $S \\subseteq \\{0, 1\\}^n$ be a set of binary strings of length $n$. Given an odd number $x_1, \\dots, x_{2k + 1} \\in S$ of binary strings (not necessarily distinct), their majority is defined as the binary string $y \\in \\{0, 1\\}^n$ for which the $i^{\\text{th}}$ bit of $y$ is the most common bit among the $i^{\\text{th}}$ bits of $x_1, \\dots,x_{2k + 1}$. (For example, if $n = 4$ the majority of 0000, 0000, 1101, 1100, 0101 is 0100.)\n\nSuppose that for some positive integer $k$, $S$ has the property $P_k$ that the majority of any $2k + 1$ binary strings in $S$ (possibly with repetition) is also in $S$. Prove that $S$ has the same property $P_k$ for all positive integers $k$.\n\nProposed by Joshua Brakensiek\n\n\nUSA TST 2018 Problem 4 Solution[hide]We denote the Hamming distance between two strings $\\mathcal{S}_i, \\mathcal{S}_j$ as $\\mathcal{H}(\\mathcal{S}_i, \\mathcal{S}_j)$. We begin by inducting on $n$. We see that for $n = 1$ case, the statement is true. Also, for $n = 2$ case, the statement is true. Let $n = 2$ be the base case and let us say that for some positive integer $k$, the assertion that $P_t$ holds is true for all $t$ when $S \\subseteq \\{ 0, 1 \\}^k$. Let us say that for $S \\subseteq \\{ 0, 1 \\}^{k+1}$, there exist $z$ such that $P_z$ doesn't hold. We see that then there exists strings $\\mathcal{S}_1, \\mathcal{S}_2, \\mathcal{S}_3 \\dots \\mathcal{S}_{2z+1}$ such that if $M(\\mathcal{S}_1, \\mathcal{S}_2, \\mathcal{S}_3 \\dots \\mathcal{S}_{2z+1})$ denotes the majority of strings $\\mathcal{S}_1, \\mathcal{S}_2, \\mathcal{S}_3 \\dots \\mathcal{S}_{2z+1}$, then $M(\\mathcal{S}_1, \\mathcal{S}_2, \\mathcal{S}_3 \\dots \\mathcal{S}_{2z+1}) = \\mathcal{S}_{u} \\not\\in \\mathcal{S}$\n\nLet us say that $\\mathcal{H}(\\mathcal{S}_{u}, \\mathcal{S}_{p}) = 1$ for some string $\\mathcal{S}_{p}$. If the strings $\\mathcal{S}_{u}, \\mathcal{S}_{p}$ differ only at the $a^{th}$ position, we delete the $a^{th}$ position of every string in $\\mathcal{S}$ and form a new set $\\mathcal{T}$. We see that $\\mathcal{T}$ satisfies the $P_z$ property by induction hypothesis and moreover we see that if $\\mathcal{S}_i$ is replaced by $\\mathcal{T}_i$ by deleting $a^{th}$ position digit, then $M(\\mathcal{T}_1, \\mathcal{T}_2, \\mathcal{T}_3 \\dots \\mathcal{T}_{2z+1}) =  \\mathcal{T}_u = \\mathcal{T}_p\\in \\mathcal{T}$. This must mean that there exists a string $\\mathcal{S}_q$ in $\\mathcal{S}$ such that $\\mathcal{T}_q = \\mathcal{T}_u$, but we see that $\\mathcal{S}_u \\not\\in \\mathcal{S}$ and the only other string of such type is $\\mathcal{S}_p$ which means that $\\mathcal{S}_p$ belongs to $\\mathcal{S}$. Therefore, all strings at a Hamming distance of exactly $1$ from $\\mathcal{S}_u$ belong to $\\mathcal{S}$. We call these strings as $\\mathcal{S}_1, \\mathcal{S}_2 \\dots \\mathcal{S}_{k+1}$ without loss of generality (there are $k+1$ in total strings here since the number of digits of $\\mathcal{S}_u$ is $k+1$)\n\nNow, suppose $\\mathcal{S}$ satisfies $P_n$ for some natural $n$. Now, if $\\left \\lfloor \\dfrac{2n+1}{k+1}\\right \\rfloor = t$, then choose in total $t$ copies of few strings from $\\mathcal{S}_1, \\mathcal{S}_2 \\dots \\mathcal{S}_{k+1}$ and $t+1$ copies of all remaining strings such that eventually we have in total $2n+1$ not necessarily distinct strings. It can be easily seen that the majority of all these strings is $\\mathcal{S}_u$ and this must belong to $\\mathcal{S}$ as $\\mathcal{S}$ satisfies $P_n$, a contradiction which means that our assumption that $\\mathcal{S}$ doesn't satisfy $P_z$ is wrong, so $\\mathcal{S}$ satisfies $P_z$ for all naturals $z$ as desired and we are done by our induction hypothesis.[/hide]"
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Jun 9, 2021, 8:01 PM",
+                "year": 2021,
+                "month": 6,
+                "day": 9,
+                "hour": 20,
+                "minute": 1,
+                "formatted": "09.06.2021 20:01"
+            },
+            "text": "I will use induction on $n$, with the cases of $n=1$ and $n=2$ being clear by manual computations. Now suppose $n-1$, $n\\geq 3$ works, and let $S$ be a set of binary strings of length $n$ with property $P_i$ but not $P_j$. Consider a set $S'$ formed by deleting the bits in every element of $S$ in any fixed position. $S'$ clearly has property $P_i$, so by inductive hypothesis it must have property $P_j$. Since $S$ doesn't have property $P_j$, this means that if the majority of some $2i+1$ binary strings in $S$ is denoted by $x$, then for all $1 \\leq r \\leq n$ the binary string $x_r$ formed by flipping the $r$-th bit in $x$ and keeping everything else is in $S$, but not $x$.\nNow we can just consider the majority of any choice of $2i+1$ of strings in $\\{x_1,x_2,\\ldots,x_n\\}$ such that no string appears in this choice more than $i$ times, which is always possible if $n \\geq 3$. An example of this would be repeating $x_1,x_2,\\ldots,x_n$ over and stopping (for example $n=4$ and $i=4$ would give $x_1,x_2,x_3,x_4,x_1,x_2,x_3,x_4,x_1$). It is easy to see that the majority of these strings is just $x$, so $x \\in S$, which is a contradiction. Thus such a set $S$ cannot exist, as desired. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "guptaamitu1",
+                "id": 601913
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Jan 26, 2022, 10:32 AM",
+                "year": 2022,
+                "month": 1,
+                "day": 26,
+                "hour": 10,
+                "minute": 32,
+                "formatted": "26.01.2022 10:32"
+            },
+            "text": "Fix $n$ and $S$. Define $f(x_1,\\ldots,x_{2k+1})$ as the majority of $x_1,\\ldots,x_{2k+1}$. Call a $k$ good if has property $S_k$. Suppose $t$ is given to be good. We want to prove every number is good. Note $3$ is good as\n$$f(x_1,x_2,x_3) = f ( \\underbrace{ x_1, \\ldots,x_1}_{t},\\underbrace{x_2,\\ldots,x_2}_t , x_3 ) \\in S  $$Now fix any $k$ and $x_1,\\ldots,x_{2k+1}$. We will show $x = f(x_1,\\ldots,x_{2k+1})$ is in $S$.\n\nClaim:  For any $m$ bits of $x$ (with $2 \\le m \\le n$), $\\exists ~ y \\in S$ such that $x,y$ match on those $m$ bits.\nProof:  We will use induction on $m$. Base case $m=2$ is follows by PHP. Now fix $m+1$ bits, say $b_1,\\ldots,b_{m+1}$. We know there are $y_1,y_2,y_3$ such that $y_1,y_2,y_3$ match $x$ on $\\{b_1,b_{m+1}\\},\\{b_1,\\ldots,b_m\\},\\{b_2,\\ldots,b_{m+1} \\}$, respectively. Then $f(y_1,y_2,y_3)$ matches $x$ on $b_1,\\ldots,b_{m+1}$, proving our Claim (recall $3$ was good). $\\square$\n\nTaking $m=n$ in the above Claim solves the problem. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "L567",
+                "id": 554221
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Feb 8, 2022, 8:32 AM",
+                "year": 2022,
+                "month": 2,
+                "day": 8,
+                "hour": 8,
+                "minute": 32,
+                "formatted": "08.02.2022 08:32"
+            },
+            "text": "Induct on $n$, with the base cases of $n = 1,2$ being direct. Suppose its true until $n-1$ and we wish to prove it for $n$. Suppose $S$ has the property $P_k$ for some $k$ but there is an $m$ such that $S$ does not have $P_m$ and say the $2m+1$ strings which make this fail are $s_1, s_2, s_3, \\cdots, s_{2m+1}$.\n\nSuppose we ignore the $z$th digit of each string, then by the induction hypothesis, since these satisfy $P_k$ and hence $P_m$, we have that there is some string in $S$ which agrees with the majority on all digits except the $z$th one. Doing this for all values of $z$, assume $p_i$ for $1 \\le i \\le n$ differs from the majority (say this is $z_m$) in the $i$th digit. Since $n \\ge 3$, we can choose $p_1, p_2, p_3$ each $\\left \\lfloor \\frac{2k+1}{3} \\right \\rfloor$ times (and maybe one or two extra of some if needed but whatever). Note that if we consider a single digit, two of $p_1, p_2, p_3$ agree with $z_m$ on this while the other doesn't. Since the number of times they've been chosen is like this, the majority of these $2k+1$ strings is $z_m$ which is not in $S$, contradicting the fact that $S$ had $P_k$, so we are done. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "Garygogogo",
+                "id": 768581
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Sep 1, 2022, 4:58 AM",
+                "year": 2022,
+                "month": 9,
+                "day": 1,
+                "hour": 4,
+                "minute": 58,
+                "formatted": "01.09.2022 04:58"
+            },
+            "text": "Actually, we can view this problem from hypercube!\nInduct on $n$.\nFor every string $s$ that is not in $S$.\nIf one of its neighbors on $Q_n$ is not in $S$ too,\nthen looking from that direction on hypercube and using the induction hypothesis, $s$ can't express as the majority of strings in $S$.\nOtherwise, all of $s$ neighbots are in $S$ too, then it can be express as the majority of $2k+1$ strings in $S$, contradiction!"
+        },
+        {
+            "author": {
+                "name": "Inconsistent",
+                "id": 478350
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Dec 20, 2022, 11:33 PM",
+                "year": 2022,
+                "month": 12,
+                "day": 20,
+                "hour": 23,
+                "minute": 33,
+                "formatted": "20.12.2022 23:33"
+            },
+            "text": "Simply construct inductively by permuting in a spaced out manner the maj of several $\\text{maj}(\\text{maj}(a, b, c, d, e), f, g)$ to show that $3$ implies $3+5$ implies $3+7$ implies $3+9$ and so on, and everything implies $3$ because $\\text{maj}(a, a, a, b, b, c, c) = \\text{maj}(a, b, c)$."
+        },
+        {
+            "author": {
+                "name": "huashiliao2020",
+                "id": 610901
+            },
+            "post_number": 16,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/1/c/afd7cabdb14c61d15650a598ef9c22932241a2.png",
+                    "name": "sdvsdvs.png"
+                }
+            ],
+            "date": {
+                "str": "Sep 12, 2023, 8:46 AM",
+                "year": 2023,
+                "month": 9,
+                "day": 12,
+                "hour": 8,
+                "minute": 46,
+                "formatted": "12.09.2023 08:46"
+            },
+            "text": "Surprised there's not many posts on this."
+        },
+        {
+            "author": {
+                "name": "YaoAOPS",
+                "id": 552480
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Sep 16, 2023, 8:05 PM",
+                "year": 2023,
+                "month": 9,
+                "day": 16,
+                "hour": 20,
+                "minute": 5,
+                "formatted": "16.09.2023 20:05"
+            },
+            "text": "Define $M$ as the function from a multiset to its majority.\nSuppose that $P_k$ holds for $k > 1$ on set $S$. It remains to show that $P_{k+1}$ and $P_{k-1}$ hold as well.\nWe first show $P_{k-1}$ holds.\nSuppose we have strings $x_1, x_2, \\dots x_{2k-1}$.\nThen, we claim that the set of strings \\begin{align*} &M(\\{x_1, x_2, \\dots x_{2k-1}, x_1, x_2\\}) \\\\ &M(\\{x_1, x_2, \\dots x_{2k-1}, x_2, x_3\\}) \\\\ &\\dots \\\\ &M(\\{x_1, x_2, \\dots x_{2k-1}, x_{2k-1}, x_{1}\\}) \\\\ \\end{align*}has the same majority.\nConsider each of the $n$ bytes individually. WLOG assume there are more $0$s than $1$s.\nThen, if there is not exactly one $0$ than $1$ this follows easily.\nElse, the value of majority on that byte of $M(\\{x_1, x_2, \\dots x_{2k-1}, x_i, x_{i+1}\\})$ can only be $1$ if both $x_i, x_{i+1}$ have a $1$. This can only occur at most $k-2$ times, so the majority remains the same.\nFurthermore, the majority increases in size.\nThus, by repeating the process we can preserve the process while eventually convergine entirely on the same string, which then is in $S$ by the inductive hypothesis.\n$P_{k+1}$ is similar but instead it involves removing $x_i, x_{i+1}$ to create the new set of strings."
+        },
+        {
+            "author": {
+                "name": "Cusofay",
+                "id": 788143
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Feb 9, 2024, 2:52 PM",
+                "year": 2024,
+                "month": 2,
+                "day": 9,
+                "hour": 14,
+                "minute": 52,
+                "formatted": "09.02.2024 14:52"
+            },
+            "text": "Storage:[hide]Define $f(x_1,x_2,\\cdots,x_{2k+1})$ as the majority of $ x_1,x_2,\\cdots,x_{2k+1}$ and let us call an integer \"nice\" iff $S$ has the property $P_k$. Suppose that $r$  is nice.\nObviously $1$ is nice. We also know that $3$ is nice since :\n$$f(x_i,x_j,x_l)=f(x_i,\\cdots,x_i,x_j,\\cdots ,x_j,x_l) \\in S $$where $x_i$ and $x_j$ appear \"$r$\" times each.\nNow we will prove that for any $2\\leq m \\leq n $ digits of $f(x_1,x_2,\\cdots,x_{2k+1})$ there exist a number $y \\in S$ that has the same $m$ digits as $f(x_1,x_2,\\cdots,x_{2k+1})$.\nWe will induct on $m$\n\n$Base$ $case$: $m=2$ trivial by PHP\nAssume the claim holds for $m$.Pick any $m+1$ digits, say $d_1,\\cdots,d_{m+1}$.  From the base case and the hypothesis, we know that there exists $y_1;y_2,y_3 \\in S$ that share $(d_1,d_{m+1})$,$(d_2,\\cdots,d_{m+1})$,$(d_1,\\cdots,d_m)$ with\n$f(x_1,x_2,\\cdots,x_{2k+1})$ respectively. Clearly , $f(y_1,y_2,y_3)$ share the same $m$ digits with $f(x_1,x_2,\\cdots,x_{2k+1})$, and since $3$ is nice then $f(y_1,y_2,y_3) \\in S$\nAnd this ends the problem by taking $m=n$\n\n$$\\mathbb{Q.E.D.}$$[/hide]"
+        },
+        {
+            "author": {
+                "name": "dolphinday",
+                "id": 386242
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Mar 12, 2024, 10:06 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 12,
+                "hour": 22,
+                "minute": 6,
+                "formatted": "12.03.2024 22:06"
+            },
+            "text": "We will do induction on $n$ and also FTSOC $S$ has some property $P_k$ but not $P_m$.\nOur base cases of $n = 1, 2$ are both true.\nThen let $\\mathcal{I}(s)$ be the operation that deletes the $i$th digit of a given string(s) and let $\\mathcal{M}(x_1, \\dots, x_{2t + 1})$ be the majority of said set.\nSince $S$ has property $P_k$, $\\mathcal{M}(x_1, \\dots, x_{2k+1}) \\in S$ so it follows that $\\mathcal{I}(\\mathcal{M}(x_1, \\dots, x_{2k+1})) \\in \\mathcal{I}(S)$ so by the induction hypothesis, we have $\\mathcal{I}(\\mathcal{M}(x_1, \\dots, x_{2t+1})) \\in \\mathcal{I}(S)$. Then from this we find that $r = \\mathcal{M}(x_1, \\dots, x_{2m+1})$ is either $\\in S$(contradiction) or it differs in the $i$th digit from $r$.\nHowever, we can cyclically vary $t$ to get a set of $2k + 1$ strings that differ in one(not necessarily pairwise distinct) spot. Given that $S$ has property $P_k$, we can take the majority of these strings to obtain $r \\in S$, contradiction."
+        },
+        {
+            "author": {
+                "name": "shendrew7",
+                "id": 1053834
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Apr 1, 2024, 5:54 AM",
+                "year": 2024,
+                "month": 4,
+                "day": 1,
+                "hour": 5,
+                "minute": 54,
+                "formatted": "01.04.2024 05:54"
+            },
+            "text": "Since $n=1$ is trivial, we use induction on $n$ starting with base case $n=2$. Fixing a value of $i$ and given string $s$, define $s'$ as the string with bit $i$ removed. Assume FTSOC that $S$ does not satisfy property $P_j$ for some $j$. Suppose $m$ is the majority of $\\{x_1,\\ldots,x_{2j+1}\\} \\in S$.\n\nSince $S'$ is a set of strings with length $n-1$, it does satisfy $P_j$, so $m' \\in S'$ but $m \\not\\in S$.\nConsequently, the string which differs $m$ only in bit $i$, which we denote as $m^*$, must be in $S$. We then vary $i$.\nConstruct a set of $2k+1$ $m^*$s with $\\left\\lfloor \\frac{2k+1}{n} \\right\\rfloor$ of each plus some left over. Its majority is then $m$, contradiction. $\\blacksquare$\n\n"
+        },
+        {
+            "author": {
+                "name": "joshualiu315",
+                "id": 428306
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Dec 3, 2024, 5:48 AM",
+                "year": 2024,
+                "month": 12,
+                "day": 3,
+                "hour": 5,
+                "minute": 48,
+                "formatted": "03.12.2024 05:48"
+            },
+            "text": "We apply induction on $n$. The base cases $n=1$ and $n=2$ are easy to check by hand. For the inductive step, FTSOC suppose that for some $n$, $S$ has the property $P_j$ but not the property $P_k$.\n\nThis implies that there are $2k+1$ strings $x_1, x_2, \\dots, x_{2k+1}$ such that their majority $y = \\mathcal{M}(x_1, x_2, \\dots, x_{2k+1}) \\notin S$. Then, let the string that only differs from $y$ in the $i$th bit be $y_i$.\n\n\nClaim: For all $i = 1, 2, \\dots, n$, $y_i \\in S$.\n\nProof: For an arbitrary $i$, let $s'$ be the string $s$ with the $i$th bit deleted. Define a new set\n\n\\[T = \\{s' \\mid s \\in S\\}\\]\nSince $S$ satisfies $P_j$, we know that $T$ also satisfies $P_j$. Thus, $T$ satisfies $P_k$ by the inductive hypothesis. Hence, we know that $y' = \\mathcal{M}(x_1', x_2', \\dots, x_{2k+1}') \\in T$. This implies that there exists $s \\in S$ such that $s' = y'$, and because $y \\notin S$, we get $y_i \\in S$. $\\square$\n\n\nWe construct a set with $2j+1$ copies of the $y_i$ distributed roughly evenly among themselves; this set has majority $y$, a contradiction. $\\blacksquare$"
+        }
+    ]
+}

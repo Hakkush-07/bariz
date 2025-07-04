@@ -1,0 +1,101 @@
+{
+    "source": "Turkey Olympic Revenge 2024 P3",
+    "tags": [
+        "graph theory",
+        "invariant",
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "egxa",
+                "id": 771032
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Aug 6, 2024, 4:09 PM",
+                "year": 2024,
+                "month": 8,
+                "day": 6,
+                "hour": 16,
+                "minute": 9,
+                "formatted": "06.08.2024 16:09"
+            },
+            "text": "In a simple graph $G$, an operation is defined as taking two neighbor vertices $u,v$ which have a common neighbor, deleting the edge between $u,v$ and adding a new vertex $w$ whose neighbors are exactly the common neighbors of $u$ and $v$. Starting with the complete graph $G=K_n$ where $n\\ge 3$ is a positive integer, find the maximum number of operations that can be applied.\n\nProposed by Deniz Can Kara\u00e7elebi"
+        },
+        {
+            "author": {
+                "name": "crezk",
+                "id": 422469
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Aug 6, 2024, 5:59 PM",
+                "year": 2024,
+                "month": 8,
+                "day": 6,
+                "hour": 17,
+                "minute": 59,
+                "formatted": "06.08.2024 17:59"
+            },
+            "text": "hint[hide]If I understand the problem correctly, the answer will be as follows:\nOne to One correspondence with terms:\n$(n-2)+(n-2)(n-3)+(n-4)+(n-4)(n-5)+(n-6)+(n-6)(n-7)....=C(n,3)\\rightarrow 1+(n-2)+1+(n-4)+1+(n-6)+...$[/hide]"
+        },
+        {
+            "author": {
+                "name": "sami1618",
+                "id": 603010
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Aug 6, 2024, 6:00 PM",
+                "year": 2024,
+                "month": 8,
+                "day": 6,
+                "hour": 18,
+                "minute": 0,
+                "formatted": "06.08.2024 18:00"
+            },
+            "text": "I do not think it is that as you can get at least $2^n-n-1$ with induction."
+        },
+        {
+            "author": {
+                "name": "CBMaster",
+                "id": 1112123
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Aug 6, 2024, 7:55 PM",
+                "year": 2024,
+                "month": 8,
+                "day": 6,
+                "hour": 19,
+                "minute": 55,
+                "formatted": "06.08.2024 19:55"
+            },
+            "text": "\n\nsami1618 wrote:\nI do not think it is that as you can get at least $2^n-n-1$ with induction.\n\n\nI think you mean $2^{n-1}-n$. The maximal number for $n=3$, $4$ is $1$, $4$ each. It's easy to prove it by showing we can make star graph size $2^{n-1}$ from $K_n$ using induction."
+        },
+        {
+            "author": {
+                "name": "AnSoLiN",
+                "id": 439600
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Aug 7, 2024, 12:11 AM",
+                "year": 2024,
+                "month": 8,
+                "day": 7,
+                "hour": 0,
+                "minute": 11,
+                "formatted": "07.08.2024 00:11"
+            },
+            "text": "Answer: $2^{n-1}-n$\n\nLet's define the \"size\" of a graph as the number of complete subgraphs of it with at least 2 vertices. In the beginning, the size of $G=K_n$ is $2^n-n-1$.\n\nClaim. The size of the graph decreases by exactly 1 after every operation.\nProof. Say the operation is applied to the vertices $a$ and $b$. Let's assume their common neighbors are $c_1,c_2,\\cdots,c_m$. Let $d$ be the newly added vertex. For any subset $C$ of $\\{c_1,c_2,\\cdots,c_m\\}$, except for the empty set, if $\\{a,b\\}\\cup C$ is the vertices of a complete graph, then this complete graph breaks, and the complete graph with vertices $C\\cup\\{d\\}$ is formed. In the case when $C=\\varnothing$, since we do not count single points as complete subgraphs, $\\{a,b\\}$ breaks, but no other complete subgraph is formed corresponding to this. Therefore, the number of complete subgraphs decreases by one.\n\nClaim. Graph remains connected after an operation.\nProof. To be able to perform an operation to vertices $a$ and $b$, they need to have an at least one common neighbor, say $c$. The path $a-c-b$ makes up for the deficiency of $a-b$.\n\nAfter $x$ operations, we reach a graph with $n+x$ vertices with \"size\" $2^n-n-1-x$. A connected graph with $n+x$ vertices has at least $n+x-1$ edges (when it is a tree). All edges are complete subgraphs with 2 vertices, therefore, $2^n-n-1-x\\geq n+x-1$. This means $x\\leq 2^{n-1}-n$.\n\nNow, it remains to give a procedure with this many operations. In the described procedure, all leaf vertices are ignored since they do not contribute anything. Denote by $\\boxed{n\\rightarrow n-1}$ the procedure for reaching $K_{n-1}$ from $K_n$. We will show that we can do the procedure $\\boxed{n\\rightarrow n-1}$ in $2^{n-2}-1=(2^{n-1}-n)-(2^{n-2}-(n-1))$ operations and since $\\boxed{3\\rightarrow 2}$ takes 1 operation, induction will do the rest of the work.\n\nLet's assume the vertices of the $K_n$ initial graph are $P_1,P_2,\\cdots, P_n$. We will perform the operation to edges $P_1P_2,P_1P_3,P_1P_4,\\cdots,P_1P_n$ respectively, and after removing each of those edges, we will remove the excess and finally reach $P_2P_3\\cdots P_n$, the graph $K_{n-1}$.\n\nAfter the operation for $P_1P_2$, we get a $K_{n-1}$ with vertices $P_3P_4P_5\\cdots P_{n+1}$ where $P_{n+1}$ is the newly added vertex. We can get rid of $P_{n+1}$ with the procedure $\\boxed{n-1\\rightarrow n-2}$. Similarly, after the operation for $P_1P_3$, we get a $K_{n-2}$ including the newly added vertex and again with the procedure $\\boxed{n-2\\rightarrow n-3}$, we get rid of it. Therefore,\n\n\\begin{align*}\n\\boxed{n\\rightarrow n-1}&=1+\\boxed{n-1\\rightarrow n-2}\\\\\n&+1+\\boxed{n-2\\rightarrow n-3}\\\\\n&\\vdots\\\\\n&+1+\\boxed{3\\rightarrow 2}\\\\\n&+1\n\\end{align*}\nUsing induction one more time,\n\\begin{align*}\n\\boxed{n\\rightarrow n-1}&=1+(2^{n-2}-1)\\\\\n&+1+(2^{n-3}-1)\\\\\n&\\vdots\\\\\n&+1+(2^1-1)\\\\\n&+1+(2^0-1)\n\\end{align*}we get $\\boxed{n\\rightarrow n-1}=2^{n-1}-1$ as desired."
+        }
+    ]
+}

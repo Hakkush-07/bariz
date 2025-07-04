@@ -1,0 +1,262 @@
+{
+    "source": "ISL 2022 A7",
+    "tags": [
+        "algebra",
+        "polynomial"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "CyclicISLscelesTrapezoid",
+                "id": 851396
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2023, 7:40 AM",
+                "year": 2023,
+                "month": 7,
+                "day": 9,
+                "hour": 7,
+                "minute": 40,
+                "formatted": "09.07.2023 07:40"
+            },
+            "text": "For a positive integer $n$ we denote by $s(n)$ the sum of the digits of $n$. Let $P(x)=x^n+a_{n-1}x^{n-1}+\\cdots+a_1x+a_0$ be a polynomial, where $n \\geqslant 2$ and $a_i$ is a positive integer for all $0 \\leqslant i \\leqslant n-1$. Could it be the case that, for all positive integers $k$, $s(k)$ and $s(P(k))$ have the same parity?"
+        },
+        {
+            "author": {
+                "name": "Tintarn",
+                "id": 212018
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2023, 7:50 AM",
+                "year": 2023,
+                "month": 7,
+                "day": 9,
+                "hour": 7,
+                "minute": 50,
+                "formatted": "09.07.2023 07:50"
+            },
+            "text": "That was a nice one! Here is my solution which is different from the official solution and does not need that $P$ is monic. Indeed, it is quite natural if one starts by considering the case of small degree. Solution[hide]The key is to note that\n\\[P(x+10^t)=P(x)+10^tP'(x)+10^{2t} \\frac{P''(x)}{2}+10^{3t} \\frac{P'''(x)}{6}+\\dots,\\]a variant of the Taylor Series (but of course the sum is finite). Also note that the polynomials $\\frac{P^{(k)}(x)}{k!}$ still have integer coefficients. Now, if $t$ is sufficiently large, we conclude that\n\\[s(P(x+10^t))=s(P(x))+s(P'(x))+s\\left(\\frac{P''(x)}{2}\\right)+\\dots\\]since the blocks are separated. Considering the initial congruence\n\\[s(x)+s(P(x)) \\equiv 0 \\pmod{2}\\]for $x+10^t$ and for $x$, we obtain that\n\\[s(1)+s(P'(x))+s\\left(\\frac{P''(x)}{2}\\right)+\\dots \\equiv 0 \\pmod{2}.\\]Hence we have replaced the condition by a similar one, with more polynomials, but all of lower degree. We can now iterate the same argument, applied to each summand polynomial separately. In each case, the maximum degree of the polynomials is decreased by one and, crucially, there is always exactly one polynomial of highest degree.\n\nAfter $n-1$ steps, we will therefore end up with a condition saying that $s(ax+b)$ is constant for some linear polynomial $ax+b$ with $a>0$. But this is easily seen to be impossible:\n\nReplacing $x$ by $10^tx$ again, we can w.l.o.g. assume that $b=0$. By rescaling $a$ again, we may then assume that it is coprime to $10$ and then that it is $10^k+1$. But then $x=1$ and $x=10^k+9$  lead to a contradiction.[/hide]"
+        },
+        {
+            "author": {
+                "name": "BaishuakRayimbek",
+                "id": 541036
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2023, 8:46 AM",
+                "year": 2023,
+                "month": 7,
+                "day": 9,
+                "hour": 8,
+                "minute": 46,
+                "formatted": "09.07.2023 08:46"
+            },
+            "text": "my solution[hide]Answer: There is no such polynomial.\n\nFor any non-negative integers $c, m$ and variable $x$ call $S(cx^m)$ an S-monomial.\n\nCrucial Lemma: Let $Q(x)=b_mx^m+ \\ldots +b_0$ be any polynomial with positive integer coefficients. Then for any $x \\in \\mathbb{Z}^+$, for a sufficiently large $l \\in \\mathbb{Z}^+$, $S(Q(10^lx))$ can be split into a sum of S-monomials:\n$$S(Q(10^lx)) = S(10^{lm}b_mx^m+10^{l(m-1)}b_{m-1}x^{m-1}+ \\ldots +b_0) = S(b_mx^m)+S(b_{m-1}x^{m-1})+ \\ldots +S(b_0).$$This is true because if $l$ is such that $10^l>b_ix^i$ for each $i = 0, \\ldots, m$, the number of zeros after $b_ix^i$ in $10^{li}b_ix^i$ is greater than the number of digits in $10^{l(i-1)}b_{i-1}x^{i-1}$, i.e. $Q(10^lx)$ is of the form $\\overline{(b_mx^m)0..0(b_{m-1}x^{m-1})0...0(b_0)0..0}$. It follows that the digitsum of $Q$ becomes the sum of digitsums of each of its compononents.\n\nLet's apply this lemma to $2 \\mid S(P(k))+S(k)$. $\\forall k$ $\\exists l \\in \\mathbb{Z}^+$\n$2 \\mid S(P(10^lk))+S(10^lk)=S(a_nk^n)+ \\ldots +S(a_0)+S(k)$\nNow writing this for $k+1$ and subtracting:\n$2 \\mid \\sum_{m=0}^n (S(a_m(k+1)^m)-S(a_nk^m))+S(k+1)-S(k)$\nNotice that $a_m(k+1)^m$ is a polynomial in $k$, so we can expand and use the lemma again to get a sum of S-monomials\n$S(a_m(10^lk+1)^m)-S(a_m(10^lk)^m)=\\sum_{i=0}^{m-1} S(\\binom{m}{i} a_mk^i)$\nSince the number of such S-monomials is finite, for large enough $l$ we get $2 \\mid \\sum S(ck^{\\alpha})$\nfor a finite number of pairs of constants $c, \\alpha$ with $\\alpha \\leq n-1$ and any positive integer $k$. The result is also a sum of S-monomials, but with maximum degree smaller by $1$, and we can do the same operation again. Also every resulting sum of S-monomials will have only one S-monomial of maximum degree $m$, because it can only come from $S(c(k+1)^{m+1})-S(ck^{m+1})$, and since $n \\geq 2$, the first sum had only one S-monomial of degree $n$.\nRepeating $n$ times, we get $2 \\mid S(Ak)+\\sum_{i=1}^t S(B_i)$ for some positive integer constants $A, t, B_1, \\ldots, B_t$ and any positive integer $k$.\nLet $l$ be the smallest integer with $10^l>A$. Notice that for $k=10^l-1$, $S(10^lA-A)=S(A-1)+S(10^l-A)$ and for $k=10^{l+1}-1$, $S(10^{l+1}A-A)=S(A-1)+9+S(10^l-A)$. Hence, $S((10^{l+1}-1)A)-S((10^l-1)A)=9$, but it must be even. Contradiction, therefore such a polynomial doesn't exist.[/hide]"
+        },
+        {
+            "author": {
+                "name": "CANBANKAN",
+                "id": 426410
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2023, 2:42 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 9,
+                "hour": 14,
+                "minute": 42,
+                "formatted": "09.07.2023 14:42"
+            },
+            "text": "The general idea of my solution is to take $10^a + k \\cdot 10^b$, where $b$ is initially very large and $a>>bn$ is even larger, and consider the number of carries between two terms. This must be even. I can then gradually make $a$ closer to $bn$. Constructing $k$ such that this is odd proves that no polynomial exists.\n\nSolution[hide]Consider $a,b$ to be large compared to $k$ and $a>>b$\n\n$$P(10^a + k\\cdot 10^b) = \\sum_{j=0}^n a_j(10^a+k\\cdot 10^b)^j = \\sum_{j=0}^n \\sum_{l=0}^j \\binom jl a_j 10^{al} \\cdot (k10^b)^{j-l} = \\sum_{0\\le l\\le j\\le n} \\left(\\binom jl a_j k^{j-l}\\right) 10^{al + b(j-l)}$$\nLet $f(j,l) = \\binom jl a_jk^{j-l}10^{al+b(j-l)}$. When $a>>b$ the decimal representations of these numbers don't overlap, so we can see that\n\n$$s_{10}(P(10^a+k\\cdot 10^b)) = \\sum_{0\\le l\\le j\\le n} s_{10}\\left(\\binom jl a_jk^{j-l}\\right)$$\nThe smallest possible difference between two $al+b(j-l)$ is formed when $b$ is huge, but $a-bn$ is bounded (the other differences are unbounded so only $f(n,0), f(1,1)$ can have nonzero digits on the same bits). In this case I need to examine $l=j=1$ and $l=0,j=n$ which correspond to $a_1 10^{a} + a_nk^n 10^{bn}$\n\nIn other words, we see our problem as follows: we want to show that there exists $c=a-bn\\ge 0$ and $k$ such that in the addition of $a_1 10^c + a_nk^n$, the number of carries is odd. If we prove this, we can take $b$ to be very very large (compared to $a_j, k, n$) and $a=bn+c$ which works.\n\nLet $t$ be the length of the longest continuous string of 9's starting from the (tens) digit of $a_1$.\n\nCase 1: $t$ is even. Then setting the leading digit of $a_nk^n$ to be 10-(units digit of $a_1$) and make sure that $c = \\lfloor \\log_{10} a_nk^n \\rfloor + 1$ gives $t+1$ carries (as the leading digit of $a_nk^n$ and smallest nonzero digit of $a_110^c$ align).\n\nCase 2: $t$ is odd. We make  $a_nk^n$ have 10 as the leftmost two digits and then align the 1 with the 10s digit of $a_1$. The number of carries is $t$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "alinazarboland",
+                "id": 522864
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2023, 4:40 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 9,
+                "hour": 16,
+                "minute": 40,
+                "formatted": "09.07.2023 16:40"
+            },
+            "text": "Just note that $P(x+10^t)-P(x)$ is a polynomial of degree less than $degP$and for arbitrary fix $x$ and large $t$ , we'll have a polynomial $Q$ st the condition still holds for some integer polynomial $Q$ with degree less than $deg P$. Continuing this we'll get the condition for $ax+b$ ; that is : $s(ax+b)+s(x)$ is even. But for $x=y.10^s$ , it's gonna be $s(ay)+s(b)+s(y)$ but $s(ay)+s(y)$ can be either odd or even , since $s(ka)(mod2)$ is achievable where $k$ is any positive integer and clealry it can be either even or odd. So the final answer is no."
+        },
+        {
+            "author": {
+                "name": "Tintarn",
+                "id": 212018
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2023, 5:08 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 9,
+                "hour": 17,
+                "minute": 8,
+                "formatted": "09.07.2023 17:08"
+            },
+            "text": "\n\nalinazarboland wrote:\nJust note that $P(x+10^t)-P(x)$ is a polynomial of degree less than $degP$and for arbitrary fix $x$ and large $t$ , we'll have a polynomial $Q$ st the condition still holds for some integer polynomial $Q$ with degree less than $deg P$.\n\nDifferencing (and hence reducing the degree) is exactly the idea in my solution in #2, but I do not see how your idea works. Could you make it more precise?"
+        },
+        {
+            "author": {
+                "name": "TheUltimate123",
+                "id": 265663
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2023, 5:47 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 9,
+                "hour": 17,
+                "minute": 47,
+                "formatted": "09.07.2023 17:47"
+            },
+            "text": "The answer is no. We claim:\n\nClaim:      There are large positive integers \\(C\\) and \\(D\\)     such \\(C\\gg D\\gg0\\) such that if     \\[Q(x)=Cx^4+Cx^3-Dx^2+Cx+C,\\]then the polynomial \\(P(Q(x))\\)     has all coefficients positive.\n\nProof.      Note that \\((x^4+x^3+x+1)^n\\) has terms     of all degrees 0, 1, \\ldots, \\(x^{4n}\\)     with coefficients at least 1.\n\nThen the modification     \\((x^4+x^3-\\varepsilon x^2+x+1)^n\\)     decreases coefficients by a polynomial amount in \\(\\varepsilon\\)     which tends to 0 as \\(\\varepsilon\\to0^+\\),     so there is a sufficiently small choice of \\(\\varepsilon\\)     for which the signs of the coefficients     of \\((x^4+x^3+x+1)^n\\) are not affected.\n\nThen for large \\(C\\) and \\(D\\approx C\\varepsilon\\),     we may set \\(Q(x)=Cx^4+Cx^3-Dx^2+Cx+1\\),     and the \\(Q(x)^n\\) term dominates. \\(\\blacksquare\\)\n\nThen for \\(r\\) greater than the number of digits in all the coefficients of \\(Q\\) and \\(P\\circ Q\\), we may find constants \\(a\\) and \\(b\\) such that \\[s(Q(10^r))=9r+a\\quad\\text{and}\\quad s(P(Q(10^r)))=b\\]since incrementing \\(r\\) creates an additional digit of 9 in \\(Q(10^r)\\) generated by the \\(x^2\\) term and no additional nonzero digits in \\(P(Q(10^r))\\). Then one of \\(k=10^r\\) and \\(k=10^{r+1}\\) must fail."
+        },
+        {
+            "author": {
+                "name": "blackmetalmusic",
+                "id": 838751
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2023, 9:02 AM",
+                "year": 2023,
+                "month": 7,
+                "day": 17,
+                "hour": 9,
+                "minute": 2,
+                "formatted": "17.07.2023 09:02"
+            },
+            "text": "\n\nTintarn wrote:\nThat was a nice one! Here is my solution which is different from the official solution and does not need that $P$ is monic. Indeed, it is quite natural if one starts by considering the case of small degree. Solution[hide]The key is to note that\n\\[P(x+10^t)=P(x)+10^tP'(x)+10^{2t} \\frac{P''(x)}{2}+10^{3t} \\frac{P'''(x)}{6}+\\dots,\\]a variant of the Taylor Series (but of course the sum is finite). Also note that the polynomials $\\frac{P^{(k)}(x)}{k!}$ still have integer coefficients. Now, if $t$ is sufficiently large, we conclude that\n\\[s(P(x+10^t))=s(P(x))+s(P'(x))+s\\left(\\frac{P''(x)}{2}\\right)+\\dots\\]since the blocks are separated. Considering the initial congruence\n\\[s(x)+s(P(x)) \\equiv 0 \\pmod{2}\\]for $x+10^t$ and for $x$, we obtain that\n\\[s(1)+s(P'(x))+s\\left(\\frac{P''(x)}{2}\\right)+\\dots \\equiv 0 \\pmod{2}.\\]Hence we have replaced the condition by a similar one, with more polynomials, but all of lower degree. We can now iterate the same argument, applied to each summand polynomial separately. In each case, the maximum degree of the polynomials is decreased by one and, crucially, there is always exactly one polynomial of highest degree.\n\nAfter $n-1$ steps, we will therefore end up with a condition saying that $s(ax+b)$ is constant for some linear polynomial $ax+b$ with $a>0$. But this is easily seen to be impossible:\n\nReplacing $x$ by $10^tx$ again, we can w.l.o.g. assume that $b=0$. By rescaling $a$ again, we may then assume that it is coprime to $10$ and then that it is $10^k+1$. But then $x=1$ and $x=10^k+9$  lead to a contradiction.[/hide]\n\n\nwhere can I find the official solutions?imo website hasn't published 2022 isl at all despite the fact that the 2023 competition ended 4 days ago\nThat's a bit wierd\n(brilliant solution btw)"
+        },
+        {
+            "author": {
+                "name": "Orthogonal.",
+                "id": 1023544
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2023, 9:17 AM",
+                "year": 2023,
+                "month": 7,
+                "day": 17,
+                "hour": 9,
+                "minute": 17,
+                "formatted": "17.07.2023 09:17"
+            },
+            "text": "\n\nblackmetalmusic wrote:\n\n\nTintarn wrote:\nThat was a nice one! Here is my solution which is different from the official solution and does not need that $P$ is monic. Indeed, it is quite natural if one starts by considering the case of small degree. Solution[hide]The key is to note that\n\\[P(x+10^t)=P(x)+10^tP'(x)+10^{2t} \\frac{P''(x)}{2}+10^{3t} \\frac{P'''(x)}{6}+\\dots,\\]a variant of the Taylor Series (but of course the sum is finite). Also note that the polynomials $\\frac{P^{(k)}(x)}{k!}$ still have integer coefficients. Now, if $t$ is sufficiently large, we conclude that\n\\[s(P(x+10^t))=s(P(x))+s(P'(x))+s\\left(\\frac{P''(x)}{2}\\right)+\\dots\\]since the blocks are separated. Considering the initial congruence\n\\[s(x)+s(P(x)) \\equiv 0 \\pmod{2}\\]for $x+10^t$ and for $x$, we obtain that\n\\[s(1)+s(P'(x))+s\\left(\\frac{P''(x)}{2}\\right)+\\dots \\equiv 0 \\pmod{2}.\\]Hence we have replaced the condition by a similar one, with more polynomials, but all of lower degree. We can now iterate the same argument, applied to each summand polynomial separately. In each case, the maximum degree of the polynomials is decreased by one and, crucially, there is always exactly one polynomial of highest degree.\n\nAfter $n-1$ steps, we will therefore end up with a condition saying that $s(ax+b)$ is constant for some linear polynomial $ax+b$ with $a>0$. But this is easily seen to be impossible:\n\nReplacing $x$ by $10^tx$ again, we can w.l.o.g. assume that $b=0$. By rescaling $a$ again, we may then assume that it is coprime to $10$ and then that it is $10^k+1$. But then $x=1$ and $x=10^k+9$  lead to a contradiction.[/hide]\n\n\nwhere can I find the official solutions?imo website hasn't published 2022 isl at all despite the fact that the 2023 competition ended 4 days ago\nThat's a bit wierd\n(brilliant solution btw)\n\n\nThey are still compiling the solutions document, I believe, so the document will probably be released within the next few weeks."
+        },
+        {
+            "author": {
+                "name": "Inconsistent",
+                "id": 478350
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Aug 8, 2023, 10:55 PM",
+                "year": 2023,
+                "month": 8,
+                "day": 8,
+                "hour": 22,
+                "minute": 55,
+                "formatted": "08.08.2023 22:55"
+            },
+            "text": "LOL the $10$-adic derivative coming in clutch????\n\nNotice that for large $r$, $s(P(k + 10^r)) = \\sum s(P_i(k))$ where $P_i(k)$ is the sum of the terms of order $10^{ri}$. Notice each $P_i(k)$ is polynomial in $k$, and $\\det P_i(k) = \\deg P - i$. In particular, we can remove the top term since $P$ is monic and replace it with a constant in the summation. Thus the remaining terms have maximal degree $\\deg P - 1$ with exactly one summand achieving this degree. We call this taking the $10$-adic derivative of $P$. Now suppose $s(k) \\equiv s(P(k)) \\pmod 2$. Then, we can take repeated $10$-adic derivatives on a summation form of $P(k)$ until it is written as a degree $1$ summation, meaning that every summand is constant in $k$ except a single summand, which is linear in $k$. The left hand side must be constant in $k$ as well, but $s(ak+b) \\pmod 2$ cannot be constant in $k$, so we are done."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Sep 1, 2023, 11:32 PM",
+                "year": 2023,
+                "month": 9,
+                "day": 1,
+                "hour": 23,
+                "minute": 32,
+                "formatted": "01.09.2023 23:32"
+            },
+            "text": "huge revenge arc. every polynomial digits problem is the same?\n\n\nThe answer is no. In fact, we only need that $P$ has positive leading coefficient (rephrasing the problem to ask about sufficiently large $k$). The key claim is the following:\n\nClaim: There exist positive integers $C \\gg D \\gg 0$ such that if\n$$Q(x)=Cx^7-Dx^6+Cx^5+Cx^4+Cx^3-Dx^2+Cx+C,$$then all the coefficients of $P(Q(x))$ are positive except for that of $x^{7n-1}$ (which is negative).\n\nProof: Note that $(x^7+x^5+x^4+x^3+x+1)^2$ has positive coefficients of $x^{14}$ and $x^{12}$ through $x^0$, and a coefficient of zero for $x^{13}$. Then by induction on $m\\geq 2$, $(x^7+x^5+x^4+x^3+x+1)^m$ will have positive coefficients of $x^{7m}$ and $x^{7m-2}$ through $x^0$, and a coefficient of zero for $x^{7m-1}$, because\n\nThe coefficient of $x^{7m}$ is clearly $1$ and the coefficient of $x^{7m-1}$ is clearly $0$.\nIf the coefficient of $x^i$ in $(x^7+x^5+x^4+x^3+x+1)^{m-1}$ is positive, then so is the coefficient of $x^{i+7}$ in $(x^7+x^5+x^4+x^3+x+1)^m$, which implies that $x^{7m-2}$ through $x^7$ have positive coefficients.\nLikewise, if $i$ is chosen as above, then the coefficient of $x^i$ is also positive in $(x^7+x^5+x^4+x^3+x+1)^m$, which implies that $x^{7m-9}$ through $x^0$ have positive coefficients.\n\nSince $7m-9\\geq 7$ for $m \\geq 3$, it follows that $(x^7+x^5+x^4+x^3+x+1)^n$ has positive coefficients for $x^{7n}$ and $x^{7n-2}$ through $x^0$.\n\nThen for some extremely small $\\varepsilon>0$, the polynomial $(x^7-\\varepsilon x^6+x^5+x^4+x^3-\\varepsilon x^2+x+1)^n$ should still have positive coefficients for $x^{7n}$ and $x^{7n-2}$ through $x^0$, since as $\\varepsilon \\to 0^+$ the \"perturbance\" of each of the positive coefficients of $(x^7+x^5+x^4+x^3+x+1)^n$ goes to $0$ as well. On the other hand, the coefficient of $x^{7n-1}$ is now clearly negative.\n\nFinally, pick $D$ massive and set $C \\approx D/\\varepsilon$, so $C$ is massive as well. Then the $a_nQ(x)^n$ term dominates in the expansion of $P(Q(x))$, which implies the desired result. $\\blacksquare$\n\nFor all integer $k$ sufficiently large relative to the coefficients in $Q(x)$ and $P(Q(x))$, the parity of $s(Q(10^m))$ will be the same, since incrementing $k$ by $1$ will result in the insertion of $5$ digits equal to $0$ and $2$ digits equal to $9$ in its decimal expansion. On the other hand, incrementing $k$ by $1$ results in the parity of $s(P(Q(10^m))$ changing, since we insert $7n-1$ digits equal to $0$ and $1$ digit equal to $9$ in its decimal expansion. Hence either $k=Q(10^m)$ or $k=Q(10^{m+1})$ will make $s(k)+s(P(k))$ odd. $\\blacksquare$\n\nRemark: $Q(x)$ was found through trial and error (with the goal of making the second-highest coefficient in $P(Q(x))$ negative)"
+        },
+        {
+            "author": {
+                "name": "ChanandlerBong",
+                "id": 800757
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Oct 16, 2023, 12:46 PM",
+                "year": 2023,
+                "month": 10,
+                "day": 16,
+                "hour": 12,
+                "minute": 46,
+                "formatted": "16.10.2023 12:46"
+            },
+            "text": "The answer is negative. Here is my proof, very much inspired by https://artofproblemsolving.com/community/c5h1823555p12189457.\n\nFor all positive integer $k$, we have\n$$s(x)\\equiv s(P(x))=s(x^n+\\dots+a_1x+a_0) \\pmod 2  \\quad (\\spadesuit)$$Replace $x$ with $10^h\\cdot x$ in $(\\spadesuit)$, where $h$ is an integer sufficiently large, we have\n$$s(x)\\equiv s(x^n)+\\dots+s(a_1x)+s(a_0) \\pmod 2 \\quad (\\heartsuit)$$holds for every positive integer $k$.\n\nLemma:\nFor any given integers $n\\geq 1$, $a\\neq 0$, $a_{i,j}$, and $\\epsilon_{i,j}$ $(0\\leq j\\leq n-1, i>0)$, the following can not happen:\n$$s(ax^n)+\\sum\\limits_{j=0}^{n-1}\\sum\\limits_{i}\\epsilon_{i,j}s(a_{i,j}x^j) \\equiv 0 \\pmod 2 \\quad (\\clubsuit)$$for all positive integer $x$.\n\nProof of the lemma:\nWe apply induction on $n$.\nFirst let us consider the case $n=1$. $(\\clubsuit)$ is equivalent to proving\n$$s(ax)\\equiv b \\pmod 2$$can not happen for all positive integer $x$. Suppose otherwise.\nWe may assume that $\\gcd(a,10)=1$, otherwise if $a=2^\\alpha 5^\\beta a'$ with $a'$ coprime to $10$, consider $x'=2^\\beta 5^\\alpha x$ and $b\\equiv s(ax')=s(a'x)  \\pmod 2$.\nTake $x=10^{\\text{large}}+1$ shows that $b$ is even.\nTake $x=(1+10^l+10^{2l}+\\dots+10^{(x-1)l})/a$ with $l=\\phi(a)$ shows that $b\\equiv x\\equiv 1 \\pmod 2$, contradiction!\nHence $(\\clubsuit)$ is true when $n=1$.\nSuppose that $(\\clubsuit)$ holds for $n-1$, $n>1$. For the sake of contradiction assume it is untrue for $n$.\nReplace $x$ with $10^{\\text{very large}}+x$ in $(\\clubsuit)$ to get $(\\clubsuit')$, then consider $(\\clubsuit')-(\\clubsuit)$ shows that another assertion similar to $(\\clubsuit)$ but in degree $n-1$ holds, contradiction!\nThus the lemma holds. $\\qquad \\blacksquare$\n\nObviously $\\clubsuit$ contradicts $\\heartsuit$, and we are done."
+        },
+        {
+            "author": {
+                "name": "asdf334",
+                "id": 417382
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Dec 11, 2023, 7:46 AM",
+                "year": 2023,
+                "month": 12,
+                "day": 11,
+                "hour": 7,
+                "minute": 46,
+                "formatted": "11.12.2023 07:46"
+            },
+            "text": "Hmmm here's something which is hopefully unique (and hopefully correct too, whoops)\nWill add more tomorrow in school\n\nThe answer is no. At the end of the proof, we omit the construction (I'm pretty sure it's trivial).\n\nSketch:\nStep 1: Notice that we can plug in numbers of the form\n\\[k=10^A\\cdot a+10^B\\cdot b+\\dots\\]to get quite a bit of information. In fact, it's not hard to prove that we can essentially decompose; if $k=10^A\\cdot a+10^B\\cdot b+10^C\\cdot c$, then something like\n\\[s(a)+s(b)+s(c)=\\text{some really big expression which is a sum of function }s\\text{ applied to a bunch of monomials}.\\]\nStep 2: Use PIE, this allows us to show that in the case with $n-1$ variables the sum\n\\[\\sum_{i=1}^{n-1} s\\left(\\frac{n!}{2}c_i\\cdot c_1c_2\\dots c_{n-1}\\right)+s(a_{n-1}c_1c_2\\dots c_{n-1})\\]has constant parity. Then fix the product of all variables and you can easily find a counterexample. (I think setting $n$ variables might work too.)\n\nThis feels too good to be true, I don't know. It took a lot of hard thinking though, hopefully it's correct!"
+        },
+        {
+            "author": {
+                "name": "pi271828",
+                "id": 518400
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Apr 3, 2024, 2:01 AM",
+                "year": 2024,
+                "month": 4,
+                "day": 3,
+                "hour": 2,
+                "minute": 1,
+                "formatted": "03.04.2024 02:01"
+            },
+            "text": "Literally TSTST 2019/6\n\nLemma: There exists a polynomial $Q(x)$ that has only one negative coefficient, and $P(Q(x))$ has all positive coefficients.\n\nWe choose the polynomial $$Q(x) = Ax^4 + Ax^3 - x^2 + Ax + A$$for sufficiently large $A \\neq 0 \\pmod{10}$ and prove the following claim which proves the lemma.\n\nClaim: $Q(x)^k$ has only positive coefficients\n\nEssentially, we can treat $Q(x)$  like a generating function. Take the sum of elements in a $k$-tuple that takes values from $\\{1, 2, 3, 4\\}$ and contains $2$. Define such a tuple to be \"bad\", and all other tuples to be \"good\". This sum can always be achieved by another $k$-tuple that does not contain $2$ because the $x^2$ term is in the \"middle\" of the polynomial. Now, we can just take sufficiently large $A$ to completely nullify the effects that the $x^2$ term has because there will always be another $k$-tuple to remove the influence of any bad tuples. Therefore the claim is proved.\n\nNow clearly $$P(Q(x)) = \\sum_{i=0}^{k} a_i \\cdot Q(x)^i$$which obviously has all positive coefficients because all $a_i$ are positive.\n\nNow we just take sufficiently large $i$ such that the coefficients in $P(Q(10^i))$ and $Q(10^i)$ are \"separated\" out. Simply note that by going from $i \\to i+1$, $Q(10^i)$ is incremented by $9$ because $10 \\nmid A$ so there is no carrying issues. Now, $P(Q(10^i))$ will not change because all coefficients are positive, so obviously the condition must fail for one of $\\{i, i+1\\}$"
+        }
+    ]
+}

@@ -1,0 +1,140 @@
+{
+    "source": "Vietnam TST 2021 P2",
+    "tags": [
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "CheshireOrb",
+                "id": 431721
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Apr 1, 2021, 2:16 PM",
+                "year": 2021,
+                "month": 4,
+                "day": 1,
+                "hour": 14,
+                "minute": 16,
+                "formatted": "01.04.2021 14:16"
+            },
+            "text": "In a board of $2021 \\times 2021$ grids, we pick $k$ unit squares such that every picked square shares vertice(s) with at most $1$ other picked square. Determine the maximum of $k$."
+        },
+        {
+            "author": {
+                "name": "random314",
+                "id": 465429
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Apr 1, 2021, 10:05 PM",
+                "year": 2021,
+                "month": 4,
+                "day": 1,
+                "hour": 22,
+                "minute": 5,
+                "formatted": "01.04.2021 22:05"
+            },
+            "text": "Can 2 picked squares share an edge?"
+        },
+        {
+            "author": {
+                "name": "NTFEGAC",
+                "id": 772739
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Apr 1, 2021, 11:52 PM",
+                "year": 2021,
+                "month": 4,
+                "day": 1,
+                "hour": 23,
+                "minute": 52,
+                "formatted": "01.04.2021 23:52"
+            },
+            "text": "\n\nrandom314 wrote:\nCan 2 picked squares share an edge?\n\n\nNo because then this two squares have at least two vertex"
+        },
+        {
+            "author": {
+                "name": "CheshireOrb",
+                "id": 431721
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Apr 2, 2021, 12:31 AM",
+                "year": 2021,
+                "month": 4,
+                "day": 2,
+                "hour": 0,
+                "minute": 31,
+                "formatted": "02.04.2021 00:31"
+            },
+            "text": "sorry for making this quite vague at the beginning but it is not necessarily that a square can share only one vertex with a max of one other square. It can be two vertices, however. I've adjusted to make that clear."
+        },
+        {
+            "author": {
+                "name": "EulersTurban",
+                "id": 452832
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Apr 2, 2021, 4:35 PM",
+                "year": 2021,
+                "month": 4,
+                "day": 2,
+                "hour": 16,
+                "minute": 35,
+                "formatted": "02.04.2021 16:35"
+            },
+            "text": "We shall gneralize this for any $n \\equiv 1 \\pmod{4}$.\n\nThe answer is $k_{max} = 2\\left \\lfloor \\frac{n}{2} \\right \\rfloor \\left \\lceil \\frac{n}{2} \\right \\rceil$., where we are given a $n \\times n$ grid and where $n \\equiv 1 \\pmod{4}$.\n\nNow obviously any construction is going to use the following shapes:\n[asy][asy]\nimport olympiad;\npair A=origin, B=(0.1,0), C=(0.1,0.1), D=(0,0.1);\npath p=A--B--C--D--cycle;\ndraw(p);\ndraw(shift(0.2,0)*p);\ndraw(shift(0.2,0.1)*p);\ndraw(shift(0.4,0)*p);\ndraw(shift(0.5,0)*p);\ndraw(shift(0.7,0)*p);\ndraw(shift(0.8,0.1)*p);\n[/asy][/asy]\nCall them in order of apperance, figure $a$, figure $b$, figure $c$ and figure $d$.\nDenote with the real area to be the area formed by the intersection of the perpendiculars of the lower left vertex with the perpendiculars from the upper right vertex.\n[asy][asy]\nimport olympiad;\npair A=origin, B=(0.1,0), C=(0.1,0.1), D=(0,0.1);\npath p=A--B--C--D--cycle;\ndraw(p);\ndraw(shift(0.2,0)*p);\ndraw(shift(0.2,0.1)*p);\ndraw(shift(0.4,0)*p);\ndraw(shift(0.5,0)*p);\ndraw(shift(0.7,0)*p);\ndraw(shift(0.8,0.1)*p);\ndraw((0.7,0.1)--(0.7,0.2));\ndraw((0.7,0.2)--(0.8,0.2));\ndraw((0.8,0)--(0.9,0));\ndraw((0.9,0)--(0.9,0.1));\n[/asy][/asy]\nThus we see that the real area of figures $1,2,3$ all stay the same while figure $4$ is $4$.\nCall the squares, which are distant one unit of distance around the figures the vacuum.\nObviously we don't want to have a big vacuum since, we take away a lot of possible squares, since the minimum distance between two figures must be $1$.\nObviously figure $4$ has the biggest vacuum and we won't use it., since figures $1$, $2$ and $3$ have a smaller vacuum.\n\nNow we claim that the following construction achieves the maximum.\nThe construction:\nJust use figure $2$ and start from the upper left square and make the minimal distance of $1$ between two figures.\n[asy][asy]\nimport olympiad;\npair A=origin, B=(1,0), C=(1,1), D=(0,1);\npath p=A--B--C--D--cycle;\nfor(int i = 0;i <= 4;++i){\nfor(int j = 0;j <=4;++j){\nif((j == 0) || (j==1) || (j==3) || (j==4)){\nif((i==0) || (i==2) || (i==4)){\nfilldraw(shift(i,j)*p,black);\n}else{\ndraw(shift(i,j)*p);\n}\n}else{\ndraw(shift(i,j)*p);\n}\n}\n}\n[/asy][/asy]\nWe easily see that we have in each column $\\left\\lfloor \\frac{n}{2} \\right\\rfloor$ figures and that we have $\\left \\lceil \\frac{n}{2} \\right \\rceil$ cells marked in the first row.\nThus we get that $k$ must be equal to $2\\left\\lfloor \\frac{n}{2}\\right\\rfloor\\left\\lceil\\frac{n}{2}\\right\\rceil$.\n\nNow let's assume that in a construction we have that a mixed number of figures $1,2$ and $3$. Obviously when we want to maximize we won't use figure $1$, very often, since it has only $1$ square.\n\nLet's also say that we start off, with this pattern of using only figure $2$, but at some row, we get a change (possibly we don't start off with the pattern).\nBut notice that if we break this pattern that in the next row we are going to have more empty squares (i.e. squares that isn't possible to choose) and by continuing this, we are going to have more empty squares then in our construction.\n\nThus we have that $k_{max} = 2\\left\\lfloor \\frac{n}{2}\\right\\rfloor\\left\\lceil\\frac{n}{2}\\right\\rceil$, when $n \\equiv 1 \\pmod{4}$."
+        },
+        {
+            "author": {
+                "name": "P2nisic",
+                "id": 734707
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Apr 2, 2021, 6:08 PM",
+                "year": 2021,
+                "month": 4,
+                "day": 2,
+                "hour": 18,
+                "minute": 8,
+                "formatted": "02.04.2021 18:08"
+            },
+            "text": "\n\nCheshireOrb wrote:\nIn a board of $2021 \\times 2021$ grids, we pick $k$ unit squares such that every picked square shares vertice(s) with at most $1$ other picked square. Determine the maximum of $k$.\n\n\nHere is my Solution.\nFirst we can colouring $337*4*1011$ with me following:\n.\n\n[asy][asy]\nimport olympiad;\npair A=origin, B=(1,0), C=(1,1), D=(0,1);\npath p=A--B--C--D--cycle;\nfor(int i = 0;i <= 4;++i){\nfor(int j = 0;j <=4;++j){\nif((j == 0) || (j==1) || (j==3) || (j==4)){\nif((i==0) || (i==2) || (i==4)){\nfilldraw(shift(i,j)*p,black);\n}else{\ndraw(shift(i,j)*p);\n}\n}else{\ndraw(shift(i,j)*p);\n}\n}\n}\n[/asy][/asy]\nNow we are going to prove that we can not colouring more than this.\nSuppose that we colouring $n$ square with $n>337*4*1011$\nFirst of all every vertice can be use at most $2$ times and the number of  the vertice is at most $n$\nbecause any construction is going to use the following shapes:\n[asy][asy]\nimport olympiad;\npair A=origin, B=(0.1,0), C=(0.1,0.1), D=(0,0.1);\npath p=A--B--C--D--cycle;\ndraw(p);\ndraw(shift(0.2,0)*p);\ndraw(shift(0.2,0.1)*p);\ndraw(shift(0.4,0)*p);\ndraw(shift(0.5,0)*p);\ndraw(shift(0.7,0)*p);\ndraw(shift(0.8,0.1)*p);\n[/asy][/asy]\n\nNow the vertice is $2022*2022$ and we use $4n$so there are $4n-2022^2$ vertice with are using two times but we know that : $4n-2022^2<=n$ wiche mean $n<=2022^/3=337*4*1011$ bone!!!\n\n\nWe the same method we can solve the problem in a chessboard $k*k$ with $k=5(mod6)$"
+        },
+        {
+            "author": {
+                "name": "Ru83n05",
+                "id": 787419
+            },
+            "post_number": 8,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/2/9/0947dafb4aa424b695ab3b8f2033ffdb37b314.png",
+                    "name": "Screenshot 2022-01-28 at 21.26.35.png"
+                }
+            ],
+            "date": {
+                "str": "Jan 28, 2022, 11:31 PM",
+                "year": 2022,
+                "month": 1,
+                "day": 28,
+                "hour": 23,
+                "minute": 31,
+                "formatted": "28.01.2022 23:31"
+            },
+            "text": "Let a unit square have area $1$, and extend the board by surrounding it by a border of side length $\\frac{1}{2}$.\n\nConsider the connected components of the picked cells, and surround them by as shown.\n\nThese figures must remain disjoint after picking all the squares. Notice that the fraction inside these figures of picked cells is less than or equal to $\\frac{1}{3}$ (just do some calculations). This means that, calculating the area of the extend board (which contains all off these figures)\n\n$$k\\leq \\frac{1}{3} 2022^2=1 362 828$$\nWe can take the construction given above to show that this upper bound is attainable. The end."
+        }
+    ]
+}

@@ -1,0 +1,158 @@
+{
+    "source": "RMM 2024 Problem 1",
+    "tags": [
+        "RMM",
+        "combinatorics",
+        "Bishop",
+        "chess",
+        "permutations",
+        "Process"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "Assassino9931",
+                "id": 407063
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Feb 29, 2024, 10:57 PM",
+                "year": 2024,
+                "month": 2,
+                "day": 29,
+                "hour": 22,
+                "minute": 57,
+                "formatted": "29.02.2024 22:57"
+            },
+            "text": "Let $n$ be a positive integer. Initially, a bishop is placed in each square of the top row of a $2^n \\times 2^n$\nchessboard; those bishops are numbered from $1$ to $2^n$ from left to right. A jump is a simultaneous move made by all bishops such that each bishop moves diagonally, in a straight line, some number of squares, and at the end of the jump, the bishops all stand in different squares of the same row.\n\nFind the total number of permutations $\\sigma$ of the numbers $1, 2, \\ldots, 2^n$ with the following property: There exists a sequence of jumps such that all bishops end up on the bottom row arranged in the order $\\sigma(1), \\sigma(2), \\ldots, \\sigma(2^n)$, from left to right.\n\nIsrael"
+        },
+        {
+            "author": {
+                "name": "DottedCaculator",
+                "id": 350053
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Feb 29, 2024, 11:33 PM",
+                "year": 2024,
+                "month": 2,
+                "day": 29,
+                "hour": 23,
+                "minute": 33,
+                "formatted": "29.02.2024 23:33"
+            },
+            "text": "Reindex to $0$ through $2^n-1$. Notice that the possible jumps map $k$ to $k\\oplus2^m$ and move $2^m$ rows, so $\\sigma(k)=k\\oplus z$ for all odd $0\\leq z<2^n$ by parity, giving a total of $\\boxed{2^{n-1}}$ possible $\\sigma$."
+        },
+        {
+            "author": {
+                "name": "ihatemath123",
+                "id": 419930
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Mar 1, 2024, 12:24 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 1,
+                "hour": 0,
+                "minute": 24,
+                "formatted": "01.03.2024 00:24"
+            },
+            "text": "Number the columns $0$ thru $2^n-1$. It's easy to see by induction or whatnot that the \"bishop moving\" process is equivalent to picking a place value $i$ from $0$ to $n-1$, and toggling the $i$th binary digit of each bishop's column number.\n\nDefine the value of a move as $i$, if it toggles the $i$th binary digit in the column number of each bishop.\n\nMoves of the same value that appear twice will cancel each other out, so the final permutation of our bishops is just determined by whether we make an even or odd number of moves of each value. We must make an odd number of moves of value $1$, since the bishops traverse an odd number of rows, but otherwise, the other $n-1$ parities can be anything. It follows that the answer is $2^{n-1}$."
+        },
+        {
+            "author": {
+                "name": "VicKmath7",
+                "id": 467676
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Mar 1, 2024, 5:40 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 1,
+                "hour": 17,
+                "minute": 40,
+                "formatted": "01.03.2024 17:40"
+            },
+            "text": "Solution[hide]We claim that the answer is $2^{n-1}$.\n\nFirstly, let's see what the process actually is. Imagine that we perform the operations only on the first row. On a move, if we have moved the bishops $k$ rows downwards, this is equivalent to moving every number on the row $k$ positions to the left or to the right, such that there is again exactly one number on every cell. Observe that the first block of $k$ numbers is necessarily moved $k$ positions to the right, while the last $k$ numbers should be all moved $k$ positions to the left. The only numbers that could possibly occupy the positions of the numbers in the first block of $k$ numbers are the numbers from the second block of $k$ numbers, which means that they are all moved $k$ positions to the left. Similarly, the second-to-last block of $k$ numbers should be moved to the place of the last block of $k$ numbers. Repeating this for the middle part of the row means that we can split the row into blocks of size $k$, which necessarily means that $k$ is a power of $2$. Moreover, by the analysis we did above, it follows that the operation does the following: it splits the numbers into blocks of equal size, pairs each block with its adjacent and interchanges the pairs of blocks. Also, the sum of the sizes of the splits (i.e. the sizes of the resulting blocks after the split) is exactly $2^n-1$, as the distance between the first and the last row of the grid is exactly that number.\n\nObserve that the order we make the moves doesn't matter (consider swapping two consecutive moves; this doesn't change the permutation) and if a move is applied twice in a row, it can be ignored. Hence, each of the splits of sizes $1, 2, \\ldots, 2^{n-1}$ is applied one time or isn't applied at all, except for $1$, which should be applied once for parity reasons. This gives $2^{n-1}$ possibilities to apply the moves, so there are at most $2^{n-1}$ distinct permutations.\n\nDefine recursively the sets $A_n$ of permutations of $1,2, \\ldots, 2^n$ as follows: let $A_1=\\{21\\}$ and $A_n=\\{\\overline{A(A+2^{n-1})}, \\overline{(A+2^{n-1})A} : A\\in A_{n-1}\\}$, where $A+2^{n-1}$ denotes the permutation $A$, in which every number is shifted by $2^{n-1}$ (for example, $A_2$ consists of $2143$ and $4321$). By induction, we can easily show any of those permutations is achievable. Indeed, the two halves of the numbers stay exactly the same modulo $2^{n-1}$ during the process and we can apply the inductive hypothesis to achieve any permutation $A\\in A_{n-1}$ in both of the halves (modulo $2^{n-1}$ in the half with larger numbers); if the half with $2^{n-1}+1, \\ldots, 2^{n}$ of the permutation we want to achieve is on the left, we just apply one split of size $2^{n-1}$, otherwise we apply two splits of size $2^{n-2}$ that do not change the places of the two halves. Thus, the number of achievable permutations is at least $2^{n-1}$. Hence, it is exactly $2^{n-1}$ and we are done.[/hide]"
+        },
+        {
+            "author": {
+                "name": "vsamc",
+                "id": 462435
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Mar 2, 2024, 6:27 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 2,
+                "hour": 6,
+                "minute": 27,
+                "formatted": "02.03.2024 06:27"
+            },
+            "text": "Solution[hide]The answer is $\\boxed{2^{n-1}}$.\n\nClaim 1: A jump must have length (define length to be the number of squares away vertically) $2^s$ for some $0\\leq s\\leq n-1$.\n\nProof: Suppose a jump had length $r$. Then, we have a permutation $\\pi: \\{1, 2, \\cdots, 2^n\\} \\mapsto \\{1, 2, \\cdots, 2^n\\}$ such that $\\pi(x) \\in \\{x-r, x+r\\}$ for every $x\\in \\{1, 2, \\cdots, 2^n\\}$. Note that $=$ here means exists and equals, if it wasn't clear. Note that, because we must have $\\pi(x) \\in \\{1, 2, \\cdots, 2^n\\}$, we must have that $\\pi(1) = r+1$, $\\pi(2) = r+2$, $\\cdots$, $\\pi(r) = 2r$. Since $1, 2, \\cdots, r$ must have preimages, we must have $\\pi(r+1) = 1$, $\\pi(r+2) = 2$, $\\cdots$, $\\pi(2r) = r$. So, we have that $\\{1, 2, \\cdots, 2r\\}$ must be mapped to itself by $r$. We can apply the same logic for $\\{2r+1, \\cdots, 4r\\}$ (and this must exist otherwise by the above logic $\\pi$ cannot be a bijection), and etc., which implies that $\\{1, 2, \\cdots, 2^n\\}$ can be split into intervals of length $2r$, and there cannot be any remainder because of the above logic, and so $2r\\mid 2^n$, and so $r\\mid 2^{n-1}$, implying the result. $\\square$\n\nNow, let the permutation corresponding to a jump of length $2^s$ be $\\pi_s$. Note that all $\\pi_s$'s are involutions, because from the above logic, we can see that in an interval $\\{2^{s+1}k+1, \\cdots, 2^{s+1}k+2^{s+1}\\}$, we have that for $1\\leq x\\leq 2^s$, $2^{s+1}k+x$ gets mapped to $2^{s+1}k + x+2^s$, and vice versa. (This also implies that there is at most one permutation arising from doing a jump of length $2^s$)\n\nClaim 2: $\\pi_r(\\pi_s(x)) = \\pi_s(\\pi_r(x))$ for all $x\\in \\{1, 2, \\cdots, 2^n\\}$.\nProof: WLOG suppose $r < s$ (if $r = s$ then the result is trivially true). We have $4$ cases.\n\nIf $\\pi_s(x) = x+2^s$ and $\\pi_r(x) = x+2^r$, then if we let $R(x, y)$ be the remainder when $x$ is divided by $y$ if $y\\nmid x$, and $y$ if $y\\mid x$, we have that $R(x, 2^{s+1}) \\leq 2^s$ and $R(x, 2^{r+1}) \\leq 2^r$ by the above. Note that $$R(\\pi_s(x), 2^{r+1}) = R(x+2^s, 2^{r+1}) = R(x, 2^{r+1}) \\leq 2^r$$as $s\\geq r+1$, so $\\pi_r(\\pi_s(x)) = x + 2^s + 2^r$. Note that since $R(x, 2^{r+1}) \\leq 2^r$ and $2^{r+1} \\mid 2^s$, $R(x, 2^{s+1}) \\leq 2^s$, it follows that $R(x, 2^{s+1}) \\leq 2^s - 2^r$, so consequently $$R(\\pi_r(x), 2^{s+1}) = R(x+2^r, 2^{s+1}) \\leq 2^s,$$and so $\\pi_s(\\pi_r(x)) = x + 2^r + 2^s$ and so the statement is true in this case.\n\nIf $\\pi_s(x) = x - 2^s$ and $\\pi_r(x) = x+2^r$, then we have that $P(x, 2^{s+1}) > 2^s$ and $P(x, 2^{r+1}) \\leq 2^r$. Note that $$R(\\pi_s(x), 2^{r+1}) = R(x-2^s, 2^{r+1}) = R(x, 2^{r+1}) \\leq 2^r,$$as $s\\geq r+1$, so $\\pi_r(\\pi_s(x)) = x-2^s+2^r$. Note that since $R(x, 2^{r+1}) \\leq 2^r$ and $2^{r+1} \\mid 2^{s+1}$, we have that $R(x, 2^{s+1}) \\leq 2^{s+1} - 2^r$. Therefore, $2^s < R(x, 2^{s+1}) \\leq 2^{s+1}-2^r$, so $$R(\\pi_r(x), 2^{s+1}) = R(x+2^r, 2^{s+1}) > 2^s,$$so $\\pi_s(\\pi_r(x)) = x + 2^r-2^s$ and so the statement is true in this case.\n\nIf $\\pi_s(x) = x+2^s$ and $\\pi_r(x) = x-2^r$, then we have that $P(x, 2^{s+1}) \\leq 2^s$ and $P(x, 2^{r+1}) > 2^r$. Note that $$R(\\pi_s(x), 2^{r+1}) = R(x+2^s, 2^{r+1}) = R(x, 2^{r+1}) > 2^r,$$as $s\\geq r+1$, so $\\pi_r(\\pi_s(x)) = x+2^s-2^r$. Note that since $R(x, 2^{r+1}) > 2^r$, and $2^{r+1} \\mid 2^{s+1}$, we have that $R(x, 2^{s+1}) > 2^r$. Therefore, we have that $2^r < R(x, 2^{s+1}) \\leq 2^s$, so $$R(\\pi_r(x), 2^{s+1}) = R(x-2^r, 2^{s+1}) \\leq 2^s,$$so $\\pi_s(\\pi_r(x)) = x-2^r+2^s$ and so the statement is true in this case.\n\nFinally, if $\\pi_s(x) = x-2^s$ and $\\pi_r(x) = x-2^r$, then we have that $P(x, 2^{s+1}) > 2^s$ and $P(x, 2^{r+1}) > 2^r$. Note that $$R(\\pi_s(x), 2^{r+1}) = R(x-2^s, 2^{r+1}) = R(x, 2^{r+1}) > 2^r,$$as $s\\geq r+1$, so $\\pi_r(\\pi_s(x)) = x-2^s-2^r$. Note that since $R(x, 2^{r+1}) > 2^r$ and $2^{r+1} \\mid 2^s$, $R(x, 2^{s+1}) > 2^s$, we have that $R(x, 2^{s+1}) > 2^s + 2^r$. Therefore, we have that $2^s+2^r < R(x, 2^{s+1}) \\leq 2^{s+1}$, so $$R(\\pi_r(x), 2^{s+1}) = R(x-2^r, 2^{s+1}) > 2^s,$$and so $\\pi_s(\\pi_r(x)) = x - 2^r - 2^s$ and so the statement is true in this case.\n\nSo we've exhausted all cases and so our proof of Claim $2$ is complete. $\\square$\n\nTo finish, note that combining this with the fact that each $\\pi_s$ is an involution, it readily follows that each permutation $\\sigma$ can be written as a composition of many $\\pi_s$ for $0\\leq s\\leq n-1$, and the order of the composition does not matter. Note that there must be an odd number of jumps of length $1$ because the bottom row is a length $2^n-1$ away and all other jumps have even length. Otherwise, each $\\pi_s$ for $1\\leq s\\leq n-1$ can either appear an even number of times and odd number of times in the sequence, corresponding to appearing $0$ or $1$ times. Therefore, each permutation $\\sigma$ can be expressed as $\\pi_0 \\circ \\pi_1^{0,1} \\circ \\pi_2^{0,1} \\circ \\cdots \\circ \\pi_{n-1}^{0,1}$, so there are at most $2^{n-1}$ of them.\n\nTo see that all of these permutations can be achieved, note that $$2^n = 2^{n-1} + 2^{n-2} + \\cdots + 2^1 + 2^0$$(i.e. a jump of length $2^{n-1}$ followed by a jump of length $2^{n-2}$ plus etc.) corresponds to $\\pi_0\\circ \\pi_1\\circ \\cdots \\circ \\pi_{n-1}$, and if you want some $\\pi_s$ for some $1\\leq s\\leq n-1$ to not appear in the composition, just replace $2^s$ with $(2^{s-1} + 2^{s-1})$ above; then this will correspond to no moves because we apply $\\pi_{s-1}^2 = \\text{id}$ twice.\n\nThus, we have shown that there are exactly $2^{n-1}$ permutations $\\sigma$, as desired. $\\blacksquare$[/hide]"
+        },
+        {
+            "author": {
+                "name": "Leo.Euler",
+                "id": 565875
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Mar 4, 2024, 10:34 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 4,
+                "hour": 22,
+                "minute": 34,
+                "formatted": "04.03.2024 22:34"
+            },
+            "text": "First, suppose that the bishops can displace by $k$ rows down. Then, it follows that the first $k$ bishops have to displace by $+k$ horizontally, and the next $k$ are consequently forced to displace by $-k$. This gives us a ``connected block\" of $2k$ bishops: an example with $k=3$ is shown below.\n Repeating this on the remaining bishops, we find that $2k \\mid 2^n$, or $k \\mid 2^{n-1}$. The construction for such $k$ recycles the connected blocks idea.\n\nUsing the construction for $k \\mid 2^{n-1}$, it is easy to see that the move of displacing by $k$ rows down is equivalent to toggling the $(1 + \\log_2 k)$th digit from the right in the binary representation of the $x$-coordinate of a bishop, where we set the $x$-coordinates to be from $0$ to $2^n-1$.\n\nThus, we realize that the end permutation corresponds to toggling some of the digits of the binary representations of the numbers. In particular, each end permutation corresponds to some subset of $S$ of $\\{2^0, 2^1, \\dots, 2^{n-1}\\}$ such that there exists a linear combination of the elements of $S$ with odd coefficients that sums to $2^n-1$. We can construct a bijection with such $S$ and the binary representations of all odd positive integers less than or equal to $2^n - 1$, which is $\\boxed{2^{n-1}}$. Done."
+        },
+        {
+            "author": {
+                "name": "lnzhonglp",
+                "id": 555305
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Mar 10, 2024, 4:02 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 10,
+                "hour": 4,
+                "minute": 2,
+                "formatted": "10.03.2024 04:02"
+            },
+            "text": "Let the size of a jump be the number of rows down it moves the bishops. It's easy to see that we can only make jumps of size $2^k$ for $k < n$. A jump of size $2^k$ swaps adjacent groups of $2^k$ bishops, so the order of the jumps doesn't matter. Two jumps of the same size cancel each other out, so we can replace any jump of size $2^k$ with two jumps of size $2^{k-1}$, effectively deleting the jump. $2^n = 2^{n-1} + \\dots + 1$, so we can choose whether to include a jump of size $2^k$ for each of $1 \\leq k \\leq n-1$. Therefore, the answer is $2^{n-1}$."
+        },
+        {
+            "author": {
+                "name": "MathLuis",
+                "id": 734204
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Sep 5, 2024, 6:37 PM",
+                "year": 2024,
+                "month": 9,
+                "day": 5,
+                "hour": 18,
+                "minute": 37,
+                "formatted": "05.09.2024 18:37"
+            },
+            "text": "Thought process is extremely important for this question, i like it.\nFitst of all why do we have $2^n$ here?, try to perform a move from a row to a row that is a distance that contains an odd prime factor of row's ahead   . You will notice that you really can't do this from a forcing algorithm to perform such move (i.e. looking where bishop $1$ goes, then $2$ then $3$ and so on) it must satisfy to cover the entire row so in fact the distance tells the movement of the bishops in \"chunks\", and since it has an odd prime factor it can't divide $2^n$ so you can only move $2^m$ rows ahead for some non-negative $m \\le n-1$ (you can't achieve $m=n$ directly because of the bishops in the middle).\nThe following observation that you can permute the process, is key and this is true because you can check by the \"chunks\" where each bishop is assigned so you can swap two processes that are next to each other and thus do that to swap any two. And also note that performing a move an even number of times is basically not performing a move at all (from this observation).\nThe reason why this is so important is because then by a chessboard coloring a bishop keeps it's square color invariant so it only has $2^{n-1}$ possibilities in the otherside, but when we pick any of them the rest of the bishop movements are fixed because the sequence of moves can be permuted and that will change nothing in the end result!, so we can put the ones with the bigger moves at the start and check using the \"chunks\" for each move to realice that in the back-tracking there was only one way (after performing an optimization of repeating a move the least possible number of times (by transferring the repetitions to moves that move \"the farest away\" possible)) to get a bishop from a certain square to another, therefore there exists only $2^{n-1}$ possible permutations that can be achieved thus we are done ."
+        }
+    ]
+}

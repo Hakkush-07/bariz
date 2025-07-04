@@ -1,0 +1,510 @@
+{
+    "source": "USA January TST for the 56th IMO, Problem 3",
+    "tags": [
+        "Euler Line",
+        "geometry",
+        "concurrence",
+        "folklore",
+        "geometry proposed",
+        "moving points"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 22, 2015, 4:58 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 22,
+                "hour": 16,
+                "minute": 58,
+                "formatted": "22.03.2015 16:58"
+            },
+            "text": "Let $ABC$ be a non-equilateral triangle and let $M_a$, $M_b$, $M_c$ be the midpoints of the sides $BC$, $CA$, $AB$, respectively.  Let $S$ be a point lying on the Euler line. Denote by $X$, $Y$, $Z$ the second intersections of $M_aS$, $M_bS$, $M_cS$ with the nine-point circle. Prove that $AX$, $BY$, $CZ$ are concurrent."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Mar 22, 2015, 5:05 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 22,
+                "hour": 17,
+                "minute": 5,
+                "formatted": "22.03.2015 17:05"
+            },
+            "text": "Quite hard problem. I unfortunately did not solve this synthetically, and I think few of the graders who attempted it were able to either. Nonetheless, I did hear there were some correct solutions during the contest (including someone who solved only this problem!?), so it is doable and I would like to see such a solution.\n\nHere is my rather boring one.\n\n[asy][asy]\n\t/* DRAGON 0.0.9.6 \n\tHomemade Script by v_Enhance. */\n\n\timport olympiad; \n\timport cse5; \n\tsize(12cm); \n\treal lsf=0.8000; \n\treal lisf=2011.0; \n\tdefaultpen(fontsize(10pt));\n\n\t/* Initialize Objects */\n\tpair M_A = (-1.790212311643596, 6.877060317202126);\n\tpair M_B = (-4.0, -3.0);\n\tpair M_C = (8.0, -3.0);\n\tpair C = M_A+M_B-M_C;\n\tpair B = M_C+M_A-M_B;\n\tpair A = M_B+M_C-M_A;\n\tpair O = circumcenter(A,B,C);\n\tpair H = orthocenter(A,B,C);\n\tpair N_9 = circumcenter(M_A,M_B,M_C);\n\tpair S = (-0.49630963792819704, -0.2453435658119223);\n\tpair X = (2)*(foot(N_9,M_A,S))-M_A;\n\tpair Y = (2)*(foot(N_9,M_B,S))-M_B;\n\tpair Z = (2)*(foot(N_9,M_C,S))-M_C;\n\tpair P = IntersectionPoint(Line(A,X,lisf),Line(B,Y,lisf));\n\tpair D = IntersectionPoint(Line(A,X,lisf),Line(M_B,M_C,lisf));\n\tpair E = IntersectionPoint(Line(B,Y,lisf),Line(M_A,M_C,lisf));\n\tpair F = IntersectionPoint(Line(M_A,M_B,lisf),Line(C,P,lisf));\n\tpair X_prime = M_B+M_C-X;\n\tpair D_prime = M_B+M_C-D;\n\tpair E_prime = M_A+M_C-E;\n\tpair F_prime = M_A+M_B-F;\n\n\t/* Draw objects */\n\tdraw(M_A--M_B, rgb(0.0,0.2,0.8));\n\tdraw(M_B--M_C, rgb(0.0,0.2,0.8));\n\tdraw(M_C--M_A, rgb(0.0,0.2,0.8));\n\tdraw(circumcircle(M_A,M_B,M_C));\n\tdraw(M_B--Y, dotted);\n\tdraw(M_C--Z, dotted);\n\tdraw(D--M_A, rgb(1.0,0.5,0.0));\n\tdraw(E--M_B, rgb(1.0,0.5,0.0));\n\tdraw(F--M_C, rgb(1.0,0.5,0.0));\n\tdraw(M_A--X, dotted);\n\tdraw(A--D, rgb(1.0,0.2,0.8));\n\tdraw(M_A--D_prime, rgb(1.0,0.2,0.8) + linewidth(1.0));\n\tdraw(M_C--F_prime, rgb(1.0,0.2,0.8) + linewidth(1.0));\n\tdraw(M_B--E_prime, rgb(1.0,0.2,0.8) + linewidth(1.0));\n\tdraw(A--M_B, rgb(0.2,0.6,0.0) + linetype(\"4 4\"));\n\tdraw(A--M_C, rgb(0.2,0.6,0.0) + linetype(\"4 4\"));\n\tdraw(A--M_A, rgb(0.2,0.6,0.0) + linetype(\"4 4\"));\n\n\t/* Place dots on each point */\n\tdot(M_A);\n\tdot(M_B);\n\tdot(M_C);\n\tdot(A);\n\tdot(O);\n\tdot(S);\n\tdot(X);\n\tdot(Y);\n\tdot(Z);\n\tdot(D);\n\tdot(E);\n\tdot(F);\n\tdot(X_prime);\n\tdot(D_prime);\n\tdot(E_prime);\n\tdot(F_prime);\n\n\t/* Label points */\n\tlabel(\"$M_A$\", M_A, lsf * dir(135));\n\tlabel(\"$M_B$\", M_B, lsf * dir(225));\n\tlabel(\"$M_C$\", M_C, lsf * dir(-45));\n\tlabel(\"$A$\", A, lsf * dir(45));\n\tlabel(\"$O$\", O, lsf * dir(45));\n\tlabel(\"$S$\", S, lsf * dir(45));\n\tlabel(\"$X$\", X, lsf * dir(225));\n\tlabel(\"$Y$\", Y, lsf * dir(45));\n\tlabel(\"$Z$\", Z, lsf * dir(170));\n\tlabel(\"$D$\", D, lsf * dir(225));\n\tlabel(\"$E$\", E, lsf * dir(45));\n\tlabel(\"$F$\", F, lsf * dir(160));\n\tlabel(\"$X'$\", X_prime, lsf * dir(45));\n\tlabel(\"$D'$\", D_prime, lsf * dir(-45));\n\tlabel(\"$E'$\", E_prime, lsf * dir(45));\n\tlabel(\"$F'$\", F_prime, lsf * dir(160));\n[/asy][/asy]\n\n\nLet $AX$ meet $M_BM_C$ at $D$, and let $X$ reflected over $M_BM_C$'s midpoint be $X'$. Let $Y'$, $Z'$, $E$, $F$ be similarly defined.\n\nBy Cevian Nest Theorem it suffices to prove that $M_AD$, $M_BE$, $M_CF$ are concurrent.\nTaking the isotomic conjugate and recalling that $A$ $M_AM_BAM_C$ is a parallelogram, we see that it suffices to prove $M_AX'$, $M_BY'$, $M_CZ'$ are concurrent.\n\nWe now use barycentric coordinates on $\\triangle M_AM_BM_C$.\nLet $S = \\left( a^2S_A + t : b^2S_B + t : c^2S_C + t \\right)$ (possibly $t=\\infty$ if $S$ is the centroid).\nLet $v = b^2S_B+t$, $w=c^2S_C+t$.\nHence \\[ X = \\left( -a^2 vw : (b^2w+c^2v)v : (b^2w+c^2v)w  \\right). \\] Consequently, \\[ X' = \\left( a^2vw : -a^2vw + (b^2w+c^2v)w : -a^2vw + (b^2w+c^2v)v \\right) \\] We can compute \\[ b^2w+c^2v = (bc)^2(S_B+S_C)+ (b^2+c^2)t = (abc)^2 + 2t. \\] so \\[ -a^2v+b^2w+c^2v = (b^2+c^2) + (abc)^2 - (ab)^2S_B - a^2t\n\t= S_A(ab+t). \\] Thus \\[ X' = \\left( a^2vw : S_A (b^2S_B+t) (ab+t) : S_A (c^2S_C+t) (ac+t) \\right) \\] and from this it's evident that $AX'$, $BY'$, $CZ'$ are concurrent.\n"
+        },
+        {
+            "author": {
+                "name": "TelvCohl",
+                "id": 226473
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Mar 22, 2015, 5:11 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 22,
+                "hour": 17,
+                "minute": 11,
+                "formatted": "22.03.2015 17:11"
+            },
+            "text": "This problem is a special case of the problem Concurrent 14 (b) "
+        },
+        {
+            "author": {
+                "name": "pi37",
+                "id": 80125
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Mar 22, 2015, 8:48 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 22,
+                "hour": 20,
+                "minute": 48,
+                "formatted": "22.03.2015 20:48"
+            },
+            "text": "Here is a quick \"almost synthetic\" solution. The non-synthetic part is showing that the $AX,BY,CZ$ concurring is equivalent to $H_aX,H_bY,H_cZ$ concurring, which follows by trig Ceva in a way similar to the Cevian Nest Theorem. ($H_a,H_b,H_c$ are the feet of the altitudes.)\n\nLet $H,N$ denote the orthocenter, and nine-point center as usual, and let $T_a,T_b,T_c$ (not sure what the standard notation for this is) be the midpoints of $AH,BH,CH$. By Pascal on $M_bT_bH_bM_cT_cH_c$, $M_cH_b$ and $M_bH_c$ meet on the Euler line $NH$. By Pascal on $M_bYH_bM_cZH_c$, $H_bY$ and $H_cZ$ meet on the Euler line. Thus $H_aX,H_bY,H_cZ$ concur and we are done.\n\nUnfortunately getting up to saying Pascal but not saying which hexagons was only worth 1 point QQ"
+        },
+        {
+            "author": {
+                "name": "61plus",
+                "id": 114130
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Mar 23, 2015, 6:07 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 23,
+                "hour": 18,
+                "minute": 7,
+                "formatted": "23.03.2015 18:07"
+            },
+            "text": "I kind of find this more straightforward then the other two problems, especially using a ceva approach. A sketch:\n\nApplying Ceva's directly on $ABC$ and $X,Y,Z$ we need to show that (directed angles clockwise ($mod 180$))\n$$\\frac{sin\\angle(XA,AB)}{sin\\angle(XA,AC)}\\cdot\\frac{sin\\angle(ZC,AC)}{sin\\angle(ZC,BC)}\\cdot\\frac{sin\\angle(YB,BC)}{sin\\angle(YB,AB)}=1$$$$\\Leftrightarrow\\frac{sin\\angle(XM_C,AB)}{sin\\angle(XM_B,AC)}\\cdot\\frac{sin\\angle(ZM_B,AC)}{sin\\angle(ZM_A,BC)}\\cdot\\frac{sin\\angle(YM_A,BC)}{sin\\angle(YM_C,AB)}=1$$(As $\\frac{M_CX}{M_BX}\\cdot\\frac{M_BZ}{M_AZ}\\cdot\\frac{M_AY}{M_CY}=1$).\n\n\nWe want to bring the angles into the circle. Now from some pascals we know that $M_AH_B,M_BH_A$ intersect on the Euler line, and similarly for other pairs. Let those intersections be $P,Q,R$ ($P$ corresponds to $M_BH_C,M_CH_B$ and etc.). Thus $$\\frac{sin\\angle(XM_C,AB)}{sin\\angle(ZM_A,BC)}=\\frac{sin\\angle(QM_A,M_AS)}{sin\\angle(QM_C,M_CS)}=\\frac{sin\\angle(M_AQ,OH)}{sin\\angle(M_CQ,OH)}\\cdot\\frac{M_CS}{M_AS}$$\n\nBy multiplying the equations obtained from the remaining two pairs of angles we are left to show:\n$$\\frac{sin\\angle(M_AQ,OH)}{sin\\angle(M_CQ,OH)}\\cdot\\frac{sin\\angle(M_CP,OH)}{sin\\angle(M_BP,OH)}\\cdot\\frac{sin\\angle(M_BR,OH)}{sin\\angle(M_AR,OH)}=1$$$$\\Leftrightarrow\\frac{H_AQ}{H_AR}\\cdot\\frac{H_BR}{H_BP}\\cdot\\frac{H_CP}{H_CQ}=1$$(Pairing $sin\\angle(M_AQ,OH),sin\\angle(M_BP,OH)$ and etc)\n$$\\Leftrightarrow \\frac{sin\\angle H_AH_CM_A}{sin\\angle H_CH_AM_C}\\cdot\\frac{sin\\angle H_CH_BM_C}{sin\\angle H_BH_CM_B}\\cdot\\frac{sin\\angle H_BH_AM_B}{sin\\angle H_AH_BM_A}=1$$(Pairing $H_AQ,H_CQ$ and etc) which is easy to show."
+        },
+        {
+            "author": {
+                "name": "IDMasterz",
+                "id": 118092
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Mar 23, 2015, 6:31 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 23,
+                "hour": 18,
+                "minute": 31,
+                "formatted": "23.03.2015 18:31"
+            },
+            "text": "I found a generalisation a while ago and posted it on my blog:\n\nLet $ABC$ be a triangle, $P, Q$ be points with cevian triangles $P_AP_BP_C$ and $Q_AQ_BQ_C$ respectively. Denote $\\mathcal{C}$ as the conic through $P_AP_BP_CQ_AQ_BQ_C$. Consider point $R$ on $PQ$. Let $Q_AR \\cap \\mathcal{C} = X$ and define $Y, Z$ similarly. Then, $ABC$ and $XYZ$ are perspective.\n\nProof: Let $Q_AX \\cap AP = R_A$ and define $R_B$ similarly. Then by cross ratio $P_BR_A \\cap P_AR_B = W$ lies on a conic as $R$ moves through $P_A$. But of course $CR \\cap P_BR_A$ moves along a conic also through $P_A$. If we take the $R$ for the four positions $P, Q, \\{PQ \\cap \\mathcal{C}\\}$ then we have the conics coincide, hence $W \\in CR$. Now, because\n\n\\[A(X,P,R,C)=P_A(X,R_A,R,C) = P_B(Y,R_B,R,C) = B(Y,P,R,C)\\]\n\n$\\implies AX \\cap BY$ lies on a conic through $ABCPR$ so done.\n\nIndeed, from this one gets that the perspector of $ABC$ and $XYZ$ lies on the rectangular circumhyperbola through $S$. Telv Cohl has a nice solutoin to this generalisation using Jerabek theorem and pascal theorem."
+        },
+        {
+            "author": {
+                "name": "TelvCohl",
+                "id": 226473
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Mar 25, 2015, 11:53 AM",
+                "year": 2015,
+                "month": 3,
+                "day": 25,
+                "hour": 11,
+                "minute": 53,
+                "formatted": "25.03.2015 11:53"
+            },
+            "text": "Thanks for IDMasterz for remind me about that  .\nHere (Post #6) is the link of my proof ( take $ P, Q $ as the Orthocenter, Centroid of $ \\triangle ABC $ we get the original problem )   ."
+        },
+        {
+            "author": {
+                "name": "JackXD",
+                "id": 242216
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Mar 29, 2015, 9:28 AM",
+                "year": 2015,
+                "month": 3,
+                "day": 29,
+                "hour": 9,
+                "minute": 28,
+                "formatted": "29.03.2015 09:28"
+            },
+            "text": "Sine rule in $\\triangle{AXH_c}$ yeilds $\\frac{H_cX}{sin\\angle{BAX}}=\\frac{AX}{sin\\angle{XH_cA}}=\\frac{AX}{sin\\angle{M_cM_aX}}$\nApply sine rule in $\\triangle{AXH_b}$ similarly and divide to obtain $\\frac{sin{\\angle{BAX}}}{sin{\\angle{CAX}}}=\\frac{sin{\\angle{M_cM_aX}}}{sin{\\angle{M_bM_aX}}} \\cdot \\frac{H_cX}{H_bX}$.Using these facts for points $Y$ and $Z$ and the fact that $M_aX,M_bY,M_cZ$ concur we see that we need to prove\n$\\frac{H_bX}{H_cX} \\cdot \\frac{H_cY}{H_aY} \\cdot \\frac{H_aZ}{H_bZ}=1$.\nIn other words we need to prove that $H_aX,H_bY,H_aZ$ are concurrent.Let $J_a,J_b,J_c$ be the midpoints of $AH,BH,CH$ respectively.Apply Pascal's theorem with $M_aXJ_bM_bYJ_a$ we get $J_aY \\cap J_bX$ lies on the euler line.Now Pascal with $J_aH_aXJ_bH_bY$ gives that $H_aX \\cap H_bY$ lies on the euler line.Similarly $H_bY \\cap H_cZ$ lies on the euler line.Thus they concur on the euler line as desired."
+        },
+        {
+            "author": {
+                "name": "drmzjoseph",
+                "id": 237552
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Jun 15, 2015, 6:12 AM",
+                "year": 2015,
+                "month": 6,
+                "day": 15,
+                "hour": 6,
+                "minute": 12,
+                "formatted": "15.06.2015 06:12"
+            },
+            "text": "\n\nIDMasterz wrote:\nI found a generalisation a while ago and posted it on my blog:\n\nLet $ABC$ be a triangle, $P, Q$ be points with cevian triangles $P_AP_BP_C$ and $Q_AQ_BQ_C$ respectively. Denote $\\mathcal{C}$ as the conic through $P_AP_BP_CQ_AQ_BQ_C$. Consider point $R$ on $PQ$. Let $Q_AR \\cap \\mathcal{C} = X$ and define $Y, Z$ similarly. Then, $ABC$ and $XYZ$ are perspective.\n\n\nAnother proof:(long  )\n\n$AP_A,BP_B,CP_C$ cut again to $\\mathcal{C}$ at $A^*,B^*,C^*$ respectively. From Pascal's theorem on $Q_A,Q_C,P_A,P_C,A^*,C^*$ we get $AC,Q_AQ_C,A^*C^*$ are concurrent. i.e. $\\triangle A^*B^*C^*$ is perspective to $\\triangle Q_AQ_BQ_C$, with the same perspective axis that the triangles $ABC$ and $Q_AQ_BQ_C$ are perspectives. i.e. the perspective centers are collinear. Let $K$ be the perspective center between  $\\triangle A^*B^*C^*$ and $\\triangle Q_AQ_BQ_C$, hence $K \\in PQ$, since the composition of involutions that fixed $\\mathcal{C}$ with centers $P,K,R$ changes $P_A$ and $X$, hence is a involution too, with pole on $PQ$ i.e.  $\\triangle XYZ$ is perspective to $\\triangle P_AP_BP_C$ with center on $PQ$. From post-4-part (b) we get $ABC$ is perspective to $XYZ$."
+        },
+        {
+            "author": {
+                "name": "anantmudgal09",
+                "id": 243741
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Sep 29, 2016, 8:33 AM",
+                "year": 2016,
+                "month": 9,
+                "day": 29,
+                "hour": 8,
+                "minute": 33,
+                "formatted": "29.09.2016 08:33"
+            },
+            "text": "Delightful configuration! \n\nSolution[hide]Indeed, let $H_a,H_b,H_c$ denote feet of altitudes from $A,B,C$, respectively. Notice that by sine rule, $$\\frac{\\sin \\angle M_cAX}{\\sin \\angle AM_cX}=\\frac{M_cX}{AX}$$and a similar relation for $M_b$ gives that $$\\frac{\\sin \\angle M_cAX}{\\sin \\angle M_bAX}=\\frac{\\sin \\angle AM_cX}{\\sin \\angle AM_bX}\\cdot \\frac{M_cX}{M_bX}=\\frac{\\sin \\angle AM_cX}{\\sin \\angle AM_bX}\\cdot \\frac{\\sin \\angle XM_aM_c}{\\sin \\angle XM_aM_b}$$and multiplying cyclically, we get that the desired concurrency is equivalent to $$\\prod_{a,b,c} \\frac{\\sin \\angle M_cAX}{\\sin \\angle M_bAX}=\\prod_{a,b,c} \\frac{\\sin \\angle AM_cX}{\\sin \\angle AM_bX}\\cdot \\prod_{a,b,c}  \\frac{\\sin \\angle XM_aM_c}{\\sin \\angle XM_aM_b}=1$$by the trig ceva. Notice that in the final product, the term $$\\prod_{a,b,c}  \\frac{\\sin \\angle XM_aM_c}{\\sin \\angle XM_aM_b}=1$$as the lines $M_aX,M_bY,M_cZ$ are concurrent at the point $S$. Also, notice that $\\angle AM_cX=\\angle H_cH_aX$ and similar relations hold as the points $M_a,M_b,M_c,H_a,H_b,H_c$ are concyclic. Therefore, it shall suffice to proving that the lines $H_aX,H_bY,H_cZ$ are concurrent.\n\nWe claim that the lines $H_aX,H_bY,H_cZ,OH$ are concurrent where $O$ is the circumcenter and $H$ is the orthocenter of triangle $ABC$. Indeed, let $S_a=H_aX \\cap OH$ and define points $S_b,S_c$ analogously. Notice that projecting from $M_a$ we see that points $S$ and $X$ move projectively on their respective loci, the Euler line and the Euler circle. Projecting from $H_a$ we see that the points $X$ and $S_a$ move projectively on their respective loci, the Euler circle and the Euler line. Thus, the composition of the two projective maps, $S \\rightarrow X$ and $X \\rightarrow S_a$, the map $S \\rightarrow S_a$ is projective. The same result holds for points $S_b,S_c$. As a projective map is uniquely determined by the images of three points on a line, we only need to prove that $S_a=S_b=S_c=T$ for exactly three distinct positions of $S$. Let $N$ denote the center of the Euler circle. Consider the following cases:\n\n1. $S=N$. It is clear that $T=H$ in this case.\n\n2. $S=O$. It is clear that $T=N$ in this case.\n\n3. $S=H$. Let $M_aH$ meet the Euler circle again at point $M_A$ and define the points $M_B,M_C$ similarly. Let $A',B',C'$ be the points symmetric to $A,B,C$ in point $O$. It is clear that an inversion at $H$ of radius $\\sqrt{HA\\cdot HH_a}$ followed by symmetry about $H$, sends the point $H_a$ to $A$ and $M_A$ to $A'$. Note that the circles $(AHA'),(BHB'),(CHC')$ are coaxial as the point $H$ is common to all three of the circles and the point $O$ has equal powers in each of them. Thus, the other intersection point of these circles lies on $OH$ and so, the lines $H_aM_A,H_bM_B,H_cM_C,OH$ are concurrent.\n\nThe conclusion holds from the previous discussion.[/hide]"
+        },
+        {
+            "author": {
+                "name": "uraharakisuke_hsgs",
+                "id": 293525
+            },
+            "post_number": 15,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/1/9/30de62e3a8c5e7fe395601038e02b477307c45.png",
+                    "name": "Untitled.png"
+                }
+            ],
+            "date": {
+                "str": "Sep 30, 2016, 7:53 PM",
+                "year": 2016,
+                "month": 9,
+                "day": 30,
+                "hour": 19,
+                "minute": 53,
+                "formatted": "30.09.2016 19:53"
+            },
+            "text": "Solution\nLet $H,O$ be the orthocenter and circumcenter of $\\triangle ABC$, $AD,BE,CF$ are the altitudes of $\\triangle ABC$. $AU,BV,CW$ are concurrent if and only if $\\prod \\frac{sin \\angle UAC}{sin \\angle UAB} = 1$\n$\\leftrightarrow \\prod \\frac{UE}{UF}$ $.\\prod \\frac{sin \\angle UEA}{sin \\angle UFA} = 1$\n$\\leftrightarrow$ $\\prod$ $\\frac{sin \\angle UFE}{sin \\angle UEF}$. $\\prod$ $\\frac{\\sin \\angle UM_aM_b}{sin \\angle UM_aM_c}= 1 \\leftrightarrow  \\prod \\frac{sin \\angle UFE}{sin \\angle UEF} \\leftrightarrow $ $DU,EV,FW$ are concurrent\nSo we need to prove $DU,EV,FW$ are concurrent on $OH$\nLet $AH,BH,CH$ cuts Euler circle at $M,N,P$\nApplying Pascal\n$\\begin{pmatrix}\nM_a & P & W\\\\ \nM_c & M & U\n\\end{pmatrix}$\nand\n$\\begin{pmatrix}\nF & U & M\\\\ \nD & W & P\n\\end{pmatrix}$\nwe have $FW,DU, OH$ are concurrent\nSimilary, we have $DU,EV,FW,OH$ are concurrent"
+        },
+        {
+            "author": {
+                "name": "EulerMacaroni",
+                "id": 213625
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Apr 16, 2017, 7:18 AM",
+                "year": 2017,
+                "month": 4,
+                "day": 16,
+                "hour": 7,
+                "minute": 18,
+                "formatted": "16.04.2017 07:18"
+            },
+            "text": "Let $H_a, H_b, H_c$ be the feet of the altitudes from $A, B, C$ in $\\triangle ABC$. From Pappus we know that $H_cM_b\\cap M_cH_b\\in OH$, so by Pascal on $ZH_cM_bYH_bM_c$ we get that $ZH_c\\cap YH_b \\in OH$ as well. Then we necessarily have that $H_aX, H_bY, H_cZ, OH$ are concurrent at a point $T$. So by Jerabek's theorem on $\\triangle XYZ$ with respect to $\\{S, T\\}$, we have that $\\triangle ABC$ and $\\triangle XYZ$ are perspective, implying the result."
+        },
+        {
+            "author": {
+                "name": "tenplusten",
+                "id": 288210
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Apr 16, 2017, 7:27 AM",
+                "year": 2017,
+                "month": 4,
+                "day": 16,
+                "hour": 7,
+                "minute": 27,
+                "formatted": "16.04.2017 07:27"
+            },
+            "text": "Can anyone say what Cevian Nest theorem and Jerabek's theorem is?"
+        },
+        {
+            "author": {
+                "name": "EulerMacaroni",
+                "id": 213625
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Apr 16, 2017, 7:33 AM",
+                "year": 2017,
+                "month": 4,
+                "day": 16,
+                "hour": 7,
+                "minute": 33,
+                "formatted": "16.04.2017 07:33"
+            },
+            "text": "\n\nMurad.Aghazade wrote:\nCan anyone say what Cevian Nest theorem and Jerabek's theorem is?\n\n\nCevian Nest Theorem: Let $\\triangle UVW$ be the cevian triangle of $P$ with respect to $\\triangle ABC$, and let $\\triangle XYZ$ be the cevian triangle of $Q$ with respect to $\\triangle UVW$. Then $AX, BY, CZ$ are concurrent.\n\nJerabek's Theorem: Let $\\triangle UVW$ and $\\triangle XYZ$ be the circumcevian triangles of $P$ and $Q$ with respect to $\\triangle ABC$. Then the triangle formed by the lines $\\{XU, YV, ZW\\}$ is perspective with $\\triangle ABC$."
+        },
+        {
+            "author": {
+                "name": "yayups",
+                "id": 177841
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Nov 9, 2018, 1:55 AM",
+                "year": 2018,
+                "month": 11,
+                "day": 9,
+                "hour": 1,
+                "minute": 55,
+                "formatted": "09.11.2018 01:55"
+            },
+            "text": "So here is an \"algebraic geometry\" solution:\n\nWe proceed by \"barycentric coordinates\" with respect to $ABC$. Suppose $X=(1-t)M_a + tS$. Since $X$ is on the nine point circle, we have\n\\[(X-N)^2 = R^2/4\\]where a vector squared is it dotted with itself, and here $R/2$ is the radius of the nine point circle. Note then that we have\n\\[(t(S-M_a)+M_a-N)^2 = R^2/4,\\]or\n\\[t^2(S-M_a)^2 + 2t(S-M_a)\\cdot(M_a-N)+(M_a-N)^2-R^2/4=0.\\]But $M_a$ is on the nine point circle so that constant term is $0$. Thus, we have that\n\\[t_A = -\\frac{2(M_a-N)\\cdot(S-M_a)}{(S-M_a)^2},\\]where we label $t$ as $t_A$ to distinguish the three cases. Now $S$ varies along the Euler line, so there exist some linear functions $\\alpha,\\beta,\\gamma$ such that $S=(\\alpha(s),\\beta(s),\\gamma(s))$. Then, we see that\n\\[t_A = \\frac{f_A(s)}{g_A(s)}\\]where $f_A$ is linear and $g_A$ is quadratic, so\n\\[X=\\frac{1}{g_A(s)}(\\alpha_1(s),\\beta_1(s),\\gamma_1(s)) = (\\alpha_1(s):\\beta_1(s):\\gamma_1(s))\\]and similarly for $Y,Z$ where all the $\\alpha_i,\\beta_i,\\gamma_i$ are some explicit quadratic functions of $s$. Now, the statement that $AX,BY,CZ$ concur is by Ceva's theorem equivalent to\n\\[\\frac{\\gamma_1(s)}{\\beta_1(s)}\\cdot\\frac{\\alpha_2(s)}{\\gamma_2(s)}\\cdot\\frac{\\beta_3(s)}{\\alpha_3(s)}=1,\\]which when clearing the denominator is equivalent some sixth degree polynomial in $s$ equal to $0$. Thus, it suffices to verify the statement for $7$ distinct values of $s$, so it suffices to show the problem for $7$ different points $S$ on the Euler line.\n\nBut one can easily check that the nine point center is sent to the orthocenter, the centroid and the two intersections of the euler line with the nine point circle are sent to themselves, and the intersections of the euler line with sides of the medial triangle are sent to $A,B,C$. Thus the problem has been verified for $7$ points, so it must be true for all points."
+        },
+        {
+            "author": {
+                "name": "Idio-logy",
+                "id": 433534
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Dec 8, 2020, 5:55 PM",
+                "year": 2020,
+                "month": 12,
+                "day": 8,
+                "hour": 17,
+                "minute": 55,
+                "formatted": "08.12.2020 17:55"
+            },
+            "text": "Here's a sort of mixed solution: let $H$ be the orthocenter of $ABC$ and let $H_a,H_b,H_c$ be such that $H_a = AH\\cap BC$, etc. we have\n\\begin{align*} \\frac{\\sin\\angle BAX}{\\sin\\angle CAX} &= \\frac{M_cX}{M_bX} \\cdot \\frac{M_bX}{\\sin\\angle M_bAX} \\bigg/ \\frac{M_cX}{\\sin\\angle M_cAX} \\\\ &= \\frac{\\sin\\angle M_cM_aX}{\\sin\\angle M_bM_aX} \\cdot \\frac{\\sin\\angle AM_cX}{\\sin\\angle AM_bX} \\\\ &=  \\frac{\\sin\\angle M_cM_aX}{\\sin\\angle M_bM_aX} \\cdot \\frac{\\sin\\angle H_cH_aX}{\\sin\\angle H_bH_cX}\\end{align*}Taking the product cyclically, it suffices to prove that $H_aX, H_bY, H_cZ$ concur. In fact, we prove that they concur at a point on the Euler line. Let $\\phi_a$ denote the composition of maps taking\n\\[S \\overset{M_a}{\\longrightarrow} X \\overset{H_a}{\\longrightarrow} T_a\\]where $T_a$ is the intersection between the Euler line and $XH_a$. Similarly define $\\phi_b$, we will prove that $\\phi_a = \\phi_b$. Because the maps $\\phi_a, \\phi_b$ are projective, it suffices to verify this for three distinct points:\n\nWhen $S$ is the circumcenter of $ABC$, $T_a = T_b$ is the nine-point center.\nWhen $S$ is the nine-point center, $T_a=T_b=H$.\nWhen $S$ is on the nine-point circle, $T_a=T_b=S$.\n\nTherefore the two maps are indeed the same as desired."
+        },
+        {
+            "author": {
+                "name": "hydo2332",
+                "id": 551750
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Feb 16, 2021, 9:26 PM",
+                "year": 2021,
+                "month": 2,
+                "day": 16,
+                "hour": 21,
+                "minute": 26,
+                "formatted": "16.02.2021 21:26"
+            },
+            "text": "Is it possible to complex bash? I couldn't do it."
+        },
+        {
+            "author": {
+                "name": "KST2003",
+                "id": 472068
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "Mar 29, 2021, 9:29 PM",
+                "year": 2021,
+                "month": 3,
+                "day": 29,
+                "hour": 21,
+                "minute": 29,
+                "formatted": "29.03.2021 21:29"
+            },
+            "text": "Pretty similar to other solutions. Let $D,E,F$ be the orthic triangle of $\\triangle ABC$. By the law of sines in $\\triangle AM_CX$ and $\\triangle AM_BX$, we have\n\\[\\frac{\\sin \\angle M_CAX}{\\sin\\angle AM_CX}=\\frac{M_CX}{AX}\\qquad \\text{and}\\qquad \\frac{\\sin \\angle XAM_B}{\\sin \\angle AM_BX}=\\frac{XM_B}{AX}\\]Dividing them shows that\n\\[\\frac{\\sin \\angle M_CAX}{\\sin \\angle XAM_B}=\\frac{\\sin \\angle AM_CX}{\\sin \\angle AM_BX}\\cdot \\frac{M_CX}{XM_B}\\]By the trigonometric form of Ceva's theorem, it suffices to show that\n\\[\\frac{\\sin\\angle AM_CX}{\\sin \\angle AM_BX}\\cdot \\frac{\\sin \\angle CM_BZ}{\\sin\\angle CM_AZ}\\cdot \\frac{\\sin\\angle BM_AY}{\\sin \\angle BM_CY}\\cdot \\frac{M_CX}{XM_B}\\cdot \\frac{M_BZ}{ZM_A}\\cdot \\frac{M_AY}{YM_C}=1\\]Since $M_AX,M_BY,M_CZ$ are concurrent at $S$, the latter three terms multiply to one, so by easy angle chasing, we just have to show that $DX,EY,FZ$ are concurrent. Now let $N$ be the nine-point center, and let $D',E',F'$ be the antipodes of $D,E,F$ in the nine-point circle. Then $D'M_A$ is perpendicular to $BC$, so it passes through $O$. Similary, $E'M_B$ and $F'M_C$ also pass through $O$. Then the desired concurrency follows by the Circumcevian Pingpong theorem (see https://artofproblemsolving.com/community/c6h66285p391497) on triangles $\\triangle XYZ,\\triangle M_AM_BM_C, \\triangle D'E'F', \\triangle DEF$, and points $S,O,N$. In addition, this concurrency point also lies on the Euler line as well."
+        },
+        {
+            "author": {
+                "name": "EulersTurban",
+                "id": 452832
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Mar 30, 2021, 1:49 AM",
+                "year": 2021,
+                "month": 3,
+                "day": 30,
+                "hour": 1,
+                "minute": 49,
+                "formatted": "30.03.2021 01:49"
+            },
+            "text": "First fix the triangle $ABC$ and animate $S$ on the Euler line.\n\nNow notice how $X,Y,Z$ have a degree of $2$, this hold ssince $S \\rightarrow X$ is projective.\nThus we must have that $AX,BY,CZ$ all have a degree of $2$.\nThe hypothetical intersection point must have at most $2+2+2=6$ degree.\n\nThus we need to cover $7$ special cases.\n\nThe first case is when $S$ is the center of the nine-point circle.\nWe easily see that the intersection of $AX,BY,CZ$ is the orthocenter of $ABC$.\n\nThe second case is when $S$ is the centroid $G$ of $ABC$, again easily seen that $AX,BY,CZ$ are concurrent at $G$.\n\nThe third and fourth case is when $S$ is on the nine-point circle.\nIt is easily see that $AX,BY,CZ$ are concurrent on the nine-point circle.\n\nThe fifth,sixth and seventh cases are when $S$ is the intersection of the Euler line with $M_aM_b,M_bM_c,M_cM_a$, respectively.\nIt is easily seen by going case to case that the intersections are $C,A$ and $B$, respectively.\n\nThus by the moving points we have that $AX,BY$ and $CZ$ are concurrent."
+        },
+        {
+            "author": {
+                "name": "Eyed",
+                "id": 305311
+            },
+            "post_number": 25,
+            "attachments": [],
+            "date": {
+                "str": "Jan 11, 2022, 7:53 AM",
+                "year": 2022,
+                "month": 1,
+                "day": 11,
+                "hour": 7,
+                "minute": 53,
+                "formatted": "11.01.2022 07:53"
+            },
+            "text": "Wait what\n\nLet $D, E,F$ be the feet of the altitudes from $A,B,C$ respectively. Let $\\ell$ be the euler line, $O,G,N,H$ the circumcenter, centroid, nine-point center, orthocenter of $\\triangle ABC$, respectively. Observe that\n\\[\\frac{\\sin \\angle M_CAX}{M_CX} = \\frac{\\sin \\angle AM_C X}{AX} \\text{ and } \\frac{\\sin \\angle M_B AX}{M_B X} = \\frac{\\sin \\angle AM_B X}{AX}\\]Dividing these two gives\n\\[\\frac{\\sin \\angle M_CAX}{\\sin \\angle M_B AX} = \\frac{\\sin \\angle AM_CX}{\\sin \\angle AM_BX}\\cdot \\frac{M_CX}{M_BX}\\]Multiplying this cyclically over $A,B,C$, we need to show\n\\[1 = \\frac{\\sin \\angle M_C AX}{M_B AX}\\cdot \\frac{\\sin M_B CZ}{\\sin M_A CZ} \\cdot \\frac{\\sin M_A BY}{\\sin M_C BY} = \\left(\\frac{M_CX}{M_BX} \\cdot \\frac{M_B Z}{M_A Z}\\cdot \\frac{M_AY}{M_CY}\\right) \\cdot \\left(\\frac{\\sin \\angle AM_C X}{\\sin \\angle AM_B X}\\cdot \\frac{\\sin \\angle CM_B Z}{\\sin \\angle CM_A Z}\\cdot \\frac{\\sin \\angle BM_AY}{\\sin \\angle BM_CY}\\right)\\]Since $M_AX, M_BY, M_CZ$ are collinear, this means $\\frac{M_CX}{M_BX} \\cdot \\frac{M_BZ}{M_A Z}\\cdot \\frac{M_AY}{M_CY} = 1$. To show the other term is $1$, observe that\n\\[\\angle AM_C X = 180 - \\angle FM_CX = \\angle FM_AX = \\angle FDX\\]Therefore, it suffices to prove that $DX, EY, FZ$ are concurrent. Let $T$ be one of the intersections with the nine point circle, and $M_AO, M_AN\\cap (M_AM_BM_C) = A_1, A_2$ respectively. Observe that $DA_1\\cap \\ell = N$ since $\\angle DM_A A_1 = 90$, and $DA_2\\cap \\ell = H$ since $\\angle M_ADA_3 = 90$.Then,\n\\[(ON;ST) \\overset{M_A}{=} (A_1A_2; XT) \\overset{D}{=} (NH; DX\\cap \\ell T)\\]Now, we get the same thing with respect to $E,F$. Therefore, $DX\\cap \\ell = EY\\cap \\ell = FZ \\cap \\ell$ so $DX, EY, FZ$ are concurrent. We conclude that $AX,BY,CZ$ concur."
+        },
+        {
+            "author": {
+                "name": "Leo.Euler",
+                "id": 565875
+            },
+            "post_number": 26,
+            "attachments": [],
+            "date": {
+                "str": "May 10, 2023, 4:42 AM",
+                "year": 2023,
+                "month": 5,
+                "day": 10,
+                "hour": 4,
+                "minute": 42,
+                "formatted": "10.05.2023 04:42"
+            },
+            "text": "Fix $\\triangle ABC$ and animate $S$ along the Euler line. Since $S \\mapsto X$ is a projective map, $X, Y, Z$ all have degree $2$, from which the desired concurrence of $\\overline{AX}, \\overline{BY}, \\overline{CZ}$ has degree $\\deg X + \\deg Y + \\deg Z = 6$. Thus, it suffices to prove the problem for $7$ distinct positions of $S$.\n\nTake $S$ to be the nine-point center. Then $\\overline{AX}, \\overline{BY}, \\overline{CZ}$ all contain the orthocenter of $\\triangle ABC$.\nTake $S$ to be the centroid $G$ of $ABC$. Then $\\overline{AX}, \\overline{BY}, \\overline{CZ}$ all contain $G$.\nTake $S$ to be either of the two intersections of the Euler line and nine-point circle. Then $\\overline{AX}, \\overline{BY}, \\overline{CZ}$ all contain $S$.\nTake $S$ to be the intersection of $M_bM_c$ and the Euler line. Then $\\overline{AX}, \\overline{BY}, \\overline{CZ}$ all contain $A$. We can achieve two other analogous configurations by considering $M_aM_c$ and $M_bM_c$.\n\nTherefore, the above configurations finish."
+        },
+        {
+            "author": {
+                "name": "Inconsistent",
+                "id": 478350
+            },
+            "post_number": 27,
+            "attachments": [],
+            "date": {
+                "str": "Jun 13, 2023, 7:41 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 13,
+                "hour": 19,
+                "minute": 41,
+                "formatted": "13.06.2023 19:41"
+            },
+            "text": "Let $T_a, T_b, T_c$ be the feet of the altitudes from $A, B, C$ to $BC, CA, AB$ respectively. Let $K_a, K_b, K_c$ be the midpoints of $AH, BH, CH$ respectively. Then the nine-point circle is $\\Gamma = (M_aM_bM_cT_aT_bT_cK_aK_bK_c)$.\n\nNow, note that $\\angle T_aM_aO = 90^{\\circ}$ and $K_a$ is the antipode of $M_a$, so by Pascal on $T_aK_aM_aT_bK_bM_b$, we have that $M_aT_b \\cap M_bT_a$ lies on the Euler line. Call this point $S_c$, and define $S_a, S_b$ similarly. Now define $f(P)$ on the Euler line to equal $\\frac{PS}{PN}$.\n\nThen it follows that $\\frac{f(S_b)}{f(S_c)} = (T_cT_b; XK_a)_{\\Gamma}$ by projection through $M_a$, so taking a cyclic product gives that $1 = \\prod \\frac{T_cX}{T_bX} \\cdot \\prod \\frac{T_bK_a}{T_cK_a}$. However the latter product is equal to $1$ by Trig Ceva within $T_aT_bT_c$, so it follows that $1 = \\prod \\frac{T_cX}{T_bX} = \\prod \\frac{\\sin \\angle AM_cX}{\\sin \\angle AM_bX}$.\n\nNow, we will prove the desired result via Trig Ceva. By LoS, it is equivalent to showing that $\\prod \\frac{XM_c}{XM_b} \\cdot \\prod \\frac{\\sin \\angle AM_cX}{\\sin \\angle AM_bX} = 1$.  However, we know the latter product is equal to $1$, so it suffices to show that $\\prod \\frac{XM_c}{XM_b}$. By the inversion length formula on the inversion at $S$ fixing $\\Gamma$, it follows that:\n\n$$\\prod \\frac{XM_c}{XM_b} = \\prod \\frac{XM_c}{ZM_a} = \\prod \\frac{r^2}{SZ \\cdot SM_a} = \\prod \\frac{r^2}{SX \\cdot SM_a} = \\prod \\frac{r^2}{r^2} = 1$$\nThis finishes."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 28,
+            "attachments": [],
+            "date": {
+                "str": "Nov 29, 2023, 1:46 AM",
+                "year": 2023,
+                "month": 11,
+                "day": 29,
+                "hour": 1,
+                "minute": 46,
+                "formatted": "29.11.2023 01:46"
+            },
+            "text": "mmp is a drug\n\nAnimate $S$ linearly on the Euler line $\\ell$. Then $X,Y,Z$ move with degree $2$, so the intersection condition has degree $6$. It thus suffices to check $7$ cases:\n\nWhen $S$ is either of the two intersections with the $\\ell$ and, $X=Y=Z=S$ and the concurrency point is $S$\nWhen $S=N_9$, the center of $(M_AM_BM_C)$, $X$ is the midpoint of $\\overline{AH}$ (where $H$ is the orthocenter of $\\triangle ABC$) and symmetric statements are true for $Y,Z$, so the concurrency point is $H$.\nWhen $S=G$, the centroid of $\\triangle ABC$, the concurrency point is clearly the centroid.\nWhen $S=\\ell \\cap \\overline{M_bM_c}$, $Y=M_c$ and $Z=M_b$, so the concurrency point is $A$. Likewise, the concurrency points when $S$ is the intersection of $\\overline{M_aM_c}$ and $\\overline{M_aM_b}$ are $B$ and $C$ respectively.\n\nThis gives a total of $2+1+1+3=7$ cases, as desired. Note that this solution assumes all seven choices are distinct. If they aren't distinct, we can move $A$ around a bit to make them distinct and use continuity. This finishes the problem. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "YaoAOPS",
+                "id": 552480
+            },
+            "post_number": 29,
+            "attachments": [],
+            "date": {
+                "str": "Mar 31, 2024, 1:13 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 31,
+                "hour": 13,
+                "minute": 13,
+                "formatted": "31.03.2024 13:13"
+            },
+            "text": "\n\nIDMasterz wrote:\nI found a generalisation a while ago and posted it on my blog:\n\nLet $ABC$ be a triangle, $P, Q$ be points with cevian triangles $P_AP_BP_C$ and $Q_AQ_BQ_C$ respectively. Denote $\\mathcal{C}$ as the conic through $P_AP_BP_CQ_AQ_BQ_C$. Consider point $R$ on $PQ$. Let $Q_AR \\cap \\mathcal{C} = X$ and define $Y, Z$ similarly. Then, $ABC$ and $XYZ$ are perspective.\n\nProof: Let $Q_AX \\cap AP = R_A$ and define $R_B$ similarly. Then by cross ratio $P_BR_A \\cap P_AR_B = W$ lies on a conic as $R$ moves through $P_A$. But of course $CR \\cap P_BR_A$ moves along a conic also through $P_A$. If we take the $R$ for the four positions $P, Q, \\{PQ \\cap \\mathcal{C}\\}$ then we have the conics coincide, hence $W \\in CR$. Now, because\n\n\\[A(X,P,R,C)=P_A(X,R_A,R,C) = P_B(Y,R_B,R,C) = B(Y,P,R,C)\\]\n$\\implies AX \\cap BY$ lies on a conic through $ABCPR$ so done.\n\nIndeed, from this one gets that the perspector of $ABC$ and $XYZ$ lies on the rectangular circumhyperbola through $S$. Telv Cohl has a nice solutoin to this generalisation using Jerabek theorem and pascal theorem.\n\n\nI don't understand this finish. Here's a different one as such, or maybe it's the same one with more details.\n\nNote that $\\ell_{P_BQ_B} \\cup \\ell{P_AQ_A}, (XYP_BQ_BP_AQ_A), (R_AR_BP_BQ_BP_AQ_A)$ are coconic, where the last one follows by $W - R - C$. As such, there exists a projective map $t \\colon RR_A \\to RR_B$ by the two intersections of the pencil of conics through $P_BQ_BP_AQ_A$.\n\nThen,\n\\[\nA(X,P,R,C) = (X, R_A, R, AC \\cap RR_A) \\overset{steiner}= (Y, R_A, R, BC \\cap RR_B) = B(Y,P,R,C)\n\\]where the $steiner$ step uses the fact that mapping on hte mentioned conics."
+        },
+        {
+            "author": {
+                "name": "axolotlx7",
+                "id": 1021057
+            },
+            "post_number": 30,
+            "attachments": [],
+            "date": {
+                "str": "Apr 20, 2024, 2:29 PM",
+                "year": 2024,
+                "month": 4,
+                "day": 20,
+                "hour": 14,
+                "minute": 29,
+                "formatted": "20.04.2024 14:29"
+            },
+            "text": "Ratio bash :p\n\nLet $H, G, N$ be the orthocenter, centroid and nine-point center respectively. Let $\\Delta L_aL_bL_c$ be an orthic triangle.  Let $T_a = L_bL_c \\cap M_bM_c$ and so on, and $AL_a, AX$ meet $\\omega$ again at $R_a, X'$ respectively and so on. It is well-known that $M_aR_a \\cap M_bR_c \\cap M_cR_c = N$. All poles and polars mentioned below are with respect to the nine-point circle.\n\nClaim 1.  Line $AT_bT_c$ is the polar of $T_a$ and so on. In particular, $\\Delta T_aT_bT_c$ is self-polar.\nProof. Firstly, $A, T_b, T_c$ are collinear because $L_a(T_b,T_c;A,M_a) = M_a(T_b,T_c;A,L_a)=-1$. Also, by Pascal on $L_aL_cM_bM_aM_cL_b$, we get $T_b, T_c, L_cM_b \\cap M_cL_b$ collinear, but since $A$ and $L_cM_b \\cap M_cL_b$ both lie on the polar of $T_a$ by Brocard, the desired claim is implied.\n\nClaim 2. $T_a$ lies on $Y'Z'$ and so on.\nProof. Note that\n\\[ (L_c,L_b;Y',M_b) = (M_c, R_b; Y, BM_b \\cap \\omega) = (M_bM_c \\cap HG, N; S, G) = (M_b, R_c; Z, CM_c \\cap \\omega) = (L_b, L_c; Z', M_c) \\]so $L_bL_c, Y'Z', M_bM_c$ concur.\n\nClaim 3. $X'T_a, Y'T_b, Z'T_c$ concur at some $P \\in \\omega$.\nProof. It follows directly from Claims 1 and 2: if $X'T_a$ meets $\\omega$ again at $P$, then by Brocard $Y'P \\cap X'Z'$ lies on $T_bT_c$, so it must be actually $T_b$. Similarly, $Z'P \\cap Z'Y' = T_c$.\n\nClaim 4. $AT_a, BT_b, CT_c$ concur projectively. (They are actually parallel, but we won't need that.)\nProof. Note that \\[\n\\prod_{\\text{cyc}} \\frac{\\sin\\angle M_bAT_a}{\\sin\\angle T_aAM_c}\n= \\prod_{\\text{cyc}} \\frac{M_bT_a \\cdot AM_c}{T_aM_c \\cdot AM_b}\n= \\prod_{\\text{cyc}} \\frac{M_bL_b \\cdot AL_c \\cdot AM_c}{L_bA \\cdot M_cL_c \\cdot AM_b } = \\prod_{\\text{cyc}} \\frac{AL_c}{L_bA} = 1 \\]by four applications of Ceva, so the conclusion follows by Trig Ceva.\n\nFinally note that\n\\[  \\prod_{\\text{cyc}} \\frac{\\sin \\angle T_cX'A}{\\sin \\angle AX'T_b} = \\prod_{\\text{cyc}} \\frac{T_cA \\cdot X'T_b}{AT_b \\cdot X'T_c} = 1 \\]by two more applications of Ceva, so the problem is proved by Trig Ceva.\n"
+        },
+        {
+            "author": {
+                "name": "foolish07",
+                "id": 1045627
+            },
+            "post_number": 31,
+            "attachments": [],
+            "date": {
+                "str": "Jul 7, 2024, 10:37 AM",
+                "year": 2024,
+                "month": 7,
+                "day": 7,
+                "hour": 10,
+                "minute": 37,
+                "formatted": "07.07.2024 10:37"
+            },
+            "text": "\n\nEulerMacaroni wrote:\n\n\nMurad.Aghazade wrote:\nCan anyone say what Cevian Nest theorem and Jerabek's theorem is?\n\n\nCevian Nest Theorem: Let $\\triangle UVW$ be the cevian triangle of $P$ with respect to $\\triangle ABC$, and let $\\triangle XYZ$ be the cevian triangle of $Q$ with respect to $\\triangle UVW$. Then $AX, BY, CZ$ are concurrent.\n\nJerabek's Theorem: Let $\\triangle UVW$ and $\\triangle XYZ$ be the circumcevian triangles of $P$ and $Q$ with respect to $\\triangle ABC$. Then the triangle formed by the lines $\\{XU, YV, ZW\\}$ is perspective with $\\triangle ABC$.\n\n\nCan you provide a proof of jerabek's theorem?"
+        },
+        {
+            "author": {
+                "name": "Mathandski",
+                "id": 421556
+            },
+            "post_number": 32,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/6/b/fb8e8cad33192e264bd91fad61a7b10a02e591.png",
+                    "name": "Screenshot 2024-09-9 142840.png"
+                }
+            ],
+            "date": {
+                "str": "Nov 28, 2024, 2:50 AM",
+                "year": 2024,
+                "month": 11,
+                "day": 28,
+                "hour": 2,
+                "minute": 50,
+                "formatted": "28.11.2024 02:50"
+            },
+            "text": "Subjective Rating (MOHs)[hide]40.[/hide] $       $"
+        }
+    ]
+}

@@ -1,0 +1,391 @@
+{
+    "source": "EGMO 2016 Day 1 Problem 3",
+    "tags": [
+        "combinatorics",
+        "EGMO",
+        "EGMO 2016",
+        "Coloring",
+        "Extremal combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "IstekOlympiadTeam",
+                "id": 243907
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Apr 12, 2016, 3:56 PM",
+                "year": 2016,
+                "month": 4,
+                "day": 12,
+                "hour": 15,
+                "minute": 56,
+                "formatted": "12.04.2016 15:56"
+            },
+            "text": "Let $m$ be a positive integer. Consider a $4m\\times 4m$ array of square unit cells. Two different cells are related to each other if they are in either the same row or in the same column. No cell is related to itself. Some cells are colored blue, such that every cell is related to at least two blue cells. Determine the minimum number of blue cells."
+        },
+        {
+            "author": {
+                "name": "anantmudgal09",
+                "id": 243741
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Apr 12, 2016, 10:39 PM",
+                "year": 2016,
+                "month": 4,
+                "day": 12,
+                "hour": 22,
+                "minute": 39,
+                "formatted": "12.04.2016 22:39"
+            },
+            "text": "I am guessing the minimum to be $8m$. Can someone verify this? (Construction for $8m$ is kind of trivial)"
+        },
+        {
+            "author": {
+                "name": "juckter",
+                "id": 173580
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Apr 12, 2016, 10:52 PM",
+                "year": 2016,
+                "month": 4,
+                "day": 12,
+                "hour": 22,
+                "minute": 52,
+                "formatted": "12.04.2016 22:52"
+            },
+            "text": "I can confirm the minimum is not $8m$. I'm fairly certain that the real answer should be $6m$, which you can achieve by making a construction for $m = 1$ and then repeating it diagonally."
+        },
+        {
+            "author": {
+                "name": "anantmudgal09",
+                "id": 243741
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Apr 12, 2016, 11:00 PM",
+                "year": 2016,
+                "month": 4,
+                "day": 12,
+                "hour": 23,
+                "minute": 0,
+                "formatted": "12.04.2016 23:00"
+            },
+            "text": "Wait, what is the construction for $m=1$ which gives $6$? Sorry, if this is trivial "
+        },
+        {
+            "author": {
+                "name": "Snakes",
+                "id": 280319
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Apr 12, 2016, 11:03 PM",
+                "year": 2016,
+                "month": 4,
+                "day": 12,
+                "hour": 23,
+                "minute": 3,
+                "formatted": "12.04.2016 23:03"
+            },
+            "text": "You have a $4\\times4$ square, and colour in blue the left column and the line from the bottom, without the square from the buttom-left. You'll see that this satisfies."
+        },
+        {
+            "author": {
+                "name": "pi37",
+                "id": 80125
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Apr 13, 2016, 12:24 AM",
+                "year": 2016,
+                "month": 4,
+                "day": 13,
+                "hour": 0,
+                "minute": 24,
+                "formatted": "13.04.2016 00:24"
+            },
+            "text": "I think this following works:\nSolution[hide]The answer is $6m$. As noticed, that can be constructed by considering the following $4\\times 4$ block:\n\n[asy][asy]\n//code adapted from v_Enhance's EGMO diagram last year since idk how to use asy\nsize(4cm);\nfor (int i=0; i<=4; ++i) {\ndraw((0,i)--(4,i), black+1);\ndraw((i,0)--(i,4), black+1);\n}\nvoid bluesquare(int a, int b){\nfilldraw((a,b)--(a,b+1)--(a+1,b+1)--(a+1,b)--cycle,blue);\n}\nbluesquare(0,0);\nbluesquare(0,1);\nbluesquare(0,2);\nbluesquare(1,3);\nbluesquare(2,3);\nbluesquare(3,3);\n[/asy][/asy]\nand for a $4m\\times 4m$ grid, we simply fill the diagonal with $m$ copies of this block. This construction uses $6m$ blue squares, and it's not hard to see each cell is related to at least $2$ blue cells.\n\nNow we claim that $6m$ is necessary.\n\nFirst, suppose that there is a row which has no blue cells. Then each of the $4m$ columns must have at least $2$ blue squares, which uses $8m$ blue squares.\n\nOtherwise, we know that each row (and similarly column) has at least one blue square. For a blue square $B$, let $v(B)$ be the number of blue squares other than itself in the same column as it, and let $h(B)$ be the number of squares other than itself in the same row as it. We consider the following quantity:\n\\[\nS=\\sum_{B} \\frac{1}{1+v(B)}+\\frac{1}{1+h(B)}\n\\]It is clear that for any column with at least one blue square,\n\\[\n\\sum_{B}\\frac{1}{1+v(B)}=1\n\\]where the sum is over all $B$ in the column. But since each row and column has at least one blue square, $S=4m+4m=8m$. On the other hand, for any given $B$, $v(B)+h(B)\\ge 2$ must hold. We claim that\n\\[\n\\frac{1}{1+v(B)}+\\frac{1}{1+h(B)}\\le \\frac{4}{3}.\n\\]Indeed, WLOG assume $v(B)\\le h(B)$, and suppose $v(B)=0$. Then $h(B)\\ge 2$ and the quantity is at most $\\frac{1}{1}+\\frac{1}{3}=\\frac{4}{3}$. Otherwise, both $v(B)$ and $h(B)$ are at least $1$, and so the quantity is at most $\\frac{1}{2}+\\frac{1}{2}=1$. In any case, if $n$ is the number of blue square,\n\\[\n8m=S=\\sum_{B} \\frac{1}{1+v(B)}+\\frac{1}{1+h(B)}\\le \\sum_{B} \\frac{4}{3} = \\frac{4n}{3}\n\\]implying $n\\ge 6m$. So the minimum value of $n$ is $6m$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Apr 13, 2016, 6:40 AM",
+                "year": 2016,
+                "month": 4,
+                "day": 13,
+                "hour": 6,
+                "minute": 40,
+                "formatted": "13.04.2016 06:40"
+            },
+            "text": "Here is my terrible solution.  I'll admit that unlike P1 and P2 (which I solved in about five minutes each), there is \\emph{no way} I would have gotten this problem under time pressure: I had to stay up all night (despite a sore throat) to solve it.  Also, this solution (linear programming after optimization) seems to silly to be true.\n\nThe answer is $6m$ as mentioned above, achieved by taking diagonal copies of the $4 \\times 4$ matrix \\[ \\begin{bmatrix} & 1 & 1 & 1 \\\\ 1 &&& \\\\ 1 &&& \\\\ 1 &&& \\end{bmatrix}. \\]\nNow we prove the result that for a general $n \\times n$ board, a good configuration has at least $\\frac32n$ blue squares.  Now consider any minimal good configuration (thus with $\\frac32 n$ blue squares).  We prove it has $k \\ge \\frac32n$ blue squares, implying the conclusion.  We observe that no column and row can be empty in a good configuration with $k \\le 2n$ squares.\n\nNow, assume there are $x_i$ columns with exactly $i$ blue squares, and $a_i$ rows with exactly $i$ blue squares (for $i = 1,\\dots,n$.) Permute the board to arrive at the following: \\[ \\begin{array}{r|c|c|c|} \\multicolumn{1}{c}{\\ } & \\multicolumn{1}{c}{x_1\\text{ cols}} & \\multicolumn{1}{c}{x_2\\text{ cols}} & \\multicolumn{1}{c}{x_3+x_4+\\dots+x_n\\text{ cols}} \\\\\\cline{2-4} a_1 \\text{ rows} & 0 & 0 & a_1 \\\\ \\cline{2-4} a_2 \\text{ rows} & 0 & P & Q \\\\ \\cline{2-4} &&& \\\\[1em] a_3+\\dots+a_n & x_1 & R & S \\\\ \\text{rows} &&& \\\\[1em]\\cline{2-4} \\end{array} \\]In each subgrid, the letter denotes the number of blue squares in that region.  Consequently, we have $P+Q=2a_2$, $P+R=2x_2$, and $a_1+Q+S = 3x_3+4x_4+\\dots+nx_n$.  We also know that $n = \\sum a_i = \\sum x_i$ and $k = \\sum ia_i = \\sum ix_i$.\n\nWithout loss of generality we assume that $a_1 \\le x_1$.  Then, it would suffice to prove that \\[ \\sum ia_i \\ge \\frac32 \\sum a_i \\iff a_1 \\le a_2 + 3a_3 + 5a_4 + \\dots. \\]We observe that \\begin{align*} 0 &\\le S = 3x_3 + \\dots + nx_n - a_1 - Q \\\\ &= \\left( a_1+2a_2+\\dots+na_n \\right) - (x_1+2x_2) - (a_1-Q) \\\\ \\implies x_1 &\\le (3a_3+4a_4+\\dots+na_n) - (Q - 2a_2 + 2x_2) \\\\ &= (3a_3+4a_4+\\dots+na_n) - R \\\\ &\\le 3a_3 + 4a_4 + \\dots + na_n \\\\ &\\le a_2 + 3a_3 + 5a_4 + \\dots + (2n-3)a_n.  \\end{align*}Since we assumed $a_1 \\le x_1$, done.\n\nEDIT 4/13: Originally I tried to prove one could reduce to the case where $a_4 = a_5 = \\dots = 0$, but pi37 correctly points out this is not easy to do. So here is a solution with $2n+4$ variables instead of the earlier $11$."
+        },
+        {
+            "author": {
+                "name": "ksun48",
+                "id": 53868
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Apr 13, 2016, 7:19 AM",
+                "year": 2016,
+                "month": 4,
+                "day": 13,
+                "hour": 7,
+                "minute": 19,
+                "formatted": "13.04.2016 07:19"
+            },
+            "text": "We'll prove that the answer is at least $6m$. If some row or column is empty, we clearly need at least $8m$ blue squares.\nOtherwise. consider the bipartite graph with vertices being rows/columns, and edges the blue squares. Since every row or column has at least one blue square, every connected component has at least $1$ edge. By the condition, each edge is adjacent to at least two other edges, so each connected component has at least $3$ edges. Since triangles are not bipartite, the number of vertices in such a connected component is at least $4$.\n\nIn a connected component with $V$ vertices, and $E$ edges, $E \\ge V-1 \\ge \\frac{V-1}{V} \\cdot V \\ge \\frac{3}{4}V$. Then Summing over all connected components gets us the desired result."
+        },
+        {
+            "author": {
+                "name": "mathocean97",
+                "id": 83280
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Apr 13, 2016, 8:05 AM",
+                "year": 2016,
+                "month": 4,
+                "day": 13,
+                "hour": 8,
+                "minute": 5,
+                "formatted": "13.04.2016 08:05"
+            },
+            "text": "For a set $S$, let $s$ denote the number of elements it has for simplicity.\nIf a row or column is empty, then we are obviously done (we actually will need $8m$ squares in this case!)\n\nLet $R, C$ denote the sets of rows, columns that have exactly one blue square. Let $R'$ denote the rows that some blue square in the columns in $C$ is in. Define $C'$ similarly. Note that $R \\cap R' = C \\cap C' = \\emptyset$. Otherwise, there will be some square that is in a column with one blue square and a row with one blue square, so obviously this is bad.\n\nI claim that for all rows in $R'$, they have at least $3$ blue squares. This is clear, as that row has a blue square who is the only square in its column, so it must have 2 other blue squares in its row.\n\nGiven these claims, we simply count everything. Let's first count in the rows. The rows in $R$ contribute $r$ blue squares. The rows in neither $R$ not $R'$ contribute $2(4m - r - r')$ squares, since they don't by $1$ square in them by definition, and don't have 0 as assumed. The rows in $R'$ contribute at least $3r'$ squares, as each row has at least 3 squares. Note that they also must contribute at least $c$ squares, as all the squares that are in the columns $C$ lie in the rows $R'$.\n\nThis means that among the rows, we need at least $r + 2(4m - r - r') + \\max(3r', c) = \\max(8m - r + r', 8m - r - 2r' + c).$ Among the columns, we get the similar $\\max(8m - c + c', 8m - c - 2c' + r).$ I claim that at least one of these 4 quantities mentioned is at least $6m$.\n\nAssume all are less than $6m$. Then \\[ r - r' > 2m, r + 2r' - c > 2m, c - c' > 2m, c + 2c' - r > 2m.\\]Adding the second and fourth inequalities gives that $r' + c' > 2m.$ Adding the first and third equations gives that $r + c > 4m + (r' + c') > 6m.$ So $r + c + r' + c' > 8m$, and obviously contradiction because $r' + r \\le 4m, c + c' \\le 4m$ by disjointness of $R, R'$ and $C, C'.$\n\nFor the construction, use v_Enhance's construction. This can also be motivated because the equality cases in the above inequalities are $c = 3r' = r = 3c' = 3m.$"
+        },
+        {
+            "author": {
+                "name": "Gamamal",
+                "id": 250796
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Apr 14, 2016, 4:57 AM",
+                "year": 2016,
+                "month": 4,
+                "day": 14,
+                "hour": 4,
+                "minute": 57,
+                "formatted": "14.04.2016 04:57"
+            },
+            "text": "Suppose we let squares be associated with themselves, then if the grid is $3n\\times 3n$ do we get the minimum number of blue squares is $4n$? I think we do, with the same construction as pi37's, only changing $3\\times1$ and $1\\times 3$ with $2\\times1$ and $1\\times 2$. (I think the solution by Ksun48 does the trick) Does anyone know if this version of the problem has been asked before)?"
+        },
+        {
+            "author": {
+                "name": "sabbasi",
+                "id": 151042
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Apr 14, 2016, 5:59 AM",
+                "year": 2016,
+                "month": 4,
+                "day": 14,
+                "hour": 5,
+                "minute": 59,
+                "formatted": "14.04.2016 05:59"
+            },
+            "text": "The answer is $6m$ with the construction given in pi37's post. Think of the grid as $K_{4m,4m}$, we want to pick a set $S$ of edges such that any edge is adjacent to at least $2$ edges in $S$. Consider the graph $G$ induced by the set $S$. Let the bipartition of $K_{4m,4m}$ be $(R,C)$ corresponding to rows and columns. We can make some observations:\n\n1. There can be no vertex of degree $0$ in $G$\nSuppose a vertex in $r \\in R$ has degree $0$. Then for any $c \\in C$, the edge $\\{r,c\\}$ is incident to at least $2$ edges in $S$, so $c$ has degree at least $2$. This holds for any $c \\in C$ so we have at least $8m$ edges.\n\n2. Every vertex of degree $1$ is connected to a vertex of degree at least $3$\nSuppose $r \\in R$ is joined to $c \\in C$ such that $\\deg(c)\\le 2$. Then if we pick the edge $\\{r,c\\}$, it is only adjacent to at most one other edge incident with $c$ since edges aren't considered adjacent to themselves.\n\nUsing these observations, if we consider the vertices of degree $1$ and their neighbours, the average degree among these vertices is at least $\\frac{3}{2}$, with equality iff there are a bunch of vertices of degree $3$ connected to $3$ vertices of degree $1$. The average degree among the remaining vertices is at least $2$, hence the average degree in $G$ is at least $\\frac{3}{2}$, so there are at least $\\frac{3}{4}(8m) = 6m$ edges in $S$, as desired.\n\nNote: the construction follows directly from the equality case given\n\n@Gamamal\nIf we just change observation 2 to \"every vertex of degree $1$ is connected to a vertex of degree at least $2$\" with identical reasoning, then we get the average degree is at least $\\frac{4}{3}$, which gives $4m$ for $K_{3m,3m}$, and the construction is as you stated."
+        },
+        {
+            "author": {
+                "name": "Dukejukem",
+                "id": 185439
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Apr 14, 2016, 7:09 AM",
+                "year": 2016,
+                "month": 4,
+                "day": 14,
+                "hour": 7,
+                "minute": 9,
+                "formatted": "14.04.2016 07:09"
+            },
+            "text": "The answer is $6m$, which can be obtained by placing copies of the $4 \\times 4$ matrix \\[ \\begin{bmatrix} & 1 & 1 & 1 \\\\ 1 &&& \\\\ 1 &&& \\\\ 1 &&& \\end{bmatrix} \\]down the diagonal of the $4m \\times 4m$ array. Now, suppose by way of contradiction that there exists a valid array with less than $6m$ blue cells.\n\nIf there is a column with no blue cells, then each row must contain at least $2$ blue cells, yielding at least $8m$ blue cells in the array, absurd. Hence, each column contains at least $1$ blue cell.\n\nCall a blue cell a single, double, or multi if it belongs to a row with $1, 2$, or $\\ge 3$ blue cells, respectively. Let $a, b, c$ denote the number of rows with one single, two doubles, several multis, respectively, so that $a + b + c = 4m$ and $a + 2b + 3c < 6m. \\; (\\star)$ For a column with $n$ blue cells, define the redundancy of the column to be $n - 1.$ Denote by $\\mathcal{R}$ the total redundancy of the array, i.e. the sum of the redundancies of each column. Note that $\\mathcal{R} < 6m - 4m = 2m.$\n\nWe claim that for a column $\\mathcal{C}$ with $\\alpha$ singles, $\\beta$ doubles, and $\\gamma$ multis, the redundancy of $\\mathcal{C}$ is at least $\\tfrac{2\\alpha}{3}+ \\tfrac{\\beta}{2}.$ Indeed, we must show that $\\tfrac{\\alpha}{3} + \\tfrac{\\beta}{2} + \\gamma \\ge 1.$ If $\\gamma \\ge 1$, this inequality holds trivially. Otherwise, $\\gamma = 0$, and by considering the number of cells related to the blue cells in $\\mathcal{C}$, it's easy to see that $\\mathcal{C}$ must have at least two doubles or at least three blue cells. In either case, the required inequality holds, as desired.\n\nSumming over all columns, it follows that $\\tfrac{2a}{3} + b \\le \\mathcal{R} < 2m.$ Multiplying this inequality by $3$ and summing with $(\\star)$, we obtain $3a + 5b + 3c < 12m.$ But then $a + b + c = 4m$ yields a contradiction, as desired. $\\square$"
+        },
+        {
+            "author": {
+                "name": "colinhy",
+                "id": 51304
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Apr 14, 2016, 6:16 PM",
+                "year": 2016,
+                "month": 4,
+                "day": 14,
+                "hour": 18,
+                "minute": 16,
+                "formatted": "14.04.2016 18:16"
+            },
+            "text": "More generally, for an $n \\times n$ grid where there must be at least $k$ related cells, the minimum number is bounded by (if I'm not mistaken):\n$$k = 2x \\rightarrow \\frac{x^2+2x}{x+1} \\cdot n, 2x+2 \\mid n$$$$k = 2x+1 \\rightarrow \\frac{2x^2+6x+3}{2x+3} \\cdot n, 4x+6 \\mid n$$"
+        },
+        {
+            "author": {
+                "name": "gubsheep",
+                "id": 180526
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Apr 15, 2016, 7:29 AM",
+                "year": 2016,
+                "month": 4,
+                "day": 15,
+                "hour": 7,
+                "minute": 29,
+                "formatted": "15.04.2016 07:29"
+            },
+            "text": "Consider a set $\\mathbb{R}$ of rows and $\\mathbb{C}$ of columns. Define a combinatorial rectangle to be the intersection of $\\mathbb{R}$ and $\\mathbb{C}$. We identify this combinatorial rectangle as the ordered pair $(\\mathbb{R}, \\mathbb{C})$.\n\nIf, for some pair of blue cells $(c_i, c_j)$, there exists a sequence $\\{c_{i_0}, c_{i_1}, \\dots, c_{i_n}\\}$ of blue cells where $c_{i_0} = c_i$ and $c_{i_n} = c_j$ such that $c_{i_q}$ and $c_{i_{q+1}}$ are relatives for all $q \\in \\{0,\\dots,n-1\\}$, then call $c_i$ and $c_j$ $\\textit{cousins}$. Note that the cousin relation is transitive.\n\nCall a set of blue cells a component if all of the cells are cousins with each other. Call a set of blue cells a maximal component if none of the blue cells are cousins with any cells outside of the component. Note that the set of blue cells on a grid satisfying the problem condition can be uniquely partitioned into maximal components $C_1, \\dots, C_k$.\n\nLet $\\mathbb{R}_i$ and $\\mathbb{C}_i$ be the set of rows and columns, respectively, which cells in component $C_i$ are contained in. Let $R_i$ be the combinatorial rectangle $(\\mathbb{R}_i, \\mathbb{C}_i)$.\n\nLemma 1: The $\\mathbb{R}_i$ are disjoint (and likewise for the $\\mathbb{C}_i$).\nProof: Suppose row $r$ is in both $\\mathbb{R}_i$ and $\\mathbb{R}_j$. Then there is some cell $c_1 \\in C_i$ and some $c_2 \\in C_j$ such that both $c_1$ and $c_2$ are in row $r$; then $c_1$ and $c_2$ are relatives in different maximal components, contradicting the definition of a maximal component.\n\nLemma 2: A combinatorial rectangle $(\\mathbb{R}, \\mathbb{C})$ associated with a component $C$ has at least $|\\mathbb{R}| + |\\mathbb{C}| - 1$ blue cells.\nProof: Consider the following procedure: first, initialize an empty set $S$ and pick an arbitrary blue cell in $C$. Initialize variables $r = c = 1$, which count the number of rows and columns represented by cells in $S$. In each step, while some cell in $S$ has a relative in $C$ that is not in $S$, add the relative to $S$ and update $r$ or $c$ (or neither) accordingly.\nNote that when the procedure terminates, $C = S$, and $r = |\\mathbb{R}|$ and $c=|\\mathbb{C}|$. However, at each step, by definition of relative, $S$ gains at most one new row or column, so $r+c$ can only increase by at most $1$. Thus, $r+c-|S|$ is nonincreasing; since its initial value is $1+1-1=1$, $|S| \\ge r + c - 1 = |\\mathbb{R}| + |\\mathbb{C}| - 1$, as desired.\n\nWith these two lemmas, we can show that at least $6m$ blue cells must be used. First, if some row or column has no blue cells, it is clear that at least $8m$ blue cells must be used. Otherwise, the $\\mathbb{R}_i$ form a partition of all the rows; likewise for the columns. Then by lemma $2$ there are at least $\\sum (|\\mathbb{R}_i| + |\\mathbb{C}_i| - 1)$ blue cells. Note that, for all $i$, $(|\\mathbb{R}_i| + |\\mathbb{C}_i|) \\ge 4$; if this sum is $3$, then some maximal component $C_i$ contains only two blue cells, which is impossible since then each of these blue cells would have only one blue relative. The number of blue cells is thus minimized when each $(|\\mathbb{R}_i| + |\\mathbb{C}_i|)$ is minimized (as this maximizes the total number of these sums).  From $(|\\mathbb{R}_i| + |\\mathbb{C}_i|) \\ge 4$ and from $\\sum |\\mathbb{R}_i| = \\sum |\\mathbb{C}_i| = 4m$, we find that the number of blue cells is at least $8m - \\frac{8m}{4} = 6m$. The construction is noted in above posts."
+        },
+        {
+            "author": {
+                "name": "Re1gnover",
+                "id": 281046
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Oct 1, 2016, 6:59 AM",
+                "year": 2016,
+                "month": 10,
+                "day": 1,
+                "hour": 6,
+                "minute": 59,
+                "formatted": "01.10.2016 06:59"
+            },
+            "text": "[asy][asy]\n//code adapted from v_Enhance's EGMO diagram last year since idk how to use asy\nsize(4cm);\nfor (int i=0; i<=4; ++i) {\ndraw((0,i)--(4,i), black+1);\ndraw((i,0)--(i,4), black+1);\n}\nvoid bluesquare(int a, int b){\nfilldraw((a,b)--(a,b+1)--(a+1,b+1)--(a+1,b)--cycle,blue);\n}\nbluesquare(0,0);\nbluesquare(1,1);\nbluesquare(2,2);\nbluesquare(3,3);\n[/asy][/asy]\n\nWhy we can not coloured $4\\times4$ block like above?"
+        },
+        {
+            "author": {
+                "name": "sabbasi",
+                "id": 151042
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Oct 1, 2016, 8:08 PM",
+                "year": 2016,
+                "month": 10,
+                "day": 1,
+                "hour": 20,
+                "minute": 8,
+                "formatted": "01.10.2016 20:08"
+            },
+            "text": "because cells aren't related to themselves"
+        },
+        {
+            "author": {
+                "name": "anser",
+                "id": 267210
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Aug 16, 2019, 12:57 AM",
+                "year": 2019,
+                "month": 8,
+                "day": 16,
+                "hour": 0,
+                "minute": 57,
+                "formatted": "16.08.2019 00:57"
+            },
+            "text": "At least $6m$ blue cells are needed, and this has been shown to be achievable by others in this thread. First, if an entire row or column does not have any blue cells, then $8m$ blue cells are needed. Let's do better by assuming that every row and every column has at least one blue cell. We place $4m$ blue cells such that there is exactly one per row. Now we split the columns into four groups based on the number of blue cells in that column: 3+, 2, 1, 0. Let the number of columns in each group be $a, b, c, d$, respectively. Then, $a+b+c+d = 4m$ and $3a+2b+c\\le 4m$.\n\nNow we need to add some number of blue cells so that each of these $4m$ blue cells is related to two others. One lower bound is $d$, because each column must have at least one blue cell. Another lower bound is $\\frac{b+2c+d}{2}$ because we need to add at least one blue cell for each column with two blue cells, two blue cells for each column with one blue cell, and one blue cell for each column with no blue cells, and then divide by 2 because each added blue cell is related to the other blue cells in its column and exactly one other original blue cell. From our equation and inequality above,\n\\begin{align*}\n3(a+b+c+d)-(3a+2b+c)&\\ge 12m - 4m\\\\\n\\implies b+2c+3d&\\ge 8m\\\\\n\\implies \\frac{b+2c+d}{2}&\\ge 4m-d\n\\end{align*}Combining the two lower bounds shows that at least $2m$ blue cells must be added. All together, at least $6m$ blue cells are needed."
+        },
+        {
+            "author": {
+                "name": "Eliti",
+                "id": 441597
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Aug 16, 2019, 3:12 PM",
+                "year": 2019,
+                "month": 8,
+                "day": 16,
+                "hour": 15,
+                "minute": 12,
+                "formatted": "16.08.2019 15:12"
+            },
+            "text": "\n\ncolinhy wrote:\nMore generally, for an $n \\times n$ grid where there must be at least $k$ related cells, the minimum number is bounded by (if I'm not mistaken):\n$$k = 2x \\rightarrow \\frac{x^2+2x}{x+1} \\cdot n, 2x+2 \\mid n$$$$k = 2x+1 \\rightarrow \\frac{2x^2+6x+3}{2x+3} \\cdot n, 4x+6 \\mid n$$\n\n\nHow did u get these about K & n?"
+        },
+        {
+            "author": {
+                "name": "mastermind.hk16",
+                "id": 354898
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "Sep 12, 2019, 10:33 AM",
+                "year": 2019,
+                "month": 9,
+                "day": 12,
+                "hour": 10,
+                "minute": 33,
+                "formatted": "12.09.2019 10:33"
+            },
+            "text": "Please verify this solution.\n\nDifferent solution[hide]I claim that the answer is $6m$. My construction is the same as everybody else's. Now we will prove this is indeed minimal.\n\nConsider a graph $G$ where the vertices are blue cells. Two vertices are connected if and only if the corresponding blue cells are in the same row or same column. It is easy to see that $\\text{deg}(v) \\geq 2 \\ \\ \\forall v\\in G$. If a blue cell belongs to row $r$ we say it $\\textit{spans}$ row $r$.\n\nNote that each column and row must have a blue cell. Suppose there is a row with no blue cell. Then we need $\\geq 8m$ blue cells. So we may assume each row and each column has a blue cell.\n\nNow let's say our graph is made up of $k$ completely disjoint components, and that the number of vertices in each of the components is $a_1,a_2, \\dots, a_k$. For any disjoint component $g_i \\subset G$, the number of rows and columns $\\textit{spanned}$ by vertices of $g_i$ is at most $a_i+1=|g_i|+1$. To see this, consider an arbitrary vertex $v_1 \\in g_i$. Then $v_1$ spans one row and one column. Now consider all vertices $v_{2_i}$ connected to $v_1$. Each $v_{2_i}$ is in the same row/column as $v_1$, so it spans at most $1$ new column/row.  Then consider all $v_{3_i}$ connected to any $v_{2_i}$. Each one just adds at most one to the total span.  Continuing in this way we will reach every vertex of $g_i$.\nSo the total is at most $|g_i|+1=a_i+1$.\n\nLet $b$ be the number of blue cells. We know that $$b + k=\\sum_{i=1}^k (a_i+1)  \\geq 8m$$\nAFSoC, $b<6m$. Then $k>2m$. So $\\frac{\\sum a_i}{k} < \\frac{6m}{2m} = 3$. So there exists $a_i <3$.\nBut this is impossible. $a_i \\geq 3 \\ \\ \\forall i$, since each vertex has degree at least $2$. So we are done.[/hide]"
+        },
+        {
+            "author": {
+                "name": "AwesomeYRY",
+                "id": 315365
+            },
+            "post_number": 25,
+            "attachments": [],
+            "date": {
+                "str": "Mar 16, 2023, 5:37 PM",
+                "year": 2023,
+                "month": 3,
+                "day": 16,
+                "hour": 17,
+                "minute": 37,
+                "formatted": "16.03.2023 17:37"
+            },
+            "text": "I saw this in a different context a while ago (uncited) and then stumbled across it again today (where it was cited). wacky.\n\nWe claim that the answer is $6m$. To construct this, place $m$ of the following $4\\times 4$ grids along the diagonal.\n\\[\\begin{bmatrix} 0 & B & B & B \\\\ B & 0 & 0 & 0 \\\\ B & 0 & 0 & 0 \\\\ B & 0 & 0 & 0 \\end{bmatrix} \\]which clearly works.\n\nFirstly, note that if a row is empty, we clearly need at least two blue cells in each column, for a total of $8m$. Similarly, if a column is empty, we also need $8m>6m$. Henceforth, assume that all rows/columns are nonempty.\n\nTo prove optimality, consider the subgraph of $K_{4m\\times 4m}$ where an edge $(i,j)$ exists if and only if the cell at position $(i,j)$ is blue. Then, note that the condition of each row/column being nonempty corresponds to the condition that every vertex in the graph has an edge. Additionally, the main construct from the problem statement, every cell being related to at least two blue cells, corresponds to the condition that every edge in the subgraph must be incident at a common vertex with at least two other edges.\n\nTaken together, we may consider the connected components of the subgraph and deduce the following: (1) the components cover the $8m$ vertices and (2) every connected component has at least 3 edges. However, note that for all connected components\n\\[\\frac{E}{V}\\geq \\frac{E}{E+1} \\geq \\frac34\\]where the first inequality comes from the fact that the components are connected, and the second from $E\\geq 3$. Thus,\n\\[E_{\\text{total}} = \\sum_{\\text{each connected component}} E \\geq \\sum_{\\text{each connected component}} \\frac34 V = \\frac34 \\cdot 8m = 6m\\]and since the total number of edges is the number of blue cells, we have shown that there are at least $6m$ blue cells and we are done. $\\blacksquare$."
+        },
+        {
+            "author": {
+                "name": "CBMaster",
+                "id": 1112123
+            },
+            "post_number": 26,
+            "attachments": [],
+            "date": {
+                "str": "Jun 11, 2024, 6:22 AM",
+                "year": 2024,
+                "month": 6,
+                "day": 11,
+                "hour": 6,
+                "minute": 22,
+                "formatted": "11.06.2024 06:22"
+            },
+            "text": "Good problem"
+        }
+    ]
+}

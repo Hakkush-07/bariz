@@ -1,0 +1,135 @@
+{
+    "source": "",
+    "tags": [
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "MortemEtInteritum",
+                "id": 330017
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 13, 2021, 1:24 AM",
+                "year": 2021,
+                "month": 3,
+                "day": 13,
+                "hour": 1,
+                "minute": 24,
+                "formatted": "13.03.2021 01:24"
+            },
+            "text": "Nina and Tadashi play the following game. Initially, a triple $(a, b, c)$ of nonnegative integers with $a+b+c=2021$ is written on a blackboard. Nina and Tadashi then take moves in turn, with Nina first. A player making a move chooses a positive integer $k$ and one of the three entries on the board; then the player increases the chosen entry by $k$ and decreases the other two entries by $k$. A player loses if, on their turn, some entry on the board becomes negative.\n\nFind the number of initial triples $(a, b, c)$ for which Tadashi has a winning strategy."
+        },
+        {
+            "author": {
+                "name": "superpi83",
+                "id": 70564
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Mar 13, 2021, 5:47 AM",
+                "year": 2021,
+                "month": 3,
+                "day": 13,
+                "hour": 5,
+                "minute": 47,
+                "formatted": "13.03.2021 05:47"
+            },
+            "text": "Solution[hide]The answer is $3^{\\text{number of 1's in binary expansion of 2021}} = 6561$.\n\n\nThroughout this solution, we say two nonnegative integers overlap in the $2^\\ell$ position if their binary representations both have a $1$ in that position. We say two nonnegative integers overlap if they overlap in some position. Our central claim is the following.\n\nClaim 1. A triple $(x,y,z)$ is losing if and only if no two of $x,y,z$ overlap.\n\nLet $d_\\ell(a)$ denote the bit in the $2^\\ell$ position of the binary representation of $a$. Let $\\&$ denote the bitwise and operation: $x \\& y$ is the number satisfying $d_\\ell(x \\& y) = d_\\ell(x)d_\\ell(y)$ for all $\\ell$.\n\nLemma 2. Let $x,y,z$ be nonnegative integers, at least one pair of which overlaps. Define $x' = (x+y) \\& (x+z)$ and $y', z'$ cyclically. At least one of the inequalities $x<x'$, $y<y'$, $z<z'$ holds.\n\nProof of Lemma 2. Let $\\ell$ be maximal such that two of $x,y,z$ overlap in the $2^\\ell$ position. We case on how many of the additions $x+y$, $x+z$, $y+z$ involve a carry from the $2^\\ell$ position to the $2^{\\ell+1}$ position, and on the values of $d_{\\ell+1}(x),d_{\\ell+1}(y),d_{\\ell+1}(z)$. Because at least two of $d_\\ell(x),d_\\ell(y),d_\\ell(z)$ equal $1$, at least one of the additions $x+y$, $x+z$, $y+z$ involves a carry from the $2^\\ell$ position.\n\nCase 1. One carry.\nWLOG let $x+y$ be the addition with the carry. Then, $d_\\ell(x)=d_\\ell(y)=1$ and $d_\\ell(z)=0$. Since $x,y,z$ do not overlap in any position left of the $2^\\ell$ position, the binary representations of $z,z'$ agree left of the $2^\\ell$ position. As the additions $x+z$ and $y+z$ do not involve a carry from the $2^\\ell$ position, we have $d_\\ell(x+z)=d_\\ell(y+z)=1$, and thus $d_\\ell(z')=1$. Thus $z'>z$, as desired.\n\nCase 2. At least two carries, and the following condition holds. $x+y$ and $x+z$ carry and $d_{\\ell+1}(y)=d_{\\ell+1}(z)=0$, or cyclic equivalent. ($y+z$ may or may not carry.)\nLet $i$ be maximal such that $d_{\\ell+1}(x)=\\cdots=d_{\\ell+i}(x)=1$ (possibly $i=0$). By maximality of $\\ell$, $d_{\\ell+1}(y)=\\cdots=d_{\\ell+i}(y)= d_{\\ell+1}(z)=\\cdots=d_{\\ell+i}(z)=0$. By maximality of $i$, $d_{\\ell+i+1}(x)=0$.\n\nIf $d_{\\ell+i+1}(y)=d_{\\ell+i+1}(z)=0$, then $d_{\\ell+i+1}(x+y)=d_{\\ell+i+1}(x+z)=1$, so $d_{\\ell+i+1}(x')=1$. The binary representations of $x$ and $x'$ agree to the left of the $2^{\\ell+i+1}$ position, so $x'>x$.\n\nOtherwise, WLOG $d_{\\ell+i+1}(y)=1$ and $d_{\\ell+i+1}(z)=0$. (Note that, here we in fact have $i\\ge 1$.) Then $d_{\\ell+i+1}(y+z)=d_{\\ell+i+1}(x+z)=1$, so $d_{\\ell+i+1}(z')=1$. The binary representations of $z$ and $z'$ agree to the left of the $2^{\\ell+i+1}$ position, so $z'>z$.\n\nCase 3. At least two carries, and not Case 2.\n\nWLOG let $x+y, x+z$ involve carries. Since the condition in Case 2 does not occur, $d_{\\ell+1}(y)=1$ or $d_{\\ell+1}(z)=1$. In either case, $d_{\\ell+1}(x)=0$. WLOG $d_{\\ell+1}(y)=1$ and $d_{\\ell+1}(z)=0$.\n\nSince the condition in Case 2 does not occur, $y+z$ does not involve a carry from the $2^\\ell$ position. (Otherwise, $x+y$ and $y+z$ carry and $d_{\\ell+1}(x)=d_{\\ell+1}(z)=0$.) Then $d_{\\ell+1}(x+z)=d_{\\ell+1}(y+z)=1$, so $d_{\\ell+1}(z')=1$. The binary representations of $z$ and $z'$ agree to the left of the $2^{\\ell+1}$ position, so $z'>z$.\n\n\nProof of Claim 1. Proceed by strong induction on $x+y+z$. There is no base case.\n\nSuppose by induction the claim holds for all $(x,y,z)$ with sum less than $N$. Consider a triple $(x,y,z)$ with $x+y+z=N$.\n\nSuppose no two of $x,y,z$ overlap. If all moves from this position lead to positions with a negative coordinate, $(x,y,z)$ is a losing position, as claimed. Otherwise, the player increases or decreases all coordinates by $k$. Consider the smallest $m$ such that $d_m(k)=1$. The player's move will toggle each of $d_m(x),d_m(y),d_m(z)$. Since at most one of the original $d_m(x),d_m(y),d_m(z)$ is $1$, at least two of the new $d_m(x),d_m(y),d_m(z)$ will be $1$. So, two of the new $x,y,z$ overlap. By induction, the new $(x,y,z)$ is winning. Thus the original $(x,y,z)$ is losing, as claimed.\n\nConversely, suppose at least one pair of $x,y,z$ overlap. By Lemma 2, at least one of $x<x', y<y', z<z'$ holds. WLOG $x<x'$. Let the player to move choose $k=x'-x$, decrease $y,z$ by $k$, and increase $x$ by $k$. The new coordinates are nonnegative, as\n\\[y-k = x+y-x' \\ge 0\\]because $x' \\le x+y$, and similarly for the $z$ coordinate. Moreover, the binary representation of the new $x$ consists of the $1$'s in the binary representations of both $x+y$ and $x+z$; the binary representation of the new $y$ consists of the $1$'s in that of $x+y$ but not $x+z$; and the binary representation of the new $z$ consists of the $1$'s in that of $x+z$ but not $x+y$. So, no two of the new $x,y,z$ overlap. By induction, the new $(x,y,z)$ is losing. Thus the original $(x,y,z)$ is winning, as claimed.\n\nWe use Claim 1 to count the losing positions $(x,y,z)$ with\n\\[x+y+z=2021=11111100101_2.\\]In each position where $d_\\ell(2021)=0$, losing positions must have $d_\\ell(x)=d_\\ell(y)=d_\\ell(z)=0$. In each position where $d_\\ell(2021)=1$, the bit triplet $(d_i(x),d_i(y),d_i(z))$ is one of $(1,0,0), (0,1,0), (0,0,1)$. This gives a count of $3^{8}=6561$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "superpi83",
+                "id": 70564
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Mar 17, 2021, 9:14 PM",
+                "year": 2021,
+                "month": 3,
+                "day": 17,
+                "hour": 21,
+                "minute": 14,
+                "formatted": "17.03.2021 21:14"
+            },
+            "text": "I wrote this problem. I believe the following extension holds, though I don't know of a proof. Would be interested if anyone finds one!\n\nConjecture[hide]Suppose instead there are five numbers $(a,b,c,d,e)$ on the blackboard. A move consists of choosing a positive integer $k$, increasing two entries by $k$, and decreasing the remaining three entries by $k$. Then the losing positions are the $(a,b,c,d,e)$ whose bitwise majority is $(0,0,0,0,0)$.\n\nMoreover, I believe this continues to hold if we replace five, two, three with $2n+1$, $n$, $n+1$. Note $n=1$ is the original problem.[/hide]"
+        },
+        {
+            "author": {
+                "name": "CANBANKAN",
+                "id": 426410
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Mar 18, 2021, 5:24 AM",
+                "year": 2021,
+                "month": 3,
+                "day": 18,
+                "hour": 5,
+                "minute": 24,
+                "formatted": "18.03.2021 05:24"
+            },
+            "text": "The rest of my solution is the same as superpi's, and here is an alternate way to show if at least one of $x\\&y$, $y\\&z$, or $z\\&x$ is nonzero, then $x\\ge (x+y)\\&(x+z), y\\ge (y+x)\\&(y+z), z\\ge (z+x)\\&(z+y)$ cannot hold simultaneously.\n\nLet $(a,b,c)$ be the triple with $a+b+c$ minimal, at least two over them overlap at one bit. WLOG, $a>b>c$ (if two are equal, we're trivially done).\n\nNote $a+c, b+c>2c$. Therefore, there are bits present in $a+c$ that are too large for $c$. Note $a+c$ and $b+c$ must share none of those. Let $k$ be the largest bit $c$ has and $l$ the largest bit $a+c$ has. I claim $2^l\\le a,a+c,a+b<2^{l+1}$.\n\nNote $a+b>a+c\\ge 2^l$. Also, $a+b=(a+c)+(b+c)-2c \\le \\sum\\limits_{i=k+1}^{l} 2^i + 2\\sum\\limits_{i=0}^k 2^i - 2\\cdot 2^k$. The $\\sum\\limits_{i=k+1}^{l} 2^i$ part comes from that at most one of $a+c$, $b+c$ can have a bit $2^m$ with $m>k$. Note this is $2^{l+1}-2^{k+1} + 2(2^{k+1}-1) - 2^{k+1} = 2^{l+1}-2$. It follows that $a+b$ and $a+c$ both have the $2^l$ bit on. Therefore, $a$ must have the $l$ bit on.\n\nConsider $(a-2^l,b,c)$. This simply removes the leading bit of $a,a+b,a+c$. The overlapping bit clearly still exists, since only $a$ has the bit $2^l$. Therefore, $(a-2^l,b,c)$ has the same conditions $(a,b,c)$ has, contradicting $(a,b,c)$'s minimal sum."
+        },
+        {
+            "author": {
+                "name": "alexiaslexia",
+                "id": 556655
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jul 11, 2021, 3:07 PM",
+                "year": 2021,
+                "month": 7,
+                "day": 11,
+                "hour": 15,
+                "minute": 7,
+                "formatted": "11.07.2021 15:07"
+            },
+            "text": "Got occupied with this for almost 4-5 days. Reviewing back on how I did it, it's still not really clear whether or not more experimentation implies more clarity.\n\nHere's an implicit Solution (solved with the assistance of a senior from IMO 2015-2016) that works from the back of $a,b,c$ --- contrasting from the explicit construction that proves its validity from the front of $a,b,c$ (front meaning $\\textsf{consider leftmost overlapping digits}$ or $\\textsf{smallest sum which betrays the operator}$, and $\\textsf{remove leftmost bit}$).\n\n$\\rule{7.8cm}{2pt}$\n$\\clubsuit$ $\\boxed{\\textbf{Grand Claim and Preliminary Result.}}$ $\\clubsuit$\n$\\rule{7.8cm}{2pt}$\nWrite $a,b,c$ in their binary form. In this Solution, we won't speak of $a,b,c$ decimally.\n\nThen, the triple $(a,b,c)$ is a $\\textbf{\\textit{losing position}}$\nNotes 1 on Position Grouping.[hide]L-position: a state where if a player receives that position, he/she does not have a strategy to win --- and the other player do have a strategy to coerce that player to lose.[/hide]\nif and only if $a+b+c$ has no carry when the addition is performed in binary.\n$\\rule{25cm}{0.2pt}$\n$\\spadesuit$ $\\boxed{\\textbf{Partial Proof.}}$ $\\spadesuit$\nHere, we prove that every losing position must be succeeded by a winning one. For brevity, call the $l+1^{\\text{th}}$ digit (from the right) of the numbers $a,b,c$ to be the $2^l$ base.\n\nBy the Claim, the losing position in consideration must have at most one $\\textbf{ON}$ --- or one-valued digit --- in every $2^l$ base. Now consider the rightmost one-valued digit of $k$'s position.\n\nCall that the $2^d$ base. Consequently, all the three $2^d$ digits in $a,b,c$ will be flipped to its opposite when they are $\\textit{being worked on}$ by adding or substracting $k$.\n\nAs a result, the new numbers $a',b',c'$ will form a winning position, since there are at least two $\\textbf{ON}$s in the $2^d$ base, making the addition $a+b+c$ carry on the $2^d$ base. The first part of the proof is done.\n\n\nNotes 2 on the answer, and transition to the second part.[hide]If the Claim is true, then the answer is $3^{\\text{number of ones in 2021's binary form}} = 3^8$. This is because we have 8 degrees of freedom to distribute the available ones to $a,b,c$; and each of the 8 $\\textsf{1}$s can be allocated to 3 possible slots.\n\nDo this with $a+b = 2021$, with the condition that $a+b$ must have no carry, for a simpler demonstration.\n\nThere is also a sharp difficulty spike on the second part of the proof; as I spent only one hour discovering the (prospective) losing positions and more than 12 hours banging my head on the wall to find the strategy to transfer any L to some W.[/hide]\n\nWe will prove the second part, emulating and adapting the ideas used to prove the first part. We start with an algorithm to possibly convert crowded $a,b,c$ to a hopefully more scattered position.\n\n$\\color{green} \\rule{5.7cm}{2pt}$\n$\\color{green} \\clubsuit$ $\\boxed{\\textbf{Describing An Algorithm.}}$ $\\color{green} \\clubsuit$\n$\\color{green} \\rule{5.7cm}{2pt}$\nFix an $(a,b,c)$ which is a W. Call $a,b,c$ to be the $\\textit{left number}$, $\\textit{middle number}$ and $\\textit{right number}$, respectively.\n\nFrom there, define the algorithm $\\oplus_L$ as follows:\n\nthe algorithm intends to add a number $k$ to the $\\textit{left number}$ $a$, and substract $k$ from both $b$ and $c$ (the non-left-numbers);\nit will scan the rightmost base (a.k.a. the $2^0$ base and see how many $\\textbf{ON}$s it has.\nIf it has two or three ONs, it will add one to $a$ and substract one from $b,c$, with carries if necessary. Otherwise, it will do nothing.\nThe $2^0$ base is then demolished to make room for the $2^{i+1}$ base to move one space to the right, becoming the $2^i$ base.\nRepeat this until one of $b,c$ turns negative or all bases have one or less ONs.\nFinally, if the latter condition is achieved: retrieve the original $a,b,c$ and form $k$ to be the total value of the added bases.\n\nNote that if a valid $k$ can be formed, then the algorithm will output $a',b',c'$ all nonnegative, with every $2^l$ base of $a',b',c'$ having at most one ON. This will render $(a',b',c')$ to be a $\\color{green} \\textbf{\\textit{losing position}}$.\n\nDefine $\\oplus_M$ and $\\oplus_R$ similarly.\n\nIn this section, we Claim that the algorithm terminates, without indicating whether or not it forms a valid $k$.\n$\\color{green} \\rule{25cm}{0.2pt}$\n$\\color{green} \\spadesuit$ $\\boxed{\\textbf{Proof.}}$ $\\color{green} \\spadesuit$\nIndeed, let $b$ has $d_b$ digits. Then, the algorithm $\\oplus_{L}$ can only last at most\n\\[ d_b \\sim \\log_2{(b)}+1 \\]steps, before making $b'$ into a negative number if $\\oplus_L$ operates on the $2^{d_b}$ base or beyond. $\\blacksquare$\n\nNext, we note that the algorithm can $\\color{red} \\textbf{\\textit{be expanded}}$ to losing positions: and in fact, it will yield a valid $k = 0$! So, we can loosen the criteria of $(a,b,c)$ needing to form a W and instead focus on $\\oplus_L$'s behavior.\n\nDefine the assertion $(a,b,c; P_L)$ to represent the state when a valid $k$ can be formed with $\\oplus_L$. Generalizing a bit, the problem can be restated as following:\n\n$\\color{cyan} \\rule{5.95cm}{2pt}$\n$\\color{cyan} \\diamondsuit$ $\\boxed{\\textbf{A More Inclusive Phrasing.}}$ $\\color{cyan} \\diamondsuit$\n$\\color{cyan} \\rule{5.95cm}{2pt}$\n\nProblem wrote:\nProve that in $(a,b,c)$ Win, either $(a,b,c;P_L)$, $(a,b,c;P_M)$ or $(a,b,c;P_R)$ is true, for some $k \\ne 0$ (so the Win can be transferred to a Lose by a valid $k \\ne 0$ move).\n\n\nBetterly Visualized Statement of Problem wrote:\nProve that for every $(a,b,c)$, $(a,b,c;P_L)$, $(a,b,c;P_M)$ or $(a,b,c;P_R)$ is true ($k$ may be $0$ for a Lose).\n\n\nNote that no extra work is necessary to transfer the second statement to the first: obviously, $k = 0$ will not work when attempting to transfer a W to a L --- so $k \\ne 0$ must hold.\n\n$\\color{cyan} \\rule{25cm}{0.2pt}$\nWe generalize further by adding some additional must-be-true assertions:\n\n$\\color{magenta} \\rule{9.4cm}{2pt}$\n$\\color{yellow} \\clubsuit$ $\\boxed{\\textbf{Diverse Family of Inter-Supportive Assertions.}}$ $\\color{yellow} \\clubsuit$\n$\\color{magenta} \\rule{9.4cm}{2pt}$\nFor every $(a,b,c) \\in (\\mathbb{N}_0)^3$, all of these holds:\n\n$(a,b,c;P_L) \\vee (a,b,c;P_M) \\vee (a,b,c;P_R)$ is true;\n$(a+1,b,c;P_L) \\vee (a,b+1,c;P_M) \\vee (a,b,c+1;P_R)$ is true; and\n$(a+1,b-1,c;P_L) \\vee (a-1,b+1,c;P_M) \\vee (a,b,c+1;P_R)$ is true.\n\n\nNotes 3 on color choice.[hide]The statement is not trivial to put into paper, and proving it requires extensive care.[/hide]\n\n$\\color{yellow} \\rule{25cm}{0.2pt}$\n$\\color{yellow} \\spadesuit$ $\\boxed{\\textbf{Proof.}}$ $\\color{yellow} \\spadesuit$\nCall the first, second and third assertions to be $(\\bigstar_1)$, $(\\bigstar_2)$ and $(\\bigstar_3)$ for writeup ease.\n\nWe first get on $\\textsf{why this works}$ before tackling the annoying base cases (when either $a,b,c$ equals zero and cannot be inducted downwards.)\n\nThe general gist of the proof hinges on moving front-wards one space, and seeing the effect that $\\oplus_L, \\oplus_M, \\oplus_R$ has on the remaining chunk --- and prove that the remaining chunk is of a $\\textsf{similar shape}$ with respect to the original block.\n\nIn that spirit, write the original triple as $(A,B,C)$ (bigger chunk) and assume that all three are natural numbers. Further, write them as\n\\[ A = \\overline{al_a}, B = \\overline{bl_b}, C = \\overline{cl_c} \\]with $l_a,l_b,l_c \\in \\{0,1\\}$ the last digits of $A,B,C$.\n\nCasework, roughly 13 cases.[hide]\n$\\boxed{\\text{Case 1.}}$ Proving $(\\bigstar_1)$ holds for a given $(A,B,C)$.\n\nThe key pointer to proceed is realizing that we need to act on each triple $(a,b,c;P_X)$, $X \\in \\{L,M,R\\}$ according to $X$ and only $X$ --- and by doing so, the set\n\\[ \\{(a_l,b_l,c_l;P_L), \\ (a_m,b_m,c_m;P_M), \\ (a_r,b_r,c_r;P_R)\\} \\]will be transformed to another set with exactly one $P_L,P_M,P_R$ each.\n\nTo not repeat this long-winded statement, call such sets $\\textit{balanced}$, and our objective is to prove that every balanced set can be $\\textit{reduced}$ to another balanced set. The notation for balanced sets is given below.\n\nIn this case (Case 1), the nine numbers $(a_x,b_x,c_x)$ are symmetric, so we can WLOG $l_a \\leq l_b \\leq l_c$.\n\nIf $l_a+l_b+l_c \\leq 1$, then $(A,B,C,\\bigstar_1)$ turns into $(a,b,c,\\bigstar_1)$.\n\nCall $(A,B,C,\\bigstar_i)$ as $\\color{magenta} \\textbf{\\textit{the original balanced set}}$ or TOBS for brevity.\n\n$l_a+l_b+l_c = 2$, TOBS turns to $\\{(a,b,c;P_L), (a-1,b+1,c;P_M), (a-1,b,c+1;P_R)\\}$ or $(a-1,b,c,\\bigstar_2)$.\n$l_a+l_b+l_c = 3$, TOBS turns to $(a,b,c,\\bigstar_2)$.\n\n\n$\\boxed{\\text{Case 2.}}$ Proving $(\\bigstar_2)$ holds for a given $(A,B,C)$.\nThe set is still symmetric, so keep the inequality in Case 1.\n\nIf $l_a+l_b+l_c = 0$, then TOBS turns to $(a,b,c,\\bigstar_1)$.\n$l_a+l_b+l_c = 1$, then TOBS turns to $\\{(a+1,b-1,c;P_L), (a-1,b+1,c;P_M),(a,b,c+1;P_R)\\}$ or $(a,b,c,\\bigstar_3/r)$.\n\nHere, the symmetry break starts to happen, where $\\oplus_L$ and $\\oplus_M$ does their thing on $(A+1,B,C)$ and $(A,B+1,C)$, while $\\oplus_R$ just does nothing. $\\bigstar_3/r$ also represents $c$ and $P_R$ being the odd-one-out.\n\n$l_a+l_b+l_c = 2$, then TOBS turns to $(a,b,c,\\bigstar_2)$.\n$l_a+l_b+l_c = 3$, then TOBS turns to $(a,b,c,\\bigstar_2)$.\n\n\n$\\boxed{\\text{Case 3.}}$ Proving $(\\bigstar_3)$ holds for a given $(A,B,C)$.\n\nBrutal casework. We change the WLOG to $l_a \\leq l_b$, since $a,b$ are symmetric.\n\nNow TOBS is $(A,B,C,\\bigstar_3/r)$.\n\n$(l_a,l_b,l_c) = (0,0,0)$. TOBS turns to $(a,b,c-1,\\bigstar_3/r)$.\n$(0,0,1)$. TOBS turns to $(a,b,c,\\bigstar_3/r)$.\n$(0,1,0)$. TOBS turns to $(a-1,b,c,\\bigstar_2)$.\n$(0,1,1)$. TOBS turns to $(a,b,c,\\bigstar_3/r)$.\n$(1,1,0)$. TOBS turns to $(a,b,c,\\bigstar_2)$.\n$(1,1,1)$. Same as previous case.\n\n\nWe have exhausted all cases. $\\blacksquare$ $\\blacksquare$\n\n(the exhausting part is done)[/hide]\n\nso, as long as $A,B,C \\geq 1$, we can perform this reduction over and over again, possibly altering between differing $\\bigstar_i$. As the process have been shown to terminate by $\\color{green} \\clubsuit$ $\\boxed{\\textbf{Describing An Algorithm}}$ $\\color{green} \\clubsuit$, then at some time $(a,b,c)$ must contain a zero: where the reduction cannot be performed in one of the 13 prescribed ways.\n\nNotes 4 on Induction Phrasing.[hide]I could make this more rigorously sound by following the standard route of $\\textsf{assume the smallest contradicting sum}$ and find a smaller contradicting sum by comparing the TOBS and its reduced set.\n\nBut I'm not doing this comparison for all those cases and just opt for the easy way out $\\textit{that they're going to terminate anyway.}$[/hide]\n\nMore Casework: 2 Additional Cases.[hide](Apparently I lied. This part is also exhausting)\n\nNote that in these cases, if some number in the TOBS is zero but the set $\\textbf{still can be reduced}$, then the induction can just take place.\n\nTherefore, the exceptional cases are when a zero needs to be substracted (see Case 2 for an example) --- where the set is no longer balanced.\n\n$\\boxed{\\text{Case 1.}}$ We prove that $(0,b,c,\\bigstar_1)$ holds.\n\nThis is trivial, as $(0,b,c;P_L)$ produces $k = b\\&c$.\n\n$\\boxed{\\text{Case 2.}}$ We prove that $(a,b,c,\\bigstar_2), a \\in \\{-1,0\\}$ holds.\n\nThe case where $a = -1$ is trivial, just do the same as above. For $a = 0$, we divide into further subcases on $\\{l_b,l_c\\} = \\{0,0\\}; \\{1,0\\}; \\{1,1\\}$. We can induct for the first and last.\n\nAfter reducing the middle case once, the statement is equivalent to\n\\[ (1,b',c'-1;P_L) \\vee (0,b'+1,c';P_M) = \\ \\text{true} \\]or $(1,b,c;P_L) \\vee (0,b+1,c+1;P_M)$ true (assume $b,c \\ne -1,0$, those are considerably easy to $\\textit{chase away}$). We will prove this assertion later.\n\n$\\boxed{\\text{Case 3.}}$ We prove that $(a,b,c,\\bigstar_3/r), a \\in \\{-1,0,1\\}$ or $c = 0$ holds.\n\nFirst, proceed as in Case 1 for $a = -1$. Next, $a = 0$ yields\n\\[ (1,b-1,c;P_L) \\vee (0,b,c+1;P_R) \\sim (1,b,c;P_L) \\vee (0,b+1,c+1;P_M) \\]so we save this for later. Finally, $a = 1$ can be reduced except when $(l_b,l_c) = (0,1)$. This case is the same form in a different guise.\n\nFor $c = 0$, all the cases are reducible except for $(l_a,l_b) = (0,0)$; in which one can just proceed by Case 1.\n\n$\\boxed{\\text{Finishing Case.}}$ We tackle the final annoying case for good.\n\nUnsurprisingly, this is also just plain induction. Divide into cases according to its $(l_b,l_c) = (0,0); (0,1); (1,1)$.\n\nFor the first, proceed as in Case 1 (set $k = b\\&c$). For the third, induct and $\\textit{reduce}$ this back into a $(1,b,c;P_L) \\vee (0,b+1,c+1;P_M)$. The second case is also roughly similar.\n\nThis goes on until either $b,c = -1,0$. For $b = -1$, notice that $(0,0,c+1;P_M)$ is true. For $b = 0$, notice that\n\\[ (1,0,c;P_L) \\vee (0,1,c+1;P_M) = \\ \\text{true} \\](this is the $\\textit{chasing away}$ described in Case 2.)[/hide]\n\nWe are done. $\\blacksquare$ $\\blacksquare$ $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "Nguyen",
+                "id": 165619
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Aug 31, 2021, 1:41 PM",
+                "year": 2021,
+                "month": 8,
+                "day": 31,
+                "hour": 13,
+                "minute": 41,
+                "formatted": "31.08.2021 13:41"
+            },
+            "text": "Why is this still Nim?\n\nThis is equivalent to\n\nClick to reveal hidden text[hide]Let $x=a+b, y=a+c, z=b+c$.\nNina and Tadashi play the following game. Initially, divide 4042 stones in to three piles $(x, y, z)$, one pile can be empty, and no pile can have more than the total amount of the other two piles. Nina and Tadashi then take moves in turn, with Nina first. A player making a move chooses one pile and take an even number of stones from that pile, and must keep the (non-strict) triangle inequality. The player who cannot take stones according to the rules loses.\nFind the number of initial triples $(x, y, z)$ for which Tadashi has a winning strategy.\n\nEven with the restrictions, the winning strategy is still no different from the original Nim![/hide]"
+        },
+        {
+            "author": {
+                "name": "Nguyen",
+                "id": 165619
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Aug 31, 2021, 2:43 PM",
+                "year": 2021,
+                "month": 8,
+                "day": 31,
+                "hour": 14,
+                "minute": 43,
+                "formatted": "31.08.2021 14:43"
+            },
+            "text": "\n\nsuperpi83 wrote:\nI wrote this problem. I believe the following extension holds, though I don't know of a proof. Would be interested if anyone finds one!\n\nConjecture[hide]Suppose instead there are five numbers $(a,b,c,d,e)$ on the blackboard. A move consists of choosing a positive integer $k$, increasing two entries by $k$, and decreasing the remaining three entries by $k$. Then the losing positions are the $(a,b,c,d,e)$ whose bitwise majority is $(0,0,0,0,0)$.\n\nMoreover, I believe this continues to hold if we replace five, two, three with $2n+1$, $n$, $n+1$. Note $n=1$ is the original problem.[/hide]\n\n\nAccording to my solution, this is unlikely to be the correct generalization."
+        }
+    ]
+}

@@ -1,0 +1,91 @@
+{
+    "source": "Iberoamerican 2022, Day 2, P1",
+    "tags": [
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "a_507_bc",
+                "id": 788312
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Sep 29, 2022, 9:45 PM",
+                "year": 2022,
+                "month": 9,
+                "day": 29,
+                "hour": 21,
+                "minute": 45,
+                "formatted": "29.09.2022 21:45"
+            },
+            "text": "Let $n> 2$ be a positive integer. Given is a horizontal row of $n$ cells where each cell is painted blue or red. We say that a block is a sequence of consecutive boxes of the same color.  Arepito the crab is initially standing at the leftmost cell. On each turn, he counts the number $m$ of cells belonging to the largest block containing the square he is on, and does one of the following:\n\nIf the square he is on is blue and there are at least $m$ squares to the right of him, Arepito moves $m$ squares to the right;\n\nIf the square he is in is red and there are at least $m$ squares to the left of him, Arepito moves $m$ cells to the left;\n\nIn any other case, he stays on the same square and does not move any further.\n\nFor each $n$, determine the smallest integer $k$ for which there is an initial coloring of the row with $k$ blue cells, for which Arepito will reach the rightmost cell."
+        },
+        {
+            "author": {
+                "name": "Manteca",
+                "id": 575763
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Oct 2, 2022, 3:42 PM",
+                "year": 2022,
+                "month": 10,
+                "day": 2,
+                "hour": 15,
+                "minute": 42,
+                "formatted": "02.10.2022 15:42"
+            },
+            "text": "Consider a blue block of $b$ blue cells. Notice that if we step on it we advance $b$ cells and, in addition, in the best of cases we are in the last cell, so we will not be able to advance beyond $b-1+b = 2b-1$ cells forward. Let $b_1, b_2, \\cdots b_l$ be the blue blocks, we consider the first case in which we need at least $2$ blocks. Notice that if we add the maximum ranges of each of them, we must have a distance of at least $n-1$:\n$$\\sum_{i=1}^{l} (2|b_i|-1) \\geq n-1 \\Rightarrow 2k - 2 \\geq 2k - l \\geq n-1 \\Rightarrow k \\geq \\left \\lceil \\frac {n+1}{2}\\right \\rceil$$\nWe name the cells $0, 1, \\cdots, n-1$.\nIf we had exactly $1$ block with $k < n$ blue cells, it should be at the beginning. Then, if we reach the block $n-1$, it happens that:\n$$k - (n-k) + k - (n-k) + \\cdots + k = n-1 \\to j(2k -n) + k = n-1$$So we have $2k-n \\geq 1$ (otherwise $k=n-1$) then $k \\geq \\left \\lceil \\frac{n+1}{2}\\right \\rceil$ which is the same as we saw.\n\nFor the example, where $n=2r$, we put $r$ blue cells, $1$ red, $1$ blue and $r-2$ red. So the path is $0 \\to r \\to r-1 \\to 2r-1$ and we get there using $r+1$ blue cells.\nFor the example, where $n=2r+1$, we put $r$ blue cells, $r-1$ red, $1$ blue, $1$ red. Then the path is $0 \\to r \\to 1 \\to r+1 \\to 2 \\to \\cdots \\to r-2 \\to 2r-2 \\to r-1 \\to 2r-1 \\to 2r$ and we arrive using $r+1$ blue cells."
+        },
+        {
+            "author": {
+                "name": "Supertinito",
+                "id": 303036
+            },
+            "post_number": 3,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/a/9/8cca476c32d7a63e272bd3220cad6d0194ba81.jpeg",
+                    "name": "arepo.jpeg"
+                }
+            ],
+            "date": {
+                "str": "Oct 2, 2022, 9:32 PM",
+                "year": 2022,
+                "month": 10,
+                "day": 2,
+                "hour": 21,
+                "minute": 32,
+                "formatted": "02.10.2022 21:32"
+            },
+            "text": "This problem was proposed by me, Santiago Rodriguez from Colombia. I hope that you enjoy my problem. Here is my solution:\nSolution[hide]The smallest $k$ is $\\lfloor \\frac{n}{2}\\rfloor +1$.\n\nThese are the configurations:\n\nFor $n=2k+1$ we color the first $k+1$ cells blue and the last  $k$ red.\n\n[asy][asy]\n    unitsize(0.7cm);\n    filldraw((0,0)--(5,0)--(5,1)--(0,1)--cycle,mediumblue);\n    filldraw((5,0)--(9,0)--(9,1)--(5,1)--cycle,mediumred);\n    void drawGrid(int r, int c) {\nfor (int i = 0; i <= r; ++i) {\ndraw((0, i)--(c, i));\n}\nfor (int i = 0; i <= c; ++i) {\ndraw((i, 0)--(i, r));\n}\n}\ndrawGrid(1, 9);\ndraw((0.5,1){up}..{down}(5.5,1),Arrow);\ndraw((1.5,1){up}..{down}(6.5,1),Arrow);\ndraw((2.5,1){up}..{down}(7.5,1),Arrow);\ndraw((3.5,1){up}..{down}(8.5,1),Arrow);\ndraw((5.5,0){down}..{up}(1.5,0),Arrow);\ndraw((6.5,0){down}..{up}(2.5,0),Arrow);\ndraw((7.5,0){down}..{up}(3.5,0),Arrow);\n\n[/asy][/asy]\n\nFor $n=2k$ we color the first $k$ cells blue the next $k$ red and the last one blue.\n[asy][asy]\n    unitsize(0.7cm);\n    filldraw((0,0)--(5,0)--(5,1)--(0,1)--cycle,mediumblue);\n    filldraw((5,0)--(9,0)--(9,1)--(5,1)--cycle,mediumred);\n    filldraw((9,0)--(10,0)--(10,1)--(9,1)--cycle,mediumblue);\n    void drawGrid(int r, int c) {\nfor (int i = 0; i <= r; ++i) {\ndraw((0, i)--(c, i));\n}\nfor (int i = 0; i <= c; ++i) {\ndraw((i, 0)--(i, r));\n}\n}\ndrawGrid(1, 10);\ndraw((0.5,1){up}..{down}(5.5,1),Arrow);\ndraw((1.5,1){up}..{down}(6.5,1),Arrow);\ndraw((2.5,1){up}..{down}(7.5,1),Arrow);\ndraw((3.5,1){up}..{down}(8.5,1),Arrow);\ndraw((5.5,0){down}..{up}(1.5,0),Arrow);\ndraw((6.5,0){down}..{up}(2.5,0),Arrow);\ndraw((7.5,0){down}..{up}(3.5,0),Arrow);\ndraw((8.5,0){down}..{up}(4.5,0),Arrow);\ndraw((4.5,1){up}..{down}(9.5,1),Arrow);\n\n[/asy][/asy]\n\nNow lets prove the bound. We color yellow all cells that can be reached by jumping form a blue cell. Let $Y$, $B$ y $R$ be the number of yellow, blue and red cells respectively.\n\n\n[asy][asy]\n    unitsize(0.7cm);\n    filldraw((0,0)--(2,0)--(2,1)--(0,1)--cycle,mediumblue);\n    filldraw((2,0)--(5,0)--(5,1)--(2,1)--cycle,mediumred);\n    filldraw((5,0)--(8,0)--(8,1)--(5,1)--cycle,mediumblue);\n    filldraw((8,0)--(9,0)--(9,1)--(8,1)--cycle,mediumred);\n    filldraw((9,0)--(10,0)--(10,1)--(9,1)--cycle,mediumblue);\n    void drawGrid(int r, int c) {\nfor (int i = 0; i <= r; ++i) {\ndraw((0, i)--(c, i));\n}\nfor (int i = 0; i <= c; ++i) {\ndraw((i, 0)--(i, r));\n}\n}\ndrawGrid(1, 10);\ndraw((0.5,1){up}..{down}(2.5,1),Arrow);\ndraw((1.5,1){up}..{down}(3.5,1),Arrow);\ndraw((5.5,1){up}..{down}(8.5,1),Arrow);\ndraw((6.5,1){up}..{down}(9.5,1),Arrow);\n\n    [/asy][/asy]\n\n[asy][asy]\n    unitsize(0.7cm);\n    filldraw((0,0)--(2,0)--(2,1)--(0,1)--cycle,mediumblue);\n    filldraw((2,0)--(5,0)--(5,1)--(2,1)--cycle,mediumred);\n    filldraw((5,0)--(8,0)--(8,1)--(5,1)--cycle,mediumblue);\n    filldraw((8,0)--(9,0)--(9,1)--(8,1)--cycle,mediumred);\n    filldraw((9,0)--(10,0)--(10,1)--(9,1)--cycle,mediumblue);\n    filldraw((2,0)--(4,0)--(4,1)--(2,1)--cycle,mediumyellow);\n    filldraw((8,0)--(10,0)--(10,1)--(8,1)--cycle,mediumyellow);\n    void drawGrid(int r, int c) {\nfor (int i = 0; i <= r; ++i) {\ndraw((0, i)--(c, i));\n}\nfor (int i = 0; i <= c; ++i) {\ndraw((i, 0)--(i, r));\n}\n}\ndrawGrid(1, 10);\n\n[/asy][/asy]\n\nLet's consider a blue block with let's say $m$ cells. Then the $m$ consecutive cells that follow the blue block are yellow, with exception of the blue blocks from which Arepito could jump outside of the board. Thus $B\\geq Y$.\n\nIf there is a red cell that wasn't colored yellow, as the yellow cells form blocks of consecutive cells, then it would be impossible to jump over that cell, and therefor would be impossible to reach the last one. Thus $Y\\geq R$.\n\nThis implies $B\\geq R$. And as $B+R=n$, then $B\\geq \\frac{n}{2}$. For odd $n$ we are done. If $n=2k$ we have to eliminate $R=B=k$.\n\nOn this case $R=Y=B=k$. As such the red and yellow cells coincide. which means that every blue block is followed by a red one of the same size. This obviously does not work as Arepito does the following jumps (and $n>2$):\n\n\n[asy][asy]\n    unitsize(0.7cm);\n    filldraw((0,0)--(3,0)--(3,1)--(0,1)--cycle,mediumblue);\n    filldraw((3,0)--(6,0)--(6,1)--(3,1)--cycle,mediumred);\n    filldraw((6,0)--(8,0)--(8,1)--(6,1)--cycle,mediumblue);\n    filldraw((8,0)--(10,0)--(10,1)--(8,1)--cycle,mediumred);\n    void drawGrid(int r, int c) {\nfor (int i = 0; i <= r; ++i) {\ndraw((0, i)--(c, i));\n}\nfor (int i = 0; i <= c; ++i) {\ndraw((i, 0)--(i, r));\n}\n}\ndrawGrid(1, 10);\ndraw((0.5,1){up}..{down}(3.5,1),Arrow);\ndraw((3.5,0){down}..{up}(0.5,0),Arrow);\n[/asy][/asy][/hide]\nAnd as a little fun fact: Arepo or Arepito is the Colombian math olympiad mascot, named after a Colombian typical food, the arepa. He is this guy:"
+        },
+        {
+            "author": {
+                "name": "Llantas_Saguate",
+                "id": 815919
+            },
+            "post_number": 4,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/6/1/179fa5dcd5e571115c6a763fab875bf5a42acf.jpg",
+                    "name": "IMG-4961.jpg"
+                }
+            ],
+            "date": {
+                "str": "Oct 5, 2022, 8:51 AM",
+                "year": 2022,
+                "month": 10,
+                "day": 5,
+                "hour": 8,
+                "minute": 51,
+                "formatted": "05.10.2022 08:51"
+            },
+            "text": "Oooooo nice problem, Arepito  \nSolved it all the way from Bogota during the Ibero\n\nFirst, notation:\n1. Let a Mega-Block (MB) be the biggest block containing a square\n2. Let $m_{i}$ be the $i$th MB from left to right\n3. Let $c_{i}$ be the $i$th square from right to left\n4. $m_{i},c_{j} \\in{B}$ if they are blue and $m_{i},c_{j} \\in{R}$ if they are red\n5. Let $B>m_{i},c_{j}$ be the blue squares after $m_{i},c_{j}$ and $R>m_{i},c_{j}$ be the red squares after $m_{i},c_{j}$\n\nWLOG assume that Arepito stops after getting to the $n$th square\n\nConsider $m_{h}\\in{B} \\rightarrow c_{n} \\in m_{n'} \\implies |m_{h}| \\geq |m_{h+1}| + |m_{h+2}| + ... + |m_{n'}| \\implies |B\\geq m_{h}| \\geq |R>m_{h}|$\n\nConsider the $m_{r<h}\\in R$\nIn order to jump $m_{r}\\in R \\exists m_{b<r}\\in B: m_{b} \\rightarrow  m_{i>r} \\implies |m_{b}|>|m_{r}|$\nLet the set $B'=${$m_{b_1}, m_{b_2},..., m_{b_{b'}}$}$: m_{b_i} \\rightarrow m_{j >b_i+1} \\rightarrow ... \\cancel{\\rightarrow} m_{j\\leq b_i+1} \\implies |m_{b_i}|>|m_{b_i+1}|+|m_{b_i+2}|+...+|m_{j-1}|$\nNote that it is possible to create $f:R \\rightarrow B'$ such that each $m_r\\in{R}$ is assigned with the last $m_{b_i}$ that jumps it\nNote that $f$ is surjective since each MB in $B'$ is the last MB to jump at least one $m_r$\n$\\therefore$ If $B'\\neq \\emptyset \\implies |m_{b_1}|+|m_{b_2}|+...+|m_{b_{b'}}|>|R|-|R>m_h|\\geq |R|-|m_h| \\implies |B|\\geq |m_h|+|m_{b_1}|+|m_{b_2}|+...+|m_{b_{b'}}|>|R| \\implies |B|>|R|$\nIf $B'=\\emptyset$ note that $m_1$ must jump $m_2 \\implies m_1 \\rightarrow C_n \\implies |m_1|\\geq n-|m_1|\\implies |B|\\geq |m_1|\\geq \\frac{n}{2} \\implies |B|\\geq \\frac{n}{2}$\n$\\therefore k\\geq \\frac{n}{2}$\n\nFor the sake of contradiction assume that $k=\\frac{n}{2}$\n$ \\implies 2|n, B'=\\emptyset \\implies |m_1|\\geq n-|m_1| \\implies \\frac{n}{2}=|B|\\geq |m_1|\\geq \\frac{n}{2} \\implies |B|=|m_1|=\\frac{n}{2}\\implies  |m_2|=|R|=\\frac{n}{2}$\n$\\implies C_1\\rightarrow C_{\\frac{n}{2}+1} \\rightarrow C_1 \\rightarrow ... \\rightarrow C_1 \\rightarrow ... \\implies \\frac{n}{2}+1=n \\implies n=2 \\rightarrow \\leftarrow$\n$\\therefore k>\\frac{n}{2} \\implies k\\geq \\lceil{\\frac{n+1}{2}}\\rceil$\n\nClaim: $k=\\lceil{\\frac{n+1}{2}}\\rceil$\nProof: For $n=2x+1$ take $AAA...ARRR...R, |m_1|=x+1, |m_2|=x \\implies C_1\\rightarrow C_{x+2}\\rightarrow C_2 \\rightarrow C_{x+3} \\rightarrow C_3 \\rightarrow ...\\rightarrow C_x \\rightarrow C_{2x+1=n} \\checkmark$\nFor $n=2x$ take $AAA...ARARRR...R, |m_1|=x, |m_4|=x-2 \\implies C_1\\rightarrow C_{x+1}\\rightarrow C_{x}\\rightarrow C_{2x=n} \\checkmark$\n\n$\\therefore k=\\lceil{\\frac{n+1}{2}}\\rceil$\nQ.E.D.\n\nGreeting from Perez and Ajolote, the Costa Rican and Mexican mascots"
+        }
+    ]
+}

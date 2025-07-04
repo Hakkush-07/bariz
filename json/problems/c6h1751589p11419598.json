@@ -1,0 +1,316 @@
+{
+    "source": "USA Winter TST for IMO 2019, Problem 2, by Ashwin Sah and Yang Liu",
+    "tags": [
+        "number theory",
+        "function"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "62861",
+                "id": 62861
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Dec 10, 2018, 8:01 PM",
+                "year": 2018,
+                "month": 12,
+                "day": 10,
+                "hour": 20,
+                "minute": 1,
+                "formatted": "10.12.2018 20:01"
+            },
+            "text": "Let $\\mathbb{Z}/n\\mathbb{Z}$ denote the set of integers considered modulo $n$ (hence $\\mathbb{Z}/n\\mathbb{Z}$ has $n$ elements). Find all positive integers $n$ for which there exists a bijective function $g: \\mathbb{Z}/n\\mathbb{Z} \\to \\mathbb{Z}/n\\mathbb{Z}$, such that the 101 functions\n\\[g(x), \\quad g(x) + x, \\quad g(x) + 2x, \\quad \\dots, \\quad g(x) + 100x\\]are all bijections on $\\mathbb{Z}/n\\mathbb{Z}$.\n\nAshwin Sah and Yang Liu"
+        },
+        {
+            "author": {
+                "name": "62861",
+                "id": 62861
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Dec 10, 2018, 8:03 PM",
+                "year": 2018,
+                "month": 12,
+                "day": 10,
+                "hour": 20,
+                "minute": 3,
+                "formatted": "10.12.2018 20:03"
+            },
+            "text": "This problem was proposed independently (!) by Ashwin and Yang.\n\nSolution[hide]The answer is all 102-rough numbers: numbers not having a prime divisor less than or equal to 101. To check these work we can simply let $g(x) = x$.\n\nNow suppose $n$ is not 102-rough and let $p$ be the smallest prime divisor of $n$. Then $p \\le 101$ and so $g(x) + 0x, \\dots, g(x) + (p-1)x$ are all bijections.\n\nLet $k \\le p-1$. Taking $k^{\\text{th}}$ powers, we obtain that\n\\[\\sum_{x} (g(x) + 0x)^k \\equiv \\dots \\equiv \\sum_{x} (g(x) + kx)^k \\equiv 0^k + \\dots + (n-1)^k \\pmod{n}.\\]Now upon taking $k^{\\text{th}}$ order finite differences, we obtain\n\\[\\sum_{x} k! x^k \\equiv 0 \\pmod{n}\\]and this applies for all $0 \\le k \\le p-1$.\n\nRecall that $p$ was the minimal prime divisor of $n$, so $\\gcd(k!, n) = 1$ for $0 \\le k \\le p-1$. Thus in fact $\\sum_{x} x^k \\equiv 0 \\pmod{n}$ for $k$ in this range.\n\nNow this forces\n\\[0 \\equiv \\sum_{x} (x - 1) \\cdots (x - (p-1)) = (p - 1)! \\sum_{x = 0}^{n-1} \\binom{x-1}{p-1} = (p - 1)! \\binom{n}{p} \\pmod{n}\\]and as a consequence $n \\mid \\tbinom{n}{p}$. This forces $p \\nmid n$, contradiction.[/hide]"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Dec 15, 2018, 12:10 AM",
+                "year": 2018,
+                "month": 12,
+                "day": 15,
+                "hour": 0,
+                "minute": 10,
+                "formatted": "15.12.2018 00:10"
+            },
+            "text": "Now that some time has passed, here is the official solution draft, hidden for length. (Really, it's four solutions.)\nSolution[hide]Call a function $g$ valiant if it obeys this condition. We claim the answer is all numbers relatively prime to $101!$; the construction is to just let $g$ be the identity function.\n\nBefore proceeding to the converse solution, we make a long motivational remark.\n\nRemark:  \t[Motivation for both parts] \tThe above solution is dense, \tand it is easier to think about some small cases first, \tto motivate the ideas. \tWe consider the result \twhere $101$ is replaced by $2$ or $3$.\n\nIf we replaced $101$ with $2$, \t\tyou can show $2 \\nmid n$ easily: write \t\t\\[ \\sum_x x \\equiv \\sum_x g(x) \\equiv \\sum_x (g(x) + x ) \\pmod n \\]which implies \t\t\\[ 0 \\equiv \\sum_x x = \\frac{1}{2} n (n+1) \\pmod n \\]which means $\\frac{1}{2} n(n+1) \\equiv 0 \\pmod n$, hence $n$ odd.\nIf we replaced $101$ with $3$, \t\tthen you can try a similar approach using squares, since \t\t\\begin{align*} \t\t\t0 &\\equiv \\sum_x \\left[ \\left( g(x)+2x \\right)^2 \t\t\t- 2\\left( g(x)+x \\right)^2 \t\t\t+ g(x)^2 \\right] \\pmod n\\\\ \t\t\t&= \\sum_x 2x^2 = 2 \\cdot \\frac{n(n+1)(2n+1)}{6} \t\t\\end{align*}which is enough to force $3 \\nmid n$.\n\n\nWe now present several different proofs of the converse, all of which generalize the ideas contained here.\n\nFirst solution (original one) The proof is split into two essentially orthogonal claims, which we state as lemmas.\n\nLemma:  \t[Lemma I: elimination of $g$] \tAssume valiant $g \\colon {\\mathbb Z}/n{\\mathbb Z} \\to {\\mathbb Z}/n{\\mathbb Z}$ exists. \tThen \\[ k! \\sum_{x \\in {\\mathbb Z}/n{\\mathbb Z}} x^k \\equiv 0 \\pmod{n} \\]for $k = 0, 1, \\dots, 100$.\n\n\n\nProof.  \tDefine $g_x(T) = g(x) + Tx$ for any integer $T$. \tIf we view $g_x(T)^k$ \tas a polynomial in ${\\mathbb Z}[T]$ of degree $k$ \twith leading coefficient $x^k$, \tthen taking the $k$th finite difference implies that, \tfor any $x$, \\[ k! x^k = \\binom k0 g_x(k)^k \t\t- \\binom k1 g_x(k-1)^k  + \\binom k2 g_x(k-2)^k - \\dots \t\t+ (-1)^k \\binom kk g_x(0)^k.  \\]On the other hand, for any $1 \\le k \\le 100$ \twe should have \t\\begin{align*} \t\t\\sum_x g_x(0)^k \\equiv \\sum_x g_x(1)^k \t\t&\\equiv \\dots \\equiv \\sum_x g_x(k)^k \\\\ \t\t&\\equiv S_k \\overset{\\text{def}}{=} 0^k + \\dots + (n-1)^k \\pmod n \t\\end{align*}by the hypothesis. \tThus we find \t\\[ k! \\sum_x x^k \t\t\\equiv \\left[ \\binom k0 - \\binom k1 + \\binom k2 - \\cdots \\right] S_k \t\t\\equiv 0 \\pmod n \\]for any $1 \\le k \\le 100$, but also obviously for $k = 0$. $\\blacksquare$\n\nWe now prove the following self-contained lemma.\n\nLemma:  \t[Lemma II: power sum calculation] \tLet $p$ be a prime, and let $n$, $M$ be positive integers such that \t\\[ M \\quad\\text{ divides }\\quad 1^k + 2^k + \\dots + n^k \\]for $k = 0, 1, \\dots, p-1$. \tIf $p \\mid n$ then $\\nu_p(M) < \\nu_p(n)$.\n\n\n\nProof.  \tThe hypothesis means that \tthat any polynomial $f(T) \\in {\\mathbb Z}[T]$ \twith $\\deg f \\le p-1$ will have $\\sum_{x=1}^n f(x) \\equiv 0 \\pmod{M}$. \tIn particular, we have \t\\begin{align*} \t\t0 &\\equiv \\sum_{x=1}^n (x-1)(x-2) \\cdots (x-(p-1)) \\\\ \t\t&= (p-1)! \\sum_{x=1}^{n} \\binom{x-1}{p-1} \t\t= (p-1)! \\binom np \\pmod{M}. \t\\end{align*}But now $\\nu_p(M) \\le \\nu_p(\\binom np) = \\nu_p(n) - 1$. $\\blacksquare$\n\nNow assume for contradiction that valiant $g \\colon {\\mathbb Z}/n{\\mathbb Z} \\to {\\mathbb Z}/n{\\mathbb Z}$ exists, and $p \\le 101$ is the smallest prime dividing $n$. Lemma I implies that $k! \\sum_x x^k \\equiv 0 \\pmod n$ for $k = 1, \\dots, p-1$ and hence $\\sum_x x^k \\equiv 0 \\pmod n$ too. Thus $M = n$ holds in the previous lemma, impossible.\n\nA second solution Both lemmas above admit variations where we focus on working modulo $p^e$ rather than working modulo $n$.\n\nLemma:  \t[Lemma I'] \tAssume valiant $g \\colon {\\mathbb Z}/n{\\mathbb Z} \\to {\\mathbb Z}/n{\\mathbb Z}$ exists. \tLet $p \\le 101$ be a prime, and $e = \\nu_p(n)$. \tThen \\[ \\sum_{x \\in {\\mathbb Z}/n{\\mathbb Z}} x^k \\equiv 0 \\pmod{p^e} \\]for $k = 0, 1, \\dots, p-1$.\n\nProof.  \tThis is weaker than Lemma I, \tbut we give an independent specialized proof. \tBegin by writing \t\\[ \\sum_x \\left( g(x) + Tx \\right)^k \\equiv \\sum_x x^k \\pmod{p^e}. \\]Both sides are integer polynomials in $T$, \twhich vanish at $T = 0, 1, \\dots, p-1$ by hypothesis \t(since $p-1 \\le 100$).\n\nWe now prove the following more general fact: \tif $f(T) \\in {\\mathbb Z}[T]$ is an integer polynomial with $\\deg f \\le p-1$, \tsuch that $f(0) \\equiv \\dots \\equiv f(p-1) \\equiv 0 \\pmod{p^e}$, \tthen all coefficients of $f$ are divisible by $p^e$. \tThe proof is by induction on $e \\ge 1$. \tWhen $e = 1$, this is just the assertion that \tthe polynomial has at most $\\deg f$ roots modulo $p$. \tWhen $e \\ge 2$, we note that the previous result \timplies all coefficients are divisible by $p$, \tand then we divide all coefficients by $p$.\n\nApplied here, we have that all coefficients of \t\\[ f(T) \\overset{\\text{def}}{=} \\sum_x \\left( g(x) + Tx \\right)^k - \\sum_x x^k \\]are divisible by $p^e$. \tThe leading $T^k$ coefficient is $\\sum_k x^k$ as desired. $\\blacksquare$\n\n\n\nLemma:  \t[Lemma II'] \tIf $e \\ge 1$ is an integer, \tand $p$ is a prime, then \t\\[ \\nu_p\\left( 1^{p-1} + 2^{p-1} + \\dots + (p^e-1)^{p-1}  \\right) \t\t= e-1. \\]\nProof.  \tFirst, note that the cases where $p = 2$ or $e = 1$ \tare easy; since if $p = 2$ we have \t$\\sum_{x = 0}^{2^e - 1} x \\equiv 2^{e - 1}(2^e - 1) \t\t\\equiv -2^{e - 1}\\pmod{2^e}$, \twhile if $e = 1$ we have $1^{p-1} + \\dots + (p-1)^{p-1} \\equiv -1 \\pmod p$. \tHenceforth assume that $p > 2$, $e > 1$.\n\nLet $g$ be an integer which is a primitive root modulo $p^e$. \tThen, we can sum the terms which are relatively prime to $p$ as \t\\[ S_0 \\overset{\\text{def}}{=} \\sum_{\\gcd(x,p) = 1} x^{p-1} \t\t\\equiv \\sum_{i=1}^{\\varphi(p^e)} g^{(p-1) \\cdot i} \t\t\\equiv \\frac{g^{p^{e-1}(p-1)^2} - 1}{g^{p-1}-1} \t\t\\pmod{p^e} \t\\]which implies $\\nu_p(S_0) = e-1$, by lifting the exponent. \tMore generally, for $r \\ge 1$ we may set \t\\[ S_r \\overset{\\text{def}}{=} \\sum_{\\nu_p(x) = r} x^{p-1} \t\t\\equiv (p^r)^{p-1} \\sum_{i=1}^{\\varphi(p^{e-r})} \t\t\tg_r^{(p-1) \\cdot i} \t\t\\pmod{p^e} \t\\]where $g_r$ is a primitive root modulo $p^{e-r}$. \tRepeating the exponent-lifting calculation \tshows that $\\nu_p(S_r) = r(p-1) + \\left( (e-r)-1 \\right) > e$, \tas needed. $\\blacksquare$\n\nAssume to the contrary that $p \\le 101$ is a prime dividing $n$ and a valiant $g \\colon {\\mathbb Z} / n {\\mathbb Z} \\to {\\mathbb Z} / n {\\mathbb Z}$ exists. Take $k = p-1$ in Lemma I' to contradict Lemma II'\n\nA third remixed solution We use Lemma I and Lemma II' from before. As before, assume $g \\colon {\\mathbb Z} / n {\\mathbb Z} \\to {\\mathbb Z} / n {\\mathbb Z}$ is valiant, and $n$ has a prime divisor $p \\le 101$. Also, let $e = \\nu_p(n)$.\n\nThen $(p-1)! \\sum_x x^{p-1} \\equiv 0 \\pmod{n}$ by Lemma I, and now \\begin{align*} \t0 & \\equiv \\sum_x x^{p-1} \\pmod{p^e} \\\\ \t&\\equiv \\frac{n}{p^e} \\sum_{x=1}^{p^e-1} x^{p-1} \\not\\equiv 0 \\pmod{p^e} \\end{align*}by Lemma II', contradiction.\n\nA fourth remixed solution We also can combine Lemma I' and Lemma II. As before, assume $g \\colon {\\mathbb Z} / n {\\mathbb Z} \\to {\\mathbb Z} / n {\\mathbb Z}$ is valiant, and let $p$ be the smallest prime divisor of $n$.\n\nAssume for contradiction $p \\le 101$. By Lemma I' we have \\[ \\sum_x x^k \\equiv 0 \\pmod{p^e} \\]for $k = 0, \\dots, p-1$. This directly contradicts Lemma II with $M = p^e$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "mathocean97",
+                "id": 83280
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Dec 27, 2018, 11:32 PM",
+                "year": 2018,
+                "month": 12,
+                "day": 27,
+                "hour": 23,
+                "minute": 32,
+                "formatted": "27.12.2018 23:32"
+            },
+            "text": "Here is another way to do the computation. The cool part is that in the above post, we only need to take $k = p-1$. In particular, we can show that\n\\[ \\text{if } p|n \\text{ then } 0^{p-1} + 1^{p-1} + 2^{p-1} + \\cdots + {n-1}^{p-1} \\not\\equiv 0 \\pmod{p}. \\]To show this, write $x^{p-1}$ in its binomial/falling factorial basis. Specifically, it is know that $x^k = \\sum_{t = 0}^k t! \\binom{x}{t} S_{k, t}$ where $S_{k, t}$ are Stirling numbers of the second kind.\n\nWe instead consider the sum $(p-1)! \\sum_{x = 0}^{n-1} x^{p-1}.$ Now \\[ (p-1)! \\sum_{x = 0}^{n-1} x^{p-1} = (p-1)! \\sum_{t = 0}^{p-1} t! S_{p-1, t} \\sum_{x = 0}^{n-1} \\binom{x}{t} = \\sum_{t = 0}^{p-1} (p-1)! t! S_{p-1, t} \\binom{n}{t+1} \\]by the Hockey-stick identity. It is easy to check that for any $0 \\le t < p-1$ we have that $n | (p-1)! t! \\binom{n}{t+1}$ as $p | n.$ For $t = p-1$, we get the term $(p-1)!^2 \\binom{n}{p}$. One can easily check that if $p | n$, then this is not a multiple of $n$, which completes the proof."
+        },
+        {
+            "author": {
+                "name": "Pathological",
+                "id": 426228
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Apr 16, 2019, 9:07 PM",
+                "year": 2019,
+                "month": 4,
+                "day": 16,
+                "hour": 21,
+                "minute": 7,
+                "formatted": "16.04.2019 21:07"
+            },
+            "text": "Here is an alternative solution which makes use of Lagrange's Theorem (NT).\n\nSolution[hide]We claim that the answer is exactly those $n$ with all prime divisors $\\geq 103$ ($1$ included). To see that these $n$ work, simply take $g(x) \\equiv x$.\n\nNow, we'll show that no other $n$ work. Assume, for contradiction, that some $n$ which is divisible by some prime $p \\leq 101$ works. First of all, if $n$ is even, then we know that $\\sum_{i = 1}^{n} g(i) \\equiv \\frac{n(n+1)}{2}$ and $\\sum_{i = 1}^{n} (g(i)+i) \\equiv \\frac{n(n+1)}{2}$, where stuff is taken modulo $n$. However, if we subtract these, then we know that $n | 1 + 2 + \\cdots + n$, which is clearly a contradiction since $\\frac{n+1}{2} \\notin \\mathbb{N}$. Henceforth, we will assume that $n$ only has odd prime divisors. Let $p$ be the smallest of these odd prime divisors, and write $k = v_{p}(n)$. Since $p \\leq 101,$ the following relations hold modulo $n$:\n\n$$\\sum_{i = 1} ^{n} (g(i)+jx)^{p-1} \\equiv \\sum_{i = 1}^{n} i^{p-1},$$\nfor each $j = 0, 1, \\cdots, p-1$.\n\nNow, for each $i = 0, 1, \\cdots, p-1$, we can let $f_i(x) = g(x)^ix^{p-1-i} \\binom{p-1}{i}$. Furthermore, we can let $F_i = \\sum_{j = 1}^{n} f_i(j)$. Then, the relation above can be written as $F_{p-1} + jF_{p-2} + j^2 F_{p-3} + \\cdots + j^{p-1}F_0 \\equiv F_{p-1}$ (mod $n$), for each $0 \\leq j < p$. After cancelling the $F_{p-1}$'s from both sides, we can apply Lagrange's Theorem on the polynomial $F_0 x^{p-1} + F_1 x^{p-2} + \\cdots + F_{p-3}x^2 + F_{p-2}x$ to get that $p|F_0, F_1, \\cdots, F_{p-2}$. Hence, we can deduce that $p | F_i$, for all $0 \\leq i \\leq p-2$. However, since $k = v_p(n)$, if $k > 1$, then we can apply the above \"operation\" $k-1$ more times to get that $p^k | F_i$, all $0 \\leq i \\leq p-2$. In particular, we know that $p^k | F_0$, which gives that:\n\n$$\\sum_{i  = 1}^{n} i^{p-1} \\equiv 0 (\\text{mod } p^k).$$If we let $n = p^kq$, where $p \\nmid q$, then notice that $\\sum_{i = 1}^{n} i^{p-1} \\equiv q \\sum_{i = 1}^{p^k} i^{p-1} (\\text{mod } p^k)$. Therefore, we know that $p^k | \\sum_{i = 1}^{p^k} i^{p-1}$. However, it's easy to show that this is false by induction on $k$ . For $k = 1$, use Fermat's Little Theorem. For $k > 1$ use the Binomial Theorem and induction. Thus, as we've derived a contradiction, the original assumption that some $n$ with a prime divisor $\\leq 101$ works was false, and hence we've shown that the answer is exactly those $n$ with all prime divisors (or lack thereof) $\\geq 103$.\n\n$\\square$[/hide]\nEdit: 101st post "
+        },
+        {
+            "author": {
+                "name": "yayups",
+                "id": 177841
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "May 30, 2019, 8:39 AM",
+                "year": 2019,
+                "month": 5,
+                "day": 30,
+                "hour": 8,
+                "minute": 39,
+                "formatted": "30.05.2019 08:39"
+            },
+            "text": "If $\\boxed{\\gcd(n,101!)=1}$, then $g(x)=x$ works.\n\nWe claim that if $g(x),\\ldots,g(x)+mx$ are all bijections over $\\mathbb{Z}/n\\mathbb{Z}$, then $\\gcd(n,(m+1)!)=1$. We proceed by induction, with the case $m=0$ being obvious. The case $m=100$ implies the problem.\n\nSuppose the statement is true for all $m'<m$, and we're trying to show it for $m$. If $p=m+1$ isn't prime, then $\\gcd(n,(m+1)!)=1$ if and only if $\\gcd(n,m!)=1$, so we will assume WLOG that $p=m+1$ is prime.\n\nAgain, we know that $\\gcd(n,q)=1$ for all primes $q<p$. Since $g(x)$ and $g(x)+kx$ are both bijections for $1\\le k\\le m$, we have\n\\[\\sum_{x=0}^{n-1} g(x)^m\\equiv\\sum_{x=0}^{n-1}(g(x)+kx)^m\\pmod{n}.\\]Expanding, we get that\n\\[\\binom{m}{0}k^m\\sum x^m +\\binom{m}{1}k^{m-1}\\sum g(x)x^{m-1} + \\cdots+\\binom{m}{m-1}k\\sum g(x)^{m-1}x\\equiv 0\\pmod{n}\\]for all $1\\le k\\le m$. Let $X_r=\\binom{m}{r}\\sum x^{m-r}g(x)^r$ for $0\\le r\\le m-1$.\n\nThus, $M(X_0,\\ldots,X_{m-1})^T\\equiv 0\\pmod{n}$ where $M$ is a matrix such that $M_{ij}=i^{m+1-j}$. Let $M^{-1}$ be it's inverse over $\\mathbb{Q}$. It's well known that $(\\det M)M^{-1}$ has entries in $\\mathbb{Z}$. We see that\n\\[D:=|\\det M|=\\prod_{1\\le i<j\\le m}(j-i),\\]so over the rationals,\n\\[(X_0,\\ldots,X_{m-1})^T= (DM^{-1})(C_0 n/D,\\ldots,C_{m-1} n/D)\\]for some integers $C_0,\\ldots,C_{m-1}$. We see that all the prime factors of $D$ are prime factors of $m!$, so $\\gcd(n,D)=1$. Since $DM^{-1}$ is an integer matrix, we thus have\n\\[X_r\\equiv 0\\pmod{n}\\]for all $0\\le r\\le m-1$. The interesting case is $r=0$, which implies that\n\\[\\sum_{x=0}^{n-1} x^{p-1}\\equiv 0\\pmod{n}.\\]If $p=2$, then $n\\mid n(n-1)/2$, so $n$ odd, as desired. We may now assume $p\\ge 3$.\n\nThe key claim is that\n\\[\\nu_p\\left(\\sum_{x=1}^{p^e-1} x^{p-1}\\right)<e.\\]Let $S_\\ell\\subset[p^e-1]$ be the set of numbers $x$ with $\\nu_p(x)=\\ell$. Letting $g$ be a primitive root mod $p^{e-\\ell}$, we see that\n\\[\\sum_{x\\in S_\\ell}x^{p-1}=p^{(p-1)\\ell}\\sum_{b=0}^{p^{e-\\ell-1}(p-1)-1}g^{b(p-1)}=p^{(p-1)\\ell}\\frac{g^{p^{e-\\ell-1}(p-1)^2}-1}{g^{p-1}-1}.\\]We see that $p\\mid g^{p-1}-1$, so the $\\nu_p$ of this is\n\\[\\ell(p-1)+e-1-\\ell\\ge 2\\ell+e-1-\\ell=e+(\\ell-1).\\]For $\\ell\\ge 1$, this is at least $e$, and for $\\ell=0$, it is $e-1$. Thus, the $\\nu_p$ of the total sum is $e-1<e$, as desired.\n\nSay $\\nu_p(n)=e$ with $e\\ge 1$ and $n=p^ek$ where $\\gcd(k,p)=1$. Then,\n\\[\\sum_{x=0}^{n-1} x^{p-1}\\equiv 0\\pmod{p^e},\\]so\n\\[k\\sum_{x=1}^{p^e-1} x^{p-1}\\equiv 0\\pmod{p^e}.\\]The $\\nu_p$ of the left side is $e-1$, so we have the desired contradiction. Thus, $\\gcd(n,p)=1$, and the induction is complete."
+        },
+        {
+            "author": {
+                "name": "a1267ab",
+                "id": 175246
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Jan 10, 2020, 12:10 PM",
+                "year": 2020,
+                "month": 1,
+                "day": 10,
+                "hour": 12,
+                "minute": 10,
+                "formatted": "10.01.2020 12:10"
+            },
+            "text": "A version of this problem with $100$ replaced by $2$ was on Serbia National Olympiad 2012. (It is much easier than this problem, though.)"
+        },
+        {
+            "author": {
+                "name": "TheUltimate123",
+                "id": 265663
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Mar 15, 2020, 8:36 AM",
+                "year": 2020,
+                "month": 3,
+                "day": 15,
+                "hour": 8,
+                "minute": 36,
+                "formatted": "15.03.2020 08:36"
+            },
+            "text": "The answer is all $n$ with no prime factors less than or equal to $101$. To see that $g$ exists for such $n$, just take $g(x)=x$.\n\nLet $p$ be the smallest prime factor of $n$, and assume that $p\\le101$. We will show \\[g(x),\\quad g(x)+x,\\quad g(x)+2x,\\quad\\ldots,\\quad g(x)+(p-1)x\\]cannot all be bijections on $\\mathbb Z/n\\mathbb Z$.\n\nClaim:     We can eliminate $n$ even; i.e.\\ henceforth assume $n$ is odd and $p\\ge3$.\n\nProof.     Assume for contradiction $g(x)$ and $g(x)+x$ are bijective. Note that \\[\\sum_{x=0}^{n-1}g(x)\\equiv\\sum_{x=0}^{n-1}\\Big(g(x)+x\\Big)\\implies0\\equiv\\sum_{x=0}^{n-1}x\\equiv\\frac{n(n-1)}2\\pmod n,\\]thus $n$ is odd. $\\blacksquare$\n\n\n\nLemma 1:     If $e=\\nu_p(n)$, then \\[\\nu_p\\left(\\sum_{x=0}^{n-1}x^{p-1}\\right)=e-1.\\]\nProof.     Note that \\[\\sum_{x=0}^{n-1}x^{p-1}\\equiv\\frac n{p^e}\\sum_{x=0}^{p^e-1}x^{p-1}\\pmod{p^e},\\]so we prove $\\nu_p\\left(\\sum_{x=0}^{p^e-1}x^{p-1}\\right)=e-1$. Define \\[T_k:=\\sum_{\\nu_p(x)=k}x^{p-1},\\quad\\text{so that}\\quad\\sum_{x=0}^{p^e-1}x^{p-1}\\equiv\\sum_{k=0}^eT_k\\pmod{p^e}.\\]If $g$ denotes a primitive root mod $p^{e-k}$, then \\[T_k\\equiv p^{k(p-1)}\\sum_{i=0}^{\\varphi(p^{e-k}-1)}g^{i(p-1)}\\equiv\\frac{g^{(p-1)\\varphi(p^{e-k})}-1}{g^{p-1}-1}p^{k(p-1)}\\pmod{p^e}.\\]By Lifting the Exponent, \\[\\nu_p\\left(g^{(p-1)\\varphi(p^{e-k})}-1\\right)=\\nu_p\\left(g^{p-1}-1\\right)+e-k-1,\\]so $\\nu_p(T_k)=e-k-1+k(p-1)=e-1+k(p-2)$, which equals $e-1$ when $k=0$ and is at least $e$ otherwise. Thus \\[\\nu_p\\left(\\sum_{k=0}^eT_k\\right)=\\nu_p(T_0)=e-1,\\]as desired. $\\blacksquare$\n\n\nLemma 2:     If such a function $g$ exists, then \\[\\sum_{x=0}^{n-1}x^{p-1}\\equiv0\\pmod{p^e}.\\]\nProof.     Consider the polynomial in $k$ \\[f(k):=\\sum_{k=0}^{n-1}\\Big(g(x)+kx\\Big)^{p-1}-\\sum_{x=0}^{n-1}x^{p-1}.\\]Note that $f$ has degree $p-1$, but $p^e\\mid f(x)$ for $x=0,\\ldots,p-1$.\n\nI claim that if $f$ is a polynomial with degree at most $p-1$ and $p^e\\mid f(x)$ for $x=0,\\ldots,p-1$, then all coefficients of $f$ are divisible by $p^e$. This proves the lemma by looking at the leading coefficient.\n\nWe proceed by induction on $e$. The base case $e=1$ is as follows: in $\\mathbb F_p$, $f$ has $p$ roots but degree at most $p-1$, so it is the zero polynomial.\n\nFor the inductive step, if $p^e\\mid f(x)$ for all $x=0,\\ldots,p-1$, by the inductive hypothesis, the coefficients of $f(x)$ are divisible by $p^{e-1}$. But $g(x):=f(x)/p$ is still always divisible by $p^{e-1}$, so by the inductive step, the coefficients of $g$ are all divisible by $p^{e-1}$. Thus the coefficients of $f$ are all divisible by $p^e$, as desired. $\\blacksquare$\n\n\nWe conclude by combining Lemma 1 and Lemma 2."
+        },
+        {
+            "author": {
+                "name": "mathaddiction",
+                "id": 524652
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Sep 10, 2020, 4:16 PM",
+                "year": 2020,
+                "month": 9,
+                "day": 10,
+                "hour": 16,
+                "minute": 16,
+                "formatted": "10.09.2020 16:16"
+            },
+            "text": "The answer is all $n$ such that all prime factors of $n$ is greater than $101$. For such $n$, it suffices to take $g(x)=x$.\nNow we will show that if $p$ is a prime, and $n$ is an integer such that $n=p^{\\alpha}k$, where all prime factors of $k$ is greater than $p+1$, then there exists no bijections $g:\\mathbb Z/n\\mathbb Z\\to\\mathbb Z/n\\mathbb Z$ such that all the $p$ functions\n$$g(x), g(x)+x, g(x)+2x,..., g(x)+(p-1)x $$are all bijections.\nSuppose on the contrary that such bijections exists. The key idea is to consider the quantity\n$$S=\\sum_{x=1}^nx^{p-1}=\\sum_{x=1}^ng(x)^{p-1}=\\sum_{x=1}^n(g(x)+x)^{p-1}=\\sum_{x=1}^n(g(x)+2x)^{p-1}=...=\\sum_{x=1}^n(g(x)+(p-1)x)^{p-1}\\qquad (1)$$CLAIM. $v_p(S)=\\alpha-1$, in particular this implies $S\\not\\equiv 0\\pmod n$.\nProof. \nSince $S\\equiv k\\sum_{x=1}^{p^{\\alpha}}x^{p-1}\\pmod{p^{\\alpha}}$, it suffices to show\n$$v_p(\\sum_{x=1}^{p^{\\alpha}}x^{p-1})=\\alpha-1$$This is very standard, let $g$ be a primitive root modulo $p^{\\alpha}$, then the summand becomes\n$$\\sum_{x=1}^{p^{\\alpha-1}(p-1)}g^{p-1}x=(p-1)\\frac{g^{p^\\alpha(p-1)}-1}{g^{p-1}-1}$$By LTE, the p-valuation of the right hand side is precisely $$v_p(p^{\\alpha-1})+v_p(g^{p-1}-1)-v_p(g^{p-1}-1)=\\alpha-1$$as desired. $\\blacksquare$\n\nNow let $a_i=\\sum_{x=1}^ng(x)^{p-1-i}x^{i}$ for each $1\\leq i\\leq p-2$. From $(1)$ and binomial theorem we have\n$$\\left(\\sum_{i=1}^{p-2}k^i\\binom{p-1}{i}a_i\\right)+k^{p-1}S\\equiv 0 \\pmod n \\qquad (2)$$for every $1\\leq k\\leq p-1$.\nLet $b_{ki}=k^i\\binom{p-1}{i}$ and $c_k=\\left(\\sum_{k=1}^{p-2}b_ka_k\\right)+k^{p-1}S$\nNow, we apply Cramer's rule to the system $(2)$, then\n$$S=\\frac{\\begin{vmatrix}b_{11}&b_{12}&...&b_{1(p-2)}&c_1\\\\ b_{21}&b_{22}&...&b_{2(p-2)}&c_2\\\\...&...&...&...&...\\\\b_{(p-1)1}&b_{(p-1)2}&...&b_{(p-1)(p-2)}&c_{p-1}\\end{vmatrix}}{\\begin{vmatrix}b_{11}&b_{12}&...&b_{1(p-2)}&1^{p-1}\\\\ b_{21}&b_{22}&...&b_{2(p-2)}&2^{p-1}\\\\...&...&...&...&...\\\\b_{(p-1)1}&b_{(p-1)2}&...&b_{(p-1)(p-2)}&(p-1)^{p-1}\\end{vmatrix}}$$Now since $c_k\\equiv 0\\pmod n$, the nominator of $S$ is divisible by $n$. Meanwhile, the denominator of $S$ is equal to\n$$(p-1)!\\prod_{i=1}^{p-1}\\binom{p-1}{i}\\begin{vmatrix}1^1&1^2&...&1^{p-1}\\\\2^1&2^2&...&2^{p-1}\\\\...&...&...&...\\\\(p-1)^1&(p-1)^2&...&(p-1)^{p-1}\\end{vmatrix}=(p-1)!\\sum_{i=1}^{p-1}\\binom{p-1}{i}\\prod_{1\\leq i<\\leq j\\leq p-1}(i-j)$$since all prime factors of $n$ is greater than $p$, this number is coprime with $n$, therefore $S$ is divisble by $n$, contradiction.\n\nThis completes the proof."
+        },
+        {
+            "author": {
+                "name": "jj_ca888",
+                "id": 248366
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Sep 15, 2020, 8:02 AM",
+                "year": 2020,
+                "month": 9,
+                "day": 15,
+                "hour": 8,
+                "minute": 2,
+                "formatted": "15.09.2020 08:02"
+            },
+            "text": "Remark: disgusting.\n\nI claim that our answer is all $n \\geq 2$ without prime factors $\\leq 101$. To see that these work, we can just take the function $g(x) = x$. Then, the $101$ functions are $x, 2x, \\ldots 101x$ modulo $n$. Clearly each is injective since all numbers less than or equal to $101$ are relatively prime to such $n$, and each is surjective since $ax$ ranges through all nonzero residues mod $n$ as $x: 1 \\to n-1$ if $(a, n)$ are relatively prime.\n\nWe first prove even $n$ do not work. This is clear:\\[\\sum_{x = 1}^{n - 1} g(x) = \\sum_{x = 1}^{n - 1} (g(x) + x) \\implies 0 \\equiv \\frac12n(n + 1) \\pmod n\\]which would then imply that clearly, $n$ is odd, a contradiction to $n$ being even.\n\nNow we consider $n$ with some odd prime divisor $p \\leq 101$. I claim that in fact, there do not even exist $p$ bijections of the form $g(x) + ix$ where $i : 0 \\to p-1$. Suppose otherwise. Then it follows that\\[Q = \\sum_{x = 1}^{n-1} x^{p-1} \\equiv \\sum_{i = 1}^{n-1} g(x)^{p-1} \\equiv \\ldots \\equiv \\sum_{i = 1}^{n-1} (g(x) + (p-1)x)^{p-1} \\pmod n.\\]\n\nClaim: If $v_p[n] = e$, then $v_p[Q] = e - 1$.\nProof: We reduce $Q$ modulo $p^e$. Note that\\[Q \\equiv \\frac{n}{p^e} \\sum_{x = 1}^{p^e - 1} x^{p - 1} \\pmod {p^e} \\implies v_p[Q] = v_p\\left[\\sum_{x = 1}^{p^e - 1} x^{p - 1}\\right].\\]Note that if we write\\[a_i = \\sum_{v_p[x] = i}^{p^e - 1} x^{p-1}\\]for all $i$ from $0 \\to e-1$ then we can write $Q = a_0 + a_{1} + \\ldots + a_{e-1}$ which is slightly easier to evaluate. We may find the $v_p$ of each individual summand $a_{i}$ as follows:\\[a_i = p^{i(p-1)}\\left(\\sum_{v_p[x] = 1}^{p^{e - i} - 1} x^{p - 1}\\right) \\implies v_p[a_i] = i(p - 1) + v_p\\left[\\sum_{v_p[x] = 1}^{p^{e - i} - 1} x^{p - 1}\\right]\\]and since primitive roots modulo $p^{e - i}$ generate all $\\phi(p^{e - i})$ residues relatively prime to $p$, for some primitive root modulo $p^{e - i}$ say $g$, we may write\\begin{align*}\n    \\sum_{v_p[x] = 1}^{p^{e - i} - 1} x^{p - 1} &\\equiv g^{p - 1} + g^{2(p - 1)} + \\ldots + g^{(p^{e - i} - p^{e - i - 1})(p - 1)}\\\\&\\equiv \\frac{g^{(p - 1)}(g^{p^{e - i} - p^{e - i - 1} - 1})}{g^{p - 1} - 1}\n\\end{align*}modulo $p^e$ and upon lifting the exponent, we find that $v_p$ of this is $e - i - 1$ and hence\\[v_p[a_i] = i(p - 1) + e - i - 1 = (e - 1) + i(p - 2) \\geq e - 1\\]where equality occurs at only $i = 0$. Hence, among the terms $a_0, a_1, \\ldots , a_{e - 1}$, all of them have $v_p$ at least $e$ except for the first term, hence the $v_p$ of the sum must be $v_p[a_0] = e - 1$ and thus $v_p[Q] = e - 1$ as desired. $\\square$\n\nNext, we will prove a directly contradictory claim that will finish the problem.\n\nClaim: If $v_p[n] = e$, then $v_p[Q] = e$.\nProof: Consider the polynomial\\[P(k) = \\sum_{x = 1}^{n - 1} ((g(x) + kx)^{p - 1} - x^{p - 1})\\]in variable $k$. It has degree $p-1$ and becomes $0$ modulo $p^e$ for values $k: 0 \\to p - 1$. I claim for any polynomial $T$ satisfying this property that $\\deg(T) = p-1$ and $T(0) = T(1) = \\ldots = T(p - 1) \\equiv 0 \\pmod{p^e}$, all coefficients of $T$ are divisible by $p^e$. This would finish as the coefficient of $k^{p - 1}$ term is our desired $Q$.\n\nWe will prove this via induction on $e$. The base case of $e = 1$ is easy as this is just the well known fact that if $T$ with degree $p - 1$ has $p$ roots modulo $p$, then it is always $0$ modulo $p$. The inductive step is not much harder. Suppose the result is true for $e = t$. Then $T'(x) = \\frac{1}{p}T(x)$ has coefficients divisible by $p^{t - 1}$ and hence $T$ has coefficients divisible by $p^t$, as desired, completing our induction.\n\nHence $v_p[Q] = e$, as desired. $\\square$\n\nWe cannot have $v_p[Q] = e = e - 1$ at the same time by the two claims, so we have our desired contradiction. Hence $n$ with odd prime divisors $p \\leq 101$ do not work. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "amuthup",
+                "id": 214404
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Oct 16, 2020, 9:24 PM",
+                "year": 2020,
+                "month": 10,
+                "day": 16,
+                "hour": 21,
+                "minute": 24,
+                "formatted": "16.10.2020 21:24"
+            },
+            "text": "Does this work?\n\nReplace $101$ with any odd prime $p,$ and let $S_i=1^i+2^i+\\dots+n^i$ for all positive integers $i.$\n\n$\\textbf{Claim: }$ $$\\sum_{i=0}^{p-1}\\left[(-1)^{i}\\binom{p-1}{i}(g(x)+ix)^{p-1}\\right]=x^{p-1}(p-1)!.$$$\\emph{Proof: }$ Fix a positive integer $a\\in[0,p-1].$ By the Binomial Theorem, the coefficient of $g(x)^{p-1-a}x^a$ in the sum is\n\\begin{align*}\n\\sum_{i=0}^{p-1}\\left[ (-1)^{i}\\binom{p-1}{i}\\binom{p-1}{a}i^a\\right]\n&= \\binom{p-1}{a}\\sum_{i=0}^{p-1}\\left[(-1)^{i}\\binom{p-1}{i}i^a\\right]\n\\end{align*}Note that the sum on the RHS is simply the PIE expression for the number of ways to distribute $a$ distinguishable objects to $p-1$ people such that every person gets at least one object.\n\nIf $a<p-1,$ then this number is $0,$ and if $a=p-1,$ then this number is $(p-1)!.$ Therefore, the original sum evaluates to $x^{p-1}(p-1)!,$ as desired. $\\blacksquare$\n\n$\\textbf{Claim: }$ If $p$ is the smallest prime divisor of $n,$ then $n\\nmid S_{p-1}.$\n\n$\\emph{Proof: }$ The claim is obvious when $p=2,$ so assume $p>2.$\n\nWrite $n=p^{k}m,$ where $p\\nmid m,$ and let $\\omega$ be a primitive root modulo $p^k.$ It suffices to show that $\\nu_p(S_{p-1}<k.$\n\nWe have\n\\begin{align*}\n    S_{p-1}\n    &\\equiv\\sum_{i=0}^{p^{k}m-1}(i^{p-1})\\\\\n    &\\equiv m\\left[\\sum_{i=0}^{p^k-1}(i^{p-1})\\right]\\\\\n    &\\equiv mp^{p-1}\\left[\\sum_{i=0}^{p^{k-1}-1}i^{p-1}\\right]+m\\left[\\sum_{i=0}^{\\varphi(p^k)-1}(\\omega^i)^{p-1}\\right]\\pmod{p^k}.\n\\end{align*}Let $A,B$ denote the first and second sums in the above expression.\n\nBy LTE, $\\nu_p(B)=k-1.$ Moreover, we can show that $\\nu_p(A)=k-2$ by induction on $k.$ Hence, $\\nu_p(S_{p-1})=\\min(k+p-3,k-1)<k,$ as desired. $\\blacksquare$\n\nNow suppose $g(x)+ix$ is a bijection for all $i\\in\\{0,1,\\dots,p-1\\}.$ Then, we must have\n\\begin{align*}\n\\sum_{x=0}^{n-1}\\sum_{i=0}^{p-1}\\left[(-1)^{i}\\binom{p-1}{i}(g(x)+ix)^{p-1}\\right]\n&\\equiv\\sum_{i=0}^{p-1}\\sum_{x=0}^{n-1}\\left[(-1)^{i}\\binom{p-1}{i}(g(x)+ix)^{p-1}\\right]\\\\\n&\\equiv\\sum_{i=0}^{p-1}\\left[(-1)^{i}\\binom{p-1}{i}S_{p-1}\\right]\\\\\n&\\equiv 0\\pmod{n}\n\\end{align*}Therefore, by our first claim, $S_{p-1}(p-1)!\\equiv 0\\pmod{n}.$ Now it follows from our second claim that all prime factors of $n$ must be greater than $p.$\n\nTo show these work, just take the identity function."
+        },
+        {
+            "author": {
+                "name": "fukano_2",
+                "id": 525230
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Oct 20, 2020, 4:45 AM",
+                "year": 2020,
+                "month": 10,
+                "day": 20,
+                "hour": 4,
+                "minute": 45,
+                "formatted": "20.10.2020 04:45"
+            },
+            "text": "Solved with nprime06 and HYP135peppers\n\nThe answer is all odd n that are relatively prime to $\\text{lcm}(1,2,\\dots,101).$\nClaim: All even $n$ fail\nProof.\n\\[\\sum_{x} g(x) = \\sum_{x} g(x)+x \\pmod n \\implies 0 = \\sum_{x} x = {n+1 \\choose 2}=\\sum_x g(x) \\pmod n \\implies \\text{n is odd}\\]\nClaim: All odd $n$ that are relatively prime to $\\text{lcm}(1,2,...,101)$ work.\nProof. Take $g$ as the identity, and assume for contradiction there exists $i$ such that\n\\[g(x)+ix = g(y)+iy \\implies (i+1)x = (i+1)y \\pmod n\\]Since $n$ is relatively prime to $i+1,$ we can multiply both sides by the modular inverse of $i+1,$ to get $x = y$ a contradiction.\n\nClaim: All odd $n$ that share a common factor with $\\text{lcm}(1,2,\\dots, 101)$ fail.\nProof. We have $\\sum_x g(x) \\equiv \\sum_x g(x)+xi \\equiv 0 \\pmod n. $ Now, take some $p \\mid n,$ with $p \\le 101,$ to get\n$\\sum_x x^k = 1^k+\\cdots+(n-1)^k\\equiv c(1^k+\\cdots+(p-1)^k) \\equiv \\begin{cases} -c, \\quad p-1 \\mid k \\\\ 0, \\qquad p-1 \\cancel{\\mid} k \\end{cases}\\pmod p$ for a constant $c.$\nBut $c = \\frac{n}{p}$ so it must be that $\\nu_p(n)>1,$ which gives $\\nu_p\\left[\\sum_{x=1}^{n-1} x^{p-1}\\right] =e-1$ when $\\nu_p(n) = e.$\n\nLemma: $\\nu_p\\left(\\sum_{x=1}^{n} (g(x)+ix)^{p-1}\\right) > e-1$ when $\\nu_p(n) = e$ and $i > 0,$ which gives an obvious contradiction.\nProof.  We will prove that the polynomial $\\sum_{x=1}^{n} (g(x)+ix)^{p-1}-x^{p-1}$ has coefficients divisible by $p^e$ by induction on $e,$ which would prove the claim. For $e = 1,$ the polynomial has degree $p-1,$ but $p$ roots, hence it is the zero polynomial. For the inductive step, if $\\sum_{x=1}^{n} (g(x)+ix)^{p-1}-x^{p-1}$ has coefficients divisible by $p^e,$ (since $n$ is scaled by $p$ when going from $p^e$ to $p^{e+1}$) then $p\\left(\\sum_{x=1}^{n} (g(x)+ix)^{p-1}-x^{p-1}\\right)$ obviously has coefficients divisible by $p^{e+1}.$\n\nFinally, we have achieved a contradiction due to our Lemma, so we are done."
+        },
+        {
+            "author": {
+                "name": "squareman",
+                "id": 311064
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Jan 15, 2022, 7:06 AM",
+                "year": 2022,
+                "month": 1,
+                "day": 15,
+                "hour": 7,
+                "minute": 6,
+                "formatted": "15.01.2022 07:06"
+            },
+            "text": "Solved with rama1728.\n\nAll $n$ where $\\gcd(n, 101!)=1$ work. For a construction take $g(x) = x.$\n\nOtherwise, take the minimal prime $p \\mid n;$ suppose $p < 102.$ We get\n$$\\sum_{x=0}^{n-1} (g(x) + ix)^{p-1} \\equiv \\sum_{x=0}^{n-1} x^{p-1} \\pmod{n}.$$for all $0 \\le i \\le p-1.$\n\nClaim: for any $0 \\le x \\le p-1,$ $$\\sum_{i=0}^{p-1}\\left((-1)^{i}\\binom{p-1}{i}(g(x)+ix)^{p-1}\\right) = x^{p-1} (p-1)!.$$Proof: Take any integer $0 \\le j \\le p-1.$ The coefficient of the $g(x)^{p-1-j}x^j$ term in the sum is $$\\binom{p-1}{j}\\sum_{i=0}^{p-1}(-1)^{i}\\binom{p-1}{i}i^j.$$Note $(-1)^{i}\\binom{p-1}{i}i^j$ is the number of ways to choose a subcommittee of size $i$ out of a total committee of size $p-1,$ then give each of $j$ things to a member of the subcommittee. So by PIE, $\\sum_{i=0}^{p-1}(-1)^{i}\\binom{p-1}{i}i^j$ is the number of ways to give each of $j$ things to the members of a committee of size $p-1$, so that each member gets at least one thing. This number is $0$ for all $j$ unless $j = p-1,$ where it equals $(p-1)!.$ $\\square$\n\nThis means $$0 \\equiv \\sum_{x=0}^{n-1}\\sum_{i=0}^{p-1}\\left((-1)^{i}\\binom{p-1}{i}(g(x)+ix)^{p-1}\\right) \\equiv \\sum_{x=0}^{n-1}(p-1)!x^{p-1} \\pmod{n}. $$Since $\\gcd((p-1)!, n) = 1,$ we have $\\sum_{x=0}^{n-1}x^{p-1} \\equiv 0 \\pmod{n}.$\n\nClaim: If $v_{p}(n) = e$ where $e > 1,$ then $v_{p}\\left(\\sum_{x=0}^{n-1}x^{p-1}\\right) = e-1.$\n\nProof: It suffices to show $v_{p}\\left(\\sum_{x=0}^{p^{e}-1}x^{p-1}\\right) = e-1,$ which we prove with induction on $e$ with base case trivial. Now see\n\\begin{align*}\n\\sum_{x=0}^{p^{e}-1}x^{p-1} &\\equiv \\sum_{x=0}^{p^{e-1}-1}\\left(x^{p-1}+(x+p^{e-1})^{p-1} + \\dots + (x+(p-1)p^{e-1})^{p-1}\\right) \\\\\n&\\equiv \\sum_{x=0}^{p^{e-1}-1}\\left(x^{p-1}+(x+p^{e-1})^{p-1} + \\dots + (x+(p-1)p^{e-1})^{p-1}\\right) \\\\\n&\\equiv \\sum_{x=0}^{p^{e-1}-1}x^{p-1} \\pmod{p^{e}}.\n\\end{align*}as desired. $\\square$\nThis contradicts $\\sum_{x=0}^{n-1}x^{p-1} \\equiv 0 \\pmod{n},$ so we're done. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "Sprites",
+                "id": 788979
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Apr 4, 2022, 9:28 AM",
+                "year": 2022,
+                "month": 4,
+                "day": 4,
+                "hour": 9,
+                "minute": 28,
+                "formatted": "04.04.2022 09:28"
+            },
+            "text": "The answer is all $n$ such that $\\gcd(n,101!)=1$.For a construction $g(x)=x$ works whenever $\\gcd(n,101!)=1$.Let $p=q(n)$.AFTSOC,we can have $p<102$.\nClaim:-If all of the functions $f_0(x)=g(x),..........,f_{p-1}(x)=g(x)+(p-1)x$ are bijections modulo $p$ then $$k! \\sum_{x \\in {\\mathbb Z}/n{\\mathbb Z}} x^k \\equiv 0 \\pmod{n}$$Proof:- Note that $$\\sum_{x \\in {\\mathbb Z}/n{\\mathbb Z}} f_0(x)^k \\equiv ..............\\equiv \\sum_{x \\in {\\mathbb Z}/n{\\mathbb Z}} f_{p-1}(x)^k  \\equiv \\sum_{i=1}^n i^k \\pmod n - (1)$$for any $i<p$.Note that $\\Delta_h^n=\\sum_{i=1}^n \\left(-1 \\right)^{n-i} \\binom{n}{i} f_k(x+in)$ by finite differences.So applying this to $(1)$ we must have $$k! \\sum_{x \\in {\\mathbb Z}/n{\\mathbb Z}} x^k \\equiv 0 \\pmod{n}$$Since $p=q(n)$,$\\gcd(k!,n)=1$ for all $1 \\le k \\le p-1$ so $A(X):=\\sum_{{\\mathbb Z}/n{\\mathbb Z}} x^k \\equiv 0 \\pmod n$ for all $k \\in \\{1,2,.......,p-1 \\}$.\nLet $v_p(n)=e$.\nClaim:- $v_p(A(p^e-1)) \\le e-1$.\nProof:- Sum up using primitive roots.\nThis finishes since $n \\nmid A(p-1)$"
+        },
+        {
+            "author": {
+                "name": "Inconsistent",
+                "id": 478350
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Nov 7, 2022, 12:47 AM",
+                "year": 2022,
+                "month": 11,
+                "day": 7,
+                "hour": 0,
+                "minute": 47,
+                "formatted": "07.11.2022 00:47"
+            },
+            "text": "The answer is all $n$ such that all prime factors are greater than $101$.\n\nAssume some $p \\leq 101$ divides $n$. Notice that $\\sum_x \\left((kx+g(x))^{p-1} - g(x)^{p-1} \\right) = 0$. Notice that the coefficients of this expression for each $1 \\leq k \\leq p - 1$ forms a $p - 1 \\times p - 1$ matrix. By Laplace expansion, the determinant of this matrix is the same (up to sign) as $ \\textrm{det} \\left[(i-1)^{j-1} {p-1 \\choose j - 1} \\right]_{p \\times p}$ in $GL(p, \\mathbb{F}_p)$, which is just a bunch of binomial coefficients that are not multiples of $p$ times $\\textrm{det} [(i-1)^{j-1}]_{p \\times p}$, which is a Vandermonde matrix so it's determinant is $\\pm \\prod_{i \\neq j} (i-j) \\neq 0 \\pmod p$, hence the original $p-1 \\times p-1$ matrix is invertible. Thus $0 + (p-1) = \\sum_x x^{p-1} = 0 \\pmod p$ which is impossible so this is impossible by contradiction.\n\nFor all other numbers, simply choose $g(x) = x$ to finish."
+        },
+        {
+            "author": {
+                "name": "pi271828",
+                "id": 518400
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Jun 14, 2023, 8:11 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 14,
+                "hour": 20,
+                "minute": 11,
+                "formatted": "14.06.2023 20:11"
+            },
+            "text": "Solved with lrjr24.\n\nThe answer is all $n$ with prime factors greater than $101$.\n\nClaim:  If you replace $101$ with general $r \\le 101$, $n$ must satisfy $r! \\cdot \\sum_{x \\in \\mathbb{Z}/n\\mathbb{Z}} x^r \\equiv 0 \\pmod n$\n\nObserve the sum\n\\begin{align*}\n\\sum_{x \\in \\mathbb{Z}/n\\mathbb{Z}} \\left[\\sum_{k = 0}^{r} \\left ( \\left[g(x) + (r-k)x \\right]^r \\cdot (-1)^k \\cdot {r \\choose k} \\right ) \\right ] \\\\\n=  \\sum_{k = 0}^{r} \\left[ \\sum_{x \\in \\mathbb{Z}/n\\mathbb{Z}} \\left( \\left[g(x) + (r-k)x \\right]^r \\cdot (-1)^k \\cdot {r \\choose k} \\right ) \\right ] \\\\\n= \\sum_{k = 0}^{r} \\left[ \\sum_{x \\in \\mathbb{Z}/n\\mathbb{Z}} \\left( x^r \\cdot (-1)^k \\cdot {r \\choose k} \\right ) \\right ] \\\\\n=  \\sum_{x \\in \\mathbb{Z}/n\\mathbb{Z}} \\left[ \\sum_{k = 0}^{r}\\left( x^r \\cdot (-1)^k \\cdot {r \\choose k} \\right ) \\right ] \\\\\n= 0\n\\end{align*}\nNow we evaluate the double summation in a different way. Notice that the inner sum in\n\\begin{align*}\n\\sum_{x \\in \\mathbb{Z}/n\\mathbb{Z}} \\left[\\sum_{k = 0}^{r} \\left ( \\left[g(x) + (r-k)x \\right]^r \\cdot (-1)^k \\cdot {r \\choose k} \\right ) \\right ] \n\\end{align*}can be represented using finite differences. In advance, we define $P(x) = x^r$, and $\\frac{g(x)}{x} = y$. Notice that \\begin{align*}\n\\sum_{x \\in \\mathbb{Z}/n\\mathbb{Z}} \\left[\\sum_{k = 0}^{r} \\left ( \\left[g(x) + (r-k)x \\right]^r \\cdot (-1)^k \\cdot {r \\choose k} \\right ) \\right ] \\\\ \n= x^r \\cdot \\sum_{x \\in \\mathbb{Z}/n\\mathbb{Z}} \\left[\\sum_{k = 0}^{r} \\left ( \\left[\\frac{g(x)}{x} + (r-k) \\right]^r \\cdot (-1)^k \\cdot {r \\choose k} \\right ) \\right ] \\\\\n= x^r \\cdot \\sum_{x \\in \\mathbb{Z}/n\\mathbb{Z}} \\left[\\sum_{k = 0}^{r} \\left (P(y+r-k) \\cdot (-1)^k \\cdot {r \\choose k} \\right ) \\right ] \\\\\n= x^r \\cdot \\sum_{x \\in \\mathbb{Z}/n\\mathbb{Z}} \\left[\\sum_{k = 0}^{r} \\Delta^r P(y) \\right ] \\\\\n= \\sum_{x \\in \\mathbb{Z}/n\\mathbb{Z}} x^r \\cdot r!\n\\end{align*}\nTherefore we have proved the claim. $\\square$\n\nNow, if the smallest prime divisor of $n$ is less than or equal to $101$, take the functions \\[g(x), \\quad g(x) + x, \\quad g(x) + 2x, \\quad \\dots, \\quad g(x) + (p-2)x\\]and apply the above claim. We receive that $(p-1)! \\cdot (p-1) \\equiv 0 \\pmod n$, which is absurd. Therefore all $n$ that have a prime divisor less than $101$ fail.\n\nFor all $n$ that have all prime factors above $101$, simply take $g(x) = x$. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "CT17",
+                "id": 408441
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Jul 5, 2023, 7:29 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 5,
+                "hour": 19,
+                "minute": 29,
+                "formatted": "05.07.2023 19:29"
+            },
+            "text": "All equalities are assumed to be in $\\mathbb{Z}/n\\mathbb{Z}$. The answer is all $n$ with all prime factors greater than $101$. For such $n$, we can simply take $g(x) = x$.\n\nNow suppose $n$ has a prime factor $p \\le 101$. Since $f(x)$, $f(x)+x$, $\\dots$, $f(x)+(p-1)x$ are all bijections, we have\n\n$$0 = \\sum_{x=0}^{n-1}\\left(\\sum_{i=0}^{p-1}\\left((-1)^i\\binom{p-1}{i}(f(x)+ix)^{p-1}\\right)\\right)$$\n$$= \\sum_{x=0}^{n-1}\\left(\\sum_{i=1}^{p-1}\\left((-1)^i\\binom{p-1}{i}\\sum_{j=0}^{p-1}\\left(\\binom{p-1}{j}i^jx^jf(x)^{p-1-j}\\right)\\right)\\right)$$\n$$=\\sum_{x=0}^{n-1}\\left(\\sum_{j=0}^{p-1}\\left(\\binom{p-1}{j}x^jf(x)^{p-1-j}\\sum_{i=0}^{p-1}\\left((-1)^i\\binom{p-1}{i}i^j\\right)\\right)\\right).$$\nWe claim that for $0\\le j\\le p-2$, the inner sum is $0$. Indeed, this just represents the $(p-1)^{\\text{th}}$ finite difference at $0$ of the function $f(t) = t^j$, where the finite difference operation maps functions as $\\Delta: f(t)\\to f(t+1)-f(t)$. Since the degree decreases after each application of $\\Delta$, the $(p-1)^{\\text{th}}$ application of $\\Delta$ should take $f(t) = t^j$ to the zero function when $j\\le p-2$. Hence, these terms all disappear, and we are left with\n\n$$0 = \\sum_{x=0}^{n-1}\\left(\\binom{p-1}{p-1}x^{p-1}f(x)^0\\sum_{i=0}^{p-1}\\left((-1)^i\\binom{p-1}{i}i^{p-1}\\right)\\right) = \\left(\\sum_{i=0}^{p-1}\\left((-1)^i\\binom{p-1}{i}i^{p-1}\\right)\\right)\\left(\\sum_{x=0}^{n-1}x^{p-1}\\right).$$.\n\nWrite $n = p^k\\cdot m$ with $k = v_p(n)$. Note that\n\n$$\\sum_{i=0}^{p-1}\\left((-1)^i\\binom{p-1}{i}i^{p-1}\\right)\\equiv \\sum_{i=1}^{p-1}\\left((-1)^i\\binom{p-1}{i}\\right)\\equiv -1\\pmod{p}.$$\nMoreover, one can show with induction on $k$ (see 2019 EGMO TST/3) that\n\n$$v_p\\left(\\sum_{i=0}^{p^k-1}i^{p-1}\\right) = k-1$$\nso we can write\n\n$$\\sum_{x=0}^{n-1}\\left(x^{p-1}\\sum_{i=0}^{p-1}\\left((-1)^i\\binom{p-1}{i}i^{p-1}\\right)\\right)\\equiv mc\\sum_{x=0}^{p^k}x^{p-1}\\pmod{p^k}$$\nfor some constant $c$ not divisible by $p$. But this sum should be divisible by $p^k$, so we have a contradiction, as desired."
+        }
+    ]
+}

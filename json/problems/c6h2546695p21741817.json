@@ -1,0 +1,244 @@
+{
+    "source": "2021 Taiwan TST Round 3 Independent Study 1-C",
+    "tags": [
+        "combinatorics",
+        "Taiwan"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "USJL",
+                "id": 217315
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "May 1, 2021, 4:43 AM",
+                "year": 2021,
+                "month": 5,
+                "day": 1,
+                "hour": 4,
+                "minute": 43,
+                "formatted": "01.05.2021 04:43"
+            },
+            "text": "A city is a point on the plane. Suppose there are $n\\geq 2$ cities. Suppose that for each city $X$, there is another city $N(X)$ that is strictly closer to $X$ than all the other cities. The government builds a road connecting each city $X$ and its $N(X)$; no other roads have been built. Suppose we know that, starting from any city, we can reach any other city through a series of road.\n\nWe call a city $Y$ suburban if it is $N(X)$ for some city $X$. Show that there are at least $(n-2)/4$ suburban cities.\n\nProposed by usjl."
+        },
+        {
+            "author": {
+                "name": "naman12",
+                "id": 311437
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2021, 5:09 AM",
+                "year": 2021,
+                "month": 5,
+                "day": 2,
+                "hour": 5,
+                "minute": 9,
+                "formatted": "02.05.2021 05:09"
+            },
+            "text": "Nice problem. It's secretly geometry however.  \n\nThe problem essentially states that the graph of all suburban cities is connected. We shall first look at the geometry - we have the following claim:\nClaim.\n\\[\\left\\vert\\{X\\mid N(X)=Y\\}\\right\\vert\\leq 5\\]Proof. Suppose that it was at least 6, say $X_1,\\ldots,X_6$ such that the projections of these points on any circle centered at $Y$ is clockwise. Then, we can note that\n\\[X_jX_{j+1}>X_jY,X_{j+1}Y\\]as per the definition of a suburban set. This implies\n\\[\\angle X_jYX_{j+1}>\\angle X_{j+1}X_jY,\\angle X_jX_{j+1}Y\\implies\\angle X_jYX_{j+1}>\\frac\\pi3\\]Now, adding from $j=1$ to $6$ gives a contradiction, as it gives $2\\pi>2\\pi$. $\\blacksquare$\n\nNow, it's time for the combinatorics part. Suppose there are $k$ suburban cities. Then, as mentioned, the graph on suburban cities is connected, and thus has a degree sum at least $2k-2$. Thus,\n\\[n\\geq 6k-(2k-2)=4k+2\\]as desired."
+        },
+        {
+            "author": {
+                "name": "USJL",
+                "id": 217315
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2021, 9:02 AM",
+                "year": 2021,
+                "month": 5,
+                "day": 2,
+                "hour": 9,
+                "minute": 2,
+                "formatted": "02.05.2021 09:02"
+            },
+            "text": "\n\nnaman12 wrote:\nNice problem. It's secretly geometry however.  \n\nThe problem essentially states that the graph of all suburban cities is connected. We shall first look at the geometry - we have the following claim:\nClaim.\n\\[\\left\\vert\\{X\\mid N(X)=Y\\}\\right\\vert\\leq 5\\]Proof. Suppose that it was at least 6, say $X_1,\\ldots,X_6$ such that the projections of these points on any circle centered at $Y$ is clockwise. Then, we can note that\n\\[X_jX_{j+1}>X_jY,X_{j+1}Y\\]as per the definition of a suburban set. This implies\n\\[\\angle X_jYX_{j+1}>\\angle X_{j+1}X_jY,\\angle X_jX_{j+1}Y\\implies\\angle X_jYX_{j+1}>\\frac\\pi3\\]Now, adding from $j=1$ to $6$ gives a contradiction, as it gives $2\\pi>2\\pi$. $\\blacksquare$\n\nNow, it's time for the combinatorics part. Suppose there are $k$ suburban cities. Then, as mentioned, the graph on suburban cities is connected, and thus has a degree sum at least $2k-2$. Thus,\n\\[n\\geq 6k-(2k-2)=4k+2\\]as desired.\n\n\nThis might be a dumb question, but how did you get the last inequality?"
+        },
+        {
+            "author": {
+                "name": "CANBANKAN",
+                "id": 426410
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2021, 11:19 AM",
+                "year": 2021,
+                "month": 5,
+                "day": 2,
+                "hour": 11,
+                "minute": 19,
+                "formatted": "02.05.2021 11:19"
+            },
+            "text": "Take the obvious graph interpretation.\n\nClaim: for any vertex $v, \\deg(v)\\le 5$\n\nProof. Assume not. Let $k=N(v)$ and $n_1,\\cdots, n_5$ be 5 other vertices, in clockwise order with respect to $v$, such that $N(n_i)=v$. WLOG, $n_6=k$ is between $n_5$ and $n_1$ (I translate each point by $-v$ and sort by their argument if they are points in the complex plane)\n\nLet $n_7=n_1$. By cosine law, $|N_iN_{i+1}|^2=VN_i^2+VN_{i+1}^2-2VN_i \\cdot VN_{i+1} \\cos \\angle N_iVN_{i+1}$\n\nIf $\\angle N_iVN_{i+1} \\le \\frac{\\pi}{3}$ then $|N_iN_{i+1}|^2 \\le VN_i^2+VN_{i+1}^2 - VN_i \\cdot VN_{i+1}$. This $N_iN_{i+1} \\le \\max\\{ VN_i, VN_{i+1} \\}$ which is a contradiction as at least one of $N(n_i)=v$.\n\nSince $\\sum_{i=1}^6 \\angle N_iVN_{i+1}=2\\pi$, this is impossible by pigeonhole.\n\nClaim: the graph is a tree with one double edge.\n\nProof: I first show if the graph has no cycles of length at least 3. Suppose the graph has a cycle, where there is an edge between $v_iv_{i+1}$ for $1\\le i \\le n$ and indices are taken mod n. If I direct all edges $X\\rightarrow N(X)$ then the outdegree of each vertex is 1. If I only consider those edges, $\\deg^+(v)\\le 1$ for all $v$ in this cycle but $\\sum \\deg^+(v)=n$ so after orientating the edges this is still a cycle. Suppose $N(V_i)=V_{i+1}$ This implies $|V_iV_{i+1}| > |V_{i-1}V_i|,$ contradiction.\n\nTherefore, the graph is a tree with a double edge, since it is connected. It suffices to show that for a set of $n$ suburban cities there are at most $4n+2$ cities total. If I count the 5 neighbors of each suburban city, note $n-1$ edges connect two suburban cities (this is just the number of edges not containing a leaf; consider the tree formed with suburban cities only) Those edges are counted twice in this process so we have at most $4n+1$ edges, so there would be at most $4n+2$ vertices, as needed."
+        },
+        {
+            "author": {
+                "name": "CANBANKAN",
+                "id": 426410
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2021, 11:29 AM",
+                "year": 2021,
+                "month": 5,
+                "day": 2,
+                "hour": 11,
+                "minute": 29,
+                "formatted": "02.05.2021 11:29"
+            },
+            "text": "\n\nUSJL wrote:\n\n\nnaman12 wrote:\nNice problem. It's secretly geometry however.  \n\nThe problem essentially states that the graph of all suburban cities is connected. We shall first look at the geometry - we have the following claim:\nClaim.\n\\[\\left\\vert\\{X\\mid N(X)=Y\\}\\right\\vert\\leq 5\\]Proof. Suppose that it was at least 6, say $X_1,\\ldots,X_6$ such that the projections of these points on any circle centered at $Y$ is clockwise. Then, we can note that\n\\[X_jX_{j+1}>X_jY,X_{j+1}Y\\]as per the definition of a suburban set. This implies\n\\[\\angle X_jYX_{j+1}>\\angle X_{j+1}X_jY,\\angle X_jX_{j+1}Y\\implies\\angle X_jYX_{j+1}>\\frac\\pi3\\]Now, adding from $j=1$ to $6$ gives a contradiction, as it gives $2\\pi>2\\pi$. $\\blacksquare$\n\nNow, it's time for the combinatorics part. Suppose there are $k$ suburban cities. Then, as mentioned, the graph on suburban cities is connected, and thus has a degree sum at least $2k-2$. Thus,\n\\[n\\geq 6k-(2k-2)=4k+2\\]as desired.\n\n\nThis might be a dumb question, but how did you get the last inequality?\n\n\nI think he got it by counting the two endpoints of each edge containing suburban vertex, where there are at most $k+5k$ of them."
+        },
+        {
+            "author": {
+                "name": "SerdarBozdag",
+                "id": 430436
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2021, 1:06 PM",
+                "year": 2021,
+                "month": 5,
+                "day": 2,
+                "hour": 13,
+                "minute": 6,
+                "formatted": "02.05.2021 13:06"
+            },
+            "text": "\n\nKaiDaMagical336 wrote:\nTake the obvious graph interpretation.\n\nClaim: for any vertex $v, \\deg(v)\\le 5$\n\nProof. Assume not. Let $k=N(v)$ and $n_1,\\cdots, n_5$ be 5 other vertices, in clockwise order with respect to $v$, such that $N(n_i)=v$. WLOG, $n_6=k$ is between $n_5$ and $n_1$ (I translate each point by $-v$ and sort by their argument if they are points in the complex plane)\n\nLet $n_7=n_1$. By cosine law, $|N_iN_{i+1}|^2=VN_i^2+VN_{i+1}^2-2VN_i \\cdot VN_{i+1} \\cos \\angle N_iVN_{i+1}$\n\nIf $\\angle N_iVN_{i+1} \\le \\frac{\\pi}{3}$ then $|N_iN_{i+1}|^2 \\le VN_i^2+VN_{i+1}^2 - VN_i \\cdot VN_{i+1}$. This $N_iN_{i+1} \\le \\max\\{ VN_i, VN_{i+1} \\}$ which is a contradiction as at least one of $N(n_i)=v$.\n\nSince $\\sum_{i=1}^6 \\angle N_iVN_{i+1}=2\\pi$, this is impossible by pigeonhole.\n\nClaim: the graph is a tree with one double edge.\n\nProof: I first show if the graph has no cycles of length at least 3. Suppose the graph has a cycle, where there is an edge between $v_iv_{i+1}$ for $1\\le i \\le n$ and indices are taken mod n. If I direct all edges $X\\rightarrow N(X)$ then the outdegree of each vertex is 1. If I only consider those edges, $\\deg^+(v)\\le 1$ for all $v$ in this cycle but $\\sum \\deg^+(v)=n$ so after orientating the edges this is still a cycle. Suppose $N(V_i)=V_{i+1}$ This implies $|V_iV_{i+1}| > |V_{i-1}V_i|,$ contradiction.\n\nTherefore, the graph is a tree with a double edge, since it is connected. It suffices to show that for a set of $n$ suburban cities there are at most $4n+2$ cities total. If I count the 5 neighbors of each suburban city, note $n-1$ edges connect two suburban cities (this is just the number of edges not containing a leaf; consider the tree formed with suburban cities only) Those edges are counted twice in this process so we have at most $4n+1$ edges, so there would be at most $4n+2$ vertices, as needed.\n\n\nI did not understand the last paragraph. How did you count the 5 neighbours and reach 4n+2?"
+        },
+        {
+            "author": {
+                "name": "USJL",
+                "id": 217315
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2021, 1:45 PM",
+                "year": 2021,
+                "month": 5,
+                "day": 2,
+                "hour": 13,
+                "minute": 45,
+                "formatted": "02.05.2021 13:45"
+            },
+            "text": "\n\nKaiDaMagical336 wrote:\n\n\nUSJL wrote:\n\n\nnaman12 wrote:\nNice problem. It's secretly geometry however.  \n\nThe problem essentially states that the graph of all suburban cities is connected. We shall first look at the geometry - we have the following claim:\nClaim.\n\\[\\left\\vert\\{X\\mid N(X)=Y\\}\\right\\vert\\leq 5\\]Proof. Suppose that it was at least 6, say $X_1,\\ldots,X_6$ such that the projections of these points on any circle centered at $Y$ is clockwise. Then, we can note that\n\\[X_jX_{j+1}>X_jY,X_{j+1}Y\\]as per the definition of a suburban set. This implies\n\\[\\angle X_jYX_{j+1}>\\angle X_{j+1}X_jY,\\angle X_jX_{j+1}Y\\implies\\angle X_jYX_{j+1}>\\frac\\pi3\\]Now, adding from $j=1$ to $6$ gives a contradiction, as it gives $2\\pi>2\\pi$. $\\blacksquare$\n\nNow, it's time for the combinatorics part. Suppose there are $k$ suburban cities. Then, as mentioned, the graph on suburban cities is connected, and thus has a degree sum at least $2k-2$. Thus,\n\\[n\\geq 6k-(2k-2)=4k+2\\]as desired.\n\n\nThis might be a dumb question, but how did you get the last inequality?\n\n\nI think he got it by counting the two endpoints of each edge containing suburban vertex, where there are at most $k+5k$ of them.\n\n\nI thought by this we only get $k\\geq n/5$?"
+        },
+        {
+            "author": {
+                "name": "naman12",
+                "id": 311437
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2021, 7:31 PM",
+                "year": 2021,
+                "month": 5,
+                "day": 2,
+                "hour": 19,
+                "minute": 31,
+                "formatted": "02.05.2021 19:31"
+            },
+            "text": "Oops here's how I got it (too lazy to write up rigorously, I'm probably also trolling here):\n\nFor a city $X$, the number of non-suburban cities is $5-d(X)$, where $d(X)$ is the degree. Thus, summing, we have a total of at least\n\\[5k-\\sum_{x\\in S}d(X)\\geq 5k-(2k-2)=3k+2\\]non-suburban cities, so at least $4k-2$ cities...just kidding I flipped a sign *sigh*.\n\nI hate combo. To remedy this, we show there is no cycle of degree greater than 2. This is actually extremely simple - the two closest points must point to each other, and as the total degree (directed) is $2k$, the maximum (undirected) degree is $2k-2$, so we must have a tree. Thus,\n\\[\\sum_{x\\in S}d(X)=2k-2\\]and the rest follows."
+        },
+        {
+            "author": {
+                "name": "CANBANKAN",
+                "id": 426410
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2021, 7:51 PM",
+                "year": 2021,
+                "month": 5,
+                "day": 2,
+                "hour": 19,
+                "minute": 51,
+                "formatted": "02.05.2021 19:51"
+            },
+            "text": "\n\nSerdarBozdag wrote:\n\n\nKaiDaMagical336 wrote:\nTake the obvious graph interpretation.\n\nClaim: for any vertex $v, \\deg(v)\\le 5$\n\nProof. Assume not. Let $k=N(v)$ and $n_1,\\cdots, n_5$ be 5 other vertices, in clockwise order with respect to $v$, such that $N(n_i)=v$. WLOG, $n_6=k$ is between $n_5$ and $n_1$ (I translate each point by $-v$ and sort by their argument if they are points in the complex plane)\n\nLet $n_7=n_1$. By cosine law, $|N_iN_{i+1}|^2=VN_i^2+VN_{i+1}^2-2VN_i \\cdot VN_{i+1} \\cos \\angle N_iVN_{i+1}$\n\nIf $\\angle N_iVN_{i+1} \\le \\frac{\\pi}{3}$ then $|N_iN_{i+1}|^2 \\le VN_i^2+VN_{i+1}^2 - VN_i \\cdot VN_{i+1}$. This $N_iN_{i+1} \\le \\max\\{ VN_i, VN_{i+1} \\}$ which is a contradiction as at least one of $N(n_i)=v$.\n\nSince $\\sum_{i=1}^6 \\angle N_iVN_{i+1}=2\\pi$, this is impossible by pigeonhole.\n\nClaim: the graph is a tree with one double edge.\n\nProof: I first show if the graph has no cycles of length at least 3. Suppose the graph has a cycle, where there is an edge between $v_iv_{i+1}$ for $1\\le i \\le n$ and indices are taken mod n. If I direct all edges $X\\rightarrow N(X)$ then the outdegree of each vertex is 1. If I only consider those edges, $\\deg^+(v)\\le 1$ for all $v$ in this cycle but $\\sum \\deg^+(v)=n$ so after orientating the edges this is still a cycle. Suppose $N(V_i)=V_{i+1}$ This implies $|V_iV_{i+1}| > |V_{i-1}V_i|,$ contradiction.\n\nTherefore, the graph is a tree with a double edge, since it is connected. It suffices to show that for a set of $n$ suburban cities there are at most $4n+2$ cities total. If I count the 5 neighbors of each suburban city, note $n-1$ edges connect two suburban cities (this is just the number of edges not containing a leaf; consider the tree formed with suburban cities only) Those edges are counted twice in this process so we have at most $4n+1$ edges, so there would be at most $4n+2$ vertices, as needed.\n\n\nI did not understand the last paragraph. How did you count the 5 neighbours and reach 4n+2?\n\n\nThanks for reaching out! Consider the $\\le 5$ edges with an endpoint as a suburban city. If an edge connects two suburban cities, it is counted twice; once for each suburban city. There are $n-1$ such edges because the edges between suburban cities form a tree (the set of suburban cities is the set of non-leaves). On the other hand, an edge between a suburban city and a leaf is counted once. If $M$ is the number of such edges then $M+2(n-1)\\le 5n$. Therefore there are $\\le 5n-2(n-1)$ edges between a suburban city and a leaf. In total, there are at most $5n-2(n-1)+(n-1)=4n+1$ edges. Since the number of edges in a tree is one less than the number of vertices, there would be at most $4n+2$ vertices."
+        },
+        {
+            "author": {
+                "name": "FISHMJ25",
+                "id": 346470
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2021, 11:47 PM",
+                "year": 2021,
+                "month": 5,
+                "day": 2,
+                "hour": 23,
+                "minute": 47,
+                "formatted": "02.05.2021 23:47"
+            },
+            "text": "sketch[hide]It is easily seen that every deg is $\\le 5$. Next there are no cycles, and thus there must exist one double edge. Moreover, there can't be two double edges. Therefore there are at most two vertices with $\\text{deg}=5$, and rest of them are of degree at most $4$. However, we are done because if we count number of suburban cities (with multiplicity), but without that one double edge, we get that there are at least $\\frac{n-2}{4}$ suburban cities.[/hide]"
+        },
+        {
+            "author": {
+                "name": "USJL",
+                "id": 217315
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "May 3, 2021, 6:18 AM",
+                "year": 2021,
+                "month": 5,
+                "day": 3,
+                "hour": 6,
+                "minute": 18,
+                "formatted": "03.05.2021 06:18"
+            },
+            "text": "\n\nnaman12 wrote:\nOops here's how I got it (too lazy to write up rigorously, I'm probably also trolling here):\n\nFor a city $X$, the number of non-suburban cities is $5-d(X)$, where $d(X)$ is the degree. Thus, summing, we have a total of at least\n\\[5k-\\sum_{x\\in S}d(X)\\geq 5k-(2k-2)=3k+2\\]non-suburban cities, so at least $4k-2$ cities...just kidding I flipped a sign *sigh*.\n\nI hate combo. To remedy this, we show there is no cycle of degree greater than 2. This is actually extremely simple - the two closest points must point to each other, and as the total degree (directed) is $2k$, the maximum (undirected) degree is $2k-2$, so we must have a tree. Thus,\n\\[\\sum_{x\\in S}d(X)=2k-2\\]and the rest follows.\n\n\nI think one thing that you are also missing is that you showed for each $X$ there are at most $5$ $Y$'s such that $N(Y)=X$, but in the proof you use that each vertex has degree at most $5$. This assertion is equivalent to that for each $X$ there are at most $5$ $Y$'s such that $N(Y)=X$ OR $N(X)=Y$ (or both). Those two are different."
+        },
+        {
+            "author": {
+                "name": "TheUltimate123",
+                "id": 265663
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Jul 2, 2021, 7:41 AM",
+                "year": 2021,
+                "month": 7,
+                "day": 2,
+                "hour": 7,
+                "minute": 41,
+                "formatted": "02.07.2021 07:41"
+            },
+            "text": "Solved with Elliott Liu, Isaac Zhu, Jeffrey Chen, Kevin Wu, Luke Robitaille, and Raymond Feng.\n\nFirst, an observation:\n\nClaim 1:      There is exactly one bidirectional edge.\n\nProof.      The shortest edge must be bidirectional,     and if there is another, then the graph cannot be connected. \\(\\blacksquare\\)\n\nNow the main claim:\n\nClaim 2:      All vertices have indegree at most 5.\n\nProof.      If \\(V\\) is the closest city to \\(V_1\\), \\(V_2\\), \\ldots, \\(V_6\\)     in counterclockwise order,     then since \\(\\angle V_1VV_2+\\cdots+\\angle V_6VV_1=360^\\circ\\),     for some index \\(i\\) we have \\(\\angle V_iVV_{i+1}\\le60^\\circ\\).     Then \\(V_iV_{i+1}\\) is shorter than either \\(VV_i\\) or \\(VV_{i+1}\\),     contradiction. \\(\\blacksquare\\)\n\nTo strengthen the above bound:\n\nClaim 3:      At most two vertices have indegree 5.\n\nProof.      We will show a vertex with indegree 5 must be incident to the shortest edge.     Otherwise there are six ``short'' edges incident to this vertex,     so repeat the proof of Claim 2. \\(\\blacksquare\\)\n\nFinally there are \\(n\\) edges, so if there are \\(s\\) suburban cities, then \\[n\\le10+4(s-2)\\implies s\\ge\\frac{n-2}4,\\]as desired."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Nov 18, 2023, 4:15 AM",
+                "year": 2023,
+                "month": 11,
+                "day": 18,
+                "hour": 4,
+                "minute": 15,
+                "formatted": "18.11.2023 04:15"
+            },
+            "text": "Draw a directed edge from $X$ to $N(X)$ for all $X$, so every vertex has outdegree $1$. We will alternate between this digraph view and the original undirected formulation; which \"mode\" we are in should be clear by context.\n\nClaim: There exists exactly one repeated edge.\nProof: Obviously the two closest points have a repeated edge between them. If we (temporarily) replace this by a single edge, the result is a connected graph on $n$ vertices with $n-1$ edges, which is a tree. In particular, it cannot have any other repeated edges. $\\blacksquare$\n\nThis sets up the main claim.\n\nClaim: No vertex has $6$ (or more) vertices adjacent to it.\nProof: If we found six points $P_1,\\ldots,P_6$ in clockwise order adjacent to a point $X$, the minimal angle $\\angle P_iXP_{i+1}$ is at most $60^\\circ$, so Law of Cosines gives\n$$P_iP_{i+1}^2\\leq XP_i^2+XP_{i+1}^2-XP_i\\cdot XP_{i+1} \\leq \\max\\{XP_i^2,XP_{i+1}^2\\}.$$Equality only holds when $\\angle P_iXP_{i+1}=60^\\circ$ and $XP_i=XP_{i+1}$. WLOG suppose that $XP_i\\geq XP_{i+1}$ and equality doesn't hold. If $P_i \\to X$ is an edge we obtain an immediate contradiction, since $P_iX>P_iP_{i+1}$. If $X \\to P_i$ is an edge, we get a contradiction since $P_i$ is no longer the unique closest point to $X$. Thus in order to not obtain a contradiction, we need equality to hold. Then the minimal angle is $60^\\circ$, so every angle is $60^\\circ$. Applying this argument to every angle $\\angle P_jXP_{j+1}$ then gets us a contradiction when $X \\to P_j$ is an edge. $\\blacksquare$\n\nThus every vertex has indegree at most $4$, except for the two vertices sharing the repeated edge which have indegree at most $5$, since no other edges are repeated. On the other hand, the sum of indegrees equals the sum of outdegrees, which is $1$. Thus we need at least $\\tfrac{n-2}{4}$ vertices to have positive indegree. These are precisely the suburban cities, so we're done. $\\blacksquare$"
+        }
+    ]
+}

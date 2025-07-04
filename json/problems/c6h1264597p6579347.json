@@ -1,0 +1,155 @@
+{
+    "source": "",
+    "tags": [
+        "combinatorics",
+        "combinatorics unsolved",
+        "algorithm"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "ductiena1k43",
+                "id": 234652
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jun 29, 2016, 5:39 AM",
+                "year": 2016,
+                "month": 6,
+                "day": 29,
+                "hour": 5,
+                "minute": 39,
+                "formatted": "29.06.2016 05:39"
+            },
+            "text": "There are 365 cards with 365 different numbers. Each step, we can choose 3 cards $a_{i},a_{j},a_{k}$ and we know the order of them (examble: $a_{i}<a_{j}<a_{k}$). With 2000 steps, can we order 365 cards from smallest to biggest??"
+        },
+        {
+            "author": {
+                "name": "d__",
+                "id": 295638
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jun 29, 2016, 2:15 PM",
+                "year": 2016,
+                "month": 6,
+                "day": 29,
+                "hour": 14,
+                "minute": 15,
+                "formatted": "29.06.2016 14:15"
+            },
+            "text": "Suppose that there are $n$ numbers in a sorted list, where $n<365$. Then there would be $n+1$ locations for a new number. Try proving that you would need $\\lceil \\log_3 (n+1) \\rceil$ steps to find the location of the new number."
+        },
+        {
+            "author": {
+                "name": "shinichiman",
+                "id": 109227
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jun 29, 2016, 3:54 PM",
+                "year": 2016,
+                "month": 6,
+                "day": 29,
+                "hour": 15,
+                "minute": 54,
+                "formatted": "29.06.2016 15:54"
+            },
+            "text": "\n\nd__ wrote:\nTry proving that you would need $\\lceil \\log_3 (n+1) \\rceil$ steps to find the location of the new number.\n\nNice! I think the idea to do this one is the same as binary search algorithm. Let $a$ be the position of the new number in the sorted list. We need to find $a$. Here is an algorithm to do that:\n\n1) In the range $[ 1,n+1]$, pick a new number and two known numbers which are in position $\\lceil \\tfrac 13 (n+1) \\rceil$ and $\\lceil \\tfrac 23 (n+1) \\rceil$ in the sorted list.\n\n2) If $a< \\lceil \\tfrac 13 (n+1) \\rceil$ then perform 1) in the range $\\left [ 1, \\lceil \\tfrac 13 (n+1) \\rceil  \\right )$. Similarly to the case $\\lceil \\tfrac 13 (n+1) \\rceil < a < \\lceil \\tfrac 23 (n+1) \\rceil$ and $n+1 \\ge a>\\lceil \\tfrac 23 (n+1) \\rceil$.\n\nThis will gives us at most $\\lceil \\log_3 (n+1) \\rceil$ steps to locate new number.\n\nHence, for $265$ cards, we can do at most $$\\sum_{i=2}^{365} \\lceil \\log_3 (i+1) \\rceil=1+2(3^2-3)+3(3^3-3^2)+4(3^4-3^3)+5(3^5-3^4)+6(365-3^5)=1825.$$So it is possible to order $365$ cards with $2000$ steps."
+        },
+        {
+            "author": {
+                "name": "ductiena1k43",
+                "id": 234652
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jun 29, 2016, 5:46 PM",
+                "year": 2016,
+                "month": 6,
+                "day": 29,
+                "hour": 17,
+                "minute": 46,
+                "formatted": "29.06.2016 17:46"
+            },
+            "text": "why we have it??  $$\\sum_{i=2}^{365} \\lceil \\log_3 (i+1) \\rceil=1+2(3^2-3)+3(3^3-3^2)+4(3^4-3^3)+5(3^5-3^4)+6(365-3^5)=1825.$$I think this is wrong!"
+        },
+        {
+            "author": {
+                "name": "shinichiman",
+                "id": 109227
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jun 30, 2016, 12:41 AM",
+                "year": 2016,
+                "month": 6,
+                "day": 30,
+                "hour": 0,
+                "minute": 41,
+                "formatted": "30.06.2016 00:41"
+            },
+            "text": "\n\nductiena1k43 wrote:\nwhy we have it??  $$\\sum_{i=2}^{365} \\lceil \\log_3 (i+1) \\rceil=1+2(3^2-3)+3(3^3-3^2)+4(3^4-3^3)+5(3^5-3^4)+6(365-3^5)=1825.$$I think this is wrong!\n\n\nHere is how I calculate it. Let $f(x)= \\lceil \\log_3 x \\rceil$. From $3$ to $365$:\nThere are $1$ number ($3$ exactly) that has $f(x)=1$.\n$3^2-3$ numbers (from $4$ to $9$) that has $f(x)=2$.\n$3^3-3^2$ numbers (from $10$ to $3^3$) that has $f(x)=3$.\n$3^4-3^3$ numbers (from $3^3+1$ to $3^4$) that has $f(x)=4$.\n...\n$365-3^5$ numbers (from $3^5+1$ to $365$) that has $f(x)=6$."
+        },
+        {
+            "author": {
+                "name": "ductiena1k43",
+                "id": 234652
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jun 30, 2016, 1:55 AM",
+                "year": 2016,
+                "month": 6,
+                "day": 30,
+                "hour": 1,
+                "minute": 55,
+                "formatted": "30.06.2016 01:55"
+            },
+            "text": "I know that . But I think $f(4)=1,f(5)=1,...$\nHowever, the answer is 1825 is right. Tell me why?????"
+        },
+        {
+            "author": {
+                "name": "shinichiman",
+                "id": 109227
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jun 30, 2016, 2:30 AM",
+                "year": 2016,
+                "month": 6,
+                "day": 30,
+                "hour": 2,
+                "minute": 30,
+                "formatted": "30.06.2016 02:30"
+            },
+            "text": "\n\nductiena1k43 wrote:\nI know that . But I think $f(4)=1,f(5)=1,...$\nHowever, the answer is 1825 is right. Tell me why?????\n\n\nThis is a ceiling function $\\lceil \\rceil$, not floor function $\\lfloor \\rfloor$ so $f(4)=2,f(5)=2$."
+        },
+        {
+            "author": {
+                "name": "fz0718",
+                "id": 169226
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jun 30, 2016, 2:54 AM",
+                "year": 2016,
+                "month": 6,
+                "day": 30,
+                "hour": 2,
+                "minute": 54,
+                "formatted": "30.06.2016 02:54"
+            },
+            "text": "Another question: How would you go about proving that you can't do it with 1824 steps?"
+        }
+    ]
+}

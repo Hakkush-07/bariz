@@ -1,0 +1,106 @@
+{
+    "source": "",
+    "tags": [
+        "algebra",
+        "olympic revenge",
+        "inequalities"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "Phorphyrion",
+                "id": 801973
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 18, 2022, 4:02 PM",
+                "year": 2022,
+                "month": 7,
+                "day": 18,
+                "hour": 16,
+                "minute": 2,
+                "formatted": "18.07.2022 16:02"
+            },
+            "text": "Determine if there exist positive real numbers $x, \\alpha$, so that for any non-empty finite set of positive integers $S$, the inequality\n\\[\\left|x-\\sum_{s\\in S}\\frac{1}{s}\\right|>\\frac{1}{\\max(S)^\\alpha}\\]holds, where $\\max(S)$ is defined as the maximum element of the finite set $S$."
+        },
+        {
+            "author": {
+                "name": "TLP.39",
+                "id": 345905
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 20, 2022, 11:11 AM",
+                "year": 2022,
+                "month": 7,
+                "day": 20,
+                "hour": 11,
+                "minute": 11,
+                "formatted": "20.07.2022 11:11"
+            },
+            "text": "Answer[hide]The answer is no.[/hide]\n\nImportant Lemma[hide]The main idea is to consider the family of functions $\\{f_n:\\mathbb{R}^+\\to\\mathbb{R}\\}_{n\\in\\mathbb{N}_0}$ defined recursively by $f_0(x)\\equiv x^{-1}$ and\n$$f_{n+1}(x)\\equiv f_n(x)-f_n(x+2^n)$$\nBy induction on $n$, we can prove that $f^{(m)}_n(x)$ has the sign $(-1)^m$ for any $m,n\\in\\mathbb{N}_0$. We can also prove that $f_n(x)$ is a rational function of the form $\\frac{P_n(x)}{Q_n(x)}$ for some polynomial $P_n(x)\\in\\mathbb{Z}[x]$ with leading coefficient $c_n=2^{\\binom{n}{2}}n!$ and degree $p_n=2^n-n-1$ and monic polynomial $Q_n(x)\\in\\mathbb{Z}[x]$ with degree $q_n=2^n$.\n\nIn particular, we need the following three properties:\n\n$f_n(x)$ is positive.\n$f_n(x)$ is decreasing.\n$f_n(x)\\sim c_nx^{-(n+1)}$\n[/hide]\n\nWhat We Will Prove[hide]For any $a<b\\in\\mathbb{R}^+$, $\\alpha\\in\\mathbb{N}_0$, and $\\varepsilon\\in\\mathbb{R}^+$, there exists $N_{a,b,\\alpha,\\varepsilon}$ such that for any $x\\in (a,b)$ and $n > N_{a,b,\\alpha,\\varepsilon}$, there exists a finite set $S\\subset \\mathbb{N}$ such that $\\max(S)\\le n$ and\n$$\\varepsilon n^{-\\alpha} > x - \\sum_{s\\in S}\\frac{1}{s} > 0$$\nThis clearly solves the initial problem.[/hide]\n\nSketch of the Proof[hide]We will prove the statement by induction on $\\alpha$.\n\nThe base case is easy: choose an arbitrary $n\\in\\mathbb{N}$ such that $\\frac{1}{n} < \\min\\{a,\\varepsilon\\}$. Consider the sum $s_m=\\sum_{i=n}^m \\frac1i$ and let $N$ be an arbitrary positive integer such that $s_N > b$. Note that for any $x\\in (a,b)$, there exists a largest integer $m_x < N$ such that $s_{m_x} < x$. This means that $\\varepsilon > \\frac1n > \\frac{1}{m_x+1}\\ge x - s_{m_x} > 0$. Thus, $N_{a,b,0,\\varepsilon} = N$ works.\n\nFor the inductive step, assume that the claim is true for $\\alpha = n$. Do the following steps:\n\nChoose a large $p<1$ such that $a+\\ln(p) > 0$ and $c_n\\left(\\left(\\frac{1}{p}\\right)^{n+1}-\\left(\\frac{2}{p+1}\\right)^{n+1}\\right) \\ll \\varepsilon$. This means that for any large $x$ and $c\\in\\mathbb{R}^+_0$, we have $f_n(px+c)-f_n\\left(\\frac{p+1}{2}x+c\\right) < \\varepsilon x^{-(n+1)}$\nConsider a block of positive integers $(pk,k]$. Divides it into two halves, front ($\\left(pk,\\frac{p+1}{2}k\\right]$) and back ($\\left(\\frac{p+1}{2}k,k\\right]$). In each half, further divide it into several blocks containing $2^n$ positive integers.\nFor each block in the front half that begins with $x$, choose $x+i$ if and only if the coefficient of $\\frac{1}{x+i}$ in $f_n(x)$ is negative. Do the opposite for each block in the back half.\nChoose a positive $\\varepsilon_0 \\ll \\frac{1-p}{2^{n+1}}\\left(\\left(\\frac{2}{p+1}\\right)^{n+1}-1\\right)c_n$. Notice that if we instead chose, and only chose, the unchosen numbers from the previous two steps, then the sum of the reciprocal of all the chosen numbers would increase by more than $\\frac{1-p}{2^{n+1}}k\\left(f_n\\left(\\frac{p+1}{2}k\\right)-f_n(k)\\right)>\\varepsilon_0 k^{-n}$.\nLet $S_2$ denotes the set of all numbers already chosen. The sum of reciprocals of its elements is guaranteed to be no more than $-\\ln(p)$, at least for large $k$. Moreover, according to the induction hypothesis, for any $x'\\in (a+\\ln(p),b)$ and large $k$ (independent of $x'$), there must exists a set $S_1$ with $\\max(S_1)\\le pk$ such that $\\varepsilon_0 k^{-n} > x' - \\sum_{s\\in S_1}\\frac1s > 0$. Let $x'=x-\\sum_{s\\in S_2}\\frac 1s$ and define $S'=S_1\\cup S_2$.\nAs long as $\\sum_{s\\in S'}\\frac1s$ is less than $x$, keep 'flipping' -- that is, choose the unchosen numbers and discard all currently chosen numbers -- the first unflipped block in both the front and back halves. Note that by the time we flip every single block, the sum $\\sum_{s\\in S'}\\frac1s$ will change by more than $\\varepsilon_0 k^{-n}$ (as stated earlier), thus surpassing $x$, meaning that this step must stop.\nUndo the last flip and consider the sum at this moment. Note that the next flip will change the sum by less than $\\varepsilon x^{-(n+1)}$. As this change the sum from less than $x$ to at least $x$, we get that $x-\\sum_{s\\in S'}\\frac 1s$ at this moment must be positive but less than $\\varepsilon x^{-(n+1)}$. Done.\n[/hide]"
+        },
+        {
+            "author": {
+                "name": "Ailyta",
+                "id": 998171
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Nov 7, 2022, 1:00 PM",
+                "year": 2022,
+                "month": 11,
+                "day": 7,
+                "hour": 13,
+                "minute": 0,
+                "formatted": "07.11.2022 13:00"
+            },
+            "text": "is there offical answer?"
+        },
+        {
+            "author": {
+                "name": "Phorphyrion",
+                "id": 801973
+            },
+            "post_number": 4,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/3/5/0ceaf04230516e1702bf1d2dbca3230930f2c3.pdf",
+                    "name": "SolEnglish.pdf (88kb)"
+                }
+            ],
+            "date": {
+                "str": "Nov 12, 2022, 10:23 PM",
+                "year": 2022,
+                "month": 11,
+                "day": 12,
+                "hour": 22,
+                "minute": 23,
+                "formatted": "12.11.2022 22:23"
+            },
+            "text": "There's an official solutions document, attached to this message."
+        },
+        {
+            "author": {
+                "name": "Ailyta",
+                "id": 998171
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Aug 3, 2023, 7:00 PM",
+                "year": 2023,
+                "month": 8,
+                "day": 3,
+                "hour": 19,
+                "minute": 0,
+                "formatted": "03.08.2023 19:00"
+            },
+            "text": "wonderful\uff01Is there official solutions of other years\uff1fthank you!"
+        }
+    ]
+}

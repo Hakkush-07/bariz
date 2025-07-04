@@ -1,0 +1,652 @@
+{
+    "source": "USA TSTST 2018 Problem 3",
+    "tags": [
+        "geometry",
+        "circumcircle"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jun 26, 2018, 7:27 PM",
+                "year": 2018,
+                "month": 6,
+                "day": 26,
+                "hour": 19,
+                "minute": 27,
+                "formatted": "26.06.2018 19:27"
+            },
+            "text": "Let $ABC$ be an acute triangle with incenter $I$, circumcenter $O$, and circumcircle $\\Gamma$. Let $M$ be the midpoint of $\\overline{AB}$. Ray $AI$ meets $\\overline{BC}$ at $D$. Denote by $\\omega$ and $\\gamma$ the circumcircles of $\\triangle BIC$ and $\\triangle BAD$, respectively. Line $MO$ meets $\\omega$ at $X$ and $Y$, while line $CO$ meets $\\omega$ at $C$ and $Q$. Assume that $Q$ lies inside $\\triangle ABC$ and $\\angle AQM = \\angle ACB$.\n\nConsider the tangents to $\\omega$ at $X$ and $Y$ and the tangents to $\\gamma$ at $A$ and $D$. Given that $\\angle BAC \\neq 60^{\\circ}$, prove that these four lines are concurrent on $\\Gamma$.\n\nEvan Chen and Yannick Yao"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jun 26, 2018, 7:42 PM",
+                "year": 2018,
+                "month": 6,
+                "day": 26,
+                "hour": 19,
+                "minute": 42,
+                "formatted": "26.06.2018 19:42"
+            },
+            "text": "Henceforth assume $\\angle A \\neq 60^{\\circ}$; we prove the concurrence. Let $L$ denote the center of $\\omega$, which is the midpoint of minor arc $BC$.\n\nClaim:  \tLet $K$ be the point on $\\omega$ such that \t$\\overline{KL} \\parallel \\overline{AB}$ and $\\overline{KC} \\parallel \\overline{AL}$. \tThen $\\overline{KA}$ is tangent to $\\gamma$, \tand we may put \t\\[ x = KA = LB = LC = LX = LY = KX = KY. \\]\nProof.  \tBy construction, $KA = LB = LC$. \tAlso, $\\overline{MO}$ is the perpendicular bisector of $\\overline{KL}$ \t(since the chords $\\overline{KL}$, $\\overline{AB}$ of $\\omega$ are parallel) \tand so $KXLY$ is a rhombus as well.\n\nMoreover, $\\overline{KA}$ is tangent to $\\gamma$ as well since \t\\[ \\measuredangle KAD = \\measuredangle KAL = \\measuredangle KAC + \\measuredangle CAL \t\t= \\measuredangle KBC + \\measuredangle ABK = \\measuredangle ABC. \\]$\\blacksquare$\n\n\n\n[asy][asy] size(9cm); pair L = dir(270); pair B = dir(196); pair C = L*L/B; real r = 2**0.5 * abs(C-L);\n\npair A = IP(unitcircle, CR(C, r)); draw(unitcircle, lightblue); draw(A--B--C--cycle, lightblue);\n\npair M = midpoint(A--B); pair N = midpoint(A--C); pair O = origin; pair E = extension(M, O, B, C); pair K = 2*E-L; pair X = IP(M--O, CP(L, B)); pair Y = 2*E-X;\n\ndraw(CP(L, X), heavygreen);\n\nclip(box((-1.4,-1.4),(1.4,1.4))); pair D = extension(A, L, B, C); draw(X--L--Y--K--cycle, red+0.8);\n\ndraw(A--K, red+dashed); draw(B--L, red+dashed); draw(K--D, red+dashed); draw(C--L, red+dashed);\n\ndraw(A--L, heavycyan); draw(K--C, heavycyan); pair Q = foot(A, C, O); draw(A--Q--C, orange); draw(N--L, orange); draw(M--Y, purple); draw(K--L, purple);\n\ndot(\"$L$\", L, dir(L)); dot(\"$B$\", B, dir(B)); dot(\"$C$\", C, dir(C)); dot(\"$A$\", A, dir(A)); dot(\"$M$\", M, dir(M)); dot(\"$N$\", N, dir(N)); dot(\"$O$\", O, dir(45)); dot(\"$E$\", E, dir(270)); dot(\"$K$\", K, dir(K)); dot(\"$X$\", X, dir(100)); dot(\"$Y$\", Y, dir(Y)); dot(\"$D$\", D, dir(315)); dot(\"$Q$\", Q, dir(Q));\n\n/* TSQ Source:\n\n!size(9cm); L = dir 270 B = dir 196 C = L*L/B !real r = 2**0.5 * abs(C-L);\n\nA = IP unitcircle CR C r unitcircle 0.1 lightcyan / lightblue A--B--C--cycle lightblue\n\nM = midpoint A--B N = midpoint A--C O = origin R45 E = extension M O B C R270 K = 2*E-L X = IP M--O CP L B R100 Y = 2*E-X\n\nCP L X 0.1 lightgreen / heavygreen\n\n!clip(box((-1.4,-1.4),(1.4,1.4))); D = extension A L B C R315 X--L--Y--K--cycle 0.15 lightred / red+0.8\n\nA--K red dashed B--L red dashed K--D red dashed C--L red dashed\n\nA--L heavycyan K--C heavycyan Q = foot A C O A--Q--C orange N--L orange M--Y purple K--L purple\n\n*/ [/asy][/asy]\n\n\n\nUp to now we have not used the existence of $Q$; we henceforth do so. Note that $Q \\neq O$, since $\\angle A \\neq 60^{\\circ} \\implies O \\notin \\omega$. Moreover, we have $\\angle AOM = \\angle ACB$ too. Since $O$ and $Q$ both lie inside $\\triangle ABC$, this implies that $A$, $M$, $O$, $Q$ are concyclic. As $Q \\neq O$ we conclude $\\angle CQA = 90^{\\circ}$.\n\nThe main claim is now:\n\nClaim:  \tAssuming $Q$ exists, the rhombus $LXKY$ is a square. \tIn particular, $\\overline{KX}$ and $\\overline{KY}$ are tangent to $\\omega$.\n\nFirst proof of Claim, communicated by Milan Haiman[hide]Observe that $\\triangle QLC \\sim \\triangle LOC$. \tHence, $CL^2 = CO \\cdot CQ$. \tThen, \t\\[ x^2 = CL^2 = CO \\cdot CQ = CN \\cdot CA = \\frac{1}{2} CA^2 = \\frac{1}{2} LK^2 \\]where we have also used the fact $AQON$ is cyclic. \tThus $LK = \\sqrt2 x$ and so the rhombus $LXKY$ is \tactually a square. $\\blacksquare$[/hide]\n\nSecond proof of Claim, Evan Chen[hide]Observe that $Q$ lies on the circle with diameter $\\overline{AC}$, centered at $N$, say. \tThis means that $O$ lies on the radical axis of $\\omega$ and $(N)$, \thence $\\overline{NL} \\perp \\overline{CO}$ implying \t\\begin{align*} \t\tNO^2 + CL^2 &= NC^2 + LO^2 \t\t= NC^2 + OC^2 = NC^2 + NO^2 + NC^2 \\\\ \t\t\\implies x^2 &= 2NC^2 \\\\ \t\t\\implies x &= \\sqrt 2 NC = \\frac{1}{\\sqrt2} AC = \\frac{1}{\\sqrt2} LK. \t\\end{align*}So $LXKY$ is a rhombus with $LK = \\sqrt2 x$. \tHence it is a square. $\\blacksquare$[/hide]\n\nThird proof of Claim[hide]A solution by trig is also possible. \tAs in the previous claims, \tit suffices to show that $AC = \\sqrt 2 x$.\n\nFirst, we compute the length $CQ$ in two ways; \tby angle chasing one can show \t$\\angle CBQ = 180^{\\circ} - (\\angle BQC + \\angle QCB) = \\frac{1}{2} \\angle A$, \tand so \t\\begin{align*} \t\tAC \\sin B = CQ &= \\frac{BC}{\\sin(90^{\\circ}+\\frac{1}{2}\\angle A)} \\cdot \\sin\\frac{1}{2}\\angle A \\\\ \t\t\\iff \\sin^2 B &= \\frac{\\sin A \\cdot \\sin \\frac{1}{2} \\angle A}{\\cos \\frac{1}{2} \\angle A} \\\\ \t\t\\iff \\sin^2 B &= 2\\sin^2 \\frac{1}{2} \\angle A \\\\ \t\t\\iff \\sin B &= \\sqrt 2 \\sin \\frac{1}{2} \\angle A \\\\ \t\t\\iff 2R \\sin B &= \\sqrt 2 \\left(2R \\sin \\frac{1}{2} \\angle A\\right) \\\\ \t\t\\iff AC &= \\sqrt 2 x \t\\end{align*}as desired (we have here used the fact $\\triangle ABC$ is acute \tto take square roots).\n\nIt is interesting to note that \t$\\sin^2 B = 2 \\sin^2 \\frac{1}{2} \\angle A$ \tcan be rewritten as \\[ \\cos A = \\cos^2 B \\]since $\\cos^2 B = 1 - \\sin^2 B = 1 - 2 \\sin^2 \\frac{1}{2} \\angle A = \\cos A$; \tthis is the condition for the existence of the point $Q$. $\\blacksquare$[/hide]\n\nWe finish by proving that \\[ KD = KA \\]and hence line $\\overline{KD}$ is tangent to $\\gamma$. Let $E = \\overline{BC} \\cap \\overline{KL}$. Then  \\[ LE \\cdot LK = LC^2 = LX^2 = \\frac{1}{2} LK^2 \\]and so $E$ is the midpoint of $\\overline{LK}$. Thus $\\overline{MXOY}$, $\\overline{BC}$, $\\overline{KL}$ are concurrent at $E$. As $\\overline{DL} \\parallel \\overline{KC}$, we find that $DLCK$ is a parallelogram, so $KD = CL = KA$ as well. Thus $\\overline{KD}$ and $\\overline{KA}$ are tangent to $\\gamma$."
+        },
+        {
+            "author": {
+                "name": "pinetree1",
+                "id": 148627
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jun 26, 2018, 8:13 PM",
+                "year": 2018,
+                "month": 6,
+                "day": 26,
+                "hour": 20,
+                "minute": 13,
+                "formatted": "26.06.2018 20:13"
+            },
+            "text": "Here is my solution on contest. I like it a lot even though it has been considered \"overkill.\"\n\nFirst note that since $\\angle BAC\\neq 60^\\circ$, point $Q$ is distinct from point $O$. We will assume this for the rest of the proof.\n\nLet $L$ be the midpoint of minor arc $BC$, and set $S=\\overline{OM}\\cap \\overline{BC}$, $P=\\overline{OM}\\cap \\overline{AD}$, $R=\\overline{BP}\\cap \\overline{AS}$. By the Incenter-Excenter Lemma, $L$ is the center of $(BIC)$.\n\nObserve that $\\angle AQM=\\angle C=\\angle AOM$ and $\\angle ASC=2\\angle B=\\angle AOC$, so $AOQM$ and $AOSC$ are cyclic. Furthermore,\n$$\\angle SAC = \\angle SOC=\\angle QOM=\\angle QAB,$$so $\\overline{AS}$, $\\overline{AQ}$ are isogonal. We also know that\n$$\\angle QBC=180^\\circ - \\angle QCB-\\angle BQC = \\angle A/2=\\angle ABP,$$so $Q$ and $R$ are isogonal conjugates.\n\nLines $AP$ and $BP$ are reflections across $\\overline{OM}$, hence $R$ and $D$ are symmetric. This shows that $ARDB$ is cyclic and an isosceles trapezoid. In addition, we can angle chase to get\n\\begin{align*}\n\\angle BRC &= 180^\\circ - \\angle PBC-\\angle RCB = 180^\\circ - (\\angle B - \\angle A/2)-(90^\\circ -\\angle B) \\\\\n&=90^\\circ+\\angle A/2=\\angle BQC,\n\\end{align*}so $BQRC$ cyclic.\n[asy][asy]\nsize(375);\ndefaultpen(fontsize(10pt));\npair A, B, C, D, M, O, L, P, Q, X, Y, R, S, T, I;\nB = dir(195);\nC = dir(345);\nO = (0,0);\nL = dir(270);\nQ = IP(Line(C, O, 20), CP(L, B), 1);\nA = IP(Line(Q, rotate(90, Q)*C, 20), CP(O, B), 1);\nI = incenter(A, B, C);\nM = midpoint(A--B);\nD = IP(A--L, B--C);\nP = extension(O, M, A, D);\nS = extension(O, M, B, C);\nR = extension(B, P, A, S);\nT = 2*S-L;\nY = IP(Line(O, M, 20), CP(L, B), 0);\nX = IP(Line(O, M, 20), CP(L, B), 1);\ndraw(A--B--C--cycle, orange);\ndraw(circumcircle(A, B, C), red);\ndraw(A--Q--C, heavygreen);\ndraw(CP(L, B), blue);\ndraw(A--S, heavygreen);\ndraw(M--Y, purple);\ndraw(B--T, dashed+magenta+linewidth(0.9));\ndraw(circumcircle(B, A, D), heavycyan);\ndraw(A--L, heavyred);\ndraw(L--T, purple);\ndraw(circumcircle(A, M, O), royalblue+dotted);\ndraw(circumcircle(A, O, C), deepcyan+dotted);\ndraw(D--R--C, deepgreen);\ndraw(A--T--D^^X--T--Y, magenta+linewidth(0.8));\ndraw(CP(T, A), heavymagenta+dashed);\nclip((-1.5, 1.2)--(1.5, 1.2)--(1.5,-1.1)--(-1.5,-1.1)--cycle);\ndot(\"$A$\", A, dir(90));\ndot(\"$B$\", B, dir(180));\ndot(\"$C$\", C, dir(0));\ndot(\"$D$\", D, dir(255));\ndot(\"$L$\", L, dir(270));\ndot(\"$I$\", I, dir(45));\ndot(\"$M$\", M, dir(130));\ndot(\"$S$\", S, dir(270));\ndot(\"$R$\", R, dir(90));\ndot(\"$T$\", T, dir(T));\ndot(\"$X$\", X, dir(60));\ndot(\"$Y$\", Y, dir(240));\ndot(\"$P$\", P, dir(65));\ndot(\"$Q$\", Q, dir(270));\ndot(\"$O$\", O, dir(270));\ndraw(rightanglemark(A, Q, O, 2));\ndraw(rightanglemark(L, S, O, 2));\ndraw(rightanglemark(D, R, C, 2));\n[/asy][/asy]\nSince $\\overline{CR}$, $\\overline{CO}$ isogonal, we have that $\\angle RCA=90^\\circ - \\angle A$, so $\\overline{CR}$ is an altitude. Thus $\\triangle DRC$ is right with circumcenter $S$. Then both $L$ and $S$ lie on the perpendicular bisector of $\\overline{RC}$, which proves that $\\overline{LS}\\parallel \\overline{AB}$.\n\nNow let $T$ be the reflection of $L$ across $S$; by symmetry across $\\overline{OM}$, $T$ lies on $(ABC)$ and line $\\overline{BPR}$. We will show $T$ is the desired point of concurrency. Project\n$$-1=(A, B; M, \\infty)\\stackrel{S}{=} (R, B; P, T),$$so $P$ lies on the polar of $T$ with respect to both $(ABD)$ and $(BIC)$. Then $\\overline{TL}\\perp \\overline{XPY}$ implies that $\\overline{XY}$ is the polar of $T$, so $\\overline{TX}$ and $\\overline{TY}$ are tangent to $(BIC)$.\n\nTo finish, Power of a Point at $P$ gives\n$$PX\\cdot PY=PR\\cdot PB=PA\\cdot PD,$$so $AXDY$ cyclic. Then observe that\n$$TY=TX=LX=LB=TA,$$so $T$ is the circumcenter of $AXDY$. But $T$ also lies on the radical axis of $(BAD)$ and $(BIC)$! Hence the power of $T$ with respect to $(BAD)$ is $TA^2=TD^2$, which proves that $TA$, $TD$ are tangent to $(BAD)$, as desired."
+        },
+        {
+            "author": {
+                "name": "rart-of-problem-solving",
+                "id": 414484
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jun 26, 2018, 8:21 PM",
+                "year": 2018,
+                "month": 6,
+                "day": 26,
+                "hour": 20,
+                "minute": 21,
+                "formatted": "26.06.2018 20:21"
+            },
+            "text": "It is clear that the hypothesis is equivalent to having the foot from $A$ to $CO$ lie on $(BIC)$.\n\nLet $J$ be the midpoint of minor arc $BC$ on $\\Gamma$, and let $K\\neq J$ be the point on $\\Gamma$ for which $JK \\parallel AB$. Furthermore, let $JK \\cap BC = L$ and let $\\star$ be the condition that $L$ is the midpoint of $JK$.\n\n\n\n\nLemma. Redefine $Q$ as the foot from $A$ to $CO$. Then $Q \\in (BIC) \\iff \\star$.\n\nProof. Let $L'$ be the intersection of $MO$ and $BC$. Then it is not hard to see that, under $\\sqrt{bc}$ inversion, $Q$ gets sent to the reflection $A^*$ of $A$ in $L'$.\nThen noting that $MO \\parallel BA^*$,\n\\begin{align*}\n            Q \\in (BIC)\n            &\\iff A^* \\in (BIC) \\iff JB = JA^*\\\\\n            &\\iff BA^* \\perp JL' \\iff MO \\perp JL'\\\\\n            &\\iff \\star,\n        \\end{align*}where the last equivalence follows from the fact that $K$ is the reflection of $J$ about $MO$ since $ABJK$ is an isosceles trapezoid.\n\n$\\blacksquare$\n\n\nLemma. The tangents at $X$ and $Y$ to $(BIC)$ intersect at $K \\iff \\star$.\n\nProof. It is clear that the tangents from $X$ and $Y$ intersect at $K$ iff $MO$ is the polar of $K$ w.r.t. $(BIC)$.\n\nNote that $L$ is the image of $K$ under inversion w.r.t. $(BIC)$. Since $MO$ is perpendicular to $JK$, this is enough to imply that\n\\[ MO \\text{\\;is\\;the\\;polar\\;of\\;} K \\text{\\;w.r.t.\\;} (BIC) \\iff MO \\text{\\;passes\\;through\\;} L,\\]which is clearly equivalent to $\\star$.\n\n$\\blacksquare$\n\n\nLemma. The tangents at $A$ and $D$ to $(ABD)$ intersect at $K \\iff \\star$.\n\nProof. We aim to show that\n\\[AD \\text{\\;is\\;the\\;polar\\;of\\;} K \\text{\\;w.r.t.\\;} (ABD) \\iff \\star.\\]Since $BJ = CJ$, $AKCJ$ is an isosceles trapezoid as well. Thus\n\\[\n        \\measuredangle DAK = \\measuredangle JAK = \\measuredangle CJA = \\measuredangle CBA = \\measuredangle DBA,\n        \\]implying that $AK$ is tangent to $(ABD)$. Thus by La Hire's Theorem, it suffices to show that\n\\[K \\text{\\;lies\\;on\\;the\\;polar\\;of\\;} J \\text{\\;w.r.t.\\;} (ABD) \\iff \\star.\\]Note that $(ABD)$ is orthogonal to $(BIC)$, implying that the polar of $J$ w.r.t. $(ABD)$ is the radical axis of $(BIC)$ and $(ABD)$. Thus by Power of a Point, $K$ lies on the polar of $J$ iff\n\\[\n        AK^2 = JK^2 - JB^2 \\iff JK^2 = 2\\cdot JB^2 \\iff \\frac{JB^2}{JK} = \\frac{JK}{2}.\n        \\]But by the Shooting Lemma,\n\\[\n        \\frac{JB^2}{JK} = JL,\n        \\]so\n\\[\n        \\frac{JB^2}{JK} = \\frac{JK}{2} \\iff JL = \\frac{JK}{2},\n        \\]which is clearly equivalent to $\\star$.\n\n$\\blacksquare$\n\nHaving shown the desired equivalences with $\\star$, we may conclude the proof."
+        },
+        {
+            "author": {
+                "name": "EulerMacaroni",
+                "id": 213625
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jun 27, 2018, 7:16 AM",
+                "year": 2018,
+                "month": 6,
+                "day": 27,
+                "hour": 7,
+                "minute": 16,
+                "formatted": "27.06.2018 07:16"
+            },
+            "text": "Here is a proof with no computation.\n\nThe angle condition implies that $\\overline{AQ} \\perp \\overline{CO}$; in particular; this means that if $E$ is the midpoint of minor arc $BC$ in $\\odot(BIC)$, then $\\overline{AQ} \\cap \\overline{CE} \\in \\odot(BIC)$. Hence, $\\sqrt{bc}$ inversion in $A$ tells us that $\\overline{AT}, \\overline{OM}, \\overline{BC}$ are concurrent at a point $L$, where $\\{B, T\\} \\equiv \\odot(ADB) \\cap \\odot(BIC)$, and that $ATDB$ is a harmonic quadrilateral. Moreover, $ATDB$ is an isosceles trapezoid by symmetry; since $E \\equiv \\overline{AD} \\cap \\overline{BB}$, we know that $\\overline{EL}$ is the polar of $\\overline{AD} \\cap \\overline{BT}$ and is hence parallel to $\\overline{AB}$. Hence, if $K$ is the intersection of the tangents to $\\odot(ADB)$ at $A$ and $D$, then $\\angle AKB = \\angle AEB$ by symmetry, and so $K \\in \\odot(ABC)$. Finally, $\\overline{EL} \\parallel \\overline{AB} \\perp \\overline{XY}$, and since $L$ is the inverse of $K$ in $\\odot(BIC)$, $\\overline{XY}$ is the polar of $K$ in $\\odot(BIC)$ with midpoint $L$, which solves the problem."
+        },
+        {
+            "author": {
+                "name": "MNJ2357",
+                "id": 398616
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jun 29, 2018, 12:40 PM",
+                "year": 2018,
+                "month": 6,
+                "day": 29,
+                "hour": 12,
+                "minute": 40,
+                "formatted": "29.06.2018 12:40"
+            },
+            "text": "Here's another proof.\n\nDefine $P$ and $S$ as the intersections of $MO$ and $AC$, $BC$ respectively. Let $K$ be the midpoint of minor arc $BC$, $N$ as the midpoint of $AC$, and $O'$ as the center of $(ABD)$. $T$ is the intersection of $(ABD)$ and $(BIC)$, and $BT$ and $BQ$ meet $\\Gamma$ at $Z(\\neq B),E(\\neq B)$. Notice that since $\\angle BAC\\neq 60^{\\circ}$, $Q$ and $O$ are distinct points, and also $\\angle AQM = \\angle ACB$ implies $\\angle AQC=90^{\\circ}$.\n\nClaim 1. $\\angle O'BK=90^{\\circ}$\nProof.  $\\angle O'BK=\\angle ABK-\\angle ABO'=\\angle ADC-(90^{\\circ}-\\angle ADB)=90^{\\circ}$ $\\blacksquare$\n\nClaim 2. The tangents to $\\gamma$ at $A$ and $D$ meet on $BT$.\nProof.  $\\omega$ and $\\gamma$ are orthogonal circles, so using La Hire's Theorem, we are done. $\\blacksquare$\n\nClaim 3. $KN$ and $BQ$ meet on $\\Gamma$\nProof.  $\\angle EBC=\\angle QBC=\\angle CKN$, so $E$,$N$,$K$ are collinear. $\\blacksquare$\n\nClaim 4. $KS\\perp XY$\nProof.  Note that $\\angle OPC=90^\\circ -\\angle BAC=\\angle OCS=\\angle OKN$ so $O,K,P,N$ are cyclic, and $OK^2=OC^2=OS\\times OP$. Hence $\\angle OKP= 180^\\circ-\\angle ONP =90^\\circ$ and $\\angle OSK=90^\\circ\\blacksquare$\n\nClaim 5. The tangents to $\\omega$ at $X$ and $Y$ meet at $Z$.\nProof.  Invert at $K$ with power $KC$. $(XK)$ and $(YK)$ meet at $S$, so the tangents to $\\omega$ at $X$ and $Y$ meet at $Z$. $\\blacksquare$\n\nClaim 6. The tangents to $\\gamma$ at $A$ passes $Z$.\nProof.  Note that $\\triangle ABD$ and $\\triangle KSD$ are homothetic $\\Longrightarrow$ $(ABD)$ and $(KSD)$ are tangent. Again inverting at $K$ with power $KC$ finishes Claim 6. $\\blacksquare$\n\nClaim 7. The tangents to $\\gamma$ at $D$ passes $Z$.\nProof.  This is trivial by Claim 2. and Claim 6. $\\blacksquare$\n\nThis shows that the four tangent lines meet at $Z$$(\\in\\Gamma)$, so we are done."
+        },
+        {
+            "author": {
+                "name": "yayups",
+                "id": 177841
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Nov 28, 2018, 2:00 AM",
+                "year": 2018,
+                "month": 11,
+                "day": 28,
+                "hour": 2,
+                "minute": 0,
+                "formatted": "28.11.2018 02:00"
+            },
+            "text": "Firstly, note that if $N$ is the midpoint of $AC$, then $\\angle AQM=\\angle ANM=B$, so $AMNQ$ is cylic. But $(AMN)$ has diameter $AO$, so $Q$ is the foot from $A$ to $CO$. Also, if $L$ is the arc midpoint of $BC$ on $(ABC)$, then $(BIC)$ has center $L$. These two observations allow us to draw an accurate diagram, as well as get rid of $I$.\n\n[asy][asy]\nunitsize(0.25inches);\n /* Geogebra to Asymptote conversion, documentation at artofproblemsolving.com/Wiki go to User:Azjps/geogebra */\nimport graph; size(0cm); \nreal labelscalefactor = 0.5; /* changes label-to-point distance */\npen dps = linewidth(0.7) + fontsize(10); defaultpen(dps); /* default pen style */ \npen dotstyle = black; /* point style */ \nreal xmin = -19.346146341463424, xmax = 8.98556097560978, ymin = -21.452146341463425, ymax = 13.136146341463416;  /* image dimensions */\npen wrwrwr = rgb(0.3803921568627451,0.3803921568627451,0.3803921568627451); \n /* draw figures */\ndraw(circle((-7.446829268292673,3.267268292682925), 7.2758664615433), linewidth(2) + wrwrwr); \ndraw(circle((-8.252995512378936,-3.9637986239695873), 8.963419359442142), linewidth(2) + wrwrwr); \ndraw((-14.658885134475598,2.305767929049566)--(-0.6236097560975494,0.7410243902438998), linewidth(2) + wrwrwr); \ndraw((-0.6236097560975494,0.7410243902438998)--(-8.81761937476474,10.412838056544231), linewidth(2) + wrwrwr); \ndraw((-8.81761937476474,10.412838056544231)--(-14.658885134475598,2.305767929049566), linewidth(2) + wrwrwr); \ndraw((-10.979020637046352,4.575034647204184)--(-7.446829268292673,3.267268292682925), linewidth(2) + wrwrwr); \ndraw((-7.446829268292673,3.267268292682925)--(-0.6236097560975494,0.7410243902438998), linewidth(2) + wrwrwr); \ndraw(circle((-8.132224321528708,6.840053174613579), 3.6379332307716514), linewidth(2) + wrwrwr); \ndraw((-8.252995512378936,-3.9637986239695873)--(-0.8427502894756254,6.320852024588341), linewidth(2) + wrwrwr); \ndraw((-11.738252254620171,6.3593029927968905)--(-7.446829268292673,3.267268292682925), linewidth(2) + wrwrwr); \ndraw((-7.446829268292673,3.267268292682925)--(-4.547872900927279,1.178526700309378), linewidth(2) + wrwrwr); \ndraw(circle((-11.124452998553817,5.917051412212093), 5.053076183791322), linewidth(2) + wrwrwr); \n /* dots and labels */\ndot((-7.446829268292673,3.267268292682925),dotstyle); \nlabel(\"$O$\", (-7.848195121951217,2.653414634146339), NE * labelscalefactor); \ndot((-0.6236097560975494,0.7410243902438998),dotstyle); \nlabel(\"$C$\", (-0.17502439024389035,0.4813170731707289), NE * labelscalefactor); \ndot((-8.252995512378936,-3.9637986239695873),dotstyle); \nlabel(\"$L$\", (-8.296780487804876,-4.429512195121956), NE * labelscalefactor); \ndot((-14.658885134475598,2.305767929049566),linewidth(4pt) + dotstyle); \nlabel(\"$B$\", (-15.21443902439025,2.2520487804878027), NE * labelscalefactor); \ndot((-10.979020637046352,4.575034647204184),linewidth(4pt) + dotstyle); \nlabel(\"$Q$\", (-10.893853658536585,4.7546829268292665), NE * labelscalefactor); \ndot((-8.81761937476474,10.412838056544231),linewidth(4pt) + dotstyle); \nlabel(\"$A$\", (-8.721756097560974,10.60990243902439), NE * labelscalefactor); \ndot((-11.738252254620171,6.3593029927968905),linewidth(4pt) + dotstyle); \nlabel(\"$M$\", (-11.649365853658539,6.549024390243901), NE * labelscalefactor); \ndot((-0.8427502894756254,6.320852024588341),linewidth(4pt) + dotstyle); \nlabel(\"$P$\", (-0.7416585365853544,6.501804878048779), NE * labelscalefactor); \ndot((-4.547872900927279,1.178526700309378),linewidth(4pt) + dotstyle); \nlabel(\"$F$\", (-4.448390243902432,1.3784878048780462), NE * labelscalefactor); \ndot((-8.472136045757011,1.6160290103748562),linewidth(4pt) + dotstyle); \nlabel(\"$D$\", (-8.367609756097558,1.803463414634144), NE * labelscalefactor); \ndot((-4.720614565431147,5.576931223394066),linewidth(4pt) + dotstyle); \nlabel(\"$N$\", (-4.63726829268292,5.769902439024389), NE * labelscalefactor); \ndot((-6.205037222166256,4.762526688254988),linewidth(4pt) + dotstyle); \nlabel(\"$E$\", (-6.101073170731702,4.9435609756097545), NE * labelscalefactor); \nclip((xmin,ymin)--(xmin,ymax)--(xmax,ymax)--(xmax,ymin)--cycle); \n /* end of picture */\n [/asy][/asy]\nHow to construct diagram:\nLet $O$ be any point, let $C$ be any point, and let $L$ be on the circle with center $O$ and radius $OC$. Then, let $B$ be the second intersection of $\\omega$ (center $L$ passes through $C$) with $(O)$. Finally, let $A$ be the intersection of the perpendicular to $CO$ at $O$ with $(O)$.\n\nFrom this construction alone, we will be able to prove an important lemma.\nLemma: $AC^2=2LC^2$\nProof of Lemma: We use complex numbers with $O=0$, $C=1$, and $L=z$. Note then that $\\bar{z}=z$. We see that $q$ is real and satisfies $|z-q|=|z-1|$, so we have\n\\begin{align*}\n(z-q)(1/z-q)=(z-1)(1/z-1)&\\implies 1-qz-q/z+q^2=1-z-1/z+1\\\\&\\implies (1/z+z)(1-q)=(1-q)(1+q)\\\\&\\implies q=z+1/z-1.\n\\end{align*}We have that $AQ\\perp CO$, so $a-q$ is pure imaginary. Thus, $a-q=-(1/a-q)$, or $a+1/a=2q$. Therefore,\n\\begin{align*}\nAC^2&=(a-1)(1/a-1)\\\\&=2-(a+1/a)\\\\&=2(1-q)\\\\&=2(2-z-1/z)\\\\&=2(z-1)(1/z-1)\\\\&=2LC^2,\n\\end{align*}as desired. $\\blacksquare$\n\nWe now proceed with the rest of the solution. Let $P$ be on $(ABC)$ such that $PL\\parallel AB$ (this is motivated by the fact that we want the pole of $MO$ wrt $\\omega$ to lie on $(ABC)$, and the fact that $MO\\perp AB$). We claim that $P$ is the desired concurrence.\n\nLet $F$ be the midpoint of $LP$. By the above mentioned motivation, we have that $M,O,F$ collinear. Note that $\\angle OLP$ is the angle between $OL$ (the perpendicular bisector of $BC$) and $AB$ (since $LP\\parallel AB$). This is simply $\\pi/2-B$, so since $OL=OP$, we have that $\\angle LOP=2B=\\angle AOC$. Thus, $LP=AC$, so by the lemma, we have that $LF\\cdot LP=LC^2$. Thus, the inverse of $F$ about $\\omega$ is $P$, and since the inverse of $(ABC)=(LBC)$ is $BC$, we then have that $F\\in BC$.\n\nWe want to show that the tangents at $X,Y$ to $\\omega$ concur at $P$, or that the polar of $P$ wrt $\\omega$ is $MO$. But the inverse of $P$ is $F$ in $\\omega$, so the polar passes through $F$. By the motivation of the definition of $P$, we have that the polar is parallel to $MO$. Therefore, since $M,O,F$ collinear, the polar of $P$ wrt $\\omega$ is $MO$, as desired.\n\nWe now want to show that the polar of $P$ with respect to $\\gamma=(ABD)$ is $AD$, or $AL$ (now we basically got rid of $D$, we'll still use it to make the angle chases cleaner). We see that\n\\[\\angle PAD=\\angle PAL=\\frac{1}{2}\\widehat{PL}=\\frac{1}{2}\\widehat{AC}=\\angle ABD,\\]so $PA$ is tangent to $\\gamma$. Therefore, it suffices to show that the polar of $P$ wrt $\\gamma$ passes through $L$. By Lahire, it suffices to show that $P$ is on the polar of $L$. We see that\n\\[\\angle LBD=\\angle LBC=\\angle LAC=\\angle BAD,\\]so $LB$ is tangent to $\\gamma$. Let $E=\\gamma\\cap\\omega$. Since $LB=LE$, we must have that $LE$ is the other tangent, so the polar of $L$ is $BE$, or the radical axis of $\\gamma$ and $\\omega$.\n\nHowever, we have that the power of $P$ with respect to $\\gamma$ is $PA^2$, and the power of $P$ with respect to $\\omega$ is $PL^2-LC^2=2LC^2-LC^2=LC^2$. Since $LP=AC$, there is a rotation at $O$ that sends $L\\to C$ and $P\\to A$, so $LC=PA$, so $P$ has equal power with respect to $\\omega$ and $\\gamma$, so $P$ is on the radical axis of $\\gamma$ and $\\omega$, which is the polar of $L$. Therefore, as we noted before, by Lahire, the polar of $P$ wrt $\\gamma$ is $AD$. This completes the proof. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "jbaca",
+                "id": 250328
+            },
+            "post_number": 8,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/4/2/11bb38109b2dd3d66f347070e518de5269d9cd.png",
+                    "name": "Problema.png"
+                }
+            ],
+            "date": {
+                "str": "Feb 28, 2019, 6:46 AM",
+                "year": 2019,
+                "month": 2,
+                "day": 28,
+                "hour": 6,
+                "minute": 46,
+                "formatted": "28.02.2019 06:46"
+            },
+            "text": "Solution. It isn't hard to see that $\\angle ACB=\\angle AQM$ implies that $Q$ lies on $(AOM)$, and thus $\\angle AQO=AQC=90^\\circ$. Let $S=\\overline{AQ}\\cap\\Gamma$, $A\\neq S$; $P=\\overline{AQ}\\cap (BIC)$, $P\\neq Q$; $E=\\overline{AD}\\cap \\Gamma$, $E\\neq A$. We start proving the following.\n\nClaim 1. $SD$ is tangent to $(ABD)$.\n\nProof. Since $\\angle PQC=90^\\circ$ we have that $E$ is the midpoint of $\\overline{PC}$. Clearly, $AC=SC$, so $\\angle PAC=\\angle SAC=\\angle ASC=\\angle B$, hence $$\\angle SPE=180^\\circ-\\angle B-\\angle ACE=\\dfrac{\\angle A}{2}=\\angle DCE$$and also $\\angle PSE=\\angle ACE=\\angle EDC$, leading to infer that $\\bigtriangleup SPE\\cong \\bigtriangleup DCE$ and by symmetry $SD\\parallel PC$, then $\\angle BDS=\\angle BCE=\\angle BAD$ and the claim follows. $\\blacksquare$\n\nNow, let $R=\\overline{SD}\\cap \\Gamma,\\ R\\neq S$. We have that $SECR$ is an isosceles trapezoid with $SR\\parallel EC$, and being $SE=SD$, $DRCE$ must be a parallelogram and $ARCE$ another isosceles trapezoid with $RC\\parallel AE$, so $AR=CE=RD$; therefore, $AR$ must be tangent to $(ABD)$ as well.\n\nFinally,  let $X',\\ Y'$ the common points of $(BIC)$ and $O(R,\\ RA)$. These circles are congruent because $AR=EC$. Moreover, since $ED\\cdot EA=EC^2$, they are orthogonal, too; thus, we conclude that $RX'$ and $RY'$ are tangent to $(BIC)$ and that $RX'EY'$ is a square; hereby, $X'Y'$ is the perpendicular bisector of $\\overline{RE}$. Since $BA\\parallel RE$ due to $AR=BE$, $OM$ must be the perpendicular bisector of $\\overline{RE}$, which forces to have $X=X'$ and $Y=Y'$. We are done. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "jj_ca888",
+                "id": 248366
+            },
+            "post_number": 10,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/7/c/f60b4b5a06293b40f314c4ccea5b1784d05e07.png",
+                    "name": "Prob8.PNG"
+                }
+            ],
+            "date": {
+                "str": "Mar 17, 2020, 3:31 AM",
+                "year": 2020,
+                "month": 3,
+                "day": 17,
+                "hour": 3,
+                "minute": 31,
+                "formatted": "17.03.2020 03:31"
+            },
+            "text": "solution[hide]Let $M_1$ be midpoint of arc $BC$, $M_2$ be midpoint of $BC$, and $N$ be midpoint of $AC$. Let $P$ be the reflection of $M_1$ over the perpendicular bisector of $AB$, line $\\overline{MXOY}$. We will show that $P$ is the desired concurrency point.\n\nBy construction, trapezoid $ABM_1P$ is isosceles so $AP = BM_1$. However, by Incenter-Excenter Lemma, $BM_1 = CM_1 = XM_1 = YM_1$. By the reflection property of $P$, $XP = XM_1$ and $YP = YM_1$, so$$AP = BM_1 = CM_1 = XM_1 = YM_1 = PX = PY.$$Since $AP = CM_1$, trapezoid $APCM_1$ is isosceles hence $\\angle PAM_1 = \\angle CM_1A$. Furthermore, $PA$ is tangent to $(BAD)$ since $\\angle PAD = \\angle PAM_1 = \\angle CM_1A = \\angle CBA = \\angle DBA$.\n\nNow we deal with $Q$. By midline, $\\angle ANM = \\angle ACB$ so $\\angle ACB = \\angle ANM = \\angle AQM$ hence $(ANQM)$ cyclic. Since $\\angle AMO = \\angle ANO = 90^{\\circ}$, $O \\in (ANQM)$ and hence $\\angle AQO = \\angle AQC = 90^{\\circ}$.\n\nNotice that $\\triangle CQM_1 \\sim \\triangle M_1OC$ since $M_1O = OC$ by radius. Hence, using isosceles $APCM_1$, PoP on $(ANOQ)$, and simliar triangle raios yields:$$\\frac12PM_1^2 = \\frac12CA^2 = CN \\cdot CA = CO \\cdot CQ = CM_1^2$$hence $PM = \\sqrt{2}CM_1$ and thus $PXM_1Y$ is a square and therefore $PX$ and $PY$ are tangent to $(BIC)$.\n\nIt remains to prove that $PD$ is tangent to $(BDA)$. Let $K$ be the second point of intersection of $(BIC)$ and $(BAD)$. Since $PA = PY  \\implies PA^2 = PY^2$ and $PA, PY$ are tangent to $(BAD)$ and $(BIC)$, respectively, $P$ lies on $BK$, the radical axis of those two circles. Since $\\angle M_1BD = \\angle M_1BC = \\angle M_1AC = \\angle BAD$, $M_1B$ is tangent to $(BAD)$. Furthermore, by radius, $M_1K = M_1B$, hence $M_1K$ must also be tangent to $(BAD)$. From now on, all poles and polars will be taken wrt $(BAC)$. By La Hire, since $P$ lies on the polar of $M$, $M$ must lie on the polar of $P$, that is, $AM$ is the polar of $P$ since $PA$ is already established to be tangent to $(BAD)$. Furthermore, $D \\in AM, (BAD)$ hence $AD$ is the polar of $P$ and therefore $PD$ is tangent to $(BAC)$, as desired. $\\blacksquare$[/hide]\n\noops realized first 70% was basically evan's solution"
+        },
+        {
+            "author": {
+                "name": "Siddharth03",
+                "id": 449837
+            },
+            "post_number": 11,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/c/7/e817d3a02888633b0f342cc501c64b54aea5aa.pdf",
+                    "name": "USA TSTST 2018 P3.pdf (144kb)"
+                }
+            ],
+            "date": {
+                "str": "Jun 4, 2020, 1:14 PM",
+                "year": 2020,
+                "month": 6,
+                "day": 4,
+                "hour": 13,
+                "minute": 14,
+                "formatted": "04.06.2020 13:14"
+            },
+            "text": "Another solution :"
+        },
+        {
+            "author": {
+                "name": "EagleEye",
+                "id": 233440
+            },
+            "post_number": 13,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/9/a/f9c173677938915bf3e99696c6b52de42f6165.png",
+                    "name": "image2.png"
+                }
+            ],
+            "date": {
+                "str": "Jul 26, 2020, 1:27 PM",
+                "year": 2020,
+                "month": 7,
+                "day": 26,
+                "hour": 13,
+                "minute": 27,
+                "formatted": "26.07.2020 13:27"
+            },
+            "text": "Complex bash solution:\n Settings. Set $\\odot(ABC)$ be unit circle with center at origin.\nLet $N$ be midpoint of $\\widehat{BC}$ (arc not containing $A$). Set $n=1$. Then, $c = \\overline{b} = 1/b$.\nLet $T$ be intersection of tangents to $\\omega$ at $X$ and $Y$.\n\n Step 1. $q = \\frac{b^2 - b +1}{b^2}$\nproof[hide]$$Q\\in OC \\iff \\frac{\\overline{q}}{q} = \\frac{\\overline{c}}{c} = b^2 \\iff \\overline{q} = b^2 q$$$$Q\\in \\omega \\iff (1-q)(\\overline{1}-\\overline{q}) = (1-b)(\\overline{1}-{b})$$$\\Longrightarrow b^2 q^2 - (b^2 +1)q + (b-1+\\frac{1}{b})=0 \\;\\Longrightarrow q = \\frac{1}{b}$ or $\\frac{b^2 -b+1}{b^2}$\nSince $Q\\not=C$, $q\\not=c=\\frac{1}{b}$.[/hide]\n\n Step 2. $\\angle AQM=\\angle ACB \\iff (1-ab)^2 = 2a(1-b)^2$\nproof[hide]\\begin{align*}\n& \\angle AQM=\\angle ACB \\iff \\frac{\\overline{b}-\\overline{c}}{\\overline{a}-\\overline{c}} \\left / \\frac{b-c}{a-c} = \\frac{\\overline{m}-\\overline{q}}{\\overline{a}-\\overline{q}} \\right /\\frac{m-q}{a-q} \\\\\n& \\iff \\frac{a}{b} = \\frac{\\left( \\frac{2ab}{a+b} - b^2 +b-1 \\right)\\left( a - \\frac{1}{b^2} + \\frac{1}{b} - 1 \\right) }{\\left( \\frac{a+b}{2} - \\frac{1}{b^2} + \\frac{1}{b} - 1 \\right) \\left( \\frac{1}{a} - b^2 + b-1 \\right) } \\\\\n& \\iff a(ab^2 +b^3 - 2(b^2 -b+1))(1-a(b^2 -b+1)) = (a+b - 2ab(b^2 -b+1))(ab^2 - (b^2 - b+1)) \\\\\n& \\iff a(a+b)b^2 - a(2+a(a+b)b^2 )(b^2 -b+1) + 2a^2 (b^2 - b+1)^2 \\\\\n&\\quad = a(a+b)b^2 - (2a^2 b^3 +a+b)(b^2 - b+1) + 2ab(b^2 - b+1)^2 \\qquad(\\angle BAC\\not= 60^\\circ \\Rightarrow b^2 -b+1\\not=0) \\\\\n& \\iff 2a(a-b)(b^2 -b+1) = (a-b)(1+a^2 b^2 ) \\\\\n& \\iff 2a(b^2 -b+1)=1+a^2 b^2 \\iff (1-ab)^2 = 2a(1-b)^2\n\\end{align*}[/hide]\n\n Step 3. $t=ab$, so $T\\in\\Gamma$\nproof[hide]Let $S$ be the perpendicular feet from $N$ to $MO$.\n$$S\\in MO \\iff \\frac{\\overline{s}}{s} = \\frac{\\overline{m}}{m} = \\frac{1}{ab} ,\\quad NS \\bot MO \\iff \\frac{\\overline{1}-\\overline{s}}{1-s} = - \\frac{\\overline{m}}{m} = -\\frac{1}{ab}$$$\\Longrightarrow s = \\frac{1}{2}(ab+1)$. Hence,\n$$t-1 = \\frac{(\\textrm{radius of }\\omega)^2}{\\overline{s-1}} \\Rightarrow t = 1+ \\frac{(1-b)(1-1/b)}{(1-ab)/(2ab)} = 1-\\frac{2a(1-b)^2}{1-ab} \\underset{\\textrm{Step 2}}{=} 1-(1-ab) = ab$$[/hide]\n\n$t=ab \\Longrightarrow \\widehat{NT} = \\widehat{CA} \\Longrightarrow \\angle TAD=\\angle ABC \\Longrightarrow$ $TA$ is tangent to $\\gamma$\n\n Step 4. $TA=TD$, so $TD$ is tangent to $\\gamma$.\nproof[hide]Note that $D\\in BC \\iff d+\\overline{d} = b+\\frac{1}{b} ,\\quad D\\in AN \\iff d+a\\overline{d} = a+1$\n\\begin{align*}\n& TA =TD \\iff (ab-d)(\\overline{ab}-\\overline{d}) = (ab-a)(\\overline{ab}-\\overline{a}) \\iff 1+d \\overline{d} - \\frac{d}{ab} - ab\\overline{d} = 2-\\frac{1}{b} -b \\\\\n&\\iff abd\\overline{d} - d - a^2 b^2 \\overline{d} = ab-a-ab^2 \\qquad\\qquad\\qquad \\text{At here, use } a\\overline{d} = a+1-d \\\\\n&\\iff bd^2 - (ab^2 + ab+b-1)d + (a^2 b^2 +ab-a) = 0 \\\\\n&\\iff d = \\frac{(ab^2 + ab+b-1) \\pm (ab^2 -ab+b-1)}{2b} = a \\textrm{(impossible)} \\textrm{ or } \\frac{ab^2 +b-1}{b} \\\\\n&\\iff (a-1)bd = (a-1)(ab^2 + b-1) \\qquad\\qquad\\qquad \\textrm{At here, use } (a-1)d = ab+ \\frac{a}{b} - a - 1 \\\\\n&\\iff ab^2 + a-ab-b = a^2 b^2 + ab - a - ab^2 -b +1 \\iff 2a(b-1)^2 =(ab-1)^2 \n\\end{align*}Last equality is true by Step 2. So we are done!![/hide]"
+        },
+        {
+            "author": {
+                "name": "MP8148",
+                "id": 409080
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Jul 31, 2020, 10:44 AM",
+                "year": 2020,
+                "month": 7,
+                "day": 31,
+                "hour": 10,
+                "minute": 44,
+                "formatted": "31.07.2020 10:44"
+            },
+            "text": "Thankfully trig is here when synthetic fails you. \n[asy][asy]\nsize(8cm);\ndefaultpen(fontsize(10pt));\ndefaultpen(linewidth(0.35));\ndotfactor *= 1.5;\n\npair B = dir(190), C = dir(350), Ma = dir(270), C1 = extension(B,B+dir(270),C,Ma), O = origin, Q = foot(C1,C,O), A = intersectionpoint(Q--Q+dir(C1--Q)*100,unitcircle), D = extension(A,Ma,B,C), P = intersectionpoint(C+dir(D--A)*0.001--C+dir(D--A)*100,unitcircle), M = (A+B)/2, I = incenter(A,B,C);\n\ndraw(A--B--C--A);\ndraw(unitcircle, heavyblue);\ndraw(arc(Ma,abs(Ma-B),0,180), purple);\ndraw(A--Ma^^C--P, heavyred);\ndraw(A--Q--C^^O--A^^B--Q);\ndraw(Ma--P^^M--O, heavygreen);\ndraw(circumcircle(A,Q,O), magenta);\ndraw(circumcircle(A,B,D), orange);\ndraw(A--P--D, orange+dashed);\n\ndot(\"$A$\", A, dir(130));\ndot(\"$B$\", B, dir(170));\ndot(\"$C$\", C, dir(10));\ndot(\"$N$\", Ma, dir(270));\ndot(\"$O$\", O, dir(270));\ndot(\"$Q$\", Q, dir(260));\ndot(\"$D$\", D, dir(230));\ndot(\"$P$\", P, dir(45));\ndot(\"$M$\", M, dir(170));\ndot(\"$I$\", I, dir(50));\n[/asy][/asy]\nLet $N$ be the midpoint of arc $BC$ not containing $A$ and $P$ be the unique point on $\\Gamma$ such that $\\overline{CP} \\parallel \\overline{AN}$. For brevity let $r' = NB = NI = NC = \\tfrac{a}{2} \\sec \\tfrac{A}{2}$ be the radius of $\\omega$. I claim that $P$ is the desired point of concurrence. We proceed in 3 steps.\n\nStep 1: Interpreting the given condition.\n\nNote that $$\\angle AQM = \\angle ACB = \\angle AOM,$$so $AOQM$ is cyclic and thus $\\angle AQC = 90^\\circ$. We compute the length of $\\overline{CQ}$ in two ways. Elementary angle chase gives $$\\angle QBC = 180^\\circ - \\angle BQC - \\angle QCB = 180^\\circ - \\angle BIC - \\angle OCB = \\frac{1}{2} \\angle A$$and $$\\angle CAQ = 90^\\circ - \\angle ACQ = 90^\\circ - (\\angle C - 90^\\circ + \\angle A) = \\angle B.$$By Law of Sines in $\\triangle BCQ$, $$CQ = 2 r' \\sin \\angle QBC = 2r' \\sin \\frac{A}{2}.$$Also $$CQ = AC \\sin \\angle CAQ = b\\sin B.$$Setting them equal gives $$2r' \\sin \\frac{A}{2} = a \\tan \\frac{A}{2} b \\sin B \\implies \\frac{\\sin B \\cos \\frac{A}{2}}{\\sin \\frac{A}{2}} = \\frac{a}{b} = \\frac{2 \\sin \\frac{A}{2} \\cos \\frac{A}{2}}{\\sin B} \\implies 2 \\sin^2 \\frac{A}{2} = \\sin^2 B.$$By Law of Sines in $\\triangle ACN$ we have $$\\frac{b}{r'} = \\frac{AC}{CN} = \\frac{\\sin \\angle ANC}{\\sin \\angle CAN} = \\frac{\\sin B}{\\sin \\frac{A}{2}} = \\sqrt{2}.$$To sum things up, we have reduced the given condition to $\\boxed{b = \\sqrt{2}r'}$.\n\nStep 2: Proving $\\overline{PA}$, $\\overline{PD}$ tangent to $\\gamma$.\n\nFirst note that $$\\angle PAD = \\angle CNA = \\angle CBA,$$so $\\overline{PA}$ is a tangent. Now by Ptolemy's in $ANCP$ and Shooting Lemma we have $$CP = \\frac{AC \\cdot NP - AP \\cdot CN}{AN} = \\frac{b^2 - (r')^2}{AN} = \\frac{(r')^2}{AN} = DN,$$so $CNDP$ is a parallelogram and $PD = CN = PA$ as desired. $\\square$\n\nStep 3: Proving $\\overline{MO}$ is the polar of $P$ with respect to $\\omega$.\n\nObserve that $AP = CN = BN$, so $\\overline{AB} \\parallel \\overline{NP}$; whence $\\overline{MO}$ is the perpendicular bisector of $\\overline{NP}$. We now check that $$(\\tfrac{1}{2}NP)(NP) = \\tfrac{1}{2}b^2 = (r')^2,$$and we are done by the definition of an inverse. $\\square$\n\nCombining the results from steps 2 and 3 finished the problem. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "amuthup",
+                "id": 214404
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Oct 8, 2020, 5:43 AM",
+                "year": 2020,
+                "month": 10,
+                "day": 8,
+                "hour": 5,
+                "minute": 43,
+                "formatted": "08.10.2020 05:43"
+            },
+            "text": "New solution with radical axis theorem... please correct me if there is an error.\n\nRedefine $P$ as the intersection point of the tangent to $\\gamma$ at $A$ and $\\Gamma,$ let $L=\\overline{AT}\\cap\\overline{BC},$ and let $N$ be the midpoint of $\\overline{AC}.$ Additionally, let $\\Omega_1$ and $\\Omega_2$ denote the circles with diameters $\\overline{PL}$ and $\\overline{AC}$ respectively.\n\n$\\textbf{Claim: }$ $Q$ lies on $\\Omega_2$\n\n$\\emph{Proof: }$ Note that $\\angle AQM=\\angle ACB=\\angle ANM,$ so quadrilateral $AMQN$ is cyclic. But since $\\angle AMO,\\angle ANO$ are right, $O$ lies on this circle as well. Therefore, $\\angle AQO=90^\\circ,$ so $Q$ lies on $\\Omega_2.$ $\\blacksquare$\n\n$\\textbf{Claim: }$ $O$ lies on the radical axis of $\\Omega_1$ and $\\Omega_2$\n\n$\\emph{Proof: }$ Remark that $$\\angle PAL=\\angle PAD=\\angle ABD=\\angle ABC=\\angle ALC,$$so quadrilateral $APCL$ is an isosceles trapezoid. Since $O$ is the center of $(APCL),$ the claim follows. $\\blacksquare$\n\n$\\textbf{Claim: }$ $\\overline{PX},\\overline{PY}$ are tangent to $\\omega.$\n\n$\\emph{Proof: }$ Since $O$ lies on the radical axis of $\\omega$ and $\\Omega_2$ (which is $\\overline{QC}$) and the radical axis of $\\Omega_1$ and $\\Omega_2,$ it also lies on the radical axis of $\\omega$ and $\\Omega_1.$ Thus, it suffices to show that the line through the centers of $\\omega,\\Omega_1$ is parallel to $\\overline{AB}.$\n\nNote that $L$ is the center of $\\omega$ and the midpoint of $\\overline{PL}$ is the center of $\\Omega_1,$ so it suffices to show $\\overline{PL}\\parallel\\overline{AB}.$\n\nBut observe that $\\angle PLA=\\angle CAL=\\angle BAL,$ so we are done. $\\blacksquare$\n\n$\\textbf{Claim: }$ $\\overline{PD}$ is tangent to $\\gamma$\n\n$\\emph{Proof: }$ Let $T=\\overline{PL}\\cap\\overline{BC}.$ By radical axis theorem on $\\Gamma,\\omega,\\Omega_1,$ we know $T$ lies on the radical axis of $\\omega,\\Omega_1.$ Therefore, $\\overline{OT}\\perp\\overline{PL},$ so $T$ is the midpoint of $\\overline{PL}.$ This implies that $\\triangle PCT\\cong\\triangle LDT,$ so $\\overline{PD}\\parallel\\overline{CL}.$\n\nHence, $\\angle PDA=\\angle CLA=\\angle ABC=\\angle ABD,$ as desired. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "rcorreaa",
+                "id": 409482
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Mar 22, 2021, 4:16 PM",
+                "year": 2021,
+                "month": 3,
+                "day": 22,
+                "hour": 16,
+                "minute": 16,
+                "formatted": "22.03.2021 16:16"
+            },
+            "text": "Let $U=(AQM) \\cap AC \\implies \\angle AUM= \\angle AQM= \\angle ACB \\implies UM \\parallel BC \\implies U$ is the midpoint of $AC \\implies Q \\in (AMU) \\implies$ since $AO$ is a diameter of $(AMU) \\implies \\angle AQO= 90\u00ba$. Thus, $$\\angle QCB= \\angle OCB= 90\u00ba- \\angle BAC \\implies \\angle QCA= \\angle ACB - \\angle QCB= \\angle BAC+ \\angle ACB - 90\u00ba= 90\u00ba- \\angle ABC$$so $\\angle QAC= \\angle ABC \\implies \\angle AQD= \\angle QAC - \\angle DAC= \\angle ABC- \\frac{\\angle BAC}{2}$. $(\\star)$\n\nOn the other hand, $\\angle QBC= 180\u00ba- \\angle BQC - \\angle QCB= 180\u00ba- \\angle BIC - 90\u00ba + \\angle BAC= 180\u00ba- 90\u00ba- \\frac{\\angle BAC}{2}-90\u00ba+ \\angle BAC= \\frac{\\angle BAC}{2} \\implies \\angle QBA= \\angle ABC- \\angle QBC= \\angle ABC- \\frac{\\angle BAC}{2} \\implies$ from $(\\star)$, $\\angle QBA= \\angle QAD$. $(\\heartsuit)$\nFurthermore, it's well known that $LQ^2=LB^2=LD.LA$, where $L$ is the midpoint of $\\widehat{BC}$, and $L$ is the center of $\\omega$. Hence, $LQD \\sim LAQ \\implies \\angle QDA= 180\u00ba- \\angle LDQ= 180\u00ba- \\angle LQA= \\angle QLA+ \\angle QAD \\implies$ from $(\\heartsuit)$, $\\angle QLA+ \\angle QAD= \\angle QLA + \\angle QBA= \\angle QLI + \\angle QBA= 2 \\angle QCI+ \\angle QBA= 2(90\u00ba- \\angle ABC- \\frac{\\angle ACB}{2})+ \\angle QBA= 180\u00ba- 2 \\angle ABC- \\angle ACB + \\angle QBA= \\angle BAC - \\angle ABC + \\angle QBA \\underbrace{=}_{(\\heartsuit)} \\frac{\\angle BAC}{2}= \\angle QBC= \\angle QBD \\implies$ from $(\\heartsuit)$, $\\angle QBA= \\angle QAD$ and $\\angle QDA= \\angle QBD \\implies Q$ is the $B$-humpty point WRT $ABD$.\n\nNow, let $N$ be the midpoint of $AD$, $S= \\omega \\cap \\gamma, S \\neq B$ and $T= BS \\cap AD$ and let $P$ be the intersection of the two tangents to $\\gamma$ at $A$ and $D$.\n\nObserve that $(A,D;I,I_A)=-1$, where $I_A$ is the $A$-excenter of $ABC$. Therefore, since $\\omega$ has diameter $II_A \\implies \\omega$ is the Apollonius circle WRT $AD,I \\implies$ since $B,S \\in \\gamma \\implies \\frac{BD}{BA}= \\frac{SD}{SA} \\implies (A,D;B,S)=-1$, so $B,S,P$ are collinear and $(B,S;T,P)=-1$.\n\nNow, note that since $\\angle QBC= \\frac{\\angle BAC}{2}= \\angle PDC \\implies PD \\parallel QB \\implies$ let $R= DP \\cap AQ \\implies$ since $DR \\parallel QN \\implies Q$ is the midpoint of $AR \\implies \\angle ARP= \\angle AQN= \\angle QBA+ \\angle QAB \\underbrace{=}_{(\\heartsuit)} \\angle QAN + \\angle QAB= \\angle BAN= \\frac{\\angle BAC}{2}= \\angle QBD= \\angle ABP \\implies P \\in (ABR)$. Furthermore, since $Q$ is the midpoint of $AR$ and $CQ \\perp AR \\implies CA=CR \\implies \\angle CRA= \\angle CAR= \\angle CAQ = \\angle ABC \\implies R \\in \\Gamma \\implies P \\in \\Gamma$.\n\nThen, notice that $\\angle STBA= \\angle ABP= \\frac{\\angle BAC}{2}= \\angle TAB \\implies TA=TB$, so $T \\in XY \\implies$ since $T$ lies on the radical axis of $\\omega, \\gamma$, $TX.TY=TA.TD \\implies AXDY$ is cyclic. Moreover, observe that since $\\angle ABP= \\frac{\\angle BAC}{2}= \\angle LAB \\implies AB \\parallel LP \\implies$ since $XY \\perp AB \\implies XY \\perp PL$, and since $LX=LY$, then $PX=PY$. Therefore, since $P$ already lies on the perpendicular bisector of $AD$, and also lies on the perpendicular bisector of $XY$, $P$ is the circumcenter of $(AXDY) \\implies PX^2=PY^2=PA^2=PD^2=PB.PS \\implies PX,PY$ are both tangent to $\\omega$, so we are done.\n\n$\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "Ali3085",
+                "id": 452524
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Apr 2, 2021, 2:21 PM",
+                "year": 2021,
+                "month": 4,
+                "day": 2,
+                "hour": 14,
+                "minute": 21,
+                "formatted": "02.04.2021 14:21"
+            },
+            "text": "here's a sketch of my solution:\nfirst let\n$S,T=AQ \\cap BC,(ABC)$\n$P=(BIC) \\cap (CAD)$\n$S',T' = AQ \\cap BC,(ABC)$\n$M,N$ be the midpoints of $AD$ and arc $BC$\n$C'$ is the antipode of $C$ in $(ABC)$\nsome observation:\n$\\angle AQO=90$\n$C'-S-N$ are collinear\n$AP-AQ$ are isogonal\n$C'-D-T'$ are collinear\n$C'A=C'D$\nnow let $R \\in (ABC )$ such that $CR \\parallel AI$\nwe claim that $R$ is the desired point\nwe have $\\angle AC'M=\\angle AC'R$ so $CN=RA=RD=$ so $RDNC$ is parallelogram\nsince $S'$ is the midpoint od $CD$ then $R-S'-N$ are collinear and $CN \\parallel RD$\nso $\\angle RDA = \\angle CAN=\\angle RBA $ so $RA,RD$ are tangent to $(ADB)$\nnow we have $OS' \\perp RN$ so $S'$ is the midpoint of $XY$ so $RXNY$ is parallelogram and then $RY,RX$ are tangent to $(BIC)$"
+        },
+        {
+            "author": {
+                "name": "Muaaz.SY",
+                "id": 567639
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Apr 7, 2021, 12:28 PM",
+                "year": 2021,
+                "month": 4,
+                "day": 7,
+                "hour": 12,
+                "minute": 28,
+                "formatted": "07.04.2021 12:28"
+            },
+            "text": "here's my trig bash solution\nStep1: Tangents to $\\gamma$ at $A$ and $D$ meet on $\\Gamma$\nlet $N=BQ\\cap AD , L$ the midpoint of $AC$  we claim that $N$ is the midpoint of $AD$\n$\\angle{C}=\\angle{AQM}=\\angle{AOM}$ so $A,M,Q,O,L$ are concyclic and $AQ\\perp QC$ and so $\\angle{QAC}=\\angle{B}$\neasy to get $\\angle{CBQ}=\\frac{\\angle{A}}{2}$ so $DN.DA=DB^2$\nso it suffices to prove that $\\frac{AD}{BD}=\\sqrt{2}$\nwe have $\\frac{BCsin\\frac{\\angle{A}}{2}}{cos\\frac{\\angle{A}}{2}}=CQ=ACsin\\angle{B}$\nso $\\frac{sin\\angle{B}}{sin\\frac{\\angle{A}}{2}}=\\frac{BC}{AC.cos\\frac{\\angle{A}}{2}}=\\frac{sin\\angle{A}}{sin\\angle{B}cos\\frac{\\angle{A}}{2}}=\\frac{2sin\\frac{\\angle{A}}{2}}{sin\\angle{B}}$\n\n$\\Longrightarrow \\frac{AD}{BC}=\\frac{sin\\angle{B}}{sin\\frac{\\angle{A}}{2}}=\\sqrt{2}$ as desired\nLet $F$ be the intersection of tangents to $\\gamma$ at $A,D$\n$\\angle{CAF}=\\angle{B}-\\frac{\\angle{A}}{2}=\\angle{ABQ}=\\angle{ABN}=\\angle{CBF}$\nSo $F\\in \\Gamma$\n$\\blacksquare$\nStep2:  Tangents to $\\omega$ at $X$ and $Y$ meet at $F$\nLet $G$ be the centre of $\\omega$ which is the midpoint of arc $BC$\nMain claim $FG$ and $XY$ meet at the midpoint of $CD$\nProof. $\\angle{FDC}=\\angle{ADC}-\\angle{B}=\\frac{\\angle{A}}{2}=\\angle{DCG}$\n$\\angle{FCA}=\\angle{FBA}=\\angle{CBN}=\\frac{\\angle{A}}{2}=\\angle{CAG}$\nSo $CFDG$ is a parallelogram , in particular $FG$ bisects $CD$\nso it suffices to prove that $XY$ bisects $CD$\nLet $K$ be the midpoint of $CD , K'=XY\\cap CD , Q'$ the reflection of $A$ on $Q$ which lies on $\\Gamma$\n$\\angle{CFD}=\\angle{AFC}-\\angle{AFD}=\\angle{B}=\\angle{CAQ}$ So $F, D, Q'$ are collinear\nSo $\\angle{AQ'D}=\\angle{AQ'F}=\\frac{\\angle{A}}{2}$ and from $\\angle{Q'AD}=\\angle{B}-\\frac{\\angle{A}}{2}$ we get $\\angle{ADQ}=180-\\angle{B}$\nangle chasing gives that $\\triangle BNK\\sim \\triangle ADC$\n$\\Longrightarrow \\frac{BK}{b}=\\frac{NK}{CD}=\\frac{\\frac12 b}{CD}$\n\nso $BK=\\frac{\\frac12 b^2}{CD}$\non other hand $BK'=\\frac{c}{2cos\\angle{B}}$\n\nSo $BK'=BK \\Longleftrightarrow b^2cos\\angle{B}=c.CD$\n\n$\\Longleftrightarrow \\frac{bc.cos\\angle{B}}{BD}=c$\n\n$\\Longleftrightarrow bcos\\angle{B}=BD$\n$\\Longleftrightarrow AQ=BD$\n$\\Longleftrightarrow AD=\\sqrt{2}AQ$\n$\\Longleftrightarrow AQ'=\\sqrt{2}AD$\n$\\Longleftrightarrow\\frac{sin\\angle{B}}{sin\\frac{\\angle{A}}{2}}=\\sqrt{2}$\nwhich we proved in step1\n$\\blacksquare$\n$\\angle{FGA}=\\angle{FBA}=\\angle{CBN}=\\frac{\\angle{A}}{2}=\\angle{BAG}$\nSo $FG\\perp XY$\nradical axis theorem on $\\Gamma , \\omega , (FXY)$ gives that $F,X,G,Y$ are concyclic so $F$ is the pole of $XY$ wrt $\\omega$ . done!"
+        },
+        {
+            "author": {
+                "name": "KST2003",
+                "id": 472068
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Apr 9, 2021, 9:41 AM",
+                "year": 2021,
+                "month": 4,
+                "day": 9,
+                "hour": 9,
+                "minute": 41,
+                "formatted": "09.04.2021 09:41"
+            },
+            "text": "Let $N$ be the midpoint of arc $BC$, and let $T$ be the point on $(ABC)$ such that $TC\\parallel AN$. Let $R$ be the radius of $(BIC)$. We will show that $T$ is the desired concurrency point. Since\n\\[\\measuredangle AQM=\\measuredangle ACB=\\measuredangle AOM,\\]it follows that $A,M,Q,O$ are concyclic, so $\\angle AQO=90^\\circ$. Also, $\\measuredangle TAD=\\measuredangle ANC =\\measuredangle ABD$, so the tangent to $\\gamma$ at $A$ passes through $T$. Now we claim that $AC^2=2R^2$. As $\\measuredangle OQN=-\\measuredangle OCN=\\measuredangle ONC$, we have $CO\\cdot CQ = R^2$. Therefore,\n\\[CA^2 = CQ^2-OQ^2+OC^2 = 2OQ\\cdot OC+OC^2+OC^2= 2OC\\cdot CQ = 2R^2.\\]This means that\n\\[\\text{Pow}(T,\\omega) = TN^2-R^2= AC^2-R^2 = R^2 = TA^2 = \\text{Pow}(T,\\gamma)\\]and hence $T$ lies on the radical axis of the two circles. Let the second intersection of those circles be $D'$. Then since $\\omega$ is orthogonal to $\\gamma$, it follows that $ND'$ is tangent to $\\gamma$. Reflecting over $\\overline{OM}$ shows that $TD$ is also tangent to $\\gamma$, as desired.\nNow to show the second part, it suffices to show that $O$ lies on the polar of $T$ with respect to $\\omega$, as $XY \\perp NT$. By La Hire's theorem, this is equivalent to showing that $T$ lies on the polar of $O$. Let $Q$ be the foot of perpendicular from $T$ to $ON$, and let $N'$ be the $N$-antipode. Then by power of a point,\n\\[NO\\cdot NQ= \\frac{NN'\\cdot NQ}{2}=\\frac{NT^2}{2}=\\frac{AC^2}{2}=R^2\\]as desired."
+        },
+        {
+            "author": {
+                "name": "L567",
+                "id": 554221
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Jul 13, 2021, 1:36 PM",
+                "year": 2021,
+                "month": 7,
+                "day": 13,
+                "hour": 13,
+                "minute": 36,
+                "formatted": "13.07.2021 13:36"
+            },
+            "text": "Very nice! Solved with Psyduck909, Pujnk\n\nLet $Q'$ be the isogonal conjugate of $Q$ and $K$ be midpoint of arc $BC$ not containing $A$. Since $\\angle BQC + \\angle BQ'C = 180 + \\angle BAC$ and $\\angle BQC = 90 + \\frac{A}{2}$, we have that $\\angle BQ'C = \\angle BQC$ and so $Q' \\in (BIC)$. Note that this means $Q'$ is just the reflection of $Q$ across $AI$.\n\nSee that $\\angle QBC = 180 - \\angle BQC - \\angle QCB = 180 - \\angle BIC - \\angle OCB = \\frac{\\angle BAC}{2}$ and $\\angle QAD = 90 - \\angle QCA - \\angle DAC = \\angle ABC - \\frac{\\angle BAC}{2}$, so we obtain $\\angle QBA = \\angle QAD$\n\nSo, we have $\\angle Q'BD = \\angle QBA = \\angle QAD = \\angle Q'AD$ , which means $Q'$ lies on $(ABD)$.\n\nThis means $\\angle QBD = \\angle Q'BA = \\angle Q'DA = \\angle QDA$, so this means $Q$ is the $B$ humpty point in $\\triangle ABD$.\n\nNow, just angle chase to see that $DQ' || AB$ and so $AQ', MO$ meet at a point $S$ on $BC$ because $AQ'DB$ is an isosceles trapezoid.\n\nNow, let ray $OM$ meet $(ANK)$ at $Z$. By APMO 2017/2, we know that $ZK$ is diameter in $(ANK)$. Notice that $KS || AB$ and so there is a homothety at $A$ sending $KS$ to $DQ'$, which means $S$ lies on $(ANK)$ as well. So this means $\\angle ZSK = 90$, which means $S$ is the midpoint of $XY$\n\nDefine $O_1$ to be the center of $\\odot (ABD)$. Note that $\\measuredangle KBD = \\measuredangle KAC= \\measuredangle BAD$ which implies that the circles $\\odot (ABD)$ and $\\odot (BIC)$ are orthogonal. Define $V$ to be the intersection point of the tangents to $\\omega$ and $X,Y$, and we will show that $V$ is the desired intersection point.\\\n\nConsider the inversion about $(BIC)$ with radius $KB$. Due to the orthogonality, we see that $(ABD)$ remains fixed with $A,D$ swapped; while $V$ moves to $S \\in BC$, which gives $V \\in \\odot (ABC)$. Since $AB \\perp XY, KV \\perp XY$ we deduce $AB \\parallel KV$, which is enough to imply that $\\odot(ABD)$ is tangent to $\\odot (KSD)$ at $D$. Thus, to finish off, it suffices to show that $\\odot (ASK), \\odot (ABD)$ are tangent.\n\nLet $B'$ be the intersection of $\\odot (BIC), \\odot (ABD)$ other than $B$. Since the polar $XY$ of $V$ passes through $O_1$, by La Hire's the polar of $O_1$ i.e. $BB'$ passes through $V$. Due to this we have $\\measuredangle BB'D=\\measuredangle BAK=\\measuredangle BVK \\Rightarrow DB' \\parallel KV \\parallel AB$ which gives, due to the concyclicities, that $O-M-O_1$ is also the perpendicular bisector of $DB'$ along with $AB,KV$ i.e. $AB'$ is the reflection of $BD$ about $O-M-O_1$ which is enough to imply that $AB',BD, OM \\equiv XY$ concur, or that $A,B',S$ are collinear.\n\nThus, we have $DB'\\parallel KS\\equiv KV$, and so by homothety the circles $\\odot (ABD), \\odot (ASK)$ are tangent at $A$, as needed."
+        },
+        {
+            "author": {
+                "name": "HamstPan38825",
+                "id": 560465
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Aug 3, 2021, 11:30 PM",
+                "year": 2021,
+                "month": 8,
+                "day": 3,
+                "hour": 23,
+                "minute": 30,
+                "formatted": "03.08.2021 23:30"
+            },
+            "text": "\n[asy][asy]\nsize(400);\npair NN = dir(270); pair B = dir(196); pair C = dir(344), O = origin;\npair X1 = extension(C, O, (-50, -50), (-50, 50));\npair X2 [] = intersectionpoints(O--X1, circle(NN, abs(B-NN)));\npair Q = X2[0];\npair X3 = dir(degrees(C-Q)+90) + Q;\npair X4 [] = intersectionpoints(Q--X3, unitcircle);\npair A = X4[0];\npair M = (A+B)/2; \npair I = incenter(A, B, C), D = extension(A, I, B, C), J = (C+D)/2;\npair CC = 2*NN - C;\npair R = extension(B, CC, Q, C);\npair Z = extension(D, CC, A, J);\npair P = extension(NN, J, B, Z);\npair X6 = extension(M, O, (50, -50), (50, 50));\npair X5 [] = intersectionpoints(X6--M, circumcircle(B, Z, C));\npair X = X5[1], Y = X5[0]; pair M1 = (A+C)/2;\ndraw(A--B--C--cycle, red);\ndraw(circumcircle(A, B, C), green);\ndraw(circumcircle(A, M, Q), orange+dashed);\ndraw(circumcircle(B, I, C), purple);\ndraw(circumcircle(A, B, D), blue);\ndraw(circumcircle(A, X, D), yellow);\ndraw(circumcircle(R, Q, D), gray+dashed);\ndraw(A--NN, magenta);\ndraw(B--NN--C, cyan);\ndraw(CC--R--C--cycle, brown+linewidth(1));\ndraw(P--X--NN--Y--cycle, orange+linewidth(1));\ndraw(M--Y, springgreen);\ndraw(NN--P, pink);\ndraw(A--P--NN--B, lightolive);\ndraw(A--Q, dashed);\ndot(\"$A$\", A, N);\ndot(\"$B$\", B, SW);\ndot(\"$C$\", C, SE);\ndot(\"$D$\", D, SE);\ndot(\"$N$\", NN, S);\ndot(\"$Y$\", Y, SE);\ndot(\"$J$\", J, S);\ndot(\"$Z$\", Z, SE);\ndot(\"$O$\", O, N);\ndot(\"$Q$\", Q, S);\ndot(\"$X$\", X, N);\ndot(\"$I$\", I, NE);\ndot(\"$M$\", M, NW);\ndot(\"$M_1$\", M1, NE);\ndot(\"$R$\", R, NW);\ndot(\"$P$\", P, NE);\ndot(\"$C'$\", CC, SW);\n[/asy][/asy]\n\nLet $P$ be a point on $(ABC)$ such that $\\overline{PN} \\parallel \\overline{AB}$, where $N$ is the midpoint of minor arc $BC$, and let $M_1$ be the midpoint of $\\overline{AC}$. It is well-known that $(BIC)$ has center $N$. We will show that $PX$ and $PY$ are tangents to $\\omega$, whilst $PA$ and $PD$ are tangents to $\\gamma$.\n\nClaim. $PXNY$ is a rhombus.\n\nProof. First, observe that $P$ and $N$ are symmetric around line $\\overline{XY}$, because $\\overline{XY}$ is the perpendicular bisector of $\\overline{AB}$.\n\nFrom this, it follows that $\\overline{PN} \\perp \\overline{XY}$. But since $X$ and $Y$ are two points in a circle centered at $N$, it follows that $\\overline{PN}$ bisects $\\overline{XY}$. The claim follows. $\\blacksquare$\n\nClaim. $\\angle AQC = 90^{\\circ}$.\n\nProof. Observe that by definition, $$\\measuredangle AQM = \\measuredangle ACB = \\measuredangle AOM,$$which implies that $AMQO$ is cyclic. The claim follows as a corollary. $\\blacksquare$\n\nClaim. The triangles $NOC$ and $QNC$ are similar.\n\nProof. This follows because $ON=OC$ and $QN = NC$ by definition. $\\blacksquare$\n\nFrom the second claim we obtain $CO \\cdot CQ = CN^2$. But then, $$CN^2 = CO \\cdot CQ = CM_1 \\cdot CA = \\frac 12 CA^2 = \\frac 12 PN^2,$$by power of a point $C$ with respect to the circumcircle of cyclic $(AMM_1QO)$. ($CA = PN$ follows because $PANC$ is an isosceles trapezoid, by construction.)\n\nBut $PN^2 = XY^2$, so it follows that $XY = \\sqrt 2 CN = \\sqrt 2 YN$. From here, we deduce that $PXNY$ is actually a square, because $XNY$ is isosceles. Hence, it follows that $\\overline{PX}$ and $\\overline{PY}$ are tangents to $\\omega$, finishing the first part. $\\square$\n\nNext, we show that $\\overline{PA}$ is tangent to $\\gamma$. This is simply because $$\\measuredangle BAP = \\measuredangle BNP = \\measuredangle ANC = \\measuredangle ABD,$$by the definition of arc midpoint $N$ and the well-known similarity $\\triangle ABD \\sim \\triangle ANC$. $\\blacksquare$\n\nThe final part of the problem lies in the following claims:\n\nClaim. $P$ is the center of $(AXY)$.\n\nBecause $N$ is the center of $(ABC)$, and $(BIC)$ and $(AXY)$ are images of each other under reflection about $\\overline{XY}$, the center of $(AXY)$ is the image of $N$ under reflection about $\\overline{XY}$. This point is precisely $P$ by definition, proving the claim. $\\blacksquare$\n\nClaim. Let $Z$ be the intersection of $(ABD)$ and $(BIC)$ that is not $B$. Then $Z$ is the reflection of $D$ over line $\\overline{OM}$.\n\nProof. Observe that the images of $N$ and $B$ under reflection about $\\overline{OM}$ are $P$ and $A$, respectively, by definition. Therefore, since $D$ lies on the line $\\overline{AN}$, $D'$ must lie on the line $\\overline{BP}$. Moreover, since $ABDD'$ is an isosceles trapezoid, $D'$ must also lie on $(ABD)$.\n\nNow we show that $D'=Z$. Because $PA=PX$, and $\\overline{PA}$ and $\\overline{PX}$ are tangents to $(ABD)$ and $(BIC)$, respectively, $BP$ is the radical axis of $(ABD)$ and $(AIC)$. Then, $D'$ is the intersection of the radical axis of $(ABD)$ and $(AIC)$ and $(ABD)$. However, this point is precisely $Z$, so indeed $D'=Z$, proving the claim. $\\blacksquare$\n\nTo finish, notice that because $D'$ lies on $(BIC)$, the reflection of $D'$ over $\\overline{XY}$, $D$, will lie on $(AXY)$, because $(AXY)$ and $(BIC)$ are images under reflection about $\\overline{XY}$. Then, since the center of $(AXY)$ is $P$, we indeed have $$PA=PD,$$so $\\overline{PD}$ must be a tangent to $\\gamma$. This completes the proof. $\\square$\n\nRemarks. There are many more interesting observations that come from this configuration, that are not particularly useful to solving the problem, but are nontrivial corollaries of the problem. Some of them include\n\nLine $AQ$ meets $(BIC)$ again at the $C$-antipode $C'$;\nIf we let $R = \\overline{BC'} \\cap \\overline{QC}$, $\\triangle RC'C$ is isosceles.\nLines $\\overline{RN}, \\overline{QC'}, \\overline{BC}$ concur at the orthocenter of $\\triangle RCC'$.\nThe lines $\\overline{PN}, \\overline{XY}, \\overline{BC}, \\overline{AL}$ concur, where $L$ is the intersection point of $(AXY)$ and $\\omega$ that is not $X$.\nThe lines $\\overline{AD}, \\overline{BP}, \\overline{XY}$ concur.\nThe lines $\\overline{AF}$ and $\\overline{PD}$ meet on $\\Gamma$;\nThe lines $\\overline{AJ}$ and $\\overline{PC}$ meet on $\\omega$.\n$\\overline{AF}$ and $\\overline{AJ}$ are isogonal in $\\triangle ABC$.\n\nand so on..."
+        },
+        {
+            "author": {
+                "name": "guptaamitu1",
+                "id": 601913
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Sep 9, 2021, 1:07 PM",
+                "year": 2021,
+                "month": 9,
+                "day": 9,
+                "hour": 13,
+                "minute": 7,
+                "formatted": "09.09.2021 13:07"
+            },
+            "text": "A very fast proof:\n\nOur notations and diagram will be similar to Evan's one. Let $L$ denote the center of $\\omega$, which is the midpoint of minor arc $BC$ ; $E = \\overline{OM} \\cap \\overline{BC}$, $K = \\overline{LE} \\cap \\Gamma$ and $E',Q'$ be the reflection of $A$ in points $E,Q$, respectively.\nSince $\\angle AQM = \\angle ACB = \\angle AOM$, so points $A,M,Q,O$ lie on the circle with diameter $\\overline{AO}$. It follows that $Q' \\in \\Gamma$.\n[asy][asy] size(9cm); pair L = dir(270); pair B = dir(196); pair C = L*L/B; real r = 2**0.5 * abs(C-L);\n\npair A = IP(unitcircle, CR(C, r)); draw(unitcircle, lightblue); draw(A--B--C--cycle, lightblue);\n\npair M = midpoint(A--B); pair O = origin,Q=foot(A,O,C); pair E = extension(M, O, B, C); pair K = 2*E-L; pair X = IP(M--O, CP(L, B)); pair Y = 2*E-X,Qp=2*Q-A,Ep=2*E-A;\n\ndraw(CP(L,B,-40,160),heavygreen);\n\n pair D = extension(A, L, B, C); \n\ndraw(A--K, red); draw(B--L, heavycyan); draw(K--D, red); draw(C--L, heavycyan);draw(Y--K--X,red+dashed);\n\ndraw(A--L, heavycyan); draw(K--C, heavycyan);  draw(A--Q--C, orange);  draw(K--L, purple);\n\ndot(\"$L$\", L, dir(L)); dot(\"$B$\", B, dir(B)); dot(\"$C$\", C, dir(C)); dot(\"$A$\", A, dir(A)); dot(\"$M$\", M, dir(M));  dot(\"$O$\", O, dir(45)); dot(\"$E$\", E, dir(210)); dot(\"$K$\", K, dir(K)); dot(\"$X$\", X, dir(100));dot(\"$Y$\",Y,dir(Y)); dot(\"$D$\", D, dir(245)); dot(\"$Q$\", Q, dir(Q));dot(\"$E'$\",Ep,dir(Ep));dot(\"$Q'$\",Qp,dir(Qp));draw(A--Qp,orange);draw(A--Ep,purple);draw(Y--M,purple);\ndraw(circumcircle(A,B,D),heavygreen);\n[/asy][/asy]\nClaim:(Key Claim)  $\\angle LEO = 90^\\circ$.\n\nproof: Let $\\Phi$ be the inversion at $A$ with squared radius $AB  \\cdot AC$ composed with reflection in angle bisector of $\\angle BAC$. Note that $\\overline{AQ},\\overline{AE}$ are isogonal wrt $\\angle BAC$ (as $\\angle QAC = \\angle EAB = \\angle ABC$) so $\\Phi(Q') = E$ (as $Q' \\in \\Gamma$). Consequently, $\\Phi(Q) = E'$ and since $\\Phi$ fixes $\\omega$, so $\\boxed{E' \\in \\omega}$. Then since $EB=EA=EE'$, so $\\overline{LE'}$ is the perpendicular bisector of segment $BE'$ and thus $\\overline{LE} \\perp \\overline{BE'}$ and since $\\overline{BE'} \\parallel \\overline{ME}$, so we are done. $\\square$\n\nAs $K$ is image of $E$ under inversion wrt $\\omega$, so it follows that $K$ is the polar to line $OM$ wrt $\\omega$ which implies $\\overline{KX},\\overline{KY}$ are tangent to $\\omega$. Now by shooting lemma $LD \\cdot LA = LE \\cdot LK$ so quad $ADEK$ is cyclic. So $\\angle KAD = \\angle XED = \\angle ABD$ so $\\overline{KA}$ is tangent to $\\gamma$. Also, as $\\angle AED = 180^\\circ - 2 \\angle B, \\angle LED = \\angle B$, so $\\overline{LE} \\equiv \\overline{KE}$ is the external angle bisector of $\\angle AED$ which implies $KA = KD$. Hence both of $\\overline{KA},\\overline{KD}$ are tangent to $\\gamma$, which completes the proof of the problem. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "i3435",
+                "id": 398167
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "Apr 27, 2022, 11:01 PM",
+                "year": 2022,
+                "month": 4,
+                "day": 27,
+                "hour": 23,
+                "minute": 1,
+                "formatted": "27.04.2022 23:01"
+            },
+            "text": "I skip over a lot of the angle chasing but hopefully this makes sense.\n\nLet $N$ be the midpoint of $AC$. $A,Q,M,O$ are cyclic, so $\\angle OMA=90$, so $\\angle CMA=90$ and $\\overline{CO}$ is the radical axis of $(BIC)$, $(AC)$. Let $L$ be the midpoint of $(BIC)$. $\\overline{LN}\\perp\\overline{CO}$, so $\\angle CLN=\\angle LAC$. Let $P$ be the $L$-dumpty point of $\\triangle LAC$. $\\angle PCL=\\angle PLA=\\angle CLN=\\angle LAC$. $A,P,O,C$ are cyclic, so this angle condition means that $P\\in \\overline{BC}$, $P-O-N$, $\\angle OPL=90$. $\\angle APL=180-\\angle CLA$ and $\\angle DPL=\\angle CLA$. Let $P'$ be the inversion of $P$ in $(BIC)$. $LC^2=LP\\cdot LP'$, so $P'$ is on $\\Gamma$. $D$ goes to $A$ under the inversion, so by angle chasing $P'$ is the intersection of the $4$ desired lines."
+        },
+        {
+            "author": {
+                "name": "MarkBcc168",
+                "id": 276783
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Jul 7, 2022, 5:57 PM",
+                "year": 2022,
+                "month": 7,
+                "day": 7,
+                "hour": 17,
+                "minute": 57,
+                "formatted": "07.07.2022 17:57"
+            },
+            "text": "Let $L$ be the center of $\\odot(BIC)$. The angle condition implies that $A,Q,O,M$ are concyclic, so as $\\angle AQC = \\angle AMO = 90^\\circ$. Combining with $\\angle BQC = 90^\\circ + \\tfrac{\\angle A}{2}$, we have $\\angle BQA = 180^\\circ - \\tfrac{\\angle A}{2}$, so $\\odot(BQA)$ is tangent to $AD$. Inverting this around $\\odot(BIC)$ gives $\\odot(BQD)$ is tangent to $AD$. Thus, $Q$ is the Humpty point of $\\triangle ABD$, implying that $BQ$ bisects $AD$.\n\nNow, let the tangent to $\\odot(ABD)$ at $A$ meet $\\odot(ABC)$ again at $T$. Since $\\angle TAM = \\angle B = \\angle AMC$, we have that $ATCM$ is an isosceles trapezoid, or $\\angle ABT = \\angle MBC = \\tfrac{\\angle A}{2} = \\angle QBC$, so $BT$ is $B$-symmedian of $\\triangle ABD$, implying that $BT$ is tangent.\n\nFinally, we show that $TX$ and $TY$ are tangent. In doing so, let $S$ be the center of $\\odot(ABD)$, noticing that $SB$ is tangent to $\\odot(BIC)$. Moreover, since $\\odot(BIC)$ is the $B$-Apollonius circle of $\\triangle BAD$, it must intersect $\\odot(ABD)$ again at point $K\\in BT$. Then, $S$ is the polar of $BK$, which passes through $T$, so by La Hire's theorem, the polar of $T$ w.r.t. $\\odot(BIC)$ passes through $S$. Finally, we note that since $AT=MB$, we have $MT\\parallel AB \\perp XY$, done."
+        },
+        {
+            "author": {
+                "name": "Pitchu-25",
+                "id": 565141
+            },
+            "post_number": 25,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/9/4/a2b78f2fd5e956edee79b41adda4fe9f33355d.png",
+                    "name": "USA TSTST 2018 3.png"
+                }
+            ],
+            "date": {
+                "str": "May 23, 2023, 10:41 PM",
+                "year": 2023,
+                "month": 5,
+                "day": 23,
+                "hour": 22,
+                "minute": 41,
+                "formatted": "23.05.2023 22:41"
+            },
+            "text": "Such a nice problem !\n\nLet $S$ be the midpoint of arc $BC$ of $(ABC)$ not containing $A$, and let $I_A$ be the excenter opposite $A$.\nFirst note that the problem condition gives $\\angle AQM=\\angle ACB=\\angle AOM$, hence $A,Q,M$ and $O$ are concyclic and therefore we have $\\angle AQO=\\angle AMO=90$.\nNow let line $(CO)$ cut $(ABC)$ again at point $P$. We have the following claim :\n\nClaim : Point $P$ lies on the perpendicular bisector of $AD$.\nProof :  Note that $\\triangle PAC$ has a right angle at $A$ and $Q$ is the foot of the $A$-altitude, hence we have $PA^2=PQ\\cdot PC$.\nIt follows that $P$ lies on the radical axis of circle $(BIC)$ and the circle-point $A$.\nNow let $N$ be the midpoint of $AD$. Since $A,D,I$ and $I_A$ form a harmonic bundle, we have by Mac Laurin that $NA^2=NI\\cdot NI_A$, i.e. $N$ also lies on the radical axis.\nOur $2$ circles are therefore centered at $A$ and $S$ respectively and have line $PN$ as their radical axis, thus $PN\\perp \\overline{A-D-I}$, and the claim follows.\n$\\square$\n\nWe then naturally introduce point $R$, defined as the common point of $(ABC)$ with the perpendicular bisector of $AD$ other than $P$. We claim $R$ is actually the point of interest.\n\nClaim :  Lines $RA$ and $RD$ are tangent to circle $(BAD)$.\nProof : By simple angle chasing we get that line $RA$ is tangent to $(BAD)$. The other tangency follows from the fact that $RA=RD$. $\\square$\n\nLastly, we introduce point $Z$ : the common point of line $MO$ and line $AI$.\nWe then prove the final claim :\n\nClaim : Points $Z$ and $N$ are inverse w.r.t $(BIC)$. In particular, $R$ lies on line $PR$ which is exactly the polar of $Z$.\nProof : It obviously suffices to prove that $SB^2=SN\\cdot SZ$, or in other words that line $SB$ tangent to circle $BZN$.\nAgain this is simple angle chasing : one can easily compute angle $\\angle SBZ$ in terms of elements of the triangle, and we can compute angle $\\angle SNB=\\angle DNB$ by simply noting that $P,B,D$ and $N$ are concyclic because of the two right angles. $\\square$\n\nTo complete the proof, note that $BARS$ is an isosceles trapezoid by angle chasing, so $R$ and $S$ are symmetric with respect to the perpendicular bisector of $AB$, i.e. line $XY$. It follows that $SR\\perp XY$, so $R$ lies on the perpendicular bisector of segment $XY$.\nThis finishes because the common point of the tangents to $(BIC)$ at $X$ and $Y$ must lie on line $PR$ (la hire combined with the last claim), and must also lie on the perpendicular bisector of $XY$. One single point in the plane satisfies these two properties, and this point $R$.\n\n$\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "popop614",
+                "id": 525933
+            },
+            "post_number": 26,
+            "attachments": [],
+            "date": {
+                "str": "May 30, 2023, 7:32 AM",
+                "year": 2023,
+                "month": 5,
+                "day": 30,
+                "hour": 7,
+                "minute": 32,
+                "formatted": "30.05.2023 07:32"
+            },
+            "text": "Great problem.\n\nLet $N$ be the arc midpoint of $BC$ (i.e. on line $AI$) and let $P$ be the midpoint of $AC$. Let $T$ be the point on $\\gamma$ such that $NT \\parallel AB$. Consequently by a simple angle chase $CT \\parallel AN$.\n\nLet $MO$ intersect $BC$ at $E$. By the condition, $A$ is the center of the spiral similarity sending $MQ$ to $EC$.\n\n$\\textbf{Claim.}$ $E$ is the midpoint of $CD$.\n$\\textit{Proof.}$ Constructing parallelogram $AQBQ'$ if the spiral similarity sends $Q'$ to $D$, then we're done. In particular, it remains to prove that $\\angle AQB = 180^{\\circ} - \\frac 12 \\angle A$. Indeed, note that $AOQM$ is cyclic, whence $\\angle AQB = 270^{\\circ} - \\angle BIC$ from which it is clear.\n\n$\\textbf{Claim.}$ $PN \\perp CQ$. Remark: I would consider N to be the key point in this problem as without it so many of the properties are just locked away. It took so long to notice though, I had a proof that relied on the fact that AQ=BD (extremely infeasible without bash)\n$\\textit{Proof.}$ Since $AQC$ is a right angle, $NP$ is perpendicular to the radical axis of $(AQC)$ and $(BIC)$, which is $CQ$.\n\nA quick angle chase reveals that $\\angle NPC = \\frac 12 \\angle A$, so $\\triangle NPC \\sim \\triangle PAC$. In particular,\n\\[ PC^2 = CN \\cdot CA = \\frac 12 CA \\implies \\sqrt{2} PC = CA. \\]Now because $\\triangle APC \\sim \\triangle CPD \\sim \\triangle ABD$, we must have that\n\\[ \\frac{PC}{AC} = \\frac{PD}{CD} = \\frac{BD}{AD} = \\sqrt{2}. \\]Moreover, \\[ \\frac{PD}{ED} = \\sqrt{2}, \\]as $E$ is the midpoint of $CD$ (established earlier.)\n\nTherefore, $\\triangle ADB \\sim \\triangle PDE$, so $\\angle PEB = \\angle ABC$. In particular it is easily computed that $\\angle MEP = 90^{\\circ}$. In particular, $P$, $E$, and $T$ are collinear.\n\n\nDefine $R$ as the intersection of $AE$ with $BIC$. As angle $AEB$ is bisected by $EM$, it can be concluded that $ER=EC=ED$, and hence $ARDB$ is an isosceles trapezoid, i.e. $R$ lies on $(ADB)$.\n\nNow it's easy to prove that $PB$ is tangent to $(ABD)$, implying that the circles $(BIC)$ and $(ABD)$ are orthogonal; so, by reflecting across $OM$, we find that $TA$ and $D$ are tangent to $(ABD)$.\n\nIt remains to tackle $X$ and $Y$.\n\nCompute $\\frac{PX}{PT} = \\frac{PC}{AC} = \\frac{1}{\\sqrt{2}}$. Since $P$ and $T$ are reflections of each other across $XY$ and $PX=PY$, $PXTY$ is a rhombus; from here the ratio $PX$ to $PT$ forces it to be a square, hence $TX$ and $TY$ are the tangents from $T$. We're done."
+        },
+        {
+            "author": {
+                "name": "GrantStar",
+                "id": 430450
+            },
+            "post_number": 27,
+            "attachments": [],
+            "date": {
+                "str": "Sep 30, 2023, 12:34 AM",
+                "year": 2023,
+                "month": 9,
+                "day": 30,
+                "hour": 0,
+                "minute": 34,
+                "formatted": "30.09.2023 00:34"
+            },
+            "text": "Who cares about config issues??\nDefine $F$ to be the second intersection of $(BIC)$ and $(BAD)$. Note that by orthogonal circles that we have $AFDB$ harmonic\nClaim: Let $BQ\\cap AC=H.$ Then $H$ lies on $(ABD)$.\nProof. Notice that we have \\[\\angle HBD=180^{\\circ} -\\angle BQ-\\angle CQB=180 ^{\\circ} - (90^{\\circ} +a/2)-(90^{\\circ}-1)=a/2=\\angle HAD\\]proving the lemma. $\\blacksquare$\n\nClaim: Line $AN$ is the perpendicular bisector of $FQ$ where $N$ is the arc midpoint.\nProof. We first prove that $ACSD$ is a parallelogram. This is since \\[\\measuredangle DSA=\\measuredangle QSF=\\measuredangle QBF=\\measuredangle HBF=\\measuredangle HAF=\\measuredangle HAS\\]and \\[\\measuredangle ASC=\\measuredangle FSC=\\measuredangle FBC=\\measuredangle FBD=\\measuredangle FAD=\\measuredangle SAD.\\]Now, this means that under $\\sqrt{bc}$ inversion, as $\\omega$ inverts to itself we have $Q$ is sent to $Q'$ on $\\omega$ with $\\angle AQ'M'=\\angle BCA$ but this is just $S$ by homothety. Thus $Q$ is sent to $S$ and $\\angle BAQ=\\angle JAC$ so $\\angle QAD=\\measuredangle FAD$ and pop gives $AF=AQ$. Also, trivially $N$ is on it as well. $\\blacksquare$\n\nNow, note that this implies $Q$ is the reflection of $F$ over $AD$ so it's the humpty point. In particular, we have $\\angle BAD=\\angle QBD=\\angle ABF$ so $AFDB$ is an isosceles trapezoid.\n\nNow, by symmetry $G$, the intersection of the tangents at $D,A$ lies on $\\Gamma$ and also by pascal $NG\\parallel AB,DF$.\n\nTo finish from here one could note, say that $NG, AS, BC$ concur at $J$ by symmetry and by Reim $FJNB$ cyclic and inverting that around $\\omega$ gives $J,G$ are inverses and then as $G$ is the pole of the line through $J$ perpendicular to $GN$ which is $ON$. This is line $XY$ as well, finishing."
+        },
+        {
+            "author": {
+                "name": "trk08",
+                "id": 346741
+            },
+            "post_number": 28,
+            "attachments": [],
+            "date": {
+                "str": "Jan 4, 2024, 6:10 AM",
+                "year": 2024,
+                "month": 1,
+                "day": 4,
+                "hour": 6,
+                "minute": 10,
+                "formatted": "04.01.2024 06:10"
+            },
+            "text": "Define $R$ as the point on $(ABC)$ such that $RT\\parallel AB$. Also, $P=MO\\cap BC$.\nClaim:\n$AMQO$ and $APOC$ are cyclic\nProof:\nFor $AMQO$:\n\\[\\angle AQM=\\angle ACB=\\angle AOM.\\]For $APOC$:\n\\[\\angle APC=180-\\angle APB=180-2\\angle MPB=2\\angle B=\\angle AOC\\]$\\square$\n\nTherefore:\n\\[\\angle BAQ=\\angle MOQ=\\angle COP=\\angle CAP,\\]so $AQ$ is isogonal to $AP$.\nClaim:\n$\\angle TPM=90$\nProof:\nConsider the transformation $*$ that is an inversion around $A$ with radius $\\sqrt bc$, and then reflects across $AT$. This results in $B$ and $C$ being swapped, and $\\omega$ being fixed. Therefore:\n\\[Q*=AP\\cap \\omega.\\]\n\nNote that as an inversion preserves angles, $Q*$ is the reflection of $A$ about $P$.\n\\[\\therefore BQ*\\parallel MP,\\]by homothety. Also:\n\\[BQ*\\perp TP,\\]as $PA=PB=PQ*$.\n\\[\\therefore \\angle TPM=90\\]$\\square$\nClaim:\n$TXRY$ is a square, implying that $RX$ and $RY$ are tangent to $\\omega$\nProof:\nAs $\\angle TPM=90$, and $MO$ bisects $RT$ ($RTBA$ is an isosceles trapezoid), $RXTY$ is a rhombus, and $T,P,R$ are collinear.\n\nNow, we take an inversion around $(BIC)$. This sends $BC$ to $(ABC)$, implying that $P$ goes to $R$. Therefore:\n\\[\\angle TPX=\\angle TXR=90,\\]implying that $TXRY$ is a square $\\square$\nClaim:\n$RA$ is tangent to $\\gamma$\nProof:\n\\begin{align}\n\\angle RAD & =\\angle RAT\\\\\n& =\\angle RAC+\\angle TAC\\\\\n& =\\angle RBC+\\angle TAB\\\\\n& =\\angle RBC+\\angle RAB\\\\\n&=\\angle ABD\\\\\n\\end{align}$\\square$\nClaim:\n$RA=RD$\nProof:\nNote that $PT=PR$ and $RATC$ is an isosceles trapezoid.\n\\[\\therefore \\triangle DTP\\cong \\triangle CPR,\\]\\[\\therefore DP=PC,\\]\\[\\therefore DRTC\\text{ is a parallelogram},\\]\\[\\therefore CT=DR,CT=AR,\\]\\[\\therefore DR=AR\\]$\\square$\n\nWe now finish by noting that $RD$ tangent to $(ABD)$, as desired $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "joshualiu315",
+                "id": 428306
+            },
+            "post_number": 29,
+            "attachments": [],
+            "date": {
+                "str": "Jan 10, 2024, 6:19 AM",
+                "year": 2024,
+                "month": 1,
+                "day": 10,
+                "hour": 6,
+                "minute": 19,
+                "formatted": "10.01.2024 06:19"
+            },
+            "text": "Let $J$ be the midpoint of minor arc $BC$ with respect to $\\Gamma$ and let $K$ be the point on $\\Gamma$ such that $\\overline{AB} \\parallel \\overline{JK}$ and $\\overline{AJ} \\parallel \\overline{KC}$.\n\n\nClaim 1: $JXKY$ is a rhombus, and $\\overline{KA}$ is tangent to $\\gamma$.\n\nProof: Notice that $\\overline{MO}$ is the perpendicular bisector of segment $JK$ since $\\overline{AB} \\parallel \\overline{JK}$. Hence, the diagonals of $JXKY$ are perpendicular. Furthermore, $\\omega$ is centered at $J$ from Fact 5, so $X$ and $Y$ are symmetric around $\\overline{JK}$. This proves that $JXKY$ is a rhombus.\n\nAs for the second part, note that $AK=JB=JC$ from the defintion of point $K$, so the measure of arc $AK$ equals the measure of arc $JC$. Then, we simply have\n\n\\[\\angle KAD = \\angle KAJ = \\angle KAC+\\angle CAJ = \\angle KBC+\\angle ABK = \\angle ABD. \\ \\square\\]\n\n\nWe have\n\n\\[\\angle AQM = \\angle ACB = \\angle AOM,\\]\nmeaning that points $A$, $O$, $Q$, and $M$ are concyclic. Hence, $\\angle AQC = 90^\\circ$.\n\n\nClaim 2: $JXKY$ is a square as well.\n\nProof: Denote the midpoint of side $AC$ as $N$, and let the radius of $\\omega$ be $r$. Notice that $\\triangle QJC \\sim \\triangle JOC$, that $AC=KL$ (due to equal arc lengths), and that $AQON$ is cyclic. Hence,\n\n\\[JX^2+XK^2 = 2CJ^2 = 2 (CO \\cdot CQ) = 2 (CN \\cdot CA) = CA^2=JK^2,\\]\nproving our claim. $\\square$\n\n\nClaim 2 directly implies that $\\overline{KX}$ and $\\overline{KY}$ are tangents to $\\omega$.\n\nLet $L = \\overline{BC} \\cap \\overline{JK}$. Observe that $\\triangle JLC \\sim \\triangle JCK$, so\n\n\\[JL \\cdot JK = JC^2 = JX^2 = \\frac{1}{2}JK^2,\\]\nimplying that $L$ is the midpoint of $\\overline{JK}$. This also means that $\\overline{XY}$ passes through $L$. Thus, $DJCK$ is a parallelogram, meaning $KA = CL = KD$, which is the last desired tangency. $\\square$"
+        },
+        {
+            "author": {
+                "name": "shendrew7",
+                "id": 1053834
+            },
+            "post_number": 30,
+            "attachments": [],
+            "date": {
+                "str": "Feb 20, 2024, 7:03 AM",
+                "year": 2024,
+                "month": 2,
+                "day": 20,
+                "hour": 7,
+                "minute": 3,
+                "formatted": "20.02.2024 07:03"
+            },
+            "text": "Let $M$, $N$ be the midpoints of $AB$, $AC$, and $E = AI \\cap (ABC)$. Define $P$ as the reflection of $C$ over the perpendicular bisector of $AE$. We claim $P$ is the desired concurrence.\n\nFirst note that $ABEP$ and $APCE$ are isosceles trapezoids, inducing numerous equal lengths along with Incenter-Excenter Lemma. We also have $\\angle AQM = \\angle AOM = \\angle C$, so $AMNOQ$ is cyclic. Then\n\n$EXPY$ is a rhombus, as $XY$ is the perpendicular bisector of $PE$.\nFurther, it is a square as\n\\[PE^2 = AC^2 = 2 CN \\cdot CA = 2 CO \\cdot CQ = 2 CE^2 = 2 YE^2.\\]\n\nThis shows $P$ is the intersection of the tangents at $X$, $Y$. For circle $\\gamma$, we have\n\n$PA$ is tangent to $\\gamma$, as $\\angle PAD = \\angle AEC = \\angle ABD$.\nIt suffices to prove $PD = PA = CE$, or $CEDP$ is a parallelogram, which holds as\n\\[DE = \\frac{EC^2}{AE} = \\frac{PE \\cdot AC - AP \\cdot EC}{AE} = PC. \\quad \\blacksquare\\]\n\n"
+        },
+        {
+            "author": {
+                "name": "lnzhonglp",
+                "id": 555305
+            },
+            "post_number": 31,
+            "attachments": [],
+            "date": {
+                "str": "Jun 8, 2024, 11:39 AM",
+                "year": 2024,
+                "month": 6,
+                "day": 8,
+                "hour": 11,
+                "minute": 39,
+                "formatted": "08.06.2024 11:39"
+            },
+            "text": "Let $N$ be the midpoint of $AC$, let $E = XY \\cap BC$, and let $AI$ meet $(ABC)$ again at $M_A$. Then $\\measuredangle AQM  = \\measuredangle ACB  = \\measuredangle AOM$, so $AMQON$ is cyclic.\n\nWe first prove that the tangents to $(BIC)$ at $X$ and $Y$ concur on $(ABC)$. Let $A'$ be the reflection of $A$ over $E$. Note that $AQ$ and $AE$ are isogonal in $\\angle BAC$, since $\\measuredangle BAE = \\measuredangle QAC = \\measuredangle CBA.$ Then a $\\sqrt{bc}$ inversion maps $Q$ to $A'$, so $A'$ lies on $(BIC)$ since $(BIC)$ is fixed under this transformation. Then $BE = EA = EA'$, so $BA' \\perp EM_A$, and since $BA' \\parallel ME$, we find that $XY \\perp EM_A$, so $E$ is the midpoint of $XY$. Let the tangents to $(BIC)$ at $X$ and $Y$ meet at point $P$. Then an inversion about $(BIC)$ swaps $E$ and  $P$, and since line $BC$ is sent to $(ABC)$, we find that $P$ lies on $(ABC)$, as desired.\n\nWe now prove that $PA$ and $PD$ are tangent to $(ABD)$. Since $AB$ and $PE$ are both perpendicular to $ME$, we have $PE \\parallel AB$. From Shooting Lemma, $DM_A \\cdot AM_A = EM_A \\cdot PM_A = CM_A^2$, so $ADEP$ is cyclic. Then $\\measuredangle ABD = \\measuredangle PEC = \\measuredangle PAD$ and $\\measuredangle ABD = \\measuredangle EAB = \\measuredangle PEA = \\measuredangle PDA,$ so $PA$ and $PD$ are tangent to $(ABD)$, as desired."
+        },
+        {
+            "author": {
+                "name": "Ywgh1",
+                "id": 1054655
+            },
+            "post_number": 32,
+            "attachments": [],
+            "date": {
+                "str": "Aug 18, 2024, 9:57 PM",
+                "year": 2024,
+                "month": 8,
+                "day": 18,
+                "hour": 21,
+                "minute": 57,
+                "formatted": "18.08.2024 21:57"
+            },
+            "text": " USA TSTST 2018 p3\n\nNice problem.\nHere is a sketch of the solution.\n[asy][asy]\n /* Geogebra to Asymptote conversion, documentation at artofproblemsolving.com/Wiki go to User:Azjps/geogebra */\nimport graph; size(11.550441694268144cm); \nreal labelscalefactor = 0.5; /* changes label-to-point distance */\npen dps = linewidth(0.7) + fontsize(10); defaultpen(dps); /* default pen style */ \npen dotstyle = black; /* point style */ \nreal xmin = -14.512100812702588, xmax = 37.03834088156555, ymin = -1.2435121452445768, ymax = 23.229132456934646;  /* image dimensions */\npen qqzzcc = rgb(0.,0.6,0.8); pen zzttqq = rgb(0.6,0.2,0.); pen bfffqq = rgb(0.7490196078431373,1.,0.); pen qqwuqq = rgb(0.,0.39215686274509803,0.); pen ffdxqq = rgb(1.,0.8431372549019608,0.); pen xdxdff = rgb(0.49019607843137253,0.49019607843137253,1.); pen ffcqcb = rgb(1.,0.7529411764705882,0.796078431372549); pen qqffff = rgb(0.,1.,1.); pen ffxfqq = rgb(1.,0.4980392156862745,0.); pen ffzzff = rgb(1.,0.6,1.); \n /* draw figures */\ndraw(circle((8.1,2.14), 10.732499109292464), linewidth(1.) + qqzzcc); \ndraw((-0.5563455803473332,8.484621212063391)--(16.52684987427076,8.786407926652293), linewidth(1.) + zzttqq); \ndraw(circle((7.9434137367236985,11.0038552054926), 8.865238201074186), linewidth(1.) + bfffqq); \ndraw((5.909216998015474,19.632556845369475)--(-0.5563455803473332,8.484621212063391), linewidth(1.) + zzttqq); \ndraw((5.909216998015474,19.632556845369475)--(16.52684987427076,8.786407926652293), linewidth(1.) + zzttqq); \ndraw(circle((6.926315367369584,15.318206025431035), 4.4326191005370905), linewidth(1.) + qqwuqq); \ndraw((8.1,2.14)--(5.909216998015474,19.632556845369475), linewidth(1.) + ffdxqq); \ndraw(circle((3.274732484701834,13.711589784008872), 6.480614136994012), linewidth(1.) + blue); \ndraw((3.946808076647315,12.036339423178731)--(2.6764357088340693,14.058589028716433), linewidth(1.) + xdxdff); \ndraw((3.946808076647315,12.036339423178731)--(5.909216998015474,19.632556845369475), linewidth(1.) + ffcqcb); \ndraw((3.946808076647315,12.036339423178731)--(16.52684987427076,8.786407926652293), linewidth(1.) + qqffff); \ndraw((18.472247141109893,4.89735858652827)--(15.714888554581616,15.269605727638192), linewidth(1.) + ffxfqq); \ndraw((5.3426414134717355,12.512247141109896)--(15.714888554581616,15.269605727638192), linewidth(1.) + ffxfqq); \ndraw((18.472247141109893,4.89735858652827)--(2.6764357088340693,14.058589028716433), linewidth(1.) + red); \ndraw((5.909216998015474,19.632556845369475)--(15.714888554581616,15.269605727638192), linewidth(1.) + ffxfqq); \ndraw((7.28803868031087,8.623197800985869)--(15.714888554581616,15.269605727638192), linewidth(1.) + ffxfqq); \ndraw((5.909216998015474,19.632556845369475)--(7.9434137367236985,11.0038552054926), linewidth(1.) + xdxdff); \ndraw((6.1040745902793665,8.602282239030785)--(5.909216998015474,19.632556845369475), linewidth(1.) + xdxdff); \ndraw((8.1,2.14)--(15.714888554581616,15.269605727638192), linewidth(1.) + red); \ndraw((5.3426414134717355,12.512247141109896)--(8.1,2.14), linewidth(1.) + red); \ndraw((8.1,2.14)--(18.472247141109893,4.89735858652827), linewidth(1.) + red); \ndraw(circle((9.494810519641735,14.490597755823506), 6.268670048813578), linewidth(1.) + ffzzff); \ndraw((8.1,2.14)--(16.52684987427076,8.786407926652293), linewidth(1.) + ffxfqq); \ndraw((-0.5563455803473332,8.484621212063391)--(8.1,2.14), linewidth(1.) + ffxfqq); \ndraw((16.52684987427076,8.786407926652293)--(15.714888554581616,15.269605727638192), linewidth(1.) + ffdxqq); \n /* dots and labels */\ndot((-0.5563455803473332,8.484621212063391),dotstyle); \nlabel(\"$B$\", (-1.4468663557326382,8.387657665935633), NE * labelscalefactor); \ndot((16.52684987427076,8.786407926652293),dotstyle); \nlabel(\"$C$\", (16.986561110747623,9.019209784701548), NE * labelscalefactor); \ndot((8.1,2.14),linewidth(4.pt) + dotstyle); \nlabel(\"$L$\", (8.263247470293367,2.466856552505176), NE * labelscalefactor); \ndot((7.9434137367236985,11.0038552054926),linewidth(4.pt) + dotstyle); \nlabel(\"$O$\", (8.105359440601886,11.308586215227992), NE * labelscalefactor); \ndot((3.946808076647315,12.036339423178731),linewidth(4.pt) + dotstyle); \nlabel(\"$Q$\", (4.118686690892023,12.334858408222605), NE * labelscalefactor); \ndot((5.909216998015474,19.632556845369475),linewidth(4.pt) + dotstyle); \nlabel(\"$A$\", (6.052815054612649,19.95295584083646), NE * labelscalefactor); \ndot((2.6764357088340693,14.058589028716433),linewidth(4.pt) + dotstyle); \nlabel(\"$M$\", (2.8161104459373147,14.38740279421183), NE * labelscalefactor); \ndot((6.766271745277972,12.789305426811628),linewidth(4.pt) + dotstyle); \nlabel(\"$I$\", (6.921199217915788,13.12429855668), NE * labelscalefactor); \ndot((7.28803868031087,8.623197800985869),linewidth(4.pt) + dotstyle); \nlabel(\"$D$\", (7.434335314413097,8.94026576985581), NE * labelscalefactor); \ndot((5.3426414134717355,12.512247141109896),linewidth(4.pt) + dotstyle); \nlabel(\"$X$\", (5.500206950692471,12.80852249729704), NE * labelscalefactor); \ndot((18.472247141109893,4.89735858652827),linewidth(4.pt) + dotstyle); \nlabel(\"$Y$\", (18.644385422508158,5.2298970721060565), NE * labelscalefactor); \ndot((15.714888554581616,15.269605727638192),linewidth(4.pt) + dotstyle); \nlabel(\"$K$\", (15.881344902907264,15.571563016897922), NE * labelscalefactor); \ndot((6.1040745902793665,8.602282239030785),linewidth(4.pt) + dotstyle); \nlabel(\"$H$\", (6.250175091727,8.90079376243294), NE * labelscalefactor); \ndot((11.907444277290818,8.704802863819081),linewidth(4.pt) + dotstyle); \nlabel(\"$E$\", (12.05256018288888,9.019209784701548), NE * labelscalefactor); \nclip((xmin,ymin)--(xmin,ymax)--(xmax,ymax)--(xmax,ymin)--cycle); \n /* end of picture */\n[/asy][/asy]\n\nLet $K$ be a point such that $AL \\| KC$ and $KL \\| AB$. Then we show the following claim.\n\n Claim 1:  $KA=LC=LB=LX=LY=KY=KX.$\nProof:  we first show that $KXLY$ is a rhombus, then by some angle chase we show that $KA$ is tangent to $\\gamma$. $\\blacksquare$\n\n Claim 2: $KLXY$ is a square.\nProof:  By PoP. $\\blacksquare$\n\n Claim 3: $KD=KA.$\nProof:  By PoP. $\\blacksquare$."
+        },
+        {
+            "author": {
+                "name": "Martin2001",
+                "id": 228163
+            },
+            "post_number": 33,
+            "attachments": [],
+            "date": {
+                "str": "Aug 19, 2024, 7:34 PM",
+                "year": 2024,
+                "month": 8,
+                "day": 19,
+                "hour": 19,
+                "minute": 34,
+                "formatted": "19.08.2024 19:34"
+            },
+            "text": "$L$ is center of $(BIC),$ $K$ is where $\\overline{KL}\\| \\overline{AB}, \\overline{KC} \\| \\overline{AL}.$ Then note that $KXLY$ is rhombus by lengths and angle chasing. Note taht $LC=KX$ as well. Thus we want to prove $KXLY$ is square, which is simply by showing $KL= \\sqrt{2} LC$ by using the fact that $\\triangle LQC, \\triangle LOC$ are isosceles$.\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "awesomehuman",
+                "id": 344559
+            },
+            "post_number": 34,
+            "attachments": [],
+            "date": {
+                "str": "Sep 14, 2024, 10:01 PM",
+                "year": 2024,
+                "month": 9,
+                "day": 14,
+                "hour": 22,
+                "minute": 1,
+                "formatted": "14.09.2024 22:01"
+            },
+            "text": "Because $\\angle A\\neq 60$, $Q\\neq O$. Let $E$ be the center of $\\omega$ (equivalently, the arc midpoint of $BC$). Let $N$ be the midpoint of $AC$. Let $K$ be the point on $\\Gamma$ such that $EK\\parallel AB$. Let $R = KE\\cap BC$. We have\n\\[\\angle MQA = \\angle BCA = \\angle MOA.\\]Therefore, $MQOA$ is cyclic. So, $\\angle AQC = \\angle AQO = \\angle AMO = 90^\\circ$. Therefore, $Q$ is on $(AC)$. So, $QC$ is the radical axis of $\\omega$ and $(AC)$. So, $O$ is on the radical axis of $\\omega$ and $(AC)$. Therefore,\n\n\\[\\text{Pow}_\\omega (O) = \\text{Pow}_{(AC)} (O)\\]\\[ON^2 - CN^2 = OC^2 - EC^2\\]\\[OC^2 - 2CN^2 = OC^2 - EC^2\\]\\[\\frac{AC^2}2 = EC^2\\]\\[AC = \\sqrt{2}EC.\\]\nClaim:\n$R$ is on $MO$\n\nProof:\nBecause $KA = BE = CE$, $KC\\parallel AE$. We have\n\\[\\angle RCE = \\angle BAE = \\angle EKC.\\]Therefore, $\\triangle RCE \\sim \\triangle CKE$. We have\n\\[ER = \\frac{EC^2}{EK} = \\frac{EC^2}{AC} = \\frac12AC = \\frac12EK.\\]So, $R$ is the midpoint of $EK$. So, $R$ is on the perpendicular bisector of $KE$, which is the perpendicular bisector of $AB$, which is $MO$.\n\nClaim:\n$K$ is the pole of $XY$ with respect to $\\omega$.\n\nProof:\nSince $ER \\parallel AB \\perp XY$, $R$ is the midpoint of $XY$. So, it suffices to show that inversion about $\\omega$ swaps $R$ and $K$. Because $R$ is the intersection of $BC$ and $ER$, the inverse of $R$ is the intersection of $\\Gamma$ and $ER$, which is $K$.\n\nClaim:\n$KA$ and $KD$ are tangent to $\\gamma$\n\nProof:\nBecause $CD$ bisects $KE$ and $CK \\parallel ED$, $CKDE$ is a parallelogram. So,\n\\[\\angle KDA = \\angle CEA = \\angle CBA = \\angle DBA.\\]So, $KD$ is tangent to $\\gamma$. We have\n\\[\\angle KAD = \\angle KAE = \\angle AEC = \\angle ABC = \\angle ABD.\\]So, $KA$ is tangent to $\\gamma$.\n\nTherefore, the four given tangents concur at $K$, which is on $\\Gamma$."
+        },
+        {
+            "author": {
+                "name": "SomeonesPenguin",
+                "id": 1158656
+            },
+            "post_number": 35,
+            "attachments": [],
+            "date": {
+                "str": "Sep 20, 2024, 6:05 PM",
+                "year": 2024,
+                "month": 9,
+                "day": 20,
+                "hour": 18,
+                "minute": 5,
+                "formatted": "20.09.2024 18:05"
+            },
+            "text": "Fun problem!\n\nClaim 1. $(ABD)$ is the $B$-Apollonian circle of $\\triangle BXY$. (This is true without the angle condition)\n\nProof: Let $MO$ intersect $(ABD)$ at $E$ and $F$ and let $G$ be the center of this circle. It suffices to prove that $GB$ is tangent to $(BIC)$. Notice that $\\angle BGD=A\\Rightarrow \\angle GBI=\\angle GBC-\\angle IBC=C/2$. $\\square$\n\n\n[asy][asy]\n     /* Geogebra to Asymptote conversion, documentation at artofproblemsolving.com/Wiki go to User:Azjps/geogebra */\nimport graph; size(12cm); \nreal labelscalefactor = 0.5; /* changes label-to-point distance */\npen dps = linewidth(0.7) + fontsize(10); defaultpen(dps); /* default pen style */ \npen dotstyle = black; /* point style */ \nreal xmin = 9.574376232695768, xmax = 35.39148632139925, ymin = -10.858555769218876, ymax = 2.7438891793940954;  /* image dimensions */\npen qqzzcc = rgb(0.,0.6,0.8); \n\ndraw((24.,0.)--(18.,-7.)--(27.,-7.)--cycle, linewidth(0.8) + qqzzcc); \n /* draw figures */\ndraw((24.,0.)--(18.,-7.), linewidth(0.8) + qqzzcc); \ndraw((18.,-7.)--(27.,-7.), linewidth(0.8) + qqzzcc); \ndraw((27.,-7.)--(24.,0.), linewidth(0.8) + qqzzcc); \ndraw(circle((22.5,-4.785714285714286), 5.015282766154845), linewidth(0.8)); \ndraw(circle((22.5,-9.800997051869128), 5.300526811985722), linewidth(0.8)); \ndraw((24.,0.)--(22.5,-9.800997051869132), linewidth(0.8)); \ndraw(circle((20.464340212305366,-3.0408630391188822), 4.663447025216459), linewidth(0.8)); \ndraw((22.178594294998966,-4.510223681427682)--(18.,-7.), linewidth(0.8)); \ndraw((18.,-7.)--(27.77768514449523,-9.309444409567337), linewidth(0.8)); \ndraw((16.923587268628975,-0.0059319445391192716)--(27.77768514449523,-9.309444409567337), linewidth(0.8)); \ndraw((20.464340212305366,-3.0408630391188822)--(18.,-7.), linewidth(0.8)); \n /* dots and labels */\ndot((24.,0.),dotstyle); \nlabel(\"$A$\", (24.046937093001386,0.11151319338721262), NE * labelscalefactor); \ndot((18.,-7.),dotstyle); \nlabel(\"$B$\", (17.346857327328012,-7.179837864087919), NE * labelscalefactor); \ndot((27.,-7.),dotstyle); \nlabel(\"$C$\", (27.14277921933558,-6.993470602011856), NE * labelscalefactor); \ndot((22.5,-4.785714285714286),linewidth(4.pt) + dotstyle); \nlabel(\"$O$\", (22.24901602983429,-5.301659634583531), NE * labelscalefactor); \ndot((23.30188567571449,-4.561477622793264),linewidth(4.pt) + dotstyle); \nlabel(\"$I$\", (23.342033063275696,-4.4703629998297885), NE * labelscalefactor); \ndot((22.928680424610725,-7.),linewidth(4.pt) + dotstyle); \nlabel(\"$D$\", (22.967552797483922,-7.415498852940784), NE * labelscalefactor); \ndot((22.5,-9.800997051869132),linewidth(4.pt) + dotstyle); \nlabel(\"$N$\", (22.24901602983429,-10.213086720914626), NE * labelscalefactor); \ndot((21.,-3.5),linewidth(4.pt) + dotstyle); \nlabel(\"$M$\", (21.24008084120273,-3.6130069552412494), NE * labelscalefactor); \ndot((22.178594294998966,-4.510223681427682),linewidth(4.pt) + dotstyle); \nlabel(\"$X$\", (22.218592265900373,-4.426306497971932), NE * labelscalefactor); \ndot((27.77768514449523,-9.309444409567337),linewidth(4.pt) + dotstyle); \nlabel(\"$Y$\", (27.82478212731252,-9.217451075013749), NE * labelscalefactor); \ndot((24.005093155981754,-6.075794133698647),linewidth(4.pt) + dotstyle); \nlabel(\"$E$\", (24.346937093001386,-6.190312313925813), NE * labelscalefactor); \ndot((16.923587268628975,-0.0059319445391192716),linewidth(4.pt) + dotstyle); \nlabel(\"$F$\", (16.364854419351074,0.17847081699382077), NE * labelscalefactor); \ndot((20.464340212305366,-3.0408630391188822),linewidth(4.pt) + dotstyle); \nlabel(\"$G$\", (20.51140281890846,-2.9504136857337637), NE * labelscalefactor); \nclip((xmin,ymin)--(xmin,ymax)--(xmax,ymax)--(xmax,ymin)--cycle); \n /* end of picture */\n[/asy][/asy]\n\nClaim 2. $\\angle AQC=90^\\circ$\n\nProof: Let $\\angle MQB=x$. From ratio lemma, we have: $$\\frac{\\sin C}{\\sin x}=\\frac{BQ}{AQ}$$From LOS in $\\triangle AQC$ and $\\triangle BQC$ we get: $$\\frac{BQ}{AQ}=\\frac{\\sin A\\cos A\\cos(B+\\frac{A}{2}-x)}{\\sin B\\cos B\\cos \\frac{A}{2}}$$\nTherefore, $$\\sin C\\sin B\\cos B\\cos \\frac{A}{2}=\\sin A\\cos A\\cos(B+\\frac{A}{2}-x)\\sin x$$\nNow, $\\cos(B+\\frac{A}{2}-x)\\sin x$ is increasing hence the equation has at most $1$ solution so it suffices to check it for $x=B+\\frac{A}{2}$, this is left as an exercise. $\\square$\n\nClaim 3. $S\\in XY\\cap BC$ is the midpoint of $XY$.\n\nProof: Let $P$ be the isogonal conjugate of $Q$ wrt $\\triangle ABC$. Note that from Claim 2, we know every angle involving point $Q$ so a quick angle chase gives $\\angle DBP=\\angle QBA=B-\\frac{A}{2}$ and $\\angle BAP=\\angle QAC=B$ so $\\angle DAP=B-\\frac{A}{2}$, hence $P$ lies on $(BDA)$. Now $\\angle ACP=\\angle BCQ=90^\\circ-B$ so $CP\\perp AB$ and since $\\angle PBC=B-\\frac{A}{2}$, we get that $P$ lies on $(BIC)$. Also, since $\\triangle ASB$ is isosceles and $\\angle BAS=B$, we have $\\overline{A-P-S}$.\n\nNow from Claim 1, we know that $BP$ is the $B$-symmedian in $\\triangle BXY$. We also have that $\\angle BYS=\\angle BYX=\\angle BPX$ and $\\measuredangle BSY= \\measuredangle XSB=\\measuredangle PCB=\\measuredangle BXP$, hence $\\triangle BXP\\sim \\triangle BSY$ so $BP$ and $BS$ are isogonal in $\\angle XBY$, hence $S$ is the midpoint of $XY$. $\\square$\n\nWe can finally finish the problem. Let $\\{N,T\\}=NS\\cap (ABC)$ and notice that $T$ is the symmetric of $N$ in $XY$. PoP gives $XS=SN$, hence $NXTY$ is a square so $TX$ and $TY$ are tangent to $(BXY)$. We also have $\\angle NBC=\\angle BAN$ so $NB$ and $NP$ are tangent to $(ABD)$. Therefore, reflecting across $MO$ gives that $TA$ and $TD$ are tangent to $(ABD)$. $\\blacksquare$\n\n[asy][asy]\n     /* Geogebra to Asymptote conversion, documentation at artofproblemsolving.com/Wiki go to User:Azjps/geogebra */\nimport graph; size(12cm); \nreal labelscalefactor = 0.5; /* changes label-to-point distance */\npen dps = linewidth(0.7) + fontsize(10); defaultpen(dps); /* default pen style */ \npen dotstyle = black; /* point style */ \nreal xmin = 7.746808274616942, xmax = 40.886825822447946, ymin = -15.809589035765393, ymax = 1.6511284009118148;  /* image dimensions */\npen qqzzcc = rgb(0.,0.6,0.8); \n\ndraw((23.844013239452686,-3.5824750216139964)--(18.,-11.)--(28.,-11.)--cycle, linewidth(0.8) + qqzzcc); \n /* draw figures */\ndraw((23.844013239452686,-3.5824750216139964)--(18.,-11.), linewidth(0.8) + qqzzcc); \ndraw((18.,-11.)--(28.,-11.), linewidth(0.8) + qqzzcc); \ndraw((28.,-11.)--(23.844013239452686,-3.5824750216139964), linewidth(0.8) + qqzzcc); \ndraw(circle((23.,-8.928417144337091), 5.412158121108115), linewidth(0.8)); \ndraw(circle((23.,-14.340575265445192), 6.013272245965939), linewidth(0.8)); \ndraw((23.844013239452686,-3.5824750216139964)--(23.,-14.34057526544519), linewidth(0.8)); \ndraw(circle((20.631040317877716,-7.061995152312377), 4.736059051015864), linewidth(0.8)); \ndraw((20.922006619726343,-7.291237510806998)--(28.971517563892615,-13.633170792582476), linewidth(0.8)); \ndraw((23.844013239452686,-3.5824750216139964)--(25.629360500578684,-11.), linewidth(0.8)); \ndraw((20.922006619726343,-7.291237510806998)--(21.827646586272994,-8.442691697806142), linewidth(0.8)); \ndraw((21.827646586272994,-8.442691697806142)--(23.844013239452686,-3.5824750216139964), linewidth(0.8)); \ndraw((18.,-11.)--(21.827646586272994,-8.442691697806142), linewidth(0.8)); \ndraw((21.827646586272994,-8.442691697806142)--(28.,-11.), linewidth(0.8)); \ndraw((18.,-11.)--(28.971517563892615,-13.633170792582476), linewidth(0.8)); \ndraw((28.,-11.)--(25.07777102245801,-8.697676127383454), linewidth(0.8)); \n /* dots and labels */\ndot((23.844013239452686,-3.5824750216139964),dotstyle); \nlabel(\"$A$\", (23.906808299007235,-3.466911851782233), NE * labelscalefactor); \ndot((18.,-11.),dotstyle); \nlabel(\"$B$\", (17.457709426933298,-11.216728136143065), NE * labelscalefactor); \ndot((28.,-11.),dotstyle); \nlabel(\"$C$\", (28.190692819908595,-11.129833998081056), NE * labelscalefactor); \ndot((23.262080635755428,-11.),linewidth(4.pt) + dotstyle); \nlabel(\"$D$\", (23.355417222059533,-11.485354558245793), NE * labelscalefactor); \ndot((23.470318537144518,-8.345723842955852),linewidth(4.pt) + dotstyle); \nlabel(\"$I$\", (23.60990541142001,-8.231496285920063), NE * labelscalefactor); \ndot((23.,-14.34057526544519),linewidth(4.pt) + dotstyle); \nlabel(\"$N$\", (23.05851433447231,-14.226106968633532), NE * labelscalefactor); \ndot((20.922006619726343,-7.291237510806998),linewidth(4.pt) + dotstyle); \nlabel(\"$M$\", (20.582258862970266,-7.114575899282411), NE * labelscalefactor); \ndot((23.,-8.928417144337091),linewidth(4.pt) + dotstyle); \nlabel(\"$O$\", (23.05851433447231,-8.81116382835226), NE * labelscalefactor); \ndot((22.290367498066242,-8.369322062280599),linewidth(4.pt) + dotstyle); \nlabel(\"$X$\", (22.29504976639088,-8.24563451866231), NE * labelscalefactor); \ndot((28.971517563892615,-13.633170792582476),linewidth(4.pt) + dotstyle); \nlabel(\"$Y$\", (28.99966919862955,-13.872651150077314), NE * labelscalefactor); \ndot((21.827646586272994,-8.442691697806142),linewidth(4.pt) + dotstyle); \nlabel(\"$Q$\", (21.61538222395868,-8.954610897383266), NE * labelscalefactor); \ndot((25.07777102245801,-8.697676127383454),linewidth(4.pt) + dotstyle); \nlabel(\"$P$\", (24.52682579805766,-8.995993224805753), NE * labelscalefactor); \ndot((25.629360500578684,-11.),linewidth(4.pt) + dotstyle); \nlabel(\"$S$\", (25.47615213339684,-11.541907489214787), NE * labelscalefactor); \ndot((28.25872100115737,-7.659424734554809),linewidth(4.pt) + dotstyle); \nlabel(\"$T$\", (28.317936914588834,-7.552861114292122), NE * labelscalefactor); \nclip((xmin,ymin)--(xmin,ymax)--(xmax,ymax)--(xmax,ymin)--cycle); \n /* end of picture */\n[/asy][/asy]"
+        },
+        {
+            "author": {
+                "name": "kiemsibongtoi",
+                "id": 1047141
+            },
+            "post_number": 36,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/0/f/b43e8aa0912b7154af333a9d1293ba9e5fef4d.pdf",
+                    "name": "p3-usatstst-18.pdf (76kb)"
+                }
+            ],
+            "date": {
+                "str": "Nov 1, 2024, 3:54 PM",
+                "year": 2024,
+                "month": 11,
+                "day": 1,
+                "hour": 15,
+                "minute": 54,
+                "formatted": "01.11.2024 15:54"
+            },
+            "text": "\n\nv_Enhance wrote:\nLet $ABC$ be an acute triangle with incenter $I$, circumcenter $O$, and circumcircle $\\Gamma$. Let $M$ be the midpoint of $\\overline{AB}$. Ray $AI$ meets $\\overline{BC}$ at $D$. Denote by $\\omega$ and $\\gamma$ the circumcircles of $\\triangle BIC$ and $\\triangle BAD$, respectively. Line $MO$ meets $\\omega$ at $X$ and $Y$, while line $CO$ meets $\\omega$ at $C$ and $Q$. Assume that $Q$ lies inside $\\triangle ABC$ and $\\angle AQM = \\angle ACB$.\n\nConsider the tangents to $\\omega$ at $X$ and $Y$ and the tangents to $\\gamma$ at $A$ and $D$. Given that $\\angle BAC \\neq 60^{\\circ}$, prove that these four lines are concurrent on $\\Gamma$.\n\nEvan Chen and Yannick Yao\n\n\nClaim 1 : Let $P$ be the second intersection of line $AQ$ and $\\Gamma$. Then $PD$ is tangent with $\\gamma$\n\n$\\textit{Prove : }$\n\n$\\, \\,$Let $E$ be the second intersection of line $AD$ and $\\Gamma$; $L$ be the second intersection of line $AQ$ and $\\omega$\n\n$\\, \\,$Cuz $\\angle APB = \\angle ACB = \\angle AQM$ so $MQ$ $\\|$ $BP$. Which means $Q$ is the midpoint of $AP$\n\n$\\, \\,$Concurently, cuz $\\angle CQL = \\angle OQP = 90^\\circ$ so $CL$ is diameter of $\\omega$\n\n$\\, \\,$Cuz $OC \\perp AP$ so $BC$ bisects $\\angle ABP$. And $\\angle LBC = 90^\\circ$ so $BL$ is the extorior bisector of $\\angle ABP$\n\n$\\, \\,$Therefore, we have :\n\n$\\hspace{1cm}$ $\\dfrac{BP}{AP} = \\dfrac{LP}{LA} = \\dfrac{LP}{LC} .\\dfrac{AE}{LA} .\\dfrac{LC}{AE}$\n\n$\\hspace{1.8cm}$ $= \\dfrac{EP}{AC} .\\dfrac{CE}{AC} .\\dfrac{LC}{AE} $ (Cuz $\\triangle CAE \\sim \\triangle CLA$ follow shooting lemma, $\\triangle LPE \\sim \\triangle LCA$ )\n\n$\\hspace{1.8cm}$ $= \\dfrac{EP}{AE}$ (Cuz $CA^2 = CE. CL$ follow shooting lemma )   (*)\n\n$\\hspace{1.8cm}$ $= \\dfrac{EP}{EQ} .\\dfrac{EC}{AE} = \\dfrac{\\sin \\angle EQP}{\\sin \\angle EPQ}. \\dfrac{EC}{AE} $ (Use Sin theorem for $\\triangle EPQ$ )\n\n$\\hspace{1.8cm}$ $= \\dfrac{\\sin \\angle EAC}{\\sin \\angle ECA} .\\dfrac{EC}{AE} $ (Cuz $\\angle EQP = 90^\\circ - \\angle EQC = 90^\\circ - \\angle OCB - \\angle ECB = \\angle BAC - \\angle ECB = \\angle EAC$ )\n\n$\\hspace{1.8cm}$ $= \\left( \\dfrac{EC}{AE} \\right)^2 = \\left( \\dfrac{BD}{AB} \\right)^2 $ (Cuz $\\triangle ABD \\sim \\triangle AEC$)\n\n$\\, \\,$So we have that $\\dfrac{BP}{AB} = \\left( \\dfrac{BD}{AB} \\right)^2 \\Leftrightarrow \\dfrac{BP}{BD} = \\dfrac{BD}{BA} $\n\n$\\, \\,$Combine with $\\angle PBD = \\angle DBA$, we see that $\\triangle BPD \\sim \\triangle BDA$\n\n$\\, \\,$Lead to $\\angle BAD = \\angle BDP$, so PD is tangent with $\\gamma$\n\nClaim 2 : Let $S$ be the second intersection of line $PD$ and $\\Gamma$; $R$ be the second intersection of line $SC$ and $\\omega$\n\n$\\hspace{1.75cm}$ $W$ be the midpoint of segment $DC$\n\nThen lines $AR$, $ES$, $XY$ concur at $W$\n\n$\\textit{Prove : }$\n\n$\\, \\,$Cuz $\\angle DEP = \\angle ACP = 180^\\circ - \\angle ABP = 180^\\circ - 2\\angle ABD = 180^\\circ - 2\\angle PDE$ so $\\triangle DEP$ is a isosceles  triangle at $E$\n\n$\\, \\,$Lead to $\\angle SAE = \\angle SPE = \\angle EDP = \\angle ABC = \\angle AEC$, so ASCE is a isosceles trapezoid\n\n$\\, \\,$Combine with $EC$ $\\|$ $DP$ and $EC = ER$ we see that $ASRE$, $DSCE$ are parallelograms\n\n$\\, \\,$Therefore $ACRD$ is a paralellogram. Include, we proved that $AR$, $ES$ passes through $W$\n\n$\\, \\,$Next, let $W'$ be the intersection of lines $XY$, $BC$ and $J$ be the circumcenter of $\\triangle ABD$\n\n$\\, \\,$Cuz $XY$ is the perpendicular bisector of segment $AB$ so $\\triangle AW'B$ is a isosceles triangle at $W'$\n\n$\\, \\,$Lead to $\\angle W'AB = \\angle W'BA = \\angle PBC = \\angle PAC$. So $AW'$ is the reflection of $AO$ through the internal bisector of $\\angle BAC$\n\n$\\, \\,$Cuz $\\dfrac{BP}{BA} = \\dfrac{EP}{EA}$ from (*) so $ABPE$ is a harmonic quadrillateral\n\n$\\, \\,$Reflect through internal bisector of $\\angle BAC$, we have $A(dW'CD) = A(APBE) = -1 $ (With $d$ is the lie passes through $A$ and parallel $BC$)\n\n$\\, \\,$Therefore $W'$ is the midpoint of segment $DC$. Which means $XY$ passes through $W$\n\nFrom these claims, I will prove that $SA$, $SD$ is tangent with $\\gamma$ and $SX$, $SY$ is tangent with $\\omega$ :\n\n$\\, \\,$Let $K$ be the intersection of lines $AR$, $BS$\n\n$\\, \\,$Follow Reim theorem for $AD$, $BK$, $CR$, we see that $K$ lie of $\\gamma$\n\n$\\, \\,$Cuz $EB^2 = ED.EA$ follow shooting lemma so $EB$ tangent with $\\gamma$, which means $JB$, $JK$ are tangent with $\\omega$\n\n$\\, \\,$    but $J$, $X$, $Y$ all lie on perpendicular bisector of segment $AB$\n\n$\\, \\,$So $BXKY$ is a harmonic quadrilateral.\n\n$\\, \\,$Lead to $(XYCR) = P(XYCR) = P(YXBK)$, which means $CXRY$ is a harmonic quadrillateral too!\n\n$\\, \\,$Combine with $S$ is the intersection of lines $CR$, $BK$, we see that $SX$, $SY$ tangent with $\\omega$\n\n$\\, \\,$At the end, we ez to see that $SD$, $SA$ are tangent with $\\gamma$. Done "
+        }
+    ]
+}

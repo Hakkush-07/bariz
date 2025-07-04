@@ -1,0 +1,480 @@
+{
+    "source": "USA TSTST 2017 Problem 3, by Linus Hamilton and Calvin Deng",
+    "tags": [
+        "algebra",
+        "TSTST 2017",
+        "Tstst",
+        "USA TSTST"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "tastymath75025",
+                "id": 150426
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jun 29, 2017, 6:00 AM",
+                "year": 2017,
+                "month": 6,
+                "day": 29,
+                "hour": 6,
+                "minute": 0,
+                "formatted": "29.06.2017 06:00"
+            },
+            "text": "Consider solutions to the equation \\[x^2-cx+1 = \\dfrac{f(x)}{g(x)},\\]where $f$ and $g$ are polynomials with nonnegative real coefficients. For each $c>0$, determine the minimum possible degree of $f$, or show that no such $f,g$ exist.\n\nProposed by Linus Hamilton and Calvin Deng"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jun 29, 2017, 6:01 AM",
+                "year": 2017,
+                "month": 6,
+                "day": 29,
+                "hour": 6,
+                "minute": 1,
+                "formatted": "29.06.2017 06:01"
+            },
+            "text": "First, if $c \\ge 2$ then we claim no such $f$ and $g$ exist. Indeed, one simply takes $x=1$ to get $f(1)/g(1) \\le 0$, impossible.\n\nFor $c < 2$, let $c = 2 \\cos \\theta$. We claim that $f$ exists and has minimum degree equal to $n$, where $n$ is defined as the smallest integer satisfying $\\sin n\\theta \\le 0$. In other words  \\[ n = \\left\\lceil \\frac{\\pi}{\\arccos(c/2)} \\right\\rceil. \\]\nFirst we show that this is necessary. To see it, write explicitly \\[ g(x) = a_0 + a_1 x + a_2 x^2 + \\dots + a_{n-2} x^{n-2} \\]with each $a_i \\ge 0$, and $a_{n-2} \\neq 0$. Assume that $n$ is such that $\\sin(k\\theta) \\ge 0$ for $k=1,\\dots,n-1$. Then, we have the following system of inequalities: \\begin{align*} \ta_1 &\\ge 2 \\cos \\theta \\cdot a_0 \\\\ \ta_0 + a_2 &\\ge 2 \\cos \\theta \\cdot a_1 \\\\ \ta_1 + a_3 &\\ge 2 \\cos \\theta \\cdot a_2 \\\\ \t&\\vdots \\\\ \ta_{n-5} + a_{n-3} &\\ge 2 \\cos \\theta \\cdot a_{n-4} \\\\ \ta_{n-4} + a_{n-2} &\\ge 2 \\cos \\theta \\cdot a_{n-3} \\\\ \ta_{n-3} &\\ge 2 \\cos \\theta \\cdot a_{n-2}. \\end{align*}Now, multiply the first equation by $\\sin\\theta$, the second equation by $\\sin2\\theta$, et cetera, up to $\\sin\\left( (n-1)\\theta \\right)$. This choice of weights is selected since we have \\[ \\sin \\left( k\\theta \\right) + \\sin\\left( (k+2)\\theta \\right) \t= 2 \\sin\\left( (k+1)\\theta \\right) \\cos \\theta \\]so that summing the entire expression  cancels nearly all terms and leaves only \\[ \\sin\\left( (n-2)\\theta \\right) a_{n-2} \t\\ge \\sin\\left( (n-1)\\theta  \\right) \\cdot 2\\cos\\theta \\cdot a_{n-2} \\]and so by dividing by $a_{n-2}$ and using the same identity gives us $\\sin(n\\theta) \\le 0$, as claimed.\n\nRemark:  Calvin Deng points out that a cleaner proof of the lower bound is to take $\\alpha = \\cos \\theta + i \\sin \\theta$. Then $f(\\alpha) = 0$, but by condition the imaginary part of $f(\\alpha)$ is apparently strictly positive, contradiction.\n\nThis bound is best possible, because the example \\[ a_k = \\frac{\\sin\\left( (k+1)\\theta \\right)}{\\sin\\theta} \\ge 0 \\]makes all inequalities above sharp, hence giving a working pair $(f,g)$.\n\nRemark:  \tGuessing that $c < 2$ works at all (and realizing $c \\ge 2$ fails) \tis the first part of the problem.\n\nThe introduction of trigonometry into the solution may seem magical, \tbut is motivated in one of two ways:\n\nCalvin Deng points out that it's possible to \t\tguess the answer from small cases: \t\tFor $c \\le 1$ we have $n = 3$, tight at $\\frac{x^3+1}{x+1} = x^2-x+1$, \t\tand essentially the ``sharpest $n=3$ example''. \t\tA similar example exists at $n = 4$ with \t\t$\\frac{x^4+1}{x^2+\\sqrt 2 x+1} = x^2-\\sqrt2x+1$ \t\tby the Sophie-Germain identity.\n\nThe thresholds $c \\le 1$ for $n = 3$, $c \\le \\sqrt 2$ for $n = 4$, \t\tand $c \\le 2$ for $n < \\infty$ suggest the unusual form of the \t\tanswer via trigonometry.\n\nOne may imagine trying to construct a polynomial \t\trecursively / greedily by making all inequalities above hold \t\t(again the ``sharpest situation'' in which $f$ has few coefficients). \t\tIf one sets $c = 2t$, then we have  \t\t\\[ a_0 = 0, \\quad a_1 = 2t, \\quad a_2 = 4t^2-1, \\quad \t\t\ta_3 = 8t^2-4t, \\quad \\dots \\]which are the Chebyshev polynomials of the second type. \t\tThis means that trigonometry is essentially mandatory. \t\t(One may also run into this when by using standard linear recursion techniques, \t\tand noting that the characteristic polynomial \t\thas two conjugate complex roots.)\n\n\n\n\nRemark:  \tMitchell Lee notes that an IMO longlist problem from 1997 notes that \tif $P(x)$ is any polynomial satisfying $P(x) > 0$ for $x > 0$ \tthen $(x+1)^n P(x)$ has nonnegative coefficients \tfor large enough $n$. \tThis show that $f$ and $g$ at least exist for $c \\le 2$, \tbut provides no way of finding the best possible $\\deg f$.\n\nMeghal Gupta also points out that showing $f$ and $g$ exist \tis possible in the following way: \t\\[ \\left( x^2-1.99x+1 \\right) \\left( x^2+1.99x+1 \\right) \t\t= \\left( x^4 - 1.9601x + 1 \\right) \\]and so on, repeatedly multiplying by the ``conjugate'' \tuntil all coefficients become positive. \tTo my best knowledge, this also does not give any way \tof actually minimizing $\\deg f$."
+        },
+        {
+            "author": {
+                "name": "62861",
+                "id": 62861
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jun 30, 2017, 4:02 AM",
+                "year": 2017,
+                "month": 6,
+                "day": 30,
+                "hour": 4,
+                "minute": 2,
+                "formatted": "30.06.2017 04:02"
+            },
+            "text": "\n\nv_Enhance wrote:\nMeghal Gupta also points out that showing $f$ and $g$ exist is possible in the following way: \\[ \\left( x^2-1.99x+1 \\right) \\left( x^2+1.99x+1 \\right) \t\t= \\left( x^4 - 1.9601x + 1 \\right) \\]and so on, repeatedly multiplying by the ``conjugate'' until all coefficients become positive. To my best knowledge, this also does not give any way of actually minimizing $\\deg f$.\n\n\nIt might not give a way to minimize $\\deg f$, but this shows that (for example) that if $c \\le \\sqrt{2 + \\sqrt{2 + \\sqrt{2}}}$, then $\\deg f \\le 16$. Now, the expression $\\sqrt{2 + \\sqrt{2 + \\sqrt{\\cdots + \\sqrt{2}}}}$ (where there are $n$ square roots) is equal to $2 \\cos \\tfrac{\\pi}{2^{n + 1}}$, which provides strong motivation to consider trigonometry, as now we have $c \\le 2 \\cos \\tfrac{\\pi}{2^n}$ implies $\\deg f \\le 2^n$; guessing the answer from here is not difficult."
+        },
+        {
+            "author": {
+                "name": "Konigsberg",
+                "id": 153511
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jul 7, 2017, 6:36 PM",
+                "year": 2017,
+                "month": 7,
+                "day": 7,
+                "hour": 18,
+                "minute": 36,
+                "formatted": "07.07.2017 18:36"
+            },
+            "text": "\n\nv_Enhance wrote:\nThe thresholds $c \\le 1$ for $n = 3$, $c \\le \\sqrt 2$ for $n = 4$, and $c \\le 2$ for $n < \\infty$ suggest the unusual form of the answer via trigonometry\n\n\nHow are these values enough - it took me up to $c \\le \\frac{\\sqrt{5}+1}{2}$ for $n=5$ and $c \\le \\sqrt{3}$ for $n=6$ to think of $n = \\left\\lceil \\frac{\\pi}{\\arccos(c/2)} \\right\\rceil$. Whoops."
+        },
+        {
+            "author": {
+                "name": "tastymath75025",
+                "id": 150426
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jul 7, 2017, 8:05 PM",
+                "year": 2017,
+                "month": 7,
+                "day": 7,
+                "hour": 20,
+                "minute": 5,
+                "formatted": "07.07.2017 20:05"
+            },
+            "text": "The fastest way to see that trig is needed, in my opinion, is to consider what the polynomial $f$ is at the boundaries $c=1, \\sqrt{2}, \\dfrac{\\sqrt{5}+1}{2}$. At these values $f$ is equal to $x^3+1, x^4+1, x^5+1$. But factoring $x^n+1$ is easy with roots of unity, and you can easily see that $x^2 - 2\\cos \\dfrac{\\pi}{n}x+1$ divides $f=x^n+1$, at which point it is immediate what the answer is."
+        },
+        {
+            "author": {
+                "name": "meagain",
+                "id": 179866
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jul 7, 2017, 10:19 PM",
+                "year": 2017,
+                "month": 7,
+                "day": 7,
+                "hour": 22,
+                "minute": 19,
+                "formatted": "07.07.2017 22:19"
+            },
+            "text": "What does TSTST stand for?"
+        },
+        {
+            "author": {
+                "name": "adamov1",
+                "id": 226061
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jul 7, 2017, 11:16 PM",
+                "year": 2017,
+                "month": 7,
+                "day": 7,
+                "hour": 23,
+                "minute": 16,
+                "formatted": "07.07.2017 23:16"
+            },
+            "text": "\n\nmeagain wrote:\nWhat does TSTST stand for?\n\n\nTeam Selection Test for the Selection Team"
+        },
+        {
+            "author": {
+                "name": "meagain",
+                "id": 179866
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Jul 7, 2017, 11:41 PM",
+                "year": 2017,
+                "month": 7,
+                "day": 7,
+                "hour": 23,
+                "minute": 41,
+                "formatted": "07.07.2017 23:41"
+            },
+            "text": "So we have some selected people and they take TST? But is not that just TST?"
+        },
+        {
+            "author": {
+                "name": "rafayaashary1",
+                "id": 214044
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Jul 7, 2017, 11:45 PM",
+                "year": 2017,
+                "month": 7,
+                "day": 7,
+                "hour": 23,
+                "minute": 45,
+                "formatted": "07.07.2017 23:45"
+            },
+            "text": "\n\nmeagain wrote:\nSo we have some selected people and they take TST? But is not that just TST?\n\nUnfortunately, the $T=TST$ conjecture is unproven. If you forward me the solution and don't show anyone else, I promise to wire you $100% "
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Jul 7, 2017, 11:51 PM",
+                "year": 2017,
+                "month": 7,
+                "day": 7,
+                "hour": 23,
+                "minute": 51,
+                "formatted": "07.07.2017 23:51"
+            },
+            "text": "\n\nmeagain wrote:\nSo we have some selected people and they take TST? But is not that just TST?\n\n\nTaken from http://web.evanchen.cc/FAQs/rules.html :\n\nQuote:\nStarting in 2011 and as of 2016, the IMO selection procedure is as follows.\n\nIn the USA the main olympiad event is the USA(J)MO held in April each year. Roughly 250 students qualify for the USAMO and 250 students qualify for the USA(J)MO via scores on previous short-answer contests. Then things get interesting:\n\n* In USAMO of year N\u22121, about 60 students in grades 11 and below, as well as the IMO team and alternate of that year, are invited to the three-week Mathematical Olympiad Summer Program, abbreviated MOP (also called MOSP in more official sources).\n* At the end of MOP, an IMO-style exam called the TSTST (yes, I know) is given. The top approximately 18 students are then selected for the year-round TST's for the IMO of year N.\n* Two TST's are given in December and January, administered by schools. Contestants also usually participate in APMO and RMM Day 1 (though this occasionally varies).\n* Finally, the USAMO of year N serves as the final TST. Student's scores over these five tests are added to select the IMO team (usually just the top six sums, but the team leader can pick otherwise.)\n\nHence the IMO selection process takes an entire year. The IMO team is known shortly after the USAMO grading in May.\n\nNote in particular that winning the USAMO is neither necessary or sufficient for qualifying for the American IMO team, since the IMO team is determined by several different exams.\n\n"
+        },
+        {
+            "author": {
+                "name": "ISE",
+                "id": 327722
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Mar 16, 2019, 2:51 PM",
+                "year": 2019,
+                "month": 3,
+                "day": 16,
+                "hour": 14,
+                "minute": 51,
+                "formatted": "16.03.2019 14:51"
+            },
+            "text": "\n\nv_Enhance wrote:\nFirst, if $c \\ge 2$ then we claim no such $f$ and $g$ exist. Indeed, one simply takes $x=1$ to get $f(1)/g(1) \\le 0$, impossible.\n\nFor $c < 2$, let $c = 2 \\cos \\theta$. We claim that $f$ exists and has minimum degree equal to $n$, where $n$ is defined as the smallest integer satisfying $\\sin n\\theta \\le 0$. In other words  \\[ n = \\left\\lceil \\frac{\\pi}{\\arccos(c/2)} \\right\\rceil. \\]\nFirst we show that this is necessary. To see it, write explicitly \\[ g(x) = a_0 + a_1 x + a_2 x^2 + \\dots + a_{n-2} x^{n-2} \\]with each $a_i \\ge 0$, and $a_{n-2} \\neq 0$. Assume that $n$ is such that $\\sin(k\\theta) \\ge 0$ for $k=1,\\dots,n-1$. Then, we have the following system of inequalities: \\begin{align*} \ta_1 &\\ge 2 \\cos \\theta \\cdot a_0 \\\\ \ta_0 + a_2 &\\ge 2 \\cos \\theta \\cdot a_1 \\\\ \ta_1 + a_3 &\\ge 2 \\cos \\theta \\cdot a_2 \\\\ \t&\\vdots \\\\ \ta_{n-5} + a_{n-3} &\\ge 2 \\cos \\theta \\cdot a_{n-4} \\\\ \ta_{n-4} + a_{n-2} &\\ge 2 \\cos \\theta \\cdot a_{n-3} \\\\ \ta_{n-3} &\\ge 2 \\cos \\theta \\cdot a_{n-2}. \\end{align*}Now, multiply the first equation by $\\sin\\theta$, the second equation by $\\sin2\\theta$, et cetera, up to $\\sin\\left( (n-1)\\theta \\right)$. This choice of weights is selected since we have \\[ \\sin \\left( k\\theta \\right) + \\sin\\left( (k+2)\\theta \\right) \t= 2 \\sin\\left( (k+1)\\theta \\right) \\cos \\theta \\]so that summing the entire expression  cancels nearly all terms and leaves only \\[ \\sin\\left( (n-2)\\theta \\right) a_{n-2} \t\\ge \\sin\\left( (n-1)\\theta  \\right) \\cdot 2\\cos\\theta \\cdot a_{n-2} \\]and so by dividing by $a_{n-2}$ and using the same identity gives us $\\sin(n\\theta) \\le 0$, as claimed.\n\nRemark:  Calvin Deng points out that a cleaner proof of the lower bound is to take $\\alpha = \\cos \\theta + i \\sin \\theta$. Then $f(\\alpha) = 0$, but by condition the imaginary part of $f(\\alpha)$ is apparently strictly positive, contradiction.\n\nThis bound is best possible, because the example \\[ a_k = \\frac{\\sin\\left( (k+1)\\theta \\right)}{\\sin\\theta} \\ge 0 \\]makes all inequalities above sharp, hence giving a working pair $(f,g)$.\n\nRemark:  \tGuessing that $c < 2$ works at all (and realizing $c \\ge 2$ fails) \tis the first part of the problem.\n\nThe introduction of trigonometry into the solution may seem magical, \tbut is motivated in one of two ways:\n\nCalvin Deng points out that it's possible to \t\tguess the answer from small cases: \t\tFor $c \\le 1$ we have $n = 3$, tight at $\\frac{x^3+1}{x+1} = x^2-x+1$, \t\tand essentially the ``sharpest $n=3$ example''. \t\tA similar example exists at $n = 4$ with \t\t$\\frac{x^4+1}{x^2+\\sqrt 2 x+1} = x^2-\\sqrt2x+1$ \t\tby the Sophie-Germain identity.\n\nThe thresholds $c \\le 1$ for $n = 3$, $c \\le \\sqrt 2$ for $n = 4$, \t\tand $c \\le 2$ for $n < \\infty$ suggest the unusual form of the \t\tanswer via trigonometry.\n\nOne may imagine trying to construct a polynomial \t\trecursively / greedily by making all inequalities above hold \t\t(again the ``sharpest situation'' in which $f$ has few coefficients). \t\tIf one sets $c = 2t$, then we have  \t\t\\[ a_0 = 0, \\quad a_1 = 2t, \\quad a_2 = 4t^2-1, \\quad \t\t\ta_3 = 8t^2-4t, \\quad \\dots \\]which are the Chebyshev polynomials of the second type. \t\tThis means that trigonometry is essentially mandatory. \t\t(One may also run into this when by using standard linear recursion techniques, \t\tand noting that the characteristic polynomial \t\thas two conjugate complex roots.)\n\n\n\n\nRemark:  \tMitchell Lee notes that an IMO longlist problem from 1997 notes that \tif $P(x)$ is any polynomial satisfying $P(x) > 0$ for $x > 0$ \tthen $(x+1)^n P(x)$ has nonnegative coefficients \tfor large enough $n$. \tThis show that $f$ and $g$ at least exist for $c \\le 2$, \tbut provides no way of finding the best possible $\\deg f$.\n\nMeghal Gupta also points out that showing $f$ and $g$ exist \tis possible in the following way: \t\\[ \\left( x^2-1.99x+1 \\right) \\left( x^2+1.99x+1 \\right) \t\t= \\left( x^4 - 1.9601x + 1 \\right) \\]and so on, repeatedly multiplying by the ``conjugate'' \tuntil all coefficients become positive. \tTo my best knowledge, this also does not give any way \tof actually minimizing $\\deg f$.\n\n\nI am curious about that how many students received some points from this question ?"
+        },
+        {
+            "author": {
+                "name": "cosinechicken",
+                "id": 215713
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Apr 15, 2019, 8:37 PM",
+                "year": 2019,
+                "month": 4,
+                "day": 15,
+                "hour": 20,
+                "minute": 37,
+                "formatted": "15.04.2019 20:37"
+            },
+            "text": "Is the following solution also correct for $c<2$?\n$n,$ the degree of $g,$ is the smallest integer such that $c-\\frac{1}{c-\\frac{1}{c-\\frac{1}{\\ddots -\\frac{1}{c}}}} \\le 0$ where there are n+1 c's"
+        },
+        {
+            "author": {
+                "name": "yayups",
+                "id": 177841
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Aug 29, 2019, 10:21 AM",
+                "year": 2019,
+                "month": 8,
+                "day": 29,
+                "hour": 10,
+                "minute": 21,
+                "formatted": "29.08.2019 10:21"
+            },
+            "text": "Start by assuming that $\\gcd(f,g)=1$ and let $f(x)=x^n+a_{n-1}x^{n-1}+\\cdots+a_1x+a_0$, $g(x)=x^{n-2}+b_{n-3}x^{n-3}+\\cdots+b_1x+b_0$.\n\nWe claim that $c\\ge 2$ fails. Suppose it works. Note that\n\\[\\frac{f(1)}{g(1)}=2-c\\le 0,\\]but $f(1)/g(1)\\ge 0$ also, so $f(1)=0$. Thus, $\\sum_{i=0}^{n-1}a_{n-1}=0$, so $a_i=0$ for all $i$, so $f\\equiv 0$, which is a contradiction. Thus, we need $c<2$.\n\nWe claim that if $c<2$, then we can find $f$, with the minimum possible degree of $f$ being $\\boxed{\\left\\lceil\\frac{\\pi}{\\cos^{-1}(c/2)}\\right\\rceil}$. First we show that we can find $f$ with degree $n=\\lceil\\pi/\\theta\\rceil$ where $c=2\\cos\\theta$ and $\\theta\\in(0,\\pi/2)$. What this boils down to is the following claim.\n\nClaim: We have\n\\[(x^2-(2\\cos\\theta)x+1)\\left(x^{n-2}+\\frac{\\sin(2\\theta)}{\\sin\\theta}x^{n-3}+\\cdots+\\frac{\\sin(n-1)\\theta)}{\\sin\\theta}\\right)=x^n-\\frac{\\sin(n\\theta)}{\\sin\\theta}x+1.\\]\nClaim: The proof is \"you just check it\". It is a bit annoying, but the key computation is that\n\\[a_k=\\frac{\\sin((n-1-k)\\theta)}{\\sin\\theta}-2\\cos\\theta\\frac{\\sin((n-k)\\theta)}{\\sin\\theta}+\\frac{\\sin((n-k+1)\\theta)}{\\sin\\theta}=0\\]for $2\\le k\\le n-1$ by using sum to product on the first and the last terms. $\\blacksquare$\n\nNow, for $n=\\lceil\\pi/\\theta\\rceil$, it is clear that this claim provides a valid construction.\n\nAll we have to do now is to show that $n\\ge \\pi/\\theta$ is required. To see this, note that $e^{i\\theta}$ is a root of $x^2-cx+1$, so it must be a root of $f$ as well. Thus, taking the imaginary part, we have\n\\[\\sum_{j=0}^n a_n\\sin(n\\theta)=0.\\]If $n<\\pi/\\theta$, then all terms except the first are positive, so $a_i=0$ for all $i\\ge 0$, so $f$ is constant, which clearly doesn't work. Thus, $n\\ge \\pi/\\theta$, as desired."
+        },
+        {
+            "author": {
+                "name": "william122",
+                "id": 218650
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Nov 2, 2019, 4:30 AM",
+                "year": 2019,
+                "month": 11,
+                "day": 2,
+                "hour": 4,
+                "minute": 30,
+                "formatted": "02.11.2019 04:30"
+            },
+            "text": "Claim: $c<2$.\nProof: If $c\\ge 2$, then $x^2-cx+1$ has a positive root, and thus $f(x)$ shares it. However, this is impossible since it has only positive coefficients.\n\nNow, I claim that the minimum degree of $f$ is given by $\\left\\lceil\\frac{n}{\\cos^{-1}(c/2)}\\right\\rceil$. First, define the sequence of polynomials $P_n(x)$, where $P_0(x)=0, P_1(x)=1$, and $P_{n+1}(x)=xP_n(x)-P_{n-1}(x)$. I claim that $P_n(2\\cos\\theta)=\\frac{\\sin n\\theta}{\\sin\\theta}$\nWe can show this with induction. The claim is clear for $n=1,2$. For higher $n$, note that $$P_{n+1}(2\\cos\\theta)=2\\cos\\theta P_{n}(2\\cos\\theta)-P_{n-1}(2\\cos\\theta)$$$$=\\frac{2\\sin n\\theta\\cos\\theta-\\sin(n-1)\\theta}{\\sin\\theta}=\\frac{\\sin(n+1)\\theta+\\sin(n-1)\\theta-\\sin(n-1)\\theta}{\\sin\\theta}$$$$=\\frac{\\sin(n+1)\\theta}{\\sin\\theta}$$as desired.\n\nThis implies that the roots of $P_n$ which lie between $0$ and $2$ are $2\\cos\\left(\\frac{k\\pi}{n}\\right)$.\n\nSuppose, now, that $g(x)=(a_nx^n+a_{n-1}x^{n-1}+\\ldots+a_0)$. Then, if $f(x)=(x^2-cx+1)g(x)$ has nonnegative coefficients, we must have that: $$a_{n-1}\\ge ca_{n},\\,a_1\\ge ca_0,a_i+a_{i+2}\\ge ca_{i+1}\\forall 0\\le i\\le n-2$$We now prove by induction that $P_{i+1}(c)\\cdot a_{i+1}\\ge P_{i+2}(c)\\cdot a_i$ for $0\\le i<n$, given that $P_i(c)>0\\forall 1\\le c\\le n+1$.\nOur base case of $i=1$ is clear. Now, note that $$a_i+a_{i-2}\\ge ca_{i-1}\\implies a_i+\\frac{P_{i-1}(c)\\cdot a_{i-1}}{P_{i}(c)}\\ge ca_{i-1}$$$$\\implies P_{i}a_i\\ge (cP_{i}(c)-P_{i-1})a_{i-1}=P_{i+1}(c)a_{i-1}$$as desired.\n\nWe continue this until we get $P_{n}(c)a_n\\ge P_{n+1}(c)a_{n-1}$. Combining with $a_{n-1}\\ge ca_n$, we need $$P_{n}(c)\\ge cP_{n+1}(c)\\implies P_{n+2}(c)\\le 0$$Writing $c=2\\cos\\theta$, $0<\\theta<\\frac{\\pi}{2}$, since we know $0<c<2$, we get $\\sin (n+2)\\theta\\le 0$.\n\nSo, $n$ has minimum $1$ when $\\theta\\ge\\frac{\\pi}{3}$, $n$ has minimum $2$ when $\\frac{\\pi}{4}\\le\\theta <\\frac{\\pi}{3}$, and so forth. In general, the minimum is $n$ if $$\\frac{\\pi}{n+2}\\le \\theta< \\frac{\\pi}{n+1}\\implies n+1<\\frac{\\pi}{\\cos^{-1}(c/2)}\\le n+2$$which gives our initial answer, as $\\deg(f)=n+2=\\left\\lceil\\frac{n}{\\cos^{-1}(c/2)}\\right\\rceil$."
+        },
+        {
+            "author": {
+                "name": "algebra_star1234",
+                "id": 240280
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Jun 18, 2020, 5:07 PM",
+                "year": 2020,
+                "month": 6,
+                "day": 18,
+                "hour": 17,
+                "minute": 7,
+                "formatted": "18.06.2020 17:07"
+            },
+            "text": "Let $f(n) = a_n x^n + a_{n-1} x^{n-1} + \\cdots + a_0$. We claim the answer is $\\left\\lceil \\frac{\\pi}{\\cos^{-1} \\left(\\frac{c}{2}\\right)} \\right\\rceil$.\n\nClaim: We must have $c < 2$.\n\nProof:  Assume that $c \\ge 2$. Then, we have $\\left(\\frac{c}{2}\\right)^2 - c \\frac{c}{2} + 1 \\le 0$, but we also know that \\[ \\frac{f \\left(\\frac{c}{2}\\right)}{g\\left(\\frac{c}{2}\\right)} > 0\\]since $\\frac{c}{2}$ is positive and $f$ and $g$ have nonnegative integer coefficients. Thus, we must have $c<2$. $\\blacksquare$\n\nClaim: The degree of $f$ is at least $\\frac{\\pi}{\\cos^{-1} \\left(\\frac{c}{2}\\right)}$.\n\nProof:  For $c <2$, the roots of $x^2 - cx + 1$ are of the form $\\cos \\theta \\pm i \\sin \\theta$ where $c = 2 \\cos \\theta$. We can rewrite the given equation as $(x^2-cx+1)g(x) = f(x)$ and plug in $\\cos \\theta + i \\sin \\theta$. We obtain $f(\\cos \\theta + i \\sin \\theta) = 0$. The imaginary part of this is \\[ \\sum_{k=0}^n a_k \\sin (k \\theta)=0.\\]For $n< \\frac{\\pi}{\\cos^{-1} \\left(\\frac{c}{2}\\right)}$, $\\sin (k\\theta)$ is always positive and $a_k$ is nonnegative, so this is not possible.  $\\blacksquare$\n\nWe can provide a construction for the degree of $n=\\left\\lceil \\frac{\\pi}{\\cos^{-1} \\left(\\frac{c}{2}\\right)} \\right\\rceil$. We can let  \\[  g(x)  = x^{n-2} + \\frac{\\sin (2\\theta)}{\\sin \\theta} x^{n-1} + \\frac{\\sin (3\\theta)}{\\sin \\theta} x^{n-2} + \\cdots + \\frac{\\sin((n-1)\\theta)}{\\sin \\theta} .\\]The coefficient of $x^i$ in $(x^2 - 2\\cos (\\theta) x+ 1)g(x)$  where $2 \\le i \\le n-1$ is \\[ \\frac{\\sin((n+1-i)\\theta)}{\\sin \\theta} - 2 \\cos \\theta \\frac{\\sin ((n-i)\\theta)}{\\sin \\theta} + \\frac{\\sin ((n-i-1)\\theta)}{\\sin \\theta} = 0\\]since $\\sin((n+1-i)\\theta) + \\sin ((n-i-1)\\theta) = 2 \\cos \\theta \\sin ((n-i)\\theta)$. We then obtain that \\[ (x^2 -2 \\cos (\\theta) x+ 1) g(x) = x^n - \\frac{ \\sin (n\\theta)}{\\sin \\theta} x+ 1 .\\]which has nonnegative coefficients for our value of $n$."
+        },
+        {
+            "author": {
+                "name": "vsamc",
+                "id": 462435
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Jul 24, 2020, 8:44 PM",
+                "year": 2020,
+                "month": 7,
+                "day": 24,
+                "hour": 20,
+                "minute": 44,
+                "formatted": "24.07.2020 20:44"
+            },
+            "text": "Oops I saw the answer(not the solution though) then I actually partially solved it lol(but didn't do equality case).\nSuch a beautiful problem, unfortunately IDK how to do equality case, can someone give me hints for that? Thanks.\n\nFirstly, let $f(x) = a_nx^n+a_{n-1}x^{n-1}+\\cdots + a_1x+a_0$. We will always use this notion throughout this work.\n\nClaim:  For $c\\geq 2$ no $f, g$ exist.\nProof:  Note that plugging in $x = 1$ implies $2 - c = \\frac{f(1)}{g(1)}$. Since $f(x), g(x)\\in \\mathbb{Z}_{\\geq 0}[x]$, we have $f(1), g(1)\\geq 0$. If $c > 2$ then $2-c < 0$ and in order for $\\frac{f(1)}{g(1)}$ to be negative, one of $f(1), g(1)$ is negative. However that is absurd since we already have $f(1), g(1) \\geq 0$. If $c = 2$ then $2-c = 0$ so it follows that $f(1) = 0$. But $f(1) = \\sum_{k=0}^{n}a_k\\geq 0$, so it follows that $a_0  = a_1 = a_2 = a_3 = \\cdots = a_{n-1} = a_n = 0$, so $f \\equiv 0$. That implies $x^2-cx+1 = 0$ for all $x$ which is absurd.\n\nClaim:  For $c < 2$, we have the minimum possible degree of $f$ is $\\left \\lceil \\frac{\\pi}{\\arccos\\left(\\frac{c}{2}\\right)}\\right \\rceil$. Here, $\\arccos$ takes its principal value.\nHalf-Proof(no construction):  Note that $g\\not \\equiv 0$ since that would imply that the RHS is undefined. With this in mind, we multiply both sides by $g(x)$ to get $g(x)(x^2-cx+1) = f(x)$. By the quadratic formula, we have the roots of $x^2-cx+1$ are $\\frac{c\\pm \\sqrt{c^2-4}}{2}=\\frac{c}{2}\\pm \\sqrt{\\frac{c^2}{4} - 1}$, but since $c < 2$, we have this is equal to $\\frac{c}{2}\\pm i\\sqrt{1-\\frac{c^2}{4}}$. Now note that the magnitude of these roots is invariant - it's always $1$. Thus we have these roots can be written as $e^{ip}$ and $e^{-ip}$ for $0< p < \\pi$(the $\\pi$ instead of $2\\pi$ since if $\\pi< p < 2\\pi$, we can swap $p$ for $-p$, also its $<$ instead of $\\geq$ since $p = 0$, $p = \\pi$ imply $c = -2, 2$ resp. both which do not work as we are given $c>0$ and we showed if $c\\leq 2$ then no solutions) since one of them is the conjugate of another. It follows that $\\cos(p) = \\frac{c}{2}\\implies 2\\cos(p) = c\\implies p = \\arccos\\left(\\frac{c}{2}\\right)$, where $\\arccos$ takes its principal value. Thus we have $g(x)(x-e^{ip})(x-e^{-ip}) = f(x)$ so since $g\\not \\equiv 0$, we must have $f(e^{ip}) = 0$, so $$\\sum_{k=0}^{n}a_ke^{ikp} = 0.$$Now assume for the sake of contradiction that $\\deg(f) < \\left \\lceil \\frac{\\pi}{\\arccos\\left(\\frac{c}{2}\\right)}\\right \\rceil = \\left \\lceil \\frac{\\pi}{p}\\right \\rceil$. Then we have $0\\leq kp<\\pi$ for all $0\\leq k\\leq n$. Now note that $\\text{Im}\\left(\\sum_{k=0}^{n}a_ke^{ikp}\\right) = \\sum_{k=0}^{n}a_k\\sin(kp)$. However since $0\\leq  kp < \\pi$ we have $\\sin(kp) > 0$,and we are given $a_k > 0$, thus $\\sum_{k=0}^{n}a_k\\sin(kp) > 0$ so we can't have $f(e^{ip}) = 0$. Thus we must have $\\deg(f)\\geq \\left \\lceil \\frac{\\pi}{\\arccos\\left(\\frac{c}{2}\\right)}\\right \\rceil$.\n\nNow I need equality case to show that lower bound can be achieved - can somebody please help? Just a hint though thanks "
+        },
+        {
+            "author": {
+                "name": "TheUltimate123",
+                "id": 265663
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Oct 6, 2020, 1:26 AM",
+                "year": 2020,
+                "month": 10,
+                "day": 6,
+                "hour": 1,
+                "minute": 26,
+                "formatted": "06.10.2020 01:26"
+            },
+            "text": "Nice problem! Solved with nukelauncher.\n\nIf \\(c\\ge2\\), we would have \\(f(1)/g(1)\\le0\\), which is absurd, so no \\(f\\), \\(g\\) exist. For \\(0<c<2\\), let \\(c=2\\cos\\theta\\) for \\(0<\\theta<\\pi/2\\). The answer is \\(\\lceil\\pi/\\theta\\rceil\\). In what follows, we let \\begin{align*}     f(x)&=a_0+a_1x+a_2x^2+\\cdots+a_nx^n,\\\\     g(x)&=b_0+b_1x+b_2x^2+\\cdots+b_{n-2}x^{n-2}. \\end{align*}\n\\bigskip\n\nProof that \\(n\\ge\\pi/\\theta\\): Observe that \\(e^{i\\theta}\\) is a root of \\(x^2-(2\\cos\\theta)x+1\\), so \\(e^{i\\theta}\\) is also a root of \\(f\\). Taking the imaginary part, \\[0=\\operatorname{Im}\\left(e^{i\\theta}\\right)=\\sum_{k=1}^na_k\\sin(k\\theta).\\](The summation starts at \\(k=1\\) since \\(a_k\\sin(k\\theta)=0\\) at \\(k=0\\).)\n\nBut note that if \\(n<\\pi/\\theta\\), then \\(\\sin(k\\theta)>0\\) for \\(1\\le k\\le n\\), which is absurd unless \\(n=0\\). In that case, \\(f\\) is constant, contradiction.\n\n\\bigskip\n\nConstruction for \\(n=\\left\\lceil\\pi/\\theta\\right\\rceil\\): With this choice of \\(n\\), we have \\(\\sin(k\\theta)>0\\) for \\(1\\le k\\le n-1\\) and \\(\\sin(n\\theta)\\le0\\). I claim that selecting \\(b_k=\\sin( (k+1)\\theta)\\) for \\(0\\le k\\le n-2\\) works. (Note that all these \\(b_k\\) are nonnegative.)\n\nFor convenience, let \\(b_j=0\\) for \\(j<0\\) and \\(j>n-2\\). Observe that \\(a_{k+1}=b_{k+1}+b_{k-1}-(2\\cos\\theta)b_k\\), so for \\(f\\) to have nonnegative coefficients, it is sufficient to verify \\[b_{k+1}+b_{k-1}\\ge(2\\cos\\theta)b_k\\quad\\text{for all }0\\le k\\le n-2.\\]Indeed, most of these are sharp: the three statements below verify the hypothesis for \\(k=0\\), \\(1\\le k\\le n-3\\), and \\(k=n-2\\) respectively: \\begin{align*}     (2\\cos\\theta)b_0&=2\\cos\\theta\\sin\\theta=\\sin2\\theta=b_1;\\\\     (2\\cos\\theta)b_k&=2\\cos\\theta\\sin( (k+1)\\theta)=\\sin( (k+2)\\theta)+\\sin(k\\theta)=b_{k+1}+b_{k-1};\\\\     (2\\cos\\theta)b_{n-2}&=2\\cos\\theta\\sin( (n-1)\\theta)=\\sin( (n-2)\\theta)+\\sin(n\\theta)\\le\\sin( (n-2)\\theta)=b_{n-3}. \\end{align*}\nIn conclusion, \\[\\Big[x^2-(2\\cos\\theta)x+1\\Big]\\cdot\\left[\\sum_{k=0}^{n-2}\\sin( (k+1)\\theta)\\cdot x^k\\right]=\\sin(\\theta)-\\sin(n\\theta)\\cdot x^{n-1}+\\sin( (n-1)\\theta)\\cdot x^n,\\]as desired.\n\nRemark[hide]I will show how the construction is derived: just as we did in the solution above, working forwards, we reduce the construction to finding a sequence of nonnegative reals \\(b_0\\), \\ldots, \\(b_{n-2}\\) (with \\(b_j=0\\) for all other \\(j\\)) such that     \\[b_{k+1}+b_{k-1}\\ge(2\\cos\\theta)b_k\\quad\\text{for all }0\\le k\\le n-2.\\]Now we can freely choose \\(b_{k+1}\\ge(2\\cos\\theta)b_k-b_{k-1}\\) at each \\(k\\) until \\(k=n-2\\), where the key requirement is that \\(b_{n-3}\\ge(2\\cos\\theta)b_{n-2}\\). This sort-of means we want to keep the sequence small, so let's force equality to hold for \\(1\\le k\\le n-1\\):\n\nTherefore, our sequence obeys the recurrence \\(b_{k+1}=(2\\cos\\theta)b_k-b_{k-1}\\) for \\(1\\le k\\le n-2\\). The characteristic polynomial is the familiar \\(x^2-(2\\cos\\theta)x+1\\) with roots \\(e^{i\\theta}\\) and \\(e^{-i\\theta}\\), so \\(b_k\\) is a linear combination of \\(e^{i\\theta k}\\) and \\(e^{-i\\theta k}\\).\n\nThe easy-to-think-of \\(b_k\\) are \\(\\cos k\\theta\\) and \\(\\sin k\\theta\\). The former obviously fails, but the latter almost works. At the end, we reduce \\(b_{n-3}\\ge(2\\cos\\theta)b_{n-2}\\) to     \\[\\sin( (n-3)\\theta)\\stackrel?\\ge(2\\cos\\theta)\\sin( (n-2)\\theta)=\\sin( (n-3)\\theta)+\\sin( (n-1)\\theta),\\]i.e.\\ \\(\\sin( (n-1)\\theta)\\le0\\), which is almost true but still false.\n\nSo we really just want to shift the indices. But note that \\(\\sin( (k+1)\\theta)\\) is also a linear combination of \\(e^{i\\theta k}\\) and \\(e^{-i\\theta k}\\), and it works! Amusingly enough, equality holds at \\(k=0\\) now: \\(b_1\\ge(2\\cos\\theta)b_0\\).[/hide]"
+        },
+        {
+            "author": {
+                "name": "vsamc",
+                "id": 462435
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Oct 8, 2020, 11:49 PM",
+                "year": 2020,
+                "month": 10,
+                "day": 8,
+                "hour": 23,
+                "minute": 49,
+                "formatted": "08.10.2020 23:49"
+            },
+            "text": "@above thx for showing how to get to the construction."
+        },
+        {
+            "author": {
+                "name": "mathlogician",
+                "id": 322173
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Jan 18, 2021, 7:36 AM",
+                "year": 2021,
+                "month": 1,
+                "day": 18,
+                "hour": 7,
+                "minute": 36,
+                "formatted": "18.01.2021 07:36"
+            },
+            "text": "Really nice problem!\n\nFor $c<2$, the minimum degree of $f$ is the ceiling of the value $$\\frac{\\pi}{\\arccos(\\frac{c}{2})},$$and no such polynomials $f,g$ exist for $c \\geq 2$. The latter can be checked easily by taking $x=1$, from which either $f(1)$ or $g(1)$ is non-positive. Henceforth set $c = 2 \\cos \\theta$, and let $a_k$ be the coefficient of $x^k$ in $f$.\n\nConstruction:  We show that if $n \\geq \\pi/\\theta$, then we can write $f$ and $g$ with non-negative real coefficients and degrees $n$ and $n-2$, respectively. Indeed, the polynomial $$g(x) = \\sum _{k=1} ^{n-1} \\sin(k\\theta)x^{n-k-1}$$works, which can be checked with trig identities.\n\nLower Bound: I now contend that we must have $n \\geq \\pi/\\theta$. Suppose the contrary. Remark that $e^{i \\theta}$ is a root of $f$, and thus evidently $f(e^{i \\theta})$ must have imaginary part $0$. But note that the imaginary part of $f(e^{i \\theta})$ can be also written as the sum of $a_k \\sin (k \\theta)$ for $k \\leq n$, which are all positive by hypothesis. This yields the desired contradiction."
+        },
+        {
+            "author": {
+                "name": "jj_ca888",
+                "id": 248366
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Aug 11, 2021, 3:47 AM",
+                "year": 2021,
+                "month": 8,
+                "day": 11,
+                "hour": 3,
+                "minute": 47,
+                "formatted": "11.08.2021 03:47"
+            },
+            "text": "Clearly if $c \\geq 2$ then $f, g$ do not exist as then $f(1)/g(1) = 2 - c < 0$, impossible since $f(1), g(1) > 0$ due to $f, g$ having all nonnegative real coefficients.\n\nIn the case of $c < 2$, if we let $c = 2\\cos{\\theta}$ for some $\\theta \\in [0, \\pi)$, then the minimum degree of $f$ is the least positive integer $n$ where $\\sin{(n\\theta)} \\leq 0$. FTSoC suppose $n = \\deg{f} < \\pi/\\theta$. Note that $e^{i\\theta}$ is a root of $x^2 - 2\\cos{\\theta}x + 1$ so it must be a root of $f$. If we write\\[f(x) = a_nx^n + \\ldots + a_1x + a_0\\]then since $f(e^{i\\theta}) = 0$ we have\\[\\text{Re}f(e^{i\\theta}) = \\sum_{m = 0}^{n} a_m\\cos{(m\\theta)} = \\text{Im}f(e^{i\\theta}) = \\sum_{m = 0}^n a_m\\sin{(m\\theta)} = 0.\\]Specifically, we know that $\\sin{m\\theta}$ for every $m \\leq n < \\pi/\\theta$ is $> 0$, impossible unless all $a_i$ are $0$ which would absurdly imply $f$ constant. So indeed, the bound $n \\geq \\pi/\\theta$ is necessary.\n\nNow, letting $N$ be the described least $n$ for which $\\sin{(n\\theta)} \\leq 0$, we provide a construction. I claim that the polynomial\\[g(x) = \\sum_{m = 0}^{N-2} \\left(\\frac{\\sin{((N-1-m)\\theta)}}{\\sin{\\theta}}\\right)x^m\\]yields a valid $f(x) = (x^2 - 2\\cos{\\theta} + 1)g(x)$. Indeed, one can check that this yields\\[f(x) = x^N - \\frac{\\sin{(N\\theta)}}{\\sin{\\theta}}x + 1\\]where $\\tfrac{\\sin{(N\\theta)}}{\\sin{\\theta}} \\geq 0$ by definition of $N$. We are done."
+        },
+        {
+            "author": {
+                "name": "DottedCaculator",
+                "id": 350053
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Oct 7, 2021, 7:47 PM",
+                "year": 2021,
+                "month": 10,
+                "day": 7,
+                "hour": 19,
+                "minute": 47,
+                "formatted": "07.10.2021 19:47"
+            },
+            "text": "Solution[hide]Suppose $c\\geq2$. Then, substituting $x=1$, we get $\\frac{f(1)}{g(1)}\\leq0$, which is impossible.\n\nNow, we will show that $0<c<2$ works. Suppose that $g(x)=a_{n-2}x^{n-2}+a_{n-3}x^{n-3}+\\ldots+a_1x+a_0$ and let $a_{-1}=a_{n-1}=0$. Then, we get\n\\begin{align*}\na_{n-3}+a_{n-1}&\\geq ca_{n-2}\\\\\na_{n-4}+a_{n-2}&\\geq ca_{n-3}\\\\\n&\\vdots\\\\\na_0+a_2&\\geq ca_1\\\\\na_1&\\geq ca_0.\\end{align*}\nLet $c=2\\cos\\theta$ with $0<\\theta<90^{\\circ}$, and assume without loss of generality $a_0=1$. Suppose that $m$ is the largest positive integer such that $(m+1)\\theta<180^{\\circ}$. We will show by induction that $\\sin(\\theta)a_k\\geq\\sin(i\\theta)a_{k-i+1}-\\sin((i-1)\\theta)a_{k-i}$ for $1\\leq i\\leq m+1$.\n\nBase Case: $i=1$\nThen, the equation becomes $\\sin(\\theta)a_k\\geq\\sin(\\theta)a_k$, which is true.\n\nInductive Step:\nWe have\n\\begin{align*}\n\\sin(\\theta)a_k\\geq\\sin((i-1)\\theta)a_{k-i+2}-\\sin((i-2)\\theta)a_{k-i+1}\n&\\geq\\sin((i-1)\\theta)(2\\cos\\theta a_{k-i+1}-a_{k-i})-\\sin((i-2)\\theta)a_{k-i+1}\\\\\n&=a_{k-i+1}(2\\cos\\theta\\sin((i-1)\\theta)-\\sin((i-2)\\theta))-a_{k-i}\\sin((i-1)\\theta)\\\\\n&=a_{k-i+1}(\\sin((i-1)\\theta-\\theta)+\\sin((i-1)\\theta+\\theta)-\\sin((i-2)\\theta))-a_{k-i}\\sin((i-1)\\theta)\\\\\n&=a_{k-i+1}\\sin(i\\theta)-a_{k-i}\\sin((i-1)\\theta).\n\\end{align*}\nTherefore, substituting $k=m$ and $i=m+1$, we get $\\sin(\\theta)a_m\\geq\\sin((m+1)\\theta)>0$, so $a_m>0$. Therefore, $n-1>m$, so $n\\geq m+2$. Since equality holds when $a_{n-i-1}+a_{n-i+1}=ca_{n-i}$, this means that it is possible for $n=m+2$. Since $m+1=\\left\\lceil\\frac{180^{\\circ}}\\theta\\right\\rceil-1$, this means that the minimum value of $n$ is $\\left\\lceil\\frac{180^{\\circ}}\\theta\\right\\rceil=\\boxed{\\left\\lceil\\frac{180^{\\circ}}{\\arccos\\left(\\frac c2\\right)}\\right\\rceil}$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "squareman",
+                "id": 311064
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "Jan 26, 2022, 6:11 AM",
+                "year": 2022,
+                "month": 1,
+                "day": 26,
+                "hour": 6,
+                "minute": 11,
+                "formatted": "26.01.2022 06:11"
+            },
+            "text": "Solved with rama1728. 600th post (and 69th on HSO)!\n\nIf $c \\ge 2,$ then $(1)^2 -c(1) + 1 \\le 0.$ But $f(1)/g(1)$ is positive, contradiction. If $c < 2,$ let $c = 2 \\cos(\\theta),$ where $\\theta = \\arccos(c/2).$ Note that $e^{i\\theta}$ is a root of $x^2-2\\cos(\\theta)x+1$ and thus $f(x).$\n\nLet $n$ be the degree of $f(x).$ If $n < \\frac{\\pi}{\\theta}$ then each of the nonzero and nonconstant terms will have positive imaginary part in $f(e^{i\\theta}).$ Thus $f(e^{i\\theta})$ is imaginary, contradiction.\n\nLet $n= \\left \\lceil \\frac{\\pi}{\\theta} \\right \\rceil.$ Then take\n$$f(x) = (x^2-2\\cos(\\theta)x+1)g(x) = (x^2-2\\cos(\\theta)x+1)\\bigg(x^{n-2} \\sin(\\theta)+x^{n-3} \\sin(2\\theta) + \\dots + \\sin((n-1)\\theta) \\bigg).$$The coefficients in $g(x)$ are nonnegative clearly, as are the $x^n$ and $x^0$ coefficients in $f(x).$ The coefficient of $x^{n-1}$ in $f(x)$ is $\\sin(2\\theta) - 2\\cos(\\theta)\\sin(\\theta) = 0$ and coefficient of $x$ is $\\sin((n-2)\\theta)-2\\sin((n-1)\\theta)\\cos(\\theta) = -\\sin(xk)$ which is nonnegative. All the other coefficients are $0$ by sum-to-product, so the conditions are satisfied.\n\nThus, $f(x)$ has minimum degree $\\left \\lceil \\frac{\\pi}{\\arccos(c/2)} \\right \\rceil$ if $c<2,$ and no $f,g$ exist if $c \\ge 2.$"
+        },
+        {
+            "author": {
+                "name": "MathLuis",
+                "id": 734204
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Jan 26, 2022, 7:34 AM",
+                "year": 2022,
+                "month": 1,
+                "day": 26,
+                "hour": 7,
+                "minute": 34,
+                "formatted": "26.01.2022 07:34"
+            },
+            "text": "700th post!, when u see u can actualy use complex numbers xD\nClaim 1: $c<2$\nProof: if $c \\ge 2$ then set $x=1$ to get that $0 \\ge \\frac{f(1)}{g(1)}$  which would mean that $f(1)=0$ which means that $f=0$ which is a contradiction.\nFinishing: So we need to bound $\\deg f=n$ in a way, in the complex plane, u can take a exponent to a trigonometric function hence why not trying that  and also another thing is that roots help so first let $c=2 \\cos(\\alpha)$ for $0< \\alpha<\\pi$ and now consider a root of $x^2-2 \\cos(\\alpha)x+1$ and using the quadratic formula $x=\\frac{2 \\cos(\\alpha) \\pm \\sqrt{4 \\cos^2(\\alpha)-4}}{2}=\\cos(\\alpha) \\pm i \\sin(\\alpha)$ so here we will pick the one without the negative sign becuase of our choose of $\\alpha$. Now take the imaginare part on both sides of the equation and setting $x=\\cos(\\alpha)+i \\sin(\\alpha)$ and using Movire's Formula\n$$0=\\text{Im}(f(\\cos(\\alpha)+i \\sin(\\alpha)))=\\sum_{k=1}^{n}b_k \\sin(n \\alpha)$$Now realice that becuase we set $0<\\alpha<\\pi$ we have that $n \\ge \\frac{\\pi}{\\alpha}$ hence the minimun is $n=\\left\\lceil\\frac{\\pi}{\\cos^{-1}(\\frac{c}{2})}\\right\\rceil$"
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 25,
+            "attachments": [],
+            "date": {
+                "str": "Feb 24, 2023, 7:38 PM",
+                "year": 2023,
+                "month": 2,
+                "day": 24,
+                "hour": 19,
+                "minute": 38,
+                "formatted": "24.02.2023 19:38"
+            },
+            "text": "If $c \\geq 2$ no such $(f,g)$ exist, since $f(1)/g(1)\\leq 0$, which is impossible. For $c<2$, if $c=2\\cos\\theta $, then the minimum degree of $f$ is the least integer $n$ such that $\\sin n\\theta\\leq 0$.\n\nNote that if some choice of $g$ works for some $c$, then that $g$ works for anything less than $c$, and likewise if $g$ doesn't work for $c$, then $g$ won't work for anything more than $c$.\n\nSuppose that\n$$g(x)=a_0+a_1x+\\cdots+a_{n-3}x^{n-3}+a_{n-2}x^{n-2},$$where $a_i\\geq 0$ for $0 \\leq i \\leq n-3$ and $a_{n-2}>0$. Then for $f$ to have nonnegative coefficients, it is necessary and sufficient to have all of the following inequalities:\n\\begin{align*}\na_1 &\\geq ca_0\\\\\na_0+a_2 &\\geq ca_1\\\\\na_1+a_3 &\\geq ca_2\\\\\n&\\vdots\\\\\na_{n-5}+a_{n-3} &\\geq ca_{n-4}\\\\\na_{n-4}+a_{n-2} &\\geq ca_{n-3}\\\\\na_{n-3} &\\geq ca_{n-2}.\n\\end{align*}For $c=2\\cos \\tfrac{\\pi}{n}$, taking $a_i=\\sin \\tfrac{(i+1)\\pi}{n}$ works by the product to sum formulas (we have equality everywhere), which is a construction.\nOn the other hand, suppose we drop the requirement that $a_i \\geq 0$ and only require that $a_{n-2}>0$. I claim that, up to scaling, the sequence $a_i=\\sin \\tfrac{(i+1)\\pi}{n}$ is still the only one that works for $c=2\\cos \\tfrac{\\pi}{n}$. Suppose that some sequence $c_i:=a_i+b_i$ worked, where $b_{n-2}=0$ by scaling. Then let $k \\geq 2$ be maximal such that $b_{n-k}=0$, so $b_{n-k-1}>0$. We have the inequalities\n\\begin{align*}\nb_{n-k-2}&\\geq cb_{n-k-1}\\\\\nb_{n-k-3}+b_{n-k-1}&\\geq cb_{n-k-2}\\\\\n&\\vdots\\\\\nb_1+b_3&\\geq cb_2\\\\\nb_0+b_2&\\geq cb_1\\\\\nb_1&\\geq cb_0,\n\\end{align*}so the sequence $b_0,\\ldots,b_{n-k-1}$ should form the coefficients of a working choice of $g(x)$ for $c$ such that $\\deg g\\leq n-3$. On the other hand, if we use induction, we should have already proved that if $\\deg g \\leq n-3$ we require $c \\leq 2\\cos \\tfrac{\\pi}{n-1}<2\\cos \\tfrac{\\pi}{n}$ (the base cases of $n=3$ and $n=4$ are clear by manual computation), which the existence of such a $b_i$ sequence would contradict. Thus $a_i=\\sin \\tfrac{(i+1)\\pi}{n}$ is the only choice of coefficients for $c=2\\cos \\tfrac{\\pi}{n}$, but because equality holds we cannot increase $c$ any further with this choice of coefficients. Thus we are done. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "signifance",
+                "id": 1073965
+            },
+            "post_number": 26,
+            "attachments": [],
+            "date": {
+                "str": "Dec 20, 2023, 4:47 AM",
+                "year": 2023,
+                "month": 12,
+                "day": 20,
+                "hour": 4,
+                "minute": 47,
+                "formatted": "20.12.2023 04:47"
+            },
+            "text": "hardest part is construction lol, i hope the motivation behind my thinking was clear, we only needed nonnegativity stuff. I'll remark that the construction might seem nontrivial, but by trig identities we KNOW that the coefficients of g would be of the form sin(O(i)theta)cos(O(i)theta), and indeed the simplest worked. not gonna lie i hope these dont appear in the future though, if they do im gnna get unlucky and not get construction. how many points does anyone think no construction is worth? maybe 3-4?\n\nfor obvious reasons, c<2 and we must have n>pi/theta (by the idea that cis(theta) is a root), where c=2costheta. As is, we claim the minimal degree is  $\\left \\lceil \\frac{\\pi}{\\arccos(c/2)} \\right \\rceil$ (if c<2). For xonkstrukshin, the following should be easily bashed by hand, but for the sake of completeness ill include it. take $$\\sum_{i=0}^na_ix^if(x) = (x^2-2\\cos(\\theta)x+1)g(x) = (x^2-2\\cos(\\theta)x+1)\\sum_{i=1}^{n-1}x^{n-i-1}\\sin(i\\theta):$$$$a_{n-1}=\\sin(2\\theta)-2\\cos(\\theta)\\sin(\\theta)=0,a_1=\\sin((n-2)\\theta)-2\\cos(\\theta)\\sin((n-1)\\theta)=\\tfrac12(\\sin((n-2)\\theta)-\\sin(n\\theta))$$$$\\approx\\tfrac12(1-(-0))>0,\\forall 2\\le i\\le n-2,a_i=\\sin((n-(i-1))\\theta)-2\\cos(\\theta)\\sin((n-i)\\theta)+\\sin((n-(i+1))\\theta)=0$$(by the theorem of wolfram alpha of testing small cases and generalizing, since proof is easy but bashy), so they have nonnegative coefficients as claimed.\n\ni suppose evan's solution doesn't actually have that issue, but evan, u said \"[f]irst we show this is necessary\" but u didnt show sufficiency, id like to see other constructions; i also suppose that i didnt even read evan's solution yet (i didnt) so maybe his solution shows that a specific degree is possible without needing construction\n\nnvm he literally provided the cosntucctoion by mylutiplinyg by the cosntants, i suppose thats the mtoviation"
+        },
+        {
+            "author": {
+                "name": "YaoAOPS",
+                "id": 552480
+            },
+            "post_number": 27,
+            "attachments": [],
+            "date": {
+                "str": "Dec 21, 2024, 3:08 AM",
+                "year": 2024,
+                "month": 12,
+                "day": 21,
+                "hour": 3,
+                "minute": 8,
+                "formatted": "21.12.2024 03:08"
+            },
+            "text": "Why do trig bounding when you can just use dot products? \n\n\nWe claim the answer is $\\deg f = \\left\\lceil \\frac{\\pi}{\\cos^{-1}(c/2)} \\right\\rceil$ for $c < 2$ and doesn't exist for $c \\ge 2$.\n\nClaim: This is impossible for $c \\ge 2$.\nProof. Since $c^2 \\ge 4$, $x$ has a real root $r$, but $f(r) > 0$, contradiction. $\\blacksquare$\nFix $n-1 < \\frac{\\pi}{\\cos^{-1}(c/2)} \\le n$ or $2\\cos\\left(\\frac{2\\pi}{2(n-1)}\\right) < c \\le 2\\cos\\left(\\frac{2\\pi}{2n}\\right)$.\n\nClaim: Such a polynomial pair $(f, g)$ exists of degree $n$.\nProof. Let \\[ x^n + 1 = \\left(x^2 - 2\\cos\\left(\\frac{2\\pi}{2n}\\right)x + 1\\right)P(x) \\]The coefficients of \\[ P(x) = a_{n-2}x^{n-2} + a_{n-3}x^{n-1} + \\dots + 1 \\]satisfy $a_{k+2} = ca_{k+1} - a_ k = 0$ where we take $a_0 = 1, a_1 = c$. We can solve this recurrence to get \\[ a_k = \\frac{1}{\\omega - \\omega^{-1}} \\cdot \\frac{\\omega^k - \\omega^{-k}}{2} = \\frac{1}{\\sin\\left(\\frac{2\\pi}{2n}\\right)} \\sin\\left(\\frac{2k\\pi}{2n}\\right) \\]so all coefficients of $P$ are positive.\nThen the coefficients of \\[ \\left(x^2 - cx + 1\\right)P(x) - (x^n + 1) = \\left(c - 2\\cos\\left(\\frac{2\\pi}{2n}\\right)\\right) P(x) \\ge 0 \\]are all positive which implies the result. $\\blacksquare$\n\nClaim: Such a polynomial $f$ does not exist of degree $n-1$.\nProof. FTSOC suppose that $f(x) = a_{n-1} x^{n-1} + a_{n-2}x^{n-2} + \\dots + a_0$.\nLet $t$ be a root of $x^2 - cx + 1$ in the upper half complex plane, which lies on the unit circle and between the $2n-2$th and $2n$th roots of unity. Then if we let $v_i$ denote the vector corresponding $t^i$ for $0 \\le i \\le n-1$, then \\[ a_{n-1} v_{n-1} + a_{n-2} v_{n-2} + \\dots + a_0 v_0 = 0 \\]If we let $v \\coloneq v_{n-1} + v_0$, then \\[ a_{n-1} \\langle v_{n-1}, v \\rangle + a_{n-2} \\langle v_{n-2}, \\rangle + \\dots + a_0 \\langle v_0, v \\rangle = 0 \\]which gives a contradiction since each dot product is greater than $0$. $\\blacksquare$"
+        }
+    ]
+}

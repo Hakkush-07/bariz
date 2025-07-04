@@ -1,0 +1,135 @@
+{
+    "source": "Iranian TST 2019, third exam day 2, problem 5",
+    "tags": [
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "Dadgarnia",
+                "id": 224483
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jun 24, 2019, 10:29 AM",
+                "year": 2019,
+                "month": 6,
+                "day": 24,
+                "hour": 10,
+                "minute": 29,
+                "formatted": "24.06.2019 10:29"
+            },
+            "text": "A sub-graph of a complete graph with $n$ vertices is chosen such that the number of its edges is a multiple of $3$ and degree of each vertex is an even number. Prove that we can assign a weight to each triangle of the graph such that for each edge of the chosen sub-graph, the sum of the weight of the triangles that contain that edge equals one, and for each edge that is not in the sub-graph, this sum equals zero.\n\nProposed by Morteza Saghafian"
+        },
+        {
+            "author": {
+                "name": "dgrozev",
+                "id": 96532
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jun 25, 2019, 4:05 PM",
+                "year": 2019,
+                "month": 6,
+                "day": 25,
+                "hour": 16,
+                "minute": 5,
+                "formatted": "25.06.2019 16:05"
+            },
+            "text": "Sketch: \tWe first prove the claim when the subgraph is a triangle. In that case we assign weight $1$ to this triangle and $0$ to all the remaining triangles of the complete graph. Clearly that assignment satisfies the condition.\n\nFurther, it can be proved that each (sub)graph with number of edges multiple of $3$ and all degrees even, can be constructed by adding and subtracting simple triangles. It involves some cases and may be proved via partitioning the (sub)graph into cycles.\nFinally, we sum up triangle-wise (with signs) the corresponding assignments to each simple triangle and the result follows."
+        },
+        {
+            "author": {
+                "name": "Pathological",
+                "id": 426228
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jul 5, 2019, 3:02 AM",
+                "year": 2019,
+                "month": 7,
+                "day": 5,
+                "hour": 3,
+                "minute": 2,
+                "formatted": "05.07.2019 03:02"
+            },
+            "text": "Here is a troll solution, which shows that the conditions \"number of its edges is a multiple of $3$\" and \"degree of each vertex is even\" are not necessary when $n \\ge 5.$\n\nStart by labelling every edge with the number $0$ initially. We will define an  operation  as selecting three distinct vertices $a, b, c$ and increasing the label of edges $ab, bc, ca$ by some real number $x \\in \\mathbb{R}.$ It suffices to show that we can make all labels of the edges in the sub-graph equal to $1$ and labels of all other edges equal to $0$ with a finite number of operations.\n\nFor $n \\le 4$, the only such sub-graphs are triangles, and so the problem is trivial with one operation. Otherwise, suppose that $n \\ge 5.$\n\n Lemma.  For any two edges $e_1, e_2$ and any $x \\in \\mathbb{R}^{+}$, there exists a finite number of operations which increase the label of $e_1$ by $x$, decrease the label of $e_2$ by $x$, and leave all other labels unchanged.\n\n Proof.  We consider two cases.\n\n Case 1.  $e_1, e_2$ do not share a vertex.\n\nLet $e_1 = ab, e_2 = cd$, where $a, b, c, d$ are distinct vertices. Then, apply the following four operations in order.\n\n1) Increase the labels of edges $ab, bc, ca$ by $\\frac{x}{2}$.\n2) Increase the labels of edges $ab, bd, da$ by $\\frac{x}{2}$.\n3) Decrease the labels of edges $cd, db, bc$ by $\\frac{x}{2}$.\n4) Decrease the labels of edges $cd, da, ac$ by $\\frac{x}{2}$.\n\nIt's easy to see that these four operations, when done successively, yield the desired outcome.\n\n Case 2.  $e_1, e_2$ share a vertex.\n\nLet $e_1 = ab, e_2 = ac,$ where $a, b, c$ are distinct vertices. Then, select some  other  vertices $d, e$, which exist because $n \\ge 5$. Finally, simply use Case 1 of the lemma as follows.\n\n1) Increase the label of $ab$ by $x$, and decrease the label of $de$ by $x$.\n2) Increase the label of $de$ by $x$, and decrease the label of $ac$ by $x$.\n\nIt's easy to see that the result of the successive application of the two above processes yields the desired result.\n\n$\\blacksquare$\n\nAs a result of the lemma, if we view the labels of the edges as \"wealth,\" we can now essentially distribute wealth arbitrarily amongst the edges, as long as the total wealth of all edges remains constant. Hence, if the desired total wealth is $x$, then we can simply increase $ab, bc, ca$ by $\\frac{x}{3}$ for some arbitrary three vertices $a, b, c$, and then use the lemma to distribute this wealth into the desired configuration. We are now done.\n\n$\\square$"
+        },
+        {
+            "author": {
+                "name": "lminsl",
+                "id": 245750
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Mar 4, 2020, 10:14 AM",
+                "year": 2020,
+                "month": 3,
+                "day": 4,
+                "hour": 10,
+                "minute": 14,
+                "formatted": "04.03.2020 10:14"
+            },
+            "text": "Linear Algebra \n\nWe prove the statement for general graphs with at least $7$ vertices. We have the $\\binom{n}{3}$ equations $A\\mathbf{w}=\\mathbf{b}$, where $A$ is a $\\binom{n}{2} \\times \\binom{n}{3}$ matrix such that $A_{e, T}=1$ iff $e$ is an edge of $T$, $\\mathbf{w}$ is the vector of unknown weights of all $\\binom{n}{3}$ triangles, and $\\mathbf{b}$ is an indicator vector of edges(i.e. the entry is $1$ iff the edge is in the graph). It suffices to prove that $A$ has full row rank.\n\nFTSOC suppose that $A$ is not of full row rank. Then we have a linear combination of row vector giving the zero vector. Now write these coefficients on the edges of the graph. Color the edges with positive numbers red, and black for negative values, and delete the edge otherwise. Then we have the property that for every triangle of the graph, the number of the three edges sum up to zero. We claim that this is only possible if all edges are uncolored.\n\nLet $G_1$ be the graph with red edges, and $G_2$ be the graph with black edges. Note that if two edges of a triangle are of same color, then the other edge must be present and has different color with the other two. Hence, if $\\{ v, x\\},\\{ v, y\\},\\{ v, z\\}$ are of same color, then $xyz$ is monochromatic, which is impossible. Thus we have $d_{G_1}(v) \\le 2$ and $d_{G_2}(v) \\le 2$ for every vertex $v$.\n\nNow fix a red edge $\\{x,y\\}$, then for every $v \\neq x,y$, either $\\{v,x\\}$ or $\\{v,y\\}$ is black. Hence by pigeonhole we have $$3 >\\max\\{d_{G_2}(x), d_{G_2}(y) \\} \\ge \\left\\lceil\\frac{n-2}{2}\\right\\rceil \\ge \\left\\lceil\\frac{5}{2}\\right\\rceil =3,$$a contradiction. Thus the only case is that there are no red edges at all. This holds similarly for the black edges, so all edges are uncolored. We're done."
+        },
+        {
+            "author": {
+                "name": "bumjoooon",
+                "id": 314211
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Apr 15, 2020, 8:58 AM",
+                "year": 2020,
+                "month": 4,
+                "day": 15,
+                "hour": 8,
+                "minute": 58,
+                "formatted": "15.04.2020 08:58"
+            },
+            "text": "More direct way using Linear Algebra.\n\nFor $n \\ge 5$, it is enough to show that ${n \\choose 2} \\times {n \\choose 3}$ incidence matrix[hide]Each column represent the triangle and each row represent edges. The entry is $1$ if the edge is on the triangle and $0$ if not.[/hide] between triangle and edges has a full rank. This is equivalent to \"There exists linearly independent $n \\choose 2$ columns\". From now, name each vertex by $1,2,...,n$ and denote $(a,b,c)$ to represent the column and $(a,b)$ to represent the row of corresponding triangle and edges.\n\nWe will directly give the linearly independent columns: all triangles in forms of $(1,i,j), (2,3,k)$ and $(2,4,5),(3,4,5)$.\n\nFor the sake of contradiction, assume they are linearly dependent. By definition, there exists $a_{i,j}, b_{k}, c,d$ not all zero satisfying\n$$\\sum a_{i,j} (1,i,j)+\\sum b_k (2,3,k) + c(2,4,5)+d(3,4,5)=0$$\n(1) Since $(i,j)$ only appears on $(1,i,j)$, $a_{i,j}=0$ for $3<i<j$ except for $(1,4,5)$.\n(2) Considering $(1,k), (2,k)$ and $(3,k)$ for $k>5$, we get $a_{2,k}+a_{3,k}=0$, $a_{2,k}+b_k=0$ and $a_{3,k}+b_k=0$. Therefore, $a_{2,k}=a_{3,k}=b_k=0$ for $k>5$.\n\nAfter (1),(2), the remaining columns are $(a,b,c)$ with $1 \\le a <  b< c\\le 5$. They should be linearly dependent by assumption. However, the determinant of restricted $10 \\times 10$ matrix with edges and triangles between $1,2,3,4,5$ is not zero and therefore they are in fact linearly independent.\n\nTherefore, the incidence matrix has the full rank and the problem holds for general cases: any number given for the edges."
+        },
+        {
+            "author": {
+                "name": "mathgalaxy",
+                "id": 542813
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Apr 15, 2020, 10:52 AM",
+                "year": 2020,
+                "month": 4,
+                "day": 15,
+                "hour": 10,
+                "minute": 52,
+                "formatted": "15.04.2020 10:52"
+            },
+            "text": "For $n \\ge 5$, we can prove that we can assign a weight to each triangle which satisfies the conditions.\n\nstep 1) If there are only $1$ white edge, there exists a way to assign a weight.\nLet\u2019s say there are $n$ vertexes named with $A_{1}, A_{2}, ..., A_{n}$ and only $A_{1}A_{2}$ is white.\nThen, we can assign a weight to each triangle like following.\nTriangle $A_{1}A_{2}A_{3}$, $A_{1}A_{2}A_{4}$, $A_{1}A_{2}A_{5}$, and $A_{3}A_{4}A_{5}$ are $\\frac{1}{3}$, and triangle $A_{1}A_{3}A_{4}$, $A_{1}A_{3}A_{5}$, $A_{1}A_{4}A_{5}$, $A_{2}A_{3}A_{4}$, $A_{2}A_{3}A_{5}$, and $A_{2}A_{4}A_{5}$ are $-\\frac{1}{6}$, and the others are all $0$.\n\nstep 2) For all graphs $G$, there exists a way to assign a weight.\nLet\u2019s say there are $m$ white edges named with $e_{1}, e_{2}, ..., e_{m}$ .\nAnd, $G_{i}$ is a graph which has the same vertexes as $G$ and only $e_{i}$ is white.\nBy step 1, we can assign a weight to each triangle on the graph $G_{i}$.\n\nIf the weight of $G_{1}$\u2019s triangle $A_{i}A_{j}A_{k}$, $G_{2}$\u2019s triangle $A_{i}A_{j}A_{k}$, ..., and $G_{m}$\u2019s triangle $A_{i}A_{j}A_{k}$ are assigned to  $G$\u2019s triangle $A_{i}A_{j}A_{k}$, the conditions of the problem are satisfied.\n$\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "Rickyminer",
+                "id": 412508
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Aug 7, 2020, 10:55 AM",
+                "year": 2020,
+                "month": 8,
+                "day": 7,
+                "hour": 10,
+                "minute": 55,
+                "formatted": "07.08.2020 10:55"
+            },
+            "text": "The right statement should be\n\nOfficial booklet wrote:\nA subgraph of a$ K_n$ is chosen such that the number of its edges is a multiple of $3$ and degree of each vertex is an even number. Prove that we can assign an integer weight to each triangle of the $K_n$ such that for each edge of the chosen subgraph, the sum of the weight of the triangles that contain that edge equals one, and for each edge that is not in the subgraph, this sum is zero.\n\nSo maybe OP missed the condition of integer weight. In this manner, the condition mentioned in #3 is no longer redundant."
+        }
+    ]
+}

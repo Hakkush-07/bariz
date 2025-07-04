@@ -1,0 +1,378 @@
+{
+    "source": "",
+    "tags": [
+        "induction",
+        "algebra",
+        "polynomial",
+        "combinatorics",
+        "Hi"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "MellowMelon",
+                "id": 29126
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 26, 2010, 6:53 PM",
+                "year": 2010,
+                "month": 7,
+                "day": 26,
+                "hour": 18,
+                "minute": 53,
+                "formatted": "26.07.2010 18:53"
+            },
+            "text": "Let $m,n$ be positive integers with $m \\geq n$, and let $S$ be the set of all $n$-term sequences of positive integers $(a_1, a_2, \\ldots a_n)$ such that $a_1 + a_2 + \\cdots + a_n = m$. Show that\n\\[\\sum_S 1^{a_1} 2^{a_2} \\cdots n^{a_n} =\n{n \\choose n} n^m - {n \\choose n-1} (n-1)^m + \\cdots +\n(-1)^{n-2} {n \\choose 2} 2^m + (-1)^{n-1} {n \\choose 1}.\\]"
+        },
+        {
+            "author": {
+                "name": "MellowMelon",
+                "id": 29126
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 26, 2010, 6:59 PM",
+                "year": 2010,
+                "month": 7,
+                "day": 26,
+                "hour": 18,
+                "minute": 59,
+                "formatted": "26.07.2010 18:59"
+            },
+            "text": "Got a problem onto the TST this year too.  Here are the two official solutions; the first one is how I came up with the problem. (I'm told this identity appears in Stanley's Enumerative Combinatorics though; I had niggling doubt this wasn't new...)\n\nSolution 1 (combinatorial)[hide]Let $m = k+n$, and let $T$ be the set of all $n$-term sequences of nonnegative integers $(b_1, b_2, \\ldots b_n)$ such that $b_1 + b_2 + \\cdots + b_n = k$. The problem can be rewritten as\n\\[n! \\sum_T 1^{b_1} 2^{b_2} \\cdots n^{b_n} = {n \\choose n} n^{k+n} - {n \\choose n-1} (n-1)^{k+n} + \\cdots +\n(-1)^{n-2} {n \\choose 2} 2^{k+n} + (-1)^{n-1} {n \\choose 1}.\\]\nWe will count the number of ways to color $k+n$ objects with $n$ colors such that each color is used at least once in two ways.\n\nFor the left hand side, line up the objects in some order and condition on where the first appearance of each color is. Suppose object $c_i$ is the first appearance of the $i$th color to appear. First, the order the colors appear in can be rearranged in $n!$ ways. Second, if we let $b_i = c_{i+1} - c_i$ (with $c_{n+1} = n+k+1$), then $b_i$ gives the number of objects between $c_i$ and $c_{i+1}$. Any choice of $(b_1, b_2, \\ldots b_n)$ with $b_1 + b_2 + \\cdots + b_n = k$ also gives a valid choice of the $c_i$ by letting $c_i = \\sum_{j=1}^i b_j$. Now for the $b_i$ objects in between the first appearance of color $i$ and color $i+1$, there are $i$ ways to color each one since only $i$ colors have appeared so far. Therefore, for each choice of $(b_1, b_2, \\ldots b_n)$ the number of ways is $1^{b_1} 2^{b_2} \\cdots n^{b_n}$. Summing over all possible cases and accounting for permuting the colors, we get $n! \\sum_T 1^{b_1} 2^{b_2} \\cdots n^{b_n}$.\n\nFor the right hand side, we use the principle of inclusion exclusion. The number of ways to color $k+n$ objects with $n$ colors is $n^{k+n}$. We subtract out the number of ways to do the coloring with $n-1$ of the $n$ colors, which is ${n \\choose n-1} (n-1)^{k+n}$. This overcounts the number of ways with at most $n-2$ colors, so just as in PIE we add ${n \\choose n-2} (n-2)^{k+n}$ back in. We continue this process until we get the sum\n\\[{n \\choose n} n^{k+n} - {n \\choose n-1} (n-1)^{k+n} + \\cdots +\n(-1)^{n-2} {n \\choose 2} 2^{k+n} + (-1)^{n-1} {n \\choose 1}\\]\non the right hand side.[/hide]\n\n\nSolution 2 (generating functions)[hide]Denote by $S_k$ the set of all $n$-term sequences of positive integers $(a_1, a_2, \\ldots a_n)$ such that $a_1 + a_2 + \\cdots + a_n = k$. Let $b_k = \\sum_{S_k} 1^{a_1} 2^{a_2} \\cdots n^{a_n}$, with $b_k = 0$ if $k < n$, and let $F_n(x) = b_0 + b_1 x + b_2 x^2 + \\cdots$ be a generating function for the $\\{b_i\\}$. Then\n\\begin{align*}\nF_n(x) &= (x+x^2+\\cdots)(2x+4x^2+\\cdots)\\cdots (nx+n^2x^2+\\cdots), \\\\\n&= \\frac{x}{1-x} \\frac{2x}{1-2x} \\cdots \\frac{nx}{1-nx}, \\\\\n&= \\frac{n! x^n}{(1-x)(1-2x) \\cdots (1-nx)}. \\\\\n\\end{align*}\n\nLet\n$G_0(x,y) = \\sum_{k=0}^{\\infty} y^k x^k = \\frac{1}{1-yx},$\n$G_j(x,y) = G_{j-1}(x,y+1) - G_{j-1}(x,y), \\quad j > 0.$\nUsing well-known facts about finite differences, it can be shown that the\ncoefficient of $x^k$ in $G_n(x,0)$ is\n\\[{n \\choose n} n^k - {n \\choose n-1} (n-1)^k + \\cdots +\n(-1)^{n-2} {n \\choose 2} 2^k + (-1)^{n-1} {n \\choose 1}.\\]\nSo it suffices to show that $F_n(x) = G_n(x,0)$.\n\nWe will now show by induction on $k$ that\n\\[G_k(x,y) = \\frac{k! x^k}{\\prod_{i=0}^{k} (1-(i+y)x)}.\\]\n\nThe base case, $k = 0$, is easy to verify. Assume it is true for $k$. We have\n\\begin{align*}\nG_{k+1}(x,y) &= G_k(x,y+1) - G_k(x,y), \\\\\n&= \\frac{k! x^k}{\\prod_{i=0}^{k} (1-(i+y+1)x)} -\n   \\frac{k! x^k}{\\prod_{i=0}^{k} (1-(i+y)x)}, \\\\\n&= \\frac{k! x^k (1-yx)}{\\prod_{i=0}^{k+1} (1-(i+y)x)} -\n   \\frac{k! x^k (1-(y+k+1)x)}{\\prod_{i=0}^{k+1} (1-(i+y)x)}, \\\\\n&= \\frac{k! x^k (k+1)x}{\\prod_{i=0}^{k+1} (1-(i+y)x)}, \\\\\n&= \\frac{(k+1)! x^{k+1}}{\\prod_{i=0}^{k+1} (1-(i+y)x)}, \\\\\n\\end{align*}\nwhich completes the induction. We can easily verify from the formula for $G_k$\nthat $F_n(x) = G_n(x,0)$, and the proof is complete.[/hide]"
+        },
+        {
+            "author": {
+                "name": "darij grinberg",
+                "id": 432
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Aug 2, 2010, 2:34 AM",
+                "year": 2010,
+                "month": 8,
+                "day": 2,
+                "hour": 2,
+                "minute": 34,
+                "formatted": "02.08.2010 02:34"
+            },
+            "text": "Very nice solutions! Errata:\n\nMellowMelon wrote:\nSolution 1 (combinatorial)[hide]Let $m = k+n$, and let $T$ be the set of all $n$-term sequences of nonnegative integers $(b_1, b_2, \\ldots b_n)$ such that $b_1 + b_2 + \\cdots + b_n = k$. The problem can be rewritten as\n\\[n! \\sum_T 1^{b_1} 2^{b_2} \\cdots n^{b_n} = {n \\choose n} n^{k+n} - {n \\choose n-1} (n-1)^{k+n} + \\cdots +\n(-1)^{n-2} {n \\choose 2} 2^{k+n} + (-1)^{n-1} {n \\choose 1}.\\]\nWe will count the number of ways to color $k+n$ objects with $n$ colors such that each color is used at least once in two ways.\n\nFor the left hand side, line up the objects in some order and condition on where the first appearance of each color is. Suppose object $c_i$ is the first appearance of the $i$th color to appear. First, the order the colors appear in can be rearranged in $n!$ ways. Second, if we let $b_i = c_{i+1} - c_i$[/hide]\n\n\nYou seem to want $b_i = c_{i+1} - c_i - 1$ here.\n\nMellowMelon wrote:\n(with $c_{n+1} = n+k+1$), then $b_i$ gives the number of objects between $c_i$ and $c_{i+1}$. Any choice of $(b_1, b_2, \\ldots b_n)$ with $b_1 + b_2 + \\cdots + b_n = k$ also gives a valid choice of the $c_i$ by letting $c_i = \\sum_{j=1}^i b_j$.\n\n\nShould be $c_i = \\sum_{j=1}^{i-1} \\left(b_j+1\\right)$.\n\nMellowMelon wrote:\nSolution 2 (generating functions)[hide]Denote by $S_k$ the set of all $n$-term sequences of positive integers $(a_1, a_2, \\ldots a_n)$ such that $a_1 + a_2 + \\cdots + a_n = k$. Let $b_k = \\sum_{S_k} 1^{a_1} 2^{a_2} \\cdots n^{a_n}$, with $b_k = 0$ if $k < n$, and let $F_n(x) = b_0 + b_1 x + b_2 x^2 + \\cdots$ be a generating function for the $\\{b_i\\}$. Then\n\\begin{align*}\nF_n(x) &= (x+x^2+\\cdots)(2x+4x^2+\\cdots)\\cdots (nx+n^2x^2+\\cdots), \\\\\n&= \\frac{x}{1-x} \\frac{2x}{1-2x} \\cdots \\frac{nx}{1-nx}, \\\\\n&= \\frac{n! x^n}{(1-x)(1-2x) \\cdots (1-nx)}. \\\\\n\\end{align*}[/hide]\n\n\nRedundant commata here.\n\nIf you are searching for this identity in books, the keyword is \"Stirling numbers of the second kind\"."
+        },
+        {
+            "author": {
+                "name": "Zhero",
+                "id": 35129
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Apr 4, 2011, 12:55 AM",
+                "year": 2011,
+                "month": 4,
+                "day": 4,
+                "hour": 0,
+                "minute": 55,
+                "formatted": "04.04.2011 00:55"
+            },
+            "text": "\n\nMellowMelon wrote:\nDenote by $S_k$ the set of all $n$-term sequences of positive integers $(a_1, a_2, \\ldots a_n)$ such that $a_1 + a_2 + \\cdots + a_n = k$. Let $b_k = \\sum_{S_k} 1^{a_1} 2^{a_2} \\cdots n^{a_n}$, with $b_k = 0$ if $k < n$, and let $F_n(x) = b_0 + b_1 x + b_2 x^2 + \\cdots$ be a generating function for the $\\{b_i\\}$. Then\n\\begin{align*}\nF_n(x) &= (x+x^2+\\cdots)(2x+4x^2+\\cdots)\\cdots (nx+n^2x^2+\\cdots), \\\\\n&= \\frac{x}{1-x} \\frac{2x}{1-2x} \\cdots \\frac{nx}{1-nx}, \\\\\n&= \\frac{n! x^n}{(1-x)(1-2x) \\cdots (1-nx)}. \\\\\n\\end{align*}\n\nI think a slightly more straightforward way to finish (at least for people like me who know next to nothing about generating functions) is to simply get the partial fraction expansion of the denominator.\n\nLemma: Let $Q(x) = (x-r_1)(x-r_2) \\cdots (x-r_n)$, with each $r_i$ distinct. Then for all $x \\neq r_i$,\n\\[ \\frac{1}{Q(x)} = \\sum_{i=1}^n \\frac{1}{Q'(r_i)(x-r_i)}. \\]\nProof: If we define\n\\[ f(x) = Q(x) \\sum_{i=1}^n \\frac{1}{Q'(r_i)(x-r_i)} \\]\nfor $x \\neq r_i$, then $f(r_i) = \\lim_{x \\to r_i} f(x)$, then $f$ is a polynomial (since we can cancel the linear factors $\\frac{1}{x-r_i}$ with the $Q(x)$.) It is sufficient for us to show that $f(x) = 1$ for all $x$. We note that $f$ has degree at most $n$, and that for each $1 \\leq i \\leq n$,\n\\[ f(r_i) = \\lim_{x \\to r_i} Q(x) \\frac{1}{Q'(r_i)(x-r_i)} = \\frac{1}{Q'(r_i)} \\lim_{x \\to r_i} \\frac{Q(x)}{x-r_i} = \\frac{1}{Q'(r_i)} Q'(r_i)  = 1, \\]\n(the fourth equality follows from l'Hopital's rule), so the polynomial $f(x) - 1$ has degree at most $n-1$ and at least $n$ distinct roots, so $f(x) = 1$ everywhere, as desired.\n\n\nWe wish to find the coefficient of $x^m$ in\n\\[ \\frac{n! x^n}{(1-x)(1-2x) \\cdots (1-nx)}, \\]\nwhich is the coefficient of $m-n$ in\n\\[  \\frac{1}{(\\frac{1}{1} - x)(\\frac{1}{2} - x) \\cdots (\\frac{1}{n} - x)}. \\]\n\nLet $Q(x) = (x - \\frac{1}{1})(x - \\frac{1}{2}) \\cdots (x - \\frac{1}{n})$. Then for $1 \\leq i \\leq n$, we have\n\\begin{align*}\nQ'(\\frac{1}{i}) \n&= \\prod_{1 \\leq j \\leq n, j \\neq i} \\left(\\frac{1}{i} - \\frac{1}{j} \\right) \\\\\n&= \\frac{1}{i^{n-1}}\\frac{1}{\\frac{n!}{i}} \\left( (-1)^{i-1} \\prod_{j=1}^{i-1} (i-j) \\right) \\left( \\prod_{j=i+1}^{n} (j-i) \\right)  \\\\\n&= \\frac{(i-1)! (n-i)!}{n!} \\frac{(-1)^{i-1}}{i^{n-2}} \\\\\n&= \\frac{(-1)^{i-1} }{\\binom{n}{i} i^{n-1}}.\n\\end{align*}\nHence,\n\\begin{align*}\n[x^{m-n}] \\left( \\frac{1}{(\\frac{1}{1} - x)(\\frac{1}{2} - x) \\cdots (\\frac{1}{n} - x)} \\right)\n&= [x^{m-n}] \\left( (-1)^n \\frac{1}{Q(x)} \\right) \\\\\n&= [x^{m-n}] \\left\n(\\sum_{i=1}^n \\frac{(-1)^{n+i-1} \\binom{n}{i} i^{n-1}}{x-\\frac{1}{i}} \\right)  \\\\\n&= \\sum_{i=1}^n  [x^{m-n}] \\left(\\frac{(-1)^{n-i} \\binom{n}{i} i^{n}}{1-ix} \\right) \\\\\n&= \\sum_{i=1}^n (-1)^{n-i} \\binom{n}{i} i^{n+(m-n)} \\\\\n&= {n \\choose n} n^m - {n \\choose n-1} (n-1)^m + \\cdots +\n(-1)^{n-2} {n \\choose 2} 2^m + (-1)^{n-1} {n \\choose 1}, \n\\end{align*}\nas desired."
+        },
+        {
+            "author": {
+                "name": "Wolstenholme",
+                "id": 173625
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Dec 11, 2013, 7:21 AM",
+                "year": 2013,
+                "month": 12,
+                "day": 11,
+                "hour": 7,
+                "minute": 21,
+                "formatted": "11.12.2013 07:21"
+            },
+            "text": "I think Darij means c_i = 1 + sum_j=1^(i-1)(b_j + 1) not c_i = sum_j=1^(i-1)(b_j + 1) (sorry for my lack of LateX knowledge).  Please correct me if I am wrong"
+        },
+        {
+            "author": {
+                "name": "anantmudgal09",
+                "id": 243741
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Oct 8, 2016, 7:56 PM",
+                "year": 2016,
+                "month": 10,
+                "day": 8,
+                "hour": 19,
+                "minute": 56,
+                "formatted": "08.10.2016 19:56"
+            },
+            "text": "Solution[hide]We present the following key lemma.\n\nLemma: For all $z$, the following equality holds $$n!=\\sum^n_{i=1}(-1)^{n-i}\\binom{n}{i}i^n\\cdot \\prod_{j \\not= i} (1-jz)$$\nProof: Indeed, the equality is a polynomial expression in $z$ of degree at most $n-1$. Thus, it suffices to consider $n$ points for which it is valid as polynomial cannot vanish any larger number of times than its degree unless it is an identity. We shall prove that it holds when $z=\\frac{1}{k}$ for $k=1,2,\\dots, n$. Indeed, for $1 \\le k \\le n$, all summands in the right hand side expression vanish, and we are only left to show that $$n!=(-1)^{n-k}\\binom{n}{k}k^n\\cdot \\left(\\frac{\\prod_{i \\not=k} (k-i)}{k^n}\\right)$$which clearly holds establishing the lemma.\n\nThroughout the proof we shall work in the ring of formal series $\\mathbb{R}[[X]]$. Notice that the above lemma, which was a polynomial identity over $\\mathbb{R}[X]$ is still valid in this ring. (Intuitively, it's just a property about coefficients which we established by using properties of roots of polynomial, but in the case of the formal series it follows from the extension of coefficient-related properties of polynomials.)\n\nFix $n$ and let $m \\ge n$ be an arbitrary integer. Let us define the generating function for both the sides and show that they are equal. Note that this will be sufficient for proving the result.\n\nNotice that the generating function of the sum $\\sum_{S} \\prod^n_{i=1} i^{a_i}$ is the function $f(z)$ defined by $$f(z) := \\left(\\sum_{j \\ge 1} z^j\\right)\\cdot \\left(\\sum_{j \\ge 1} (2z)^j \\right)\\cdot \\dots \\cdot \\left(\\sum_{j \\ge 1} (nz)^j \\right) \\\\ =\\frac{n!z^n}{\\prod^n_{j=1} \\left(1-jz\\right)}$$as the coefficient of $z^k$ is of the form $\\prod^n_{i=1} i^{a_i}$ where $k= \\sum^n_{i=1} a_i$.\n\nObserve that for the sequence $(y_m)_{m \\ge n}$ defined by $$y_m := {n \\choose n} n^m - {n \\choose n-1} (n-1)^m + \\cdots +\n(-1)^{n-2} {n \\choose 2} 2^m + (-1)^{n-1} {n \\choose 1}$$the generating function $g(z)$ is given by $$g(z) := \\sum_{m \\ge n} z^m \\cdot \\left(\\sum^n_{i=1} (-1)^{n-i}\\binom{n}{i}i^m\\right)=\\sum^n_{i=1} (-1)^{n-i}\\binom{n}{i}\\cdot \\left(\\sum_{m \\ge n} (iz)^m \\right)$$wherein the last equality follows by switching the indices of summation. Thus, we conclude that $$g(z)=z^n\\cdot \\left(\\sum^n_{j=1} \\frac{(-1)^{n-j}\\binom{n}{j}j^n}{1-jz}\\right)$$and in order to establish that $f(z)=g(z)$ as formal series, it suffices to proving that $$\\frac{n!}{\\prod^n_{j=1}(1-jz)}=\\sum^n_{j=1}\\frac{(-1)^{n-j}\\binom{n}{j}j^n}{1-jz}.$$This follows from lemma 1, and the conclusion holds.[/hide]"
+        },
+        {
+            "author": {
+                "name": "62861",
+                "id": 62861
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Sep 20, 2017, 9:03 PM",
+                "year": 2017,
+                "month": 9,
+                "day": 20,
+                "hour": 21,
+                "minute": 3,
+                "formatted": "20.09.2017 21:03"
+            },
+            "text": "We show that both numbers in the equation are equal to the number of surjections $[m] \\to [n]$. It is clear that the RHS of the desired equation counts this by PIE.\n\nWe show that the LHS counts this number in the following way. Let $f: [m] \\to [n]$ be a surjection. Let $t_k$ be the smallest integer such that the restriction of $f$ to $[t_k]$ contains exactly $k$ elements in its range. It is clear that $t_1, \\dots, t_n$ exist, are unique, and $t_1 < \\dots < t_n$. For convenience, define $t_{n + 1} = m + 1$.\n\nFrom above, the integers $a_1 = t_2 - t_1, \\dots, a_n = t_{n + 1} - t_n$ are all positive and sum to $m$ (note $t_1 = 1$).\n\nWe claim that given the sequence $(a_1, \\dots, a_n)$, there are $1^{a_1} \\cdots n^{a_n}$ ways to construct $f$, which will solve the problem. Observe\n\n$f(1)$ has $n$ choices.\n$f(2), \\dots, f(a_1)$ each have $1$ choice.\n$f(a_1 + 1)$ has $n - 1$ choices.\n$f(a_1 + 2), \\dots, f(a_1 + a_2)$ each have $2$ choices.\n$\\vdots$\n$f(a_1 + \\dots + a_{n - 1} + 1)$ has $1$ choice.\n$f(a_1 + \\dots + a_{n - 1} + 2), \\dots, f(a_1 + \\dots + a_{n - 1} + a_n)$ each have $n$ choices.\n\nThis gives $1^{a_1} \\cdots n^{a_n}$ possibilities for $f$ as desired."
+        },
+        {
+            "author": {
+                "name": "niyu",
+                "id": 274319
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jun 27, 2019, 1:50 AM",
+                "year": 2019,
+                "month": 6,
+                "day": 27,
+                "hour": 1,
+                "minute": 50,
+                "formatted": "27.06.2019 01:50"
+            },
+            "text": "Similar to other generating functions in this thread, but posting for storage.\n\nThe generating function of the left side is\n\\begin{align*}\n\t\t\\prod_{i = 1}^n\\sum_{j = 1}^\\infty (ix)^j.\n\t\\end{align*}Applying the geometric series formula to each of the inner terms, this becomes\n\\begin{align*}\n\t\t\\frac{x^nn!}{(1 - x)(1 - 2x)\\cdots(1 - nx)}.\n\t\\end{align*}\nNow, we find the generating function of the right side. This is\n\\begin{align*}\n\t\t\\sum_{m \\geq n}\\left[\\sum_{i = 1}^n (-1)^{n - i}\\binom{n}{i}i^m\\right]x^m &= \\sum_{i = 1}^n(-1)^{n - i}\\binom{n}{i}\\sum_{m \\geq n} (ix)^m \\\\\n\t\t&= \\sum_{i = 1}^n (-1)^{n - i}\\binom{n}{i}\\frac{(ix)^n}{1 - ix} \\\\\n\t\t&= x^n\\sum_{i = 1}^n \\frac{(-1)^{n - i}\\binom{n}{i}i^n}{1 - ix},\n\t\\end{align*}where the first equality is by swapping the order of summation, while the second is due to the geometric series formula.\n\nHence, it suffices to check that\n\\begin{align*}\n\t\t\\frac{x^nn!}{(1 - x)(1 - 2x)\\cdots(1 - nx)} &= x^n\\sum_{i = 1}^n \\frac{(-1)^{n - i}\\binom{n}{i}i^n}{1 - ix} \\\\\n\t\t\\frac{n!}{(1 - x)(1 - 2x)\\cdots(1 - nx)} &= \\sum_{i = 1}^n \\frac{(-1)^{n - i}\\binom{n}{i}i^n}{1 - ix}.\n\t\\end{align*}Upon multiplying through by $(1 - x)(1 - 2x)\\cdots(1 - nx)$, this is equivalent to\n\\begin{align}\n\t\t\\sum_{i = 1}^n (-1)^{n - i}\\binom{n}{i}i^n \\cdot \\frac{(1 - x)(1 - 2x)\\cdots(1 - nx)}{1 - ix} &= n!.\n\t\\end{align}Now, the left side is a polynomial of degree $n - 1$, while the right side is a polynomial of degree $0$. Hence, to check that they are the same polynomial, it suffices to check their equality for $n$ different values of $x$. We will show the equality when $x = \\frac{1}{i}$, for $1 \\leq i \\leq n$. Indeed, when $x = \\frac{1}{i}$, we have\n\\begin{align*}\n\t\t\\sum_{i = 1}^n (-1)^{n - i}\\binom{n}{i}i^m \\cdot \\frac{(1 - x)(1 - 2x)\\cdots(1 - nx)}{1 - ix} &= (-1)^{n - i}\\binom{n}{i}i^n \\cdot \\frac{(i - 1)}{i}\\cdots\\frac{1}{i}\\cdot\\frac{(-1)}{i}\\cdots\\frac{-(n - i)}{i} \\\\\n\t\t&= (-1)^{n - i}\\binom{n}{i}i^n \\cdot (-1)^{n - i} \\frac{(i - 1)!(n - i)!}{i^{n - 1}} \\\\\n\t\t&= \\binom{n}{i}i\\cdot (i - 1)!(n - i)! \\\\\n\t\t&= n!.\n\t\\end{align*}Therefore, as (1) holds for $n$ different values of $x$, it hold for all $x$. Thus, both sides of the given identity have the same generating function, implying that the identity is true, as desired. $\\Box$"
+        },
+        {
+            "author": {
+                "name": "Spacesam",
+                "id": 379010
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Sep 13, 2020, 11:35 PM",
+                "year": 2020,
+                "month": 9,
+                "day": 13,
+                "hour": 23,
+                "minute": 35,
+                "formatted": "13.09.2020 23:35"
+            },
+            "text": "Observe that the left side is just asking for the $x^m$ coefficient of the generating function $$(x + x^2 + \\cdots)(2x + 4x^2 + \\cdots) \\cdots (nx + n^2x^2 + \\cdots),$$which simplifies to $$n!x^n \\cdot \\frac{1}{1 - x} \\cdot \\frac{1}{1 - 2x} \\cdot \\cdots \\cdot \\frac{1}{1 - nx}.$$We want to do a similar thing for the right hand side: we have the generating function $$\\begin{aligned}\n    \\sum_{m \\geq n} \\left( \\sum_{k = 1}^n (-1)^{n - k} \\binom{n}{k} k^m \\right) x^m &= \\sum_{k = 1}^n (-1)^{n - k} \\binom{n}{k} \\sum_{m \\geq n} k^mx^m \\\\ &= \\sum_{k = 1}^n (-1)^{n - k} \\binom{n}{k} \\cdot \\frac{k^nx^n}{1 - kx},\n\\end{aligned}$$which unfortunately does not simplify further.\n\nThus we want to verify $$\\sum_{k = 1}^n (-1)^{n - k} \\binom{n}{k} \\cdot \\frac{k^n}{1 - kx} = n! \\cdot \\frac{1}{1 - x} \\cdot \\frac{1}{1 - 2x} \\cdots \\cdot \\frac{1}{1 - nx},$$where we have divided out the $x^n$ from both sides.\n\nNow, we proceed with bashing Pascal's identity/binomial theorem for an hour and failing miserably. Then, we stop being dumb, and realize that we can turn this into a polynomial identity.\n\nThe polynomial identity we get is $$\\sum_{k = 1}^n (-1)^{n - k} \\binom{n}{k} k^n (1 - x)(1 - 2x) \\cdots (1 - (k - 1)x)(1 - (k + 1)x) \\cdots (1 - nx) = n!.$$Observe that the RHS is actually a constant, so we can plug in \"forbidden values\" to check the identity.\n\nLet $x = \\frac{1}{k}$. Then, the left hand side becomes $$(-1)^{n - k} \\frac{n!}{k!(n - k)!} \\cdot k^n \\frac{k-1}{k} \\cdot \\frac{k-2}{k} \\cdot \\frac{1}{k} \\cdot \\frac{-1}{k} \\cdots \\frac{-(n - k)}{k},$$since we get a ton of cancellation for the other terms in the summation. Now, it is easy to verify that this is equal to $n!$."
+        },
+        {
+            "author": {
+                "name": "DottedCaculator",
+                "id": 350053
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Oct 15, 2021, 4:16 PM",
+                "year": 2021,
+                "month": 10,
+                "day": 15,
+                "hour": 16,
+                "minute": 16,
+                "formatted": "15.10.2021 16:16"
+            },
+            "text": "Solution[hide]We will prove this by induction on $n$.\n\nBase Case: $n=1$\nThen, the left hand side is equal to $1$ and the right hand side is equal to $1$.\n\nInductive Step:\nSuppose that the statement is true for all $1\\leq n\\leq k$. Then, when $n=k+1$, the left hand side is equal to\n\\begin{align*}\n\\sum_{a_{k+1}=1}^{m-k}\\sum_{a_1+a_2+\\ldots+a_k=m-a_{k+1}}(k+1)^{a_{k+1}}1^{a_1}2^{a_2}\\ldots k^{a_k}&=\\sum_{a_{k+1}=1}^{m-k}(k+1)^{a_{k+1}}\\sum_{i=1}^k(-1)^{k-i}\\binom kii^{m-a_{k+1}}\\\\\n&=\\sum_{i=1}^k\\sum_{a_{k+1}=1}^{m-k}(-1)^{k-i}\\binom kii^{m-a_{k+1}}(k+1)^{a_{k+1}}\\\\\n&=\\sum_{i=1}^k(-1)^{k-i}\\binom kii^k(k+1)\\left(i^{m-k-1}+i^{m-k-2}(k+1)+\\ldots+i(k+1)^{m-k-2}+(k+1)^{m-k-1}\\right)\\\\\n&=\\sum_{i=1}^k(-1)^{k-i}\\binom kii^k(k+1)\\frac{(k+1)^{m-k}-i^{m-k}}{k+1-i}\\\\\n&=\\sum_{i=1}^k(-1)^{k-i}\\binom{k+1}ii^k\\left((k+1)^{m-k}-i^{m-k}\\right)\\\\\n&=\\sum_{i=1}^k(-1)^{k-i}\\binom{k+1}ii^k(k+1)^{m-k}-\\sum_{i=1}^k(-1)^{k-i}\\binom{k+1}ii^m.\n\\end{align*}\nTherefore, it suffices to show $\\sum_{i=1}^{k+1}(-1)^{k+1-i}\\binom{k+1}ii^m=\\sum_{i=1}^k(-1)^{k-i}\\binom{k+1}ii^k(k+1)^{m-k}-\\sum_{i=1}^k(-1)^{k-i}\\binom{k+1}ii^m$, or $(k+1)^m=\\sum_{i=1}^k(-1)^{k-i}\\binom{k+1}ii^k(k+1)^{m-k}$, which is equivalent to $(k+1)^k=\\sum_{i=1}^k(-1)^{k-i}\\binom{k+1}ii^k$. We will show that both sides count the number of ways to put $k$ distinct objects in $k+1$ distinct boxes. The left hand side clearly counts this. Since $\\binom{k+1}ii^k$ counts the number of possible ways to put $k$ distinct objects in $k+1$ distinct boxes using at most $i$ boxes, it suffices to show that each possibility is counted exactly once. Suppose that a possibility uses exactly $a$ boxes. Then, it gets counted exactly $\\sum_{i=1}^k(-1)^{k-i}\\binom{k+1-a}{k+1-i}$ times. We claim that this is equal to $1$. Since $\\binom{k+1-a}{k+1-i}=0$ if $i<a$, this means that it gets counted $\\sum_{i=a}^k(-1)^{k-i}\\binom{k+1-a}{k+1-i}$ times, or $\\sum_{i=1}^{k+1-a}(-1)^{i-1}\\binom{k+1-a}i$ times. By the Binomial Theorem, this is equal to $1+\\sum_{i=0}^{k+1-a}(-1)^{i-1}\\binom{k+1-a}i=1$. Therefore, both sides are equal.\n\nTherefore, this means that the original statement is true.[/hide]"
+        },
+        {
+            "author": {
+                "name": "mathleticguyyy",
+                "id": 409180
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Oct 24, 2021, 8:15 AM",
+                "year": 2021,
+                "month": 10,
+                "day": 24,
+                "hour": 8,
+                "minute": 15,
+                "formatted": "24.10.2021 08:15"
+            },
+            "text": "Both sides count the number of ways to color the first $m$ natural numbers with $n$ colors, such that each color is used at least once. The RHS equivalence can be established by a simple PIE argument, so we will focus on the LHS.\n\nFirst, we choose an order of appearance of all colors in $n!$ ways. Also, for the sake of convenience, suppose that $m+1$ has the fixed color void distinct from all existing hues. Suppose that we walk from the start of the \"number segment\" $[1,m+1]$ to the end, taking steps of length $1$, and the $i+1$th new color appears $a_{i}$ steps after the $i$th new color appears for all positive integers $i\\le n$. There are $i^{a_{i}-1}$ ways to pick available colors for the cubes strictly between the first appearance of the $i$th new color and the first appearance of the $i+1$th new color, and multiplying everything together does the trick."
+        },
+        {
+            "author": {
+                "name": "MathsLover04",
+                "id": 473408
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Oct 31, 2021, 9:52 AM",
+                "year": 2021,
+                "month": 10,
+                "day": 31,
+                "hour": 9,
+                "minute": 52,
+                "formatted": "31.10.2021 09:52"
+            },
+            "text": "\\begin{align*} \\sum_{m\\geq 1} \\sum_S 1^{a_1} 2^{a_2} \\cdots n^{a_n} X^m &=\\sum_{a_n\\geq 1} \\sum_{a_2\\geq 2} \\cdots \\sum_{a_1\\geq 1} 1^{a_1} 2^{a_2} \\cdots n^{a_n}X^{a_1+a_2+\\cdots +a_n} \\\\ \n&= \\sum_{a_n\\geq 1} (nX)^{a_n}\\sum_{a_{n-1}\\geq 1}((n-1)X)^{a_{n-1}} \\cdots \\sum_{a_1\\geq 1} X^{a_1} \\\\\n&=  \\frac{X}{1-X} \\frac{2X}{1-2X} \\cdots \\frac{nX}{1-nX} \\\\\n&=\\frac{n! X^n}{(1-X)(1-2X) \\cdots (1-nX)} \\end{align*}Let this sum be $S_1$.\n\\begin{align*} \\sum_{m \\geq n}\\left(\\sum_{k = 1}^n (-1)^{n - k}\\binom{n}{k}k^m\\right)X^m &= \\sum_{k = 1}^n (-1)^{n - k}\\binom{n}{k}\\frac{(kX)^n}{1 - kx} \\\\\n&= \\left(\\sum_{k = 1}^n \\frac{(-1)^{n - k}\\binom{n}{k}k^n}{1 - kX} \\right)X^n \\\\\n&= \\left(\\frac{\\sum_{k\\geq 1} (-1)^{n-k}\\binom{n}{k}k^n \\prod_{i\\neq k}(1-iX)}{\\prod_{j=1}^{n} (1-jX)} \\right) \\end{align*}Let this sum be $S_2$.\n\nIn order to prove that $S_1=S_2$, we are left to show that $$n! = \\sum_{k\\geq 1} (-1)^{n-k}\\binom{n}{k}k^n \\prod_{i\\neq k}(1-iX)$$Consider the polynomial $$P(X)=\\sum_{k\\geq 1} (-1)^{n-k}\\binom{n}{k}k^n \\prod_{i\\neq k}(1-iX) -n!$$It is obvious that $$0=P(1)=P(\\frac{1}{2})=\\cdots =P(\\frac{1}{n})$$but $deg P \\leq n-1 \\Rightarrow P(X)=0$, and the problem is now finished."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Mar 11, 2022, 5:11 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 11,
+                "hour": 17,
+                "minute": 11,
+                "formatted": "11.03.2022 17:11"
+            },
+            "text": "It turns out both sides are counting the number of ways to place the numbers $1,\\ldots,m$ into $n$ distinguishable boxes such that no box is empty. The RHS counts this based on PIE, so we just have to prove that the LHS equals this too.\nSince the boxes are distinguishable and nonempty (thus all distinct in terms of contents), it suffices to show that there are\n$$\\sum_{b_1+\\cdots+b_n=m-n} 1^{b_1}2^{b_2}\\cdots n^{b_n}$$ways to place the numbers, where $b_i \\geq 0$, where the order of boxes doesn't matter. WLOG, label the boxes $1,\\ldots,n$, such that $1=M_1<\\cdots<M_n$ are the smallest numbers in boxes $1,\\ldots,n$ respectively\u2014essentially, we fix the order of the boxes. Then for some choice of $(M_1,\\ldots,M_n)$, we let $b_i=M_{i+1}-M_i-1$, where we define $M_{n+1}=m$. Then we clearly have $b_1+\\cdots+b_n=m-n$. Further:\n\nThere is one position where $M_1,\\ldots,M_n$ can go\nFor some $x \\in (M_i,M_{i+1})$ for $1 \\leq i \\leq n$, there are $i$ boxes ($1,\\ldots,i$) where $x$ can be placed\n\nSince there are $M_{i+1}-M_i-1=b_i$ integers in the interval $(M_i,M_{i+1})$, it follows that there are $1^{b_1}2^{b_2}\\cdots n^{b_n}$ ways to place the numbers once we have chosen $(M_1,\\ldots,M_n)$. Summing over all $(M_1,\\ldots,M_n)$, which corresponds to summing over all $(b_1,\\ldots,b_n)$, we arrive at the desired conclusion. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "cj13609517288",
+                "id": 458242
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Dec 9, 2023, 9:26 PM",
+                "year": 2023,
+                "month": 12,
+                "day": 9,
+                "hour": 21,
+                "minute": 26,
+                "formatted": "09.12.2023 21:26"
+            },
+            "text": "We will prove the following obviously equivalent statement:\n\\[\\sum_{\\substack{a_1 + \\dots +\na_n = m \\\\ a_i \\ge 0}}\n  1^{a_1} 2^{a_2} 3^{a_3} \\cdots n^{a_n} = \\frac{1}{n!}\\sum_{k=1}^n (-1)^{n-k}\n\\binom nk k^{m+n}.\\]To do this, we will induct on $n$. Base case $n=1$ is trivial, so suppose that $n-1$ works and we will prove that $n$ works.\nIndeed, we have\n\\begin{align*}\n& \\sum_{\\substack{a_1 + \\dots +\na_n = m \\\\ a_i \\ge 0}}\n1^{a_1} 2^{a_2} 3^{a_3} \\cdots n^{a_n} \\\\\n=& \\sum_{s=0}^{m}\\left(\\sum_{\\substack{a_1 + \\dots +\na_{n-1} = s \\\\ a_i \\ge 0}}\n1^{a_1} 2^{a_2} 3^{a_3} \\cdots (n-1)^{a_{n-1}}\\right)n^{m-s} \\\\\n=& \\sum_{s=0}^{m}\\frac{1}{(n-1)!}\\sum_{k=1}^n (-1)^{n-1-k}\\binom{n-1}{k} k^{s+n-1}\\cdot n^{m-s} \\\\\n=& \\sum_{k=1}^n \\frac{1}{(n-1)!}(-1)^{n-1-k}\\binom{n-1}{k} k^{n-1} n^m \\sum_{s=0}^{m}\\left(\\frac kn\\right)^s \\\\\n=& \\sum_{k=1}^n \\frac{n}{n!}(-1)^{n-1-k}\\cdot\\frac{n-k}{n}\\binom{n}{k} k^{n-1} n^m\\cdot\\frac{1-(k/n)^{m+1}}{1-k/n} \\\\\n=& \\frac{1}{n!}\\sum_{k=1}^n (-1)^{n-1-k}\\cdot\\binom{n}{k} k^{n-1} n^{m+1}\\cdot\\left(1-(k/n)^{m+1}\\right) \\\\\n=& \\frac{1}{n!}\\sum_{k=1}^n (-1)^{n-k}\\binom{n}{k} k^{n-1}\\left(k^{m+1}-n^{m+1}\\right).\n\\end{align*}Thus it suffices to show that\n\\[\n\\sum_{k=1}^{n}(-1)^{n-k}\\binom nk k^{n-1}=0.\n\\]Let $P(x)=(x-1)^n$. Then define the awa operation be a function that takes a polynomial $f(x)$ and returns $xf'(x)$. It is easy to see that if $f(x)=a_0+a_1 x+a_2 x^2+\\dots$ then $xf'(x)=0a_0+1a_1 x+2a_2 x^2+\\dots$ If $Q(x)$ is the result of applying the awa operation on $P(x)$ $n-1$ times, then clearly $Q(1)$ is equal to the sum that we want to show is zero. However, since the multiplicity of $1$ as a root in $P(x)$ is $n$, the multiplicity of $1$ as a root in $Q(x)$ is at least $1$, i.e. $Q(1)=0$, as desired. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "Mathandski",
+                "id": 421556
+            },
+            "post_number": 15,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/5/8/b855cc3de2433b8cceb0a5c3da131eb3cc17f7.png",
+                    "name": "Screenshot 2024-08-23 142840.png"
+                }
+            ],
+            "date": {
+                "str": "Sep 6, 2024, 8:37 AM",
+                "year": 2024,
+                "month": 9,
+                "day": 6,
+                "hour": 8,
+                "minute": 37,
+                "formatted": "06.09.2024 08:37"
+            },
+            "text": "Subjective Rating (MOHs)[hide]38.[/hide] $       $"
+        },
+        {
+            "author": {
+                "name": "onyqz",
+                "id": 1146788
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Sep 24, 2024, 10:47 PM",
+                "year": 2024,
+                "month": 9,
+                "day": 24,
+                "hour": 22,
+                "minute": 47,
+                "formatted": "24.09.2024 22:47"
+            },
+            "text": "Needed a hint for the second part, since it is kinda tricky.\nsolution[hide]We will use a generating functions approach.\nLet us consider the first half:\n\\begin{align*}\n    \\sum_{m\\geq 0}\\left(\\sum_{(a_1, \\dots, a_n)\\in S}1^{a_1}2^{a_2}\\cdots n^{a_n}\\right)X^m &= \\prod_{a=1}^n\\left(\\sum_{b\\geq1}a^bX^b\\right) \\\\\n    &= \\prod_{a=1}^n\\left(\\frac{aX}{1-aX}\\right) \\\\\n\\end{align*}For the right side:\n\\begin{align*}\n    \\sum_{m\\geq n}X^m\\left(\\sum_{i=1}^n (-1)^{n-i}{n \\choose i}i^m\\right) &= \\sum_{i=1}^n \\left((-1)^{n-i}{n \\choose i}\\left(\\sum_{m\\geq n}(iX)^m\\right)\\right) \\\\\n    &= \\sum_{i=1}^n \\left((-1)^{n-i}{n \\choose i}\\frac{(iX)^n}{1-iX}\\right) \n\\end{align*}Hence it remains to proof that $$\\frac{n!}{(1-X)\\cdots(1-nX)}=\\sum_{i=1}^n \\left((-1)^{n-i}{n \\choose i}\\frac{i^n}{1-iX}\\right) \\, .$$By partial fraction decomposition we can write $$\\frac{n!}{(1-X)\\cdots(1-nX)}=\\sum_{i=1}^n\\frac{A_i}{1-iX} \\, .$$Multiplying this with $(1-iX)$ and letting $X \\rightarrow \\frac{1}{i}$ yields $$A_i=\\frac{n!}{\\frac{i}{i}\\cdots\\frac{1}{i}\\cdot\\frac{-1}{i}\\cdots\\frac{i-n}{i}} = (-1)^{n-i}{n\\choose i}i^n \\; \\; \\forall \\; 1\\leq i \\leq n \\, ,$$which is what we wanted to show.\nThis completes the proof. $\\square$[/hide]"
+        },
+        {
+            "author": {
+                "name": "john0512",
+                "id": 522745
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Sep 25, 2024, 7:08 AM",
+                "year": 2024,
+                "month": 9,
+                "day": 25,
+                "hour": 7,
+                "minute": 8,
+                "formatted": "25.09.2024 07:08"
+            },
+            "text": "Let $f(n,m)$ denote the sum on the left hand side.\n\nThe main claim is the following.\n\nClaim: We have the following recurrence: $$f(n,m)=n[f(n,m-1)+f(n-1,m-1)].$$\nWhen $a_n=1$, the total contribution is $nf(n-1,m-1)$ since we have a multiplier of $n$ and $a_1\\dots+a_{m-1}=n-1$. Otherwise if $a_n\\geq 2$, we can \"give\" one to $a_n$, multiplying the value by $n$, and still have $m-1$ left to distribute among $n$ variables, thus contributing $nf(n,m-1)$.\n\nClearly $f(n,m)=0$ for $m<n$, and $f(1,m)=1$. We will now use induction. We will show that $(n,m-1)$ and $(n-1,m-1)$ working implies that $(n,m)$ works.\n\nAssume that\n$$f(n,m-1)=\\sum_{k=1}^n (-1)^{n-k} {n\\choose k}k^{m-1}$$and\n$$f(n-1,m-1)=\\sum_{k=1}^{n-1} (-1)^{n-1-k} {n-1\\choose k}k^{m-1}.$$\nIt suffices to show that\n$$n \\left [ \\sum_{k=1}^n (-1)^{n-k} {n\\choose k}k^{m-1}+\\sum_{k=1}^{n-1} (-1)^{n-1-k} {n-1\\choose k}k^{m-1}\\right ] =\\sum_{k=1}^{n} (-1)^{n-k} {n\\choose k}k^{m}.$$\nOn the LHS, the $k=n$ term of the fist sum multiplied by $n$ cancels with the $k=n$ term of the right hand sum, so this simplifies to\n$$n\\sum_{k=1}^{n-1}(-1)^{n-k}{n-1\\choose k-1}k^{m-1}=\\sum_{k=1}^{n-1}(-1)^{n-k} {n\\choose k}k^{m}$$(here the LHS was factored and the fact that ${n\\choose k}-{n-1\\choose k}={n-1\\choose k-1}$ was used. However, since $$n{n-1\\choose k-1}k^{m-1}={n\\choose k}k^{m}\\iff n{n-1\\choose k-1}=k{n\\choose k},$$the two sums are actually term-wise equal, which shows the claim.\n\nNow, to complete the base case, it suffices to show that the RHS is zero when $m<n$. However, this follows by taking the $n$th order finite differences of the sequence $k^m$, so we are does."
+        },
+        {
+            "author": {
+                "name": "CBMaster",
+                "id": 1112123
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Oct 23, 2024, 11:31 AM",
+                "year": 2024,
+                "month": 10,
+                "day": 23,
+                "hour": 11,
+                "minute": 31,
+                "formatted": "23.10.2024 11:31"
+            },
+            "text": "This is a problem from the book\u300aEnumerative Combinatorics, Vol. 1\u300bby Richard P. Stanley. See exercise $45$ in Chapter $1$."
+        },
+        {
+            "author": {
+                "name": "anh1110004",
+                "id": 161256
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Oct 25, 2024, 9:13 AM",
+                "year": 2024,
+                "month": 10,
+                "day": 25,
+                "hour": 9,
+                "minute": 13,
+                "formatted": "25.10.2024 09:13"
+            },
+            "text": "Let $m, n \\in \\mathbb{N}^*$ with $m \\geq n$, and define\n$$ S=\\left\\{ x=( a_1, a_2, \\ldots, a_n) \\mid a_i \\in \\mathbb{N}^*,\\sum_{i=1}^n a_i=m \\right\\}. $$Prove that\n$$\n\\sum_{x=( a_1, a_2, \\ldots, a_n) \\in S} 1^{a_1} 2^{a_2} \\cdots n^{a_n} = \\binom{n}{n} n^m - \\binom{n}{n-1} (n-1)^m + \\cdots + (-1)^{n-2} \\binom{n}{2} 2^m + (-1)^{n-1} \\binom{n}{1}.\n$$\nFix $n$, and for each $ m \\in \\mathbb{N}^* $, let $ b_m=\\sum_{x=( a_1, a_2, \\ldots, a_n) \\in S} 1^{a_1} 2^{a_2} \\cdots n^{a_n} $. For convenience, define $ b_0=0 $ and let $ \\mathcal{B} $ be the ordinary generating function for the sequence $ \\{b_m\\} $. Given the conditions, we have\n$$\n\\mathcal{B}(X)=\\left(\\sum_{k=1}^{\\infty} X^k \\right) \\cdot \\left( \\sum_{k=1}^{\\infty} (2X)^k \\right) \\cdots \\left(\\sum_{k=1}^{\\infty} (nX)^k \\right) = \\frac{n! X^n}{(1 - X)(1 - 2X) \\cdots (1 - nX)}.\n$$According to https://mathworld.wolfram.com/StirlingNumberoftheSecondKind.html\n$$\n\\mathcal{B}(X) = n! \\cdot \\mathcal{S}_n(X),\n$$where $ \\mathcal{S}_n(X) $ is the ordinary generating function for the Stirling numbers of the second kind, $ \\left\\{ m \\brace n \\right\\}_{m=0}^{\\infty} $. The problem will be solved if we can demonstrate that\n$$\nn! \\cdot {m \\brace n} = \\binom{n}{n} n^m - \\binom{n}{n-1} (n-1)^m + \\cdots + (-1)^{n-2} \\binom{n}{2} 2^m + (-1)^{n-1} \\binom{n}{1}.\n$$Consider the sets $ A = [m] $ and $ B = [n] $, and let $ \\mathcal{F} $ denote the set of surjective functions $ f: A \\to B $. We will count $ |\\mathcal{F}| $ in two ways.\n\n1. Each surjective function $ f \\in \\mathcal{F} $ can be constructed as follows:\na. Partition $ A $ into $ n $ subsets. There are $ {m \\brace n} $ ways to do this.\nb. Establish a bijection between the $ n $ subsets and the elements of $ B $, which can be done in $ n! $ ways.\n\nEach sequence of choices uniquely determines a surjective function $ f: A \\to B $, giving us\n$$\n    |\\mathcal{F}| = n! {m \\brace n}.\n    $$2. For each $ i \\in [n] $, let $ X_i = \\{ \\text{functions } f: A \\to B \\mid i \\not \\in f(A) \\} $. Then, the total count of surjections is\n$$\n    |\\mathcal{F}| = n^m - \\left| \\bigcup_{i=1}^n X_i \\right|.\n    $$Observing that:\n1. For each $ i \\in [n] $, $ |X_i| = (n-1)^m $.\n2. For each $ 1 \\leq i_1 < i_2 < \\cdots < i_l \\leq n $,\n$$\n        \\left| X_{i_1} \\cap X_{i_2} \\cap \\cdots \\cap X_{i_l} \\right| = (n - l)^m.\n        $$By the inclusion-exclusion principle, we have\n$$\n    |\\mathcal{F}| = \\binom{n}{n} n^m - \\binom{n}{n-1} (n-1)^m + \\cdots + (-1)^{n-2} \\binom{n}{2} 2^m + (-1)^{n-1} \\binom{n}{1}.\n    $$This completes the proof."
+        },
+        {
+            "author": {
+                "name": "palindrome868",
+                "id": 539091
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Dec 26, 2024, 10:11 PM",
+                "year": 2024,
+                "month": 12,
+                "day": 26,
+                "hour": 22,
+                "minute": 11,
+                "formatted": "26.12.2024 22:11"
+            },
+            "text": "\n\nSpacesam wrote:\nObserve that the left side is just asking for the $x^m$ coefficient of the generating function $$(x + x^2 + \\cdots)(2x + 4x^2 + \\cdots) \\cdots (nx + n^2x^2 + \\cdots),$$which simplifies to $$n!x^n \\cdot \\frac{1}{1 - x} \\cdot \\frac{1}{1 - 2x} \\cdot \\cdots \\cdot \\frac{1}{1 - nx}.$$We want to do a similar thing for the right hand side: we have the generating function $$\\begin{aligned}\n    \\sum_{m \\geq n} \\left( \\sum_{k = 1}^n (-1)^{n - k} \\binom{n}{k} k^m \\right) x^m &= \\sum_{k = 1}^n (-1)^{n - k} \\binom{n}{k} \\sum_{m \\geq n} k^mx^m \\\\ &= \\sum_{k = 1}^n (-1)^{n - k} \\binom{n}{k} \\cdot \\frac{k^nx^n}{1 - kx},\n\\end{aligned}$$which unfortunately does not simplify further.\n\nThus we want to verify $$\\sum_{k = 1}^n (-1)^{n - k} \\binom{n}{k} \\cdot \\frac{k^n}{1 - kx} = n! \\cdot \\frac{1}{1 - x} \\cdot \\frac{1}{1 - 2x} \\cdots \\cdot \\frac{1}{1 - nx},$$where we have divided out the $x^n$ from both sides.\n\nNow, we proceed with bashing Pascal's identity/binomial theorem for an hour and failing miserably. Then, we stop being dumb, and realize that we can turn this into a polynomial identity.\n\nThe polynomial identity we get is $$\\sum_{k = 1}^n (-1)^{n - k} \\binom{n}{k} k^n (1 - x)(1 - 2x) \\cdots (1 - (k - 1)x)(1 - (k + 1)x) \\cdots (1 - nx) = n!.$$Observe that the RHS is actually a constant, so we can plug in \"forbidden values\" to check the identity.\n\nLet $x = \\frac{1}{k}$. Then, the left hand side becomes $$(-1)^{n - k} \\frac{n!}{k!(n - k)!} \\cdot k^n \\frac{k-1}{k} \\cdot \\frac{k-2}{k} \\cdot \\frac{1}{k} \\cdot \\frac{-1}{k} \\cdots \\frac{-(n - k)}{k},$$since we get a ton of cancellation for the other terms in the summation. Now, it is easy to verify that this is equal to $n!$.\n\n\nThe thing is, does m >= 0 instead of m >= n for the right hand side work? Why?"
+        }
+    ]
+}

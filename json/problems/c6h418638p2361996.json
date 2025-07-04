@@ -1,0 +1,416 @@
+{
+    "source": "",
+    "tags": [
+        "geometry",
+        "geometric transformation",
+        "homothety",
+        "incenter",
+        "IMO Shortlist"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "Amir Hossein",
+                "id": 67223
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2011, 5:44 AM",
+                "year": 2011,
+                "month": 7,
+                "day": 17,
+                "hour": 5,
+                "minute": 44,
+                "formatted": "17.07.2011 05:44"
+            },
+            "text": "Three circular arcs $\\gamma_1, \\gamma_2,$ and $\\gamma_3$ connect the points $A$ and $C.$ These arcs lie in the same half-plane defined by line $AC$ in such a way that arc $\\gamma_2$ lies between the arcs $\\gamma_1$ and $\\gamma_3.$ Point $B$ lies on the segment $AC.$ Let $h_1, h_2$, and $h_3$ be three rays starting at $B,$ lying in the same half-plane, $h_2$ being between $h_1$ and $h_3.$ For $i, j = 1, 2, 3,$ denote by $V_{ij}$ the point of intersection of $h_i$ and $\\gamma_j$ (see the Figure below). Denote by $\\widehat{V_{ij}V_{kj}}\\widehat{V_{kl}V_{il}}$ the curved quadrilateral, whose sides are the segments $V_{ij}V_{il},$ $V_{kj}V_{kl}$ and arcs $V_{ij}V_{kj}$ and $V_{il}V_{kl}.$ We say that this quadrilateral is $circumscribed$ if there exists a circle touching these two segments and two arcs. Prove that if the curved quadrilaterals $\\widehat{V_{11}V_{21}}\\widehat{V_{22}V_{12}}, \\widehat{V_{12}V_{22}}\\widehat{V_{23}V_{13}},\\widehat{V_{21}V_{31}}\\widehat{V_{32}V_{22}}$ are circumscribed, then the curved quadrilateral $\\widehat{V_{22}V_{32}}\\widehat{V_{33}V_{23}}$ is circumscribed, too.\n\nProposed by G\u00e9za K\u00f3s, Hungary\n\n[asy][asy]\npathpen=black;\nsize(400);\npair A=(0,0), B=(4,0), C=(10,0);\ndraw(L(A,C,0.3));\nMP(\"A\",A); MP(\"B\",B); MP(\"C\",C);\npair X=(5,-7);\npath G1=D(arc(X,C,A));\npair Y=(5,7), Z=(9,6);\ndraw(Z--B--Y);\nstruct T {pair C;real r;};\nT f(pair X, pair B, pair Y, pair Z)\n{\npair S=unit(Y-B)+unit(Z-B);\nreal s=abs(sin(angle((Y-B)/(Z-B))/2));\nreal t=10, r=abs(X-A);\npair Q;\nfor(int k=0;k<30;++k)\n{\nQ=B+t*S;\nt-=(abs(X-Q)-r)/abs(S)-s*t;\n}\n\nT T=new T;\nT.C=Q; T.r=s*t*abs(S);\nreturn T;\n}\nvoid g(pair Q, real r)\n{\nreal t=0;\nfor(int k=0;k<30;++k)\n{\nX=(5,t);\nt+=(abs(X-Q)+r-abs(X-A));\n}\n}\npair Z1=(1.07,6);\ndraw(B--Z1);\nT T=f(X,B,Y,Z1);\ndraw(CR(T.C,T.r));\nT T=f(X,B,Y,Z);\ndraw(CR(T.C,T.r));\ng(T.C,T.r);\npath G2=D(arc(X,C,A));\nT T=f(X,B,Y,Z1);\ndraw(CR(T.C,T.r));\nT=f(X,B,Y,Z);\ndraw(CR(T.C,T.r));\ng(T.C,T.r);\npath G3=D(arc(X,C,A));\npen p=black+fontsize(8);\nMC(\"\\gamma_1\",G1,0.85,p);\nMC(\"\\gamma_2\",G2,0.85,NNW,p);\nMC(\"\\gamma_3\",G3,0.85,WNW,p);\nMC(\"h_1\",B--Z1,0.95,E,p);\nMC(\"h_2\",B--Y,0.95,E,p);\nMC(\"h_3\",B--Z,0.95,E,p);\npath[] G={G1,G2,G3};\npath[] H={B--Z1,B--Y,B--Z};\npair[][] al={{S+SSW,S+SSW,3*S},{SE,NE,NW},{2*SSE,2*SSE,2*E}};\nfor(int i=0;i<3;++i)\nfor(int j=0;j<3;++j)\nMP(\"V_{\"+string(i+1)+string(j+1)+\"}\",IP(H[i],G[j]),al[i][j],fontsize(8));[/asy][/asy]"
+        },
+        {
+            "author": {
+                "name": "Nazar_Serdyuk",
+                "id": 52183
+            },
+            "post_number": 2,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/9/1/b8f8f60cd3536c100a49b714e25732decf413e",
+                    "name": "7251d03fdaa8.jpg"
+                }
+            ],
+            "date": {
+                "str": "Aug 6, 2011, 6:16 PM",
+                "year": 2011,
+                "month": 8,
+                "day": 6,
+                "hour": 18,
+                "minute": 16,
+                "formatted": "06.08.2011 18:16"
+            },
+            "text": "Lemma 1: Two arcs $w_1$ and $w_2$ with centres $O_1$ and $O_2$ connect points $A$ and $B$, both constructed on the same half plane with respect to line $AB$. Circles $S_1$ and $S_2$ with centres $C_1$ and $C_2$ tangent to $w_1$ and $w_2$ in points $P_1, Q_1; P_2, Q_2$ respectively. Then common external tangents to $S_1$ and $S_2$ meet on $AB$.\n\nClick to reveal hidden text[hide]Proof: by well-known fact there exist circle $w$ with centre $O$ such image of $w_1$ under inversion on $w$ is $w_2$, and $w$ passes though points $A$ and $B$. More over the images of $P_1$ and $P_2$ under inversion on $w$ are points $Q_1$ and $Q_2$ respectively $\\Longrightarrow P_1, P_2, Q_1, Q_2$ lie on a circle ($S$) $\\Longrightarrow AB, P_1P_2, Q_1Q_2$ pass though point $X$ - radical center of $w_1, w_2$, and $S$. By Desargues theorem on triangles $Q_1P_1C_1$ and $Q_2P_2C_2$ lines $P_1P_2, Q_1Q_2, C_1C_2$ meet in a point $\\Longrightarrow C_1C_2$ pass though $X$. Let $Q_3$ be the second intersection point of $Q_1Q_2$ with $S_1$. Then  $\\angle C_1Q_3Q_1=\\angle C_1Q_1Q_2=\\angle O_2Q_2Q_1 \\Longrightarrow C_1Q_3 \\parallel C_2Q_2$. By Thales theorem $ \\frac{XC_2}{XC_1}=\\frac{C_2Q_2}{C_1Q_3} \\Longrightarrow X$ is the centre of homothety of $S_1$ and $S_2$ therefore common external tangents to $S_1$ and $S_2$ pass though $X$.[/hide]\n\nLemma 2: Three circles $S_1, S_2, S_3$ are given on the plane. Then three intersection points of common external tangents of pair of circles $(S_1, S_2), (S_2, S_3), (S_3, S_1)$ lie on a line (if such points exist).\n\nClick to reveal hidden text[hide]Proof: this is a consequence of a theorem about three pairwise centres of homothety.[/hide]\n\nDenote the circle that tangent to $\\gamma_3, \\gamma_2, h_1, h_2$ by $w_1$.\nDenote the circle that tangent to $\\gamma_1, \\gamma_2, h_1, h_2$ by $w_2$.\nDenote the circle that tangent to $\\gamma_1, \\gamma_2, h_2, h_3$ by $w_3$.\nDenote the circle that tangent to $\\gamma_3, \\gamma_2, h_2$ by $w_4$.\n\nNow it is enough to prove that $w_4$ tangents to $h_3$.\n\nClick to reveal hidden text[hide]Proof: by Lemma 1 intersection points of common external tangents to $(w_1, w_4)$ and $(w_2, w_3)$ lie on line $AC$. Then by Lemma 2 (circles $w_1, w_2, w_4$) intersection point of common external tangents to circles $w_2, w_4$ lie on $AC$ . And again by lemma 2 (circles $w_4, w_2, w_3$) intersection point of common external tangents to circles $w_3, w_4$ lie on $AC \\Longrightarrow$ common external tangent $l$ to circles $w_3, w_4$, different from $h_2$, pass though $B$ $\\Longrightarrow$ $l$ coincides with $h_3$ because there only two possible tangents from $B$ to $w_3 \\Longrightarrow w_4$ tangents to $h_3$. The conclusion follows.[/hide]"
+        },
+        {
+            "author": {
+                "name": "Kenny_cz",
+                "id": 42221
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Aug 18, 2011, 10:45 PM",
+                "year": 2011,
+                "month": 8,
+                "day": 18,
+                "hour": 22,
+                "minute": 45,
+                "formatted": "18.08.2011 22:45"
+            },
+            "text": "Fantastic solution!\n\nAnother idea for lemma 1: By Monge-d'Alembert (lemma 2) the center of homothety between $S_1$ and $S_2$ lies on $Q_1Q_2$ (just consider the homotheties) and for the same reason also on $P_1P_2$. Call their intersection $X$ and it is enough to show, it lies on the radical axis of $w_1$ and $w_2$.\n\nFurther, there exists an inversion with center $X$ and radius $r$ that takes $S_1$ to $S_2$. This inversion takes $Q_1$ to $Q_2$ and $P_1$ to $P_2$. Hence\n\n\\[p(X, w_1) = XP_2\\cdot XP_1 = r^2 = XQ_2\\cdot XQ_1 = p(X,w_2).\\]\n\nand lemma 1 is done!"
+        },
+        {
+            "author": {
+                "name": "G\u00e9za K\u00f3s",
+                "id": 30766
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Aug 19, 2011, 10:58 AM",
+                "year": 2011,
+                "month": 8,
+                "day": 19,
+                "hour": 10,
+                "minute": 58,
+                "formatted": "19.08.2011 10:58"
+            },
+            "text": "In the first lemma I would start with the known fact that the points $P_1,P_2,Q_1,Q_2$ are concyclic. (From the isosceles triangles $O_1P_1P_2$, $O_2Q_1Q_2$, $C_1P_1Q_1$ and $C_2P_2Q_2$, it can be verified that $\\angle P_1P_2Q_2+\\angle Q_2Q_1P_1=\\angle Q_1P_1P_2+\\angle P_2Q_2Q_1$.)\n\nThen the lines $AB$, $P_1P_2$ and $Q_1Q_2$ are the radical axes of pairs of circles $k_1$, $k_2$ and $P_1P_2Q_1Q_2$ so they pass through the radical center $X$.\n\nFinally, as mentioned, $X=P_1P_2\\cap Q_1Q_2$ is the external homothety center of $S_1$ and $S_2$."
+        },
+        {
+            "author": {
+                "name": "skytin",
+                "id": 39447
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Aug 19, 2011, 2:44 PM",
+                "year": 2011,
+                "month": 8,
+                "day": 19,
+                "hour": 14,
+                "minute": 44,
+                "formatted": "19.08.2011 14:44"
+            },
+            "text": "Yes , it's not hard to prove that if figures V_11V_21_V12V_22 , V_31V_21V_22V_32 , V_22V_12V_13V23 are described then V_32V_22V_23V_33 is outscribed too , but intersecting how to prove that exist circle witch is inscribed in V_31V_11V_13V_33 "
+        },
+        {
+            "author": {
+                "name": "G\u00e9za K\u00f3s",
+                "id": 30766
+            },
+            "post_number": 6,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/1/c/1ce765b99e69ef18ec789c1ee8f449349875f2",
+                    "name": "ellip1.gif"
+                }
+            ],
+            "date": {
+                "str": "Aug 22, 2011, 3:12 PM",
+                "year": 2011,
+                "month": 8,
+                "day": 22,
+                "hour": 15,
+                "minute": 12,
+                "formatted": "22.08.2011 15:12"
+            },
+            "text": "Another solution (I heard this observation from Ali Khezeli).\n\nPlace the picture in the Poincar\u00e9's half-plane model of the hyperbolic plane,  then the three arcs and the three half lines will be equidistant curves/hypercycles or lines. In Poincar\u00e9's models the circles look like circles.\nThe key to the solution is that if two equidistant curves have the same end-points, then all circles which are tangent to them have the same size; their common diameter is the distance between the two cycles.\nFor example, in the picture below all blue circles have the same radius, all green circles have the same radius, all brown circles have the same radius and all magenta circles have the same radius. The magenta family of circles has a common element with the blue family, the blue family has a common element with the brown, and the brown has a common element with the green.  Therefore, all magenta, blue, brown and green circles have the same size (in hyperbolic) and hence also the magenta and the green family have a common element.\n\nConcerning skytin's observation, the circles inscribed into the curved quadrilaterals have the same (hyperbolic) diameter $d$. The (hyperbolic) distance between the point $V_{22}$ and the cycles $\\gamma_1$, $\\gamma_3$, $h_1$ and $h_3$ are all $d$. So the quadrilateral $V_{11}V_{13}V_{33}V_{31}$ in indeed circumscribed and its incenter is $V_{22}$ in the model."
+        },
+        {
+            "author": {
+                "name": "cwein3",
+                "id": 83644
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Sep 25, 2011, 11:52 PM",
+                "year": 2011,
+                "month": 9,
+                "day": 25,
+                "hour": 23,
+                "minute": 52,
+                "formatted": "25.09.2011 23:52"
+            },
+            "text": "Solution[hide]Denote the circle in tangent to $ \\gamma_{1},\\gamma_{2}, $ and $h_1, h_2$ as $O_1$. Denote the circle tangent to $\\gamma_{2},\\gamma_{3}$ and $h_1, h_2 $ as $O_2$. The other two circles tangent to $h_2, \\gamma_{1}, \\gamma_{2}$ and $h_2, \\gamma_{2}, \\gamma_{3}$ will be called $O_3$ and $O_4$, respectively. Denote the points of tangency of $O_2$ and $O_4$ with $\\gamma_{3}$ as $P_1, P_2$, respectively. Call the tangency points of $O_2$ and $O_4$ with $\\gamma_{2}$ as $P_3, P_4$, respectively. Let $P_1P_3$ and $P_2P_4$ intersect $\\gamma_{3}$ again at $Q$ and $R$, respectively.\n\nLemma 1:  Quadrilateral $P_1P_2P_4P_3$ is cyclic.\nProof:  By Monge-D'Alembert's Theorem, we have that $P_1P_3$ and $P_2P_4$ both pass through the insimilicenter of $\\gamma_2$ and $\\gamma_3$, so they intersect at the insimilicenter of those two circles. Therefore, $QR$ must be parallel to $P_3P_4$. So we have $\\angle P_4P_3Q = \\angle P_1QR = \\angle P_1P_2R$, so $\\angle P_1P_2P_4 + \\angle P_1P_3P_4 = 180$ and $P_1P_2P_4P_3$ is cyclic.\n\nLemma 2:  The exsimilicenter of $O_2$ and $O_4$ lies on $AC$.\nProof:  We apply Monge's Theorem again to find that $P_1P_2$ and $P_3P_4$ intersect at the exsimilicenter of $O_2$ and $O_4$. But we also know that the intersection of $P_1P_2$ and $P_3P_4$ must lie on $AC$ since $P_1P_2P_4P_3$ is cyclic and $AC$ is the radical axis of $\\gamma_{2}$ and $\\gamma_{3}$.\n\nUsing the same method we proved Lemma 1 and Lemma 2 but applying this to $O_1$ and $O_3$, we can conclude that the exsimilicenter of $O_1$ and $O_3$ also lies on $AC$.\n\nNow applying Monge's Theorem on $O_2, O_1$, and $O_4$ and using Lemma 2, we get that the exsimilicenter of $O_4$ and $O_1$ lies on $AC$. Then we can apply Monge's Theorem on $O_1, O_3$, and $O_4$. We proved that the exsimilicenters of $O_1$ and $O_3$ and $O_4$ and $O_1$ must both lie on $AC$, so the exsimilicenter of $O_3$ and $O_4$ lies on $AC$ as well. Thus, their exsimilicenter is $B$, and the line $h_3$ is tangent to both circles.[/hide]"
+        },
+        {
+            "author": {
+                "name": "SebP",
+                "id": 44758
+            },
+            "post_number": 8,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/5/1/e8c6d9ab4f50bb9ffdd5cfe5f5e9c02b771be2",
+                    "name": "Esferas.png"
+                }
+            ],
+            "date": {
+                "str": "Jul 20, 2012, 7:14 AM",
+                "year": 2012,
+                "month": 7,
+                "day": 20,
+                "hour": 7,
+                "minute": 14,
+                "formatted": "20.07.2012 07:14"
+            },
+            "text": "My quite lengthy solution with inversion, but if it's ok then I believe it's woth it! \n\nComplete the circular arcs $\\gamma_1,\\gamma_2,\\gamma_3$ to full circles which we will now referr to as $\\gamma_1,\\gamma_2,\\gamma_3$ respectively. Given a sphere $S$, we say that $C$ is a \"great circle'' of $S$ if it is the intersection of $S$ with some plane passing though the center of $S$. Let $\\pi$ be the plane where our problem's configuration is given. Consider spheres $\\Gamma_1,\\Gamma_2,\\Gamma_3$ such that $\\gamma_1,\\gamma_2,\\gamma_3$ are great circles of $\\Gamma_1,\\Gamma_2,\\Gamma_3$ respectively. Then $\\Gamma_1,\\Gamma_2,\\Gamma_3$ intersect on a circle $C$ with diameter $AC$ such that the projection of $C$ onto plane $\\pi$ is segment $AC$. Consider half-planes $H_1,H_2,H_3$ which are perpendicular to $\\pi$ and cut $\\pi$ at $h_1,h_2,h_3$ respectively. Then $H_1,H_2,H_3$ concurr at a line $l$ passing through $B$ and perpendicular to $\\pi$. Let $C$ and $l$ intersect at $P$ and $Q$. $P$ is our candidate for inversion. Supose $C_1,C_2,C_3$ are the circles \"inscribed'' in the curved quadrilaterals $V_{11}V_{21}V_{22}V_{12}$, $V_{12}V_{22}V_{23}V_{13}$ and $V_{21}V_{31}V_{32}V_{22}$ respectively. Consider the spheres $S_1,S_2,S_3$ for which $C_1,C_2,C_3$ are great circles respectively. Note that for all possible $i,j$: $C_i$ and $\\gamma_j$ are tangent iff $S_i$ and $\\Gamma_j$ are tangent. In fact, if each pair is tangent, then they are tangent at the same point. The same is true for $C_i$ and $H_j$, which are tangent iff $S_i$ and $H_j$ are tangent, and tangency ocurrs at the same point.\n\nInvert at $P$. This inversion leaves $H_1,H_2,H_3$ fixed, and maps $\\Gamma_1,\\Gamma_2,\\Gamma_3$ to planes $G_1,G_2,G_3$ respectively (check out the attachment below). Moreover, these planes concurr at line $t$, the inverse of circle $C$. The six planes $H_1,H_2,H_3,G_1,G_2,G_3$ concurr at point $Q'$, the inverse of $Q$, and determine four regions, each bounded by four of these planes, which we will call \"tetrahedral regions''. These four regions are those determined by the set of planes: $\\{H_1,H_2,G_1,G_2\\}$, $\\{H_1,H_2,G_2,G_3\\}$, $\\{H_2,H_3,G_1,G_2\\}$ and $\\{H_2,H_3,G_2,G_3\\}$. The spheres $S_1,S_2,S_3$ are mapped to spheres $S_1',S_2',S_3'$ respectively, each interior to one of these tetrahedral regions and tangent to the corresponding four of the six given planes which determine this region. Before continuing note that if there is a sphere $S$ with center $O$ tangent to each plane of the tetrahedral region determined by the planes $H_i,H_j,G_k,G_l$, then for any point $N$ on the half-line $Q'O$, there is a sphere centered at $N$ and tangent to these four planes: just consider homothety with center $Q'$ maping $O$ to $N$; it maps $S$ onto the desired sphere. We will call this observation 1. If we prove that the tetrahedral region bounded by the planes $H_2,H_3,G_2,G_3$ is inscriptable we will be done because: let $C_4$ be the circle tangent to $h_2,h_3$ and $\\gamma_2$. Let $S_4$ be the sphere whith great circle $C_4$. Then $S_4$ is tangent to $H_2,H_3$ and $\\Gamma_2$. Inversion at $P$ maps $S_4$ to sphere $S_4'$ tangent to planes $H_2,H_3$ and to $G_2$. Because the tetrahedral region determined by the planes $H_2,H_3,G_2,G_3$ is inscriptible, $S_4'$ will also be tangent to $G_3$, and so the pre-images $S_4$ and $\\Gamma_3$ of $S_4'$ and $G_3$ are tangent. Moreover, since the centers of $\\Gamma_3$ and $S_4$ lie on plane $\\pi$, this tangency point must also lie on plane $\\pi$, and so $C_4$ will be tangent to $\\gamma_3$ at this point.\n\nSo let's prove the above claim. Recall that the planes $H_1,H_2,H_3$ intersect on line $l$ through $P$ and $G_1,G_2,G_3$ intersect on line $t$ through $Q'$. Let these two lines, which concurr at $Q'$, determine the plane $\\pi_1$. Take any plane $\\pi_2$ parallel to $\\pi_1$ and intersecting the six planes $H_1,H_2,H_3,G_1,G_2,G_3$; call these intersections the lines $l_1,l_2,l_3,l_4,l_5,l_6$ respectively. The key here is that the lines $l_1,l_2,l_3$ are parallel, and so are $l_4,l_5,l_6$ because the planes $H_1,H_2,H_3$ concurr only on plane $\\pi_1$ and so do the planes $G_1,G_2,G_3$, however $\\pi_2$ was chosen to be parallel to $\\pi_1$. Call this observation 2. Because of observation 1, since we know that the three tetrahedral regions bounded by the set of planes $\\{H_1,H_2,G_1,G_2\\}$, $\\{H_1,H_2,G_2,G_3\\}$ and $\\{H_2,H_3,G_1,G_2\\}$ are inscriptable, we can supose that there are spheres $\\Omega_1,\\Omega_2,\\Omega_3$ with centers $O_1,O_2,O_3$ respectively inscribed in each of them and such that $O_1,O_2,O_3$ lie on plane $\\pi_2$.\n\nLet us denote by $d(p,K)$ the distance from point $p$ to plane $K$. We claim that the distance from $O_1$ to the planes $H_1$ and $H_2$ is the same as the distance from $O_2$ to the planes $H_1$ and $H_2$, and similarly with points $O_1,O_3$ and planes $G_1,G_2$. This is true because: consider the internal angle bisector of planes $l_1$ and $l_2$, which is itself a plane $\\pi_B$, and contains line $l$. This plane intersects plane $\\pi_2$ on line $l_B$, and by an argument in the same spirit as that used in observation 2, $l_B$ will be parallel to the lines $l_1$ and $l_2$. We know $O_1$ and $O_2$ lie on line $l_B$. Consider translation of space by vector $O_1O_2$. Because $O_1O_2$ is paralel to $l_1$ and $l_2$ this translation leaves $H_1,H_2$ and $\\pi_2$ fixed. It takes sphere $\\Omega_1$ to a sphere $\\Omega_1'$ centered at $O_2$ and tangent to the images of $H_1$ and $H_2$ under this translation, which are themsevles respectively. Since there is a unique sphere tangent to the planes $H_1$ and $H_2$ and centered at $O_2$, we conclude that $\\Omega_1'=\\Omega_2$, and in particular our claim that $d(O_1,H_1)=d(O_2,H_1)=d(O_1,H_2)=d(O_2,H_2)$ follows. Analogously $d(O_1,G_1)=d(O_3,G_1)=d(O_1,G_2)=d(O_3,G_2)$. Call this observation 3. Using this repeatedly finishes the proof: let the internal angle bisector of planes $H_2,H_3$ intersect the plane $\\pi_2$ at line $l_H$ and the internal angle bisector of planes $G_2,G_3$ intersect the plane $\\pi_2$ at line $l_G$. As before, $l_H$ is paralel to $l_2$ and $l_3$, and $l_G$ is paralel to $l_5$ and $l_6$. Let $l_H$ and $l_G$ intersect at point $O_4$. We claim that $O_4$ is equidistant from the planes $H_2,H_3,G_2,G_3$. Indeed, as before, consider translations, first by vector $O_3O_4$. As in observation 3, it takes $\\Omega_3$ to sphere $\\Omega_{H}$ such that it has center $O_4$ and is tangent to $H_2$ and $H_3$, therefore $d(O_4,H_2)=d(O_3,H_2)$. A second translation by vector $O_2O_4$ maps $\\Omega_2$ to sphere $\\Omega_{G}$ such that it has center $O_4$ and is tangent to $G_2$ and $G_3$, therefore $d(O_4,G_2)=d(O_2,G_2)$. Now, because of the other distances which we have proven to be the same, we have that\n\\[d(O_4,H_2)=d(O_3,H_2)=d(O_3,G_2)=d(O_1,G_2)=d(O_1,H_2)=d(O_2,H_2)=d(O_2,G_2)=d(O_4,G_2).\\]\nIt follows that the spheres $\\Omega_{H}$ and $\\Omega_{G}$ have the same center and the same radius, so they are the same sphere. In particular, the tetrahedral region bounded by the planes $H_2,H_3,G_2,G_3$ contains an inscribed sphere and so is inscribable. This is what we wanted to prove, and what finishes our proof."
+        },
+        {
+            "author": {
+                "name": "anantmudgal09",
+                "id": 243741
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Jun 19, 2017, 11:48 PM",
+                "year": 2017,
+                "month": 6,
+                "day": 19,
+                "hour": 23,
+                "minute": 48,
+                "formatted": "19.06.2017 23:48"
+            },
+            "text": "Never thought this day would come \n\nI admit seeking out a hint for solving this, apparently the lemma was known to me but it didn't strike in this setting. Anyway, posting my solution for this \n\nIMO ShortList 2010 G7 wrote:\nThree circular arcs $\\gamma_1, \\gamma_2,$ and $\\gamma_3$ connect the points $A$ and $C.$ These arcs lie in the same half-plane defined by line $AC$ in such a way that arc $\\gamma_2$ lies between the arcs $\\gamma_1$ and $\\gamma_3.$ Point $B$ lies on the segment $AC.$ Let $h_1, h_2$, and $h_3$ be three rays starting at $B,$ lying in the same half-plane, $h_2$ being between $h_1$ and $h_3.$ For $i, j = 1, 2, 3,$ denote by $V_{ij}$ the point of intersection of $h_i$ and $\\gamma_j$ (see the Figure below). Denote by $\\widehat{V_{ij}V_{kj}}\\widehat{V_{kl}V_{il}}$ the curved quadrilateral, whose sides are the segments $V_{ij}V_{il},$ $V_{kj}V_{kl}$ and arcs $V_{ij}V_{kj}$ and $V_{il}V_{kl}.$ We say that this quadrilateral is $circumscribed$ if there exists a circle touching these two segments and two arcs. Prove that if the curved quadrilaterals $\\widehat{V_{11}V_{21}}\\widehat{V_{22}V_{12}}, \\widehat{V_{12}V_{22}}\\widehat{V_{23}V_{13}},\\widehat{V_{21}V_{31}}\\widehat{V_{32}V_{22}}$ are circumscribed, then the curved quadrilateral $\\widehat{V_{22}V_{32}}\\widehat{V_{33}V_{23}}$ is circumscribed, too.\n\nProposed by G\u00e9za K\u00f3s, Hungary\n\n[asy][asy]\npathpen=black;\nsize(400);\npair A=(0,0), B=(4,0), C=(10,0);\ndraw(L(A,C,0.3));\nMP(\"A\",A); MP(\"B\",B); MP(\"C\",C);\npair X=(5,-7);\npath G1=D(arc(X,C,A));\npair Y=(5,7), Z=(9,6);\ndraw(Z--B--Y);\nstruct T {pair C;real r;};\nT f(pair X, pair B, pair Y, pair Z)\n{\npair S=unit(Y-B)+unit(Z-B);\nreal s=abs(sin(angle((Y-B)/(Z-B))/2));\nreal t=10, r=abs(X-A);\npair Q;\nfor(int k=0;k<30;++k)\n{\nQ=B+t*S;\nt-=(abs(X-Q)-r)/abs(S)-s*t;\n}\n\nT T=new T;\nT.C=Q; T.r=s*t*abs(S);\nreturn T;\n}\nvoid g(pair Q, real r)\n{\nreal t=0;\nfor(int k=0;k<30;++k)\n{\nX=(5,t);\nt+=(abs(X-Q)+r-abs(X-A));\n}\n}\npair Z1=(1.07,6);\ndraw(B--Z1);\nT T=f(X,B,Y,Z1);\ndraw(CR(T.C,T.r));\nT T=f(X,B,Y,Z);\ndraw(CR(T.C,T.r));\ng(T.C,T.r);\npath G2=D(arc(X,C,A));\nT T=f(X,B,Y,Z1);\ndraw(CR(T.C,T.r));\nT=f(X,B,Y,Z);\ndraw(CR(T.C,T.r));\ng(T.C,T.r);\npath G3=D(arc(X,C,A));\npen p=black+fontsize(8);\nMC(\"\\gamma_1\",G1,0.85,p);\nMC(\"\\gamma_2\",G2,0.85,NNW,p);\nMC(\"\\gamma_3\",G3,0.85,WNW,p);\nMC(\"h_1\",B--Z1,0.95,E,p);\nMC(\"h_2\",B--Y,0.95,E,p);\nMC(\"h_3\",B--Z,0.95,E,p);\npath[] G={G1,G2,G3};\npath[] H={B--Z1,B--Y,B--Z};\npair[][] al={{S+SSW,S+SSW,3*S},{SE,NE,NW},{2*SSE,2*SSE,2*E}};\nfor(int i=0;i<3;++i)\nfor(int j=0;j<3;++j)\nMP(\"V_{\"+string(i+1)+string(j+1)+\"}\",IP(H[i],G[j]),al[i][j],fontsize(8));[/asy][/asy]\n\n\nWe start with the following crucial result.\n\nClaim: Consider two circles $\\gamma_1, \\gamma_2$ which intersect at $A, B$. Let $\\omega_1, \\omega_2$ be circles tangent to both $\\gamma_1, \\gamma_2$. Then, the exsimilcenter of $\\omega_1, \\omega_2$ lies on line $\\overline{AB}$.\n\n(Proof) Let $\\gamma_1$ touch $\\omega_i$ at $S_i$ and $\\gamma_2$ touch $\\omega_i$ at $T_i$ for $i=1,2$. By Monge D'Alembert, it is clear that the exsimilicenter of $\\omega_1, \\omega_2$ is actually the intersection point of lines $\\overline{S_1S_2}$ and $\\overline{T_1T_2}$.\n\nApply inversion at $A$; notice that $\\gamma_1, \\gamma_2$ are transformed to lines passing through a point $B$ and $\\omega_1, \\omega_2$ to circles tangent to them, say at $S_1, S_2$ and $T_1, T_2$ respectively. Let $\\odot(AS_1S_2)$ meet $\\overline{AB}$ at $S$ and $\\odot(AT_1T_2)$ meet $\\overline{AB}$ at $T$. It suffices to show $S \\equiv T$.\n\nNote that by equating power of $B$, we get $$BS\\cdot BA=BS_1\\cdot BS_2=BT_1\\cdot BT_2=BT\\cdot BA,$$hence, the claim is established. $\\blacksquare$\n\nConsider a circle $\\mathcal{C}_4$ tangent to $h_2, \\gamma_2, \\gamma_3$. We will see that it is also tangent to line $h_3$ establishing the result. Label the top-left, bottom-left, bottom-right circumscribed circles $\\mathcal{C}_1,  \\mathcal{C}_2, \\mathcal{C}_3$ respectively.\n\nBy Monge D'Alembert on $\\mathcal{C}_1, \\mathcal{C}_2, \\mathcal{C}_4$ we see that the exsimilicenter for $\\mathcal{C}_2, \\mathcal{C}_4$ lies on line $\\overline{AC}$. Apply Monge D'Alembert now, on $\\mathcal{C}_2, \\mathcal{C}_3, \\mathcal{C}_4$ to get that the exsimilicenter for $\\mathcal{C}_3, \\mathcal{C}_4$ lies on $\\overline{AC}$. However, that point also lies on $h_2$ hence $B$ is the desired point. Evidently, $\\mathcal{C}_4$ is tangent to line $h_3$ as desired. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "Kayak",
+                "id": 345008
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Apr 1, 2018, 8:35 AM",
+                "year": 2018,
+                "month": 4,
+                "day": 1,
+                "hour": 8,
+                "minute": 35,
+                "formatted": "01.04.2018 08:35"
+            },
+            "text": "I'd like to point out that Dr Ahnnos Renbuarg has published a 57 page long  handout  regarding the use of Cartesian Coordinates in solving this and couple of other G7's."
+        },
+        {
+            "author": {
+                "name": "tastymath75025",
+                "id": 150426
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Dec 17, 2018, 9:12 AM",
+                "year": 2018,
+                "month": 12,
+                "day": 17,
+                "hour": 9,
+                "minute": 12,
+                "formatted": "17.12.2018 09:12"
+            },
+            "text": "From what I can see, the above solutions find a circle tangent to $\\gamma_2, \\gamma_3, h_2$ and then prove that circle is also tangent to $h_3$. Here I'll instead find a circle tangent to $h_2,h_3,\\gamma_2$ and show it's also tangent to $\\gamma_3$, which is perhaps more roundabout but easier for me to think of.\n\nLet the circles inscribed in $V_{11}V_{21}V_{12}V_{22}, V_{21}V_{31}V_{32}V_{22}, V_{12}V_{22}V_{23}V_{13}$ be $\\omega_1,\\omega_2,\\omega_3$, respectively, with centers $O_1,O_2,O_3$. Let $\\omega_1$ meet $\\gamma_1, \\gamma_2$ at $P_1,Q_1$ and $\\omega_2$ meet $\\gamma_1, \\gamma_2$ at $P_2,Q_2$. Then by Monge, $P_1P_2,Q_1Q_2$ meet at the exsimilicenter $X$ of $\\omega_1, \\omega_2$. Furthermore, the inversion centered at $X$ of power $XP_1\\cdot XP_2$ fixes the common tangents to these two circles as well as $\\gamma_1$, thus $\\omega_1$ maps to a new circle tangent to $\\gamma_1$ at $P_2$ and also tangent to the common tangents of $\\gamma_1,\\gamma_2$, meaning the image of $\\gamma_1$ is $\\gamma_2$ and vice versa. It clearly follows that $XP_1\\cdot XP_2$ is the power which switches the two circles, as is $XQ_1\\cdot XQ_2$ by a similar argument, hence the two quantities are equal, so $X\\in AC$.\n\nNow let $\\ell_1, \\ell_2$ be the bisectors of the angles formed by $h_1,h_2$ and $h_2,h_3$, respectively. Since $h_2$ as a common internal tangent contains the insimilicenter of $\\omega_1,\\omega_2$ while $BA$ contains the exsimilicenter, clearly $(BA, h_2; \\ell_1, \\ell_2)=-1$. Therefore, if we consider a circle $\\omega_4$ tangent to $h_2,h_3, \\gamma_2$ with center $O_4$, then by the same reasoning in reverse, since $O_3,O_4\\in \\ell_1, \\ell_2$, the exsimilicenter of $\\omega_3, \\omega_4$ is a point $Y$ lying on $AC$. Now let $\\omega_3$ meet $\\gamma_2, \\gamma_3$ at $P_3, Q_3$, and let $\\omega_4$ meet $\\gamma_2$ at $P_4$, so by Monge it follows that $P_3,P_4,Y$ are collinear. By the same reasoning as earlier, the inversion centered at $Y$ with power $YA\\cdot YC = YP_3\\cdot YP_4$ switches $\\omega_3, \\omega_4$ but it fixes $\\gamma_3$, so the image of $\\omega_3$ must remain tangent to $\\gamma_3$, meaning $\\omega_4$ is tangent to $\\gamma_3$ as desired."
+        },
+        {
+            "author": {
+                "name": "WizardMath",
+                "id": 277552
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Dec 22, 2018, 1:18 PM",
+                "year": 2018,
+                "month": 12,
+                "day": 22,
+                "hour": 13,
+                "minute": 18,
+                "formatted": "22.12.2018 13:18"
+            },
+            "text": "So I was going through my old notebook and found this solution. Mainly for storage and providing motivation.\n\nOk, so firstly we need to construct the diagram. Let the ``incenter\" of $\\widehat{V_{11}V_{21}}\\widehat{V_{22}V_{12}}$ be $X_1$, and the center, radius of $\\gamma_i$ be $C_i, R_i$. To construct such a curvilinear quadrilateral, we need to find $X_1$, which we can get by the tangency conditions by finding a locus. Note that we have $C_1X_1+C_2X_1=R_1+R_2$, so the locus of $X_1$ is an ellipse, say $\\epsilon_{12}$. Also, $X_1$ is on the bisector of $h_1, h_2$. We need another constraint on $X_1$, so that the location of $h_2$ gets fixed by $h_1$, so that the only degree of freedom in the system is due to $h_1$. Let's look at $\\epsilon_{12}$ in more detail. If the distance of $X_1$ from the directrix closer to $C_2$ is $d$, we have $R_2+r = ed$ where $e$ is the eccentricity of the ellipse. Continuing similarly, we have the distance of $A$ from the directrix as $R_2/e$. So the distance of $X_1$ from $AC$ is $r/e$. So the ratio of the radius of a circle to the distance of its center from $AC$ is fixed, and it equals $1/e$. But then this ratio is also fixed for a given angle bisector, due to similarity. Thus, we get a necessary and sufficient condition, i.e. equality of the ratios for opposite arcs and opposite sides for the existence of an incircle (easy to see that the condition is necessary and sufficient).\nNow applying this to $\\widehat{V_{11}V_{21}}\\widehat{V_{22}V_{12}}$, the ratio for $\\gamma_1, \\gamma_2$, say $r_{\\gamma_1, \\gamma_2}$ and that for $h_1, h_2$, say $r_{h_1, h_2}$ are the same. Similarly, applying this for $\\widehat{V_{12}V_{22}}\\widehat{V_{23}V_{13}}$ and $\\widehat{V_{21}V_{31}}\\widehat{V_{32}V_{22}}$, we get $r_{\\gamma_3, \\gamma_2} = r_{h_1, h_2}$ and $r_{\\gamma_3, \\gamma_2} = r_{h_3, h_2}$.\nThese equalities give $r_{\\gamma_1, \\gamma_2} = r_{h_3, h_2}$, so $\\widehat{V_{22}V_{32}}\\widehat{V_{33}V_{23}}$ is circumscribed as well."
+        },
+        {
+            "author": {
+                "name": "Coder_P137G",
+                "id": 419682
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Jan 1, 2019, 4:03 PM",
+                "year": 2019,
+                "month": 1,
+                "day": 1,
+                "hour": 16,
+                "minute": 3,
+                "formatted": "01.01.2019 16:03"
+            },
+            "text": "$Lemma $= For every $1\\leq i <j\\leq 3$ consider the circles $\\rho(P,r) $ in the half plane $H$ which is  tangent externally and internally  to circular arcs $\\gamma_{i} $ and $\\gamma_{j} $ respectively .Hence $O_{i}P=R_{i}+r$ and $O_{j}=R_{j}-r$  . Ellipse $\\mathcal {E}_{ij}$ is the locus of the centres of the circles $\\rho (P,r)$  , end points $A$ and $C$ and $r =v_{ij}\\cdot d(P) $ constant $v_{ij}$  for all the circles .\n$O_{i}P+O_{j}P=R_{i}+R_{j} $ . Arcs of the ellipse $\\mathcal {E}_{ij} $ lies between the arcs $\\gamma_{i} $ , $\\gamma_{j} $ . Some points of $P $ lies on ellipse $\\mathcal {E}_{ij} $. Hence $O_{i}P>R_{i} $ and $O_{j}P <R_{j}$   .\n\nConsidering $P$ doesn't lie in the line $O_j,O_j$  Menelaus theorem applied to the $\\triangle O_{i} O_{j}P$ . Homothety centres are collinear ."
+        },
+        {
+            "author": {
+                "name": "jayme",
+                "id": 35190
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Jan 1, 2019, 4:14 PM",
+                "year": 2019,
+                "month": 1,
+                "day": 1,
+                "hour": 16,
+                "minute": 14,
+                "formatted": "01.01.2019 16:14"
+            },
+            "text": "Dear Mathlinkers,\nin order to have a possible proof...\n\nhttp://jl.ayme.pagesperso-orange.fr/Docs/III.Rubedo.pdf  p. 5-7.\n\nSincerely\nJean-Louis"
+        },
+        {
+            "author": {
+                "name": "desargues",
+                "id": 525376
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "May 13, 2020, 10:41 AM",
+                "year": 2020,
+                "month": 5,
+                "day": 13,
+                "hour": 10,
+                "minute": 41,
+                "formatted": "13.05.2020 10:41"
+            },
+            "text": "If $\\gamma_i$ were concurrent lines, this would be the famous problem, we'll try to prove it the similar way: if two of $\\widehat{V_{11}V_{21}}\\widehat{V_{22}V_{12}}, \\widehat{V_{22}V_{32}}\\widehat{V_{33}V_{23}}, \\widehat{V_{11}V_{31}}\\widehat{V_{33}V_{13}}$ are circumscribed, then so is third, the result follows immediately.\nInvert the $\\mathbb{R}^3$ picture in $X$, which doesn't lie on a plane $\\alpha$ with these arcs. Now $\\alpha$ is a sphere $S$, $h_i$ are circles on $S$ passing through $X$ and $B$, $\\gamma_i$ are circles on $S$ passing through $A$ and $C$. Note that $A$, $B$, $C$, $X$ are now coplanar, so let $Z=AC\\cap BX$. Consider $\\mathbb{R}P^3$ projective transformation which saves $S$ and sends $Z$ to its center. Circles on $S$ are still circles on $S$, because they are defined as intersection of planes with $S$. $(X,B)$ and $(A,C)$ are now antipode pairs. Considering this as a spherical geometry problem, $\\gamma_i$ and $h_i$ are now \"lines\" on $S$. Then, $V_{11}V_{21}V_{22}V_{12}$ is circumscribed iff (arc lengths) $CV_{11}+V_{11}B=CV_{22}+V_{22}B$, $V_{22}V_{32}V_{33}V_{23}$ is circumscribed iff $CV_{22}+V_{22}B=CV_{33}+V_{33}B$ and $V_{11}V_{31}V_{33}V_{13}$ is circumscribed iff $CV_{11}+V_{11}B=CV_{33}+V_{33}B$. Obviously, if two pairs of sums $CV_{11}+V_{11}B, CV_{22}+V_{22}B, CV_{33}+V_{33}B$ are equal, then so is third, so we're done.\nWhy is there the same circumscribed quadrilateral characterisation as in plane geometry[hide]The proof is the same as in $\\mathbb{R}^2$. The only things we need are equality of tangents from a point to a circle and triangle inequality. Both obviously hold on a sphere.[/hide]"
+        },
+        {
+            "author": {
+                "name": "iman007",
+                "id": 485879
+            },
+            "post_number": 19,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/c/b/37b361e46fe8e064b3cebc6a48dee3a4a5729a.jpg",
+                    "name": "photo_2021-01-09_18-34-15.jpg"
+                }
+            ],
+            "date": {
+                "str": "Jan 9, 2021, 6:07 PM",
+                "year": 2021,
+                "month": 1,
+                "day": 9,
+                "hour": 18,
+                "minute": 7,
+                "formatted": "09.01.2021 18:07"
+            },
+            "text": "I really enjoyed this problem!\nbtw here is my proof by anti-homologous points and monge's theorem.\nname the intersection of $\\gamma_2$ with incircles of $\\widehat{V_{11}V_{21}}\\widehat{V_{22}V_{12}}$ and $\\widehat{V_{23}V_{13}}\\widehat{V_{21}V_{31}}$,$P$ and $Q$,also name the intersection of $\\gamma_1$ with incircles of $\\widehat{V_{11}V_{21}}\\widehat{V_{22}V_{12}}$ and $\\widehat{V_{23}V_{13}}\\widehat{V_{21}V_{31}}$ as $R$ and $S$.\n\nnow since the pairs $(P,Q)$ and $(R,S)$ are anti-homologous points we get that lines $PQ$,$RS$ and $AC$ are concurrent. then it is obvious that exsimilicenters of the set of incircles  $\\widehat{V_{11}V_{21}}\\widehat{V_{22}V_{12}}, \\widehat{V_{12}V_{22}}\\widehat{V_{23}V_{13}},\\widehat{V_{21}V_{31}}\\widehat{V_{32}V_{22}}$ are on the line $AC$.\nNow consider that the forth circle is tagent to $h_2$,$h_3$ and $\\gamma_2$ now by applying monge's theorem on the incircles  $\\widehat{V_{11}V_{21}}\\widehat{V_{22}V_{12}}, \\widehat{V_{12}V_{22}}\\widehat{V_{23}V_{33}},\\widehat{V_{22}V_{32}}\\widehat{V_{32}V_{22}}$ we get that the forth circle should be tangnet to the arc $\\gamma_3$ as desired $\\boxed{\\mathbf{Q.E.D}}$"
+        },
+        {
+            "author": {
+                "name": "duanby",
+                "id": 123824
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "May 31, 2022, 2:09 AM",
+                "year": 2022,
+                "month": 5,
+                "day": 31,
+                "hour": 2,
+                "minute": 9,
+                "formatted": "31.05.2022 02:09"
+            },
+            "text": "\n\nskytin wrote:\nYes , it's not hard to prove that if figures V_11V_21_V12V_22 , V_31V_21V_22V_32 , V_22V_12V_13V23 are described then V_32V_22V_23V_33 is outscribed too , but intersecting how to prove that exist circle witch is inscribed in V_31V_11V_13V_33 \n\n\nMy solution to skytin's Problem, based on SebP's amazing method:\n\nMethod 1: H1,H2G1,G2; H2H3G2G3; H1H2G2G3; H2H3G2G3 => H1H3G1G3\nRelabel\ndenote line l1,l2,l3; m1,m2,m3 the intersetion of H1,2,3 and G1,2,3 with plane O1,2,3,4, li,mj intersect at Aij, denote S the intersection of Hi,Gj\n\nit's sufficient to prove that the parallelogram O1,2,3,4 and A11A31A33A13 are homothetic\nsince we can then take S'A11A31A33A13 homothetic to SO1O2O3O4 and sphere centered S' with radius r is tangent to H1,H3,G1,G3\nThen with some calculations, it's not hard to show O1,2,3,4 and A11A31A33A13 are homothetic with ratio 2(h-r)^2/(h*(h-2r)),\nwhere h is the distance of S to plane O1,2,3,4. done.\n\nMethod 2:  H1,H2G1,G2; H2H3G2G3 => H1H3G1G3\nRelabel\ndenote l_ij the intersection of Hi,Gj, S the intersection of Hi,Gj s\nSimilarly with method 1, first take two spheres centered O1O2 tangent to H1,H2G1,G2; H2H3G2G3 with same radius r\nIt's sufficient to show O1O2// plane(S,l11,l33)\nThen consider any sphere centered O3O4 tangent to H1,H2G1,G2; H2H3G2G3\nit's sufficient to show the external center of homothety of spheres (O3) (O4) on plane(S,l11,l33)\ntake any plane H tangent to sphere (O3) (O4) project everything into this plane it's sufficient to prove a 2d problem:\n\ntwo ellipses tangent inside ABCX, DEFX, such that line AB, XCF, ED intersect at P; line BC, AXD, EF intersect at Q\nthen the intersection of external common tangents of the two ellipses lies on line BE\nThis could be easily proved by projective transformation that maps PQ to infinity line\ndone."
+        },
+        {
+            "author": {
+                "name": "popop614",
+                "id": 525933
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Dec 28, 2023, 10:35 PM",
+                "year": 2023,
+                "month": 12,
+                "day": 28,
+                "hour": 22,
+                "minute": 35,
+                "formatted": "28.12.2023 22:35"
+            },
+            "text": "This problem used to be really scary. It isn't anymore.\n\nWe will prove a lemma which readily solve the problem.\n\n$\\textbf{Lemma.}$ Fix circular arcs $\\gamma_1$, $\\gamma_2$, $\\gamma_3$ all meeting at $A$ and $C$, and let $\\omega_1$ and $\\omega_2$ be circles with external center of homothety on line $AC$, with $\\omega_1$ tangent to $\\gamma_1$, $\\gamma_2$, and $\\omega_2$ tangent to $\\gamma_2$, $\\gamma_3$. Let $\\omega_1$ be closer than $\\omega_2$ to line $AC$.\n\nIf $P$ is a variable point on $AC$, the curved quadrilateral formed by the tangents at $P$ to $\\omega_1$, $\\gamma_2$, and $\\gamma_3$ is circumscribed.\n\n$\\textit{Proof.}$ Denote by $\\Omega$ the circle tangent to $\\gamma_2$ such that $\\Omega$ and $\\gamma_2$ have $A$ as their exsimilicenter. We will show that the other circular arc $\\gamma_3'$ through $A$ and $C$ tangent to $\\Omega$ is tangent to $\\omega_2$.\n\nTo do this, we will prove a subclaim:\n$\\textbf{Subclaim.}$ For $X$ variable on $AC$, the quadrilateral formed by the tangents from $X$ to $\\omega_1$, $\\gamma_2$, $\\gamma_3'$ is circumscribed, provided it actually forms a quadrilateral.\n\n$\\textit{Proof.}$ Perform an inversion at $A$ with radius $AC$. Then $\\Omega$ and $\\omega_1$ become the incircle and $A$-excircle respectively of some triangle. We will denote the images by $\\Omega'$ and $\\omega_1'$.\n\nLet $Y$ be a variable point on $AC$, and consider the circle $\\kappa'$ which is tangent to the tangents at $Y$ to $\\omega_1'$, whose center is collinear with $C$ and the center of $\\Omega'$. By Monge's theorem, the exsimilicenter of $\\kappa'$ and $\\omega_1$ lies on $AY$, but $C$ lies on $AY$ and the line through the centers and hence it must be the exsimilicenter.\n\nLet $\\kappa$ be the image of $\\kappa'$ under the inversion. Remark that the exsimilicenter of $\\kappa$ and $\\kappa'$ is $A$.\n\nWe apply Monge again on $\\kappa$, $\\kappa'$, and $\\omega_1'$ to get that the exsimilicenter of $\\kappa$ and $\\Omega'$ lies on $AC$. We apply Monge AGAIN on $\\kappa$, $\\omega_1'$, and $\\omega_1$ to get that the exsimilicenter of $\\kappa$ and $\\omega_1$ lies on $AC$.\n\nSince $Y$ is completely variable, we can obtain any circle tangent to $\\gamma_1$ and $\\gamma_2$ on the same side of the arcs and line $AC$ as $\\Omega$. This does the trick. $\\square$\n\n\nNow we choose $X$ to be the exsimilicenter of $\\omega_1$ and $\\omega_2$. It can then be ovserved that there is one unique circle that isn't $\\omega_1$ that is tangent to the tangents at $X$ to $\\omega_1$ and $\\gamma_2$. It thus follows that $\\omega_2$ must be tangent to $\\gamma_3'$. $\\square$.\n\n\nTo finish the problem, simply move $B$ to be the exsimilicenter of the incircles of $\\widehat{V_{12}V_{22}}\\widehat{V_{23}V_{13}},\\widehat{V_{21}V_{31}}\\widehat{V_{32}V_{22}}$ (which is on $AC$ by the subclaim), but then we apply the lemma by moving $B$ back to the original position. Yay."
+        },
+        {
+            "author": {
+                "name": "TheHazard",
+                "id": 1086159
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "Mar 5, 2024, 10:26 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 5,
+                "hour": 22,
+                "minute": 26,
+                "formatted": "05.03.2024 22:26"
+            },
+            "text": "Popop gave hints but the cooking is burnt. MONGE SPAM FTW\n\nClaim: Let $\\Gamma$ be a circle with chord $AB$. Let $\\Omega$ be a circle outside $\\Gamma$ tangent to $\\Gamma$. Let $C$ be a point on $AB$. Then if $\\Omega_C$ is $\\Omega$ scaled at $C$ to be tangent at $\\Gamma$, then the center of $\\Omega_C$ lies on a fixed ellipse.\nProof. Let $I$ be the exsimilicenter of $\\Gamma$ and $\\Omega$. By Monge's we have that the tangency point of $\\Omega_C$ is $D = CI \\cap \\Omega$. Let $O_1$ be the center of $\\Gamma$ and $O_2$ the center of $\\Omega$. Let $O_3$ be the center of $\\Omega_C$.\nRedefine everything in terms of $D$. Then $C = IC \\cap AB$, $\\Omega_3 = CO_2 \\cap O_1D$.\nNow, define $Z = O_1D \\cap AB$. It then follows that \\[ z = (O_1, Z; D, O_3) \\overset{C}= (O_1, AB \\cap O_1O_2; I, O_2) \\]is fixed.\nLet $\\theta$ be the angle at $Z$ between $ZO_1DO_3$ and $ZACB$. Then we have that $x = C \\cdot \\cos(\\theta)$ for some fixed $C$.\nThen if we let $O_1O_3 = y$, it follows that \\[ \\frac{r}{x+r} \\big\\slash \\frac{y}{x+y} = z \\]which rearranges as $y = \\frac{rx}{r(z-1) + xz}$ so thus it is a conic section.\nThis can only be a parabola or hyperbola if $O_3$ is sometimes at infinity, which since $z < 1$ can't happen. $\\blacksquare$\nAnyways, this implies that given a unique $\\gamma_1, \\gamma_2$, and a fixed quadrilateral circle, there must be a unique arc $\\gamma_3'$ regardless of the positioning of $C$.\nAs such, it remains to solve the problem when $C = A$. Inverting around $C$ gives the following claim.\n\nClaim: Let three lines $a_1, a_2, a_3$ through $A$ and three lines $b_1, b_2, b_3$ through $B$ intersect such that three of the four quadrilaterals formed by pairwise intersections of $\\{a_i, a_{i+1}\\} \\times \\{b_j, b_{j+1}\\}$ are tangential. Then the fourth is as well.\nProof. Let the three circles be $C_1, C_2, C_3$ such that $C_1, C_2$ have exsimilicenter $A$, $C_1, C_3$ have exsimilicenter $B$, $C_2, C_3$ have exsimilicenter $C$.\nDefine $C_4'$ to have exsimilicenter $A$ with $C_3$ as well as being tangent to the common tangent of $C_1, C_2, C_3$.\nThen, by Monge's on $C_1, C_2, C_3$ it follows that $AC$ is collinear with $B$. Monge's on $C_1, C_2, C_4'$ gives that $AC$ is collinear with the exsimilicenter of $C_2, C_4$. This gives that $C_2, C_4$ have exsimilicenter $B$ which finishes. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "G81928128",
+                "id": 304064
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Apr 21, 2024, 8:01 PM",
+                "year": 2024,
+                "month": 4,
+                "day": 21,
+                "hour": 20,
+                "minute": 1,
+                "formatted": "21.04.2024 20:01"
+            },
+            "text": "Here's an approach with special relativity which solves the problem and the generalisations mentioned above.\n\nIdea[hide]Represent a circle with radius $r$ and centre $(a,b)$ and radius $r$ as a point $(a,b,r)$ or $(a,b,-r)$. Then (with appropriate choices of sign for the $z$-coordinate), two circles are tangent iff they are light-like separated, i.e. the line joining them meets the $xy$-plane at an angle of $45^\\circ$. For a fixed circle, the locus of circles tangent to it forms a light cone. The obvious parallel to special relativity lets us do stuff with Lorentz transformations.[/hide]\n\nSolution for the original problem[hide]Let $\\gamma_i$ have centre $(a_i,b_i)$ and radius $r_i$, $i=1,2,3$. Now we view $\\gamma_1,\\gamma_2,\\gamma_3$ as $(a_1,b_1,r_1), (a_2,b_2,-r_2), (a_3,b_3,r_3)$ respectively. Let $\\Gamma_1,\\Gamma_2,\\Gamma_3$ be their respective light cones, i.e. the cones with equations $(z\\pm r_i)^2 = (x-a_i)^2 + (y - b_i)^2$. Then, the ellipse $\\Gamma_1 \\cap \\Gamma_2$ is the locus of points corresponding to circles externally tangent to $\\gamma_1$ and internally tangent to $\\gamma_2$. Likewise for the ellipse $\\Gamma_2\\cap\\Gamma_3$.\n\nOn the other hand, if we intersect the planes through $h_1$ meeting the $xy$-plane at an angle of $45^\\circ$ with the corresponding ones for $h_2$, we get two lines (well, actually rays), $\\ell_{12},\\ell_{12}'$ which are reflections of each other in the $xy$-plane. Let $\\ell_{12}$ be the one below the $xy$-plane. These form the locus of points corresponding to circles tangent to $h_1,h_2$. Construct $\\ell_{23}$, etc. analogously.\n\nFor $\\widehat{V_{11}V_{21}}\\widehat{V_{22}V_{12}}$ to be circumscribed, we need $\\ell_{12}$ to intersect the ellipse $\\Gamma_1\\cap \\Gamma_2$, which happens iff $\\ell_{12}$ lies on the plane $\\Pi$ containing $\\Gamma_1\\cap \\Gamma_2$. Likewise, $\\widehat{V_{12}V_{22}}\\widehat{V_{23}V_{13}}$ is circumscribed iff $\\ell_{12}'$ lies on the plane $\\Pi'$ containing $\\Gamma_2\\cap\\Gamma_3$. Hence, $\\Pi,\\Pi'$ are reflections of each other across the $xy$-plane.\n\nThus, since $\\widehat{V_{21}V_{31}}\\widehat{V_{32}V_{22}}$ is circumscribed, $\\ell_{23}$ lies on $\\Pi$, and so $\\ell_{23}'$ lies on $\\Pi'$, and hence $\\widehat{V_{22}V_{32}}\\widehat{V_{33}V_{23}}$ is circumscribed.[/hide]\n\nApplying the same argument, we can prove the generalisation shown in the colourful diagram in G\u00e9za K\u00f3s' post.\n\nA more interesting problem is skytin's generalisation, that $\\widehat{V_{11}V_{31}}\\widehat{V_{33}V_{13}}$ also has an incircle.\n\nProof of generalisation[hide]Here's where Lorentz transformations come into play.\n\nLet's relabel the cones a little. Let $\\Gamma_i$ denote the light cone centred at $(a_i,b_i,r_i)$ and $\\Gamma_i'$ the one centred at $(a_i,b_i,-r_i)$. We'll be caring about $\\Gamma_1,\\Gamma_2,\\Gamma_2',\\Gamma_3'$.\n\nNow, the ellipses $\\Gamma_1\\cap\\Gamma_2'$ and $\\Gamma_2\\cap\\Gamma_3'$ lie on a common plane $\\Pi$, which also contains $\\ell_{12},\\ell_{23}$. Let the plane through $h_1,\\ell_{12},\\ell_{13}$ be $\\Pi_1$ and the plane through $h_3,\\ell_{23},\\ell_{13}$ be $\\Pi_2$.\n\nConsider a Lorentz transformation that sends $\\Pi$ to the $xy$-plane. Then, $\\Gamma_1,\\Gamma_2'$ are now reflections of each other across the new $xy$-plane, as are $\\Gamma_2,\\Gamma_3'$. Moreover, the old $xy$-plane now contains $\\Gamma_2\\cap\\Gamma_2'$, which is the reflection of $\\Gamma_1\\cap\\Gamma_3'$. Let the latter lie on the plane $\\overline{\\Pi}$.\n\nNote that Lorentz transformations send planes meeting the $xy$-plane at an angle of $45^\\circ$ to planes meeting the new $xy$-plane at an angle of $45^\\circ$. Hence, $\\Pi_1,\\Pi_2$ are the reflections of the planes containing $h_2,\\ell_{12}$ and $h_2,\\ell_{23}$, respectively. Hence, $\\ell_{13}= \\Pi_1 \\cap \\Pi_2$ is the reflection of $h_2$ across the $xy$-plane, and so as $h_2$ lies in the old present, $\\ell_{13}$ lies on $\\overline{\\Pi}$, so intersects $\\Gamma_1\\cap\\Gamma_3'$, which is what we wanted to prove.[/hide]\n\nA more detailed solution with diagrams can be found in my blog post here, along with a proof of Casey's theorem and generalisations of other famous theorems using similar methods."
+        },
+        {
+            "author": {
+                "name": "ohiorizzler1434",
+                "id": 1123774
+            },
+            "post_number": 25,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/0/2/a92dbf534353d4e1a3000a615079958f0a5c9b.png",
+                    "name": "skibidi monge rizz.png"
+                }
+            ],
+            "date": {
+                "str": "Nov 5, 2024, 4:34 AM",
+                "year": 2024,
+                "month": 11,
+                "day": 5,
+                "hour": 4,
+                "minute": 34,
+                "formatted": "05.11.2024 04:34"
+            },
+            "text": "Drawing the centers $O_1$, $O_2$, $P_1$, $P_2$ of the respective circles, note $W_1$, $O_1$, $P_1$. etc. Now an easy angle chase gives that $W_1W_2X_1X_2$ cyclic using some isosceles triangles.\n\nNow observe by radical axis that $W_1X_1$, $W_2X_2$, and $AB$ concur at $K$. Now note too that by insimilicenter monge on $(O_1)$, $(O_2)$, and $(P_1)$ that the exsimilicenter of $(O_1)$ and $(O_2)$ lies on $W_1X_1$, similarly on $W_2X_2$. Call it $K$. Also, the exsimilicenter of $(O_2)$ and $(T_1T_2Y_1Y_2)$ is on $AB$ by monge on those with $(O_1)$.\n\nWe label the circles, starting from top-right and going anticlockwise: $C_1$, $C_2$, $C_3$, $C_4$, with $C_4$ defined as the circle tangent at $Z_1$, $Z_2$, and $U_1$. Note now $Y_1Y_2Z_1Z_2$ is cyclic and $Y_1Z_1$, $Y_2Z_2$ pass through $K$. Now monge on $C_2$, $C_3$, $C_4$ gives that the exsimilicenter of $C_2$ and $C_4$ lies on $AB$, and then on $C_1$, $C_2$, $C_4$ gives the exsimilicenter of $C_1$ and $C_4$ is on $AB$, nad by the tangent is $C$. Then $CS_2$ is tangent to $C_4$ and we are done."
+        }
+    ]
+}

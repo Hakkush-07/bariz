@@ -1,0 +1,236 @@
+{
+    "source": "ISL 2020 A5",
+    "tags": [
+        "algebra",
+        "IMO Shortlist",
+        "IMO Shortlist 2020",
+        "polynomial",
+        "algorithm",
+        "lagrange s interpolation",
+        "Gerhard Woeginger"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "insertionsort",
+                "id": 555662
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 20, 2021, 11:52 PM",
+                "year": 2021,
+                "month": 7,
+                "day": 20,
+                "hour": 23,
+                "minute": 52,
+                "formatted": "20.07.2021 23:52"
+            },
+            "text": "A magician intends to perform the following trick. She announces a positive integer $n$, along with $2n$ real numbers $x_1 < \\dots < x_{2n}$, to the audience. A member of the audience then secretly chooses a polynomial $P(x)$ of degree $n$ with real coefficients, computes the $2n$ values $P(x_1), \\dots , P(x_{2n})$, and writes down these $2n$ values on the blackboard in non-decreasing order. After that the magician announces the secret polynomial to the audience. Can the magician find a strategy to perform such a trick?"
+        },
+        {
+            "author": {
+                "name": "nukelauncher",
+                "id": 238280
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 21, 2021, 12:32 AM",
+                "year": 2021,
+                "month": 7,
+                "day": 21,
+                "hour": 0,
+                "minute": 32,
+                "formatted": "21.07.2021 00:32"
+            },
+            "text": "Solution[hide]The answer is no, the magician fails. Consider the following linear system with $n+1$ variables $a_0,a_1,\\dots,a_n$ and $n$ equations:\n\\begin{align*}\n    2a_0+(x_1+x_2)a_1+(x_1^2+x_2^2)a_2+\\dots+(x_1^n+x_2^n)a_n&=0\\\\\n    2a_0+(x_3+x_4)a_1+(x_3^2+x_4^2)a_2+\\dots+(x_3^n+x_4^n)a_n&=0\\\\\n    &\\vdots\\\\\n    2a_0+(x_{2n-1}+x_{2n})a_1+(x_{2n-1}^2+x_{2n}^2)a_2+\\dots+(x_{2n-1}^n+x_{2n}^n)a_n&=0.\\\\\n\\end{align*}\nSince all the RHS's are 0, there is a trivial solution $a_0=a_1=\\dots=a_n=0$, and as there are more variables than equations, this means there must exist a nontrivial solution where not all the $a_i$ are 0.\n\nDefine $P(x)=a_0+a_1x+\\dots+a_nx^n$ with degree at most $n$. Note that by construction, we have $P(x_1)+P(x_2)=0$, $P(x_3)+P(x_4)=0$, etc. Then there must be a real root in each of the ranges $[x_1,x_2]$, $[x_3,x_4]$, etc., by IVT. Since this gives $n$ roots of $P(x)$, we must have that $P(x)$ has degree exactly $n$.\n\nThen, for this choice of $P$, note that the magician cannot distinguish the polynomials $P$ and $-P$ since they give the same multiset of outputs on $x_1,\\dots,x_{2n}$. Thus, the magician's trick is not guaranteed to work.\n\nRemark:\nWhen trying to construct 2 indistinguishable polynomials, there is a lot of freedom with respect to the inputs, so choosing them in the correct order can help guarantee that the generated polynomial is of degree exactly $n$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "mathaddiction",
+                "id": 524652
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jul 21, 2021, 2:54 AM",
+                "year": 2021,
+                "month": 7,
+                "day": 21,
+                "hour": 2,
+                "minute": 54,
+                "formatted": "21.07.2021 02:54"
+            },
+            "text": "The answer is No.\nWe will show the following lemma, which basically solves the problem.\nLemma. Given $x_1,x_2,...,x_{2n}$ there exists a nonzero polynomial $P$ with degree at most $n$ such that\n$$P(x_1)+P(x_2)=P(x_3)+P(x_4)=...=P(x_{2n-1})+P(x_{2n})=0$$Proof.\nIt suffices to show that there exists real numbers $a_n,...,a_0$ such that\n$$\\sum_{k=1}^na_k(x_{2i-1}^n+x_{2i}^n)=0$$for all $1\\leq i\\leq n$. Let $v_i$ be the vector\n$$(x_{2i-1}^n+x_{2i}^n,x_{2i-1}^{n-1}+x_{2i}^{n-1},...,x_{2i-1}+x_{2i},2)$$Let $U$ be the vector space spanned by $v_1,...,v_n$. By a well-known fact,\n$$\\dim U^{\\perp}=\\dim\\mathbb R^{n+1}-\\dim U\\geq 1$$so there exists some nonzero $u=(u_n,...,u_0)$ in $U^{\\perp}$ It suffices to take $(a_n,...,a_0)=(u_n,...,u_0)$, then by definition,\n$$\\sum_{k=1}^na_k(x_{2i-1}^n+x_{2i}^n)=u\\cdot v_i=0$$as desired.$\\blacksquare$\nNow the audience can just chooses this $P$, then the magician cannot distinguish between $P$ and $-P$, so we are done."
+        },
+        {
+            "author": {
+                "name": "mmathss",
+                "id": 468200
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jul 29, 2021, 8:27 PM",
+                "year": 2021,
+                "month": 7,
+                "day": 29,
+                "hour": 20,
+                "minute": 27,
+                "formatted": "29.07.2021 20:27"
+            },
+            "text": "Can anyone tell me the flaw in this method?\nSuppose the magician announces $n=2$ and the numbers as $1,2,3,5$.\nIt should be noted that $3P(1)-8P(2)+6P(3)=P(5)$ holds for any quadratic $P$\nSo the magician on seeing the numbers on the board can put different permutations in the equation $3x-8y+6z=w$ and see which tuple satisfy them. Once some tuple  $(x,y,z,w)$ fits the expression he would let $$x=P(1)=a+b+c$$$$y=P(2)=4a+2b+c$$and $$z=P(3)=9a+3b+c$$and solve for a,b,c and report the quadratic as $$P(x)=ax^2+bx+c$$.By this method he would always be able to report right?\n\nIf anyone finds a flaw please give a counterexample."
+        },
+        {
+            "author": {
+                "name": "Mehrshad",
+                "id": 781298
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Aug 11, 2021, 9:01 PM",
+                "year": 2021,
+                "month": 8,
+                "day": 11,
+                "hour": 21,
+                "minute": 1,
+                "formatted": "11.08.2021 21:01"
+            },
+            "text": "This message is regarding this post.\nThis text might spoil something.[hide]\nmmathss wrote:\nCan anyone tell me the flaw in this method?\nSuppose the magician announces $n=2$ and the numbers as $1,2,3,5$.\nIt should be noted that $3P(1)-8P(2)+6P(3)=P(5)$ holds for any quadratic $P$\nSo the magician on seeing the numbers on the board can put different permutations in the equation $3x-8y+6z=w$ and see which tuple satisfy them. Once some tuple  $(x,y,z,w)$ fits the expression he would let $$x=P(1)=a+b+c$$$$y=P(2)=4a+2b+c$$and $$z=P(3)=9a+3b+c$$and solve for a,b,c and report the quadratic as $$P(x)=ax^2+bx+c$$.By this method he would always be able to report right?\n\nIf anyone finds a flaw please give a counterexample.\n\nIf you define the polynomial $P$ such that $P(x)=x^2-13x+26$ and $Q=-P$ then we have:\n$x=P(1)=14$$y=P(2)=4$$z=P(3)=-4$$w=P(5)=-14$ and we have $3x-8y+6z=w$ but also we have $3w-8z+6y=x$ so the magician is unable to find which permutation is really correct.[/hide]"
+        },
+        {
+            "author": {
+                "name": "PIartist",
+                "id": 525055
+            },
+            "post_number": 6,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/e/f/9b45059b0bc3a04fd3daff775a1168e4ca058b.jpeg",
+                    "name": "93FDB47C-495C-4CF4-B192-58A43A465187.jpeg"
+                }
+            ],
+            "date": {
+                "str": "Aug 12, 2021, 1:09 PM",
+                "year": 2021,
+                "month": 8,
+                "day": 12,
+                "hour": 13,
+                "minute": 9,
+                "formatted": "12.08.2021 13:09"
+            },
+            "text": "Does anyone know how to prove the following comment from the official solution? "
+        },
+        {
+            "author": {
+                "name": "Assassino9931",
+                "id": 407063
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Feb 7, 2022, 1:46 AM",
+                "year": 2022,
+                "month": 2,
+                "day": 7,
+                "hour": 1,
+                "minute": 46,
+                "formatted": "07.02.2022 01:46"
+            },
+            "text": "@above bump"
+        },
+        {
+            "author": {
+                "name": "mathleticguyyy",
+                "id": 409180
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Sep 1, 2022, 3:21 AM",
+                "year": 2022,
+                "month": 9,
+                "day": 1,
+                "hour": 3,
+                "minute": 21,
+                "formatted": "01.09.2022 03:21"
+            },
+            "text": "This problem is magic\n\nNo. Let $V$ be the vector space of polynomials with degree at most $n$. Then, consider the linear map from $V$ to $\\mathbb{R}^n$ that maps $P$ to $\\left(P(x_1)+P(x_2),P(x_3)+P(x_4),\\ldots,P(x_{2n-1})+P(x_{2n})\\right)$. The image has dimension at most $n$ and $V$ has degree $n+1$, hence the kernel is nontrivial. We can then choose any $P$ from the kernel and it would be indistinguishable from $-P$."
+        },
+        {
+            "author": {
+                "name": "JAnatolGT_00",
+                "id": 778875
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Sep 9, 2022, 11:15 AM",
+                "year": 2022,
+                "month": 9,
+                "day": 9,
+                "hour": 11,
+                "minute": 15,
+                "formatted": "09.09.2022 11:15"
+            },
+            "text": "We claim, that the answer is no. It's suffice to construct polynomials $P\\neq Q$ of degree $n,$ for which will be written the same sequence of values.\n\nClaim. We may choose such $P,$ that $P(x_{2k-1})+P(x_{2k})=0$ for every $1\\leq k\\leq n.$\nProof. All equations $\\sum_{t=0}^n (x_{2k-1}^t+x_{2k}^t)a_t$ $=0$ form a system of $n$ linear equations with $n+1$ variables $a_0,a_1,...,a_n,$ which has nontrivial solution. This defines polynomial $P(x)$ with root on each segment $[x_{2k-1};x_{2k}],$ so in particular $\\deg P=n$ $\\Box$\n\nNow it's clearly enough to put $Q=-P.$"
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Jul 7, 2023, 1:07 AM",
+                "year": 2023,
+                "month": 7,
+                "day": 7,
+                "hour": 1,
+                "minute": 7,
+                "formatted": "07.07.2023 01:07"
+            },
+            "text": "Consider the following $n$ equations in the $n+1$ variables $a_0,\\ldots,a_n$:\n\\begin{align*}\n(x_1^n+x_2^n)a_n+\\cdots+(x_1+x_2)a_1+2a_0&=0\\\\\n(x_3^n+x_4^n)a_n+\\cdots+(x_3+x_4)a_1+2a_0&=0\\\\\n&\\vdots\\\\\n(x_{2n-1}^n+x_{2n}^n)a_n+\\cdots+(x_{2n-1}+x_{2n})a_1+2a_0&=0.\n\\end{align*}Since this system has at least one solution, namely the trivial $(a_0,\\ldots,a_n)=(0,\\ldots,0)$, it must have at least two solutions (actually infinitely many), i.e. at least one nontrivial one where some variable is nonzero. Take such a solution and construct the polynomial $P(x)=a_nx^n+\\cdots+a_1x+a_0$, which obeys the equations $P(x_1)+P(x_2)=0,\\ldots,P(x_{2n-1})+P(x_{2n})=0$. Therefore there $P$ must have a root in $[x_1,x_2],\\ldots,[x_{2n-1},x_{2n}]$ by the intermediate value theorem, so $P$ has at least $n$ roots and is thus degree $n$. But then, if the audience member answers $P$, the multiset of values will be the same as that of $-P$, so the magician is doomed to fail. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "YaoAOPS",
+                "id": 552480
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Aug 18, 2023, 2:44 AM",
+                "year": 2023,
+                "month": 8,
+                "day": 18,
+                "hour": 2,
+                "minute": 44,
+                "formatted": "18.08.2023 02:44"
+            },
+            "text": "Solved with yofro.\n\nConsider the map from polynomials of ${\\mathbb R}^{n+1} \\to {\\mathbb R}^{2n}$ under evaluation at $x_1, \\dots, x_{2n}$. Note that by the fundamental theorem of algebra this is injective. Let $I$ be its image.\nConsider the vector space $K$ consisting of $(a_1, a_2, \\dots, a_{2n})$ such that $a_i = -a_{n+i}$.\nSince $\\dim K = n$ and $\\dim I = n + 1$, it follows that $K \\cap I \\ne \\{0\\}$ as $n \\ge \\dim(K + I) = \\dim K + \\dim I - \\dim K \\cap I$.\nThus, let $p$ be a nonzero vector in $K \\cap I$. It has a unique pre-image $P$ under the map.\nHowever, then $-P$ maps to a permutation of $P$ under the map, and thus the magician can't uniquely determine $P$ from the unordered evaluation."
+        },
+        {
+            "author": {
+                "name": "blackbluecar",
+                "id": 364823
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Jun 21, 2024, 1:09 AM",
+                "year": 2024,
+                "month": 6,
+                "day": 21,
+                "hour": 1,
+                "minute": 9,
+                "formatted": "21.06.2024 01:09"
+            },
+            "text": "Let $V$ be the vector space of polynomials on real coefficients with degree at most $n$. Consider the linear transformation $T \\colon V \\to \\mathbb{R}^n$ mapping \\[ p \\mapsto (p(x_1)+p(x_2), p(x_3) + p(x_4), \\ldots, p(x_{2n-1}) + p(x_{2n})).\\]Since $\\dim V > \\dim \\mathbb{R}^n$ this map must have a kernel of dimension at least $1$. Given any non-zero $q \\in \\ker T$ we must have $q(x_{2k}) = -q(x_{2k+1})$. Thus,\n\\[ \\{ q(x_i) \\colon 1 \\leq i \\leq 2n \\} =  \\{ -q(x_i) \\colon 1 \\leq i \\leq 2n \\} \\]Thus, we have found two polynomials with the same multiset of values making the magician's trick impossible."
+        }
+    ]
+}

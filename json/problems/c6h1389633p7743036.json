@@ -1,0 +1,283 @@
+{
+    "source": "Romanian Masters 2017 D1 P3",
+    "tags": [
+        "RMM",
+        "Set systems",
+        "RMM 2017",
+        "combinatorics",
+        "set theory"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "IstekOlympiadTeam",
+                "id": 243907
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Feb 25, 2017, 8:14 PM",
+                "year": 2017,
+                "month": 2,
+                "day": 25,
+                "hour": 20,
+                "minute": 14,
+                "formatted": "25.02.2017 20:14"
+            },
+            "text": "Let $n$ be an integer greater than $1$ and let $X$ be an $n$-element set. A non-empty collection of subsets $A_1, ..., A_k$ of $X$ is tight if the union $A_1 \\cup \\cdots  \\cup A_k$ is a proper subset of $X$ and no element of $X$ lies in exactly one of the $A_i$s. Find the largest cardinality of a collection of proper non-empty subsets of $X$, no non-empty subcollection of which is tight.\n\nNote. A subset $A$ of $X$ is proper if $A\\neq X$. The sets in a collection are assumed to be distinct. The whole collection is assumed to be a subcollection."
+        },
+        {
+            "author": {
+                "name": "mathocean97",
+                "id": 83280
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Feb 25, 2017, 10:52 PM",
+                "year": 2017,
+                "month": 2,
+                "day": 25,
+                "hour": 22,
+                "minute": 52,
+                "formatted": "25.02.2017 22:52"
+            },
+            "text": "Here's a \"bash\" to do this. The answer is $2n-2.$ A construction can be given by all $n$ subsets of size $n-1$ and any $n-2$ singletons. Before proceeding to the real problem, we make a few definitions. Let $T$ be a collection of subsets of $X$ and $|T| \\ge 2n-1.$ We show that there must be a subcollection of $T$ that is tight. A note: we also $T$ to contain a set multiple times, but not the empty or full set.\n\nSay that an element $x \\in X$ is compressible to an element $y \\in X$ if $\\forall S \\in T, x \\in S \\implies y \\in S.$ In other words, for all sets $S$ in $T$, if $x$ is in $S$, then $y$ is also in $S$. By abuse of notation, say that $T$ is compressible if there exist some $x \\neq y \\in X$ such that $x$ is compressible into $y.$ Now we make a slightly contrived definition (but will be needed for the proof). Say that $T$ is irreducible if for all $T' \\subseteq T$ with $|T'| = |T|-1$, $T'$ is not compressible. In other words, $T$ is irreducible if its impossible to delete a single set of $T$ to make it compressible. We now prove the following lemma.\n\nLemma: If $T$ is irreducible, then we can choose $A_1, A_2, \\dots, A_k \\in T$ such that they are tight, and $|A_1 \\cup \\dots \\cup A_k| = n-1.$\n\nProof:  We proceed by induction on $n$. Let $B = \\{S \\in T : n \\in S. \\}.$ Define $B' = \\{C \\backslash \\{n\\} : C \\in B \\}.$ So $B'$ is the sets in $B$, but removing the element $n$. Consider the multiset $T' = ((T \\backslash B) \\cup B') \\backslash \\{ \\emptyset, [n-1] \\}.$ Note that $|T'| \\ge 2n-3,$ and $T'$ only consists of subsets of $[n-1].$ Also, if $T$ is irreducible, then so is $T'.$ Indeed, the sets $[n-1], \\emptyset$ don't affect irreducibility, and neither does deleting the element $n$.\n\nBy induction, we can find some $S_1, S_2, \\dots, S_k \\in T'$ that are tight and $|S_1 \\cup \\dots \\cup S_k| = n-2.$ WLOG, say that $S_1 \\cup \\dots \\cup S_k = [n-2].$ To complete the induction, we simply have to add in some more sets containing $n$ to get a total union of size $n-1.$ Out of the $S_1, \\dots, S_k$, some came from $T \\backslash B$ and some came from $B.$ If $\\ge 2$ came from $B$, then we're done, $n$ was in the union of the $S_i$ extended back to $[n].$ If $0$ or $1$ came from $B$, we need to add more in. If in $T$, there are $\\ge 2$ sets containing $n$ but not $n-1$, then we're done, since we can just use those too. Otherwise, $\\le 1$ sets in $T$ contain $n$ but not $n-1$. This contradicts irreducibility or $T$ though, as we can just delete the sets containing $n$ but not $n-1$, and then compress. This completes the proof.\n\nNow, to finish the problem, we simply have to deal with sets that are reducible (not irreducible). We do this part by induction on $n$. Take $T$, and say that we can delete a set $S \\in T$ and then compress $x \\to y.$ What I mean by ``compress\" if to delete the element $y$ from all sets in $T$. Let $T'$ be this new collection of subsets of $(X \\backslash \\{y\\})$.This could result in a single empty set, so when we do this, the number of sets decreases by at most $2$ (one for $S$, one more for empty set). Now, by induction we can find a tight subcollection in $T'.$ Now, as before we can extend this back to $X$. Say that we have used $S_1, \\dots, S_k \\in T.$ If $x$ is used in at least $2$ of the $S_i$, we're done, since $y$ will also have been used in $2$ of the $S_i$ (because we were able to compress $x \\to y.$) By induction, $x$ won't be used exactly once. If $x$ is used zero times, then we might run into an issue because its possible that $y$ is in exactly one of the $S_i$, but $x$ is in none of them. All other cases are fine (if $y$ is used $0$ or $\\ge 2$ times). If there are at least $2$ sets in $T$ that have $Y$ but not $X$, then we can just use both and finish. Otherwise, at most one set has $Y$ but not $X$. Also, by the reducibility of $T$, at most one set in $T$ has $X$ but not $Y$. Now delete both these sets from $T$. In all remaining sets in $T$, either both $X, Y$ are there or neither. So they are equivalent elements! So they can be treated at the same element. Therefore, we can reduce down to $|X| = n-1$, and we are done by induction."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Feb 26, 2017, 7:42 AM",
+                "year": 2017,
+                "month": 2,
+                "day": 26,
+                "hour": 7,
+                "minute": 42,
+                "formatted": "26.02.2017 07:42"
+            },
+            "text": "The answer is $2n-2$. Here is the solution communicated to me by the American team.\n\nFor convenience, let $X = \\left\\{ 1, \\dots, n \\right\\}$. An example of a construction is to take all sets of size $n-1$ and any $n-2$ singleton sets.\n\nWe proceed by induction on $n \\ge 2$ with the base case being immediate. Consider such a collection $\\mathcal C$ of sets. We will assume that for any two elements $i$ and $j$, there is a set containing one but not the other, since otherwise we could merge the two together and then induct down.\n\nAssume WLOG that $1$ appears the fewest number of times. We'll partition $\\mathcal C$ into two parts: the sub-family $\\mathcal F$ of sets which contain $1$, and the sub-family $\\mathcal G$ which are subsets of $\\{2, \\dots, n\\}$. Then we contend that:\n\nClaim:  \tEach of $2$, $3$, \\dots, $n$ appears at least once in $\\mathcal G$.\n\nProof.  \tAssume for contradiction that any time $2$ is present, so is $1$. \tBy the merging argument, there is also a set containing $1$ but not $2$. \tSo there are strictly more $1$'s than $2$'s, which is absurd. $\\blacksquare$\n\nNow, since $\\bigcup \\mathcal G = \\{2, 3, \\dots, n\\}$ it follows that some element, say $2$, is contained in exactly one element of $\\mathcal G$, say $g$. (Otherwise $\\mathcal G$ is a tight collection.)\n\nNow we remark that there is at most one set $f$ in $\\mathcal F$ containing $1$ but not $2$: (since we assumed that $1$ appears at most as many times as $2$, and yet $2$ appeared only once in $\\mathcal G$, so it must appear in all but one set of $\\mathcal F$).\n\nHence we delete $f$ and $g$ from $\\mathcal C$, and in this case the merging argument now applies, allowing us to induct down."
+        },
+        {
+            "author": {
+                "name": "zacchro",
+                "id": 198258
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Feb 28, 2017, 8:33 PM",
+                "year": 2017,
+                "month": 2,
+                "day": 28,
+                "hour": 20,
+                "minute": 33,
+                "formatted": "28.02.2017 20:33"
+            },
+            "text": "\n\nv_Enhance wrote:\nClaim:  \tEach of $2$, $3$, \\dots, $n$ appears at least once in $\\mathcal G$.\n\nYou don't really need this; clearly $\\mathcal G$ is nonempty, and the union $\\bigcup \\mathcal{G}$ does not contain 1, so you can immediately say $\\mathcal G$ would be tight if there is not some element appearing in $\\mathcal G$ exactly once. From here, the reduction works the same way."
+        },
+        {
+            "author": {
+                "name": "Davi-8191",
+                "id": 245794
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Apr 15, 2017, 6:05 AM",
+                "year": 2017,
+                "month": 4,
+                "day": 15,
+                "hour": 6,
+                "minute": 5,
+                "formatted": "15.04.2017 06:05"
+            },
+            "text": "I guess this was too easy for a RMM 3."
+        },
+        {
+            "author": {
+                "name": "vjdjmathaddict",
+                "id": 335829
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Apr 16, 2017, 4:18 PM",
+                "year": 2017,
+                "month": 4,
+                "day": 16,
+                "hour": 16,
+                "minute": 18,
+                "formatted": "16.04.2017 16:18"
+            },
+            "text": "Not really i found this to be beautiful."
+        },
+        {
+            "author": {
+                "name": "jj_ca888",
+                "id": 248366
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Aug 24, 2020, 8:49 PM",
+                "year": 2020,
+                "month": 8,
+                "day": 24,
+                "hour": 20,
+                "minute": 49,
+                "formatted": "24.08.2020 20:49"
+            },
+            "text": "Remark: This felt immensely satisfying.  \n\nFor simplicity let the $n$ element set $X = \\{1, 2, \\ldots , n\\}$.\n\nI claim that the answer is $\\boxed{2n-2}$. This can easily be constructed by taking all $n$ subsets of $X$ with cardinality $n-1$ along with some $n-2$ single element subsets; if the subcollection contains two sets of cardinality $n-1$ then it is already not tight since the union is $X$, and if not, there will always be an element that lies in only the $n-1$ element subset chosen since the described collection only has $n-2$ one element sets.\n\nWe will complete the rest of the problem by trying to induct down. The base case of $n = 2$ is clear. Next, we consider a collection $\\mathcal{C}$ of sets that satisfies the problem conditions. We will make an optimal assumption: for any two elements $a, b \\in X$, there is some set $\\in \\mathcal{C}$ containing only one of them. If not, then we can combine $a$ and $b$ into one element and reduce $|X|$, since we only care about the number of sets in $\\mathcal{C}$ and this reduction does not affect that.\n\nConsider some number, say $1$, that appears in the least number of sets in $\\mathcal{C}$ (clearly exists). We split the colection $\\mathcal{C}$ into two subcollections, $\\mathcal{A}$ and $\\mathcal{B}$, where the former consists of sets containing $1$ and the latter consists of sets not containing $1$. There must be some element in $X \\symbol{92} \\{1\\}$ that appears in only one set in $\\mathcal{B}$, or else $\\mathcal{B}$ would be tight, since its union is already guaranteed to be a proper subset of $X$. Suppose that this element is $2$ and the unique set it appears in is $b \\in \\mathcal{B}$.\n\nNow we consider subcollection $\\mathcal{A}$, where each set in $\\mathcal{A}$ contains $1$. Note that there can be at most one set in $\\mathcal{A}$ not containing $2$, or else the number of sets containing $1$ exceeds the number of sets containing $2$, a contradiction to our previous assumption of minimality. Let this set, if it exists, be $a \\in \\mathcal{A}$.\n\nNext we set aside $a$ and $b$. Among the remaining sets in $\\mathcal{C}$, all sets either contain both $1$ and $2$ or none of $1$ or $2$. In this case, we can combine $1$ and $2$ into a single element, therefore reducing $|X|$ by one, deleting $\\leq 2$ sets in $\\mathcal{C}$. It is possible to keep repeating this operation until $|X|$ reduces to $2$, and we see that therefore $|\\mathcal{C}| \\leq 2(|X|-2) + 2 = 2|X| - 2 = 2n-2$ as desired. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "Aryan-23",
+                "id": 435766
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Sep 11, 2020, 11:23 AM",
+                "year": 2020,
+                "month": 9,
+                "day": 11,
+                "hour": 11,
+                "minute": 23,
+                "formatted": "11.09.2020 11:23"
+            },
+            "text": "\n\njj_ca888 wrote:\nRemark: This felt immensely satisfying.  \n\n\nSame \n\nAnswer[hide]$2n-2$[/hide]\n\nConstruction[hide]WLOG $X= \\{1,2 \\dots , n\\}$\nConsider the sets $:=$\n$$A_k = \\{1,2, \\dots k \\} \\quad \\forall 1\\leq k \\leq n-1$$$$B_k = \\{k+1,k+2, \\dots n \\} \\quad \\forall 1\\leq k \\leq n-1$$\nTo see that this works , consider a collection $\\mathcal S$ of some of the $A_i$'s and the $B_i$'s such that the union of the elements of $\\mathcal S$ is not $X$. Note that if the maximal element of the union is $k$ , then that element can only be present in $A_k$ , and hence $\\mathcal S$ is not tight .$\\blacksquare$[/hide]\n\nProof of bound[hide]Call a collection of sets satisfying the conditions of the problem nice. Let $S$ be a nice set . We claim that $\\vert S \\vert \\leq 2n-2$.\n\nWe proceed with strong induction on $n$ , with the base case of $n=2$ being done by hand.\n\nConsider the element $x$ which appears the least times in the elements (which are sets themselves) of $S$. If all the elements of $S$ contain $x$, then we can delete $x$ without any worry. Otherwise, consider $T \\subset S$ which consists of all the sets in $S$ not containing $x$ . Since $S$ is nice, there is exactly one set $A \\in T$ which contains an element $y$ , which is not present in any of the other elements of $T$ . Note that, that $S \\setminus T$ can have atmost one element , say $B$ (if present) that $S \\setminus T$ such that $x \\in B$ and $y \\notin B$ . Note that in all others sets present in $S \\setminus \\{A,B\\}$, either both of $\\{x,y\\}$ are present , or neither is .\nHence we can delete $A,B$ and replace $\\{x,y\\}$ with a single element $z$ and induct down !\n\nThis gives $$\\vert S \\vert \\leq \\vert S \\setminus \\{A,B\\} \\vert +2 \\leq (2n-4)+2 =2n-2$$\nWe are done. $\\blacksquare$[/hide]"
+        },
+        {
+            "author": {
+                "name": "william122",
+                "id": 218650
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Sep 19, 2020, 4:23 AM",
+                "year": 2020,
+                "month": 9,
+                "day": 19,
+                "hour": 4,
+                "minute": 23,
+                "formatted": "19.09.2020 04:23"
+            },
+            "text": "Solved with tapir1729.\n\nWe claim that the answer is $2n-2$. As a construction, consider all subsets of size $n-1$, and all but $2$ of the singletons.\n\nNow, we proceed with induction. The claim is trivial for $n=2$, so we jump to the inductive step. Consider the family, $\\mathcal{F}_k$ of subsets which contains all the $A_i$ which don't contain $k$. So, $k\\not\\in \\bigcup\\mathcal{F}_k$, so the union is not $X$. Hence, there must be an element of $\\mathcal{F}_k$ which contains an element, $j$, not contained by any other element of $\\mathcal{F}_k$. In particular, this means that there exists a pair $(k,j)$ for any $k$ such that there's a unique set which contains $j$ but not $k$.\n\nUsing this, we can construct a directed graph on the elements of $X$, where we have $k\\to j$ if and only if there's exactly one set which contains $j$ but not $k$. As each vertex has outdegree at least one, we can choose a cycle, $\\mathcal{C}$ from our graph. Let the family of sets associated with $\\mathcal{C}$ be denoted $S(\\mathcal{C})$, and the elements associated with it be $v(\\mathcal{C})$.\n\nNow, for any set not in $S(\\mathcal{C})$, it is easy to see that all elements of $v(\\mathcal{C})$ are in the same state (ie either all in the set or all out of it), or else uniqueness is violated. Hence, we can condense them all elements of $v(\\mathcal{C})$ into a single element $v'$. Namely, if $v(\\mathcal{C})\\in S$, we replace it with $S\\setminus v(\\mathcal{C})\\cup \\{v'\\}$. Using our inductive hypothesis on $X\\setminus v(\\mathcal C)\\cup \\{v'\\}$, we see that $\\{A_i\\}\\setminus S(\\mathcal C)$ has at most $2((n-|\\mathcal C|+1)-1)=2(n-|\\mathcal C|)$ elements, so $\\{A_i\\}$ has at most $$2(n-|\\mathcal C|)+|\\mathcal C|=2n-|\\mathcal C|$$elements. A cycle has at least 2 vertices, so this gives our bound of $2n-2$, as desired."
+        },
+        {
+            "author": {
+                "name": "amuthup",
+                "id": 214404
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Nov 26, 2020, 6:28 AM",
+                "year": 2020,
+                "month": 11,
+                "day": 26,
+                "hour": 6,
+                "minute": 28,
+                "formatted": "26.11.2020 06:28"
+            },
+            "text": "Here is a solution which interprets \"tightness\" in a much more natural way IMO. Very nice problem!\n\nRefer to a subset $S$ of $X$ by an $n$-digit binary string in which the $i$th digit is $1$ if $S$ contains the $i$th element of $X$ and $0$ otherwise.\n\nThe answer is $\\boxed{2n-2},$ achieved by the set of all strings with exactly $n-1$ ones and all but two strings with exactly $1$ one. To show this, we will induct on $n.$\n\nFor the base case $n=2$, just note that there are only $2$ proper non-empty subsets of a two-element set. Now assume the claim is true for $n=k-1,$ and suppose FTSOC there exists a collection of $2k-1$ subsets of a $k$-element set such that no subcollection is tight.\n\nArrange the binary strings associated with the subsets in a $k\\times (2k-1)$ array. The key claim is the following.\n\n$\\textbf{Claim: }$ There exist two columns which coincide in at least $k-2$ rows.\n\n$\\emph{Proof: }$ WLOG suppose that column $1$ contains the maximum number of $0$s, say $m,$ and the first $m$ rows start with $0.$ Since the set of the first $m$ strings isn't tight, there is some column, WLOG column $2,$ which contains exactly $m-1$ zeroes in the first $m$ rows. But column $2$ contains at most as many $0$s as column $1,$ so column $2$ contains at least $k-m-1$ ones in rows $k+1,k+2,\\dots,m.$\n\nTherefore, columns $1$ and $2$ coincide in at least $k-2$ rows, as desired. $\\blacksquare$\n\nNow, viewing the two columns as one gives an immediate contradiction by the inductive hypothesis."
+        },
+        {
+            "author": {
+                "name": "Ali3085",
+                "id": 452524
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Mar 29, 2021, 12:21 PM",
+                "year": 2021,
+                "month": 3,
+                "day": 29,
+                "hour": 12,
+                "minute": 21,
+                "formatted": "29.03.2021 12:21"
+            },
+            "text": "One of the most interesting problem I've ever seen\nthe answer is $2n-2$\nsuppose  $X=\\{1,2\\dots n\\}$\nfor $2n-2$ consider all sets with cardinality $n-1$ and the sets $\\{1\\} ,\\{2\\} \\dots \\{n-2\\}$\nnow suppose $|X|\\ge 2n-1$\ncall a set such $X$ Arabic \nlet $X$ be the Arabic set with maximal cardinality\nand induct on $n$\nnow the main step is:\nconsider a directed graph $\\mathbb{G}$ with vertices represents $\\{1,2 \\dots n\\}$ and an edge from $i$ to $j$ if and only if :\nevery set contains $i$ also contains $j$ except exactly one set $S_{(i,j)}$\nif $outdeg(v_i)=0$ call it stingy now we\nclaim(1): there's only one stingy set (Actually all Arabs are generous  )\nproof:\nsuppose there exists two $a,b$ now one of the sets $\\{a\\} , \\{b\\}, \\{a,b\\}$ is not contained in $X$ WLOG let it $\\{a,b\\}$ now we have $\\{X+\\{a,b\\}\\} $ is not Arabic so there exists a subset $S$ of $X$ such that it has only $a$ and two or more some elements and no $d$\nnow if there exists a subset $H$ has $d$ without $a$ contradiction since $S+H$ will be tight\nso $a$ is not stingy\ncontradiction\n$\\blacksquare$\nclaim(2): $G$ has a cycle\nproof:\nsuppose not\nnow obviously there exist $v$ with $indeg(v)\\ge 2$ let it $3$ and two beyond it $1,2$\nlet $T$ be the set of $v_i$ such that there exists a path from $3$ to $v_i$\nwe can see that $1 $ not in $T$\nas claim(1) there suppose WLOG $\\{T+\\{1\\}\\}$ is not in $X$ then there exists $z $ not in $\\{T+\\{1\\}\\}$  and $i \\in \\{T+\\{1\\}\\}$ such that $\\vec{v_iv_z}$ is in $\\mathbb{G}$ so there exists a cycle\n$\\blacksquare$\nnow if there exists a cycle $\\mathbb{C} \\in \\mathbb{G}$ let its vertices be $v_1,v_2,\\dots v_c$\nlet $X'=X -S_{(v_i,v_{i+1})}$ for $i \\in \\{1,2,\\dots c\\}$\nand let $Y=\\{1,2\\dots c\\}$ so the elements of subsets of $X'$ are $\\{Y,c+1,c+2 \\dots n\\}$ so by induction hypothesis we're done\nand eventually we win "
+        },
+        {
+            "author": {
+                "name": "L567",
+                "id": 554221
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Nov 5, 2022, 10:27 AM",
+                "year": 2022,
+                "month": 11,
+                "day": 5,
+                "hour": 10,
+                "minute": 27,
+                "formatted": "05.11.2022 10:27"
+            },
+            "text": "Wow, this is so good. The answer is $2n-2$, for simplicity say the elements of $X$ are $1,2,\\cdots,n$ and the set in question is $S$. The construction then is to take all singletons except $1$ and all $n-1$ element sets except $\\{2,3,\\cdots,n\\}$. Consider all elements of $S$ that don't contain $n$. If this is empty, then we can directly induct down so assume $S$ is nonempty. Because the union of these elements is not tight, and since it cannot equal $X$, there is an element, say $i$ that occurs in exactly one such element. Suppose we delete this element as well as $\\{1,2,\\cdots,n\\} \\setminus \\{i\\}$, if it exists in $S$. We're left with $|S| - 2$ subsets, and replacing every occurrence of $i$ with $n$ as well (and delete repetitions inside a set). Then by the inductive hypothesis, we get that $|S| - 2 \\leqslant 2n-4 \\implies |S| \\leqslant 2n-2$, as desired."
+        },
+        {
+            "author": {
+                "name": "dolphinday",
+                "id": 386242
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Mar 12, 2024, 8:48 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 12,
+                "hour": 20,
+                "minute": 48,
+                "formatted": "12.03.2024 20:48"
+            },
+            "text": "Answer is $2n - 2$. We will induct on $n$ with our base cases being true.\nFirst note that there is some set that contains only $p$, not just $q$.\nWe can split the subsets $A_i$ into two groups, one that only contains all of the subsets that have $p$. The union of all of the subsets in the second group is a proper subset of $X$ and thus must contain exactly one subset that has $q$(that does not have $p$), so proven.\nThen WLOG let $a$ be the element that is used the least amount of times in $A_i$.\nSplit the subsets into two groups, $G_1$ and $G_2$ with $G_1$ being the set of subsets containing $a$ and vice versa. Then since the union of all sets in $G_2$ is not tight then there must be some element $a$ that only shows up once in the subsets in $G_2$.\nIt follows from the minimality of $e$ that there is exactly one subset in $G_1$ that only contains $a$(not $e$) but the rest of the subsets must contain $e$.\nThen we can delete the two subsets that contain exclusively $a$ and $e$ to induct down. Then the rest of the subsets that contain either $a$ or $e$ contain both of them, so we merge the two elements together to create $\u00e6$(inducting from $n$ elements to $n-1$ elements), so we are done.\n\nforgot to add that this is a really good problem, maybe one of my favorites!"
+        },
+        {
+            "author": {
+                "name": "shendrew7",
+                "id": 1053834
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Apr 3, 2024, 9:30 AM",
+                "year": 2024,
+                "month": 4,
+                "day": 3,
+                "hour": 9,
+                "minute": 30,
+                "formatted": "03.04.2024 09:30"
+            },
+            "text": "We claim our answer is $\\boxed{2n-2}$. We inductively construct this collection by using our base case $n=2$ with $\\{\\{1\\},\\{2\\}\\}$. For each $n=k \\ge 3$, take the collection from $n=k-1$, add $k$ to each set, and finally add the sets $\\{1,2,\\ldots,k-1\\}, \\{k\\}$.\n\nWe again use induction to prove maximality. Let the collection be $S$, and suppose WLOG the frequency of $k$ is the lowest. Separate $S$ into two sets $S_1$, which contain $k$, and $S_2 = S \\setminus S_1$. Note that we must have some element $\\ell \\in \\{1,2,\\ldots,k-1\\}$ which appears exactly once in $S_2$, or $S_2$ is a tight collection.\n\nUsing the minimality of $k$, it follows there is also at most one set in $S_1$ which contains $\\ell$ but not $k$. If there were no sets for which this is the case, we can essentially merge $\\ell$ and $k$, allowing us to induct downwards. Otherwise, we remove these two sets from $S$, and we have a lower case again by merging. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "joshualiu315",
+                "id": 428306
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Dec 3, 2024, 5:53 AM",
+                "year": 2024,
+                "month": 12,
+                "day": 3,
+                "hour": 5,
+                "minute": 53,
+                "formatted": "03.12.2024 05:53"
+            },
+            "text": "The answer is $\\boxed{2n-2}$. WLOG suppose that $X = \\{1,2,\\dots,n\\}$. Consider the following sets:\n\n\\[A_i = \\{i\\}, \\quad 1 \\le i \\le n,\\]\\[B_i = \\{1,2,\\dots,i\\}, \\quad 1 \\le i \\le n-1.\\]\nA valid construction consists of the union of all the $A_i$ and $B_i$, which one can easily confirm.\n\nTo show the bound, we proceed by strong induction on $n$. The base case $n=2$ can be checked by hand.\n\nFor the inductive step, given that $|X| = k$, we will reduce down to $k-1$. In a maximal tight subcollection $S$, denote the element that appears the least be $a$. Split $S$ into two collection of sets $S_1$, which contains all the sets that contain $a$, and $S_2 = S \\setminus S_1$. In $S_2$, there must be an element $b \\in X \\setminus \\{a\\}$ that appears exactly once to prevent $S_2$ from being tight; denote that set as $A$. However, by our minimality condition on $a$, there is at most one element in $S_1$ such that $b$ doesn't appear in it, denoted as set $B$. Hence, we may delete the $A$ (if present) and $B$ to get\n\n\\[|S| \\le |S \\setminus \\{A,B\\}| +2 \\le (2k-4)+2 = 2k-2,\\]\nas desired."
+        }
+    ]
+}

@@ -1,0 +1,302 @@
+{
+    "source": "USA Winter TST for IMO 2020, Problem 3, by Nikolai Beluhov",
+    "tags": [
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "a1267ab",
+                "id": 175246
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Dec 16, 2019, 8:18 PM",
+                "year": 2019,
+                "month": 12,
+                "day": 16,
+                "hour": 20,
+                "minute": 18,
+                "formatted": "16.12.2019 20:18"
+            },
+            "text": "Let $\\alpha \\geq 1$ be a real number. Hephaestus and Poseidon play a turn-based game on an infinite grid of unit squares. Before the game starts, Poseidon chooses a finite number of cells to be flooded. Hephaestus is building a levee, which is a subset of unit edges of the grid (called walls) forming a connected, non-self-intersecting path or loop*.\n\nThe game then begins with Hephaestus moving first. On each of Hephaestus\u2019s turns, he adds one or more walls to the levee, as long as the total length of the levee is at most $\\alpha n$ after his $n$th turn. On each of Poseidon\u2019s turns, every cell which is adjacent to an already flooded cell and with no wall between them becomes flooded as well. Hephaestus wins if the levee forms a closed loop such that all flooded cells are contained in the interior of the loop \u2014 hence stopping the flood and saving the world. For which $\\alpha$ can Hephaestus guarantee victory in a finite number of turns no matter how Poseidon chooses the initial cells to flood?\n\n*More formally, there must exist lattice points $\\mbox{\\footnotesize \\(A_0, A_1, \\dotsc, A_k\\)}$, pairwise distinct except possibly $\\mbox{\\footnotesize \\(A_0 = A_k\\)}$, such that the set of walls is exactly $\\mbox{\\footnotesize \\(\\{A_0A_1, A_1A_2, \\dotsc , A_{k-1}A_k\\}\\)}$. Once a wall is built it cannot be destroyed; in particular, if the levee is a closed loop (i.e. $\\mbox{\\footnotesize \\(A_0 = A_k\\)}$) then Hephaestus cannot add more walls. Since each wall has length $\\mbox{\\footnotesize \\(1\\)}$, the length of the levee is $\\mbox{\\footnotesize \\(k\\)}$.\n\nNikolai Beluhov"
+        },
+        {
+            "author": {
+                "name": "MathStudent2002",
+                "id": 170877
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Dec 16, 2019, 8:19 PM",
+                "year": 2019,
+                "month": 12,
+                "day": 16,
+                "hour": 20,
+                "minute": 19,
+                "formatted": "16.12.2019 20:19"
+            },
+            "text": "We claim that the answer is all $\\boxed{\\alpha > 2}$. Call Poseidon \"Po\" and call Hephaestus \"You, the engineer\" (yes, you).\n\nWe first show that you win when $\\alpha > 2$. Define a round to be two turns, one by you and the one after by Po. Label the squares with coordinates and suppose that if Po flooded squares $F= \\{(x,y)\\}$, then $n$ is a positive integer such that $n \\geq |x|+|y|$ for all $(x,y)\\in F$ . Let $t_0\\in \\mathbb N$ such that \\[\n2t_0+4n+3 \\leq \\alpha t_0.\n\\]We claim that for the first $t_0-1$ turns, you can just build extend the levee so that it blocks the squares $(-n-1,y)$ from $(-n,y)$ for all $|y| < t$ (after the $t$th turn). It's clear that after $t$ rounds, the flood has spread to exactly $(x,y)$ with $|x|+|y| \\leq n+t$ and $x \\geq -n$. Therefore, on the $t_0$'th turn, Po will extend the levee so that there is a wall to the left of $(-n,y)$ for $|y| \\leq n+t_0$ and one above $(x,n+t_0)$ and one below $(x,-n-t_0)$ for each of $-n\\leq x\\leq 0$.\n\nOn the following $i$ turns, you just build a wall above $(i, n+t_0)$ and one below $(i, -n-t_0)$, extending the levee. Then, after the $t_0+i$th round, the flooded points $(x,y)$ are those satisfying $|y|\\leq t_0+n$, $x \\geq -n$, and $|x|+|y| \\leq n+t_0+i$. In particular, this is contained in $R_i [-n,n+t_0+i]\\times [-n-t_0, n+t_0]$. Continue this way until \\[\n2(3t_0+4n+2+I)\\leq \\alpha(t_0+I),\n\\]at which point on the $t_0+I$th turn we bound the entire rectangle $R_I$ and win.\n\nNext, we show that Po wins if $\\alpha \\leq 2$. We call a snorlax a simply connected animal. Let $R$ be a snorlax with perimeter $P$ and adjacency graph $G$. Note that since the lattice points can be two-colored and that walking around the perimeter with $P$ unit steps starts and ends at the same color, $P$ is even, say $P = 2k$.\n\nLemma 1: If $R$ is a snorlax and $G$ does not have a bridge, and $AB$ are adjacent cells in $R$, and $C,D$ are next to $B$ perpendicular to $AB$, then one of $C,D$ is in $R$:\n\\[\n\\begin{array}{c c c}\n& A & \\\\\nC & B & D \\\\\n& E & \\end{array}\n\\]\nProof: Suppose by contradiction that neither $C$ nor $D$ is in $R$. Since $AB$ is not a bridge, $B$ must have some other neighbor in $R$ on the other side from $A$, say $E$. Then, we must have some other path from $A$ to $E$ that is not through $B$. In that case, the path either goes around $C$ around $D$. Whichever one it goes around must be in $R$ because $R$ is simply connected. $\\Box$\n\nLemma 2: $\\operatorname{diam} G\\leq k-2$.\n\nProof: We strong induce on $k$. If $k = 2$, then $R$ is a unit square and so $G$ is a single vertex.\n\nIf $G$ is a bridge, then $R$ can be split into $R_1,R_2$ with perimeters $P_1, P_2$ and adjacency graphs $G_1,G_2$. Then, \\[\n\\operatorname{diam} G \\leq \\operatorname{diam} G_1 + \\operatorname{diam} G_2 + 1 \\leq \\frac{P_1}{2} - 2 + \\frac{P_2}{2} - 2 + 1 = \\frac{P+2}{2}-3 = k-2\n\\]indeed.\n\nElse, note that when we walk around the perimeter of $R$, we will have two consecutive 90 degree turns. Therefore, after suitable rotation, we have squares $S_1,\\ldots, S_m$ so that\n[asy][asy]\nsize(3cm);\nD((0,0)--(2,0));\nD((0,1)--(2,1));\nfor(int i = 0; i <= 4; ++i) {D((i,0)--(i,1));}\nD((3,0)--(4,0));\nD((3,1)--(4,1));\nlabel(\"$S_1$\",(0.5,0.5));\nlabel(\"$S_2$\",(1.5,0.5));\nlabel(\"$\\cdots$\",(2.5,0.5));\nlabel(\"$S_m$\",(3.5,0.5));\nlabel(\"$T_1$\",(0.5,-0.5));\nlabel(\"$T_2$\",(1.5,-0.5));\nlabel(\"$\\cdots$\",(2.5,-0.5));\nlabel(\"$T_m$\",(3.5,-0.5));\nD((0,0)--(0,1)--(4,1)--(4,0),red);\n[/asy][/asy]\nwhere the red segments are part of the boundary of $R$. We claim now that the grid squares $T_1,\\ldots, T_m$ are all in $R$. For $1\\leq i \\leq m-1$, $T_i\\in R$ follows from Lemma $1$ since $S_i, S_{i+1}$ are both in $R$ but the square above $S_i$ is not. For $i = m$, note that $S_{m-1}, S_m$ are in $R$ but the square above $S_m$ is not. Thus, if $R'$ is $R$ with the $S_i$'s removed, then $R'$ is still a snorlax. Furthermore, $R'$'s perimeter is $2(k-1)$. Finally, if $R'$ has adjacency graph $G'$, then \\[\n\\begin{aligned}\n\\operatorname{diam} G &= \\max\\left(\\operatorname{diam} G', m-1, \\max_{\\substack{v\\in G' \\\\ 1\\leq i \\leq m}} d(v,S_i)\\right) \\\\\n&\\leq \\max\\left(\\operatorname{diam} G', m-1, \\max_{\\substack{v\\in G' \\\\ 1\\leq i \\leq m}} d(v,T_i)+1\\right) \\\\\n&\\leq \\max\\left(\\operatorname{diam} G', m-1, \\operatorname{diam}G' + 1\\right)  = \\operatorname{diam}G' + 1\n\\end{aligned}\n\\]where we note that $\\operatorname{diam}G'\\geq m-1$ since $d(T_1,T_m) = m-1$. Thus, \\[\n\\operatorname{diam}G \\leq \\operatorname{diam}G' + 1 \\leq k-3 + 1 = k-2,\n\\]and the induction is complete. $\\Box$\n\nNow, suppose $\\alpha = 2$ and Po just floods $O = (0,0)$ initially. Let $S_t$ be the set of squares flooded on the $t$th turn. Then, $d(O,A) = t$ (as vertices of $G$) for any $A\\in S_t$. In particular, suppose you win on your $n$th turn. Then, the enclosed region $R$ has perimeter at most $2n$. Furthermore, \\[\nR\\supset S_0\\cup S_1\\cup \\cdots \\cup S_{n-1},\n\\]and $S_{n-1}$ is nonempty. So, $\\operatorname{diam} G \\geq n-1$ since $d(O,A) = n-1$ for $A\\in S_{n-1}$, while $R$'s perimeter is at most $2n$, contradicting Lemma 2. Thus, you cannot win in finitely many turns. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "TheUltimate123",
+                "id": 265663
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Dec 16, 2019, 8:41 PM",
+                "year": 2019,
+                "month": 12,
+                "day": 16,
+                "hour": 20,
+                "minute": 41,
+                "formatted": "16.12.2019 20:41"
+            },
+            "text": "Here is a solution with eisirrational and Th3Numb3rThr33. The answer is $\\alpha>2$.\n\nProof of sufficiency.     Take some $\\alpha>2$. We show it is possible to contain the flood. Our strategy is as follows. Here the blue circle is a large region (that grows in both directions at a rate of $1$ cell per move) that contains all the flooded cells.\n\n[asy][asy]\n            size(6cm); defaultpen(fontsize(10pt));\n            pen pri=black+linewidth(2);\n            pen sec=black+linewidth(1);\n            pen fil=royalblue;\n            pair lbl=2*S;\n            real r=1/2;\n            pair A,B,C,D,O,del;\n\n            del=(0,0);\n            A=(0,0)+del; B=(0,4)+del; C=(6,4)+del; D=(6,0)+del; O=(A+C)/2;\n            draw(A--B--C--D--cycle,pri);\n            filldraw(circle(O,r),fil);\n            draw( (A+(1,1))--(B+(1,-1)),sec);\n            label(\"Step I: Build\",D--A,lbl);\n\n            del=(8,0);\n            A=(0,0)+del; B=(0,4)+del; C=(6,4)+del; D=(6,0)+del; O=(A+C)/2;\n            draw(A--B--C--D--cycle,pri);\n            filldraw(circle(O,r),fil);\n            draw( ( (A+D)/2+(r,1))--(A+(1,1))--(B+(1,-1))--( (B+C)/2+(r,-1)),sec);\n            label(\"Step II: Engulf\",D--A,lbl);\n\n            del=(0,-6);\n            A=(0,0)+del; B=(0,4)+del; C=(6,4)+del; D=(6,0)+del; O=(A+C)/2;\n            draw(A--B--C--D--cycle,pri);\n            filldraw(circle(O,r),fil);\n            draw( (D+(-1,1))--(A+(1,1))--(B+(1,-1))--(C+(-1,-1)),sec);\n            label(\"Step III: Zoom\",D--A,lbl);\n\n            del=(8,-6);\n            A=(0,0)+del; B=(0,4)+del; C=(6,4)+del; D=(6,0)+del; O=(A+C)/2;\n            draw(A--B--C--D--cycle,pri);\n            filldraw(circle(O,r),fil);\n            draw( (D+(-1,1))--(A+(1,1))--(B+(1,-1))--(C+(-1,-1))--cycle,sec);\n            label(\"Step IV: Eat\",D--A,lbl);\n        [/asy][/asy]\n\nBuild a giant wall. The total vertical height of the flood changes by at most $2$ a move. Start by building a wall sufficiently far away of arbitrary height. Since $\\alpha>2$, the wall can be arbitrarily tall compared to the flood, while remaining a constant distance away from the center of the flood (since the wall can stop the flood from spreading to the other side).\n$~$\nEngulf the flood. After the wall is sufficiently large, begin constructing walls rightward until the rightmost point on our walls is to the right of the rightmost point of the flood.\n\nThe flood moves rightward at a rate of at most $1$ cell per move, while we can alternate between extending the top wall and the bottom wall, each increasing at a rate of $\\alpha/2>1$ cells per move. If the original wall was large enough, the wall can extend past the flood without colliding into it, as the distance from the rightmost point of the wall and the rightmost point of the flood decreases by $\\alpha/2-1$ cells each move.\n$~$\nZoom past the flood. Now, we essentially repeat the above process. The wall can be built rightward at a rate of $\\alpha/2>1$, so we may extend an arbitrarily large distance past the rightmost point of the flood.\n$~$\nEat the flood. Finally, build the eastern wall. If we have ``zoomed'' sufficiently far past the flood, we can contain the entire flood, thus completing the process.\n\nThus if $\\alpha>2$, Hephaestus can stop the flood and save the world.\n\nProof of lower bound.     Given two cells $A$ and $B$ in the flood, let $L$ be the shortest path between $A$ and $B$ (including the endpoints) that does not intersect the levee, say it has length $|L|$, and furthermore say the levee has perimeter $P$.\n$~$\n\nClaim.          For any shortest path $L$ between two cells $A$ and $B$, we have $2(|L|+1)\\le P$.\n\nProof.         From every cell in $L$, draw rays emanating from the center of that cell that do not lie along $L$; thus two rays are drawn from every cell except the endpoints, from which three are drawn. Stop these rays once they hit the levee (so that they are now segments), and call them beams.\n\nI claim that no point on the levee lies on two or more beams. Beams are either parallel or perpendicular, but perpendicular beams intersect at the center of a cell, and thus not on the levee, so for two beams to intersect on the levee, the lines containing them must coincide and the corresponding rays must be in the same direction.\n\nLet these two rays emanate from $X$ and $Y$. Then by definition of these beams, $L$ does not contain segment $XY$. But $\\overline{XY}$ does not intersect the levee, so we may instead go directly from $X$ to $Y$, contradicting the assumption that $L$ is the shortest path.\n\nWith this, the claim readily follows. $\\blacksquare$\n\n\nSuppose Poseidon starts with a flooded square $A$ surrounded by four flooded squares, and assume Hephaestus can stop the flood. Call the final state of the levee when the flood is sealed off the final levee. Let $B$ be a point in the contained flood, and let $L$ be the shortest path between $A$ and $B$ that does not intersect the final levee. Suppose that $|L|$ is maximal among all $B$ in the contained flood. Again let $P$ be the perimeter of the final levee.\n\nNote that if there is a wall at any point, it must be a part of the final levee. The flood will grow along $L$ until it reaches $B$. Since it already has a $1$ cell head-start (since $A$ is surrounded by four flooded squares) and we have assumed that $|L|$ is maximal, at most $|L|-1$ moves have passed. It follows that Hephaestus has built at most $\\alpha(|L|-1)$ walls, so \\[\\alpha(|L|-1)\\ge P\\ge2(|L|+1)\\implies\\alpha>2,\\]and we are done.\n\n@below thanks for pointing this out; I think it is fixed now"
+        },
+        {
+            "author": {
+                "name": "spartacle",
+                "id": 335202
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Dec 16, 2019, 8:51 PM",
+                "year": 2019,
+                "month": 12,
+                "day": 16,
+                "hour": 20,
+                "minute": 51,
+                "formatted": "16.12.2019 20:51"
+            },
+            "text": "\n\nTheUltimate123 wrote:\nNote that it took at most $D$ moves for the flooded region to take its current shape. This is because at any point, the diameter of the flooded region increases by $1$, or is forever stuck.\n\n\nI don't think this is true. For instance if the flooded region is a 3x3 square and the levee is the perimeter of that square minus a wall not on a corner, and Poseidon takes his turn, the diameter is unchanged, but not stuck forever."
+        },
+        {
+            "author": {
+                "name": "The_Turtle",
+                "id": 286474
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Dec 16, 2019, 9:30 PM",
+                "year": 2019,
+                "month": 12,
+                "day": 16,
+                "hour": 21,
+                "minute": 30,
+                "formatted": "16.12.2019 21:30"
+            },
+            "text": "\n\nTheUltimate123 wrote:\nHere is a solution with eisirrational and Th3Numb3rThr33.\n\n\nDoes this mean you discussed the test before December 16, noon Eastern time?  "
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Dec 17, 2019, 3:56 AM",
+                "year": 2019,
+                "month": 12,
+                "day": 17,
+                "hour": 3,
+                "minute": 56,
+                "formatted": "17.12.2019 03:56"
+            },
+            "text": "I'm sure they just worked it out in 41 minutes and edited in all the details later "
+        },
+        {
+            "author": {
+                "name": "Mathematicsislovely",
+                "id": 504207
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Dec 19, 2019, 6:31 PM",
+                "year": 2019,
+                "month": 12,
+                "day": 19,
+                "hour": 18,
+                "minute": 31,
+                "formatted": "19.12.2019 18:31"
+            },
+            "text": "\n\nTheUltimate123 wrote:\n[*]Engulf the flood. After the wall is sufficiently large, begin constructing walls rightward until the rightmost point on our walls is to the right of the rightmost point of the flood.\n\nThe flood moves rightward at a rate of at most $1$ cell per move, while we can alternate between extending the top wall and the bottom wall, each increasing at a rate of $\\alpha/2>1$ cells per move. If the original wall was large enough, the wall can extend past the flood without colliding into it, as the distance from the rightmost point of the wall and the rightmost point of the flood decreases by $\\alpha/2-1$ cells each move.\n\nI think the rightmost point of the wall and the rightmost point of the flood decreases by $[\\alpha/2]-1$ cells each move. So for $\\alpha< 3 $ the quantity will 0.\nHere $[x]$ denote floor function."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Dec 21, 2019, 12:23 AM",
+                "year": 2019,
+                "month": 12,
+                "day": 21,
+                "hour": 0,
+                "minute": 23,
+                "formatted": "21.12.2019 00:23"
+            },
+            "text": "OK, here is current draft of official solutions:\n\nWe show that if $\\alpha > 2$ then Hephaestus wins, but when $\\alpha = 2$ (and hence $\\alpha \\le 2$) Hephaestus cannot contain even a single-cell flood initially.\n\n\\bigskip\n\nStrategy for $\\alpha > 2$: Impose ${\\mathbb Z}^2$ coordinates on the cells. Adding more flooded cells does not make our task easier, so let us assume that initially the cells $(x,y)$ with $|x|+|y| \\le d$ are flooded for some $d \\ge 2$; thus on Hephaestus's $k$th turn, the water is contained in $|x|+|y| \\le d+k-1$. Our goal is to contain the flood with a large rectangle.\n\nWe pick large integers $N_1$ and $N_2$ such that \\begin{align*} \t\\alpha N_1 &> 2N_1 + (2d + 3) \\\\ \t\\alpha (N_1+N_2) &> 2N_2 + (6N_1 + 8d + 4). \\end{align*}Mark the points $X_i$, $Y_i$ as shown in the figure for $1 \\le i \\le 6$. The red figures indicate the distance between the marked points on the rectangle.\n\n[asy][asy] size(10cm); transform t = shift(-0.5,-0.5); path c(real x, real y) { \treturn t * shift(x,y) * unitsquare ; } for (int x=-7; x<=7; ++x) { \tfor (int y=-16; y<=2; ++y) { \t\tif (abs(x)+abs(y) <= 2) { \t\t\tfilldraw(c(x,y), blue, grey); \t\t} \t\telse if (abs(x)+abs(y) <= 7) { \t\t\tfilldraw(c(x,y), mediumcyan, grey); \t\t} \t\telse if (abs(x)+abs(y) <= 16) { \t\t\tfilldraw(c(x,y), paleblue, grey); \t\t} \t\telse { \t\t\tfilldraw(c(x,y), white, grey); \t\t} \t} } dotfactor *= 1.5; dot(\"$X_1$\", (-0.5, 2.5), dir(115)); dot(\"$Y_1$\", ( 0.5, 2.5), dir(65)); dot(\"$X_2$\", (-5.5, 2.5), dir(90)); dot(\"$Y_2$\", ( 5.5, 2.5), dir(90)); dot(\"$X_3$\", (-7.5, 2.5), dir(135)); dot(\"$Y_3$\", ( 7.5, 2.5), dir(45)); dot(\"$X_4$\", (-7.5,-0.5), dir(180)); dot(\"$Y_4$\", ( 7.5,-0.5), dir(0)); dot(\"$X_5$\", (-7.5, -9.5), dir(180)); dot(\"$Y_5$\", ( 7.5, -9.5), dir(0)); dot(\"$X_6$\", (-7.5,-16.5), dir(180)); dot(\"$Y_6$\", ( 7.5,-16.5), dir(0)); draw(box( (-7.5,-16.5), (7.5,2.5) ), black+1.4 );\n\nlabel(\"$1$\", (0, 2.5), dir(90), red); label(\"$N_1$\", (-3, 2.5), dir(90), red); label(\"$N_1$\", ( 3, 2.5), dir(90), red); label(\"$d$\", (-6.5, 2.5), dir(90), red); label(\"$d$\", ( 6.5, 2.5), dir(90), red); label(\"$d+1$\", (-7.5, 1), dir(180), red); label(\"$d+1$\", ( 7.5, 1), dir(  0), red); label(\"$N_2$\", (-7.5, -5), dir(180), red); label(\"$N_2$\", ( 7.5, -5), dir(  0), red); label(\"$N_1+d$\", (-7.5, -13), dir(180), red); label(\"$N_1+d$\", ( 7.5, -13), dir(  0), red); [/asy][/asy]\n\nWe follow the following plan.\n\nTurn $1$: place wall $X_1 Y_1$. \tThis cuts off the flood to the north.\nTurns $2$ through $N_1+1$: extend \tthe levee to segment $X_2 Y_2$. \tThis prevents further flooding to the north.\nTurn $N_1+2$: \tadd in broken lines $X_4 X_3 X_2$ and $Y_4 Y_3 Y_2$ all at once. \tThis cuts off the flood west and east.\nTurns $N_1+2$ to $N_1+N_2+1$: \textend the levee along segments $X_4 X_5$ and $Y_4 Y_5$. \tThis prevents further flooding west and east.\nTurn $N_1 + N_2 + 2$: \tadd in the broken line $X_5 X_6 Y_6 Y_5$ all at once and win.\n\n\n\\bigskip\n\nProof for $\\alpha = 2$: Suppose Hephaestus contains the flood on his $(n+1)$st turn. We prove that $\\alpha > 2$ by showing that in fact at least $2n+4$ walls have been constructed.\n\nLet $c_0$, $c_1$, \\dots, $c_n$ be a path of cells such that $c_0$ is the initial cell flooded, and in general $c_n$ is flooded on Poseidon's $n$th turn from $c_{n-1}$. The levee now forms a closed loop enclosing all $c_i$.\n\nClaim:  \tIf $c_i$ and $c_j$ are adjacent \tthen $|i-j|=1$.\n\nProof.  \tAssume $c_i$ and $c_j$ are adjacent but $|i-j|>1$. \tThen the two cells must be separated by a wall. \tBut the levee forms a closed loop, \tand now $c_i$ and $c_j$ are on opposite sides. $\\blacksquare$\n\nThus the $c_i$ actually form a path. We color green any edge of the unit grid (wall or not) which is an edge of exactly one $c_i$ (i.e.\\ the boundary of the polyomino). It is easy to see there are exactly $2n+4$ green edges.\n\nNow, from the center of each cell $c_i$, shine a laser towards each green edge of $c_i$ (hence a total of $2n+4$ lasers are emitted). An example below is shown for $n = 6$, with the levee marked in brown.\n\n[asy][asy]size(8cm); \tfor (int i=0; i<=4; ++i) { \t\tfor (int j=0; j<=4; ++j) { \t\t\tdraw(shift(i,j)*unitsquare, lightgrey); \t\t} \t} \tdraw( (0,0)--(0,2)--(2,2)--(2,3)--(0,3)--(0,5) \t\t--(5,5)--(5,2)--(3,2)--(3,0)--cycle, brown+1.5 ); \tfilldraw( (0.1,1.1)--(2.9,1.1)--(2.9,4.9)--(1.1,4.9) \t\t--(1.1,4.1)--(2.1,4.1)--(2.1,1.9)--(0.1,1.9)--cycle, \t\tpalecyan, green+1.5); \tlabel(\"$c_0$\", (1.5,4.5)); \tlabel(\"$c_1$\", (2.5,4.5)); \tlabel(\"$c_2$\", (2.5,3.5)); \tlabel(\"$c_3$\", (2.5,2.5)); \tlabel(\"$c_4$\", (2.5,1.5)); \tlabel(\"$c_5$\", (1.5,1.5)); \tlabel(\"$c_6$\", (0.5,1.5));\n\ndraw( (0.5,1.5)--(0,1.5), red, EndArrow(TeXHead), Margin(2,1) ); \tdraw( (0.5,1.5)--(0.5,2), red, EndArrow(TeXHead), Margin(2,1) ); \tdraw( (0.5,1.5)--(0.5,0), red, EndArrow(TeXHead), Margin(2,1) ); \t \tdraw( (1.5,1.5)--(1.5,2), red, EndArrow(TeXHead), Margin(2,1) ); \tdraw( (1.5,1.5)--(1.5,0), red, EndArrow(TeXHead), Margin(2,1) ); \t\tdraw( (2.5,1.5)--(3,1.5), red, EndArrow(TeXHead), Margin(2,1) ); \tdraw( (2.5,1.5)--(2.5,0), red, EndArrow(TeXHead), Margin(2,1) ); \t \tdraw( (2.5,2.5)--(2,2.5), red, EndArrow(TeXHead), Margin(2,1) ); \tdraw( (2.5,2.5)--(5,2.5), red, EndArrow(TeXHead), Margin(2,1) ); \tdraw( (2.5,3.5)--(0,3.5), red, EndArrow(TeXHead), Margin(2,1) ); \tdraw( (2.5,3.5)--(5,3.5), red, EndArrow(TeXHead), Margin(2,1) ); \t \tdraw( (2.5,4.5)--(2.5,5), red, EndArrow(TeXHead), Margin(2,1) ); \tdraw( (2.5,4.5)--(5,4.5), red, EndArrow(TeXHead), Margin(2,1) ); \t \tdraw( (1.5,4.5)--(1.5,5), red, EndArrow(TeXHead), Margin(2,1) ); \tdraw( (1.5,4.5)--(0,4.5), red, EndArrow(TeXHead), Margin(2,1) ); \tdraw( (1.5,4.5)--(1.5,3), red, EndArrow(TeXHead), Margin(2,1) ); [/asy][/asy]\n\nClaim:  \tNo wall is hit by more than one laser.\n\nProof.  \tAssume for contradiction that a wall $w$ is hit \tby lasers from $c_i$ and $c_j$. \tWLOG that laser is vertical, so \t$c_i$ and $c_j$ are in the same column \t(e.g.\\ $(i,j) = (0,5)$ in figure).\n\nWe consider two cases on the position of $w$.\n\nIf $w$ is between $c_i$ and $c_j$, \t\tthen we have found a segment intersecting \t\tthe levee exactly once. \t\tBut the endpoints of the segment lie inside the levee. \t\tThis contradicts the assumption that the levee is a closed loop.\n\nSuppose $w$ lies above both $c_i$ and $c_j$ \t\tand assume WLOG $i < j$. \t\tThen we have found that there is no levee at all \t\tbetween $c_i$ and $c_j$.\n\nLet $\\rho \\ge 1$ be the distance between \t\tthe centers of $c_i$ and $c_j$. \t\tThen $c_j$ is flooded in a straight line from $c_i$ \t\twithin $\\rho$ turns, and this is the unique \t\tshortest possible path. \t\tSo this situation can only occur if $j = i+\\rho$ \t\tand $c_i$, \\dots, $c_j$ form a column. \t\tBut then no vertical lasers from $c_i$ and $c_j$ \t\tmay point in the same direction, contradiction.\n\nSince neither case is possible, the proof ends here. $\\blacksquare$\n\nThis implies the levee has at least $2n+4$ walls (the number of lasers) on Hephaestus's $(n+1)$st turn. So $\\alpha \\ge \\frac{2n+4}{n+1} > 2$.\n\nRemark:  \t[Author comments] \tThe author provides the following remarks.\n\nEven though the flood can be stopped when $\\alpha = 2 + \\varepsilon$, it takes a very long time to do that. Starting from a single flooded cell, the strategy I have outlined requires $\\Theta(1 / \\varepsilon^2)$ days. Starting from several flooded cells contained within an area of diameter $D$, it takes $\\Theta( D / \\varepsilon^2)$ days. I do not know any strategies that require fewer days than that.\nThere is a gaping chasm between $\\alpha \\le 2$ and $\\alpha > 2$. Since $\\alpha \\le 2$ does not suffice even when only one cell is flooded in the beginning, there are in fact no initial configurations at all for which it is sufficient. On the other hand, $\\alpha > 2$ works for all initial configurations.\nThe second half of the solution essentially estimates the perimeter of a polyomino in terms of its diameter (where diameter is measured entirely within the polyomino).\n\nIt appears that this has not been done before, or at least I was unable to find any reference for it. I did find tons of references where the perimeter of a polyomino is estimated in terms of its area, but nothing concerning the diameter.\n\nMy argument is a formalisation of the intuition that if $P$ is any shortest path within some weirdly-shaped polyomino, then the boundary of that polyomino must hug $P$ rather closely so that $P$ cannot be shortened.\n\n"
+        },
+        {
+            "author": {
+                "name": "Moroccanmoonlight",
+                "id": 534001
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Jan 30, 2020, 6:35 AM",
+                "year": 2020,
+                "month": 1,
+                "day": 30,
+                "hour": 6,
+                "minute": 35,
+                "formatted": "30.01.2020 06:35"
+            },
+            "text": "\n\nv_Enhance wrote:\nOK, here is current draft of official solution:\n\nBy the way, can you tell me where I can find the official solutions(USA TST)?\nThanks \n\n"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Jan 30, 2020, 6:56 PM",
+                "year": 2020,
+                "month": 1,
+                "day": 30,
+                "hour": 18,
+                "minute": 56,
+                "formatted": "30.01.2020 18:56"
+            },
+            "text": "The solutions are posted on https://web.evanchen.cc/problems.html now.\n\nEvan"
+        },
+        {
+            "author": {
+                "name": "blackbluecar",
+                "id": 364823
+            },
+            "post_number": 13,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/6/5/5eeca32bc56221c4c0ab7a4d6130eb26250f37.jpg",
+                    "name": "FloodSaving.jpg"
+                }
+            ],
+            "date": {
+                "str": "Feb 21, 2022, 9:08 AM",
+                "year": 2022,
+                "month": 2,
+                "day": 21,
+                "hour": 9,
+                "minute": 8,
+                "formatted": "21.02.2022 09:08"
+            },
+            "text": "We claim that $\\alpha$ works iff $\\alpha>2$.\n\nPart 1: $\\alpha=2$ fails (implying $\\alpha \\leq 2$ also fails).\n\nWe claim that $\\alpha = 2$ fails if there is a single flooded cell. Indeed, let the square with the initial flooded cell be $C_I$. Suppose that Hephaestus wins. Let $F$ denote the chessboard polygon defined by this loop. Let the cell $C_F$ be one of the last cells to be flooded. Notice that there is the minimal chain of adjacent cells $C_0,C_1,...,C_k$ where $C_0=C_I$, $C_k=C_F$, and $C_i$ has taxicab distance $i$ to $C$ assuming the taxicab never leaves $F$. Thus, $C_F$ will be flooded after exactly $k$ moves.\n\nClaim 1: If $S$ denotes the chessboard polygon formed by the cells in $C_0, C_1,..., C_k$ then the perimeter of $S$ is less than or equal to the perimeter of $F$.\n\nIndeed, assume that the perimeter of $S$ is greater than $F$. This means the number of unit edges in $S$ exceeds the number in $F$. Thus, there are a pair of edges in $S$ which face the same edge of $F$ by pigeonhole principle. Since an edge in $C_i$ and $C_j$ are facing in the same direction and hitting the same edge, then it is known that $C_i$ and $C_j$ are not connected by a straight line of squares. But, one can clearly connect $C_i$ and $C_j$ with a straight line of cells without leaving $F$ because if we left $F$, the two edges of $S$ would not be facing the same edge of $F$. But, the shortest path to any two squares on the same row or column is clearly a straight line. Thus, we know a straight line of squares connecting $C_i$ and $C_j$ exists, does not leave $F$, and is strictly shorter than our current path. This contradicts minimality. $\\square$\n\nClaim 2: $S$ has perimeter of at least $2k+4$\n\nIndeed, notice that $C_I$ and $C_F$ have three exposed edges and all intermediate $C_i$'s have 2 exposed edges. This gives at least $2(k-1)+6=2k+4$ edges. Notice that we are not overcounting since if cells $C_i$ and $C_j$ share an edge then this will contradict the result found in claim 1. Namely, no edges of $S$ cells can be facing the same edge of $F$. $\\square$\n\nNotice that $C_k$ fills after exactly $k$ moves by construction. Thus, $F$ has perimeter $2k$ and $S$ has perimeter $2k+4$ which contradicts claim 1. $\\square$\n\n\n\nPart 2: $\\alpha > 2$ always works.\n\nFix an arbitrary cartesian plane with axis's parallel to the gridlines\n\nStep 1: Build wall\n\nAssume wlog that the flood is longer than it is tall. Build a wall parallel to the $x$-axis under the flood in such a way that the leftmost wall is on the same column as the leftmost flooded square. Continue to build this wall until it is sufficiently close to being partitioned into segments of length $L$ and $(\\alpha-1)L$ where $L$ is the length of the flood.\n\nStep 2: Block Two Sides\n\nContinue to extend the leftmost side of the levee to keep it in step with the leftmost flooded cell. Meanwhile, start extending the right end of the levee up. We claim that doing this will make the levee taller than the flood for sufficiently large $L$. Indeed, the disturbances in the original flood get arbitrarily small as the left side of the flood approaches a line $45^{\\circ}$ of the x-axis. Thus, will meet the right wall at a rate approaching $1$ while the wall builds at a rate of $\\alpha-1>1$. Thus, the levee will exceed the height of the flood.\n\nStep 3: Block Three Sides\n\nContinue to extend the horizontal part of the levee by 1 each turn and the verticle part of the levee by the rest of the walls given in that turn. As we extend arbitrarily far, the disturbances in the original flood get arbitrarily small as the left side of the flood approaches a line $45^{\\circ}$ of the x-axis. Once the disturbances are sufficiently small, start building from the topmost point in the levee horizontally. You will be building at a speed of $\\alpha-1$ while the flood reaches the top of the levee at a speed arbitrarily close to $1$. Since $\\alpha-1>1$, you will outrun the flood.\n\nStep 4: Extend\n\nOnce the two endpoints of the levee are on the same line parallel to the $y$-axis, start building each end of the levee at an equal pace. You will continue to outrun the levee since $\\alpha/2 > 1$. Extend these until they are arbitrarily long. Notice that the length of the levee over the length of the flood approaches a constant.\n\nStep 5: Victory\n\nSince the height is now a constant, it will get arbitrarily small compared to the length. Thus, one can close the two ends without risking a spill.\n\nThis contains the flood. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "MatteD",
+                "id": 580122
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Feb 21, 2022, 9:26 AM",
+                "year": 2022,
+                "month": 2,
+                "day": 21,
+                "hour": 9,
+                "minute": 26,
+                "formatted": "21.02.2022 09:26"
+            },
+            "text": "\n\nblackbluecar wrote:\nClearly, the convex hull of $F$ is both more efficient and a valid loop.\n\nIt's not that simple, as there might be a moment $n'$ where you need more than $\\alpha n'$ walls - it's not just about the final state. You're basically assuming that the water would spread the same if the loop were to be made convex, but this is not true as there is nothing to stop it inside of the convex hull, so it's likely going to fill up more quickly."
+        },
+        {
+            "author": {
+                "name": "Sprites",
+                "id": 788979
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Feb 27, 2022, 8:12 PM",
+                "year": 2022,
+                "month": 2,
+                "day": 27,
+                "hour": 20,
+                "minute": 12,
+                "formatted": "27.02.2022 20:12"
+            },
+            "text": "\n\na1267ab wrote:\nLet $\\alpha \\geq 1$ be a real number. Hephaestus and Poseidon play a turn-based game on an infinite grid of unit squares. Before the game starts, Poseidon chooses a finite number of cells to be flooded. Hephaestus is building a levee, which is a subset of unit edges of the grid (called walls) forming a connected, non-self-intersecting path or loop*.\n\nThe game then begins with Hephaestus moving first. On each of Hephaestus\u2019s turns, he adds one or more walls to the levee, as long as the total length of the levee is at most $\\alpha n$ after his $n$th turn. On each of Poseidon\u2019s turns, every cell which is adjacent to an already flooded cell and with no wall between them becomes flooded as well. Hephaestus wins if the levee forms a closed loop such that all flooded cells are contained in the interior of the loop \u2014 hence stopping the flood and saving the world. For which $\\alpha$ can Hephaestus guarantee victory in a finite number of turns no matter how Poseidon chooses the initial cells to flood?\n*More formally, there must exist lattice points $\\mbox{\\footnotesize \\(A_0, A_1, \\dotsc, A_k\\)}$, pairwise distinct except possibly $\\mbox{\\footnotesize \\(A_0 = A_k\\)}$, such that the set of walls is exactly $\\mbox{\\footnotesize \\(\\{A_0A_1, A_1A_2, \\dotsc , A_{k-1}A_k\\}\\)}$. Once a wall is built it cannot be destroyed; in particular, if the levee is a closed loop (i.e. $\\mbox{\\footnotesize \\(A_0 = A_k\\)}$) then Hephaestus cannot add more walls. Since each wall has length $\\mbox{\\footnotesize \\(1\\)}$, the length of the levee is $\\mbox{\\footnotesize \\(k\\)}$.\n\nNikolai Beluhov\n\n\nSolution[hide]The answer is all $\\boxed{\\alpha>2}$.\nProof of nessecity:-We have two cases to check:-\nCase #1:- $\\alpha \\in \\{0,1\\}$:-\nNotice that if a wall is built in the following way,the water will still overflow.(i.e wall $1.1$ is a partial wall and it won\u2019t stop the flood and wall $1.2$ will stop the flood entering into the next cell)\n\nCan line $1.1$ ever be completed??Yes it can in $\\frac{1}{\\{\\alpha\\}}$ moves of Poseidon.For all other moves the net increase or decrease is $\\sim 1$(i.e we can cover only $1$ side completely and another incompletly).\nColour the vertices of a graph $G_1$ in the following way:-\n$\\bullet$ If there is a wall connecting $E_{i_1,i_2}$ and $E_{j_1,j_2}$ then both $E_i$ are coloured red and the line $E_iE_j$ is coloured in blue.\n$\\bullet$The $deg$ of any vertice in this setup can be max $8$.\nFor example,\n\nThis graph is well defined unless the levee is disconnected which might happen;for example how to determine the colour of $I,J$.Since $I,J$ are connected they should be red.Looking from another perspective $I,J$ shouldn\u2019t be red since it isn\u2019t connected to the main levee.(which is a contradiction)This motivates us to instead use a indicator variable $g$ s.t $i,j$ are red only when $g(I,j)$ is connected.(or is blue in colour)\nLet $E$ be the set of all blue $g(I,j)$.Notice that the graph $G_1$ represents the structure of the walls/levee formed at the $n$th move of Hepasthus.\nConsider another graph $G_2$ s.t:-\n$\\bullet$ at the $nth$ move of Poseidon every cell whose adjacent cell is not covered by a wall becomes green.\nFor example,\n is the graph after $3$ moves.\nLet\u2019s bound now\u2026After the $n$th move of Hepasthus,the number of wall is atleast $n+\\frac{n}{\\{\\alpha\\}}$ walls.How much edges are green in $G_2$ after the $n$th move??\nClaim:- The number of vertices with $deg>1$ in $G_2$ is atleast $5n(2n+2)/3$ for large enough $n$.(degree over here is used relative to green vertices)\nProof:- The key ideas are the following;making the vertices green in more directions.(this does not mean that any cell can share an edge with more than $>8$ cells it means that the vertices divide into many more sub graphs and so on\u2026).Start with the vertice with the max degree.\nI claim that this degree is atleast $3$.If it is less than $3$ then $2|E|=2 \\deg v_i>4i$,contradiction since it\u2019s clear by induction that there are atleast $>4n$ veritces.\nNow make this vertice expand as much as possible.There are atleast $2$ such vertices so it moves on in the following way $A=2->6->\u2026\u2026\u2026$ whereas Hepashtus covers them in the following way $B=1->1->\u2026\u2026\u2026\u2026. \\text{c moves} ->2\u2026\u2026\u2026\u2026..$.Clearly $\\sum A>\\sum B$.(it is possible that Hepashtus might cover them up with walls\u2026but clearly he is too slow for the flood)\nFor example,\n\nLet $c=1/\\{\\alpha\\}$\nClaim:-For large enough $n$ we must have the net increase of green cells $=O(cN)$\nProof:- Poseidon does the following moves:-\n Step 1:- Poseidon makes the flood flow in atleast $\\alpha $ networks.To prove this can be done use the extremal case of $\\alpha =1.5$.Clearly if this works all other $\\alpha $ work.Notice that in every $2 $ moves Hepashtus gets a free wall.So the number of walls is atleast $5n/2$ for large enough $n$ we can easily see that this can stop atmost $5n/2$ networks whereas Poseidon can make each degree $3$ cell flood $3$ other cells.There are atleast $5n(2n+2)/3$ such cells so there are atleast $c$ networks for large enough $n$.\nStep 2:- Use induction to show that if $a_i$ is the increase in green cells for any of the vertice in the $i \\in (1,c)$ th network then $\\sum a_i=O(cN)$ for large enough $N$.\nProof of sufficency:-\nAssume that $\\alpha>2$.The key idea is to build a fortress around the flood.\n\nThe above way works for sufficiently large $e_i$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "Garygogogo",
+                "id": 768581
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Sep 2, 2022, 3:21 PM",
+                "year": 2022,
+                "month": 9,
+                "day": 2,
+                "hour": 15,
+                "minute": 21,
+                "formatted": "02.09.2022 15:21"
+            },
+            "text": "There's a hidden observation that is pretty important (you may figure it out when you try to show $\\alpha=2$ is not enough):\nInstead of construct a strategy for Hephaestus, we assume that Hepharstus has a strategy and look at the final moment.\nThis strategy work only if a leeve is built before the adjacent grid is flooded.\n\nThis observation may be trivial but quite useful to understand and work out the details for this problem."
+        },
+        {
+            "author": {
+                "name": "Inconsistent",
+                "id": 478350
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Nov 2, 2022, 7:30 PM",
+                "year": 2022,
+                "month": 11,
+                "day": 2,
+                "hour": 19,
+                "minute": 30,
+                "formatted": "02.11.2022 19:30"
+            },
+            "text": "$\\alpha > 2$\n\nWait until it's a diamond, then draw a line from top tip to top left portion to left tip, and continuously extend the top bit right and left bit down. Once you've gained enough walls, extend the left wall to the bottom left then to the bottom tip, the top wall to the top right then to the right tip, then extend the bottom part right, the right part down, and finish the box at the bottom right corner. The flood is contained.\n\n$\\alpha = 2$\n\nConsider the strategy minimizing the number of walls utilized first and maximizing the surrounded area second. Travel along the wall, WLOG the flood is to the left, then locally looking at right turns with casework shows none can exist, hence the wall must be a rectangle, say with width $w$ and height $h$. Now this rectangle will be entirely filled by the flood on turn $w+h-1$, but it requires $2w+2h$ walls to maintain, so we will be one short and during Poseidon's turn his flood will escape the rectangle, so we lose.\n\nHence answer is $\\alpha > 2$."
+        },
+        {
+            "author": {
+                "name": "YaoAOPS",
+                "id": 552480
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Sep 28, 2023, 5:07 AM",
+                "year": 2023,
+                "month": 9,
+                "day": 28,
+                "hour": 5,
+                "minute": 7,
+                "formatted": "28.09.2023 05:07"
+            },
+            "text": "Why doesn't Hephaestus, the biggest god, simply eat Poseidon?\n\nUnconvincingly sus global arguement.\n\nClaim: This is possible if $\\alpha \\ge 2$.\nProof. Hephaestus chooses a wall $N$ away from the leftmost flooded cell, such that he can create a wall of $\\alpha N$ thats at least $2N$ larger than the initial height.  By further expanding this law, Hephaestus fully bounds the wall. with growth rate $\\frac{\\alpha}{2}$ on each wall.\nHephaestus keeps expanding this wall until its sufficiently long such that Poseidon can turn the flooded cells into a bounding pyramid fully contained by the wall.  This is possible since the wall grows in each direction faster.\nAt this point, Hephaestus expands the wall to the right as top walls and bottom walls with growth rate $\\frac{\\alpha}{2}$.\nThis inductively prevents flooded cells from passing. He repeats this until the distance between is arbitrarily large, at which point he finishes the fourth wall. $\\blacksquare$\n\nClaim: This is impossible if $\\alpha \\le 2$.\nProof. Poseidon places a single cell. We generalize to the case where the path can self-intersect.\nFTSOC suppose that Hephaestus can win by creating a path $C$.\nSuppose that the path is concave once at a cell. I claim that we can reorder the path to get rid of this concave corner. Note that if the newly uncovered square gets filled in after its two neighbors, the result follows immediately. Else, the flooding must go from one neighbor to this new cell to the other neighbor. However, since the path is nonintersecting, it follows that this also held for the original levee path.\nRepeat this process until all such corners are gone.  The case for the path containing two concave corners at once is similar, as reordering the path can only additionally flood one cell.\nThus, we can WLOG that $C$ is a rectangle. This immediately gives a contradiction as it is impossible for Hephaestus to place a levee in all four directions from the starting flood position that quickly. $\\blacksquare$"
+        }
+    ]
+}

@@ -1,0 +1,244 @@
+{
+    "source": "2023 USA TSTST Problem 3",
+    "tags": [
+        "combinatorics",
+        "USA TSTST"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "john0512",
+                "id": 522745
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jun 26, 2023, 7:00 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 26,
+                "hour": 19,
+                "minute": 0,
+                "formatted": "26.06.2023 19:00"
+            },
+            "text": "Find all positive integers $n$ for which it is possible to color some cells of an infinite grid of unit squares red, such that each rectangle consisting of exactly $n$ cells (and whose edges lie along the lines of the grid) contains an odd number of red cells.\n\nProposed by Merlijn Staps"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jun 26, 2023, 7:27 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 26,
+                "hour": 19,
+                "minute": 27,
+                "formatted": "26.06.2023 19:27"
+            },
+            "text": "We claim that this is possible for all positive integers $n$. Call a positive integer for which such a coloring is possible good. To show that all positive integers $n$ are good we prove the following: (i) If $n$ is good and $p$ is an odd prime, then $pn$ is good; (ii) For every $k \\ge 0$, the number $n=2^k$ is good. Together, (i) and (ii) imply that all positive integers are good.\n\nProof of (i) We simply observe that if every rectangle consisting of $n$ cells contains an odd number of red cells, then so must every rectangle consisting of $pn$ cells. Indeed, because $p$ is prime, a rectangle consisting of $pn$ cells must have a dimension (length or width) divisible by $p$ and can thus be subdivided into $p$ rectangles consisting of $n$ cells.\nThus every coloring that works for $n$ automatically also works for $pn$.\n\nProof of (ii) Observe that rectangles with $n=2^k$ cells have $k+1$ possible shapes: $2^m\\times 2^{k-m}$ for $0\\leq m \\leq k$.\n\nClaim: For each of these $k+1$ shapes, there exists a coloring with two properties:\n\nEvery rectangle with $n$ cells and shape $2^m\\times 2^{k-m}$ contains an odd number of red cells.\nEvery rectangle with $n$ cells and a different shape contains an even number of red cells.\n\nProof. This can be achieved as follows: assuming the cells are labeled with $(x, y)\\in \\mathbb{Z}^2$, color a cell red if $x\\equiv 0\\pmod{2^m}$ and $y\\equiv 0\\pmod{2^{k-m}}$. For example, a $4 \\times 2$ rectangle gets the following coloring:   [asy][asy]\nunitsize(12); int a = 4, b = 2; int n = a*b; real extra = 0.25; transform t = scale(1, -1); for (int i = 0; i <= n; i += a) for (int j = 0; j <= n; j += b) fill(t * shift(i, j) * unitsquare, red); clip(t*box((-extra, -extra), (n+extra, n+extra))); for (int i = 0; i <= n; ++i) { draw(t*((i, -extra)--(i, n+extra))); draw(t*((-extra, i)--(n+extra, i))); }  [/asy][/asy]  A $2^m\\times 2^{k-m}$ rectangle contains every possible pair $(x\\mod{2^m}, y\\mod {2^{k-m}})$ exactly once, so such a rectangle will contain one red cell (an odd number).\nOn the other hand, consider a $2^{\\ell}\\times 2^{k-\\ell}$ rectangle with $\\ell > m$. The set of cells this covers is $(x, y)$ where $x$ covers a range of size $2^{\\ell}$ and $y$ covers a range of size $2^{k-\\ell}$. The number of red cells is the count of $x$ with $x\\equiv 0\\mod{2^m}$ multiplied by the count of $y$ with $y\\equiv 0\\mod{2^{k-m}}$. The former number is exactly $2^{\\ell-k}$ because $2^k$ divides $2^{\\ell}$ (while the latter is $0$ or $1$) so the number of red cells is even. The $\\ell < m$ case is similar. $\\blacksquare$\nFinally, given these $k+1$ colorings, we can add them up modulo $2$, i.e.\\ a cell will be colored red if it is red in an odd number of these $k+1$ colorings. We illustrate $n=4$ as an example; the coloring is $4$-periodic in both axes so we only show one $4\\times 4$ cell.\n[asy][asy]\nunitsize(0.5cm);\nint pow2(int k) { int n = 1; for (int i = 0; i < k; ++i) { n *= 2; } return n; }\nint k = 2; int n = pow2(k); int XSHIFT = 0;\nvoid draw_grid() { for (int i = 0; i <= n; ++i) { draw((XSHIFT+i, 0)--(XSHIFT+i, n)); draw((XSHIFT+0, i)--(XSHIFT+n, i)); } }\nvoid fill_cell(int i, int j) { fill((XSHIFT+i, j)--(XSHIFT+i+1, j)--(XSHIFT+i+1, j+1)--(XSHIFT+i, j+1)--cycle, red); }\nvoid draw_single(int m) { for (int i = 0; i < n; ++i) { for (int j = 0; j < n; ++j) { if (i%pow2(m) == 0 && j%pow2(k-m) == 0) { fill_cell(i, j); } } } draw_grid(); XSHIFT += n; }\nvoid draw_sum() { for (int i = 0; i < n; ++i) { for (int j = 0; j < n; ++j) { int cnt = 0; for (int m = 0; m <= k; ++m) { if (i%pow2(m) == 0 && j%pow2(k-m) == 0) { ++cnt; } } if (cnt%2 == 1) { fill_cell(i, j); } } } draw_grid(); XSHIFT += n; }\nvoid draw_symbol(string s) { label(scale(2)*s, (XSHIFT+1, n/2), blue); XSHIFT += 2; }\nfor (int i = 0; i < k; ++i) { draw_single(i); draw_symbol(\"$\\oplus$\"); } draw_single(k); draw_symbol(\"$=$\"); draw_sum();  [/asy][/asy]\nThis solves the problem.\n\nRemark: The final coloring can be described as follows: color $(x, y)$ red if \\[\\max(0, \\min(\\nu_2(x), k)+\\min(\\nu_2(y), k)-k+1)\\]is odd.\n\nRemark: [Luke Robitaille] Alternatively for (i), if $n = 2^e k$ for odd $k$ then one may dissect an $a \\times b$ rectangle with area $n$ into $k$ rectangles of area $2^e$, each $2^{\\nu_2(a)} \\times 2^{\\nu_2(b)}$. This gives a way to deduce the problem from (ii) without having to consider odd prime numbers."
+        },
+        {
+            "author": {
+                "name": "Leo.Euler",
+                "id": 565875
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jun 26, 2023, 10:53 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 26,
+                "hour": 22,
+                "minute": 53,
+                "formatted": "26.06.2023 22:53"
+            },
+            "text": "I know this sounds very absurd, but... Laurent series, anyone?   \n\nEdit: By Laurent series I mean gen func, one of my specialities for which I am infamous (not that I am able to use it well)."
+        },
+        {
+            "author": {
+                "name": "TheUltimate123",
+                "id": 265663
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jun 27, 2023, 12:00 AM",
+                "year": 2023,
+                "month": 6,
+                "day": 27,
+                "hour": 0,
+                "minute": 0,
+                "formatted": "27.06.2023 00:00"
+            },
+            "text": "The answer is all \\(n\\).\n\nClaim:      The problem holds for \\(n\\) a power of two.\n\nProof.      Base cases of \\(n=1\\) and \\(n=2\\) are easily verified.     We prove that the problem for \\(n=2^{k-2}\\)     implies the problem for \\(n=2^k\\).\n\nThe construction for \\(n=2^k\\) is as follows:\n\nPartition the plane into \\(2\\times2\\) squares,     and color the top-left corner of each \\(2\\times2\\) square     according to the construction for \\(n=2^{k-2}\\).     Coloring everything else white.\nThen, toggle the color of every square \\((x,y)\\)     so that either \\(2^k\\mid x\\) or \\(2^k\\mid y\\),     but not both.     (We can think of this as toggling all the \\(0\\bmod2^k\\) rows         and \\(0\\bmod2^k\\) columns, thereby leaving         the intersections of these rows and columns     unchanged.)\n\n\nOf course the valid coloring for \\(n=2^{k-2}\\)     is periodic modulo \\(2^{k-2}\\) in each direction,     so our construction after (1) is periodic     modulo \\(2^{k-1}\\) in each direction.      After (1), Each \\(1\\times2^k\\) or \\(2^k\\times1\\) rectangle     passes through two periodic copies of the same pattern,     but step (2) toggles exactly one square     (or all but one square),     so the number of red squares is odd.\n\nOn the other hand, for each \\(2a\\times2b\\) rectangle     where \\(ab=2^{k-2}\\),     the cells of the \\(2a\\times2b\\) rectangle with     both even coordinates     are the only cells that may be red after (1),     and they form a \\(a\\times b\\) rectangle     in the corresponding construction for \\(n=2^{k-2}\\),     so it contains an odd number of red squares.     Since both dimensions of the \\(2a\\times2b\\) rectangle are even,     (2) only adjusts the color of squares     an even number of times,     so there are still an odd number of squares. \\(\\blacksquare\\)\n\nFinally, if \\(n=2^k\\cdot t\\) for some odd \\(t\\), the construction for \\(n=2^k\\) also works for \\(n=2^k\\cdot t\\). After all, for each \\(a\\times b\\) rectangle, we may write \\[a=2^e\\cdot a'\\quad\\text{and}\\quad 2^f\\cdot b'\\]for odd \\(a'\\) and \\(b'\\), with \\(2^e\\cdot 2^f=2^k\\). Therefore the \\(a\\times b\\) rectangle may be partitioned into \\(a'b'\\) rectangles of dimension \\(2^e\\times2^f\\). We have an odd number of rectangles, each with an odd number of red squares, so the total number of red squares is odd."
+        },
+        {
+            "author": {
+                "name": "CANBANKAN",
+                "id": 426410
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jun 27, 2023, 9:20 AM",
+                "year": 2023,
+                "month": 6,
+                "day": 27,
+                "hour": 9,
+                "minute": 20,
+                "formatted": "27.06.2023 09:20"
+            },
+            "text": "If IMO 1 geo were this easy. The answer is all $n$. We first provide constructions for powers of 2.\n\nLet $n=2^k$. Let $f\\colon (\\mathbb{Z}/2^k\\mathbb{Z})^2 \\to \\mathbb{F}_2$ such that $f(x,y)$ is 1 iff it is red. A direct construction seems hard, but after some experimentation, we find that it is not too hard to make sure the sum of $f$ in any $2^a \\times 2^{k-a}$ rectangle is 1 for some fixed $k$. Motivated by this, we go into our construction:\n\nFor each $j=0,\\cdots,k$, we construct such $f$ such that the sum of any $2^a\\times 2^{k-a}$ rectangle is $0$ if $a\\ne j$ and is $1$ otherwise. Let our construction be $f_j(x,y) = 1_{2^a\\mid x} 1_{2^{k-a}\\mid y} $. Note in any $2^j\\times 2^{k-j}$ rectangle, the number of $(x,y)$ such that $2^j\\mid x, 2^{k-j} \\mid y$. When $a>j$ the number of $1$'s in a $2^a \\times 2^{k-a}$ rectangle such that $2^j\\mid x$ is even, so the number of 1's in this rectangle is even is (number of $x$ such that $2^j\\mid x$ in range) $\\times$ (number of $y$ such that $2^{k-j}\\mid y$ in range). A similar argument applies for $a<j$.\n\nTherefore the construction $\\sum\\limits_{l=0}^k f_l$ works solves the problem for $n=2^k$.\n\nNow, if $n=2^kq$ where $q$ is odd, then the same construction for $2^k$ works; any $2^jq_1 \\times 2^{k-j}q_2$ can be partitioned into $q_1q_2$ rectangles of size $2^j\\times 2^{k-j}$, and each of these have an odd number of 1's."
+        },
+        {
+            "author": {
+                "name": "NoctNight",
+                "id": 709005
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jun 27, 2023, 4:46 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 27,
+                "hour": 16,
+                "minute": 46,
+                "formatted": "27.06.2023 16:46"
+            },
+            "text": "Solved with an IMO team member (mostly him).\n\nThe answer is all positive integer $n$. Replace \"red\" and \"not red\" with $1$ and $0$ respectively.\n\nClaim: It is possible for all positive integers $2^k$ for $k=0,1,2,\\ldots$.\nThe motivation: we take $k+1$ labellings $\\mathcal L_0,\\mathcal L_2,\\ldots, \\mathcal L_k$ where the square $(x,y)$ has a $1$ in $\\mathcal L_t$ if and only if $2^t\\mid x$ and $2^{k-t}\\mid y$. Then, in the final labelling:\n$$L(x,y)=\n\\begin{cases}\n1 & \\text{ if }(x,y)\\text{ is }1\\text{ in an odd number of }\\mathcal L_t\\text{'s}\\\\\n0 & \\text{ if }(x,y)\\text{ is }1\\text{ in an even number of }\\mathcal L_t\\text{'s}\n\\end{cases}\n$$To prove that any rectangle of the form $2^a\\times 2^{k-a}$ for $a=0,1,\\ldots, k$ ($2^a$ in width, $2^{k-a}$ in height) has an odd number of $1$'s, we will show that $2^a\\times 2^{k-a}$ has an odd number of $1$'s in $\\mathcal L_t$ if and only if $t=a$.\n\nIf $t=a$, the result is evident - there is exactly one $1$ of $\\mathcal L_a$ in any $2^a\\times 2^{k-a}$ rectangle.\n\nIf $t<a$, then any row of the $2^a\\times 2^{k-a}$ rectangle containing a $1$ contains $\\frac{2^a}{2^t}=2^{a-t}$ $1$'s, which is an even number. Thus, there is an even number of $1$'s in the rectangle. The $t>a$ case can be handled similarly (columns).\n\nIn the final labelling $L$, for any $2^a\\times 2^{k-a}$ rectangle let $S_i$ be the sum of entries of the rectangle under labelling $\\mathcal L_i$ for $i=0,1,\\ldots, k$. Thus, the number of $1$'s in the rectangle under $L$ has same parity as:\n$$S_0+S_1+\\cdots + S_k = (S_0+S_1+\\cdots+ S_{a-1}+S_{a+1}+\\cdots +S_k)+S_a$$which is odd, as needed. Thus, it is possible for any $n=2^k$ for integer $k\\geq 0$. $\\square$\n\nTo finish, let $n=2^kr$ where $r$ is an odd integer and use the labelling for $2^k$. For rectangle with dimensions $a\\times b$ ($ab=n$) take $c,d$ such that $2^c\\mid a, 2^d\\mid b$ and $c+d=a$. Then partition the $a\\times b$ rectangle into $r$ rectangles of size $c\\times d$: each of these contain an odd number of $1$'s, so the total number of $1$'s in the $a\\times b$ rectangle is congruent to $r$ which is odd."
+        },
+        {
+            "author": {
+                "name": "zewsx00",
+                "id": 970076
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jun 27, 2023, 6:28 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 27,
+                "hour": 18,
+                "minute": 28,
+                "formatted": "27.06.2023 18:28"
+            },
+            "text": "The same as CANBANKAN's,quite an ez problem for USA TSTST P3 "
+        },
+        {
+            "author": {
+                "name": "yofro",
+                "id": 440062
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jun 28, 2023, 8:11 AM",
+                "year": 2023,
+                "month": 6,
+                "day": 28,
+                "hour": 8,
+                "minute": 11,
+                "formatted": "28.06.2023 08:11"
+            },
+            "text": "Solved with TheBeast5520 and RubiksCube3.1415.\n\nThe answer is all $n$. First we show that $n=2^k$ is possible for $k\\ge 0$, then we show that the construction for $2^k$ works for any $n$ with $\\nu_2(n)=k$.\n\nConstruction[hide]We provide an explicit construction of $n=2^k$ and then we prove that it works. It's not hard to see that it suffices to color an $n\\times n$ portion of the grid and then replicate it. Perform the following process: For each $i\\in [0,k]$, partition the $n\\times n$ grid into $2^i\\times 2^{k-i}$ rectangles. For each rectangle, change the color of the bottom-left square.\n\nExamplesThe tally marks denote the number of toggles of each cell. The cells with an odd number of toggles are red and other cells are to be left blank.\nn=4\nn=8[/hide]\nProof of validity[hide]We now prove that this construction works. Consider a fixed rectangle of size $2^j\\times 2^{k-j}$ and what happens to it under the construction process. For $i=j$ the amount of red squares changes by $1\\pmod{2}$. It suffices to show that each $i\\ne j$ changes the amount of red squares by $0\\pmod{2}$, i.e. an even number of $2^i\\times 2^{k-i}$ rectangles have their bottom-left square in the $2^j\\times 2^{k-j}$ rectangle. Without loss of generality assume the $2^i\\times 2^{k-i}$ rectangles are short and stout. If the $2^j\\times 2^{k-j}$ rectangle is not at the top of it's partition and/or if $i=0$, it's clear that the amount is even because for every column of the $2^j\\times 2^{k-j}$ rectangle, either each cell or no cells are toggled. If the rectangle is at the top of it's partition and if $i\\ne 0$, it's also clear because for each column the number of toggles is $0$ or $2^j-2^i$.[/hide]\nProof for all n[hide]Color the grid with the construction for $n=2^k$. We show that any n with $\\nu_2(n)=k$ works under this construction. Let $n=2^k\\cdot t$ for $t$ odd. Then any rectangle of area $n$ is of the form $2^a\\cdot x$ and $2^b\\cdot y$ where $2^a\\cdot 2^b=2^k$ and $xy=t$ (i.e. $x$ and $y$ are odd). There are then $xy$ copies of the $2^a\\cdot 2^b$ rectangles, each of which contains an odd number of red squares by construction. Then because $xy$ is odd, the total number of red squares inside the given rectangle is odd, as wanted.[/hide]"
+        },
+        {
+            "author": {
+                "name": "dbj2015",
+                "id": 796471
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Jun 28, 2023, 8:14 AM",
+                "year": 2023,
+                "month": 6,
+                "day": 28,
+                "hour": 8,
+                "minute": 14,
+                "formatted": "28.06.2023 08:14"
+            },
+            "text": "Solved this as a graduated 2nd grader and now rising 3rd grader while mocking the 2023 USA TSTST Day 1.\nSolution[hide]We claim that all $n$ work.\nFirst, we will show that $n = 2^k$ works for positive integers $k$.\nColor a square $(x,y)$ iff $2^m \\mid x$ and $2^{k-m} \\mid y$ for an odd number of $0\\le m \\le k$. This construction works because for a specific value of $m$, only the rectangles $2^m x 2^{k-m}$ will have an odd number of colored squares, while the others will have an even number of colored squares (BY DIVISIBILITY), so only one value of $m$ will contribute the odd number of colored squares to any rectangle. Construction complete.\nNow, any other value of $n>1$ can be split into an odd number of rectangles with power of two area ($n = [odd thing] \\cdot 2^k$) so it still has an odd number of colored squares.\nAll that is left is to show that $n=1$ works. Imagine a grid full of colored squares. $\\blacksquare$[/hide]"
+        },
+        {
+            "author": {
+                "name": "GrantStar",
+                "id": 430450
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Jun 29, 2023, 10:21 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 29,
+                "hour": 22,
+                "minute": 21,
+                "formatted": "29.06.2023 22:21"
+            },
+            "text": "interesting.\n\nI claim it is possible for all $n$. Observe the following:\n\nNotice that each row and column repeats every $n$ squares. We thus consider only a $n \\times n$ grid and let rectangles wrap around.\nProving it works for an $n\\times n$ grid with wrapping rectangles with show it works on an infinite grid.\n\nClaim: It is possible for $n=2^k$ for $k\\geq 0$.\nProof. Proceed with (2-step) induction on $k$. The base cases are $k=0$ where a full red grid works and $k=1$ alternating red and blue work. Assume it is true up to $k=j,$ we show its true for $k=j+2.$\n\nFirst, we present a construction. We show true for an $2^{j+2}\\times 2^{j+2}$ square and then repeat that square for the rest of the grid. Also, WLOG ket the bottom left corner or the square be $(1,1)$ and each cell in the grid is one unit. Also, let $2^j$ be $m$ so our goal is to show true for a $4m\\times 4m$ grid.\n\nConstruction. Color the cell $(1,1)$ red. Also, color the squares on the union of the lines from $(2m,2)$ to $(2m,4m)$ and $(2,2m)$ to $(4m,2m)$ and call these the center cross and $(2m,2m)$ the center. Then, consider where the red sqaures the construction for $m$ and remove the bottom row and left most column. Then, dilate it out from its new center by a scale of $2$ (so a point $x$ away from the center is sent to $2x$ units away), color everything else blue, and place this new configuration in the grid $4$ times, centered at $(m+1,m+1),(3m,m+1),(m+1,3m),(3m,3m).$ I claim this is a valid arrangement.\n\nProof of construction. Notice that by construction, the red square at $(1,1)$ isnt in a rectangle with area $4m$ with any other red square so it works. Also, all other $1\\times m$ or $m\\times 1$ work by symmetry, Now, consider a rectangle not passing through this point and with both dimensions at least $2$. We have three cases:\n\nCase 1. The rectangle does not pass through the center cross. This case is easy, since if we dilate all red points centered at $(m+1,m+1)$ with ratio $1/2,$ we are simply left with the $m$ case which by hypothesis works.\n\nCase 2. The rectangle passes through the center cross but not the center. If it intersects the vertical one, lay $4m-1$ disjoint copies of it to its left (wrapping around) to make a big rectangle that has length $4m$. Since the height of this ractangle divides $4m$ and is not one, it must be even so the amount if rectangles in it is even by considering $m\\times 1$ rectangles. But none of the other $4m-1$ laid down pass through the center cross meaning they all have an odd amount of red tiles. But there's an odd amount if these so the total in the $4m-1$ other rectangles must be odd and thus the original must have odd total. Horizontal is the same but lay them above.\n\nCase 3. The rectangle passes through the center. This case is the same as above in process: lay rectangles to the left and wrap around all of which have an odd amount of red tiles.\n\nThese cases are exhaustive and disjoint, so thus such a coloring is possible for $n=4m$. This completes the indiction and the claim is thus proven.\n\nNow we are left with the easy part! To show its true for all $m$, repeat the construction for a $n=2^{v_2(m)}.$ This works since each rectangle with area $m$ can be split up into an odd amount of rectangles with area $2^{v_2(m)}$. We are thus done.\n\nRemark. Here are some more constructions  you can see how they were made using the case two powers of two before. Shaded squares are red.\nn=4[hide][/hide]\nn=8[hide][/hide]\nn=16[hide][/hide]\nn=32[hide][/hide]"
+        },
+        {
+            "author": {
+                "name": "math_comb01",
+                "id": 590560
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Mar 8, 2024, 7:01 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 8,
+                "hour": 19,
+                "minute": 1,
+                "formatted": "08.03.2024 19:01"
+            },
+            "text": "Very Nice problem! Sketch (since write up is long) The answer is all $n$.\nFirstly notice that it suffices to prove a construction for $n=2^k$, to do this we proceed by 2 step induction. Say the bottom left square $(1,1)$, and color that red, then draw a center cross in the square not containing cells of \"hook\" of the bottom left square. The idea is now to dilate our construction of $2^{k-2}$ and place that in. Now to prove this that this works, we take a few cases, first being that the rectangle doesn't pass through the center cross, it is easy to see that this works. Second, it passes through the center cross, but not through the center of cross, and third being passes through center of cross, each case being easy to verify. Hence, we're done.\nRemark: Another (nice)question with construction part being the pith of the problem!\nEDIT: 300th HSO post!"
+        },
+        {
+            "author": {
+                "name": "YaoAOPS",
+                "id": 552480
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Oct 5, 2024, 9:46 PM",
+                "year": 2024,
+                "month": 10,
+                "day": 5,
+                "hour": 21,
+                "minute": 46,
+                "formatted": "05.10.2024 21:46"
+            },
+            "text": "Solved with Narwhal234.\n\nWe claim all $n$ work. We first show that $n = 2^k$ works.\nCall an $(a, b)$ lattice a lattice where the squares $(ax, by)$ are colored red.\n\nClaim: For a $(2^a, 2^b)$ lattice, the number of squares in a rectangle with area $n \\coloneq 2^{a+b}$ is odd iff the rectangle is $2^a \\times 2^b$ (where $2^a$ is the width).\nProof. If the rectangle has such dimensions it contains exactly one such square.\nElse, suppose the rectangle has dimensions $2^{a'} \\times 2^{b'}$ for $(a, b) \\ne (a', b')$. Then either $a' > a$ or $b' > b$, WLOG say $a' > a$.\nThen this rectangle consists of two identical side by side $2^{a'-1} \\times 2^{b'}$ rectangles as $a'-1 \\ge a$, so it has an even number of squares. $\\blacksquare$\nNow, taking the xor over all $(2^a, 2^{k-a})$ lattices for $0 \\le a \\le k$ works.\nThen for any general $n = 2^kb$ where $b$ is odd, just take the construction for $2^a$. Any $2^a p \\times 2^{k-a} q$ rectangle for $pq = b$ is $b$ copies of a $2^a \\times 2^{k-a}$ rectangle which has an odd number of cells, so this rectangle also has an odd number of cells.\n\nRemark: This remains the same when generalizing to coloring $\\mathbb{Z}^n$."
+        },
+        {
+            "author": {
+                "name": "Narwhal234",
+                "id": 799264
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Oct 5, 2024, 11:31 PM",
+                "year": 2024,
+                "month": 10,
+                "day": 5,
+                "hour": 23,
+                "minute": 31,
+                "formatted": "05.10.2024 23:31"
+            },
+            "text": "^ YaoAops did like 90% of the work lmaoooo"
+        }
+    ]
+}

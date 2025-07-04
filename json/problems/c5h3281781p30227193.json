@@ -1,0 +1,467 @@
+{
+    "source": "USAJMO 2024/4",
+    "tags": [
+        "AMC",
+        "USA(J)MO",
+        "USAJMO",
+        "JMO 2024 P4"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "GrantStar",
+                "id": 430450
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 21, 2024, 7:00 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 21,
+                "hour": 7,
+                "minute": 0,
+                "formatted": "21.03.2024 07:00"
+            },
+            "text": "Let $n \\geq 3$ be an integer. Rowan and Colin play a game on an $n \\times n$ grid of squares, where each square is colored either red or blue. Rowan is allowed to permute the rows of the grid and Colin is allowed to permute the columns. A grid coloring is orderly if:\n\nno matter how Rowan permutes the rows of the coloring, Colin can then permute the columns to restore the original grid coloring; and\nno matter how Colin permutes the columns of the coloring, Rowan can then permute the rows to restore the original grid coloring.\n\nIn terms of $n$, how many orderly colorings are there?\n\nProposed by Alec Sun"
+        },
+        {
+            "author": {
+                "name": "GrantStar",
+                "id": 430450
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Mar 21, 2024, 7:00 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 21,
+                "hour": 7,
+                "minute": 0,
+                "formatted": "21.03.2024 07:00"
+            },
+            "text": "The answer is $2n!+2$. This achieved by\n\nThe one configuration that's all red and the one configuration that's all blue\nThe $n!$ configurations that have exactly $1$ blue in each row and column\nThe $n!$ configurations that have exactly $1$ blue in each row and column\n\nIt is easy to see that all of these work. Now, we show only these work.\n\nClaim: The amount of red cells in any row and column must be at most $1$ or at least $n-1$.\nProof. The claim is clearly true for $n=3$. If $n>3$, then say there are $2\\leq k \\leq n-2$ red cells in some column. Rowan can then mix up the $n$ cells in that column in $\\binom n k$ ways, each of which must appear as a column in the original coloring. But for $\\binom n k\\geq \\binom n2 >n$ for $n>3$, a contradiction. $\\blacksquare$\n\nThis means each column has $0,1,n-1,n$ red cells. If a column is fully red or fully blue, then Colin can move this column where ever he wants. No matter how Rowan permutes the rows now, this column is always a solid color. As Colin can move the original column any where, we conclude the whole grid is one color.\n\nElse, without loss of generality assume there is a column with exactly $1$ red square in it. Colin can then move this column anywhere, so like before, we conclude all columns have exactly $1$ red square. We easily eliminate the case of one all red row and one row with $n-1$ red squares as we can move the large row to any other row and get a contradiction. Thus each row and column has exactly $1$ red square in it as desired."
+        },
+        {
+            "author": {
+                "name": "KevinYang2.71",
+                "id": 583952
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Mar 21, 2024, 7:02 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 21,
+                "hour": 7,
+                "minute": 2,
+                "formatted": "21.03.2024 07:02"
+            },
+            "text": "@above solution so simple\n\nwhy did i not think of that (i actually wrote this in contest)\n\nLet $G=(V,E)$ be the bipartite graph with bipartition $V=R\\sqcup C$ where $R$ and $C$ are the set of rows and columns of the $n\\times n$ grid, and $e=rc$ (with $(r,c)\\in R\\times C$) is an edge if and only if square $(r,c)$ of the grid is red. Assume $G$ is orderly. Then $\\mathrm{Aut}(G)$ acts transitively on $R$ and $C$. Thus the degree of each vertex in $R$ is the same and the degree of each vertex in $C$ is the same. Since $|R|=|C|=n$, $G$ is regular, say $d$-regular.\n\nFor all $r_1,r_2,r_3\\in R$, we must have $|N(r_1)\\cap N(r_2)|=|N(r_1)\\cap N(r_3)|$ due to the transposition switching $r_2$ and $r_3$. It follows that $|N(r_1)\\cap N(r_2)|$ is constant over all $r_1,r_2\\in R$. Let this constant be $k_r$. Similarly, let $k_c$ be the constant such that $|N(c_1)\\cap N(c_2)|=k_c$ for all $c_1,c_2\\in C$.\n\nFix a vertex $r\\in R$. We double count $|E(N(r),R\\setminus\\{r\\})|$. On one hand, each vertex in $N(r)$ has degree $d$ so $|E(N(r),R\\setminus\\{r\\})|=d(d-1)$. On the other hand, each vertex in $R\\setminus\\{r\\}$ has $k_r$ common neighbors with $r$ so $|E(N(r),R\\setminus\\{r\\})|=k_r(n-1)$. Thus $k_r(n-1)=d(d-1)$.\n\nSimilarly, $k_c(n-1)=d(d-1)$ so $k_r=k_c=:k$. Fix $r_1,r_2\\in R$. Let\n\\begin{align*}\nC_1&:=N(r_1)\\setminus N(r_2)\\\\\nC_2&:=N(r_2)\\setminus N(r_1).\n\\end{align*}In order to recover $G$, Colin's permutation $\\sigma$ must map $C_1$ to $C_2$ and $C_2$ to $C_1$.\n\nIf $k\\ge d-1$ then $k=d-1$ or $k=d$ so $d\\in\\{0,1,n-1,n\\}$. If $d=0$ or $d=n$ then $G$ is $\\overline{K_{2n}}$ or $K_{n,n}$. Clearly these are orderly. If $d=1$ then $G$ is a matching of size $n$, which is orderly. There are $n!$ such matchings. If $d=n-1$ then $G$ is $K_{n,n}$ with the edges of a matching of size $n$ removed, which is orderly. There are $n!$ such graphs.\n\nSo we may assume $k<d-1$. It follows that $C_1$ and $C_2$ are nonempty. Pick $v\\in C_1$ and let $u:=\\sigma(v)$. Since $R\\setminus\\{r_1,r_2\\}$ is untouched, $N(v)\\cap(R\\setminus\\{r_1,r_2\\})=N(u)\\cap(R\\setminus\\{r_1,r_2\\})$. Thus $|N(v)\\cap N(u)|=d-1>k$, contradicting the definition of $k$. Thus there are no orderly graphs in this case.\n\nCombining the above, there are $\\boxed{2+2n!}$ orderly graphs. $\\square$"
+        },
+        {
+            "author": {
+                "name": "pi_is_3.14",
+                "id": 403382
+            },
+            "post_number": 4,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/f/5/f2343eed3ac381d5a053a4052a4d1a4fa918cb.png",
+                    "name": "Screenshot 2024-03-20 at 9.11.41 PM.png"
+                }
+            ],
+            "date": {
+                "str": "Mar 21, 2024, 7:11 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 21,
+                "hour": 7,
+                "minute": 11,
+                "formatted": "21.03.2024 07:11"
+            },
+            "text": "is this right? way harder than the 2 above sol but I think should still work"
+        },
+        {
+            "author": {
+                "name": "CatCatHead",
+                "id": 1128570
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Mar 21, 2024, 7:16 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 21,
+                "hour": 7,
+                "minute": 16,
+                "formatted": "21.03.2024 07:16"
+            },
+            "text": "I also get 2(n!+1) for n not equal 4, but I think when n=4, there will be more kinds, so I get 74 for n=4, different from others.\nLike brbb/rbbb/rrrb/rrbr for n=4"
+        },
+        {
+            "author": {
+                "name": "MY-2",
+                "id": 422494
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Mar 21, 2024, 7:21 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 21,
+                "hour": 7,
+                "minute": 21,
+                "formatted": "21.03.2024 07:21"
+            },
+            "text": "\n\nCatCatHead wrote:\nI also get 2(n!+1) for n not equal 4, but I think when n=4, there will be more kinds, so I get 74 for n=4, different from others.\nLike brbb/rbbb/rrrb/rrbr for n=4\n\n\nIf Rowan swaps the first and fourth rows this breaks I believe."
+        },
+        {
+            "author": {
+                "name": "CatCatHead",
+                "id": 1128570
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Mar 21, 2024, 9:52 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 21,
+                "hour": 9,
+                "minute": 52,
+                "formatted": "21.03.2024 09:52"
+            },
+            "text": "\n\nMY-2 wrote:\n\n\nCatCatHead wrote:\nI also get 2(n!+1) for n not equal 4, but I think when n=4, there will be more kinds, so I get 74 for n=4, different from others.\nLike brbb/rbbb/rrrb/rrbr for n=4\n\n\nIf Rowan swaps the first and fourth rows this breaks I believe.\n\n\nyeah, i mistake at this condition, so the answer is still 2(n!+1)"
+        },
+        {
+            "author": {
+                "name": "beibeizhu",
+                "id": 417672
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Mar 21, 2024, 10:27 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 21,
+                "hour": 10,
+                "minute": 27,
+                "formatted": "21.03.2024 10:27"
+            },
+            "text": "\n\nGrantStar wrote:\nIt is easy to see that all of these work.\n\n\nif they take that, i dearly hope they'll take my \"hurr durr bijection hurr durr use strings to tie exactly one row to exactly one column hurr durr it's obvious\" - i had no idea how to rigorously prove it for the case where there's 1 red or 1 blue because it's so obvious"
+        },
+        {
+            "author": {
+                "name": "A_MatheMagician",
+                "id": 457417
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Mar 21, 2024, 2:41 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 21,
+                "hour": 14,
+                "minute": 41,
+                "formatted": "21.03.2024 14:41"
+            },
+            "text": "\n\nbeibeizhu wrote:\n\n\nGrantStar wrote:\nIt is easy to see that all of these work.\n\n\nif they take that, i dearly hope they'll take my \"hurr durr bijection hurr durr use strings to tie exactly one row to exactly one column hurr durr it's obvious\" - i had no idea how to rigorously prove it for the case where there's 1 red or 1 blue because it's so obvious\n\nhere's the proof i put in my solution:\nFor the all blue and all red coloring, the grid cannot change from its original coloring. WLOG, assume there is $1$ red square in each row/column (the proof for $1$ blue square is similar). No matter how Rowan permutes the rows, there will still always be $1$ red square in each row/column. Colin can take the column with the red square in the same row as the red square in the first row of the original coloring and move that column to the position of the first column. He then takes the column with the red square in the row that the red square in the second column of the original coloring and moves that column to the position of the second column, and so on. Thus, Colin can always restore the original coloring."
+        },
+        {
+            "author": {
+                "name": "Danielzh",
+                "id": 530868
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Mar 21, 2024, 3:04 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 21,
+                "hour": 15,
+                "minute": 4,
+                "formatted": "21.03.2024 15:04"
+            },
+            "text": "Will there be any deductions for just writing $1+n!+n!+1=2n!+2$ in terms of calculation for the number of coloring? No explanation for how there is only $1$ way or $n!$ ways (e.g. $n$ ways for the first column, $n-1$ ways for the second column, ..., $1$ way for the $n$th column)."
+        },
+        {
+            "author": {
+                "name": "bachkieu",
+                "id": 395206
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Mar 21, 2024, 3:09 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 21,
+                "hour": 15,
+                "minute": 9,
+                "formatted": "21.03.2024 15:09"
+            },
+            "text": "@above probably not if you clearly state what you're counting. fun question tho"
+        },
+        {
+            "author": {
+                "name": "meduh6849",
+                "id": 958817
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Mar 21, 2024, 3:14 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 21,
+                "hour": 15,
+                "minute": 14,
+                "formatted": "21.03.2024 15:14"
+            },
+            "text": "will it be 5 or 2 points if no proof that the $n!$ cases work is provided\nsomehow forgot that   anyways basically gave up on JMO for this year"
+        },
+        {
+            "author": {
+                "name": "vsamc",
+                "id": 462435
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Mar 21, 2024, 3:18 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 21,
+                "hour": 15,
+                "minute": 18,
+                "formatted": "21.03.2024 15:18"
+            },
+            "text": "\n\nmeduh6849 wrote:\nwill it be 5 or 2 points if no proof that the $n!$ cases work is provided\nsomehow forgot that   anyways basically gave up on JMO for this year\n\n\nI think that's a 5 or maybe a 6 if the graders are generous, that's not really the main idea of the problem and it's kind of easy to see that they all work, but it is a significant detail that shouldn't be glossed over (and it's not like completely trivial that all the n! configs work, although it is very easy to verify)"
+        },
+        {
+            "author": {
+                "name": "peace09",
+                "id": 529392
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Mar 21, 2024, 5:05 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 21,
+                "hour": 17,
+                "minute": 5,
+                "formatted": "21.03.2024 17:05"
+            },
+            "text": "\n\nThe answer is $2(n!+1)$, attained by and only by grids which are either uniform or are a permutation of a ``Sudoku.\" Clearly these work.*[hide]In test, for the Sudokus, I said the if the rows are permuted with the cycle $(a_1a_2\\dots a_k)$, the columns can be permuted with the same cycle $(a_1a_2\\dots a_k)$ -- that works, right?[/hide] Necessity hinges on the following:\n\nClaim. No row or column can have both $\\ge2$ $R$s and $\\ge2$ $B$s.\nProof. Suppose otherwise, and WLOG arrange them in a row in the order $R_1B_1R_2B_2$. We build up the grid as follows:\n\nFirst, swap the columns with $R_1$ and $B_1$. To revert, there should exist a second row as shown, where the dashed sections are the same in both rows:\n[asy][asy]\nlabel(\"$R_1$\",(-3,1));\nlabel(\"$B_1$\",(-1,1));\nlabel(\"$R_2$\",(1,1));\nlabel(\"$B_2$\",(3,1));\nlabel(\"$B$\",(-3,-1));\nlabel(\"$R$\",(-1,-1));\nlabel(\"$R$\",(1,-1));\nlabel(\"$B$\",(3,-1));\ndraw((-4,1)--(-3.3,1),dashed);\ndraw((-2.5,1)--(-1.5,1),dashed);\ndraw((-0.5,1)--(0.5,1),dashed);\ndraw((1.5,1)--(2.5,1),dashed);\ndraw((3.5,1)--(4,1),dashed);\ndraw((-4,-1)--(-3.3,-1),dashed);\ndraw((-2.5,-1)--(-1.5,-1),dashed);\ndraw((-0.5,-1)--(0.5,-1),dashed);\ndraw((1.5,-1)--(2.5,-1),dashed);\ndraw((3.5,-1)--(4,-1),dashed);\n[/asy][/asy]\nNext, swap these rows. To revert, it is necessary and sufficient to swap the columns with $R_1$ and $B_1$, so that the solid sections are the same in both columns:\n[asy][asy]\nlabel(\"$R_1$\",(-3,1));\nlabel(\"$B_1$\",(-1,1));\nlabel(\"$R_2$\",(1,1));\nlabel(\"$B_2$\",(3,1));\nlabel(\"$B$\",(-3,-1));\nlabel(\"$R$\",(-1,-1));\nlabel(\"$R$\",(1,-1));\nlabel(\"$B$\",(3,-1));\ndraw((-4,1)--(-3.3,1),dashed);\ndraw((-2.5,1)--(-1.5,1),dashed);\ndraw((-0.5,1)--(0.5,1),dashed);\ndraw((1.5,1)--(2.5,1),dashed);\ndraw((3.5,1)--(4,1),dashed);\ndraw((-4,-1)--(-3.3,-1),dashed);\ndraw((-2.5,-1)--(-1.5,-1),dashed);\ndraw((-0.5,-1)--(0.5,-1),dashed);\ndraw((1.5,-1)--(2.5,-1),dashed);\ndraw((3.5,-1)--(4,-1),dashed);\ndraw((-3,-4)--(-3,-1.5));\ndraw((-3,-0.5)--(-3,0.5));\ndraw((-3,1.5)--(-3,2));\ndraw((-1,-4)--(-1,-1.5));\ndraw((-1,-0.5)--(-1,0.5));\ndraw((-1,1.5)--(-1,2));\n[/asy][/asy]\nFinally, swap the columns with $R_2$ and $B_2$. To revert, there should exist a third row*[hide]specifically, at least one -- more accurately, there should be two such row, one for each of the already existing rows -- but I omitted that in my solution as it isn't necessary[/hide] as shown, where the dashed sections are the same in both rows (in order to match the first row):\n[asy][asy]\nlabel(\"$R_1$\",(-3,1));\nlabel(\"$B_1$\",(-1,1));\nlabel(\"$R_2$\",(1,1));\nlabel(\"$B_2$\",(3,1));\nlabel(\"$B$\",(-3,-1));\nlabel(\"$R$\",(-1,-1));\nlabel(\"$R$\",(1,-1));\nlabel(\"$B$\",(3,-1));\nlabel(\"$R$\",(-3,-3));\nlabel(\"$B$\",(-1,-3));\nlabel(\"$B$\",(1,-3));\nlabel(\"$R$\",(3,-3));\ndraw((-4,1)--(-3.3,1),dashed);\ndraw((-2.5,1)--(-1.5,1),dashed);\ndraw((-0.5,1)--(0.5,1),dashed);\ndraw((1.5,1)--(2.5,1),dashed);\ndraw((3.5,1)--(4,1),dashed);\ndraw((-4,-1)--(-3.3,-1),dashed);\ndraw((-2.5,-1)--(-1.5,-1),dashed);\ndraw((-0.5,-1)--(0.5,-1),dashed);\ndraw((1.5,-1)--(2.5,-1),dashed);\ndraw((3.5,-1)--(4,-1),dashed);\ndraw((-3,-4)--(-3,-1.5));\ndraw((-3,-0.5)--(-3,0.5));\ndraw((-3,1.5)--(-3,2));\ndraw((-1,-4)--(-1,-1.5));\ndraw((-1,-0.5)--(-1,0.5));\ndraw((-1,1.5)--(-1,2));\ndraw((-4,-3)--(-3.3,-3),dashed);\ndraw((-2.5,-3)--(-1.5,-3),dashed);\ndraw((-0.5,-3)--(0.5,-3),dashed);\ndraw((1.5,-3)--(2.5,-3),dashed);\ndraw((3.5,-3)--(4,-3),dashed);\n[/asy][/asy]\nThe $R$ and $B$ in corresponding sections of the solid sections give us a contradiction. $\\square$\n\n\nTo finish, clearly there number of $R$'s in each of the rows and columns is a constant $c$, and the above claim implies that $c\\in\\{0,1,n-1,n\\}$, which produces those and only those mentioned at the beginning. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "KevinYang2.71",
+                "id": 583952
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Mar 21, 2024, 6:05 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 21,
+                "hour": 18,
+                "minute": 5,
+                "formatted": "21.03.2024 18:05"
+            },
+            "text": "\n\nvsamc wrote:\n\n\nmeduh6849 wrote:\nwill it be 5 or 2 points if no proof that the $n!$ cases work is provided\nsomehow forgot that   anyways basically gave up on JMO for this year\n\n\nI think that's a 5 or maybe a 6 if the graders are generous, that's not really the main idea of the problem and it's kind of easy to see that they all work, but it is a significant detail that shouldn't be glossed over (and it's not like completely trivial that all the n! configs work, although it is very easy to verify)\n\n\nIf I used the graph theoretic solution, it is obvious matchings are orderly. Will i get a point deducted? (my sol is above)"
+        },
+        {
+            "author": {
+                "name": "asdf334",
+                "id": 417382
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Mar 26, 2024, 1:32 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 26,
+                "hour": 1,
+                "minute": 32,
+                "formatted": "26.03.2024 01:32"
+            },
+            "text": "me when i should have taken jmo\n\n1) Notice that any column has at most $n$ permutations; otherwise, Rowan permutes column $c$ to $c'$ where $c'$ was not a column-coloring in the original figure.\n2) Do the same for rows, do some basic logic since now your search space is hugely decreased, and finish."
+        },
+        {
+            "author": {
+                "name": "EpicBird08",
+                "id": 474135
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Mar 27, 2024, 10:29 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 27,
+                "hour": 22,
+                "minute": 29,
+                "formatted": "27.03.2024 22:29"
+            },
+            "text": "Video solution"
+        },
+        {
+            "author": {
+                "name": "a_smart_alecks",
+                "id": 1052347
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Mar 28, 2024, 3:35 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 28,
+                "hour": 3,
+                "minute": 35,
+                "formatted": "28.03.2024 03:35"
+            },
+            "text": "woah, i could've saved a lot of time with the epic inspirational $n\\choose k$ bound instead of stumbling over my words with a worse and more verbose version of peace's solution... but at least i think my sol was correct and thats what matters!!!!! and even an hour of extra time probably wouldn't get me a single point on j6\n\nbtw as alec(ks) sun, i can confirm that i intentionally made the wording unclear to troll half of the jmo contestants"
+        },
+        {
+            "author": {
+                "name": "bronzetruck2016",
+                "id": 322083
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Mar 28, 2024, 3:49 AM",
+                "year": 2024,
+                "month": 3,
+                "day": 28,
+                "hour": 3,
+                "minute": 49,
+                "formatted": "28.03.2024 03:49"
+            },
+            "text": "spent a page proving the n choose k bound because I and a bit silly and the graders probably wouldn't like it if I just said that it's obvious"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Apr 6, 2024, 4:13 AM",
+                "year": 2024,
+                "month": 4,
+                "day": 6,
+                "hour": 4,
+                "minute": 13,
+                "formatted": "06.04.2024 04:13"
+            },
+            "text": "Solution from Twitch Solves ISL:\n\nThe answer is $2n!+2$. In fact, we can describe all the orderly colorings as follows:\n\nThe all-blue coloring.\nThe all-red coloring.\nEach of the $n!$ colorings where every row/column has exactly one red cell.\nEach of the $n!$ colorings where every row/column has exactly one blue cell.\n\nThese obviously work; we turn our attention to proving these are the only ones.\nFor the other direction, fix a orderly coloring $\\mathcal A$.\nConsider any particular column $C$ in $\\mathcal A$ and let $m$ denote the number of red cells that $C$ has. Any row permutation (say $\\sigma$) that Rowan chooses will transform $C$ into some column $\\sigma(C)$, and our assumption requires $\\sigma(C)$ has to appear somewhere in the original assignment $\\mathcal A$. An example for $n = 7$, $m = 2$, and a random $\\sigma$ is shown below.\n\n[asy][asy]\ndefaultpen(fontsize(14pt)); pen bo = black + 1.4; filldraw(shift(0,0)*unitsquare, lightcyan, bo); filldraw(shift(0,1)*unitsquare, lightred, bo); filldraw(shift(0,2)*unitsquare, lightcyan, bo); filldraw(shift(0,3)*unitsquare, lightcyan, bo); filldraw(shift(0,4)*unitsquare, lightred, bo); filldraw(shift(0,5)*unitsquare, lightcyan, bo); filldraw(shift(0,6)*unitsquare, lightcyan, bo); label(\"$C$\", (0.5,0), dir(-90));\npen gr = deepgreen; real h = 8; draw((1,1.5)--(h,4.5), gr, EndArrow, Margins); draw((1,4.5)--(h,3.5), gr, EndArrow, Margins); draw((1,2.5)--(h,1.5), gr, EndArrow, Margins); draw((1,0.5)--(h,0.5), gr, EndArrow, Margins); draw((1,3.5)--(h,6.5), gr, EndArrow, Margins); draw((1,6.5)--(h,5.5), gr, EndArrow, Margins); draw((1,5.5)--(h,2.5), gr, EndArrow, Margins);\nfilldraw(shift(h,0)*unitsquare, lightcyan, bo); filldraw(shift(h,1)*unitsquare, lightcyan, bo); filldraw(shift(h,2)*unitsquare, lightcyan, bo); filldraw(shift(h,3)*unitsquare, lightred, bo); filldraw(shift(h,4)*unitsquare, lightred, bo); filldraw(shift(h,5)*unitsquare, lightcyan, bo); filldraw(shift(h,6)*unitsquare, lightcyan, bo); label(\"$\\sigma(C)$\", (h+0.5,0), dir(-90)); label(\"$\\sigma$\", ((1+h)/2, 0), dir(-90), gr);\n[/asy][/asy]\nOn the other hand, the number of possible patterns of $\\sigma(C)$ is easily seen to be exactly $\\binom{n}{m}$ --- and they must all appear. In particular, if $m \\notin \\{0, 1, n-1, n\\}$, then we immediately get a contradiction because $\\mathcal A$ would need too many columns (there are only $n$ columns in $\\mathcal A$, which is fewer than $\\binom{n}{m}$). Moreover, if either $m=1$ or $m=n-1$, these columns are all the columns of $\\mathcal A$; these lead to the $2n!$ main cases we found before.\nThe only remaining case is when $m \\in \\{0,n\\}$ for every column, i.e.\\ every column is monochromatic. It's easy to see in that case the columns must all be the same color."
+        },
+        {
+            "author": {
+                "name": "Shreyasharma",
+                "id": 785179
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Apr 24, 2024, 9:55 AM",
+                "year": 2024,
+                "month": 4,
+                "day": 24,
+                "hour": 9,
+                "minute": 55,
+                "formatted": "24.04.2024 09:55"
+            },
+            "text": "Claim: All rows have the same number of red tiles.\nProof. Obvious, as otherwise if Rowan permutes rows $i$ and $j$ with different numbers of red tiles, Colin can never return to the original configuration, because no matter how he moves row $j$ will always have a different number of tiles than it's starting configuration. $\\square$\n\nThe same bound works for columns, so each row and column has the same number of elements from an easy double count. Now note that after any given move that Rowan makes, we require the columns to simply be a permutation of the original grid coloring. This occurs if and only if upon swapping any two rows,\n\nThe two columns ``swap\" upon such a switch\nThe two rows are identical.\n\nIf the first scenario occurs then each row can have at most $1$ colored tile, or at least $n - 1$ colored tiles, and this expands to the columns. In the second, this forces all rows to be identical, and all column's to be identical, which forces the entire grid to be colored. This is exactly the claimed solution set which can easily be observed to work by thinking of it as moving individual blocks. We are done."
+        },
+        {
+            "author": {
+                "name": "awesomeguy856",
+                "id": 465970
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "May 5, 2024, 11:41 PM",
+                "year": 2024,
+                "month": 5,
+                "day": 5,
+                "hour": 23,
+                "minute": 41,
+                "formatted": "05.05.2024 23:41"
+            },
+            "text": "My proof that the $k=1$ case works:\n\nThere are $n!$ ways to permute either the rows or columns, each permutation being distinct\nThere are $n!$ ways to color the grid such that each row and each column has exactly one red square\n\nThus the original coloring is always achievable from any new coloring"
+        },
+        {
+            "author": {
+                "name": "cakeiswaybetterthancookie",
+                "id": 1153434
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Jul 8, 2024, 5:47 AM",
+                "year": 2024,
+                "month": 7,
+                "day": 8,
+                "hour": 5,
+                "minute": 47,
+                "formatted": "08.07.2024 05:47"
+            },
+            "text": "I think this works???.... sombody please let me know.\n\nAnswer: 2n!+2. Here is how we found the answer:\nAn all-blue coloring\nAn all-red coloring\nn! ways for there to be exactly 1 blue in each row/column\nn! ways for there to be exactly 1 blue in each row/column\n\n(I think) this is pretty easy to see and will not get explained further in the proof\n\nNow, lets prove these are the only cases that are possible.\n\nClaim : There is at most 1 red chip per row or at least n-1 red chips\n\nSupose that the claim is false and that there are other possbilities. Let's define k to the number of red chips in a row. k will be between 2 and n-2 chips(since we are assuming the claim is false and that indeed there are other possibles). There are n choose k ways to permute the chips in a given row. We know that n choose k is greater than or equal to n choose 2 which is greater than n for values of  n greater than or equal to 3. So, there are not enough room to fit all the chips. Therefore, we are complete with the proof."
+        },
+        {
+            "author": {
+                "name": "blueprimes",
+                "id": 1096417
+            },
+            "post_number": 25,
+            "attachments": [],
+            "date": {
+                "str": "Aug 13, 2024, 12:57 AM",
+                "year": 2024,
+                "month": 8,
+                "day": 13,
+                "hour": 0,
+                "minute": 57,
+                "formatted": "13.08.2024 00:57"
+            },
+            "text": "We claim the answer is $2n! + 2$, which counts the number of configurations where:\n\nAll cells are red/blue, which counts $2$ configurations.\nExactly one cell in each row/column are red/blue, which counts $2n!$ configurations.\n\nIt can be verified that these work.\n\nNow we show these are the only ones. Since every row and column have an equal number of red cells, denote it by $k$. For $n = 3$, note that any value of $k$ is already classified in the configurations listed earlier, so we assume $n \\ge 4$. For the sake of contradiction assume an orderly coloring satisfies $2 \\le k \\le n - 2$. Note that for a particular column, there are $\\binom{n}{k}$ ways to change it, for which it must be a column in the original coloring. This implies the bound\n$$\\binom{n}{k} \\le n \\implies n - 1 \\le 2 \\implies n \\le 3$$which is a contradiction. Then we must have $k = 0, 1, n - 1, n$. These imply the constructions we described, so we are done."
+        },
+        {
+            "author": {
+                "name": "somebodyyouusedtoknow",
+                "id": 576392
+            },
+            "post_number": 26,
+            "attachments": [],
+            "date": {
+                "str": "Dec 6, 2024, 12:16 AM",
+                "year": 2024,
+                "month": 12,
+                "day": 6,
+                "hour": 0,
+                "minute": 16,
+                "formatted": "06.12.2024 00:16"
+            },
+            "text": "o1 could actually get the right number for this problem.\nRuntime: 1m 2s\n\no1's response[hide]Answer: The number of orderly colorings is \\(2 + 2n!\\).\n\nProof:\n\nStep 1: Understanding the Problem\n\nWe have an \\(n \\times n\\) grid of squares, each colored either red or blue, and \\(n \\geq 3\\). Two players, Rowan and Colin, interact with this grid:\n\n1. Rowan may permute the rows in any way.\n2. After Rowan's permutation, Colin may permute the columns in an attempt to restore the original grid coloring.\n\nSimilarly, if Colin permutes the columns first, Rowan can permute the rows to restore the original coloring.\n\nA coloring is called *orderly* if:\n\n- For every row permutation Rowan applies, there exists a column permutation Colin can apply that returns the grid to its original coloring.\n- For every column permutation Colin applies, there exists a row permutation Rowan can apply that returns the grid to its original coloring.\n\nWe must count how many such orderly colorings exist.\n\nStep 2: Translating Conditions into Group Actions\n\nConsider the set of all row permutations as the symmetric group \\(S_n\\) acting on the set of row indices. Similarly, consider the set of all column permutations also as \\(S_n\\) acting on the set of column indices.\n\nWe represent the coloring as an \\(n \\times n\\) matrix \\(C\\) with entries in \\{\\(\\text{red}, \\text{blue}\\)\\}. For convenience, denote red by 1 and blue by 0, although the argument is color-symmetric.\n\n- Let \\(R_\\pi\\) denote the operation of permuting the rows of \\(C\\) by a permutation \\(\\pi \\in S_n\\).\n- Let \\(Q_\\sigma\\) denote the operation of permuting the columns of \\(C\\) by a permutation \\(\\sigma \\in S_n\\).\n\nThe conditions for being orderly are:\n\n1. For every \\(\\pi \\in S_n\\), there exists \\(\\sigma \\in S_n\\) such that:\n\\[\n   R_\\pi C Q_\\sigma = C.\n   \\]\n2. For every \\(\\rho \\in S_n\\), there exists \\(\\tau \\in S_n\\) such that:\n\\[\n   R_\\tau C Q_\\rho = C.\n   \\]\nThese conditions imply a strong symmetry: each action of \\(S_n\\) on the rows can be \"undone\" by an appropriate action of \\(S_n\\) on the columns, and vice versa.\n\nStep 3: Group-Theoretic Implications\n\nFocus on the first condition. From\n\\[\nR_\\pi C Q_\\sigma = C,\n\\]we can rewrite as\n\\[\nR_\\pi C = C Q_{\\sigma}^{-1}.\n\\]\nThis shows that for each row permutation \\(\\pi\\), there is a corresponding column permutation \\(\\sigma\\) that reverts the change. This correspondence \\(\\pi \\mapsto \\sigma(\\pi)\\) must be a group homomorphism from \\(S_n\\) to \\(S_n\\). Indeed, composing two row permutations and then restoring must correspond to the composition of their column \"inverses.\"\n\nSimilarly, the second condition imposes another isomorphism in the opposite direction.\n\nThus, the existence of these recovery operations implies that there is a group isomorphism between the row permutations and column permutations as induced by the matrix \\(C\\).\n\n**Key Insight:** For large \\(n \\geq 3\\), all automorphisms of \\(S_n\\) are given by conjugation by some fixed permutation (except for a well-known exceptional case at \\(n=6\\), but that does not affect the general conclusion here). Hence, the structure induced by \\(C\\) on the permutations must represent a conjugation action.\n\nStep 4: Identifying the Possible Structures\n\nWhat kind of binary matrix \\(C\\) allows these perfect \"undo\" operations?\n\n1. **Constant Matrices (All Red or All Blue):**\nIf \\(C\\) is a constant matrix (all squares are the same color), then any row or column permutation leaves the grid unchanged. Since the grid never changes under any permutation, it can trivially be \"restored\" by the identity permutation on the other dimension. Thus, the all-red and all-blue grids are both orderly.\nThis gives 2 solutions.\n\n2. **Permutation Matrices:**\nConsider a matrix \\(C_\\delta\\) that corresponds to a permutation \\(\\delta \\in S_n\\). This means that in each row \\(i\\), exactly one column \\(\\delta(i)\\) is red (1), and all others are blue (0). Such a matrix has exactly one red square in each row and each column, forming a \"permutation matrix.\"\n\nNow, if we apply a row permutation \\(\\pi\\), we get \\(R_\\pi C_\\delta\\). This corresponds to the matrix for the permutation \\(\\pi \\delta\\). To restore the original \\(C_\\delta\\), we need a column permutation \\(\\sigma\\) such that:\n\\[\n   R_\\pi C_\\delta Q_\\sigma = C_\\delta.\n   \\]This holds if \\(\\sigma = \\delta^{-1} \\pi \\delta\\), which is a conjugation action. Similarly, for any column permutation, we can find a suitable row permutation to restore \\(C_\\delta\\).\n\nEach \\(\\delta \\in S_n\\) gives a distinct permutation matrix, and there are \\(n!\\) such matrices.\n\n3. **Complements of Permutation Matrices:**\nInstead of having exactly one red entry per row and column, consider the complement: exactly one blue entry per row and column, and all others red. This is simply the color inversion of a permutation matrix. Since the argument depends only on the symmetry and not on which color is designated as \"1,\" these are also valid solutions. Again, there are \\(n!\\) such matrices.\n\nNo Other Solutions:\n\nThe conditions are extremely restrictive. The matrix must define a perfect group isomorphism between row and column permutations. Apart from the trivial solutions (constant matrices) and the solutions given by representing the conjugation action of \\(S_n\\) (the permutation matrices and their complements), no other binary pattern can achieve this perfect symmetry.\n\nStep 5: Counting All Solutions\n\nWe have identified three types of solutions:\n\n1. All-red or all-blue matrix: \\(2\\) solutions.\n2. Permutation matrices (one red entry per row/column): \\(n!\\) solutions.\n3. Complements of permutation matrices (one blue entry per row/column): another \\(n!\\) solutions.\n\nTotal number of orderly colorings:\n\\[\n2 + n! + n! = 2 + 2n!.\n\\]\nFinal Answer:\n\\[\n\\boxed{2 + 2n!}.\n\\][/hide]\nIts argument for no other solutions is not acceptable, though.\n\no1's thinking process[hide]Analyzing color structures\n\nI\u2019m examining an $n \\times n$ grid with rigid color patterns, where sequences of rows and columns are invariant under permutations, adding complexity and symmetry to the analysis.\n\nExamining symmetry\n\nI\u2019m noting that to restore the grid from any row-permutation, the row patterns must exhibit high symmetry, suggesting that the grid's structure is symmetrical.\n\nIdentifying potential patterns\n\nI'm piecing together that the grid might feature doubly Latin-like patterns or identical rows, allowing any row permutation to be restored by column permutations.\n\nMapping identical rows\n\nInterestingly, each row being identical yields $2^n$ uniform row patterns. If not identical, each row is a permutation of a single \"pattern row\".\n\nRevisiting permutations\n\nI\u2019m rethinking that each row is derived by permuting a single \"pattern row\", leading to a closed \"group\" under column permutations, ensuring the original arrangement is restored.\n\nEnsuring symmetry\n\nColumn permutations must match original rows, creating a constraint that any row permutation and subsequent column permutation restores the original grid. This highlights the intricate symmetry involved.\n\nDemonstrating symmetry\n\nI'm confirming that \"row-column\" reconstructibility ensures any row permutation can be restored by a suitable column permutation, solidifying the symmetry of the grid. This establishes the symmetry as a key principle.\n\nEnsuring symmetry\n\nI\u2019m establishing that \"row-column\" reconstructibility guarantees any column permutation is restored by a matching row permutation, solidifying the grid's symmetry. This principle guides consistent notation throughout.\n\nEnsuring symmetry\n\nOK, let's think this through: each row permutation mimics column permutations, establishing the grid's symmetry. This ensures consistent restoration of the original arrangement.\n\nSolving for combinatorial design\n\nMapping row permutations to column permutations, and vice versa, indicates a combinatorial design with high symmetry, potentially forming a \"Latin square\" with two colors.\n\nEvaluating symmetry\n\nExamining smaller matrices reveals that in a $3 \\times 3$ matrix, each row and column must align symmetrically, indicating a potential \"Latin square\" structure, given the binary color limitation.\n\nConnecting row-column symmetry\n\nI'm finding that each row in $C$ is distinguishable and can be mapped to any other by permuting columns, hinting that $C$ might be forming a bijection between rows and columns.\n\nMapping identical structures\n\nOK, let me see. Identical rows or columns in $C$ provide $2^n$ solutions each. This suggests that a single combinatorial structure might be behind these solutions.\n\nAnalyzing identical structures\n\nI\u2019m examining matrices with identical rows or columns, ensuring they meet the symmetry required to restore the original arrangement. This yields $2^n$ solutions per case.\n\nRevisiting patterns\n\nOK, let's think again. If all rows are identical and only rows are permuted, the pattern remains unchanged, making it impossible to restore the original layout using row permutations alone.\n\nWeighing configuration options\n\nI'm thinking about how uniform rows or columns don't meet the symmetry requirements. Considering Latin squares, where any row permutation is balanced by a column permutation, aligns well with the symmetry needed.\n\nRevisiting Latin squares\n\nOK, let me see: A Latin square with distinct symbols per row and column isn't feasible with just 2 colors and $n \\ge 3$. The requirement for distinct values clashes with the 2-color limit.\n\nMapping mappings\n\nI'm mapping out the idea that column and row permutations induce bijections, establishing a group isomorphism. This means each permutation uniquely determines another, preserving surjectivity.\n\nSpotting group mechanics\n\nI\u2019m piecing together that row and column permutations form a group isomorphism, with each permutation uniquely determining another, preserving the original pattern when restoring it.\n\nMapping out permutation matrices\n\nConsidering matrices representing permutations, where each row and column has one 1 and zeros elsewhere, leads to the possibility of group isomorphisms maintaining row and column symmetry.\n\nRestricting possibilities\n\nIt's interesting to see that each permutation matrix $P$ restricts $n$ possibilities for each $\\pi$. Combining row and column permutations, $n^2$ different combinations are produced.\n\nConfirming permutation adherence\n\nI'm seeing that both conditions work for permutation matrices $P$ by ensuring row and column permutations restore the original matrix through conjugation, showcasing consistent symmetry.\n\nEvaluating matrix changes\n\nI'm curious if modifying a permutation matrix still allows for restoring the original matrix. Simple changes like switching a 0 to 1 might keep the symmetry intact for group isomorphism.\n\nEvaluating changes\n\nI'm thinking about how modifying a permutation matrix might keep the symmetry for restoring the original matrix. Specifically, should changing a single entry maintain the required group isomorphism?\n\nAssessing color impact\n\nI\u2019m looking at whether having two '1's in the same row disrupts the unique row-column pairing. With just two colors, consistent pairing and restoring are crucial.\n\nPiecing together symmetry\n\nOK, let me see. Ensuring each row permutation finds a unique column permutation that restores the matrix highlights the symmetry in question, essential for achieving the desired symmetry and group structure.\n\nPiecing together\n\nOK, I'm concluding that the matrix must represent a \"bi-regular\" combinational design, preserving distinct row and column patterns and ensuring the full $S_n$ action is transitive.\n\nEnsuring pattern consistency\n\nOK, let me see. Each final color pattern must align with the original, and for non-permutation matrices, finding a matching column permutation to restore it is key.\n\nBalancing permutations\n\nInterchanging identical rows doesn't alter the matrix, leaving the corresponding column permutation as the identity. This idea hints at a matrix with high symmetry or uniform coloring.\n\nInvestigating uniform matrices\n\nI\u2019m thinking through how a uniform matrix, like all squares being red or blue, meets the necessary conditions by reverting to its initial state after any row and column permutation.\n\nPiecing together row patterns\n\nI'm analyzing a matrix with repeated row patterns, like RRR..., and assessing if column permutations can be reversed by row permutations. This pattern remains unchanged by row permutations alone.\n\nPiecing together permutation matrices\n\nIncorporating 1's and 0's for red and blue, respectively, permutation matrices restore original patterns via conjugation, with unique $\\sigma$ for each $\\pi$.\n\nTesting permutations\n\nI\u2019m curious if the complement of a permutation matrix, with $n(n-1)$ ones, works for restoring the original matrix's symmetry. This might provide more insights into the feasibility of solutions.\n\nExamining matrix structure\n\nI\u2019m curious about the complement of a permutation matrix, which is largely ones with a single zero per row and column. This matrix exhibits inherent symmetry and a consistent permutation pattern.\n\nObserving matrix symmetry\n\nI'm thinking about how complementing a permutation matrix, swapping red and blue, results in a pattern equally valid and uniquely specific for restoring symmetry. This symmetry highlights the solution's versatile nature.\n\nDetermining matrix types\n\nIdentifying three valid solutions: all-one-color matrices, distinct permutation matrices, and their complements. Each has distinct symmetry characteristics, contributing to the overall solution set.\n\nEnsuring patterns\n\nConfirming that all valid patterns\u2014permutation matrices and their complements\u2014are included, totaling $2 + 2n!$ solutions, and verifying their distinct symmetry properties.\n\nMapping functions\n\nI'm defining $f$ as a $S_n$ isomorphism, ensuring each permutation $\\pi$ has a unique $\\sigma$ that restores the matrix via a bijective function, maintaining structural constraints.\n\nUnderstanding matrix constraints\n\nA binary matrix $C$ must encode a single transposition or an invertible matrix under symmetry constraints, highlighting the restrictive nature of such configurations.\n\nPinpointing the structure\n\nFocusing on representing $S_n$ isomorphisms with a binary matrix $C$, ensuring it encodes a single transposition or invertible matrix, revealing the intricate symmetry relationships.\n\nExamining matrix structures\n\nI\u2019m mapping out how binary matrices must encode a single transposition or invertible matrix. Permutation matrices and their complements naturally represent group isomorphisms for $S_n$.\n\nUnveiling binary matrix constraints\n\nI'm uncovering that binary matrices must encode either a single transposition or an invertible matrix to avoid violating symmetry restrictions, ensuring the accurate representation of group isomorphisms.\n\nConfirming the structure\n\nI\u2019m validating that binary matrices must encode either a single transposition or an invertible matrix to avoid symmetry inconsistencies, ensuring precise group isomorphisms representation.\n\nExamining symmetry\n\nConsidering the complement of $C_\\delta$, I\u2019m mapping out if it maintains a group isomorphism. Substituting $\\overline{C_\\delta}$ into $R_\\pi \\overline{C_\\delta} = \\overline{C_\\delta} Q_{f(\\pi)}$ shows it potentially preserves the isomorphism.\n\nVerifying group actions\n\nOK, I\u2019m thinking it through: permutation matrices, even with swapped colors, effectively represent conjugation actions and thus necessary group isomorphisms for automorphisms of $S_n$.\n\nBalancing patterns\n\nI\u2019m piecing together four solution sets, each with unique symmetry properties, ensuring compatibility with the strict symmetry constraints: the all-red matrix, the all-blue matrix, permutation matrix $C_\\delta$, and its complement $\\overline{C_\\delta}$.[/hide]\n\nJust curious what score would this solution obtain."
+        }
+    ]
+}

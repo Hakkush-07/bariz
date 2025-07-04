@@ -1,0 +1,387 @@
+{
+    "source": "St Petersburg Olympiad 2011, Grade 11, P7",
+    "tags": [
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "RagvaloD",
+                "id": 279587
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Sep 15, 2017, 11:34 AM",
+                "year": 2017,
+                "month": 9,
+                "day": 15,
+                "hour": 11,
+                "minute": 34,
+                "formatted": "15.09.2017 11:34"
+            },
+            "text": "There is secret society with $2011$ members. Every member has bank account with integer balance ( can be negative).  Sometimes some member give one dollar to every his friend. It is known, that after some such moves members can redistribute their money  arbitrarily. Prove, that there are exactly $2010$ pairs of friends."
+        },
+        {
+            "author": {
+                "name": "62861",
+                "id": 62861
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Sep 15, 2017, 12:16 PM",
+                "year": 2017,
+                "month": 9,
+                "day": 15,
+                "hour": 12,
+                "minute": 16,
+                "formatted": "15.09.2017 12:16"
+            },
+            "text": "While this solution is overkill, it made me happy.\n\nConstruct a graph $G$ with members as vertices and edges iff people are friends. WLOG we assume that each person initially has 0 dollars.\n\nFor each person $k = 1, \\dots, 2011$, construct a vector $v_k \\in \\mathbb{Z}^{2011}$ describing the money change when person $k$ makes a move and also set $u_k = -v_k$. It is clear that $v_1 + \\dots + v_{2011} = 0$.\n\nThen, the possible distributions are given by integer combinations of $v_1, \\dots, v_{2011}$; i.e.\n\\[a_1 v_1 + \\dots + a_{2011} v_{2011}\\]for $a_1, \\dots, a_{2011} \\in \\mathbb{Z}$. If the problem condition holds, the set of such vectors must be $S = \\{(x_1, \\dots, x_{2011}) \\in \\mathbb{Z}^{2011} \\mid x_1 + \\dots + x_{2011} = 0\\}$, and thus $v_1, \\dots, v_{2011}$ must generate a subspace of dimension $\\ge 2010$.\n\nHowever, since $v_1 + \\dots + v_{2011} = 0$, the dimension must be $< 2011$, so it is exactly $2010$. This means the map $\\mathbb{Z}^{2011} \\to S$ given by\n\\[(a_1, \\dots, a_{2011}) \\to a_1v_1 + \\dots + a_{2011}v_{2011}\\]is bijective. As a consequence, the map $\\mathbb{Z}^{2010} \\to S$ given by\n\\[(a_1, \\dots, a_{2010}) \\to a_1v_1 + \\dots + a_{2011}v_{2011} \\quad \\text{where} \\; a_{2011} = -a_1 - \\dots - a_{2010}\\]is bijective too.\n\nLet $A = \\begin{pmatrix} u_1 \\\\ \\vdots \\\\ u_{2011} \\\\ \\end{pmatrix}$. This is the Laplacian matrix for $G$, and by Kirchhoff's theorem, the determinant of the matrix $A'$ obtained by deleting the final row/column from $A$ is the number of spanning trees of $G$.\n\nHowever, as a consequence of the bijectivity from above, $|\\det A'| = \\pm 1$, so $G$ has exactly one spanning tree. Thus $G$ is a tree itself, finishing the proof.\n\nSimilarly, in general, given a connected $G$ with $t$ spanning trees, the density of money distributions that can be achieved is $\\tfrac{1}{t}$."
+        },
+        {
+            "author": {
+                "name": "rafayaashary1",
+                "id": 214044
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Sep 15, 2017, 2:55 PM",
+                "year": 2017,
+                "month": 9,
+                "day": 15,
+                "hour": 14,
+                "minute": 55,
+                "formatted": "15.09.2017 14:55"
+            },
+            "text": "I know that the above works, but can one directly ascribe a dimension to a submodule (as opposed to subspace)?"
+        },
+        {
+            "author": {
+                "name": "dragonx111",
+                "id": 245838
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Feb 13, 2018, 9:56 AM",
+                "year": 2018,
+                "month": 2,
+                "day": 13,
+                "hour": 9,
+                "minute": 56,
+                "formatted": "13.02.2018 09:56"
+            },
+            "text": "Why $| \\det A' |=1 $ ?"
+        },
+        {
+            "author": {
+                "name": "dragonx111",
+                "id": 245838
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Feb 13, 2018, 2:48 PM",
+                "year": 2018,
+                "month": 2,
+                "day": 13,
+                "hour": 14,
+                "minute": 48,
+                "formatted": "13.02.2018 14:48"
+            },
+            "text": "Anyone ???"
+        },
+        {
+            "author": {
+                "name": "rafayaashary1",
+                "id": 214044
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Feb 14, 2018, 5:55 AM",
+                "year": 2018,
+                "month": 2,
+                "day": 14,
+                "hour": 5,
+                "minute": 55,
+                "formatted": "14.02.2018 05:55"
+            },
+            "text": "A \"linear map\" from $\\mathbb Z^n$ to itself is well-known to be bijective iff its determinant is $\\pm 1$. In particular, if such a map did not have a determinant of $1$, there would be a prime $p$ (specifically one diving the determinant) such that the mod-$p$ reduction of said map would not be a bijection from $\\mathbb F_p^n$ to itself, an obvious contradiction."
+        },
+        {
+            "author": {
+                "name": "dragonx111",
+                "id": 245838
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Feb 14, 2018, 8:16 AM",
+                "year": 2018,
+                "month": 2,
+                "day": 14,
+                "hour": 8,
+                "minute": 16,
+                "formatted": "14.02.2018 08:16"
+            },
+            "text": "I do not undersrand...\n\u201cDeterminant of linear map\u201d? How is that possbile? Who are the rows and columns ? Come on, guys, this is how the olympiad solutions are written?"
+        },
+        {
+            "author": {
+                "name": "rkm0959",
+                "id": 222968
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Feb 14, 2018, 8:51 AM",
+                "year": 2018,
+                "month": 2,
+                "day": 14,
+                "hour": 8,
+                "minute": 51,
+                "formatted": "14.02.2018 08:51"
+            },
+            "text": "Think, for example, in $\\mathbb{Z}^2$.\n\nLet's think of a linear map $(x, y) \\rightarrow (ax+by, cx+dy)$. The determinant of this map is trivially $ad-bc$.\nFor this map to be bijective, $|ad-bc|$ must equal to $1$. Otherwise, take a prime $p$ dividing this determinant.\n\nLook at this map in $\\pmod {p}$. This map cannot be injective as $p|ad-bc$. So this map cannot be injective in $\\mathbb{Z}^2$."
+        },
+        {
+            "author": {
+                "name": "dragonx111",
+                "id": 245838
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Feb 14, 2018, 9:38 AM",
+                "year": 2018,
+                "month": 2,
+                "day": 14,
+                "hour": 9,
+                "minute": 38,
+                "formatted": "14.02.2018 09:38"
+            },
+            "text": "But why bijective in Z^2 implies bijective in (Z/pZ)^2 for every prime p ?surjectivity follows, but how to prove injectivity ?"
+        },
+        {
+            "author": {
+                "name": "dragonx111",
+                "id": 245838
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Feb 14, 2018, 10:00 AM",
+                "year": 2018,
+                "month": 2,
+                "day": 14,
+                "hour": 10,
+                "minute": 0,
+                "formatted": "14.02.2018 10:00"
+            },
+            "text": "Function on N to N is injective but not injective in N/2N:\nf(4k)=4k+1,f(4k+1)=4k,f(4k+2)=4k+2,f(4k+3)=4k+3."
+        },
+        {
+            "author": {
+                "name": "dragonx111",
+                "id": 245838
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Feb 14, 2018, 10:37 AM",
+                "year": 2018,
+                "month": 2,
+                "day": 14,
+                "hour": 10,
+                "minute": 37,
+                "formatted": "14.02.2018 10:37"
+            },
+            "text": "I think the argument is wrong..."
+        },
+        {
+            "author": {
+                "name": "rafayaashary1",
+                "id": 214044
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Feb 14, 2018, 2:33 PM",
+                "year": 2018,
+                "month": 2,
+                "day": 14,
+                "hour": 14,
+                "minute": 33,
+                "formatted": "14.02.2018 14:33"
+            },
+            "text": "\n\ndragonx111 wrote:\nFunction on N to N is injective but not injective in N/2N:\nf(4k)=4k+1,f(4k+1)=4k,f(4k+2)=4k+2,f(4k+3)=4k+3.\n\n\nQuote:\nlinear\n\n"
+        },
+        {
+            "author": {
+                "name": "dragonx111",
+                "id": 245838
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Feb 14, 2018, 2:48 PM",
+                "year": 2018,
+                "month": 2,
+                "day": 14,
+                "hour": 14,
+                "minute": 48,
+                "formatted": "14.02.2018 14:48"
+            },
+            "text": "meaning ? oh i see that my function is not linear but i still do not get the following:\n\nLiterally, I see that if I have a bijective linear map from $\\mathbb Z^n$ to itself, then it must be bijective in $\\mathbb Z _p^n$ as well. Why ?"
+        },
+        {
+            "author": {
+                "name": "rafayaashary1",
+                "id": 214044
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Feb 14, 2018, 2:56 PM",
+                "year": 2018,
+                "month": 2,
+                "day": 14,
+                "hour": 14,
+                "minute": 56,
+                "formatted": "14.02.2018 14:56"
+            },
+            "text": "The technically best definition would probably be along the lines of \"morphism of $\\mathbb Z$-modules from $\\mathbb Z^n$ to $\\mathbb Z^n$\", although this coincides with the more useful definition \"linear map (aka morphism of vector spaces) from $\\mathbb Q^n\\to \\mathbb Q^n$ for which a basis is pre-chosen, and under which the set of vectors with integer coordinates maps into itself.\"\n\nTo answer the question, $\\mathbb F_p^n$ is finite, so any map from it to itself is surjective iff it is injective iff it is bijective."
+        },
+        {
+            "author": {
+                "name": "dragonx111",
+                "id": 245838
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Feb 14, 2018, 2:57 PM",
+                "year": 2018,
+                "month": 2,
+                "day": 14,
+                "hour": 14,
+                "minute": 57,
+                "formatted": "14.02.2018 14:57"
+            },
+            "text": "But i  rkm0959 post, i do not see how he gets  at p| ad bc implies noninjectivity. I am 16 and I am not aware of that higher algebra. A more elementary explanation"
+        },
+        {
+            "author": {
+                "name": "rafayaashary1",
+                "id": 214044
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Feb 14, 2018, 3:00 PM",
+                "year": 2018,
+                "month": 2,
+                "day": 14,
+                "hour": 15,
+                "minute": 0,
+                "formatted": "14.02.2018 15:00"
+            },
+            "text": "Probably not \n\nThe idea is that if the determinant is zero over $\\mathbb F_p$, then the kernel is nontrivial, violating injectivity.\n\nEdit: For what it's worth, Evan Chen's Napkin contains a fairly approachable exposition of linear algebra."
+        },
+        {
+            "author": {
+                "name": "dragonx111",
+                "id": 245838
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Feb 14, 2018, 3:01 PM",
+                "year": 2018,
+                "month": 2,
+                "day": 14,
+                "hour": 15,
+                "minute": 1,
+                "formatted": "14.02.2018 15:01"
+            },
+            "text": "okay, thank you.\n\nEDIT: since yesterday(8.56 am) to today(3.44 pm), there's been an increment of at least 500 in the number of views of this thread."
+        },
+        {
+            "author": {
+                "name": "dragonx111",
+                "id": 245838
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Mar 24, 2018, 7:42 PM",
+                "year": 2018,
+                "month": 3,
+                "day": 24,
+                "hour": 19,
+                "minute": 42,
+                "formatted": "24.03.2018 19:42"
+            },
+            "text": "\n\nCantonMathGuy wrote:\nLet $A = \\begin{pmatrix} u_1 \\\\ \\vdots \\\\ u_{2011} \\\\ \\end{pmatrix}$. This is the Laplacian matrix for $G$, and by Kirchhoff's theorem, the determinant of the matrix $A'$ obtained by deleting the final row/column from $A$ is the number of spanning trees of $G$.\n\n\n\nBack to the problem. Kirchoff theorem applies for connected graphs only. How do we know that $G$ is connected ?\nIf $G$ is connected, why is it connected ?\nNB If $G$ is not connected, it can be formed by a $K_{n-1}$ and an isolated vertex. And there are many other examples."
+        },
+        {
+            "author": {
+                "name": "IsoSO0604",
+                "id": 413536
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Aug 15, 2018, 1:27 PM",
+                "year": 2018,
+                "month": 8,
+                "day": 15,
+                "hour": 13,
+                "minute": 27,
+                "formatted": "15.08.2018 13:27"
+            },
+            "text": "@dragonx 111\nWe can prove that the graph is connected. Use the condition about redistributing."
+        },
+        {
+            "author": {
+                "name": "Pathological",
+                "id": 426228
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "May 25, 2019, 12:24 AM",
+                "year": 2019,
+                "month": 5,
+                "day": 25,
+                "hour": 0,
+                "minute": 24,
+                "formatted": "25.05.2019 00:24"
+            },
+            "text": "Solution?[hide]Firstly, interpret the friendships with the obvious graphical interpretation, with vertices $v_1, v_2, \\cdots v_{2011}$ corresponding to the $2011$ members and an edge between two vertices if they're friends. We will say that a vertex $v_i$  pushes  when the person corresponding to $v_i$ gives a dollar to all his friends. First of all, it's obvious that the graph is connected, since if there were multiple connected components then the total balance of a connected component is fixed under pushes.\n\nHence, we just need to show that this graph doesn't contain any cycles, as this would imply that the graph is a tree $\\Leftrightarrow$ it has $2010$ edges. Assume, for contradiction, that it did contain a cycle. Consider the cycle of minimal length $v_1v_2 \\cdots v_k$, for $k \\ge 3.$ We will show that if every member initially has balance $\\$0$, then it's impossible to reach with pushes a state where $v_1$ has balance $\\$-1$, $v_2$ has balance $\\$1$, and everyone else has balance $\\$0$.\n\nIndeed, suppose that it was possible if $v_1$ pushed $a_1$ times, $v_2$ pushed $a_2$ times, $\\cdots$, and $v_{2011}$ pushed $a_{2011}$ times. Notice that if everybody pushes once, then nothing happens at all. Therefore, we can assume WLOG that not all $a_i$'s are positive (else subtract $1$ from all of them). Clearly $a_1 > 0$, since if $a_1 = 0$ then $v_1$ couldn't possibly end up with negative money. Observe that if $a_i = 0$ for $1 < i \\le k$, then $a_{i+1} = 0$ as well, where $i+1$ is taken modulo $k$. This is because otherwise $a_i$ would end up with positive money. Therefore, if $a_i = 0$ for some $1 < i \\le k$, then we'd have $a_i = 0 \\Rightarrow a_{i+1} = 0 \\Rightarrow \\cdots \\Rightarrow a_k = 0 \\Rightarrow a_1 = 0$, contradiction. Hence, $a_i > 0$ for all $1 \\le i \\le k.$\n\nLet $m$ be an index with $a_m = 0$ and $m > k$, as guaranteed by our earlier assumption that not all $a_i$'s are positive. Then, it's clear that all neighbors of $v_m$ would also have to never push, since otherwise $v_m$ would end up with a positive net worth. Then, applying a similar logic for the neighbors of $v_m$, and then the neighbors of those neighbors, and so on, we'd eventually end up with some vertex on the cycle which never pushes (because the whole graph is connected). However, this is a contradiction to our earlier result of $a_i > 0$ for all $1 \\le i \\le k.$ Hence, our assumption that there was a cycle is incorrect, and we're done.\n\n$\\square$[/hide]"
+        },
+        {
+            "author": {
+                "name": "Idio-logy",
+                "id": 433534
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Nov 17, 2020, 2:07 PM",
+                "year": 2020,
+                "month": 11,
+                "day": 17,
+                "hour": 14,
+                "minute": 7,
+                "formatted": "17.11.2020 14:07"
+            },
+            "text": "\n\ndragonx111 wrote:\nBack to the problem. Kirchoff theorem applies for connected graphs only. How do we know that $G$ is connected ?\nIf $G$ is connected, why is it connected ?\nNB If $G$ is not connected, it can be formed by a $K_{n-1}$ and an isolated vertex. And there are many other examples.\n\nSuppose $G$ is not connected, then suppose it has two components $G_1$ and $G_2$. Suppose at the start the sum of balances in the two components are $s_1$ and $s_2$. Then obviously $s_1$ and $s_2$ are invariant under the moves, which violates the condition that any configuration is achievable."
+        }
+    ]
+}

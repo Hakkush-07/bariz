@@ -1,0 +1,667 @@
+{
+    "source": "2009 USAMO problem 3",
+    "tags": [
+        "geometry",
+        "rectangle",
+        "algorithm",
+        "geometric transformation",
+        "rotation",
+        "induction"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "azjps",
+                "id": 26584
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "May 1, 2009, 12:52 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 1,
+                "hour": 0,
+                "minute": 52,
+                "formatted": "01.05.2009 00:52"
+            },
+            "text": "We define a chessboard polygon to be a polygon whose sides are situated along lines of the form $ x = a$ or $ y = b$, where $ a$ and $ b$ are integers. These lines divide the interior into unit squares, which are shaded alternately grey and white so that adjacent squares have different colors. To tile a chessboard polygon by dominoes is to exactly cover the polygon by non-overlapping $ 1 \\times 2$ rectangles. Finally, a tasteful tiling is one which avoids the two configurations of dominoes shown on the left below. Two tilings of a $ 3 \\times 4$ rectangle are shown; the first one is tasteful, while the second is not, due to the vertical dominoes in the upper right corner.\n\n[asy][asy]size(300); pathpen = linewidth(2.5);\nvoid chessboard(int a, int b, pair P){ \n for(int i = 0; i < a; ++i) for(int j = 0; j < b; ++j) \n  if((i+j) % 2 == 1) fill(shift(P.x+i,P.y+j)*unitsquare,rgb(0.6,0.6,0.6)); \n D(P--P+(a,0)--P+(a,b)--P+(0,b)--cycle);\n}\nchessboard(2,2,(2.5,0));fill(unitsquare,rgb(0.6,0.6,0.6));fill(shift(1,1)*unitsquare,rgb(0.6,0.6,0.6)); chessboard(4,3,(6,0)); chessboard(4,3,(11,0)); MP(\"\\mathrm{Distasteful\\ tilings}\",(2.25,3),fontsize(12)); \n\n/* draw lines */\nD((0,0)--(2,0)--(2,2)--(0,2)--cycle); D((1,0)--(1,2)); D((2.5,1)--(4.5,1)); D((7,0)--(7,2)--(6,2)--(10,2)--(9,2)--(9,0)--(9,1)--(7,1)); D((8,2)--(8,3)); D((12,0)--(12,2)--(11,2)--(13,2)); D((13,1)--(15,1)--(14,1)--(14,3)); D((13,0)--(13,3));[/asy][/asy] a) Prove that if a chessboard polygon can be tiled by dominoes, then it can be done so tastefully.\n\nb) Prove that such a tasteful tiling is unique."
+        },
+        {
+            "author": {
+                "name": "chelseafc",
+                "id": 59675
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "May 1, 2009, 1:08 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 1,
+                "hour": 1,
+                "minute": 8,
+                "formatted": "01.05.2009 01:08"
+            },
+            "text": "only proved a), I think my proof is correct. I proved by doing \"move\"s(every time you meet a distasteful tiling, you turn the direction of that 4 cells' tiling), after each move, you will get a completely new arrangement of tiling.(For this part, I suppose if an arrangement will appear twice, then let it be the initial arrangement, now I put 1 counter in the 4 cells after each move, which means after some moves all the cells will have an even number of counters in it. Since we never do \"move\" at the same 4 cells continuously, every time there will be a new cell which the counter turns from 0 to 1. Eventually it will get to the 4 corner cells. But it's obvious that the 4 corner cells can only be moved at most once. Which means there will always be some cells with odd counters in it. Which means no arrangement will appear twice). After each move, the number of distasteful tilings may change or not, but the point is if it never gets to 0, it means it will always be a possible \"next move\", which means there will be a new arrangement. Since the total arrangement number is limited, the number of distasteful tilings have to get to 0 after some moves."
+        },
+        {
+            "author": {
+                "name": "krakola45",
+                "id": 29658
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "May 1, 2009, 1:16 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 1,
+                "hour": 1,
+                "minute": 16,
+                "formatted": "01.05.2009 01:16"
+            },
+            "text": "That's what I did, but I said that every 2x2 square cannot be \"moved\" back to its original position, so if some specific 2x2 square is distasteful, it can never be distasteful again, similarly with any other 2x2 square. So therefore, this process must be finite, and eventually it will become tasteful."
+        },
+        {
+            "author": {
+                "name": "chelseafc",
+                "id": 59675
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "May 1, 2009, 2:01 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 1,
+                "hour": 2,
+                "minute": 1,
+                "formatted": "01.05.2009 02:01"
+            },
+            "text": "Had anyone solved part b?"
+        },
+        {
+            "author": {
+                "name": "JSteinhardt",
+                "id": 14957
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "May 1, 2009, 3:19 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 1,
+                "hour": 3,
+                "minute": 19,
+                "formatted": "01.05.2009 03:19"
+            },
+            "text": "This is a bit hard to explain without a picture, but I'll try anyways. Solution by Paul Christiano.\n\npart a[hide]Every time we have a 2x2 grid that is illegal, note that rotating it 90 degrees makes it legal. Consider the algorithm of starting at the top left and going down to the bottom left, performing this rotation operation every time we encounter an illegal grid. I claim that this process will only happen finitely many times before we get to a tasteful tiling.\n\nIndeed, if we look at any square that has no squares to its immediate left or immediately above it, then one can check that the 2x2 grid starting there can only be rotated at most once. In particular, either it will be rotated after finitely many other operations, at which point we can just ignore it because it will never change again, or it will never be rotated, at which point we can ignore it from the beginning. Either way, finiteness of our algorithm on this grid reduces to finiteness of our algorithm on a smaller grid, so we can imply induction to see that our algorithm will terminate.[/hide]\n\npart b[hide]We will proceed by induction on the size of the grid. Consider the upper-left corner of the grid. Then there exist two potential ways to cover this square: either we can place a rectangle that is part of one of the illegal 2x2 grids, or we can place it the other way. Call the first way \"bad\" and the second way \"good\". What we will show is that if the bad choice can be extended to a tasteful tiling, then the good choice cannot be extended to any tiling. This will establish the desired result. WLOG the bad choice consists of placing a tile vertically (the two cases are symmetric so we'll only deal with this one).\n\nSuppose that the bad choice leads to a tasteful tiling. Note that the bad choice forces a sequence of tiles to be placed going diagonally downwards until there is a hole in the grid (call these the \"forced squares\"). Then, since the grid is simply connected, removal of these diagonal tiles must split the grid into at least two components. Consider the set of components below the diagonal (call these the \"lower squares\"). By assumption they can be tiled, so they must contain the same number of dark and light grid squares. But now consider the diagonal of squares that makes up the bottom edge of the forced squares. These are all one color, call the color $ C$. Take the set $ S$ of the forced squares together with all of the lower squares with color $ C$. If we were to place the good tile at the beginning instead of the bad tile, then if we consider the remaining squares, $ S$ is adjacent to less than $ |S|$ squares with the color other than $ C$. This implies that there is no way to come up with a valid tiling covering $ S$, since any such tiling would have to cover equally many squares of each color. Thus the good choice cannot lead to any tiling, which is what we wanted to show, so we are done.[/hide]"
+        },
+        {
+            "author": {
+                "name": "kstan013",
+                "id": 20075
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "May 1, 2009, 3:39 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 1,
+                "hour": 3,
+                "minute": 39,
+                "formatted": "01.05.2009 03:39"
+            },
+            "text": "Basically, the only way to tile them tastefully was to start in the middle and layer the other tiles outward, if you know what I mean. I also tried to prove that was the only way by doing\n\nl W G\nl G W\n\nand showing that there was no possible way to create a square corner while avoidind distaste. The way to tile them was:\n\nl W G l W G l W G l... (2 rows if needed) in the middle. When you add an outer layer, they are staggered, so there is no possible distaste since there are no 2 x 2 squares.\n\nKinda hard to explain w/o picture."
+        },
+        {
+            "author": {
+                "name": "chelseafc",
+                "id": 59675
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "May 1, 2009, 3:40 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 1,
+                "hour": 3,
+                "minute": 40,
+                "formatted": "01.05.2009 03:40"
+            },
+            "text": "The solution seems good. Thanks!\n\nBy the way, had Paul Christiano solved every single problem? If so then he may get perfect! wow!"
+        },
+        {
+            "author": {
+                "name": "matt276eagles",
+                "id": 9526
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "May 1, 2009, 4:02 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 1,
+                "hour": 4,
+                "minute": 2,
+                "formatted": "01.05.2009 04:02"
+            },
+            "text": "Paul was a senior last year.  He's at MIT now, so I assume he was just trying the problems for fun.\n\nThe solution seems nice, but I don't understand the part about the forced squares and the diagonal."
+        },
+        {
+            "author": {
+                "name": "jmerry",
+                "id": 2975
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "May 1, 2009, 4:13 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 1,
+                "hour": 4,
+                "minute": 13,
+                "formatted": "01.05.2009 04:13"
+            },
+            "text": "I have a very neat existence proof:\n\nChoose a number $ r>1$. Assign to the tile with lower left corner at $ (a,b)$ the weight $ (-r)^{a+b}$. Shade the squares with positive weight, noting that they are at locations with $ a+b$ even.\n\nSum the weights of all tiles, multiplied by $ 1$ for those in horizontal dominos and $ -1$ for those in vertical dominos. A $ 2\\times 2$ distasteful block with lower left corner at $ a+b$ contributes $ -r^{a+b}(r-1)^2$, while its tasteful counterpart gives $ r^{a+b}(r-1)^2$.\nThere are finitely many possible sums, and finitely many tilings, so some tiling has a maximal sum. If this maximum had any distasteful blocks, we could reverse them to increase the sum. This doesn't happen, so the maximum is  tasteful tiling.\n\n- JSteinhardt: I'm not at all convinced that that argument handles irregular grids. If that \"upper left\" tile isn't uppermost, we may be able to escape- in particular, if the tile one spot up and one to the right is in the grid, we can put a vertical tile there. Then that tile might not even be a corner..."
+        },
+        {
+            "author": {
+                "name": "ZzZzZzZzZzZz",
+                "id": 26152
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "May 1, 2009, 5:33 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 1,
+                "hour": 5,
+                "minute": 33,
+                "formatted": "01.05.2009 05:33"
+            },
+            "text": "Very elegant proof.  But does it address part b)?"
+        },
+        {
+            "author": {
+                "name": "jmerry",
+                "id": 2975
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "May 1, 2009, 5:39 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 1,
+                "hour": 5,
+                "minute": 39,
+                "formatted": "01.05.2009 05:39"
+            },
+            "text": "No, it doesn't. The method doesn't rule out two local maxima.\n\nI've been working on part (b); so far I can say a lot about the structure of a minimal counterexample, but I can't rule it out completely. Uniqueness is false if we allow holes in the middle, by the way."
+        },
+        {
+            "author": {
+                "name": "JSteinhardt",
+                "id": 14957
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2009, 4:52 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 2,
+                "hour": 4,
+                "minute": 52,
+                "formatted": "02.05.2009 04:52"
+            },
+            "text": "So I guess I forgot to add in a few lemmas that I thought weren't needed, but now I realize you do. Essentially if there is anything that is adjacent to only one other square then there is only one possible way that you can place a tile to cover that square, so we can rule out all those cases. Then if we consider the top row and go as far left as possible we can safely apply the same argument as before from that square.\n\nEDIT: Nevermind I see your objection, if I do that then my WLOG is no longer appropriate because I've broken symmetry."
+        },
+        {
+            "author": {
+                "name": "jmerry",
+                "id": 2975
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2009, 7:10 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 2,
+                "hour": 7,
+                "minute": 10,
+                "formatted": "02.05.2009 07:10"
+            },
+            "text": "I think I've made the breakthrough I needed.\nUniqueness[hide]Suppose by way of contradiction that we have a chessboard polygon with more than one tasteful tiling. Moreover, assume that this polygon has minimal area among chessboard polygons with this property.\nOverlay two tasteful tilings of this polygon, and look at how its squares are connected by dominoes. Each square is connected to either one or two other squares; one if its domino is unchanged, two if its dominoes are different. We get a graph on the squares, with some number of loops of changed dominoes and some two-square islands of unchanged dominoes. Any of those loops together with all squares inside it is itself a chessboard polygon with two tasteful tilings, so we may assume that there is only one loop, which includes all squares on the boundary.\n\nConsider some lower left corner, and call its location $ (0,0)$. We first consider the case in which this corner is shaded: $ \\begin{array}{ccc}U & & \\\\\n| & & \\\\\nS & - & U\\end{array}$\nSince the loop must come back around, and can't do this through the third quadrant, $ (1,1)$ must be in the polygon. We can't have the domino at $ (1,0.5)$ in the same tiling as the domino at $ (0,0.5)$, so $ (1,0)$ must connect in another direction; either (a)$ \\begin{array}{ccccc}U & & S & & \\\\\n| & & \\times & & \\\\\nS & - & U & - & S\\end{array}$ or (b) $ \\begin{array}{ccc}U & & S \\\\\n| & & \\times \\\\\nS & - & U \\\\\n& & | \\\\\n& & S\\end{array}$\nIn case (a), we can't have the domino at $ (1.5,1)$ in the same tiling as $ (1.5,0)$. If the loop comes back around to that spot from $ (2,0)$, it must come through $ (2,1)$ before $ (1,1)$, and $ (1.5,1)$ will be in the same tiling. Since that tile can't be in the loop, it can't be in either tiling at all. $ (1,1)$ must be connected to something, and a domino at $ (1,1.5)$ is the only possibility: $ \\begin{array}{ccccc} & & U & & \\\\\n& & | & & \\\\\nU & & S & \\times & U \\\\\n| & & \\times & & \\\\\nS & - & U & - & S\\end{array}$\nAgain, we must include $ (2,1)$, and we can't link it to $ (2,2)$, so the domino at $ (2.5,1)$ must be in at least one tiling. If it's in both, the pair of fixed dominoes we have forces another fixed domino at $ (2,2.5)$, which forces one at $ (3.5,2)$, and so on. This process continues indefinitely, only stopping at the edge of the polygon. When it does, we have a wall that we can't close the loop around, and we have a contradiction. The alternative is to make it part of the loop:\n$ \\begin{array}{ccccccc} & & & & U & & \\\\\n& & & & | & & \\\\\n& & U & & S & \\times & U \\\\\n& & | & & \\times & & \\\\\nU & & S & \\times & U & - & S \\\\\n| & & \\times & & | & & \\\\\nS & - & U & - & S & & \\end{array}$\nThat choice means we can't have $ (2.5,2)$, for the same reasons we couldn't have $ (1.5,1)$ before. We get another fixed tile at $ (2,2.5)$, and again we can see that this configuration must grow indefinitely for a contradiction.\n\nWe can also reflect across $ x = y$ and reverse colors to get case (a'): that $ \\begin{array}{ccc}U & & \\\\\n| & & \\\\\nS & & U \\\\\n| & & \\\\\nU & - & S\\end{array}$ leads to a contradiction, as a ladder of fixed horizontal dominoes leads to failure.\n\nNow, case (b). We can't connect $ (1, - 1)$ to $ (0, - 1)$ because of the domino at $ (0.5,0)$ in the same tiling. If we connect $ (1, - 1)$ to $ (2, - 1)$, we're right back where we started, with a shaded lower left corner and either (a) or (b) one down and one to the right. Since the polygon is finite, we can't keep doing this forever, and eventually we must make a different choice. WLOG it's this time, and we have the domino at $ (1, - 1.5)$:\n$ \\begin{array}{ccccc}U & & S & & \\\\\n| & & \\times & & \\\\\nS & - & U & & S \\\\\n& & | & & \\times \\\\\n& & S & & U \\\\\n& & | & & \\\\\n& & U & & S\\end{array}$\nTurning right now puts us in case (a'), and we already know that doesn't work. If we do anything else, we must eventually reach another lower left corner, somewhere down and possibly leftward. If it's (a) or (a'), we're done, and if it's (b) we go through the whole thing again. The only remaining choice is (b'):\n$ \\begin{array}{ccc}\\times & & \\\\\nS & & U \\\\\n| & & \\\\\nU & - & S\\end{array}$\nRelabel coordinates so that the lower left $ U$ is $ (0,0)$. Now, how did we get here? We can't have $ (0.5,1)$ in the loop because it is distasteful with $ (0,5,0)$. We don't have $ (0,1.5)$ because that's case (a'). That leaves only $ ( - 0.5,1)$- and the only way to include that domino is for there to be another lower left corner somewhere upward and left of here. That's impossible by the location we're at, and we have a contradiction.\n\nIf we start with an unshaded corner square, simply exchange the pairs ((a), (a')) and ((b), (b')), working upward and leftward rather than downward and rightward.[/hide]\n\nThose fake pictures were a pain, but it's unreadable without something. Does anyone know a better (longer) horizontal dash symbol in $ \\text{\\LaTeX}$?\n\n[Added in edit]\n\nkrakola45 wrote:\n...but I said that every 2x2 square cannot be \"moved\" back to its original position, so if some specific 2x2 square is distasteful, it can never be distasteful again\n\nNot true. In large polygons, many of the distasteful blocks will return; in a $ 2n\\times 2n$ square, it takes $ n+8\\binom{n+1}{3}=\\frac{n(8n^2+6n-8)}{6}$ moves to go from the worst arrangement (no tasteful $ 2\\times 2$ blocks) to the best, or half that from a random tiling to the tasteful tiling on average. The average number of times each $ 2\\times 2$ block is moved is proportional to the linear size, and a block in the middle can move twice in something as simple as a $ 4\\times 4$ board.\n\nI have a feeling that a lot of people are wrong in subtle ways, and didn't solve as much of this problem as they thought."
+        },
+        {
+            "author": {
+                "name": "Yongyi781",
+                "id": 40253
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2009, 5:22 PM",
+                "year": 2009,
+                "month": 5,
+                "day": 2,
+                "hour": 17,
+                "minute": 22,
+                "formatted": "02.05.2009 17:22"
+            },
+            "text": "Jmerry, I think you need to be more rigorous on what you mean by \"some lower left corner.\" Some polygons don't have a \"lower left corner.\"  Do you mean the square for which $ a+b$ is a minimum?"
+        },
+        {
+            "author": {
+                "name": "jmerry",
+                "id": 2975
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "May 2, 2009, 7:11 PM",
+                "year": 2009,
+                "month": 5,
+                "day": 2,
+                "hour": 19,
+                "minute": 11,
+                "formatted": "02.05.2009 19:11"
+            },
+            "text": "The definition of a lower left corner: any square in the polygon for which neither the square directly below nor the square directly to the left is in the polygon. Every polygon must have at least one, and some polygons have many.\nMinimizing $ x+y$ would make the argument simpler, though. In that case, we can't keep going down in case (b)."
+        },
+        {
+            "author": {
+                "name": "probability1.01",
+                "id": 2426
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "May 3, 2009, 7:32 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 3,
+                "hour": 7,
+                "minute": 32,
+                "formatted": "03.05.2009 07:32"
+            },
+            "text": "Whoa, looks like you've used a similar approach to my original one, but I was not satisfied with the casework involved.\n\npossible improvement[hide]OK so let's say you have the closed loop that you described. We can assume it's minimal so that the tilings agree on everything inside it.\naligned tilesIn the loop, try to show that you can't have two dominoes from different tilings sharing a long side.\n\nProof idea: Assume you can. Start from one of the two dominoes and traverse the loop in one direction. Try to show that the loop \"closes itself in\" during the traversal so that it cannot be completed.\nodd areasConsider a path along the edges of the tiles that goes alternately one unit horizontally and one unit vertically. Try to prove that it does not enclose equal numbers of black and white squares.\n\nProof idea: Start from some vertex on the path, and draw a line to every other vertex. This forms a polygon with sides at 45 degrees with the grid, and this polygon encloses an area that is balanced in color composition, i.e. the black area enclosed equals the white area. Try to show that adding in the vertices we skipped when drawing this polygon upsets the balance.\nhamstersRelease a hamster at a vertex inside the loop, and tell it to go alternately one unit vertically or horizontally along the edges of the dominoes (of either tiling, since they coincide, at least in the interior). This is guaranteed to be possible by the absence of distasteful blocks. Try to arrange so that it does not exit the loop by arguing that if it tries to, at least one of the tilings is blocking it.\n\nThe hamster will enclose an area with unbalanced color composition, but this is impossible, since dominoes cover one of each color.[/hide]"
+        },
+        {
+            "author": {
+                "name": "jmerry",
+                "id": 2975
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "May 3, 2009, 7:44 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 3,
+                "hour": 7,
+                "minute": 44,
+                "formatted": "03.05.2009 07:44"
+            },
+            "text": "The first two parts look good. The hamster will get confused when it runs into the middle of a tasteful block- remember, those are really just the same as distasteful blocks except for coloring. That idea also needs an argument that there are no tasteful blocks inside."
+        },
+        {
+            "author": {
+                "name": "probability1.01",
+                "id": 2426
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "May 3, 2009, 7:51 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 3,
+                "hour": 7,
+                "minute": 51,
+                "formatted": "03.05.2009 07:51"
+            },
+            "text": "Ahh, but it misses all of those because of how rhythmically it is running. If you set the first step correctly, it should exactly be a question of whether there is a distasteful block obstructing it every time, and there should be no problems."
+        },
+        {
+            "author": {
+                "name": "Yongyi781",
+                "id": 40253
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "May 3, 2009, 7:58 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 3,
+                "hour": 7,
+                "minute": 58,
+                "formatted": "03.05.2009 07:58"
+            },
+            "text": "Lol hamsters... if only I had the liberty not only to write a boilerplate proof in the given time but also to add humor to it..."
+        },
+        {
+            "author": {
+                "name": "jmerry",
+                "id": 2975
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "May 3, 2009, 8:06 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 3,
+                "hour": 8,
+                "minute": 6,
+                "formatted": "03.05.2009 08:06"
+            },
+            "text": "I see now. The specific fix: go horizontally if the tile to the upper right is shaded, and vertically if it's unshaded. You can enter the middle of a distasteful block that way, but not a tasteful block.\n\nYongyi781 wrote:\nLol hamsters... if only I had the liberty not only to write a boilerplate proof in the given time but also to add humor to it...\n\nWell, we're not working in real time here. The last time I actually competed in the USAMO was 2000, and I first saw these problems Thursday morning."
+        },
+        {
+            "author": {
+                "name": "mszew",
+                "id": 29386
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "May 5, 2009, 10:01 PM",
+                "year": 2009,
+                "month": 5,
+                "day": 5,
+                "hour": 22,
+                "minute": 1,
+                "formatted": "05.05.2009 22:01"
+            },
+            "text": "\n\nazjps wrote:\nWe define a chessboard polygon to be a polygon whose sides are situated along lines of the form $ x = a$ or $ y = b$, where $ a$ and $ b$ are integers. These lines divide the interior into unit squares, which are shaded alternately grey and white so that adjacent squares have different colors. To tile a chessboard polygon by dominoes is to exactly cover the polygon by non-overlapping $ 1 \\times 2$ rectangles. Finally, a tasteful tiling is one which avoids the two configurations of dominoes shown on the left below. Two tilings of a $ 3 \\times 4$ rectangle are shown; the first one is tasteful, while the second is not, due to the vertical dominoes in the upper right corner.\n\n[asy][asy]size(100); pathpen = linewidth(2.5);\nvoid chessboard(int a, int b, pair P){ \n for(int i = 0; i < a; ++i) for(int j = 0; j < b; ++j) \n  if((i+j) % 2 == 1) fill(shift(P.x+i,P.y+j)*unitsquare,rgb(0.6,0.6,0.6)); \n D(P--P+(a,0)--P+(a,b)--P+(0,b)--cycle);\n}\nchessboard(2,2,(2.5,0));fill(unitsquare,rgb(0.6,0.6,0.6));fill(shift(1,1)*unitsquare,rgb(0.6,0.6,0.6)); chessboard(4,3,(6,0)); chessboard(4,3,(11,0)); MP(\"\\mathrm{Distasteful\\ tilings}\",(2.25,3),fontsize(12)); \n\n/* draw lines */\nD((0,0)--(2,0)--(2,2)--(0,2)--cycle); D((1,0)--(1,2)); D((2.5,1)--(4.5,1)); D((7,0)--(7,2)--(6,2)--(10,2)--(9,2)--(9,0)--(9,1)--(7,1)); D((8,2)--(8,3)); D((12,0)--(12,2)--(11,2)--(13,2)); D((13,1)--(15,1)--(14,1)--(14,3)); D((13,0)--(13,3));[/asy][/asy] a) Prove that if a chessboard polygon can be tiled by dominoes, then it can be done so tastefully.\n\nb) Prove that such a tasteful tiling is unique.\n\n\nCan any chessboard polygon with even size bigger or equal to 4 be tiled uniquely tastefully?"
+        },
+        {
+            "author": {
+                "name": "jmerry",
+                "id": 2975
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "May 5, 2009, 10:36 PM",
+                "year": 2009,
+                "month": 5,
+                "day": 5,
+                "hour": 22,
+                "minute": 36,
+                "formatted": "05.05.2009 22:36"
+            },
+            "text": "A polygon in the shape of a \"T\" Tetris piece can't be tiled with dominoes at all."
+        },
+        {
+            "author": {
+                "name": "greentreeroad",
+                "id": 30838
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "May 9, 2009, 8:15 PM",
+                "year": 2009,
+                "month": 5,
+                "day": 9,
+                "hour": 20,
+                "minute": 15,
+                "formatted": "09.05.2009 20:15"
+            },
+            "text": "Weirdly, a shape consists of a 3*3 square without the central square doesn't have unique tiling.\n\nAAC\nB  C\nBDD\n\nBAA\nB  C\nDDC\n\nI don't think this is a polygon in strict definition. But obviously any correct proof needs to address this.(i.e. contains some argument regarding to no \"holes\" inside) Anyone notice this?"
+        },
+        {
+            "author": {
+                "name": "MellowMelon",
+                "id": 29126
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "May 10, 2009, 2:13 AM",
+                "year": 2009,
+                "month": 5,
+                "day": 10,
+                "hour": 2,
+                "minute": 13,
+                "formatted": "10.05.2009 02:13"
+            },
+            "text": "The assumption that the polygon has no internal gaps is critical to the proofs that do \"suppose there are two tilings, take a 'cycle' of dominoes on which they differ, and get a contradiction using the interior.\""
+        },
+        {
+            "author": {
+                "name": "math154",
+                "id": 37259
+            },
+            "post_number": 25,
+            "attachments": [],
+            "date": {
+                "str": "Dec 27, 2011, 7:43 PM",
+                "year": 2011,
+                "month": 12,
+                "day": 27,
+                "hour": 19,
+                "minute": 43,
+                "formatted": "27.12.2011 19:43"
+            },
+            "text": "Here's (hopefully?) another proof for uniqueness. (I'm sure it's similar in spirit to other things above, so sorry for reviving if it's a bit redundant. Most of it is just setting up for the last few paragraphs.)\n\nClick to reveal hidden text[hide]Suppose otherwise, and take a minimal counterexample $G$ (with $\\ge 2$ nonempty tasteful tilings).\n\nConsider any corner $v$ (WLOG lower left with only upper and right neighbors and facing outside the interior of the polygon) bordered above and to the right by $u,w$ respectively, so either $vu$ or $vw$ is a domino; also let $v'$ denote the square to the upper right of $v$. If $G\\setminus\\{v,u\\}$ cannot be tiled (with dominoes), then every tiling of $G$ must contain $vw$, and so $G\\setminus\\{v,w\\}$ must have at least two tasteful tilings (by removing $vw$ from the tasteful tilings of $G$), contradicting the minimality of $G$. Hence (by symmetry) $G\\setminus\\{v,u\\}$ and $G\\setminus\\{v,w\\}$ can both be tiled, whence they each have their own unique tasteful tiling by part (a) and the minimality of $G$. (*)\n\nNow consider the two (distinct) tasteful tilings of $G$ corresponding to $vu$ and $vw$ (as determined in (*)). Overlaying them as in previous posts and considering cycles/loops, $G$ must consist of (by minimality of $G$) a boundary cycle $\\mathcal{B}$ (with an even number of squares and including the boundary of the actual polygon) composed of two disjoint tilings (\"1 mod 2 shifts\" of each other) and an interior $\\mathcal{I}$ composed of fixed dominoes (i.e. the same for the two tilings).\n\nBecause $u,v,w\\in\\mathcal{B}$ and the corner $uvw$ faces outside the polygon, we need $v'\\in G$ in order to reach $v,w,u$ in this order along the (boundary) path. We can show that $G\\setminus\\{u,v,w,v'\\}$ cannot be tiled (this is of course also true if $v$ is any corner, not necessarily a lower left one). (**) Indeed, suppose to the contrary that it can be tiled, so it has a unique tasteful tiling by minimality. We assume WLOG by symmetry about the line $y=x$ (in regards to the distasteful configurations) that $v$ is black. Now note that adding $wv'$ (which is a vertical white-black domino, viewed from bottom to top) to the tasteful tiling of $G\\setminus\\{u,v,w,v'\\}$ yields a tasteful tiling of $G\\setminus\\{u,v\\}$ itself (since the only distasteful configuration $wv'$ can be part of is $\\{vu,wv'\\}$, and $u,v$ are not in $G\\setminus\\{u,v\\}$), which must in turn be unique by minimality. Thus we must get the unique tasteful tiling of $G\\setminus\\{u,v\\}$ (which must contain domino $wv'$!) when we remove domino $vu$ from the unique tasteful tiling of $G$ containing $vu$, contradicting the fact that $\\{vu,wv'\\}$ is a distasteful configuration.\n\nConsider the smallest real $r$ such that $a+b=r$ for the center $(a,b)$ of some square in $G$ (which must be in $\\mathcal{B}$). By the minimality of $r$, the boundary path (made of B's in the diagram below, with $(a,b)$ somewhere in the middle) must zigzag along the line $x+y=r$ until it \"leaves\" (it loops eventually, so it must) for the first time at $B_i$ on the left and $B_f$ on the right. Clearly $B_f$ is either above or to the right of $B_l$, and if it's above $B_l$, then there exists a tiling of $G$ with dominoes $B''B'$ and $B_lB_f$, contradicting (**) if we take $u=B'$, $v=B''$, $w=B_l$, and $v'=B_f$ (i.e. for the corner at $B''$). Hence $B_f$ is to the right of $B_l$, and similarly, $B_i$ is above $B_u$. Thus we have, for some $k\\ge 0$, a sub-configuration in $G$ of the form\nB_i Z\nB_u X_0 Y_0\nB   B   X_1 Y_1\n    B   B   X_2 Y_2\n        ...\n            B   B'  X_k Y_k\n                B'' B_l B_fresting along the line $x+y=r$ (some squares may not be in $G$; note that all the B's in this diagram form a complete subsection of the boundary path).\n\nNote that $X_kY_k$ is not a fixed interior domino, or else $X_kY_k$, $B_lB_f$, and $B'B''$ are all dominoes in the same tiling (one of the two tasteful ones mentioned in (*)), whence tiling instead by $B'B''$, $X_kB_l$, and $Y_kB_f$ yields that $G\\setminus\\{B',B'',B_l,X_k\\}$ can be tiled, contradicting (**) (as before, for the corner at $B''$). Similarly, $X_0Z$ is not a fixed interior domino.\n\nIf one of $X_0,X_k$ lies in $\\mathcal{I}$, WLOG $X_0$ (by symmetry about $y=x$), then we show by induction that $X_jY_j$ is a fixed interior domino for $0\\le j\\le k$ and $X_{j+1}$ is in the interior (for $0\\le j\\le k-1$). For the base case, we see that $X_0Z$ cannot be a domino (by the previous paragraph), so $X_0Y_0$ is a domino, which forces $Y_0\\in\\mathcal{I}\\implies X_1\\not\\in\\mathcal{B}$ (if $k\\ge 1$; this is because every boundary square has two neighbors in the boundary path). Then, assuming the inductive hypothesis for some $1\\le j\\le k$, $X_j$ must belong to a domino (since it's in the interior). Yet $X_jY_{j-1}$ cannot be a domino since $X_{j-1}Y_{j-1}$ is already a fixed (interior) domino, so $X_jY_j$ must be a domino and $X_{j+1}\\not\\in\\mathcal{B}$ (as long as $1\\le j\\le k-1$; again, this is because every boundary square has two neighbors in the boundary path), completing the inductive step. But then $X_kY_k$ is a fixed interior domino, contradicting the previous paragraph again.\n\nOtherwise, if $X_0,X_k\\in\\mathcal{B}$, then in order for us to traverse $B_i,X_0,B_f$ (in this order) along the boundary, $X_0$ must appear before $Y_0$, and so $B_u,B_i,Z,X_0$ must appear on the boundary in this order. Thus $B_iB_u$ and $ZX_0$ are dominoes in the same tasteful tiling of $G$, so $B_i$ must be black (to avoid a distasteful configuration). Analogously (for $X_k$), $B_f$ must be white, contradicting the fact that $B_iX_0X_1\\ldots X_kB_f$ lie on a diagonal and therefore all have the same color.\n\nEdit: It seems that the official solution also uses extremal stuff and orientations, but in a much cleaner way (the issue seems to be that I tried to forget about the tasteful part after part (a), working with an equivalent statement that didn't contain anything about tastefulness... I guess I should not do this in the future, at least during tests).[/hide]\n\nEdit: OK so I was looking at these necessary and sufficient conditions for domino tilings to exist (since I thought they could simplify my roundabout way above), and it seems that Thurston's height function (which applies to chessboard polygons here; see section 4 here) provides a very natural setting for this problem (it's pretty close to what probability1.01 did, but I guess more unified), since it embodies the notion of path orientation really well (in any path with height changing $+1\\pmod{4}$ from one vertex to the next, the color of the square on the left remains the same).\n\nThe idea is that if we set the height function to be 0 at some arbitrary point on the boundary, then there's a unique \"maximal\" tiling, which must be tasteful. For more details, refer to this paper, which also explores a lot further (if you can't access it most of the ideas are here)."
+        },
+        {
+            "author": {
+                "name": "mathcool2009",
+                "id": 56076
+            },
+            "post_number": 26,
+            "attachments": [],
+            "date": {
+                "str": "Sep 27, 2016, 8:08 AM",
+                "year": 2016,
+                "month": 9,
+                "day": 27,
+                "hour": 8,
+                "minute": 8,
+                "formatted": "27.09.2016 08:08"
+            },
+            "text": "EDIT: Oops I misread the problem, this only works for rectangles[hide]Easy stuff: A $a \\times b$ rectangle can be tiled by dominoes if and only if $a$ is even or $b$ is even.\nExistenceSuppose $a,b$ are both even\n\nWe use induction on $ab$. Our base case will be $ab = 0$. For the inductive step, suppose the top left corner is white. (If not, we can rotate the entire rectangle by 90 degrees.) We can tile the top and bottom rows. Now we can ignore them. We are left with a smaller rectangle, so we are done in this case.\n\nNow suppose WLOG $a$ is odd, $b$ is even\n\nRotate the rectangle such that the top row has an even number of squares.\nSuppose the top left corner is white. (If not, we can rotate the entire rectangle by 180 degrees.) Now we tile the top row. Now we can ignore the top row. We are left with a smaller rectangle which has both side lengths even, QED.\n\nUniquenessLemma: Let $X$ be a white square in the top row. Then in any tasteful tiling, the domino which contains $X$ must be horizontal.\n\nProof. Suppose not. Then the idea is that you get an infinite string of dominoes moving down and to the right, and that this string cannot be truncated cleanly. I think this idea is present in above posts\n\nNow suppose $a,b$ are both even. We use induction. There is only one tasteful tiling when $a=0$ or $b=0$. For the inductive step, we can assume the top left corner is white (as noted above). Then the top row must be tiled with horizontal dominoes. Similar remarks apply to the bottom row. Then there is a smaller rectangle remaining which has a unique tiling.\n\nSuppose $a$ is odd, $b$ is even. We can assume that the top row has an even number of squares, and that the top left corner is white. The top row must be tiled with horizontal dominoes. We are left with a smaller rectangle with both side lengths even, QED.[/hide]"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 27,
+            "attachments": [],
+            "date": {
+                "str": "Sep 27, 2016, 5:56 PM",
+                "year": 2016,
+                "month": 9,
+                "day": 27,
+                "hour": 17,
+                "minute": 56,
+                "formatted": "27.09.2016 17:56"
+            },
+            "text": "@mathcool2009: the chessboard polygon need not be a rectangle."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 28,
+            "attachments": [],
+            "date": {
+                "str": "Mar 31, 2018, 1:25 AM",
+                "year": 2018,
+                "month": 3,
+                "day": 31,
+                "hour": 1,
+                "minute": 25,
+                "formatted": "31.03.2018 01:25"
+            },
+            "text": "Here is the proof of (a) from the official solutions, by induction: let $\\mathcal P$ denote the chessboard polygon which can be tiled by dominoes.\n\nConsider a lower-left square $s$ of the polygon, and WLOG is it black (other case similar). Then we have two cases:\n\nIf there exists a domino tiling of $\\mathcal P$ \twhere $s$ is covered by a vertical domino, \tthen delete this domino and apply induction \ton the rest of $\\mathcal P$. \tThis additional domino will not cause any distasteful tilings.\n\nOtherwise, $s$ is covered by a horizontal domino. \tAgain delete this domino and apply induction \ton the rest of $\\mathcal P$. \tThe resulting tasteful tiling should not \thave another horizontal domino adjacent to the \tone covering $s$, because otherwise \twe could have replaced that $2 \\times 2$ square \twith two vertical dominoes to arrive in the first case. \tSo this additional domino will not cause any distasteful tilings.\n\n"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 29,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/2/9/1d710d8bab1ef1d12bec47a37b7600f2966b8c.png",
+                    "name": "diagram-fixed.png"
+                }
+            ],
+            "date": {
+                "str": "Mar 31, 2018, 1:28 AM",
+                "year": 2018,
+                "month": 3,
+                "day": 31,
+                "hour": 1,
+                "minute": 28,
+                "formatted": "31.03.2018 01:28"
+            },
+            "text": "Here is my proof of (b): Suppose for contradiction there are two distinct tasteful tilings. Overlaying the two tilings on top of each other induces several cycles of overlapping dominoes at positions where the tilings differ.\n\nHenceforth, it will be convenient to work with the lattice ${\\mathbb Z}^2$, treating the squares as black/white points, and we do so. Let $\\gamma$ be any such cycle and let $s$ denote a lower left point, and again WLOG it is black. Orient $\\gamma$ counterclockwise henceforth. Restrict attention to the polygon $\\mathcal Q$ enclosed by $\\gamma$ (include points of $\\gamma$ as part of the tiling).\n\nIn one of the two tilings of $\\mathcal Q$, $s$ will be covered by a horizontal domino; in the other tiling $s$ will be covered by a vertical domino. We focus on the latter one. Observe that we now have a set of dominoes along $\\gamma$, such that $\\gamma$ points from the white point to the black point within each domino.\n\nNow impose coordinates so that $s = (0,0)$. Consider the stair-case sequence of points $p_0 = s = (0,0)$, $p_1 = (1,0)$, $p_2 = (1,1)$, $p_3 = (2,1)$, and so on. By hypothesis, $p_0$ is covered by a vertical domino. Then $p_1$ must be covered by a horizontal domino, to avoid a distasteful tiling. Then if $p_2$ is in $\\mathcal Q$, then it must be covered by a vertical domino to avoid a distasteful tiling, and so on. We may repeat this argument as long the points $p_i$ lie inside $\\mathcal Q$. (See figure below; the staircase sequence is highlighted by red halos.)\n\nLet $x$ denote the first point of this sequence after $p_1$ which is on $\\gamma$, and WLOG that point is white (black case is similar). Let $y = p_1 = (1,0)$ so the line segment $\\ell$ joining $xy$ has slope $1$ (in the black case use $y=(0,0)$ instead).\n\nNow $x$ is tiled by a vertical domino whose black point is to the right of $\\ell$. But the line segment $\\ell$ cuts $\\mathcal Q$ into two parts, and the orientation of $\\gamma$ has this path also entering from the right. This contradicts the fact that the orientation of $\\gamma$ points only from white to black within dominoes. This contradiction completes the proof."
+        },
+        {
+            "author": {
+                "name": "Happy2020",
+                "id": 286535
+            },
+            "post_number": 30,
+            "attachments": [],
+            "date": {
+                "str": "Mar 31, 2018, 5:12 AM",
+                "year": 2018,
+                "month": 3,
+                "day": 31,
+                "hour": 5,
+                "minute": 12,
+                "formatted": "31.03.2018 05:12"
+            },
+            "text": "   @v_Enhance how do you make those cool diagrams"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 31,
+            "attachments": [],
+            "date": {
+                "str": "Mar 31, 2018, 6:12 AM",
+                "year": 2018,
+                "month": 3,
+                "day": 31,
+                "hour": 6,
+                "minute": 12,
+                "formatted": "31.03.2018 06:12"
+            },
+            "text": "Asymptote \n\nSource[hide]unitsize(1.5cm);\n\u00a0\nmargin m = Margin(3,3);\narrowbar ar = EndArrow(TeXHead);\npen gamma = blue + 1;\ndraw( (0,0)--(1,0), gamma, ar, m);\ndraw( (1,0)--(2,0), gamma, ar, m);\ndraw( (2,0)--(3,0), gamma, ar, m);\ndraw( (3,0)--(3,-1), gamma, ar, m);\ndraw( (3,-1)--(4,-1), gamma, ar, m);\ndraw( (4,-1)--(4,0), gamma, ar, m);\ndraw( (4,0)--(4,1), gamma, ar, m);\ndraw( (4,1)--(4,2), gamma, ar, m);\ndraw( (4,2)--(3,2), gamma, ar, m);\ndraw( (3,2)--(3,3), gamma, ar, m);\ndraw( (3,3)--(4,3), gamma, ar, m);\ndraw( (4,3)--(4,4), gamma, ar, m);\ndraw( (4,4)--(3,4), gamma, ar, m);\ndraw( (3,4)--(2,4), gamma, ar, m);\ndraw( (2,4)--(1,4), gamma, ar, m);\ndraw( (1,4)--(1,3), gamma, ar, m);\ndraw( (1,3)--(0,3), gamma, ar, m);\ndraw( (0,3)--(0,2), gamma, ar, m);\ndraw( (0,2)--(0,1), gamma, ar, m);\ndraw( (0,1)--(0,0), gamma, ar, m);\n\u00a0\nfill( (0,0)--(3,0)--(3,-1)--(4,-1)--(4,2)--(3,2)\n--(3,3)--(4,3)--(4,4)--(1,4)--(1,3)--(0,3)--cycle,\nopacity(0.1) + lightcyan);\nlabel(\"$s$\", (0,0), 1.5*dir(225));\nlabel(\"$x$\", (3,2), 2*dir(45), red);\nlabel(\"$y$\", (1,0), 2*dir(225), red);\ndraw( (3,2)--(1,0), lightred);\n\u00a0\nreal r = 0.07;\nfilldraw(CR( (3,-1), r), grey, black);\nfilldraw(CR( (0,0), r), grey, black);\nfilldraw(CR( (2,0), r), grey, black);\nfilldraw(CR( (4,0), r), grey, black);\nfilldraw(CR( (1,1), r), grey, black);\nfilldraw(CR( (3,1), r), grey, black);\nfilldraw(CR( (0,2), r), grey, black);\nfilldraw(CR( (2,2), r), grey, black);\nfilldraw(CR( (4,2), r), grey, black);\nfilldraw(CR( (1,3), r), grey, black);\nfilldraw(CR( (3,3), r), grey, black);\nfilldraw(CR( (2,4), r), grey, black);\nfilldraw(CR( (4,4), r), grey, black);\n\u00a0\nfilldraw(CR( (4,-1), r), white, black);\nfilldraw(CR( (1,0), r), white, black);\nfilldraw(CR( (3,0), r), white, black);\nfilldraw(CR( (0,1), r), white, black);\nfilldraw(CR( (2,1), r), white, black);\nfilldraw(CR( (4,1), r), white, black);\nfilldraw(CR( (1,2), r), white, black);\nfilldraw(CR( (3,2), r), white, black);\nfilldraw(CR( (0,3), r), white, black);\nfilldraw(CR( (2,3), r), white, black);\nfilldraw(CR( (4,3), r), white, black);\nfilldraw(CR( (1,4), r), white, black);\nfilldraw(CR( (3,4), r), white, black);\n\u00a0\nreal s = 3*r;\nfill(CR( (0,0), s), opacity(0.2)+lightred );\nfill(CR( (1,0), s), opacity(0.2)+lightred );\nfill(CR( (1,1), s), opacity(0.2)+lightred );\nfill(CR( (2,1), s), opacity(0.2)+lightred );\nfill(CR( (2,2), s), opacity(0.2)+lightred );\nfill(CR( (3,2), s), opacity(0.2)+lightred );\n\u00a0\npen domino = heavygreen+1.2;\npath vd = box( (-0.4, -0.4), (0.4, 1.4) );\npath hd = rotate(-90)*vd;\ndraw(shift(0,0)*vd, domino);\ndraw(shift(1,1)*vd, domino);\ndraw(shift(2,2)*vd, domino);\ndraw(shift(1,0)*hd, domino);\ndraw(shift(2,1)*hd, domino);\ndraw(shift(3,2)*hd, domino);[/hide]"
+        },
+        {
+            "author": {
+                "name": "awang11",
+                "id": 240219
+            },
+            "post_number": 32,
+            "attachments": [],
+            "date": {
+                "str": "Mar 31, 2018, 3:02 PM",
+                "year": 2018,
+                "month": 3,
+                "day": 31,
+                "hour": 15,
+                "minute": 2,
+                "formatted": "31.03.2018 15:02"
+            },
+            "text": "I'm confused, isn't the first one a \"distasteful tiling\" as well?"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 33,
+            "attachments": [],
+            "date": {
+                "str": "Mar 31, 2018, 4:39 PM",
+                "year": 2018,
+                "month": 3,
+                "day": 31,
+                "hour": 16,
+                "minute": 39,
+                "formatted": "31.03.2018 16:39"
+            },
+            "text": "\n\nawang11 wrote:\nI'm confused, isn't the first one a \"distasteful tiling\" as well?\n\n\nNo, the color of the squares matters in the definition of the two illegal configurations."
+        },
+        {
+            "author": {
+                "name": "Kalymat",
+                "id": 1076141
+            },
+            "post_number": 35,
+            "attachments": [],
+            "date": {
+                "str": "Sep 20, 2023, 1:55 AM",
+                "year": 2023,
+                "month": 9,
+                "day": 20,
+                "hour": 1,
+                "minute": 55,
+                "formatted": "20.09.2023 01:55"
+            },
+            "text": "hello everyone,\nI am new in this program. I love math a lot and i'm pretty good at it...sometimes. Can anyone please explain the question to me. I was lost. If a polygon is a closed figure why are it's sides situated on lines that pass through the interior of said polygon. and if it divides into unit suares why do i see 1x2 rectangles 9white and grey)?"
+        },
+        {
+            "author": {
+                "name": "Math4Life7",
+                "id": 489511
+            },
+            "post_number": 36,
+            "attachments": [],
+            "date": {
+                "str": "Sep 20, 2023, 2:51 AM",
+                "year": 2023,
+                "month": 9,
+                "day": 20,
+                "hour": 2,
+                "minute": 51,
+                "formatted": "20.09.2023 02:51"
+            },
+            "text": "\n\nKalymat wrote:\nhello everyone,\nI am new in this program. I love math a lot and i'm pretty good at it...sometimes. Can anyone please explain the question to me. I was lost. If a polygon is a closed figure why are it's sides situated on lines that pass through the interior of said polygon. and if it divides into unit suares why do i see 1x2 rectangles 9white and grey)?\n\n\nIf you are new to olympiads I would not recommend starting with a 45m problem"
+        },
+        {
+            "author": {
+                "name": "XD012",
+                "id": 1081213
+            },
+            "post_number": 37,
+            "attachments": [],
+            "date": {
+                "str": "Jan 1, 2024, 5:31 PM",
+                "year": 2024,
+                "month": 1,
+                "day": 1,
+                "hour": 17,
+                "minute": 31,
+                "formatted": "01.01.2024 17:31"
+            },
+            "text": "An unsolved idea. For each domino, place an arrow pointing from white to black, so the bad $2\\times 2$ squares are all counterclockwise."
+        }
+    ]
+}

@@ -1,0 +1,102 @@
+{
+    "source": "Original RMM 2019 P5",
+    "tags": [
+        "combinatorics",
+        "polyhedron",
+        "edge",
+        "contest problem"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "huricane",
+                "id": 219179
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jun 21, 2020, 5:20 PM",
+                "year": 2020,
+                "month": 6,
+                "day": 21,
+                "hour": 17,
+                "minute": 20,
+                "formatted": "21.06.2020 17:20"
+            },
+            "text": "Two ants are moving along the edges of a convex polyhedron. The route of every ant ends in its starting point, so that one ant does not pass through the same point twice along its way. On every face $F$ of the polyhedron are written the number of edges of $F$ belonging to the route of the first ant and the number of edges of $F$ belonging to the route of the second ant. Is there a polyhedron and a pair of routes described as above, such that only one face contains a pair of distinct numbers?\n\n\nProposed by Nikolai Beluhov"
+        },
+        {
+            "author": {
+                "name": "huricane",
+                "id": 219179
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jun 21, 2020, 6:04 PM",
+                "year": 2020,
+                "month": 6,
+                "day": 21,
+                "hour": 18,
+                "minute": 4,
+                "formatted": "21.06.2020 18:04"
+            },
+            "text": "Answer[hide]No[/hide]\nProof[hide]Project the polyhedron in a planar graph. Suppose that the resulting graph has $V$ vertices, $F$ faces (counting the exterior face) and $E$ edges. We will prove by induction on $F$ that a polyhedron respecting the problem's conditions doesn't exist.\nFor $F=2$ it's clear. Suppose that we have proved the statement for $F\\le k$; we will prove it for $F=k+1.$\n\nCase 1. There is an edge unused by both routes.\n\nIn that case, suppose that such an edge borders faces $F_1,F_2$. Delete that edge and \"merge\" $F_1$ with $F_2$. The resulting planar graph has $k$ faces, and if $F_1$ and $F_2$ are initially imprinted with pairs $(x_1,y_1)$ and $(x_2,y_2)$, respectively, then the new face is imprinted with $(x_1+x_2,y_1+y_2)$. If $F$ satisfies the problem's condition, then so does this new graph, which would contradict the induction hypothesis.\n\n\nCase 2. Each edge is used by at least one ant.\n\nLet $W$ be the number of vertices of degree exactly $3$.\nEach route has at most $V$ vertices, hence at most $V$ edges. This implies that $2V\\ge l_1+l_2$, where $l_i$ is the length of the route of ant $i$.\nNote that at any meeting point of exactly three edges, each route passes trough two of those edges, and so one edge belongs to both routes. Also, one such \"repeated\" edge is counted at most twice: at most once for each incident vertex. Putting all the pieces together, we obtain $$2V\\ge l_1+l_2\\ge E+\\frac{W}{2}.$$\nHowever, $$2E=\\sum\\text{vertex~ degrees}\\ge 3W+4(V-W)$$i.e. $E+\\frac{W}{2}\\ge 2V.$\nThus, all inequalities are in fact equalities, so $l_1=l_2=V.$ If $(x_1=y_1),...,(x_{F-1}=y_{F-1}),(x_F\\neq y_F)$ would be the pairs of numbers imprinted on the faces, then $$\\sum_{i=1}^{F}x_i=2l_1=2l_2=\\sum_{i=1}^{F}y_i$$i.e. $x_F=y_F$ as well, contradiction![/hide]\n\n@below: no edge gets deleted, hence we don't need to worry about vertices having degree less than three. As an example, think about a tetrahedron: when you project on of the vertices on the opposite side, you get a triangle with a point inside that is connected to all three vertices; no edge gets deleted. In general, think about \"smashing\" the entire polyhedron in the interior of one of the faces."
+        },
+        {
+            "author": {
+                "name": "Rickyminer",
+                "id": 412508
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jun 21, 2020, 6:34 PM",
+                "year": 2020,
+                "month": 6,
+                "day": 21,
+                "hour": 18,
+                "minute": 34,
+                "formatted": "21.06.2020 18:34"
+            },
+            "text": "Alternative[hide]Let the two routes be $\\ell_1$ and $\\ell_2$. For every face $F$ of the polyhedron, denote $w_i(F)$ the the number of edges of $F$ belonging to $\\ell_i$. We'll prove that it's impossible have exactly one $F$ with $w_1(F) \\neq w_2(F)$.\nClearly, a route $\\ell_i$ divides the faces of polyhedron into two sides (\"inside\" and \"outside\"), say $A_i$ and $B_i$. For a face $F$, denote\n$$ u_i(F)=  \\begin{cases} 1 &\\ (F \\in A_i) \\\\  -1 &\\ (F \\in B_i) \\end{cases}$$and let $u(F)=u_1(F)u_2(F)$.\nFor an edge $E$ of the polyhedron, denote\n$$ v_i(E)=  \\begin{cases} 1 &\\ (E \\in \\ell_i) \\\\  0 &\\ (E \\notin \\ell_i) \\end{cases}$$and let $v(E)=v_1(E)-v_2(E)$.\nThus for any face $F$, $$w_1(F)-w_2(F)=\\sum_{E \\subset F} (v_1(E)-v_2(E))=\\sum_{E \\subset F} v(E).$$Consider an edge $E$ satisfying that $v(E) \\neq 0$, which means $E$ lies exactly one of $\\ell_1$ and $\\ell_2$. WLOG the former one, then if we let the two faces containing $E$ be $F$ and $G$, then $F$ and $G$ are in different sides of $\\ell_1$, i.e. $u_1(F)u_1(G)=-1$. Similarly, $u_2(F)u_2(G)=1$. Thus $u(F)u(G)=u_1(F)u_1(G)u_2(F)u_2(G)=-1$, which also means $u(F)+u(G)=0$. In other word, for any edge $E$ we have $v(E)(u(F)+u(G))=0$.\nIn conclusion, $$0=\\sum_{E} v(E) \\sum_{F: E \\subset F} u(F) = \\sum_{F} u(F) \\sum_{E: E \\subset F} v(E)=\\sum_{F} u(F)(w_1(F)-w_2(F))$$Since $u(F) \\in \\{ -1,1 \\}$, it's clearly impossible to have exactly one $F$ with $w_1(F) \\neq w_2(F)$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "szjzc2018",
+                "id": 852322
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jan 12, 2022, 3:40 PM",
+                "year": 2022,
+                "month": 1,
+                "day": 12,
+                "hour": 15,
+                "minute": 40,
+                "formatted": "12.01.2022 15:40"
+            },
+            "text": "\n\nhuricane wrote:\nAnswer[hide]No[/hide]\nProof[hide]Project the polyhedron in a planar graph. Suppose that the resulting graph has $V$ vertices, $F$ faces (counting the exterior face) and $E$ edges. We will prove by induction on $F$ that a polyhedron respecting the problem's conditions doesn't exist.\nFor $F=2$ it's clear. Suppose that we have proved the statement for $F\\le k$; we will prove it for $F=k+1.$\n\nCase 1. There is an edge unused by both routes.\n\nIn that case, suppose that such an edge borders faces $F_1,F_2$. Delete that edge and \"merge\" $F_1$ with $F_2$. The resulting planar graph has $k$ faces, and if $F_1$ and $F_2$ are initially imprinted with pairs $(x_1,y_1)$ and $(x_2,y_2)$, respectively, then the new face is imprinted with $(x_1+x_2,y_1+y_2)$. If $F$ satisfies the problem's condition, then so does this new graph, which would contradict the induction hypothesis.\n\n\nCase 2. Each edge is used by at least one ant.\n\nLet $W$ be the number of vertices of degree exactly $3$.\nEach route has at most $V$ vertices, hence at most $V$ edges. This implies that $2V\\ge l_1+l_2$, where $l_i$ is the length of the route of ant $i$.\nNote that at any meeting point of exactly three edges, each route passes trough two of those edges, and so one edge belongs to both routes. Also, one such \"repeated\" edge is counted at most twice: at most once for each incident vertex. Putting all the pieces together, we obtain $$2V\\ge l_1+l_2\\ge E+\\frac{W}{2}.$$\nHowever, $$2E=\\sum\\text{vertex~ degrees}\\ge 3W+4(V-W)$$i.e. $E+\\frac{W}{2}\\ge 2V.$\nThus, all inequalities are in fact equalities, so $l_1=l_2=V.$ If $(x_1=y_1),...,(x_{F-1}=y_{F-1}),(x_F\\neq y_F)$ would be the pairs of numbers imprinted on the faces, then $$\\sum_{i=1}^{F}x_i=2l_1=2l_2=\\sum_{i=1}^{F}y_i$$i.e. $x_F=y_F$ as well, contradiction![/hide]\n\n\nHowever, $2E=\\sum\\text{vertex~ degrees}\\ge 3W+4(V-W)$\n\nWhat about the vertexs of degree 2?(When deleting edges,some vertexs of degree 2 may appear)"
+        },
+        {
+            "author": {
+                "name": "szjzc2018",
+                "id": 852322
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jan 22, 2022, 2:59 PM",
+                "year": 2022,
+                "month": 1,
+                "day": 22,
+                "hour": 14,
+                "minute": 59,
+                "formatted": "22.01.2022 14:59"
+            },
+            "text": "\n\nhuricane wrote:\nAnswer[hide]No[/hide]\nProof[hide]Project the polyhedron in a planar graph. Suppose that the resulting graph has $V$ vertices, $F$ faces (counting the exterior face) and $E$ edges. We will prove by induction on $F$ that a polyhedron respecting the problem's conditions doesn't exist.\nFor $F=2$ it's clear. Suppose that we have proved the statement for $F\\le k$; we will prove it for $F=k+1.$\n\nCase 1. There is an edge unused by both routes.\n\nIn that case, suppose that such an edge borders faces $F_1,F_2$. Delete that edge and \"merge\" $F_1$ with $F_2$. The resulting planar graph has $k$ faces, and if $F_1$ and $F_2$ are initially imprinted with pairs $(x_1,y_1)$ and $(x_2,y_2)$, respectively, then the new face is imprinted with $(x_1+x_2,y_1+y_2)$. If $F$ satisfies the problem's condition, then so does this new graph, which would contradict the induction hypothesis.\n\n\nCase 2. Each edge is used by at least one ant.\n\nLet $W$ be the number of vertices of degree exactly $3$.\nEach route has at most $V$ vertices, hence at most $V$ edges. This implies that $2V\\ge l_1+l_2$, where $l_i$ is the length of the route of ant $i$.\nNote that at any meeting point of exactly three edges, each route passes trough two of those edges, and so one edge belongs to both routes. Also, one such \"repeated\" edge is counted at most twice: at most once for each incident vertex. Putting all the pieces together, we obtain $$2V\\ge l_1+l_2\\ge E+\\frac{W}{2}.$$\nHowever, $$2E=\\sum\\text{vertex~ degrees}\\ge 3W+4(V-W)$$i.e. $E+\\frac{W}{2}\\ge 2V.$\nThus, all inequalities are in fact equalities, so $l_1=l_2=V.$ If $(x_1=y_1),...,(x_{F-1}=y_{F-1}),(x_F\\neq y_F)$ would be the pairs of numbers imprinted on the faces, then $$\\sum_{i=1}^{F}x_i=2l_1=2l_2=\\sum_{i=1}^{F}y_i$$i.e. $x_F=y_F$ as well, contradiction![/hide]\n\n@below: no edge gets deleted, hence we don't need to worry about vertices having degree less than three. As an example, think about a tetrahedron: when you project on of the vertices on the opposite side, you get a triangle with a point inside that is connected to all three vertices; no edge gets deleted. In general, think about \"smashing\" the entire polyhedron in the interior of one of the faces.\n\n\nWhat I mean is in Case1 you have deleted edges and merged faces.In this time,some vertices of degree 2 may appear.So if you use induction,vertices of degree 2 should be considered.\nBut it seems that vertices of degree 2 can't be deal easily in Case2.\nOr in a simple way, do your induction hypothesis contain the vertices of degree2(that is,for all planar graphs),or only for a projection whose vertices' degree is at least 3?\nIf contains vertices of deg2 then the proof of Case 2 may be wrong.If not,on Case 1 you merge F1 and F2 delete the edge,this time this graph may have vertices of deg2 then you can't use induction hypo.\nClear enough?"
+        }
+    ]
+}

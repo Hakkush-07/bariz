@@ -1,0 +1,660 @@
+{
+    "source": "2019 USAJMO 2, by Ankan",
+    "tags": [
+        "AMC",
+        "USA(J)MO",
+        "USAJMO",
+        "function",
+        "algebra",
+        "functional equation",
+        "Hi"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "kootrapali",
+                "id": 317938
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:02 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 2,
+                "formatted": "18.04.2019 02:02"
+            },
+            "text": "Let $\\mathbb{Z}$ be the set of all integers. Find all pairs of integers $(a,b)$ for which there exist functions $f \\colon \\mathbb{Z}\\rightarrow \\mathbb{Z}$ and $g \\colon \\mathbb{Z} \\rightarrow \\mathbb{Z}$ satisfying\n\\[ f(g(x))=x+a \\quad\\text{and}\\quad g(f(x))=x+b \\]for all integers $x$.\n\nProposed by Ankan Bhattacharya"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:03 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 3,
+                "formatted": "18.04.2019 02:03"
+            },
+            "text": "The answer is if $a=b$ or $a=-b$. In the former case, one can take $f(x) \\equiv x+a$ and $g(x) \\equiv x$. In the latter case, one can take $f(x) \\equiv -x+a$ and $g(x) = -x$.\n\nNow we prove these are the only possibilities. First:\n\nClaim:  \tThe functions $f$ and $g$ are bijections.\n\nProof.  \tSurjectivity is obvious. \tTo see injective, note that if $f(u) = f(v)$ \tthen $g(f(u)) = g(f(v)) \\implies u+b = v+b \\implies u=v$, \tand similarly for $g$. $\\blacksquare$\n\nNote also that for any $x$, we have \\begin{align*} \tf(x+b) &= f(g(f(x))) = f(x) + a \\\\ \tg(x+a) &= g(f(g(x))) = g(x) + b. \\end{align*}If either $a$ is zero or $b$ is zero, we immediately get the other is zero, and hence done. So assume $ab \\ne 0$.\n\nIf $|b| > |a|$, then two of \\[ \\{ f(0), f(1), \\dots, f(b-1) \\} \\pmod a \\]coincide, which together with repeatedly applying the first equation above will then give a contradiction to injectivity of $f$. Similarly, if $|a| > |b|$ swapping the roles of $f$ and $g$ (and $a$ and $b$) will give a contradiction to injectivity of $g$. This completes the proof.\n\n\n\nRemark:  \tHere is a way to visualize the argument, \tso one can see pictorially what is going on. \tWe draw two parallel number lines indexed by ${\\mathbb Z}$. \tStarting from $0$, we draw red arrow from $0$ to $f(0)$, \tand then a blue arrow from $f(0)$ to $g(f(0)) = b$, \tand then a red arrow from $b$ to $g(b) = f(0)+a$, and so on. \tThese arrows can be extended both directions, \tleading to an infinite ``squaretooth'' wave. \tThe following is a picture of an example with $a,b > 0$.\n\n[asy][asy] \tsize(11cm); \tusepackage(\"amsmath\"); \tusepackage(\"amssymb\"); \tdraw( (-3,2)--(13,2), Arrows(TeXHead) ); \tdraw( (-3,-2)--(13,-2), Arrows(TeXHead) ); \tlabel(\"$\\mathbb Z$\", (13, 2), dir(0)); \tlabel(\"$\\mathbb Z$\", (13, -2), dir(0));\n\npair bm1 = (-5,2); \tpair b0 = (0,2); \tpair b1 = (5,2); \tpair b2 = (10,2); \tpair b3 = (15,2); \tpair am1 = (-1,-2); \tpair a0 = (2.5,-2); \tpair a1 = (6,-2); \tpair a2 = (9.5,-2); \tpair a3 = (13,-2);\n\ndot(\"$0$\", b0, dir(90)); \tdot(\"$b$\", b1, dir(90)); \tdot(\"$2b$\", b2, dir(90)); \tdot(\"$f(0)-a$\", am1, dir(-90)); \tdot(\"$f(0)$\", a0, dir(-90)); \tdot(\"$f(0)+a$\", a1, dir(-90)); \tdot(\"$f(0)+2a$\", a2, dir(-90));\n\ndraw(midpoint(bm1--am1)--am1, red, EndArrow, Margins); \tlabel(\"$f$\", midpoint(bm1--am1)--am1, dir(50), red); \tdraw(b0--a0, red, EndArrow, Margins); \tlabel(\"$f$\", b0--a0, dir(50), red); \tdraw(b1--a1, red, EndArrow, Margins); \tlabel(\"$f$\", b1--a1, dir(50), red); \tdraw(b2--a2, red, EndArrow, Margins); \tlabel(\"$f$\", b2--a2, dir(50), red);\n\ndraw(am1--b0, blue, EndArrow, Margins); \tlabel(\"$g$\", midpoint(am1--b0)--b0, dir(-50), blue); \tdraw(a0--b1, blue, EndArrow, Margins); \tlabel(\"$g$\", a0--b1, dir(-50), blue); \tdraw(a1--b2, blue, EndArrow, Margins); \tlabel(\"$g$\", a1--b2, dir(-50), blue); \tdraw(a2--midpoint(a2--b3), blue, EndArrow, Margins); \tlabel(\"$g$\", a2--midpoint(a2--b3), dir(-50), blue); \t[/asy][/asy]\n\nThe problem is essentially trying to decompose \tour two copies of ${\\mathbb Z}$ into multiple squaretooth waves. \tWe expect for this to be possible, the ``width'' of the waves \ton the top and bottom must be the same --- i.e., that $|a| = |b|$."
+        },
+        {
+            "author": {
+                "name": "62861",
+                "id": 62861
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:03 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 3,
+                "formatted": "18.04.2019 02:03"
+            },
+            "text": "My problem.\n\nThe answer is $(k, k)$ and $(-k, k)$ for all $k$. These work by taking $\\big(f(x), g(x)\\big) = (x, x + k)$ and $\\big(f(x), g(x)\\big) = (-x, -x + k)$.\n\nNow we show that $|a| = |b|$ in any valid pair. It is clear that $a = 0$ iff $b = 0$, so we only focus on the case where neither is zero.\n\nNote that $f$ is bijective, and that\n\\[f(x + b) = f\\Big(g\\big(f(x)\\big)\\Big) = f(x) + a.\\]Thus $f$ maps residue classes modulo $b$ to classes modulo $a$, so we have an induced map $\\hat{f}: \\mathbb{Z}/b\\mathbb{Z} \\to \\mathbb{Z}/a\\mathbb{Z}$. This must also be bijective, so $|a| = |b|$ as requested."
+        },
+        {
+            "author": {
+                "name": "KYang",
+                "id": 246868
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:04 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 4,
+                "formatted": "18.04.2019 02:04"
+            },
+            "text": "I got |a| = |b|"
+        },
+        {
+            "author": {
+                "name": "Brendanb4321",
+                "id": 389514
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:04 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 4,
+                "formatted": "18.04.2019 02:04"
+            },
+            "text": "@above That\u2019s what I got."
+        },
+        {
+            "author": {
+                "name": "kootrapali",
+                "id": 317938
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:04 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 4,
+                "formatted": "18.04.2019 02:04"
+            },
+            "text": "Found $(a,b)$, and when writing the actual proof realized $(a,-a)$ also works."
+        },
+        {
+            "author": {
+                "name": "Nivek",
+                "id": 241168
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:06 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 6,
+                "formatted": "18.04.2019 02:06"
+            },
+            "text": "do f and g have to be polynomials (do we have to prove this if it is?)"
+        },
+        {
+            "author": {
+                "name": "TheIrony",
+                "id": 287048
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:08 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 8,
+                "formatted": "18.04.2019 02:08"
+            },
+            "text": "How do we know they are bijective?"
+        },
+        {
+            "author": {
+                "name": "KYang",
+                "id": 246868
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:09 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 9,
+                "formatted": "18.04.2019 02:09"
+            },
+            "text": "shoot I never proved that it's the only possibility, would that make me lose 1 or 2 points? or get the entire proof wrong?"
+        },
+        {
+            "author": {
+                "name": "kvs",
+                "id": 235412
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:09 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 9,
+                "formatted": "18.04.2019 02:09"
+            },
+            "text": "Wait what? The problem is proving that those are the only possibilities... proving they work is trivial"
+        },
+        {
+            "author": {
+                "name": "rd123",
+                "id": 263113
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:11 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 11,
+                "formatted": "18.04.2019 02:11"
+            },
+            "text": "\n\nCantonMathGuy wrote:\nMy problem.\n\nThe answer is $(k, k)$ and $(-k, k)$ for all $k$. These work by taking $\\big(f(x), g(x)\\big) = (x, x + k)$ and $\\big(f(x), g(x)\\big) = (-x, -x + k)$.\n\nNow we show that $|a| = |b|$ in any valid pair. It is clear that $a = 0$ iff $b = 0$, so we only focus on the case where neither is zero.\n\nNote that $f$ is bijective, and that\n\\[f(x + b) = f\\Big(g\\big(f(x)\\big)\\Big) = f(x) + a.\\]Thus $f$ maps residue classes modulo $b$ to classes modulo $a$, so we have an induced map $\\hat{f}: \\mathbb{Z}/b\\mathbb{Z} \\to \\mathbb{Z}/a\\mathbb{Z}$. This must also be bijective, so $|a| = |b|$ as requested.\n\n\nWith this solution, doesn't \"modulo $b$\" assume that $b>0$?"
+        },
+        {
+            "author": {
+                "name": "KYang",
+                "id": 246868
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:13 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 13,
+                "formatted": "18.04.2019 02:13"
+            },
+            "text": "\n\nkvs wrote:\nWait what? The problem is proving that those are the only possibilities... proving they work is trivial\n\nrip me, this is the first olympiad I'm doing lol....."
+        },
+        {
+            "author": {
+                "name": "AMC_Kid",
+                "id": 244295
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:13 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 13,
+                "formatted": "18.04.2019 02:13"
+            },
+            "text": "Where did I go wrong?[hide]As shown above, we get $$f(x + b) = f(x) + a$$by considering $f(g(f(x)))$. From here, we substitute in $x = 0$, which gives $f(b) = f(0) + a$. We then substitute $x = -b$, which gives $f(0) = f(-b) + a$. Substituting this value of $f(0)$ into $f(b) = f(0) + a$ gives $f(b) = f(-b) + 2a$. Substituting $b = -b$ into this gives $f(-b) = f(b) + 2a$. Solving these two equations yields $a = 0$. Similarly, we can find $b = 0$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "jj_ca888",
+                "id": 248366
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:15 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 15,
+                "formatted": "18.04.2019 02:15"
+            },
+            "text": "you cant substitute b = -b"
+        },
+        {
+            "author": {
+                "name": "no_name",
+                "id": 248099
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:18 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 18,
+                "formatted": "18.04.2019 02:18"
+            },
+            "text": "\n\nkvs wrote:\nWait what? The problem is proving that those are the only possibilities... proving they work is trivial\n\n\noops that's what i thought\n\nbut it took me ~30 min to find solutions because i assumed f=g\n\nso when a is odd\n\noops"
+        },
+        {
+            "author": {
+                "name": "MKBHD",
+                "id": 402653
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:19 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 19,
+                "formatted": "18.04.2019 02:19"
+            },
+            "text": "So how much would I get for forgetting to put the absolute value sign?"
+        },
+        {
+            "author": {
+                "name": "AMC_Kid",
+                "id": 244295
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:20 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 20,
+                "formatted": "18.04.2019 02:20"
+            },
+            "text": "\n\njj_ca888 wrote:\nyou cant substitute b = -b\n\n\nWhoops. For some reason I treated it like an $x$. If we replaced $b$ with $x$, then I could substitute $x =-x$ because the FE holds over all $x$, right?"
+        },
+        {
+            "author": {
+                "name": "KYang",
+                "id": 246868
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:20 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 20,
+                "formatted": "18.04.2019 02:20"
+            },
+            "text": "\n\nMKBHD wrote:\nSo how much would I get for forgetting to put the absolute value sign?\n\n\nMy best guess is a 1 "
+        },
+        {
+            "author": {
+                "name": "jj_ca888",
+                "id": 248366
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:25 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 25,
+                "formatted": "18.04.2019 02:25"
+            },
+            "text": "\n\nAMC_Kid wrote:\n\n\njj_ca888 wrote:\nyou cant substitute b = -b\n\n\nWhoops. For some reason I treated it like an $x$. If we replaced $b$ with $x$, then I could substitute $x =-x$ because the FE holds over all $x$, right?\n\n\nright"
+        },
+        {
+            "author": {
+                "name": "vedadehhc",
+                "id": 251844
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "Apr 18, 2019, 2:27 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 18,
+                "hour": 2,
+                "minute": 27,
+                "formatted": "18.04.2019 02:27"
+            },
+            "text": "\n\nv_Enhance wrote:\nThe answer is if $a=b$ or $a=-b$. In the former case, one can take $f(x) \\equiv x+a$ and $g(x) \\equiv x$. In the latter case, one can take $f(x) \\equiv -x+a$ and $g(x) = -x$.\n\nNow we prove these are the only possibilities. The conditions imply that $f$ and $g$ are bijections. Note also that for any $x$, we have \\begin{align*} \tf(x+b) &= f(g(f(x))) = f(x) + a \\\\ \tg(x+a) &= g(f(g(x))) = g(x) + b. \\end{align*}If either $a$ is zero or $b$ is zero, we immediately get the other is zero, and hence done. So assume $ab \\ne 0$.\n\nIf $|b| > |a|$, then two of \\[ \\{ f(0), f(1), \\dots, f(b-1) \\} \\pmod a \\]coincide, which together with repeatedly applying the first equation above will then give a contradiction to injectivity of $f$. Similarly, if $|a| > |b|$ swapping the roles of $f$ and $g$ (and $a$ and $b$) will give a contradiction to injectivity of $g$. This completes the proof.\n\n\nRemark:  \tHere is a way to visualize the argument, \tso one can see pictorially what is going on. \tWe draw two parallel number lines indexed by ${\\mathbb Z}$. \tStarting from $0$, we draw red arrow from $0$ to $f(0)$, \tand then a blue arrow from $f(0)$ to $g(f(0)) = b$, \tand then a red arrow from $b$ to $g(b) = f(0)+a$, and so on. \tThese arrows can be extended both directions, \tleading to an infinite ``squaretooth'' wave. \tThe following is a picture of an example with $a,b > 0$.\n\n[asy][asy] \tsize(11cm); \tusepackage(\"amsmath\"); \tusepackage(\"amssymb\"); \tdraw( (-3,2)--(13,2), Arrows(TeXHead) ); \tdraw( (-3,-2)--(13,-2), Arrows(TeXHead) ); \tlabel(\"$\\mathbb Z$\", (13, 2), dir(0)); \tlabel(\"$\\mathbb Z$\", (13, -2), dir(0));\n\npair bm1 = (-5,2); \tpair b0 = (0,2); \tpair b1 = (5,2); \tpair b2 = (10,2); \tpair b3 = (15,2); \tpair am1 = (-1,-2); \tpair a0 = (2.5,-2); \tpair a1 = (6,-2); \tpair a2 = (9.5,-2); \tpair a3 = (13,-2);\n\ndot(\"$0$\", b0, dir(90)); \tdot(\"$b$\", b1, dir(90)); \tdot(\"$2b$\", b2, dir(90)); \tdot(\"$f(0)-a$\", am1, dir(-90)); \tdot(\"$f(0)$\", a0, dir(-90)); \tdot(\"$f(0)+a$\", a1, dir(-90)); \tdot(\"$f(0)+2a$\", a2, dir(-90));\n\ndraw(midpoint(bm1--am1)--am1, red, EndArrow, Margins); \tlabel(\"$f$\", midpoint(bm1--am1)--am1, dir(50), red); \tdraw(b0--a0, red, EndArrow, Margins); \tlabel(\"$f$\", b0--a0, dir(50), red); \tdraw(b1--a1, red, EndArrow, Margins); \tlabel(\"$f$\", b1--a1, dir(50), red); \tdraw(b2--a2, red, EndArrow, Margins); \tlabel(\"$f$\", b2--a2, dir(50), red);\n\ndraw(am1--b0, blue, EndArrow, Margins); \tlabel(\"$g$\", midpoint(am1--b0)--b0, dir(-50), blue); \tdraw(a0--b1, blue, EndArrow, Margins); \tlabel(\"$g$\", a0--b1, dir(-50), blue); \tdraw(a1--b2, blue, EndArrow, Margins); \tlabel(\"$g$\", a1--b2, dir(-50), blue); \tdraw(a2--midpoint(a2--b3), blue, EndArrow, Margins); \tlabel(\"$g$\", a2--midpoint(a2--b3), dir(-50), blue); \t[/asy][/asy]\n\nThe problem is essentially trying to decompose \tour two copies of ${\\mathbb Z}$ into multiple squaretooth waves. \tWe expect for this to be possible, the ``width'' of the waves \ton the top and bottom must be the same --- i.e., that $|a| = |b|$.\n\n\nCrap I was literally like 2 lines away from having a full proof..."
+        },
+        {
+            "author": {
+                "name": "EpicBird08",
+                "id": 474135
+            },
+            "post_number": 95,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/8/c/fea1116ca6e5042e8276ed464f2f5d328fa663.png",
+                    "name": "19jmo2.png"
+                }
+            ],
+            "date": {
+                "str": "Aug 25, 2023, 10:57 PM",
+                "year": 2023,
+                "month": 8,
+                "day": 25,
+                "hour": 22,
+                "minute": 57,
+                "formatted": "25.08.2023 22:57"
+            },
+            "text": "We claim that $a = \\pm b.$ When $a = b,$ take $f(x) = x$ and $g(x) = x + a.$ When $a = -b,$ take $f(x) = -x$ and $g(x) = -x-a.$\n\nWLOG, $|a| \\le |b|;$ otherwise we can swap $f$ and $g.$ Plugging in $x = f(x),$ we get $g(x+a) = g(x) + b.$ Plugging in $x = g(x),$ we get $f(x+b) = f(x) + a.$ Hence we can take the domain and codomain of $f$ mod $b$ and $a$ respectively, and vice versa for $g;$ the rest is decided for us.\n\nTherefore, our modded function $f'$ maps $\\mathbb{Z}_b$ to $\\mathbb{Z}_a,$ where $\\mathbb{Z}_p$ denotes the integers mod $p,$ in particular $\\{0,1,2,\\dots, p-1\\}.$ Similarly, the modded function $g'$ maps $\\mathbb{Z}_a$ to $=\\mathbb{Z}_b.$ However, the function $g' \\circ f' \\colon \\mathbb{Z}_b \\to \\mathbb{Z}_b$ is a self-involution and hence a bijection, since $g'(f'(x)) = x$ mod $b.$ Hence the function $g'$ must have RANGE $\\mathbb{Z}_b$ on that matter, and hence the size of $\\mathbb{Z}_a$ is greater than or equal to that of $\\mathbb{Z}_b.$ Consequently, $|a| \\ge |b|,$ so $|a| = |b|.$ This means that $a = \\pm b,$ as desired.\n\nI like to visualize the last paragraph with the diagram attached."
+        },
+        {
+            "author": {
+                "name": "Infinity_Integral",
+                "id": 966912
+            },
+            "post_number": 96,
+            "attachments": [],
+            "date": {
+                "str": "Sep 23, 2023, 7:46 AM",
+                "year": 2023,
+                "month": 9,
+                "day": 23,
+                "hour": 7,
+                "minute": 46,
+                "formatted": "23.09.2023 07:46"
+            },
+            "text": "By simple induction we can get that for any $n\\in\\mathbb{Z_0^+}$, we have $g(i+na)=k+nb,f(k+nb)=i+a(n+1)$ for some pre determined i,k.\nAssume $a\\neq b$, so WLOG let $a<b$.\nFrom above we can see that for any 2 numbers x,y with $x\\equiv y(\\mod a)$, we have $g(x)\\equiv g(y)(\\mod b)$.\nSince $a<b$ and there are only $a$ residue classes $\\mod a$ but $b$ residue classes $\\mod b$, we have at least 1 residue class $\\mod b$ not in range of function $g(x)$.\nSetting $z$ to be a number in such a residue classes, we find that $g(f(z-b))=z$ is impossible, contradiction, giving that $a=b$ is reqired.\n\nFull proof here:\nhttps://infinityintegral.substack.com/p/usajmo-2019-contest-review"
+        },
+        {
+            "author": {
+                "name": "Shreyasharma",
+                "id": 785179
+            },
+            "post_number": 97,
+            "attachments": [],
+            "date": {
+                "str": "Sep 28, 2023, 4:10 AM",
+                "year": 2023,
+                "month": 9,
+                "day": 28,
+                "hour": 4,
+                "minute": 10,
+                "formatted": "28.09.2023 04:10"
+            },
+            "text": "Cool problem, mods were nice.\n\nWe claim that the only satisfactory pairs $(a, b)$ are of the form $(\\pm x, \\pm x)$. It is easy to check that these work.\n\nBegin by noting that both $f$ and $g$ are injective which is easy to prove from the given. Also $f(g(f(x)))$ gives $f(x + b) = f(x) + a$. Similarly we find $g(x+a) = g(x) + b$. Now assume that $\\lvert a \\rvert > \\lvert b \\rvert$. Taking $\\text{mod } a$ we find,\n\\begin{align*}\n    f(x+b) \\equiv f(x)\\pmod{a},\n\\end{align*}which implies that $f(x)$ is periodic $\\text{mod } a$ with period $b$ and that there exist $p$ and $q$ such that they are bounded between consecutive multiples of $a$ and that $f(x + p) \\equiv f(x + q) \\pmod{a}$. We can similarly conclude $g(x)$ is periodic $\\text{mod } b$ with period $a$.\n\nIn particular we have,\n\n$f(p) \\equiv f(q) \\pmod{a}$\n$p \\equiv q \\pmod{b}$\n$p - q < \\lvert a \\rvert$\n\nHowever noting that $g(p+a) = p + b$ and that $g(q+a) = q + b$ we conclude that $p \\equiv q \\pmod{a}$ which is our desired contradiction."
+        },
+        {
+            "author": {
+                "name": "joshualiu315",
+                "id": 428306
+            },
+            "post_number": 98,
+            "attachments": [],
+            "date": {
+                "str": "Oct 17, 2023, 9:00 AM",
+                "year": 2023,
+                "month": 10,
+                "day": 17,
+                "hour": 9,
+                "minute": 0,
+                "formatted": "17.10.2023 09:00"
+            },
+            "text": "We will start the solution off with a claim.\n\n\nClaim: $f$ and $g$ are both bijective\n\nProof: It is obvious that $f$ and $g$ are surjective, so it suffices to prove that they are injective.\n\nIf $f(x)=f(y)$, we have $x+b=g(f(x))=g(f(y))=y+b \\implies x=y$.\nIf $g(x)=g(y)$, we have $x+a=f(g(x))=f(g(y))=y+a \\implies x=y$.\n\n\nThus, both $f$ and $g$ are injective. $\\square$\n\n\nSince $g$ is bijective, it must cover all residues modulo $b$. Then, we note that if $x \\equiv y \\pmod a$, $g(x) \\equiv g(y) \\pmod b$. Thus, there are at most $a$ residues mod $b$, so $|a| \\ge |b|$.\nSince $f$ is bijective, it must cover all residues modulo $a$. Then, we note that if $x \\equiv y \\pmod b$, $f(x) \\equiv f(y) \\pmod a$. Thus, there are at most $b$ residues mod $a$, so $|b| \\ge |a|$.\n$\\implies$ We must have $|a|=|b|$.  Hence, $\\boxed{b=\\pm a}$.\n\n\nQuick check that they work:\n\nIf $a=b$, $f(x)=x+a$ and $g(x)=x$ works.\nIf $-a=b$, $f(x)=-x+a$ and $g(x)=-x$ works.\n\n"
+        },
+        {
+            "author": {
+                "name": "Math4Life7",
+                "id": 489511
+            },
+            "post_number": 99,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/f/4/5d9e0f7cfa1d3754d99d89d5fbe4116eec4fbc.png",
+                    "name": "Screenshot 2023-10-30 at 10.58.28 AM.png"
+                }
+            ],
+            "date": {
+                "str": "Oct 30, 2023, 5:59 PM",
+                "year": 2023,
+                "month": 10,
+                "day": 30,
+                "hour": 17,
+                "minute": 59,
+                "formatted": "30.10.2023 17:59"
+            },
+            "text": "Posting for storage"
+        },
+        {
+            "author": {
+                "name": "trk08",
+                "id": 346741
+            },
+            "post_number": 100,
+            "attachments": [],
+            "date": {
+                "str": "Dec 8, 2023, 6:25 AM",
+                "year": 2023,
+                "month": 12,
+                "day": 8,
+                "hour": 6,
+                "minute": 25,
+                "formatted": "08.12.2023 06:25"
+            },
+            "text": "cool problem\n\nWe claim the answer is all $a$ and $b$ such that $|a|=|b|$. This clearly works through:\n\\[a=b:f(x)=x, g(x)=x+a,\\]\n\\[a=-b:f(x)=-x+a ,g(x)=-x.\\]\n\nClaim: Both functions are bijective.\nProof:\nIt is clear that they are surjective.\n\nWe assume $f(u)=f(v)$. Then:\n\\[g(f(u))=u+a=v+a=g(f(v)),\\]so they are injective (it is the exact same approach for $g(x)$) $\\square$\n\nNow, note that:\n\\[g(f(g(x)))=g(x+a)=g(x)+b,\\]\\[f(g(f(x)))=f(x+b)=f(x)+a.\\]If one of $a$ or $b$ is $0$, the other must also be, so henceforth, assume $a,b\\neq 0$.\n\nBasically, $g$ can be looked at modulo $a$ in its domain and modulo $b$ in its range. We can also say that $f$ can be looked at modulo $b$ in its domain and modulo $a$ in its range.\n\nFTSOC, assume $|a|>|b|$. Due to this, in $g(0),g(1),\\dots,g(a-1)$, there must be two $g(u),g(v)$ such that $g(u)\\equiv g(v)\\pmod{|b|}$. Substituting this into the first equation, we get that there must be two $x_1,y_1$ such that $g(x_1)=g(y_1)$ and such that $x_1$ and $y_1$ are different modulo $a$. This contradicts the injectivity condition.\n\nAnalogously, this does not work for $|a|<|b|$, so $|a|=|b|$, as desired $\\blacksquare$."
+        },
+        {
+            "author": {
+                "name": "Topiary",
+                "id": 1054766
+            },
+            "post_number": 101,
+            "attachments": [],
+            "date": {
+                "str": "Dec 9, 2023, 6:32 PM",
+                "year": 2023,
+                "month": 12,
+                "day": 9,
+                "hour": 18,
+                "minute": 32,
+                "formatted": "09.12.2023 18:32"
+            },
+            "text": "Claim\nThe only pairs of $(a,b)$ are $a = -b$ and $a = b$\n\nWe take $f(x) = -x+a$, $g(x) = -x$ for case 1 and $f(x) = x+a$,$g(x) = x$ for case 2.\n\nClearly both functions are surjective as x+b can take any integer value by varying x.\n\nThe function is also injective by wrapping it in $g$ and substituting in the expressions of the function to obtain equality.\nFrom this we have the equations:\n\\begin{align*} \nf(x+b) &= f(g(f(x))) = f(x) + a \\tag{1}\\\\ \ng(x+a) &= g(f(g(x))) = g(x) + b. \\tag{2}\\\\\n\\end{align*}We now assume that $a$,$b \\neq$ 0.\n\nFrom the two equations above it is clear that, $f$ maps residue classes from $\\mod b$ to $\\mod a$, implying that $|a| = |b|$, which is isomorphic to our Claim\n\n$\\square$"
+        },
+        {
+            "author": {
+                "name": "thdnder",
+                "id": 1043711
+            },
+            "post_number": 102,
+            "attachments": [],
+            "date": {
+                "str": "Dec 30, 2023, 1:51 PM",
+                "year": 2023,
+                "month": 12,
+                "day": 30,
+                "hour": 13,
+                "minute": 51,
+                "formatted": "30.12.2023 13:51"
+            },
+            "text": "Answer: All pairs $(a, b)$ satisfying $|a| = |b|$.\n\nAssume the contrary, $|a| > |b|$. Note that $f(x) + a = f(g(f(x))) = f(x + b)$, thus $f(x + b) = f(x) + a$. Similarly we get $g(x + a) = g(x) + b$. For every $1 \\le i \\le  a - 1$ we have $f(g(i)) = i + a$ and since $|a| > |b|$ pigeonhole principle yields there exist $i \\neq j$ such that $b \\mid g(i) - g(j)$. Note that $g(i) \\neq g(j)$, otherwise we get $i + a  = j + a$, a contradiction. Hence $a-1 \\ge |i-j| = |f(g(i)) - f(g(j))| \\ge a$, a contradition. Thus $|a| = |b|$. If $a = b$, take $f(x) = x$ and $g(x) = x + a$ and if $b = -a$, then take $f(x) = -x$ and $g(x) = -x + a$. This completes proof. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "kamatadu",
+                "id": 784223
+            },
+            "post_number": 103,
+            "attachments": [],
+            "date": {
+                "str": "Dec 31, 2023, 10:34 AM",
+                "year": 2023,
+                "month": 12,
+                "day": 31,
+                "hour": 10,
+                "minute": 34,
+                "formatted": "31.12.2023 10:34"
+            },
+            "text": "The solutions are $(a,b) = (t,-t)$ and $(t,t)$ for $t\\in \\mathbb Z$.\n\nThe construction for $(a,b) = (t,-t)$ is as follows,\n\\[ f(x) = -x + \\left\\lfloor \\frac{t}{2} \\right\\rfloor,\\qquad\\ g(x) = -x + \\left\\lfloor \\frac{t+1}{2} \\right\\rfloor. \\]\nThe construction for $(a,b) = (t,t)$ is as follows,\n\\[ f(x) = x + \\left\\lfloor \\frac{t}{2} \\right\\rfloor,\\qquad\\ g(x) = x+\\left\\lfloor \\frac{t+1}{2} \\right\\rfloor. \\]\nNow we show that these are the only ones. Otherwise FTSOC assume WLOG $|b|>|a|$. Now $g(f(g(x))) = g(x) + b = g(x+a) \\implies g(x+a) = g(x) + b$. Similarly $f(x+b) = f(x) + a$.\n\nNow note that $f$ and $g$ both are bijective. Also note that $a=0 \\implies b=0$. So assume $a,b\\neq 0$.\n\nConsider the following set, $\\left\\{f(b-1),f(b-2),\\ldots, f(0)\\right\\}$. It has $|b|$ elements. So by PHP, there exists two elements with the same modulo $\\pmod{a}$. Let these elements be $f(i)$ and $f(j)$.\n\nSo we have $f(i) \\equiv f(j) \\pmod{a}$. But note that $f(i+b) = f(i)+a$ and $f(i+2b) = f(i) + 2a$. So we can generate the entire set $\\left\\{a\\mathbb Z + f(i)\\right\\}$ of numbers that are $\\equiv f(i) \\pmod{a}$ like this.\n\nBut hen we must have that $f(j) \\in \\left\\{a\\mathbb Z + f(i)\\right\\}$.\n\nSo let $f(j) = f(i) + ka = f(i+kb)$. Now since $f$ is injective, we must have $j = i + kb\\implies j\\equiv i \\pmod{b} \\implies b\\mid j - i \\implies b \\le |i-j|$ as $i\\neq j$.\n\nNow note that $i\\neq j \\implies 0 < |i-j| < b$ which is a contradiction and we are done. "
+        },
+        {
+            "author": {
+                "name": "AshAuktober",
+                "id": 1032579
+            },
+            "post_number": 104,
+            "attachments": [],
+            "date": {
+                "str": "Feb 18, 2024, 7:40 AM",
+                "year": 2024,
+                "month": 2,
+                "day": 18,
+                "hour": 7,
+                "minute": 40,
+                "formatted": "18.02.2024 07:40"
+            },
+            "text": "We claim the only solutions are $(a, b) = (t, t)$ and $(a, b) = (t, -t)$, obtained from the functions $(f(x), g(x)) = (x+1, x+t-1), (-x+1, -x-t+1)$ respectively. Now we prove $(t, t)$ and $(t, -t)$ are the only possibilities.\nObserve that clearly $f$ and $g$ are surjective. Also observe that $$g(f(g(x))) = g(x+a) = g(x) + b  \\cdots (1)$$and $$f(g(f(x))) = f(x+b) = f(x) + a  \\cdots    (2)$$.\n\nClearly if $a = 0$ then $b= 0$, so assume this to not be the case.\n\nLet us analyse $(1)$; particularly $$g(x+a) = g(x) + b.$$Observe that each residue of $x$ mod $|a|$ corresponds to a (not necessarily distinct) residue of $g(x)$ mod $|b|$. As $g$ is surjective, all residue classes of $g(x)$ mod $|b|$ have to be accounted for, so $|a| \\ge |b|$.\nFrom similar analysis of $(2)$ we get that $|b| \\ge |a|$. Therefore $|a| = |b|$, leading to the above pairs. $\\square$"
+        },
+        {
+            "author": {
+                "name": "meduh6849",
+                "id": 958817
+            },
+            "post_number": 105,
+            "attachments": [],
+            "date": {
+                "str": "Mar 13, 2024, 6:48 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 13,
+                "hour": 18,
+                "minute": 48,
+                "formatted": "13.03.2024 18:48"
+            },
+            "text": "Hypothetically:\nWould proving a=b, but being an absolute idiot and neglecting:\n1) a=-b\n2) saying a must be even (and providing a construction for a=b=2k)\ngive 5 points?"
+        },
+        {
+            "author": {
+                "name": "setts",
+                "id": 1128906
+            },
+            "post_number": 106,
+            "attachments": [],
+            "date": {
+                "str": "Mar 13, 2024, 8:05 PM",
+                "year": 2024,
+                "month": 3,
+                "day": 13,
+                "hour": 20,
+                "minute": 5,
+                "formatted": "13.03.2024 20:05"
+            },
+            "text": "Yeah I think they would give 5 points."
+        },
+        {
+            "author": {
+                "name": "Markas",
+                "id": 922843
+            },
+            "post_number": 107,
+            "attachments": [],
+            "date": {
+                "str": "Aug 20, 2024, 10:57 PM",
+                "year": 2024,
+                "month": 8,
+                "day": 20,
+                "hour": 22,
+                "minute": 57,
+                "formatted": "20.08.2024 22:57"
+            },
+            "text": "We will show that only a = b and a = -b work. If a = b we can take $f(x) \\equiv x+a$ and $g(x) \\equiv x$ and if a = -b we can have $f(x) \\equiv -x+a$ and $g(x) = -x$. Now we should prove these are the only ones that work. Obviously f and g are surjective since x+a and x+b go trough all values. Now we will prove that f and g are injective too. Let $f(c) = f(d)$ $\\Rightarrow$ $g(f(c)) = g(f(d))$ $\\Rightarrow$ c+b = d+b $\\Rightarrow$ c = d $\\Rightarrow$ f is injective. The same way let $g(c) = g(d)$ $\\Rightarrow$ $f(g(c)) = f(g(d))$ $\\Rightarrow$ c+a = d+a $\\Rightarrow$ c = d $\\Rightarrow$ g is injective $\\Rightarrow$ we get that f and g are bijective. Now using this, we get that $f(x+b) = f(g(f(x))) = f(x) + a$ and similarly $g(x+a) = g(f(g(x))) = g(x) + b$. If a = 0, or b = 0, then a = b = 0.\n\nSince g is surjective, g covers all residues $\\pmod b$. Also if $x\\equiv y\\pmod a$, then $g(x)\\equiv g(y)\\pmod b$ since if otherwise there exist k such that $k \\equiv x\\pmod b$ for which $f(k) = f(y)$, which violates the injectivity $\\Rightarrow$ g covers max a residues $\\pmod b$ $\\Rightarrow$ $|a|\\ge |b|$. Similarly since f is surjective, f covers all residues $\\pmod a$. If $x\\equiv y\\pmod b$, then $f(x)\\equiv f(y)\\pmod a$ $\\Rightarrow$ f covers max b residues $\\pmod a$ $\\Rightarrow$ $|b|\\ge |a|$ $\\Rightarrow$ by $|a|\\ge |b|$ and  $|b|\\ge |a|$ we get that $|a|=|b|$ must be true $\\Rightarrow$  a = b and a = -b are the only solutions and we showed they work so we are ready."
+        },
+        {
+            "author": {
+                "name": "Mathandski",
+                "id": 421556
+            },
+            "post_number": 108,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/d/f/d66c2a730ab04c80df43b51ed51d06e6432bdf.png",
+                    "name": "Screenshot 2024-09-17 125822.png"
+                }
+            ],
+            "date": {
+                "str": "Dec 13, 2024, 11:29 PM",
+                "year": 2024,
+                "month": 12,
+                "day": 13,
+                "hour": 23,
+                "minute": 29,
+                "formatted": "13.12.2024 23:29"
+            },
+            "text": "I initially forgot about $a = -b$"
+        },
+        {
+            "author": {
+                "name": "Saucepan_man02",
+                "id": 771140
+            },
+            "post_number": 109,
+            "attachments": [],
+            "date": {
+                "str": "Jan 17, 2025, 2:28 PM",
+                "year": 2025,
+                "month": 1,
+                "day": 17,
+                "hour": 14,
+                "minute": 28,
+                "formatted": "17.01.2025 14:28"
+            },
+            "text": "We claim that the only possible solutions are $|a|=|b|$. Note that $a=0$ iff $b=0$.\n\nNotice that: $f, g$ are injective and surjective functions. Therefore, $f, g$ are bijective functions also.\n\nNotice that: $f(g(f(x)) = f(x)+a = f(x+b)$. Thus, $f$ maps bijection from $\\{0, 1 , \\cdots, |b|-1 \\}$ to $\\{0, 1, \\cdots, |a|- 1\\}$. Thus: $|a|=|b|$.\n\nExtension:\nFor $|a|=|b|=n \\neq 0$, the value of $f$ is uniquely determined by $f(0), f(1), \\cdots, f(n-1)$. Note that $f$ is invertible and thus: $g(x)=f^{-1}(x)+b$."
+        }
+    ]
+}

@@ -1,0 +1,337 @@
+{
+    "source": "",
+    "tags": [
+        "induction",
+        "combinatorics",
+        "IMO Shortlist",
+        "invariant",
+        "game"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "April",
+                "id": 22793
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 5, 2010, 2:47 PM",
+                "year": 2010,
+                "month": 7,
+                "day": 5,
+                "hour": 14,
+                "minute": 47,
+                "formatted": "05.07.2010 14:47"
+            },
+            "text": "For any integer $n\\geq 2$, we compute the integer $h(n)$ by applying the following procedure to its decimal representation. Let $r$ be the rightmost digit of $n$.\n\nIf $r=0$, then the decimal representation of $h(n)$ results from the decimal representation of $n$ by removing this rightmost digit $0$.\nIf $1\\leq r \\leq 9$ we split the decimal representation of $n$ into a maximal right part $R$ that solely consists of digits not less than $r$ and into a left part $L$ that either is empty or ends with a digit strictly smaller than $r$. Then the decimal representation of $h(n)$ consists of the decimal representation of $L$, followed by two copies of the decimal representation of $R-1$. For instance, for the number $17,151,345,543$, we will have $L=17,151$, $R=345,543$ and $h(n)=17,151,345,542,345,542$.\n\nProve that, starting with an arbitrary integer $n\\geq 2$, iterated application of $h$ produces the integer $1$ after finitely many steps.\n\nProposed by Gerhard Woeginger, Austria"
+        },
+        {
+            "author": {
+                "name": "kevinatcausa",
+                "id": 3590
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 7, 2010, 2:29 AM",
+                "year": 2010,
+                "month": 7,
+                "day": 7,
+                "hour": 2,
+                "minute": 29,
+                "formatted": "07.07.2010 02:29"
+            },
+            "text": "Interesting separate question: Are there any good estimates on the number of applications of $h$ to reach $1$ from the initial sequence $19$ (or more generally $1k$, assuming we extend the procedure to sequences instead of digits)?"
+        },
+        {
+            "author": {
+                "name": "pythag011",
+                "id": 30008
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jul 8, 2010, 11:31 AM",
+                "year": 2010,
+                "month": 7,
+                "day": 8,
+                "hour": 11,
+                "minute": 31,
+                "formatted": "08.07.2010 11:31"
+            },
+            "text": "I have a solution that seems to imply that this problem is too easy for C8, so it's probably wrong...\n\nSketch[hide]First, we prove that if n is of the form A0B, where A and B are sequences of digits, then this procedure reaches 1 if and this procedure would reach 1 if n was A or B. (if A, B are empty, this counts as reaching 1.) This is fairly simple.\n\nThen, notice that if the last digit of n is 1, then we can essentially delete the 1. This is proven with the previous fact.\n\nThen, we use this to prove that the first fact, but this time N is of the form A1B.\n\nWe repeat this until we get the first fact for N of form AkB for all digits k, and this kills the problem.[/hide]"
+        },
+        {
+            "author": {
+                "name": "daniel73",
+                "id": 31917
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2010, 10:54 AM",
+                "year": 2010,
+                "month": 7,
+                "day": 9,
+                "hour": 10,
+                "minute": 54,
+                "formatted": "09.07.2010 10:54"
+            },
+            "text": "\n\npythag011 wrote:\nI have a solution that seems to imply that this problem is too easy for C8, so it's probably wrong...\n\nSketch[hide]First, we prove that if n is of the form A0B, where A and B are sequences of digits, then this procedure reaches 1 if and this procedure would reach 1 if n was A or B. (if A, B are empty, this counts as reaching 1.) This is fairly simple.\n\nThen, notice that if the last digit of n is 1, then we can essentially delete the 1. This is proven with the previous fact.\n\nThen, we use this to prove that the first fact, but this time N is of the form A1B.\n\nWe repeat this until we get the first fact for N of form AkB for all digits k, and this kills the problem.[/hide]\n\n\nI think your idea is ok, though I have tried to make it work for a while, with no luck; the problem starts when all your digits are relatively large, I have found it quite hard to formulate adequately your idea into an actual proof.\n\nI have however a different proof:\n\nClick to reveal hidden text[hide]Take any number, and perform the following switches consecutively: for any non-empty string of $9$'s, consisting of $m\\geq1$ $9$'s such that the next digits before or after the string of $9$'s are less than $9$ or do not exist, substitute them by $k^m$ digits $8$, where $k$ is a value yet to be found.  Repeat for all strings of $9$'s untill no digit $9$ is left in the number.  Perform now the same substitution of $8$'s into $7$'s, then of $7$'s into $6$'s, and so on, until you get a string of (a LOT of) digits $0$.  We say that $\\ell(n)$, where $n$ is the original number, is the length of the string of $0$'s obtained after all substitutions.\n\nWe now show that $\\ell(h(n))<\\ell(n)$ for an appropriate value of $k$; Let $d+1$ be the last digit of $n$, or $R=S(d+1)$, where $S$ is the (possibly empty) string resulting from taking out the digit $d+1$ at the end of $R$.  Since the last digit of $L$ is at most $d$, we can perform all substitutions of $9$ into $8$, $8$ into $7$,...,$d+1$ into $d$ independently in $L$ and $R$.  Assume therefore that substitutions down to $d+2$'s into $d+1$'s result in $S$ having $M$ digits $d+1$, or substitutions down to $d$ result in $R$ becoming a string of $k^{M+1}$ digits $d$, but $(R-1)(R-1)$ becomes $M$ digits $d+1$ followed by $d$ followed by $M$ digits $d+1$ followed by $d$, or $2k^M+2$ digits $d$.  It suffices to take $k$ such that $k^{M+1}>2k^M+2$ for all non-negative integer $M$, obtained for example with $k=5$ ($k=4$ is not good for $M=0$).  Therefore, $\\ell(n)$, which is an integer, decreases each time $h$ is applied, or the process necessarily ends...\n\nNote therefore that the number of steps needed, for example, to go from $3$ to $1$ is estimated by this process to be in the order of ${k^{k^k}}$, and for $9$, the tower of $k$'s has $9$ floors... wild!  This is actually quite overstated, because except when $R=d+1$, we may take a smaller value of $k$ and still make it work, but the number will be quite huge anyway, and increasing not so much with the length of $n$, but with the presence of large strings of large digits inside $n$...\n\nEdit: made a mistake, you need just $k=3$; this is clearly good when $M\\geq1$ because $3^{M+1}=3\\cdot3^M\\geq2\\cdot3^M+3$, and for $M=0$, the case is different; you get $k$ digits $d$ when substituting $R$, and $2$ digits $d$ for $(R-1)(R-1)$, or $k=3$ also works...[/hide]"
+        },
+        {
+            "author": {
+                "name": "dysfunctionalequations",
+                "id": 45289
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Aug 12, 2010, 3:35 AM",
+                "year": 2010,
+                "month": 8,
+                "day": 12,
+                "hour": 3,
+                "minute": 35,
+                "formatted": "12.08.2010 03:35"
+            },
+            "text": "Click to reveal hidden text[hide]It is not difficult to see that we can interpret the numbers merely as strings of digits (possibly $>9$). The conclusion, then, is equivalent to the assertion that any string of digits will eventually turn into the empty string $S$ of digits.\n\nLet $C(a,b)$ be the result from concatenating the digits of $a$ and $b$. Let $I(a)$ be the result from incrementing all the digits of $a$. Then, the following two statements are true:\n\nLemma 1. If $a, b$ are strings of digits such that finitely many applications of $h$ on $a, b$ produce $S$, then finitely many applications of $h$ on $C(C(a, 0), b)$ produce $S$.\n\nProof. We induct on the number $k$ of applications of $h$ it takes to change $b$ into $S$.\n\nThe base case $k=0$ is trivial: we have $b = S$ and $C(C(a, 0), b) = C(a, 0)$, so $h(C(C(a, 0), b)) = a$, which by assumption changes into $S$ after finitely many applications of $h$.\n\nFor the inductive step, note that if $b \\neq S$, then $h(C(C(a, 0), b)) = C(C(a, 0), h(b))$, which changes into $S$ after finitely many applications of $h$ by the inductive hypothesis. The induction is complete.\n\nLemma 2. If $a$ is a string of digits such that finitely many applications of $h$ on $a$ produce $S$, then finitely many applications of $h$ on $I(a)$ produce $S$.\n\nProof. We induct on the number $k$ of applications of $h$ it takes to change $a$ into $S$.\n\nThe base case $k = 0$ is trivial: in this case we have $a = S$ and $I(a) = S$.\n\nIf $k > 0$, then we have that if the final digit of $a$ is nonzero, $h(I(a)) = I(h(a))$, which changes into $S$ after finitely many applications of $h$ by the inductive hypothesis. Else, we have $h(I(a)) = C(C(I(h(a)), 0),C(I(h(a)), 0))$, which changes into $S$ after finitely many applications of $h$ by the inductive hypothesis and lemma 1. The induction is complete.\n\nWith these two lemmas, it is easy to finish the problem by induction on the largest digit of $n$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "Luckytoilet",
+                "id": 81949
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Aug 14, 2010, 9:57 PM",
+                "year": 2010,
+                "month": 8,
+                "day": 14,
+                "hour": 21,
+                "minute": 57,
+                "formatted": "14.08.2010 21:57"
+            },
+            "text": "An extension to this problem - how many steps does it actually take to get to \"1\"? If you write a program to brute force it, you will get $7$ steps for \"2\" and $206$ steps for \"3\". With some DP I get $282010037162402640940473134964124459341$ steps for \"4\".\n\nHow many steps does it take for \"5\" or higher?"
+        },
+        {
+            "author": {
+                "name": "MathPanda1",
+                "id": 223099
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Oct 22, 2014, 4:39 AM",
+                "year": 2014,
+                "month": 10,
+                "day": 22,
+                "hour": 4,
+                "minute": 39,
+                "formatted": "22.10.2014 04:39"
+            },
+            "text": "\n\nApril wrote:\nFor any integer $n\\geq 2$, we compute the integer $h(n)$ by applying the following procedure to its decimal representation. Let $r$ be the rightmost digit of $n$.\n\nIf $r=0$, then the decimal representation of $h(n)$ results from the decimal representation of $n$ by removing this rightmost digit $0$.\nIf $1\\leq r \\leq 9$ we split the decimal representation of $n$ into a maximal right part $R$ that solely consists of digits not less than $r$ and into a left part $L$ that either is empty or ends with a digit strictly smaller than $r$. Then the decimal representation of $h(n)$ consists of the decimal representation of $L$, followed by two copies of the decimal representation of $R-1$. For instance, for the number $17,151,345,543$, we will have $L=17,151$, $R=345,543$ and $h(n)=17,151,345,542,345,542$.\n\nProve that, starting with an arbitrary integer $n\\geq 2$, iterated application of $h$ produces the integer $1$ after finitely many steps.\n\nProposed by Gerhard Woeginger, Austria\n\nThe underlined: Does this mean that an iterated application of $h$ will soon produce the number $1$ or a number with the digit $1$?"
+        },
+        {
+            "author": {
+                "name": "JBL",
+                "id": 1430
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Oct 22, 2014, 3:42 PM",
+                "year": 2014,
+                "month": 10,
+                "day": 22,
+                "hour": 15,
+                "minute": 42,
+                "formatted": "22.10.2014 15:42"
+            },
+            "text": "Unambiguously the former."
+        },
+        {
+            "author": {
+                "name": "MathPanda1",
+                "id": 223099
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Oct 23, 2014, 6:21 PM",
+                "year": 2014,
+                "month": 10,
+                "day": 23,
+                "hour": 18,
+                "minute": 21,
+                "formatted": "23.10.2014 18:21"
+            },
+            "text": "Of course. It just looked too unbeliveable and surprising that iterated applications of $h$ could produce $1$. I guess it doesn't look as surprising now since one only has to prove that the process will terminate."
+        },
+        {
+            "author": {
+                "name": "MathPanda1",
+                "id": 223099
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Oct 26, 2014, 3:18 PM",
+                "year": 2014,
+                "month": 10,
+                "day": 26,
+                "hour": 15,
+                "minute": 18,
+                "formatted": "26.10.2014 15:18"
+            },
+            "text": "\n\ndaniel73 wrote:\nClick to reveal hidden text[hide]Take any number, and perform the following switches consecutively: for any non-empty string of $9$'s, consisting of $m\\geq1$ $9$'s such that the next digits before or after the string of $9$'s are less than $9$ or do not exist, substitute them by $k^m$ digits $8$, where $k$ is a value yet to be found.  Repeat for all strings of $9$'s untill no digit $9$ is left in the number.  Perform now the same substitution of $8$'s into $7$'s, then of $7$'s into $6$'s, and so on, until you get a string of (a LOT of) digits $0$.  We say that $\\ell(n)$, where $n$ is the original number, is the length of the string of $0$'s obtained after all substitutions.\n\nWe now show that $\\ell(h(n))<\\ell(n)$ for an appropriate value of $k$; Let $d+1$ be the last digit of $n$, or $R=S(d+1)$, where $S$ is the (possibly empty) string resulting from taking out the digit $d+1$ at the end of $R$.  Since the last digit of $L$ is at most $d$, we can perform all substitutions of $9$ into $8$, $8$ into $7$,...,$d+1$ into $d$ independently in $L$ and $R$.  Assume therefore that substitutions down to $d+2$'s into $d+1$'s result in $S$ having $M$ digits $d+1$, or substitutions down to $d$ result in $R$ becoming a string of $k^{M+1}$ digits $d$, but $(R-1)(R-1)$ becomes $M$ digits $d+1$ followed by $d$ followed by $M$ digits $d+1$ followed by $d$, or $2k^M+2$ digits $d$.  It suffices to take $k$ such that $k^{M+1}>2k^M+2$ for all non-negative integer $M$, obtained for example with $k=5$ ($k=4$ is not good for $M=0$).  Therefore, $\\ell(n)$, which is an integer, decreases each time $h$ is applied, or the process necessarily ends...\n\nNote therefore that the number of steps needed, for example, to go from $3$ to $1$ is estimated by this process to be in the order of ${k^{k^k}}$, and for $9$, the tower of $k$'s has $9$ floors... wild!  This is actually quite overstated, because except when $R=d+1$, we may take a smaller value of $k$ and still make it work, but the number will be quite huge anyway, and increasing not so much with the length of $n$, but with the presence of large strings of large digits inside $n$...\n\nEdit: made a mistake, you need just $k=3$; this is clearly good when $M\\geq1$ because $3^{M+1}=3\\cdot3^M\\geq2\\cdot3^M+3$, and for $M=0$, the case is different; you get $k$ digits $d$ when substituting $R$, and $2$ digits $d$ for $(R-1)(R-1)$, or $k=3$ also works...[/hide]\n\nWhat is the motivation for $\\ell(n)$?"
+        },
+        {
+            "author": {
+                "name": "daniel73",
+                "id": 31917
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Nov 2, 2014, 8:24 PM",
+                "year": 2014,
+                "month": 11,
+                "day": 2,
+                "hour": 20,
+                "minute": 24,
+                "formatted": "02.11.2014 20:24"
+            },
+            "text": "\n\nMathPanda1 wrote:\n\ndaniel73 wrote:\nClick to reveal hidden text[hide]Take any number, and perform the following switches consecutively: for any non-empty string of $9$'s, consisting of $m\\geq1$ $9$'s such that the next digits before or after the string of $9$'s are less than $9$ or do not exist, substitute them by $k^m$ digits $8$, where $k$ is a value yet to be found.  Repeat for all strings of $9$'s untill no digit $9$ is left in the number.  Perform now the same substitution of $8$'s into $7$'s, then of $7$'s into $6$'s, and so on, until you get a string of (a LOT of) digits $0$.  We say that $\\ell(n)$, where $n$ is the original number, is the length of the string of $0$'s obtained after all substitutions.\n\nWe now show that $\\ell(h(n))<\\ell(n)$ for an appropriate value of $k$; Let $d+1$ be the last digit of $n$, or $R=S(d+1)$, where $S$ is the (possibly empty) string resulting from taking out the digit $d+1$ at the end of $R$.  Since the last digit of $L$ is at most $d$, we can perform all substitutions of $9$ into $8$, $8$ into $7$,...,$d+1$ into $d$ independently in $L$ and $R$.  Assume therefore that substitutions down to $d+2$'s into $d+1$'s result in $S$ having $M$ digits $d+1$, or substitutions down to $d$ result in $R$ becoming a string of $k^{M+1}$ digits $d$, but $(R-1)(R-1)$ becomes $M$ digits $d+1$ followed by $d$ followed by $M$ digits $d+1$ followed by $d$, or $2k^M+2$ digits $d$.  It suffices to take $k$ such that $k^{M+1}>2k^M+2$ for all non-negative integer $M$, obtained for example with $k=5$ ($k=4$ is not good for $M=0$).  Therefore, $\\ell(n)$, which is an integer, decreases each time $h$ is applied, or the process necessarily ends...\n\nNote therefore that the number of steps needed, for example, to go from $3$ to $1$ is estimated by this process to be in the order of ${k^{k^k}}$, and for $9$, the tower of $k$'s has $9$ floors... wild!  This is actually quite overstated, because except when $R=d+1$, we may take a smaller value of $k$ and still make it work, but the number will be quite huge anyway, and increasing not so much with the length of $n$, but with the presence of large strings of large digits inside $n$...\n\nEdit: made a mistake, you need just $k=3$; this is clearly good when $M\\geq1$ because $3^{M+1}=3\\cdot3^M\\geq2\\cdot3^M+3$, and for $M=0$, the case is different; you get $k$ digits $d$ when substituting $R$, and $2$ digits $d$ for $(R-1)(R-1)$, or $k=3$ also works...[/hide]\n\nWhat is the motivation for $\\ell(n)$?\n\n\nA typical method to solve this kind of problems. Whenever you have a problem where you iterate from one state to the next (in this case the states would be $n,h(n),h(h(n)),\\dots$), you find a way to assign a non-negative integer to each state (in this case $\\ell(n)$) so that in each iteration, the integer decreases. Regardless of how large the initial integer is, if it must always be non-negative, and if it always decreases, then necessarily after a finite number of steps (at most equal to the initial integer, and though it may be very large, as in this problem), you would \"reach $0$\", ie the process would end after a finite number of steps. Since passing through the state \"$1$\" is necessary for the process to finish, then $1$ will be reached after a finite number of steps. There are many Olympiad problems solvable through this method, although my favorite of this kind is still problem 3 in IMO 1986."
+        },
+        {
+            "author": {
+                "name": "bern-1-16-4-13",
+                "id": 330028
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Jan 22, 2017, 3:50 PM",
+                "year": 2017,
+                "month": 1,
+                "day": 22,
+                "hour": 15,
+                "minute": 50,
+                "formatted": "22.01.2017 15:50"
+            },
+            "text": "\n\npythag011 wrote:\nI have a solution that seems to imply that this problem is too easy for C8, so it's probably wrong...\n\nSketch[hide]First, we prove that if n is of the form A0B, where A and B are sequences of digits, then this procedure reaches 1 if and this procedure would reach 1 if n was A or B. (if A, B are empty, this counts as reaching 1.) This is fairly simple.\n\nThen, notice that if the last digit of n is 1, then we can essentially delete the 1. This is proven with the previous fact.\n\nThen, we use this to prove that the first fact, but this time N is of the form A1B.\n\nWe repeat this until we get the first fact for N of form AkB for all digits k, and this kills the problem.[/hide]\n\n\nMy solution is almost the same, besides what you said can be written in a very fast and direct way if we exploit induction on the maximal digit in the decimal representation of $n$. Infact when you say that we can delete the last digit if it is $1$, then, noting that $1$ behaves as a $0$, we can decrease by $1$ all digits of the initial number $n$ (we supposed $WLOG$ it didn't have any $0$s), so now we can apply the induction hypotesis.\n\nThe basic case of induction is trivial (we can even consider $n=0$ as the basic case, it suffices to see that the thesis of the problem is equivalent to show that the iterated application of $h$ produces the integer $0$)."
+        },
+        {
+            "author": {
+                "name": "mathcool2009",
+                "id": 56076
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Jul 25, 2017, 5:49 AM",
+                "year": 2017,
+                "month": 7,
+                "day": 25,
+                "hour": 5,
+                "minute": 49,
+                "formatted": "25.07.2017 05:49"
+            },
+            "text": "Abuse of Notation. We will treat $r,L,R$ as functions of $n$. Thus, the values of $r,L,R$ always depend on the value of $n$.\n\nLet $\\mathbb{Z}_2$ denote the set of integers that are at least 2, and let $\\mathbb{Z}_1$ denote the set of integers that are at least 1. For any function $f : \\mathbb{Z}_2 \\rightarrow \\mathbb{Z}_1$, we will call $f$ a tank if, for all $n \\ge 2$, iterated application of $f$ produces the integer $1$ after finitely many steps. For $n \\ge 2$, we will call $n$ a bomb if iterated application of $f$ on $n$ does not produce the integer $1$ in finitely many steps. It's obvious that $h$ is a function from $\\mathbb{Z}_2$ to $\\mathbb{Z}_1$. Our goal is to show that $h$ is a tank. To do so, we will define the following functions $h_i : \\mathbb{Z}_2 \\rightarrow \\mathbb{Z}_1$ for $0 \\le i \\le 9$:\n\nIf $r = 0$, then the decimal representation of $h_i(n)$ results from the decimal representation of $n$ by removing this rightmost digit $0$.\nIf $1 \\le r \\le i$, then the decimal representation of $h_i(n)$ results from the decimal representation of $n$ by replacing the rightmost digit $r$ with the digit $r-1$.\nIf $r > i$, the decimal representation of $h_i(n)$ consists of the decimal representation of $L$, followed by two copies of the decimal representation of $R-1$.\n\nIt's clear that $h = h_0$. The following Lemma constitutes the core of this problem:\n\nLemma 1. If $h_{i+1}$ is a tank, then $h_i$ is a tank.\nProof. Note that $h_{i+1}(n)$ and $h_i(n)$ agree unless $r = i+1$, in which case $h_{i+1}(n)$ consists of the decimal representation of $L$ followed by the decimal representation of $R-1$, and $h_i(n)$ consists of the decimal representation of $L$ followed by two copies of the decimal representation of $R-1$.\n\nIn a number $n$, let $d$ be one of its digits. Define $d$ to be a block if $0 \\le d \\le i$. Note that a block can never be part of $R$ under either $h_{i+1}$ or $h_i$. This means that the digits to the left of the block will not change until the block becomes the rightmost digit. Define the left part $A$ such that it consists of the digits strictly to the left of the block and the right part $B$ such that it consists of the digits strictly to the right of the block. Then applying either $h_{i+1}$ or $h_i$ to $n$ will yield the same result as $A$ prepended to the result of applying (respectively) $h_{i+1}$ or $h_i$ to $B$.\n\nNow assume that $h_{i+1}$ is a tank. We will show that $h_i$ is a tank; i.e. there does not exist $n$ such that $n$ is a bomb under $h_i$. We will prove that such $n$ does not exist by induction on $k$, the number of times $r = i+1$ happens while iteratively applying $h_{i+1}$ to $n$. (Since $h_{i+1}$ is a tank, $k$ is finite.) Our inductive hypothesis will be that, for any given $k$, $n$ is not a bomb under $h_i$.\n\nOur base case is $k = 0$. This implies that $h_{i+1}$ and $h_i$ always agree when iteratively applied to $n$, so $n$ is not a bomb under $h_i$.\n\nFor the inductive step, suppose that the inductive hypothesis is true for $k = s$, where $s \\ge 0$. We will prove the inductive hypothesis for $k = s+1$. Let $n',L',R'$ be the values of $n,L,R$ respectively at the earliest point where $r = i+1$ happens (so the units digit of $n'$ is $i + 1$). Note that the units digit of $L'$ is a block, or $L'$ is empty. Additionally, the units digit of $R'-1$ is a block. Note that $h_{i+1}(n')$ consists of $L'$ followed by $R'-1$, while $h_i(n')$ consists of $L'$ followed by $R'-1$ followed by $R' - 1$. By the inductive hypothesis, $h_{i+1}(n')$ is not a bomb under $h_i$. By the aforementioned behavior of blocks, under $h_i$, $R'-1$ will eventually disappear, and then $L'$ will eventually disappear. But this means that $h_i(n')$ is not a bomb under $h_i$, so $n$ is not a bomb under $h_i$ as desired. This completes the induction. $\\blacksquare$\n\nAnd now we are done, since\n\nLemma 2. $h_9$ is a tank.\nProof. Note that $h_9(n) < n$ for all $n$. This immediately implies that iterated application of $h_9$ will produce the integer $1$ after finitely many steps, as desired. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "suli",
+                "id": 193803
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Aug 2, 2017, 4:42 AM",
+                "year": 2017,
+                "month": 8,
+                "day": 2,
+                "hour": 4,
+                "minute": 42,
+                "formatted": "02.08.2017 04:42"
+            },
+            "text": "Call a number terminating if iterated application of $h$ produces $1$ after finitely many steps.\n\nFirst, some easy observations:\n\nLemma 1. If $M$ and $N$ are terminating, then the concatenation $M0N$ is also terminating.\n\nProof. Let $N = n_1 \\rightarrow n_2 \\rightarrow n_3 \\rightarrow \\dots \\rightarrow n_k = 1$ be the sequence of iterations of $h$ applied to $N$ that result in $1$. Then it is easy to see that $M0$ must be part of the $L$ whenever the rightmost digit of $M0n_i$ is at least $1$, and removing a trailing zero from $M0n_i$ does not affect the $M0$ part. Therefore we have $M0N = M0n_1 \\rightarrow M0n_2 \\rightarrow M0n_3 \\rightarrow \\dots \\rightarrow M0n_k = M0$ as well. Then $M0 \\rightarrow M \\rightarrow \\dots \\rightarrow 1$ since $M$ is terminating, so $M0N$ is terminating as well.\n\nTherefore, by induction, we may partition any $N$ into groups separated by zeroes and to prove $N$ is terminating, it suffices to prove that each group is terminating. Hence, it suffices to prove that numbers containing no zero are terminating. Call such numbers buoyant.\n\nLemma 2. If $L$ is buoyant and terminating, then so is $L1$.\n\nProof. $L1 \\rightarrow L0L0 \\rightarrow L0L$. But $L$ is terminating, so $L0L$ and $L1$ are also terminating.\n\nFor a buoyant $N$, define $d(N)$ to be the number (possibly with leading $0$'s) formed by subtracting $1$ from each digit of the decimal representation of $N$. (For instance, $d(12345) = 01234$.) The argument of Lemma 1 shows that the leading zeroes are irrelevant when considering whether a number terminates.\n\nLemma 3. If $N$ is buoyant and $d(N)$ is terminating, then $N$ is also terminating.\n\nProof. Let $d(N) = d(n_1) \\rightarrow d(n_2) \\rightarrow d(n_3) \\rightarrow \\dots d(n_k) = d(111\\dots 12) = 000\\dots01$ be the sequence of iterations applied to $d(N)$ that result in $1$, keeping leading zeroes. (We add $1$ to each digit in the sequence to form the $n_i$. This is allowed since the largest digit in $d(n_i)$ is a non-increasing sequence, hence at most $8$.) We claim that $n_i$ is terminating by reverse induction. Base case is that $n_k = 111\\dots 12$ is terminating. This is clear since $11\\dots 12 \\rightarrow 11\\dots11$, the last of which is terminating by Lemma 2.\n\nInductive step: Suppose $n_{i+1}$ is terminating. Consider $d(n_i) \\rightarrow d(n_{i+1})$. If the last digit of $d(n_i)$ is $0$, then the last digit of $n_i$ is $1$. Also $d(n_i) = d(n_{i+1})0$, so $n_i = n_{i+1}1$. Thus $n_i = n_{i+1}1$, which is terminating by Lemma 2. If the last digit of $d(n_i)$ is at least $1$, then the last digit of $n_i$ is at least $2$ and therefore $n_i \\rightarrow n_{i+1}$, which means both are terminating. This completes the inductive step and proves Lemma 3.\n\nWe will prove by induction on $r$ that any number with digits at most $r$ is terminating. The base case is $r = 1$, which is a result of Lemmas 1 and 2.\n\nInductive step: Suppose numbers with digits at most $r-1$ are terminating. We will prove $N$ with digits at most $r$ is terminating.\n\nFirst, it clearly suffices to show this result for buoyant $N$. Now, consider $d(N)$. If $d(N) = 00\\dots0$, then $N$ consists of only $1$'s, which is terminating by Lemma 2. Otherwise, the value of $d(N) > 0$ and it has digits at most $r-1$, so by the inductive hypothesis, it is terminating. Thus, by Lemma 3, $N$ is terminating as well, completing the inductive step and thus the proof of the main result.\n\nNotice that our method can be used to prove the result for all bases, instead of base 10."
+        },
+        {
+            "author": {
+                "name": "william122",
+                "id": 218650
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Dec 19, 2019, 4:06 PM",
+                "year": 2019,
+                "month": 12,
+                "day": 19,
+                "hour": 16,
+                "minute": 6,
+                "formatted": "19.12.2019 16:06"
+            },
+            "text": "Suppose a number is of the form $A=A_10A_20\\ldots 0A_k$, where $A_i$ are contiguous sequences of nonzero digits. Note that $h$ only affects $A_k$ as long as the $0$ before it isn't deleted. Afterwards, it only affects $A_{k-1}$ and so forth. So, as $h$ affects only the last $A_i$ at any given time, $A$ goes to 1 if $A_1,\\ldots,A_k$ all go to $0$. So, we only need to prove this question for sequences of nonzero digits.\n\nNow, the only way to get from a sequence of nonzero digits to one with a $0$ is if we go from $B=A1\\to A0A0\\to A0A$. However, by similar logic as above, $B$ goes to 1 if $A$ does. So, define a new function $g(n)$ on $n$ with nonzero digits such that $g(n)=f(n)$ if $n\\pmod{10}>1$, and if it has a trailing $1$, we just delete it. We have reduced the question to showing that iterated applications of $g$ eventually completely remove the number. In fact, this is the same question as the initial one, except we now only have 9 digits.\n\nSo, we use the same logic to get it to only 8 digits, and so forth, until we reduce the question to: Define a function $f$ to be removing the last digit from a sequence of $9$s. Show that repeated application of fs eventually turns a sequence of $9$s into nothing. Of course, this is trivial."
+        },
+        {
+            "author": {
+                "name": "SnowPanda",
+                "id": 408388
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Aug 12, 2020, 1:10 AM",
+                "year": 2020,
+                "month": 8,
+                "day": 12,
+                "hour": 1,
+                "minute": 10,
+                "formatted": "12.08.2020 01:10"
+            },
+            "text": "Solution[hide]We will view the process as acting on a string of digits, and the goal is to reach an empty string (which we call terminating - note that under the process, $1$ goes to $00$ which goes to the empty string).\n\nCall a $k$-splitting of $n$ to be separating $n$ into components separated by digits at most $k$ (so for example the $4$-splitting of $1593485472$ is $\\{59, 85, 7\\}$). Call $k$ a barrier if for any $n$ with $k$-splitting $\\{A_1, \\ldots, A_r\\}$, $n$ terminates if and only if $A_1, \\ldots, A_r$ terminate. Call $k$ removable if for any $n$ ending in $k$, $n$ terminates if and only if the number $n'$, obtained by removing last digit from $n$, terminates. Note that $0$ is removable, and if a digit is removable, then when this digit is at the end we can remove it (instead of performing step $2$ with it).\n\nClaim: If all digits at most $k$ are removable, then $k$ is a barrier.\n\nProof: Take some $n$, and suppose it has $k$-splitting $\\{A_1, \\ldots, A_r\\}$. Let the digit before $A_r$ be $x \\leq k$. Start performing the process, but whenever we encounter a digit at most $k$, we remove it from the end instead. Then we only perform step $2$ with digits greater than $k$, which means $x$ is always in $L$. So the process then behaves as if it is acting on $A_r$ alone (and preserving the rest of the number).\n\nIf $A_r$ does not terminate, then this means the process will not terminate. If $A_r$ does terminate, then eventually it gets deleted, then all digits directly before $A_r$ which are at most $k$ get deleted, and the same happens with $\\{A_1, \\ldots, A_{r - 1}\\}$. Eventually, if all of these terminate, then the process will terminate, while if one of them does not terminate then the process will get stuck at that step.\n\nClaim: If $k$ is a barrier, then $k + 1$ is removable.\n\nProof: First suppose $n$ has no digits at most $k$. Let $n = (A)(k + 1)$, where we use this to mean $n$ is $A$ with the digit $k + 1$ added in the end. Then the process results in $(A)(k)(A)(k)$. But since $k$ is a barrier, this terminates if and only if $A$ terminates.\n\nNow suppose $n$ does have digits at most $k$. Let $n$ have $k$-splitting $\\{A_1, \\ldots, A_r\\}$, where $A_r = (A)(k + 1)$ (which we use to mean that $A_r$ is $A$ with $k + 1$ added in the end). Then the resulting number has $k$-splitting $\\{A_1, \\ldots, A_{r - 1}, A, A\\}$, since the process replaces $A_r$ with $(A)(k)(A)(k)$. So $n$ terminates if and only if $A_1, \\ldots, A_{r - 1}, A$ all terminate, which is equivalent to $n$ with the last digit removed (which has this exact $k$-splitting) terminating.\n\nBut since $0$ is removable, by induction these two claims imply that every digit is removable (as there are finitely many digits). So instead of performing the process, we can just remove every number at the end, which clearly will result in the empty string.[/hide]"
+        },
+        {
+            "author": {
+                "name": "Anzoteh",
+                "id": 151964
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Jun 30, 2022, 3:34 PM",
+                "year": 2022,
+                "month": 6,
+                "day": 30,
+                "hour": 15,
+                "minute": 34,
+                "formatted": "30.06.2022 15:34"
+            },
+            "text": "Solution[hide]Let's treat the numbers (leading zeros allowed) as strings and we show that all iterations as denoted above can be reduced to empty string eventually.\nThis is would imply the problem because the only string that can lead to empty string is 0, and the only number that can lead to 00...0 ($n$ zeroes) is either $n+1$ zeroes, or $n$ zeroes followed by a 1.\n\nWe'll consider $S_k$ as the class of strings consisting the characters 0, $\\cdots k - 1$, and our task is to show that repeated iteration on strings in $S_{10}$ leads to empty string (we call this class \"reducible to $\\emptyset$\", and we could also call each string reducible to $\\emptyset$ if iterated procedure on the string leads to $\\emptyset$). We'll proceed with induction on $k$: for base case $k=1$, having $n$ zeroes means each iteration truncates the rightmost 0.\n\nNow suppose for some $k$, $S_k$ is reducible to $\\emptyset$. We wanna show the same for $S_{k+1}$. Denote, now, $\\sigma(s)$ as the string obtained by increasing all characters in $s$ by 1 (e.g. $\\sigma(\"1236\")=\"2347\"$).\n\nWe first show that every string in the form of $\\sigma(s_0)$ is reducible to $\\emptyset$ (i.e. all strings with no 0 character). We do induction on the number of steps needed for $s_0$ to become 0. Base case is where $s_0=\"0\"$ (i.e. one step), in which case $\\sigma(s_0)=\"1\"$, which gives the iteration $1\\to 00\\to 0\\to \\emptyset$.\n\nNow suppose that for all $s_0$ reducible to $\\emptyset$ in $\\le k$ steps (for some integer $k$), $\\sigma(s_0)$ is reducible to $\\emptyset$. Consider, now, $s_1$ that's reducible to $\\emptyset$ in $k+1$ steps. Denote $d$ as the last digit of $s_1$.\nWe see that:\n\n$$\nh(\\sigma(s_1))\n=\n\\begin{cases}\n  \\sigma(h(s_1)) & d\\neq 0\\\\\n  \\sigma(h(s_1)) 0 \\sigma(h(s_1)) 0 & d=0\\\\\n\\end{cases}\n$$\nIn the first case, we have $h(s_1)$ reducible to $\\emptyset$ in $k$ steps, so by induction hypothesis $\\sigma(h(s_1))$ is also reducible to $\\emptyset$ (after finite number of steps). In the second case, the next step is to remove the last 0. Thereafter: we see that the string we're at, $\\sigma(h(s_1)) 0 \\sigma(h(s_1))$, has that the first $\\sigma(h(s_1))$ will never be ``copied'' into the next iteration due to the \"0\" in the middle until this 0 has been deleted, which will only happen after the second $\\sigma(h(s_1))$ becomes $\\emptyset$. In other words, the next several iterations are mainly operated on this second copy of $\\sigma(h(s_1))$, which, again by induction hypothesis, can be reduced to $\\emptyset$ after finitely many iterations. Thus after that the middle 0 will be deleted, and eventually so will be the first $\\sigma(h(s_1))$. This completes the induction proof here.\n\nTo generalize this argument to an arbitrary string in $S_{k+1}$, we see that a general string in $S_{k+1}$ can be written as $0^*\\sigma(s_1)0^+\\sigma(s_2)0^+\\cdots 0^+\\sigma(s_m) 0^*$ where $0^*$ means zero or more occurences of 0, and $0^+$ means one or more occurences of 0. The last series of $0^*$ can be deleted; thereafter, until $\\sigma(s_m)$ is deleted, due to the separation of (at least one) zeros from $s_{m-1}$ all strings $s_{m-1}$ and before will not be copied. By our argument above $\\sigma(s_m)$ will eventually be deleted (and then so will be the $0^+$ preceding it). So we can just do the iterative analysis to delete $\\sigma(s_m), \\sigma(s_{m-1}), \\cdots, \\sigma(s_1)$ in that order (interspersed by the $0^+$ in the middle).[/hide]"
+        },
+        {
+            "author": {
+                "name": "CircleInvert",
+                "id": 584480
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Jun 11, 2023, 11:03 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 11,
+                "hour": 23,
+                "minute": 3,
+                "formatted": "11.06.2023 23:03"
+            },
+            "text": "Solved with YA, Gogobao, and The_Turtle\n\nWe claim in fact that we may repeat $R-1$ an arbitrary number of times each step, possibly changing the number of times (this means that it could increase very rapidly; for example, we could repeat it $2^i$ times where $i$ is the index in the sequence). Additionally, the digits can be any natural numbers (including 0).\n\nProof[hide]We have the following strictly decreasing invariant (which is an ordinal): define $f$ of the empty string to be $0$, and then for a string $n$ whose minimal number (digit) is $k$, define $$f(n)=\\sum_{i\\ge 0}\\omega^{\\omega^{k}*i}*(f(n_i)+1)$$where $n_i$ is the $i$th substring, where $n$ is broken up into substrings by deleting all occurences of $k$ and having the substrings be those between consecutive pairs of occurences, and these substrings are numbered starting from $0$ from right to left.[/hide]"
+        }
+    ]
+}

@@ -1,0 +1,480 @@
+{
+    "source": "IMO 2019 SL G4",
+    "tags": [
+        "geometry",
+        "IMO Shortlist",
+        "IMO Shortlist 2019",
+        "Triangle"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "parmenides51",
+                "id": 167643
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Sep 23, 2020, 2:32 AM",
+                "year": 2020,
+                "month": 9,
+                "day": 23,
+                "hour": 2,
+                "minute": 32,
+                "formatted": "23.09.2020 02:32"
+            },
+            "text": "Let $P$ be a point inside triangle $ABC$. Let $AP$ meet $BC$ at $A_1$, let $BP$ meet $CA$ at $B_1$, and let $CP$ meet $AB$ at $C_1$. Let $A_2$ be the point such that $A_1$ is the midpoint of $PA_2$, let $B_2$ be the point such that $B_1$ is the midpoint of $PB_2$, and let $C_2$ be the point such that $C_1$ is the midpoint of $PC_2$. Prove that points $A_2, B_2$, and $C_2$ cannot all lie strictly inside the circumcircle of triangle $ABC$.\n\n(Australia)"
+        },
+        {
+            "author": {
+                "name": "khina",
+                "id": 313360
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Sep 23, 2020, 2:33 AM",
+                "year": 2020,
+                "month": 9,
+                "day": 23,
+                "hour": 2,
+                "minute": 33,
+                "formatted": "23.09.2020 02:33"
+            },
+            "text": "i am overjoyed that this did not make the IMO."
+        },
+        {
+            "author": {
+                "name": "The_Turtle",
+                "id": 286474
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Sep 23, 2020, 2:33 AM",
+                "year": 2020,
+                "month": 9,
+                "day": 23,
+                "hour": 2,
+                "minute": 33,
+                "formatted": "23.09.2020 02:33"
+            },
+            "text": "A rather strange solution[hide]Affine transform such that $\\overline{B'P'} \\perp \\overline{A'C'}$ and $\\overline{C'P'} \\perp \\overline{A'B'}$, so $P'$ is the orthocenter of $\\triangle A'B'C'$. By the orthocenter reflection lemma, $A'$, $B'$, $C'$, $A_2'$, $B_2'$, $C_2'$ are concyclic, so $A$, $B$, $C$, $A_2$, $B_2$, $C_2$ lie on a common ellipse. Thus one of the points $A_2$, $B_2$, $C_2$ must lie outside the circle; otherwise, the ellipse would intersect the circle more than four times.[/hide]\n\nDiagram[hide][asy][asy]\nsize(200);\npair A = dir(120); dot(\"$A$\", A, dir(A));\npair B = dir(210); dot(\"$B$\", B, dir(B));\npair C = dir(-30); dot(\"$C$\", C, dir(C));\npair P = 0.3A + 0.3B + 0.4C; dot(\"$P$\", P, dir(P));\npair A1 = extension(A, P, B, C);\npair B1 = extension(B, P, C, A);\npair C1 = extension(C, P, A, B);\npair A2 = 2*A1 - P; dot(\"$A_2$\", A2, dir(A2));\npair B2 = 2*B1 - P; dot(\"$B_2$\", B2, dir(B2));\npair C2 = 2*C1 - P; dot(\"$C_2$\", C2, dir(C2));\ndraw(A -- B -- C -- cycle);\ndraw(A -- A2 ^^ B -- B2 ^^ C -- C2);\ndraw(circumcircle(A, B, C));\nadd(pathticks(P -- A1, s=2));\nadd(pathticks(A1 -- A2, s=2));\nadd(pathticks(P -- B1, s=2, n=2, spacing=1));\nadd(pathticks(B1 -- B2, s=2, n=2, spacing=1));\nadd(pathticks(P -- C1, s=2, n=3, spacing=1));\nadd(pathticks(C1 -- C2, s=2, n=3, spacing=1));\n\n// finds a sixth point P5 on an ellipse given five points P1, ... P5 such that P1P2 || P5P6 using Pascal's theorem\npair sixthPoint(pair P1, pair P2, pair P3, pair P4, pair P5) {\n\tpair X = extension(P3, P5, P1, P4);\n    pair Y = extension(P2, P3, X, X+(P2-P1));\n    return extension(Y, P4, P5, P5+(P2-P1));\n}\n\n// gets conjugate diameters\nguide ellipseThroughFivePoints(pair P1, pair P2, pair P3, pair P4, pair P5) {\n\tpair O = extension((P1+P2)/2, (P5+sixthPoint(P1,P2,P3,P4,P5))/2,(P2+P3)/2, (P1+sixthPoint(P2,P3,P4,P5,P1))/2);\n\tpair P6 = sixthPoint(P1, P2, P3, P4, P5);\n    pair M1 = (P1+P2)/2;\n    pair M2 = (P5 + P6)/2;\n    pair X = extension(P1, P2, P4, P5);\n    pair Y = extension(P1, P5, P2, P3);\n    pair Z = extension(X, Y, P3, P4);\n    pair Q1 = extension(M1, M2, P1, Z);\n    pair T = sqrt(abs(O - M1) * abs(O - Q1)) * dir(Q1 - O) + O;\n    pair M3 = extension(O, O+(P1-P2), P1, P1+(T-O));\n    pair Q2 = extension(Q1, P1, O, M3);\n    pair R = sqrt(abs(O - M3) * abs(O - Q2)) * dir(M3-O) + O;\n    // OR and OT are conjugate diameters\n    transform t = (O.x, O.y, R.x-O.x, T.x-O.x, R.y-O.y, T.y-O.y);\n    return (t * circle((0, 0), 1));\n}\n\ndraw(ellipseThroughFivePoints(A, B2, C, A2, B), dotted);\n[/asy][/asy][/hide]"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Sep 23, 2020, 2:34 AM",
+                "year": 2020,
+                "month": 9,
+                "day": 23,
+                "hour": 2,
+                "minute": 34,
+                "formatted": "23.09.2020 02:34"
+            },
+            "text": "Let $P = (x:y:z)$ with $x,y,z > 0$ so $A_1 = (0:y:z)$. Therefore, \\begin{align*} \tA_2 &= \\left( -x(y+z) : 2y(x+y+z) - (y+z)y : 2(x+y+z)-(y+z)z \\right) \\\\ \t&= \\left( -x(y+z) : y(2x+y+z) : z(2x+y+z)  \\right). \\end{align*}Claim:  \tThe point $A_2$ lies inside $(ABC)$ if and only if \t\\[ 0 < a^2 \\cdot yz(2x+y+z) - b^2 \\cdot xz(y+z) - c^2xy(y+z). \\]Proof.  The condition we want is that \\begin{align*} \t0 &< -\\operatorname{Pow}(A_2, (ABC)) \\\\ \t&= a^2 \\cdot y(2x+y+z) \\cdot z(2x+y+z) \\\\ \t\t&\\qquad - b^2x(y+z) \\cdot z(2x+y+z) - c^2x(y+z) \\cdot y(2x+y+z) \\\\ \t&= (2x+y+z) \\left[ a^2 \\cdot yz(2x+y+z) \t\t- b^2 \\cdot xz(y+z) \t\t- c^2 \\cdot xy(y+z) \\right]. \\end{align*}From $2x+y+z>0$ we conclude. $\\blacksquare$\nIf all three points lie inside the circle, we sum cyclically now to get a contradiction."
+        },
+        {
+            "author": {
+                "name": "jj_ca888",
+                "id": 248366
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Sep 23, 2020, 2:36 AM",
+                "year": 2020,
+                "month": 9,
+                "day": 23,
+                "hour": 2,
+                "minute": 36,
+                "formatted": "23.09.2020 02:36"
+            },
+            "text": "this is disgusting"
+        },
+        {
+            "author": {
+                "name": "MarkBcc168",
+                "id": 276783
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Sep 23, 2020, 9:50 AM",
+                "year": 2020,
+                "month": 9,
+                "day": 23,
+                "hour": 9,
+                "minute": 50,
+                "formatted": "23.09.2020 09:50"
+            },
+            "text": "Comment: This actually has some nice synthetic solutions, but sadly is too easy to bary bash. The first solution is an elementary solution that I found after the exam, while the second one was actually the way I solved it.\n\nSolution 1 (Elementary): The idea is the following claim.\n\nClaim: Suppose that $A_2$ lie on $\\odot(ABC)$. Then the isogonal conjugate $Q$ of $P$ w.r.t. $\\triangle ABC$ lie on $\\odot(AO)$, where $O$ is the circumcenter of $\\triangle ABC$.\n\nProof 1 (Similar Triangles). Extend $AQ$ to meet $\\odot(ABC)$ at $X$. Notice that $\\triangle BA_2A_1\\sim\\triangle AXB$. Therefore if $K$ is the reflection of $A_2$ across $B$, we get $KP\\parallel BA_1$ so $\\triangle KA_2P\\sim\\triangle AXB$. However,\n$$\\measuredangle QBA = \\measuredangle CBP = \\measuredangle KBP\\implies \\triangle KA_2P\\cup B\\sim\\triangle AXB\\cup Q$$hence $Q$ is the midpoint of $AX$, done. $\\blacksquare$\n\nProof 2 (Harmonic). Again, let $X=AQ\\cap\\odot(ABC)$. Notice that lines $\\{BX,B{\\infty}_{AP}\\}$ and $\\{BA_2, B{\\infty}_{AQ}\\}$ are isogonal w.r.t. $\\angle ABC$. Thus by reflecting across angle bisector,\n$$B(P,A_2;A_1,{\\infty}_{AP}) = B(Q,{\\infty}_{AQ};A,X)$$thus $Q$ is the midpoint of $AX$, done. $\\blacksquare$\n\nBack to the main problem. Let $Q$ be the isogonal conjugate of $P$ w.r.t. $\\triangle ABC$. Suppose that $A_2,B_2,C_2$ all lie inside $\\odot(ABC)$. Let $A_2'=AP\\cap\\odot(ABC)$ and $P'$ be the reflection of $P$ across $A_1$. Observe that $\\{P,A_2,A_2'\\}$ are colinear in this order so $\\{A,P',P\\}$ are colinear in this order.\n\nThus, if $Q'$ is the isogonal conjugate of $P'$ w.r.t. $\\triangle ABC$, then $\\{A,Q,Q'\\}$ are colinear in this order. But $Q'\\in\\odot(AO)$ so $Q$ lies strictly inside $\\odot(AO)$. Analogously, $Q$ lies strictly inside $\\odot(BO),\\odot(CO)$, which is a contradiction.\n\nRemark: The lemma implies that the locus of $P$ which $A_2\\in\\odot(ABC)$ is a cubic curve.\n\nSolution 2 (Nine-point conic) First, we prove the nine points conic (which is the generalization of nine-points circle) as follows.\n\nLemma: [Nine-points conic] The following nine points:\n\npoints $A_1,B_1,C_1$;\nmidpoints $M_A,M_B,M_C$ of $BC,CA,AB$; and\nmidpoints $A',B',C'$ of $AP,BP,CP$\n\nlie on a conic.\n\nProof. Note parallel lines $M_AB'\\parallel CP\\parallel M_BA'$, $M_AC'\\parallel M_CA'$, $M_AM_B\\parallel AB\\parallel A'B'$ and $M_AM_C\\parallel A'C'$ so translating pencils gives\n$$M_A(B',C';M_B,M_C) = A'(M_B,M_C;B',C') = A'(B',C';M_B,M_C)$$so $A',B',C',M_A,M_B,M_C$ lie on a conic. Finally by converse of Pascal's theorem on hexagon $M_AA_1A'C'B'M_C$ gives $A_1$ lie on this conic. Similarly $B_1,C_1$ lie on this conic. $\\blacksquare$\n\nRemark: The_Turtle pointed out above that this can be proven easily with affine transformation.\n\nBy taking homothety $\\mathcal{H}(P,2)$, we get $A,B,C,A_2,B_2,C_2$ lie on a conic. Hence isogonal conjugate $A_2'$,$B_2'$,$C_2'$ of $A_2$,$B_2$,$C_2$ w.r.t. $\\triangle ABC$ are colinear. However, if $A_2$ lie inside $\\odot(ABC)$, one can check that $A_2'$ lies inside region determined by\n\nextension of $BA$ beyond $A$, and\nextension of $CA$ beyond $C$\n\nthat does not contain $\\triangle ABC$. One can narrow positions of $B_2',C_2'$ similarly. This is enough to force that $A_2',B_2',C_2'$ are not colinear, contradiction."
+        },
+        {
+            "author": {
+                "name": "FISHMJ25",
+                "id": 346470
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Sep 23, 2020, 12:44 PM",
+                "year": 2020,
+                "month": 9,
+                "day": 23,
+                "hour": 12,
+                "minute": 44,
+                "formatted": "23.09.2020 12:44"
+            },
+            "text": "I have solution using moving points if someone can prove that if P satysfies that both $B_2,C_2$ lie on circumcircle then $P$ is orthocenter."
+        },
+        {
+            "author": {
+                "name": "GeoMetrix",
+                "id": 473798
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Sep 23, 2020, 2:58 PM",
+                "year": 2020,
+                "month": 9,
+                "day": 23,
+                "hour": 14,
+                "minute": 58,
+                "formatted": "23.09.2020 14:58"
+            },
+            "text": "Ok this was ugly .\n\nSolution[hide]Define $A',B',C'$ as the intersections of $\\overline{PA_1},\\overline{PB_1},\\overline{PC_1}$ with $\\odot(ABC)$ respectively. We state the following claim which essentially finishes the problem.\n\nClaim:  One of the ratios $\\frac{PA_1}{A_1A'},\\frac{PB_1}{B_1B'},\\frac{PC_1}{C_1C'}$ is $\\geq 1$\n\nProof:  By sine rule stuff we get that\n\\begin{align*}\n& \\frac{PA_1}{A_1A'} = \\frac{\\sin \\angle PBC \\cdot \\sin \\angle BCA}{\\sin \\angle BPA \\cdot \\sin \\angle CAP} \\\\ \\\\\n& \\frac{PB_1}{B_1B'} = \\frac{\\sin \\angle PCA \\cdot \\sin \\angle BAC}{\\sin \\angle BPC \\cdot \\sin \\angle PBA} \\\\ \\\\\n& \\frac{PC_1}{C_1C'}= \\frac{\\sin \\angle PAB \\cdot \\sin \\angle ABC}{\\sin \\angle CPA \\cdot \\sin \\angle PCB} \\\\ \\\\\n\\end{align*}and also we have that\n\\begin{align*}\n& \\frac{PA_1}{A_1A'} = \\frac{\\sin \\angle PCB \\cdot \\sin \\angle CBA}{\\sin \\angle CPA \\cdot \\sin \\angle BAP} \\\\ \\\\\n& \\frac{PB_1}{B_1B'} = \\frac{\\sin \\angle PAC \\cdot \\sin \\angle BCA}{\\sin \\angle BPA \\cdot \\sin \\angle PBC} \\\\ \\\\\n& \\frac{PC_1}{C_1C'}= \\frac{\\sin \\angle PBA \\cdot \\sin \\angle BAC}{\\sin \\angle CPB \\cdot \\sin \\angle PCA} \\\\ \\\\\n\\end{align*}Multiplying stuff from these equations yields the following few equations.\n\nAssume the contradiction. Multiplying equations among these 6 equations yields the following results.\n\n\\begin{align*}\n&\\left(\\frac{\\sin \\angle BAC}{\\sin \\angle BPC}\\right)^2 < 1 \\\\\n&\\left(\\frac{\\sin \\angle BCA}{\\sin \\angle BPA}\\right)^2 < 1 \\\\\n&\\left(\\frac{\\sin \\angle ABC}{\\sin \\angle APC}\\right)^2 < 1 \\\\\n\\end{align*}but then this must imply that $\\angle BAC < \\pi - \\angle BPC$ and cyclic inequalities. But notice that summing this inequalities yields that $\\pi < 3\\pi- 2\\pi$ which is clearly wrong. With this we achieve the desired contradicition $\\qquad \\blacksquare$[/hide]"
+        },
+        {
+            "author": {
+                "name": "miltosk",
+                "id": 546503
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Sep 23, 2020, 3:39 PM",
+                "year": 2020,
+                "month": 9,
+                "day": 23,
+                "hour": 15,
+                "minute": 39,
+                "formatted": "23.09.2020 15:39"
+            },
+            "text": "I was just wondering if we can derive a contradiction from this:\nIf we prove that for whichever triangle that lies inside the circle (or on the boundaries) its perimeter is less than the double of the perimeter of the orthic triangle, we have a contradiction from Fagnano's problem.\nI didnt check it though."
+        },
+        {
+            "author": {
+                "name": "OlyMan",
+                "id": 585260
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Sep 27, 2020, 8:14 AM",
+                "year": 2020,
+                "month": 9,
+                "day": 27,
+                "hour": 8,
+                "minute": 14,
+                "formatted": "27.09.2020 08:14"
+            },
+            "text": "\n\nv_Enhance wrote:\nLet $P = (x:y:z)$ with $x,y,z > 0$ so $A_1 = (0:y:z)$. Therefore, \\begin{align*} \tA_2 &= \\left( -x(y+z) : 2y(x+y+z) - (y+z)y : 2(x+y+z)-(y+z)z \\right) \\\\ \t&= \\left( -x(y+z) : y(2x+y+z) : z(2x+y+z)  \\right). \\end{align*}Claim:  \tThe point $A_2$ lies inside $(ABC)$ if and only if \t\\[ 0 < a^2 \\cdot yz(2x+y+z) - b^2 \\cdot xz(y+z) - c^2xy(y+z). \\]Proof.  The condition we want is that \\begin{align*} \t0 &< -\\operatorname{Pow}(A_2, (ABC)) \\\\ \t&= a^2 \\cdot y(2x+y+z) \\cdot z(2x+y+z) \\\\ \t\t&\\qquad - b^2x(y+z) \\cdot z(2x+y+z) - c^2x(y+z) \\cdot y(2x+y+z) \\\\ \t&= (2x+y+z) \\left[ a^2 \\cdot yz(2x+y+z) \t\t- b^2 \\cdot xz(y+z) \t\t- c^2 \\cdot xy(y+z) \\right]. \\end{align*}From $2x+y+z>0$ we conclude. $\\blacksquare$\nIf all three points lie inside the circle, we sum cyclically now to get a contradiction.\n\n\nSir, what you have used? I don't even understand that. Do you use co-ordinate?"
+        },
+        {
+            "author": {
+                "name": "mela_20-15",
+                "id": 408991
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Sep 29, 2020, 4:56 PM",
+                "year": 2020,
+                "month": 9,
+                "day": 29,
+                "hour": 16,
+                "minute": 56,
+                "formatted": "29.09.2020 16:56"
+            },
+            "text": "Consider the circumcevian triangle $A_3B_3C_3$  the problem states that not all three  inequalities $A_1A_3>PA_1$ etc. can hold simultaneously.\nLabel the angles $\\angle CAP=a_1$,$\\angle PAB=a_2$,$\\angle PBA=b_1$,$\\angle CBP=b_2$ ,$\\angle PCB=c_1$, $\\angle ACP=c_2$ cyclically.\nWe have that $A_3BC=a_1$ and $A_3CB=a_2$ .\nThe following holds : $\\frac{A_1A_3}{PA_1}=\\frac{\\frac{BC}{dist(P,BC)}}{\\frac{BC}{dist(A_3,BC)}}=\\frac{\\cot{ b_2}+\\cot{ c_1}}{\\cot{a_1}+\\cot{a_2}}>1$\nSumming all three inequalities $  \\cot{ b_2}+\\cot{ c_1}>\\cot{a_1}+\\cot{a_2}$ we get a contradiction."
+        },
+        {
+            "author": {
+                "name": "Rg230403",
+                "id": 427947
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Oct 1, 2020, 4:40 PM",
+                "year": 2020,
+                "month": 10,
+                "day": 1,
+                "hour": 16,
+                "minute": 40,
+                "formatted": "01.10.2020 16:40"
+            },
+            "text": "Inside $\\Delta ABC$, let a point be $X$, let $Y=AX\\cap (ABC)$ and $Z$ is midpoint of $XY$. Let, isogonal conjugate of $X$ be $X'$ and of $Z$ be $Z'$. Let $Y'=AX'\\cap (ABC)$. Now, we claim that\nMidpoint of $Y'Z'$ is $X'$.\nProof: Let the point at infinity along $AX$ be $\\infty_{AX}$ and along $AX'$ be $\\infty_{AX'} $. Then, $-1=(XY;Z\\infty_{AX})=(X'\\infty_{AX'};Z'Y')$. This comes by isogonal conjugation.\n\nSo, we get the corollary that if the reflection of a point across $BC$ lies inside $(ABC)$ then the reflection of $A$ across its isogonal conjugate must lie inside $(ABC)$ as well. Thus, its isogonal conjugate must lie inside circle with diameter $AO$. But, no point $P$ can lie inside all 3 circles $(AO),(BO),(CO)$ and $\\Delta ABC$ so we are done.\n\nNote: I may add diagram later, too lazy."
+        },
+        {
+            "author": {
+                "name": "p_square",
+                "id": 347186
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Oct 2, 2020, 9:35 AM",
+                "year": 2020,
+                "month": 10,
+                "day": 2,
+                "hour": 9,
+                "minute": 35,
+                "formatted": "02.10.2020 09:35"
+            },
+            "text": "There is/was actually a subtlety missed in the synthetic solutions in post #6 and post #13.\n\nIt is actually possible for a point $Q$ to lie inside all $3$ of the circles $\\odot(AO), \\odot(BO)$ and $\\odot(CO)$!\n[asy][asy]\npair A = dir(110), B = dir(152), C = dir(28);\npair O = (0,0);\ndraw(A--B--C--cycle, royalblue);\ndraw(circumcircle(A,B,C),springgreen);\ndraw(circle((A+O)/2,0.5), fuchsia);\ndraw(circle((C+O)/2,0.5), fuchsia);\ndraw(circle((B+O)/2,0.5), fuchsia);\npair Q = (0.02, 0.2);\ndot(Q, 3+orange);\nlabel(\"$\\underline{\\underline{Q}}$\",Q,dir(0),orange);\n\ndot(\"$A$\",A,dir(A),3+purple);\ndot(\"$C$\",C,dir(C),3+purple);\ndot(\"$B$\",B,dir(B),3+purple);\ndot(\"$O$\",O,dir(270),4+magenta);\n[/asy][/asy]\nThe condition that $P$ lies inside triangle $ABC$ is actually necessary. The finish at the end, requires that no point $Q$ can lie inside $\\odot(AO), \\odot(BO), \\odot(CO)$ and $\\triangle ABC$. This could be shown via inversion around $\\odot(ABC)$ or just by taking cases based on whether the triangle is a cute triangle."
+        },
+        {
+            "author": {
+                "name": "jj_ca888",
+                "id": 248366
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Oct 19, 2020, 1:17 AM",
+                "year": 2020,
+                "month": 10,
+                "day": 19,
+                "hour": 1,
+                "minute": 17,
+                "formatted": "19.10.2020 01:17"
+            },
+            "text": "My hand was forced. Dam\u200dn this problem.\n\nLet $AP \\cap (ABC) = X$, $BP \\cap (ABC) = Y$, $CP \\cap (ABC) = Z$. Suppose otherwise FTSOC; we may assume that\\[\\left\\{\\frac{PA_1}{XA_1}, \\frac{PB_1}{YB_1}, \\frac{PC_1}{ZC_1}\\right\\}\\]are all $< 1$. Notice that we can write $\\tfrac{PA_1}{XA_1}$ in two ways; using ratio lemma on $\\triangle  PBX$ and $\\triangle PCX$:\\[\\frac{PA_1}{XA_1} = \\frac{PB\\sin{\\angle PBC}}{XB\\sin{\\angle XAC}} = \\frac{\\sin{\\angle C}\\sin{\\angle PBC}}{\\sin{\\angle APB}\\sin{\\angle PAC}} \\]\\[\\frac{PA_1}{XA_1} = \\frac{PC\\sin{\\angle PCB}}{XC\\sin{\\angle XAB}} = \\frac{\\sin{\\angle B}\\sin{\\angle PCB}}{\\sin{\\angle APC}\\sin{\\angle PAB}} \\]and similarly for the other two\\[\\frac{PB_1}{YB_1} = \\frac{\\sin{\\angle A} \\sin{\\angle PCA}}{\\sin{\\angle BPC}\\sin{\\angle PBA}}\\]\\[\\frac{PB_1}{YB_1} = \\frac{\\sin{\\angle C} \\sin{\\angle PAC}}{\\sin{\\angle BPA}\\sin{\\angle PBC}}\\]and\\[\\frac{PC_1}{ZC_1} = \\frac{\\sin{\\angle B}\\sin{\\angle PAB}}{\\sin{\\angle BPA} \\sin{\\angle PCB}}\\]\\[\\frac{PC_1}{ZC_1} = \\frac{\\sin{\\angle A}\\sin{\\angle PBA}}{\\sin{\\angle APB} \\sin{\\angle PCA}}\\]Notice that multiplying $(1), (4)$, then $(2), (5)$, and then $(3), (6)$, stuff nicely cancels out to yield\\[\\left(\\frac{\\sin{\\angle C}}{\\sin{\\angle APB}}\\right)^2, \\left(\\frac{\\sin{\\angle A}}{\\sin{\\angle BPC}}\\right)^2, \\left(\\frac{\\sin{\\angle B}}{\\sin{\\angle CPA}}\\right)^2 < 1\\]which tells us that $\\sin{\\angle C} < \\sin{\\angle APB}$, $\\sin{\\angle A} < \\sin{\\angle BPC},$ and $\\sin{\\angle B} < \\sin{\\angle CPA}$. Since $P$ is inside the interior of $\\triangle ABC$, we know that in fact $\\angle C < \\angle APB$, $\\angle A < \\angle BPC$, and $\\angle B < \\angle CPA$. Now, using sine subtraction formula with all three, we get\\[\\cos{(\\tfrac{\\angle APB + \\angle C}{2})} \\sin{(\\tfrac{\\angle APB - \\angle C}{2})} > 0\\]\\[\\cos{(\\tfrac{\\angle BPC + \\angle A}{2})} \\sin{(\\tfrac{\\angle BPC - \\angle A}{2})} > 0\\]\\[\\cos{(\\tfrac{\\angle CPA + \\angle B}{2})} \\sin{(\\tfrac{\\angle CPA - \\angle B}{2})} > 0\\]from which it follows that $\\cos{(\\tfrac{\\angle APB + \\angle C}{2})}, \\cos{(\\tfrac{\\angle BPC + \\angle A}{2})}, \\cos{(\\tfrac{\\angle CPA + \\angle B}{2})} > 0$. Since each of\\[\\angle APB + \\angle C, \\angle BPC + \\angle A, \\angle CPA + \\angle B\\]is bounded between $[0, 2\\pi)$, it follows that each of them is $< \\pi$ and summing yields $3\\pi < 3\\pi$, a contradiction, as desired. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "TheUltimate123",
+                "id": 265663
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Jan 2, 2021, 2:05 PM",
+                "year": 2021,
+                "month": 1,
+                "day": 2,
+                "hour": 14,
+                "minute": 5,
+                "formatted": "02.01.2021 14:05"
+            },
+            "text": "Solved with nukelauncher. Let \\(\\Gamma\\) be the circumcircle. Consider an affine transformation that sends \\(ABCP\\) to an orthocentric system; then the images of \\(A\\), \\(B\\), \\(C\\), \\(A_2\\), \\(B_2\\), \\(C_2\\) lie on a circle. Undoing the affine transformation, points \\(A\\), \\(B\\), \\(C\\), \\(A_2\\), \\(B_2\\), \\(C_2\\) lie on an ellipse \\(\\mathcal E\\).\n\n[asy][asy]         import olympiad;         import geometry;\n\npen pri=blue;         pen sec=purple+pink;         pen tri=lightblue;         pen qua=lightred;         pen fil=invisible;         pen tfil=invisible;         pen qfil=invisible;\n\nsize(7cm); defaultpen(fontsize(10pt));         pair A,B,C,P,A1,B1,C1,A2,B2,C2,D;         A=dir(110);         B=dir(210);         C=dir(330);         P=0.3*dir(250);         A1=extension(A,P,B,C);         B1=extension(B,P,C,A);         C1=extension(C,P,A,B);         A2=2A1-P;         B2=2B1-P;         C2=2C1-P;         path e=(path)conic(A,B,C,A2,B2);         for(int i=0;i<4;i+=1){             D=intersectionpoints(unitcircle,e)[i];             if(D==A||D==B||D==C)continue;             break;         }\n\nfilldraw(e,qfil,qua+dashed);         draw(A--A2,sec);         draw(B--B2,sec);         draw(C--C2,sec);         filldraw(unitcircle,tfil,tri);         filldraw(A--B--C--cycle,fil,pri);\n\ndot(\"\\(A\\)\",A,N);         dot(\"\\(B\\)\",B,SW);         dot(\"\\(C\\)\",C,SE);         dot(\"\\(D\\)\",D,NE);         dot(\"\\(P\\)\",P,dir(60));         dot(\"\\(A_1\\)\",A1,SW);         dot(\"\\(B_1\\)\",B1,dir(75));         dot(\"\\(C_1\\)\",C1,dir(120));         dot(\"\\(A_2\\)\",A2,S);         dot(\"\\(B_2\\)\",B2,E);         dot(\"\\(C_2\\)\",C2,W);     [/asy][/asy]\n\nWithout loss of generality let \\(A\\), \\(B\\), \\(C\\) lie on \\(\\Gamma\\) in counterclockwise order. Evidently \\(A_2\\) lies on counterclockwise arc \\(BC\\) of \\(\\mathcal E\\), and similarly for \\(B_2\\) and \\(C_2\\).\n\nIf \\(\\mathcal E=\\Gamma\\), then we are done. Otherwise \\(\\mathcal E\\) and \\(\\Gamma\\) intersect at one more point \\(D\\). Assume without loss of generality that \\(D\\) lies on counterclockwise arc \\(CA\\). Then either counterclockwise arc \\(AB\\) or \\(BC\\) of \\(\\mathcal E\\) lies completely outside \\(\\Gamma\\). Without loss of generality, arc \\(AB\\) lies outside; then \\(C_2\\) lies outside \\(\\Gamma\\), as desired."
+        },
+        {
+            "author": {
+                "name": "BOBTHEGR8",
+                "id": 459454
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Mar 19, 2021, 1:04 PM",
+                "year": 2021,
+                "month": 3,
+                "day": 19,
+                "hour": 13,
+                "minute": 4,
+                "formatted": "19.03.2021 13:04"
+            },
+            "text": "Nice problem !\nSolution[hide][asy][asy]\nsize(400);\npair A = dir(120); dot(\"$A$\", A, dir(A));\npair B = dir(210); dot(\"$B$\", B, dir(B));\npair C = dir(-30); dot(\"$C$\", C, dir(C));\npair P = 0.45A + 0.15B + 0.4C; dot(\"$P$\", P, dir(P));\npair A1 = extension(A, P, B, C);\npair B1 = extension(B, P, C, A);\npair C1 = extension(C, P, A, B);\npair A2 = 2*A1 - P; dot(\"$A_1$\", A1, dir(A1));\npair B2 = 2*B1 - P; dot(\"$B_1$\", B1, dir(B1));\npair C2 = 2*C1 - P; dot(\"$C_1$\", C1, dir(C1));\ndraw(A -- B -- C -- cycle);\ndraw(A -- A1 ^^ B -- B1 ^^ C -- C1);\npath circ1 = circumcircle(A,P,B);\ndraw(circ1,dotted);\npair T = 2*B - C;\npair S = 2*C - B;\npath lineBC = T -- S;\ndraw(lineBC);\npair [ ] x = intersectionpoints (lineBC , circ1);\ndot(\"$K$\", x[1] ,dir(x[0]));\n[/asy][/asy]\n\nLet $AP \\times PA_1$ be max among $AP \\times PA_1$, $BP \\times PB_1$, $CP \\times PC_1$\nLet foot of altitude from $P$ on $BC$ lie on same side of $C$ and $A_1$. (WLOG)\nLet $\\odot(APB)$ intersect line $BC$ at $K \\neq B$  and let $\\odot(ACA_1)$ intersect $CP$ at $L$\nAs $PC_1 \\times PC \\leq PA_1 \\times PA = PC \\times PL$ we have $P - C_1 - L$\nWhich implies $\\angle AC_1P \\geq \\angle ALP = \\angle AA_1C$\nTherefore $\\angle AC_1P - B \\geq  \\angle AA_1C - B \\implies \\angle C_1CB \\geq \\angle A_1AC \\implies \\angle PCK \\geq \\angle PKC \\implies PK \\geq PC$\nBut this together with the fact that $A_1$ and $C$ lie on same side of foot of altitude from $P$ imply that $KA_1 \\geq A_1C$\n\nHence $A_1K \\times A_1B \\geq A_1C \\times A_1B \\implies A_1P \\times A_1A \\geq A_1C \\times A_1B \\implies A_2A_1 \\times A_1A \\geq A_1C \\times A_1B$\nThis implies that $A_2$ lies outside circumcircle !!\n\nHence proved.[/hide]"
+        },
+        {
+            "author": {
+                "name": "guptaamitu1",
+                "id": 601913
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Aug 3, 2021, 12:18 AM",
+                "year": 2021,
+                "month": 8,
+                "day": 3,
+                "hour": 0,
+                "minute": 18,
+                "formatted": "03.08.2021 00:18"
+            },
+            "text": "Another synthetic solution:\n\nAssume for the sake of contradiction that points $A_1,B_1,C_1$ all lie strictly inside the circumcircle of $\\triangle ABC$.\n\n\nClaim 1:  If $\\angle AA_1B \\le 90^\\circ$, then $\\angle BAP > \\angle BCP$ and other analogous results.\n\nproof: Suppose $\\angle AA_1B \\le 90^\\circ$. Let line $AP$ meet $\\odot(ABC)$ again at $A_3$. Then by our assumption, $PA_1 < PA_3$. Let $A_3'$ be the reflection of $A_3$ in line $BC$. Then $\\angle BAP = \\angle BAA_3 = \\angle BCA_3 = \\angle BCA_3'$. So it suffices to show $\\angle BCA_3' > \\angle BCP$. Let the line through $A_3'$ parallel to $\\overline{BC}$ cut line $AP$ at $P'$. Then by midpoint theorem $A_1P' = A_1A3 > A_1P$, so $P$ strictly lies between $A_1,P'$ so $\\angle BCP' > \\angle BCP$. Also, and $\\angle AA_1B \\le 90^\\circ$, so because of the configuration we must have that $\\angle BCA_3' \\ge \\angle BCP'$. Hence $\\angle BCA_3' > \\angle BCP$. This proves the claim. $\\square$\n[asy][asy]\npair A=dir(130),B=dir(-150),C=dir(-30),A3=dir(-85),A1=extension(A,A3,B,C),P=1.6*A1-0.6*A3,A3p=2*foot(A3,B,C)-A3,Pp=2*A1-A3,A0=foot(A3,B,C);\ndraw(unitcircle,brown);\ndot(\"$A$\",A,dir(A));\ndot(\"$B$\",B,dir(B));\ndot(\"$C$\",C,dir(C));\ndot(\"$A_1$\",A1,dir(A1));\ndot(\"$A_3$\",A3,dir(-40));\ndot(\"$P$\",P,dir(P));\ndot(\"$P'$\",Pp,dir(160));\ndot(\"$A_3'$\",A3p,dir(-50));\ndot(\"$A_0$\",A0,dir(-45));\ndraw(B--A--C,magenta);\ndraw(B--C^^Pp--A3p,red);\ndraw(A--A3^^A3--A3p,green);\n[/asy][/asy]\nCorollary:  If $\\angle PA_1B \\le 90^\\circ$ then $\\angle PC_1B > 90^\\circ$.\n\nproof:  Easy proof by contradiction. $\\square$\n\n\nNow assume WLOG that $\\angle AA_1B \\le 90^\\circ$. Then using our Corollary we obtain\n\\begin{align*}\n& \\angle PC_1B > 90^\\circ ~ \\implies ~ \\angle PC_1A < 90^\\circ ~ \\implies ~ \\angle PB_1A > 90^\\circ ~ \\\\\n&  \\implies ~ \\angle PB_1C < 90^\\circ ~ \\implies \\angle PA_1C > 90^\\circ ~ \\implies \\angle PA_1B < 90^\\circ \n\\end{align*}In particular, we have that\n$$\\angle PA_1B , \\angle PC_1A , \\angle PB_1C < 90^\\circ ~,~ \\angle PA_1C , \\angle PC_1B, \\angle PB_1A > 90^\\circ $$Now let $H$ be the orthocenter of $\\triangle ABC$ and $D,E,F$ as usual. The conditions we obtain imply that $P$ lies strictly inside each of the following triangles\n$$\\triangle ADC ~,~ \\triangle BEA ~,~ \\triangle CFB$$But it is easy to see that these three triangle do not have a common interior point. So we have a contradiction!\nThis completes the proof of the problem. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "Mahdi_Mashayekhi",
+                "id": 797953
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Apr 30, 2022, 8:57 PM",
+                "year": 2022,
+                "month": 4,
+                "day": 30,
+                "hour": 20,
+                "minute": 57,
+                "formatted": "30.04.2022 20:57"
+            },
+            "text": "Interesting\nLet $AP,BP,CP$ meet $ABC$ at $Y,Z,X$. Note that problem actually means at least one of $\\frac{PA_1}{A_1Y},\\frac{PB_1}{B_1Z},\\frac{PC_1}{C_1X} \\ge 1$ so Assume not.\nNote that $\\frac{PA_1}{A_1Y} = \\frac{\\frac{PA_1}{A_1B}}{\\frac{A_1Y}{A_1B}} = \\frac{\\frac{PA_1}{A_1C}}{\\frac{A_1Y}{A_1C}}$ so $\\frac{\\frac{\\sin{PBC}}{\\sin{BPA}}}{\\frac{\\sin{PAC}}{\\sin{BCA}}} = \\frac{\\frac{\\sin{PCB}}{\\sin{CPA}}}{\\frac{\\sin{PAB}}{\\sin{CBA}}}$. we do same approach for $\\frac{PB_1}{B_1Z},\\frac{PC_1}{C_1X}$. Now we have $(\\frac{\\sin BAC}{\\sin BPC})^2 = \\frac{PB_1}{B_1Z}\\frac{PC_1}{C_1X} < 1$. we have same approach for $(\\frac{\\sin BCA}{\\sin BPA})^2$ and $(\\frac{\\sin ABC}{\\sin APC})^2$ but then we should have $\\angle BAC < \\angle 180 - \\angle BPC$ and $\\angle BCA < \\angle 180 - \\angle BPA$ and $\\angle ABC < \\angle 180 - \\angle APC$ which is obviously not true so contradiction so at least one of $\\frac{PA_1}{A_1Y},\\frac{PB_1}{B_1Z},\\frac{PC_1}{C_1X} \\ge 1$ so at least one of $A_2,B_2,C_2$ lies outside or on $ABC$ itself.\nwe're Done."
+        },
+        {
+            "author": {
+                "name": "lrjr24",
+                "id": 412420
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Aug 10, 2022, 5:24 AM",
+                "year": 2022,
+                "month": 8,
+                "day": 10,
+                "hour": 5,
+                "minute": 24,
+                "formatted": "10.08.2022 05:24"
+            },
+            "text": "We use barycentric coordinates with respect to $ABC$. Let $P=(p:q:r)$. We have that $A_1=(0:\\frac{p+q+r}{q+r} \\cdot q : \\frac{p+q+r}{q+r})$. We have that $A_2=(-p:q \\cdot \\frac{2p+q+r}{q+r}: r \\cdot \\frac{2p+q+r}{q+r})$. Note that $A_2$ lying inside of the circumcircle of $ABC$ is equivalent to $$0 > \\text{Pow}((ABC),A_2) \\iff a^2qr\\left( \\frac{2p+q+r}{q+r} \\right) ^2-b^2pr \\cdot \\frac{2p+q+r}{q+r}-c^2pq \\cdot \\frac{2p+q+r}{q+r} > 0 \\iff a^2qr(2p+q+r)>b^2pr(q+r)+c^2pq(q+r).$$If all the points lie inside the circumcircle of $ABC$, we get a contradiction by summing cyclically we get a contradiction."
+        },
+        {
+            "author": {
+                "name": "JAnatolGT_00",
+                "id": 778875
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Jan 2, 2023, 7:35 PM",
+                "year": 2023,
+                "month": 1,
+                "day": 2,
+                "hour": 19,
+                "minute": 35,
+                "formatted": "02.01.2023 19:35"
+            },
+            "text": "There exist an affine transformation which maps $A,B,C,P$ onto orthocentric quadruple, and so maps $$\\left \\{ A,B,C,A_2,B_2,C_2 \\right \\} \\quad (\\star )$$onto set of concyclic points. This yields that points from $(\\star )$ lie on one ellipse $\\varepsilon.$\n\nCase $\\varepsilon =\\odot (ABC)$ is obvious, so assume the opposite. Note that $A,C_2,B,A_2,C,A_2$ lie on $\\varepsilon$ in that order; WLOG arc $AC_2$ of ellipse intersects $\\odot (ABC)$ again at $D.$ One of arc $AC,BC$ of $\\varepsilon$ lies outside $\\odot (ABC),$ hence either $B_2$ or $A_2$ can't lie strictly inside the circumcircle, as required."
+        },
+        {
+            "author": {
+                "name": "awesomeming327.",
+                "id": 456237
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "May 20, 2023, 3:25 AM",
+                "year": 2023,
+                "month": 5,
+                "day": 20,
+                "hour": 3,
+                "minute": 25,
+                "formatted": "20.05.2023 03:25"
+            },
+            "text": "Let $A_3$, $B_3$, $C_3$ be the intersections of $AP$, $BP$, $CP$ on $(ABC)$. Let $\\theta_1=\\angle ABB_3$, $\\theta_2=\\angle CBB_3$, $\\theta_3=\\angle CAA_3$, $\\theta_4=\\angle BAA_3$, $\\theta_5=\\angle BCC_3$, and $\\theta_6=\\angle ACC_3$. We have\n\\begin{align*}\n\\frac{C_1C_3}{PC_1} &= \\frac{\\sin(\\theta_3+\\theta_6)\\sin(\\theta_5)}{\\sin(\\theta_1+\\theta_2)\\sin(\\theta_4)} = \\frac{\\sin(\\theta_2+\\theta_5)\\sin(\\theta_6)}{\\sin(\\theta_3+\\theta_4)\\sin(\\theta_1)}\\\\\n\\frac{B_1B_3}{PB_1} &= \\frac{\\sin(\\theta_2+\\theta_5)\\sin(\\theta_1)}{\\sin(\\theta_3+\\theta_4)\\sin(\\theta_6)} = \\frac{\\sin(\\theta_1+\\theta_4)\\sin(\\theta_2)}{\\sin(\\theta_5+\\theta_6)\\sin(\\theta_3)}\\\\\n\\frac{A_1A_3}{PA_1} &= \\frac{\\sin(\\theta_1+\\theta_4)\\sin(\\theta_3)}{\\sin(\\theta_5+\\theta_6)\\sin(\\theta_2)} = \\frac{\\sin(\\theta_3+\\theta_6)\\sin(\\theta_4)}{\\sin(\\theta_1+\\theta_2)\\sin(\\theta_5)}\n\\end{align*}Suppose all those are less than one, then the following are also less than one:\n\\begin{align*}\n\\sqrt{\\frac{C_1C_3}{PC_1} \\cdot \\frac{B_1B_3}{PB_1}} &= \\sqrt{\\frac{\\sin(\\theta_2+\\theta_5)\\sin(\\theta_6)}{\\sin(\\theta_3+\\theta_4)\\sin(\\theta_1)}\\cdot \\frac{\\sin(\\theta_2+\\theta_5)\\sin(\\theta_1)}{\\sin(\\theta_3+\\theta_4)\\sin(\\theta_6)}} \\\\\n&= \\frac{\\sin(\\theta_2+\\theta_5)}{\\sin(\\theta_3+\\theta_4)} \\\\\n\\sqrt{\\frac{B_1B_3}{PB_1} \\cdot \\frac{A_1A_3}{PA_1}} &= \n\\sqrt{\\frac{\\sin(\\theta_1+\\theta_4)\\sin(\\theta_2)}{\\sin(\\theta_5+\\theta_6)\\sin(\\theta_3)}\\cdot \\frac{\\sin(\\theta_1+\\theta_4)\\sin(\\theta_3)}{\\sin(\\theta_5+\\theta_6)\\sin(\\theta_2)}} \\\\\n&= \\frac{\\sin(\\theta_1+\\theta_4)}{\\sin(\\theta_5+\\theta_6)} \\\\\n\\sqrt{\\frac{A_1A_3}{PA_1} \\cdot \\frac{C_1C_3}{PC_1}} &= \n\\sqrt{\\frac{\\sin(\\theta_3+\\theta_6)\\sin(\\theta_4)}{\\sin(\\theta_1+\\theta_2)\\sin(\\theta_5)}\\cdot \\frac{\\sin(\\theta_3+\\theta_6)\\sin(\\theta_5)}{\\sin(\\theta_1+\\theta_2)\\sin(\\theta_4)}} \\\\\n&= \\frac{\\sin(\\theta_3+\\theta_6)}{\\sin(\\theta_1+\\theta_2)}\n\\end{align*}Therefore,\n\\begin{align*}\n\\theta_2+\\theta_5&<\\theta_3+\\theta_4  \\\\\n\\theta_1+\\theta_4&<\\theta_5+\\theta_6 \\\\\n\\theta_3+\\theta_6&<\\theta_1+\\theta_2\n\\end{align*}Which is absurd."
+        },
+        {
+            "author": {
+                "name": "awesomeming327.",
+                "id": 456237
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "May 20, 2023, 3:29 AM",
+                "year": 2023,
+                "month": 5,
+                "day": 20,
+                "hour": 3,
+                "minute": 29,
+                "formatted": "20.05.2023 03:29"
+            },
+            "text": "And I have one comment: ew."
+        },
+        {
+            "author": {
+                "name": "Leo.Euler",
+                "id": 565875
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Jun 15, 2023, 3:26 AM",
+                "year": 2023,
+                "month": 6,
+                "day": 15,
+                "hour": 3,
+                "minute": 26,
+                "formatted": "15.06.2023 03:26"
+            },
+            "text": "Thanks to pi_is_3.14 for quoting affine transformations numerous times at HMMT (which led me to reading about it!).\n\nThe key idea is that there exists an affine transformation $\\varphi$ mapping $A, B, C, P$ to an orthocentric system; note that $\\varphi$ also maps $\\{ A, B, C, A_2, B_2, C_2 \\}$ to a set of concyclic points by reflecting the orthocenter. Taking $\\varphi^{-1}$ of the transformed image yields that $A, B, C, A_2, B_2, C_2$ all lie on an ellipse.\n\nCase 1: $\\{A_2, B_2, C_2\\} \\subseteq (ABC)$\nThis case trivially works.\nCase 2: $\\{A_2, B_2, C_2\\} \\not\\subseteq (ABC)$\nNote that the ellipse containing $A, B, C, A_2, B_2, C_2$ and $(ABC)$ intersect at one more point, say $D$. WLOG suppose that $D$ lies on the arc $CA$ not containing point $B$. Then one of arcs $AC$ and $BC$ of the ellipse lies outside of $(ABC)$, so either $B_2$ or $A_2$ do not lie strictly inside $(ABC)$, and we are done."
+        },
+        {
+            "author": {
+                "name": "KevinYang2.71",
+                "id": 583952
+            },
+            "post_number": 25,
+            "attachments": [],
+            "date": {
+                "str": "Feb 24, 2024, 12:41 AM",
+                "year": 2024,
+                "month": 2,
+                "day": 24,
+                "hour": 0,
+                "minute": 41,
+                "formatted": "24.02.2024 00:41"
+            },
+            "text": "We use barycentric coordinates with $A=(1,0,0)$, $B=(0,1,0)$, and $C=(0,0,1)$. Let $P=:(p,q,r)$ so\n\\begin{align*}\nA_1&=\\left(0,\\frac{q}{1-p},\\frac{r}{1-p}\\right)\\\\\nB_1&=\\left(\\frac{p}{1-q},0,\\frac{r}{1-q}\\right)\\\\\nB_1&=\\left(\\frac{p}{1-r},\\frac{q}{1-r},0\\right).\n\\end{align*}Then\n\\begin{align*}\nA_2&=2A_1-P&=\\left(-p,\\frac{pq+q}{1-p},\\frac{pr+r}{1-p}\\right)\\\\\nB_2&=2B_1-P&=\\left(\\frac{qp+p}{1-p},-q,\\frac{qr+r}{1-p}\\right)\\\\\nC_2&=2C_1-P&=\\left(\\frac{rp+p}{1-p},\\frac{rq+q}{1-p},-r\\right)\n\\end{align*}so\n\\begin{align*}\n\\mathrm{Pow}_{(ABC)}(A_2)&=-a^2\\cdot\\frac{pq+q}{1-p}\\cdot\\frac{pr+r}{1-p}+b^2p\\cdot\\frac{pr+r}{1-p}+c^2p\\cdot\\frac{pq+q}{1-p}\\\\\n&=-\\frac{p+1}{(1-p)^2}\\left(a^2qr(p+1)+b^2rp(p-1)+c^2pq(p-1)\\right).\n\\end{align*}Similarly,\n\\begin{align*}\n\\mathrm{Pow}_{(ABC)}(B_2)&=-\\frac{q+1}{(1-q)^2}\\left(a^2qr(q-1)+b^2rp(q+1)+c^2pq(q-1)\\right)\\\\\n\\mathrm{Pow}_{(ABC)}(C_2)&=-\\frac{r+1}{(1-r)^2}\\left(a^2qr(r-1)+b^2rp(r-1)+c^2pq(r+1)\\right)\n\\end{align*}so\n\\[\n\\frac{(1-p)^2}{p+1}\\mathrm{Pow}_{(ABC)}(A_2)+\\frac{(1-q)^2}{q+1}\\mathrm{Pow}_{(ABC)}(B_2)+\\frac{(1-r)^2}{r+1}\\mathrm{Pow}_{(ABC)}(C_2)=0\n\\](note that $p+q+r-1=0$). Since $p,q,r>0$ and thus $\\frac{(1-p)^2}{p+1},\\frac{(1-q)^2}{q+1},\\frac{(1-r)^2}{r+1}>0$, it follows that at least one of $\\mathrm{Pow}_{(ABC)}(A_2),\\mathrm{Pow}_{(ABC)}(B_2),\\mathrm{Pow}_{(ABC)}(C_2)$ must be positive. Thus at least one of $A_2,B_2,C_2$ is not inside $(ABC)$. $\\square$"
+        },
+        {
+            "author": {
+                "name": "atdaotlohbh",
+                "id": 1120456
+            },
+            "post_number": 26,
+            "attachments": [],
+            "date": {
+                "str": "Jun 8, 2024, 3:42 PM",
+                "year": 2024,
+                "month": 6,
+                "day": 8,
+                "hour": 15,
+                "minute": 42,
+                "formatted": "08.06.2024 15:42"
+            },
+            "text": "My ugly solution for acute-angled triangle \nFTSOC, suppose $A_2,B_2,C_2$ all lie strictly inside, then $BA_1*A_1C>A_1P*A_1A$ and its cyclic versions. Call $F_A=\\frac{BA_1*A_1C}{A_1P*A_1A}$\nBy writing Law of Sines for $BC_1P, PB_1C, ABB_1,AC_1C$ we get\n$\\frac{F_B}{F_C}=(\\frac{sin\\angle ABB_1}{sin\\angle ACC_1})^2$\nNow WLOG suppose $F_C$ is the smallest among the three. Then from the condition above $\\angle ABP \\geq \\angle PCA$ and $\\angle BAP \\geq \\angle PCB$.\nLet $M$ be the intersection of $CP$ with circumcircle of $ABC$, Then $C_1P<C_1M$, $\\angle PAC_1\\geq \\angle MAC_1$, $\\angle PBC_1 \\geq \\angle C_1BM$, from which $AP<AM$ and $BP<BM$. But then $\\angle AC_1P=\\angle AMC_1+\\angle MAC_1<\\angle C_1AP+\\angle C_1PA=\\angle BC_1P$ and similarly $\\angle BC_1P<\\angle AC_1P$, a contradiction"
+        },
+        {
+            "author": {
+                "name": "Scilyse",
+                "id": 1087891
+            },
+            "post_number": 27,
+            "attachments": [],
+            "date": {
+                "str": "Jan 19, 2025, 12:50 PM",
+                "year": 2025,
+                "month": 1,
+                "day": 19,
+                "hour": 12,
+                "minute": 50,
+                "formatted": "19.01.2025 12:50"
+            },
+            "text": "blame Angelo Di Pasquale and Andrew Elvey Price for this problem"
+        }
+    ]
+}

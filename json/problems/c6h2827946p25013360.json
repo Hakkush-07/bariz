@@ -1,0 +1,63 @@
+{
+    "source": "All-Russian 2022 11.7=10.8",
+    "tags": [
+        "number theory"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "VicKmath7",
+                "id": 467676
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Apr 20, 2022, 8:50 AM",
+                "year": 2022,
+                "month": 4,
+                "day": 20,
+                "hour": 8,
+                "minute": 50,
+                "formatted": "20.04.2022 08:50"
+            },
+            "text": "For a natural number $N$, consider all distinct perfect squares that can be obtained from $N$ by deleting one digit from its decimal representation. Prove that the number of such squares is bounded by some value that doesn't depend on $N$."
+        },
+        {
+            "author": {
+                "name": "chirita.andrei",
+                "id": 491854
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Apr 25, 2022, 10:51 PM",
+                "year": 2022,
+                "month": 4,
+                "day": 25,
+                "hour": 22,
+                "minute": 51,
+                "formatted": "25.04.2022 22:51"
+            },
+            "text": "Sketch[hide]Let $N$ have $k$ digits and assume there are $m$ such perfect squares. For these numbers, let $ a_1<a_2<...<a_m$ be the positions (where the rightmost position is $0$) of their missing digits. Let $ c=\\dfrac{1}{2}\\text{lg 20}\\in (\\dfrac{1}{2},1)$.\n\nWe can assume $N$ is not a multiple of $10$ as $0$s at the end do not matter.\n\nClaim. There is a constant $C$ such that $ a_{n+C}\\ge \\dfrac{k}{2}+ca_n,\\forall n$ for which both terms are defined.\n\nProofConsider the next squares in the list after the $n$-th one.\n\nIf $a^2,b^2$ are two of these, then $ 10^{a_n}|a^2-b^2 $. This leaves a bounded number of residues modulo $ 10^{s} $ ($ s=\\left\\lceil\\dfrac{a_n}{2}\\right\\rceil$) for $b$ if $a$ is fixed. Also, as $N$ is not divisible by some $ p\\in \\{2,5\\}$, the number of residues for $b$ modulo $p^{a_n}$ is also bounded.\n\nHence for some value of $C$ we can choose $ a,b $ among the square roots of the next $C$ terms such that $a-b$ is a multiple of either  $2^{a_n}5^s $ or $ 2^s5^{a_n} $. In particular $ a-b>10^{ca_n} $ hence $ \\text{lg}(a^2-b^2)>ca_n+\\dfrac{k-2}{2} $ so they differ on a position $ >ca_n+\\dfrac{k}{2}-1 $ and therefore $a_{n+C}>ca_n+\\dfrac{k}{2}$ (make $C$ a little bit larger to get rid of $O(1)$ issues, if any).\n\nConsider the sequence $ x_0=0,x_{n+1}=c\\cdot x_n+\\dfrac{1}{2} $. The limit of this sequence is $ \\dfrac{1}{2(1-c)}>1 $ hence the number of squares is bounded, otherwise our claim is contradicted.[/hide]"
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jun 10, 2023, 7:14 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 10,
+                "hour": 19,
+                "minute": 14,
+                "formatted": "10.06.2023 19:14"
+            },
+            "text": "Very nice problem. If I use $k/2$ and $k$ is odd I really mean $\\lfloor k/2 \\rfloor$.\n\nFirst suppose that $N$ has some odd number of trailing zeroes. Then there is at most one square obtained by deleting a digit, since if the digit we delete is not a trailing zero, then the resulting number has an odd number of trailing zeroes and is not a square. On the other hand, if there is an even number of trailing zeroes, deleting a trailing zero yields a number with an odd number of trailing numbers that is therefore not a square, so only deleting non-trailing zeroes can ever yield a square and we can simply delete all the trailing zeroes and induct down. Therefore, assume that $N$ does not have trailing zeroes.\n\nSuppose we have $d>1000$ digits in $N$ and the number formed by deleting the $i$-th digit from the left is $a_i$. If we pick $i$ minimal such that $a_i$ is a square, then for size reasons the next square must differ from it by at least $10^{d-5}$, hence the second-smallest $i$ with $a_i$ square is at least $\\tfrac{d}{2}-10$. We now prove the following claim, which is the key insight into the problem.\n\nClaim: The last $k>100$ digits of a square not divisible by $10$ determine its square root modulo either $2^{k-10}5^{k/2-10}$ or $2^{k/2-10}5^{k-10}$ down to at most four values.\nProof: Suppose that $2 \\nmid x$ be our square root and suppose $x+2y$ has the same last $k$ digits, so\n$$(x+2y)^2-x^2 \\equiv 0 \\pmod{10^k} \\implies 4xy+4y^2 \\equiv 0 \\pmod{10^k} \\implies y(x+y) \\equiv 0 \\pmod{2^{k-2}5^k}.$$Exactly one of $y$ and $x+y$ will be even, which then means that term must actually be divisible by $2^{k-2}$, so we obtain $y \\in \\{0,-x\\} \\pmod{2^{k-2}}$, giving two values for $y \\pmod{2^{k-10}}$. Furthermore, if $5^k \\mid y(x+y)$, then either $y \\equiv 0 \\pmod{5^{k/2-10}}$ or $x+y \\equiv 0 \\pmod{5^{k/2-10}}$ (possibly both), so we have at most two values for $y \\pmod{5^{k/2-10}}$, which yields at most four values for $y \\pmod{2^{k-10}5^{k/2-10}}$. If $5 \\nmid x$, the claim is similarly true. $\\blacksquare$\n\nNow, consider some value of $i$ such that $a_i$ is a square. We then have $\\cdots \\equiv a_{i+2} \\equiv a_{i+1} \\equiv a_i \\pmod{10^{i-10}}$, so if $j>i$ has $a_j$ square then by the claim $\\sqrt{a_j}$ must be one of two fixed values (depending on $a_i$ and the modulus) modulo $2^{i-20}5^{i/2-30}$ or $5^{i/2-30}2^{i-0}$. If we take $j$ to be the second-smallest possible value (still keeping the constraint $j>i$) it can be, then we have $\\sqrt{a_j}-\\sqrt{a_i} \\geq 2^{i-20}5^{i/2-30}$. Since $\\sqrt{a_i} \\geq 10^{d/2-5}$, we have\n$$a_j-a_i \\geq (10^{d/2-5}+2^{i-20}5^{i/2-30})^2-(10^{d/2-5})^2=2^{i-19}5^{i/2-30}\\cdot 10^{d/2-5}+2^{2i-40}\\geq 10^{d/2+7i/12-30},$$where $\\tfrac{7}{12}$ comes from the fact that $\\log_10(2) \\geq \\tfrac{1}{4}$ and $\\log_10(5) \\geq \\tfrac{2}{3}$, hence $2^{i}5^{i/2} \\geq 10^{7i/12}$.\n\nThen, since the second-smallest $i$ with $a_i$ square is at least $\\tfrac{d}{2}-10$, the above consideration means the sixth-smallest $i$ with $a_i$ square is at least $\\tfrac{d}{2}-10+\\tfrac{7}{12}(\\tfrac{d}{2}-10)\\geq \\tfrac{19d}{24}-16$. Then applying the above again, the tenth-smallest $i$ with $a_i$ square is at least $\\tfrac{d}{2}-10+\\tfrac{7}{12}(\\tfrac{19d}{24}-16)=\\tfrac{277}{288}-20$. Then applying the above again, the fourteenth-smallest $i$ with $a_i$ is at least $\\tfrac{d}{2}-10+\\tfrac{7}{12}(\\tfrac{277}{288}-20)\\geq \\tfrac{3667d}{3456}-22$, but this is greater than $d$, which is absurd. Therefore there are finitely many $i$ such that $a_i$ is a square, so we are done. $\\blacksquare$\n\nRemark: The explicit calculation is totally unnecessary since we just need $\\tfrac{7}{12}>\\tfrac{1}{2}$, but I included it here because I didn't feel like worrying about constant factors and because it's somewhat surprising that the bound on the number of squares obtainable is not only finite but actually $13$ (at least when $d>1000$)."
+        }
+    ]
+}

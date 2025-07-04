@@ -1,0 +1,645 @@
+{
+    "source": "JMO 2019 Problem 4, by Ankan Bhattacharya, Zack Chroman, and Anant Mudgal",
+    "tags": [
+        "geometry",
+        "USAJMO",
+        "2019 USAJMO",
+        "excircle",
+        "altitude",
+        "Olympiad",
+        "Olympiad Geometry"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "62861",
+                "id": 62861
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 1:59 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 1,
+                "minute": 59,
+                "formatted": "19.04.2019 01:59"
+            },
+            "text": "Let $ABC$ be a triangle with $\\angle ABC$ obtuse. The $A$-excircle is a circle in the exterior of $\\triangle ABC$ that is tangent to side $BC$ of the triangle and tangent to the extensions of the other two sides. Let $E$, $F$ be the feet of the altitudes from $B$ and $C$ to lines $AC$ and $AB$, respectively. Can line $EF$ be tangent to the $A$-excircle?\n\nProposed by Ankan Bhattacharya, Zack Chroman, and Anant Mudgal"
+        },
+        {
+            "author": {
+                "name": "alifenix-",
+                "id": 270887
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 1:59 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 1,
+                "minute": 59,
+                "formatted": "19.04.2019 01:59"
+            },
+            "text": "Instead of trying to find a synthetic way to describe $EF$ being tangent to the $A$-excircle (very hard), we instead consider the foot of the perpendicular from the $A$-excircle to $EF$, hoping to force something via the length of the perpendicular.  It would be nice if there were an easier way to describe $EF$, something more closely related to the $A$-excircle; as we are considering perpendicularity, if we could generate a line parallel to $EF$, that would be good.\n\nSo we recall that it is well known that triangle $AEF$ is similar to $ABC$.  This motivates reflecting $BC$ over the angle bisector at $A$ to obtain $B'C'$, which is parallel to $EF$ for obvious reasons.\n\nFurthermore, as reflection preserves intersection, $B'C'$ is tangent to the reflection of the $A$-excircle over the $A$-angle bisector.  But it is well-known that the $A$-excenter lies on the $A$-angle bisector, so the $A$-excircle must be preserved under reflection over the $A$-excircle.  Thus $B'C'$ is tangent to the $A$-excircle.Yet for all lines parallel to $EF$, there are only two lines tangent to the $A$-excircle, and only one possibility for $EF$,  so $EF = B'C'$.\n\nThus as $ABB'$ is isoceles, $$[ABC] = \\frac{1}{2} \\cdot AC \\cdot BE = \\frac{AC}{2} \\cdot \\sqrt{AB^2 - AE^2} = \\frac{AC}{2} \\cdot \\sqrt{AB^2 - AB'^2} = \\frac{AC}{2} \\cdot \\sqrt{AB^2 - AB^2} = 0,$$contradiction. $\\square$"
+        },
+        {
+            "author": {
+                "name": "jeffisepic",
+                "id": 207580
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 1:59 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 1,
+                "minute": 59,
+                "formatted": "19.04.2019 01:59"
+            },
+            "text": "We prove by contradiction that it cannot happen. Suppose $EF$ is tangent to the A-excircle.\nLet $\\omega$ be the A-excircle. Then, $\\omega$ is also the excircle of triangle $AEF$. Because $\\triangle{AEF} \\sim \\triangle{ABC}$, this tells us that $\\triangle{ABC}$ is congruent to $\\triangle{AEF}$. However, $AE=AB\\cos{A}$ which means that $\\angle{A}=0$, meaning this is a contradiction, so the proof is complete."
+        },
+        {
+            "author": {
+                "name": "62861",
+                "id": 62861
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 2:00 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 0,
+                "formatted": "19.04.2019 02:00"
+            },
+            "text": "Here's the solution we submitted. It uses the existence of the orthocenter.\n\nSolution[hide]The answer is no.\n[asy][asy]\npair A, B, C, E, F, Ep, Fp, I, J, K, L;\n//A = dir(120);\n//B = 2*foot(origin, A, A+dir(250)) - A;\n//C = 2*foot(origin, A, A+dir(290)) - A;\nA = dir(155); B = dir(230); C = dir(310);\nE = foot(B, A, C);\nF = foot(C, A, B);\nI = incenter(A, B, C);\nJ = 2*circumcenter(B, I, C) - I;\nK = foot(J, A, B);\nL = foot(J, A, C);\nEp = reflect(A, I) * E;\nFp = reflect(A, I) * F;\n\ndraw(B--K^^C--L, rgb(1, 0.7, 0.2));\n//draw(unitcircle, dotted);\ndraw(A--B^^A--C, rgb(0.7, 0.3, 0));\ndraw(B--C, heavycyan);\ndraw(E--F, heavycyan);\ndraw(Ep--Fp, heavycyan + dashed);\nfilldraw(circle(J, abs(J-foot(J, B, C))), opacity(0.5) + pink, red);\ndraw(B--E^^C--F, heavymagenta);\ndraw(E--Ep^^F--Fp, dotted);\n\ndot(\"$A$\", A, dir(110));\ndot(\"$B$\", B, dir(190));\ndot(\"$C$\", C, dir(50));\ndot(\"$E$\", E, dir(50));\ndot(\"$F$\", F, dir(190));\ndot(\"$E'$\", Ep, dir(190));\ndot(\"$F'$\", Fp, dir(50));\n[/asy][/asy]\n\nSuppose otherwise. Consider the reflection over the bisector of $\\angle BAC$. This swaps rays $AB$ and $AC$; suppose $E$ and $F$ are sent to $E'$ and $F'$. Note that the $A$-excircle is fixed, so line $E'F'$ must also be tangent to the $A$-excircle.\n\nSince $BEFC$ is cyclic, we obtain $\\measuredangle ECB = \\measuredangle EFB = \\measuredangle EF'E'$, so $\\overline{E'F'} \\parallel \\overline{BC}$. However, as $\\overline{EF}$ is a chord in the circle with diameter $\\overline{BC}$, $EF \\le BC$.\n\nIf $EF < BC$ then $E'F' < BC$ too, so then $\\overline{E'F'}$ lies inside $\\triangle ABC$ and cannot be tangent to the excircle.\n\nThe remaining case is when $EF = BC$. In this case, $\\overline{EF}$ is also a diameter, so $BECF$ is a rectangle. In particular $\\overline{BE} \\parallel \\overline{CF}$. However, by the existence of the orthocenter, the lines $BE$ and $CF$ must intersect, contradiction.[/hide]"
+        },
+        {
+            "author": {
+                "name": "kootrapali",
+                "id": 317938
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 2:03 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 3,
+                "formatted": "19.04.2019 02:03"
+            },
+            "text": "If a point is equidistant from two lines, then it must lie on the angle bisector of the angle formed by those two lines. $O$ then has to lie on the angle bisector of $A$, as well as the perpendicular bisector of $BE$,  but by angle bisector, these two lines intersect inside the triangle, thus a contradiction."
+        },
+        {
+            "author": {
+                "name": "leequack",
+                "id": 262745
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 2:03 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 3,
+                "formatted": "19.04.2019 02:03"
+            },
+            "text": "My solution utilized contradiction with equal tangents and led to $A$, $E$, and $F$ being collinear, which is obviously impossible."
+        },
+        {
+            "author": {
+                "name": "TheUltimate123",
+                "id": 265663
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 2:06 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 6,
+                "formatted": "19.04.2019 02:06"
+            },
+            "text": "Let the $A$-excircle touch $\\overline{AC}$, $\\overline{AB}$, $\\overline{EF}$ at $B'$, $S$, $C'$.\n[asy][asy]\n        size(6cm);\n        defaultpen(fontsize(9pt));\n\n        pen pri=royalblue;\n        pen sec=Cyan;\n        pen tri=deepgreen;\n        pen fil=invisible;\n\n        pair A, B, C, EE, IA, Bp, Cp, SS, F;\n        A=dir(140);\n        B=dir(230);\n        C=dir(310);\n        EE=foot(B, A, C);\n        IA=2*dir(270)-incenter(A, B, C);\n        Bp=foot(IA, A, C);\n        Cp=foot(IA, A, B);\n        SS=intersectionpoints(circle(IA, length(Bp-IA)), circle((EE+IA)/2, length(EE-IA)/2))[1];\n        F=extension(A, B, EE, SS);\n\n        draw(extension(A, B, IA-(0, length(IA-Bp)), IA-(1, length(IA-Bp))) -- A -- extension(A, C, IA-(0, length(IA-Bp)), IA-(1, length(IA-Bp))), pri);\n        draw(B -- C, pri);\n        filldraw(circle(IA, length(Bp-IA)), fil, pri);\n        fill(A--B--C--cycle,fil);\n        draw(B -- EE, sec); draw(C -- F, sec);\n        draw(EE -- F, tri); draw(Bp -- IA -- Cp, pri); draw(SS -- IA, tri);\n\n        dot(\"$A$\", A, N);\n        dot(\"$B$\", B, W);\n        dot(\"$C$\", C, NE);\n        dot(\"$E$\", EE, NE);\n        dot(\"$I_A$\", IA, SE);\n        dot(\"$B'$\", Bp, NE);\n        dot(\"$C'$\", Cp, W);\n        dot(\"$S$\", SS, dir(120));\n        dot(\"$F$\", F, W);\n[/asy][/asy]\nIf $\\rho$ denotes the semiperimeter, then\n\\begin{align*}\n    BC\\cos A&=EF=ES+FS=EB'+FC'\\\\\n    &=(\\rho-AE)+(\\rho-AF)\\\\\n    &=AB+BC+CA-(AB+CA)\\cos A,\n\\end{align*}from which $\\cos A=1$, absurd."
+        },
+        {
+            "author": {
+                "name": "Tommy2002",
+                "id": 169304
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 2:06 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 6,
+                "formatted": "19.04.2019 02:06"
+            },
+            "text": "We reflect $BC$ over the $A$ angle bisector to $B'C'$. Evidently $B'C' || EF$ by simple angle chasing. However, $B'C'$ is tangent to the excircle also by symmetry. We have that $\\triangle AEF \\sim \\triangle AB'C'$.  But clearly $AB' = AB >AE$ by right triangle $\\triangle AEB$, so thus $EF$ is closer to $A$ than $B'C'$ and can't intersect the excircle.\n\nCan someone verify this?"
+        },
+        {
+            "author": {
+                "name": "kvedula2004",
+                "id": 233033
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 2:08 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 8,
+                "formatted": "19.04.2019 02:08"
+            },
+            "text": "So coordinate bash was not official solution..."
+        },
+        {
+            "author": {
+                "name": "spartacle",
+                "id": 335202
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 2:09 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 9,
+                "formatted": "19.04.2019 02:09"
+            },
+            "text": "Again I bash where it isn't necessary... I guess I'm just like that.\n\nBasically, I assumed EF was tangent and computed EF twice, once using equal tangents and once using Ptolemy on $BEFC$. Then we finally get $(a+b+c)(a-b+c)(a+b-c) = 0$, impossible."
+        },
+        {
+            "author": {
+                "name": "MKBHD",
+                "id": 402653
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 2:09 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 9,
+                "formatted": "19.04.2019 02:09"
+            },
+            "text": "When you solve 5 and 6 but not 4."
+        },
+        {
+            "author": {
+                "name": "cosmicgenius",
+                "id": 254201
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 2:11 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 11,
+                "formatted": "19.04.2019 02:11"
+            },
+            "text": "\n\nkvedula2004 wrote:\nSo coordinate bash was not official solution...\n\n\ni happened to coordbash too.\nset $A=(a, 0), B=(b, 0), C=(0, 1)$ with $a>b>0$\nget very long polynomial in terms of $a, b$ with positive integer coefficients $=0$ or $a=b$\nboth are clearly absurd"
+        },
+        {
+            "author": {
+                "name": "kootrapali",
+                "id": 317938
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 2:16 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 16,
+                "formatted": "19.04.2019 02:16"
+            },
+            "text": "Thank god the geo problem was only #4."
+        },
+        {
+            "author": {
+                "name": "SimonSun",
+                "id": 215926
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 2:18 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 18,
+                "formatted": "19.04.2019 02:18"
+            },
+            "text": "If one proves that segment EF cannot be tangent to the A-excircle how many points would one get?"
+        },
+        {
+            "author": {
+                "name": "jj_ca888",
+                "id": 248366
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 2:19 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 19,
+                "formatted": "19.04.2019 02:19"
+            },
+            "text": "\n\nSimonSun wrote:\nIf one proves that segment EF cannot be tangent to the A-excircle how many points would one get?\n\n\n0 becayse that's like obvious"
+        },
+        {
+            "author": {
+                "name": "GameMaster402",
+                "id": 324533
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 2:19 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 19,
+                "formatted": "19.04.2019 02:19"
+            },
+            "text": "segment?\nthats like 0"
+        },
+        {
+            "author": {
+                "name": "spartacle",
+                "id": 335202
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 2:21 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 21,
+                "formatted": "19.04.2019 02:21"
+            },
+            "text": "wait wut\n\nIt's impossible for a point on line EF but not segment EF to touch the A-excircle for obvious reasons\nI'd say a 6"
+        },
+        {
+            "author": {
+                "name": "alifenix-",
+                "id": 270887
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 2:22 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 22,
+                "formatted": "19.04.2019 02:22"
+            },
+            "text": "Uhh.... doesn't the $A$-excircle have to be tangent to segment $EF$? (because the excircle is completely contained within $AB, AC$).  Am I missing something?\n\nEdit: Honestly it seems so minor that you might get a 7..."
+        },
+        {
+            "author": {
+                "name": "kootrapali",
+                "id": 317938
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 2:22 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 22,
+                "formatted": "19.04.2019 02:22"
+            },
+            "text": "\n\nalifenix- wrote:\nUhh.... doesn't the $A$-excircle have to be tangent to segment $EF$? (because the excircle is completely contained within $AB, AC$).  Am I missing something?\n\n\nYeah because the extensions go past the extensions of the sides."
+        },
+        {
+            "author": {
+                "name": "novus677",
+                "id": 301624
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Apr 19, 2019, 2:24 AM",
+                "year": 2019,
+                "month": 4,
+                "day": 19,
+                "hour": 2,
+                "minute": 24,
+                "formatted": "19.04.2019 02:24"
+            },
+            "text": "did anyone else angle chase to get $\\angle ACB=90^{\\circ}$ which is impossible?\n\npraying for no fake solve"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 65,
+            "attachments": [],
+            "date": {
+                "str": "Jun 16, 2020, 3:28 AM",
+                "year": 2020,
+                "month": 6,
+                "day": 16,
+                "hour": 3,
+                "minute": 28,
+                "formatted": "16.06.2020 03:28"
+            },
+            "text": "\n\nJustKeepRunning wrote:\nHow does this imply that $I,B,F,J,C,E$ all lie on one circle?\n\nIt doesn't  My post was just answering why $\\angle BJC = 90^{\\circ} - \\tfrac12\\angle A$.\n\nFor the main proof: assume for contradiction $A$-excircle is tangent to all four lines. Then, point $J$ is on the internal bisectors of $\\angle FBC$ and $\\angle FEC$. The intersection of these bisectors must be the arc midpoint of $\\widehat{FC}$ of the circumcircle of $FBEC$. In particular this implies $BFJCE$ cyclic. The conclusion follows from there."
+        },
+        {
+            "author": {
+                "name": "freeman66",
+                "id": 475198
+            },
+            "post_number": 66,
+            "attachments": [],
+            "date": {
+                "str": "Jun 16, 2020, 6:43 AM",
+                "year": 2020,
+                "month": 6,
+                "day": 16,
+                "hour": 6,
+                "minute": 43,
+                "formatted": "16.06.2020 06:43"
+            },
+            "text": "@CantonMathGuy\n\nYou most definitely made your figure look like a ice cream cone on purpose ."
+        },
+        {
+            "author": {
+                "name": "zuss77",
+                "id": 328040
+            },
+            "post_number": 67,
+            "attachments": [],
+            "date": {
+                "str": "Apr 2, 2021, 10:59 AM",
+                "year": 2021,
+                "month": 4,
+                "day": 2,
+                "hour": 10,
+                "minute": 59,
+                "formatted": "02.04.2021 10:59"
+            },
+            "text": "$AB\\cdot AC > AE\\cdot AC$.\nInversion ($A; \\sqrt{AB\\cdot AC}$) maps excircle to mixtilinear incircle which is tangent to ($ABC$). So inversion ($A; \\sqrt{AE\\cdot AC}$) maps excircle to the circle sitting inside ($ABC$) and it also maps $EF$ to ($ABC$). $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "zuss77",
+                "id": 328040
+            },
+            "post_number": 69,
+            "attachments": [],
+            "date": {
+                "str": "Apr 3, 2021, 7:47 AM",
+                "year": 2021,
+                "month": 4,
+                "day": 3,
+                "hour": 7,
+                "minute": 47,
+                "formatted": "03.04.2021 07:47"
+            },
+            "text": "Another simple proof.\nSince $E$ is on segment $AC$, it is clear that tangency point cannot be outside segment $EF$. But segment $EF$ also can't be tangent to excircle  because it's a chord of nine-point circle, which is externally tangent to excircle."
+        },
+        {
+            "author": {
+                "name": "math_dex",
+                "id": 777992
+            },
+            "post_number": 70,
+            "attachments": [],
+            "date": {
+                "str": "Apr 3, 2021, 8:18 PM",
+                "year": 2021,
+                "month": 4,
+                "day": 3,
+                "hour": 20,
+                "minute": 18,
+                "formatted": "03.04.2021 20:18"
+            },
+            "text": "Here's my video explanation of the problem:\n\nhttps://www.youtube.com/watch?v=9y_77B_bfyY"
+        },
+        {
+            "author": {
+                "name": "srisainandan6",
+                "id": 377752
+            },
+            "post_number": 71,
+            "attachments": [],
+            "date": {
+                "str": "Apr 7, 2021, 11:12 PM",
+                "year": 2021,
+                "month": 4,
+                "day": 7,
+                "hour": 23,
+                "minute": 12,
+                "formatted": "07.04.2021 23:12"
+            },
+            "text": "No, $EF$ can't be tangent to the $A$-excircle.\n\nAssume that $EF$ is initially tangent. We will show by contradiction that this is never the case. Denote $I_A$ as the $A$-execenter. First note that quadrilateral $BECF$ is cyclic, and the main crux of the problem is proving that $I_A$ lies on the circle that contains this quadrilateral.\n\nClaim: $I_A$ lies on the circle that contains quadrilateral $BECF$\n\nProof: We can start off by noticing that $\\triangle AEF$ shares the same excenter as $\\triangle ABC$, so $I_AE$ will bisect the exterior angle of $\\angle AEF$ and $I_AB$ will bisect the exterior angle of $\\angle ABC$. Now $\\triangle ABC \\sim \\triangle AEF$. This is trivial to show, as $\\angle BAC = \\angle EAF$ and $\\angle AFE = \\angle BFE = \\angle BCE = \\angle BCA$ because quadrilateral $BECF$ is cyclic. This means that $\\angle FBC = FEC$, and their angle bisectors are also obviously equal. From this we have that quadrilateral $BECI_A$ is cyclic since $\\angle I_ABC = \\angle I_AEC$. Hence we have shown that $I_A$ lies on the circle that contains quadrilateral $BECF$.\n\nNow since $BC$ is the diameter of this circle, $\\angle BI_AC = 90$. However in $\\triangle BI_AC$, $\\angle I_ABC = 90 - \\frac{1}{2}\\angle ABC$ and $\\angle I_ACB = 90 - \\frac{1}{2}\\angle ACB$, so we have that $\\angle BI_AC = 90 - \\frac{1}{2}\\angle BAC$. The only way $\\angle BI_AC = 90$ is if $\\angle BAC = 0$, which is impossible. We have reached a contradiction. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "mathleticguyyy",
+                "id": 409180
+            },
+            "post_number": 72,
+            "attachments": [],
+            "date": {
+                "str": "Dec 3, 2021, 6:40 AM",
+                "year": 2021,
+                "month": 12,
+                "day": 3,
+                "hour": 6,
+                "minute": 40,
+                "formatted": "03.12.2021 06:40"
+            },
+            "text": "Oops someone else thought to overkill this problem before me\n\nBy similar triangles, $AB\\cdot AF=AE\\cdot AC$.\nUnder an inversion centered at $A$ with power $\\sqrt{AB\\cdot AC}$, we know that the excircle is swapped with the mixtilinear incircle, so under an inversion centered at $A$ with power $\\sqrt{AB\\cdot AF}=\\sqrt{AE\\cdot AC}<\\sqrt{AB\\cdot AC}$, the excircle's image will be strictly contained within $(ABC)$, while $EF$'s image is $(ABC)$."
+        },
+        {
+            "author": {
+                "name": "megarnie",
+                "id": 663515
+            },
+            "post_number": 73,
+            "attachments": [],
+            "date": {
+                "str": "Jan 8, 2022, 5:43 AM",
+                "year": 2022,
+                "month": 1,
+                "day": 8,
+                "hour": 5,
+                "minute": 43,
+                "formatted": "08.01.2022 05:43"
+            },
+            "text": "Lemma: Triangle $AEF$ is similar to triangle $ABC$.\nProof: It suffices to show that $\\angle{AFE}=\\angle{ACB}$, which is true if $ECFB$ is cyclic. This is true because $\\angle{CFB}=\\angle{BEC}=90$.\n$\\blacksquare$\n\nAnswer is $\\boxed{\\text{no}}$.\n\nSuppose $EF$ is tangent to the $A$-excircle. Then the $A$-excircle of $\\triangle ABC$ is the same as the $A$-excircle of $\\triangle AEF$.\n\nNote that the $A$-exradius of $\\triangle ABC$ is equal to $\\frac{k}{s-a}$, where $a$ is the length of $BC$, $k$ is the area of $ABC$ and $s$ is the semiperimeter of $ABC$.\n\nLet the ratio of sides between triangles $ABC$ and $AEF$ be $x$.\n\nSo the $A$-exradius of $\\triangle AEF$ is $\\frac{kx^2}{sx-ax}=\\frac{kx}{s-a}$.\n\nThus, $\\frac{k}{s-a}=\\frac{kx}{s-a}\\implies k=kx\\implies x=1$. So $\\triangle ABC$ is congruent to $\\triangle AEF$, which implies $AB=AE$. However, $1=\\frac{AE}{AB}=\\cos\\angle{A}\\implies \\angle{A}=0$, a contradiction."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 74,
+            "attachments": [],
+            "date": {
+                "str": "Feb 4, 2022, 5:49 PM",
+                "year": 2022,
+                "month": 2,
+                "day": 4,
+                "hour": 17,
+                "minute": 49,
+                "formatted": "04.02.2022 17:49"
+            },
+            "text": "The answer is no. Suppose otherwise, so $\\triangle ABC$ and $\\triangle AEF$ share an $A$-excircle. Further, $BECF$ is cyclic as $\\angle BEC=\\angle BFC=90^\\circ$, so $\\angle BFE=\\angle BCE \\implies \\angle AFE=\\angle ACB$. As such, $\\triangle ABC \\sim \\triangle AEF$, and since their $A$-exradii are equal they must be congruent. Hence $\\overline{EF}$ must be the reflection of $\\overline{BC}$ over the $\\angle A$-bisector, implying $\\triangle ABE$ is isosceles with $AB=AE$. But then $\\angle ABE=\\angle AEB=90^\\circ \\implies \\angle A=0$, which is absurd. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "HamstPan38825",
+                "id": 560465
+            },
+            "post_number": 76,
+            "attachments": [],
+            "date": {
+                "str": "Jun 24, 2022, 2:29 AM",
+                "year": 2022,
+                "month": 6,
+                "day": 24,
+                "hour": 2,
+                "minute": 29,
+                "formatted": "24.06.2022 02:29"
+            },
+            "text": "The answer is no. Suppose otherwise; let the excircle be tangent to $\\overline{AB}$ and $\\overline{AC}$ at two points $X$ and $Y$. Then $$a \\cos A = EF=FX+EY=(s-c)+a\\cos B + (s-b) + a \\cos C = a + a \\cos B + a \\cos C.$$Then\n\\begin{align*}\n1+\\cos B + \\cos C - \\cos A &= 0 \\\\\n(a+b+c)(a-b+c)(a+b-c) &=0,\n\\end{align*}which is impossible by the triangle inequality."
+        },
+        {
+            "author": {
+                "name": "ike.chen",
+                "id": 572986
+            },
+            "post_number": 77,
+            "attachments": [],
+            "date": {
+                "str": "Jul 9, 2022, 10:46 PM",
+                "year": 2022,
+                "month": 7,
+                "day": 9,
+                "hour": 22,
+                "minute": 46,
+                "formatted": "09.07.2022 22:46"
+            },
+            "text": "The answer is no.\n\nLet $I_a$ denote the $A$-excenter, $R_a$ denote the $A$-exradius, and $l$ be the line passing through $A$ parallel to $BC$. It's well-known that $AA$ and $l$ are isogonal in $\\angle BAC$. Moreover, Reim's implies $AA \\parallel EF$. Now, since $I_a$ lies on the internal bisector of $\\angle BAC$, we have $$\\text{dist}(A, EF) + \\text{dist}(I_a, EF) = \\text{dist}(I_a, AA) = \\text{dist}(I_a, l)$$$$= \\text{dist}(A, BC) + \\text{dist}(I_a, BC) = \\text{dist}(A, BC) + R_a.$$It's clear that $BECF$ is cyclic, so $ABC \\sim AEF$. This yields $$\\frac{\\text{dist}(A, EF)}{\\text{dist}(A, BC)} = \\frac{AE}{AB} = \\cos A < 1$$where the last inequality follows from $0^{\\circ} < A < 90^{\\circ}$. Thus, $$\\text{dist}(I_a, EF) - R_a = \\text{dist}(A, BC) - \\text{dist}(A, EF) > 0$$which finishes. $\\blacksquare$\n\n\nRemarks: I solved this problem on the Monday night before JMO happened this year. I had also returned from Greece the night before.\n\nNevertheless, my solution is incredibly shortsighted, inefficient, and overcomplicated. The best solution is to realize if $EF$ can be tangent to the $A$-excircle, then $AEF$ must have the same $A$-excircle as $ABC$. (Then, you can use $|\\cos A| < 1$ to argue that this is impossible.)"
+        },
+        {
+            "author": {
+                "name": "brainfertilzer",
+                "id": 812345
+            },
+            "post_number": 78,
+            "attachments": [],
+            "date": {
+                "str": "Mar 17, 2023, 11:42 PM",
+                "year": 2023,
+                "month": 3,
+                "day": 17,
+                "hour": 23,
+                "minute": 42,
+                "formatted": "17.03.2023 23:42"
+            },
+            "text": "Let $T_B$ and $T_C$ be the points at which the $A$-excircle is tangent to the extension of $\\overline{AB}$ and the extension of $\\overline{AC}$, respectively. Now, assume for contradiction $\\overleftrightarrow{EF}$ was tangent to the $A$-excircle at $T$. Note that we have the following equalities:\n\\[ FT = FT_B = BT_B - BF = \\frac{a + b - c}{2} + a\\cos B,\\]\\[ ET = ET_C = EC + CT_C = a\\cos C + \\frac{a + c - b}{2}.\\]Also, note that $ECFB$ is cyclic as $\\angle BEC = \\angle BFC = 90^\\circ$. Using Ptolemy's in this quadrilateral gives\n\\[ EF\\cdot a = a\\sin C\\cdot a\\sin B - a\\cos B\\cdot a\\cos C = -a^2\\cos (B+ C),\\]so $EF = -a\\cos (B+C)$. Hence,\n\\[ EF = FT + ET\\implies -a\\cos (B+C) = a + a\\cos B + a\\cos C\\implies \\cos (B+C) + \\cos B + \\cos C + 1 =0.\\]Now, let $\\cos B = x$ and $\\cos C = y$. Then, from the above equation we have\n\\[ xy - \\sqrt{(1-x^2)(1-y)^2} + x + y + 1 = 0,\\]\\[ (x+1)(y+1) = \\sqrt{(1-x)(1-y)(1+x)(1+y},\\]\\[ \\sqrt{(x+1)(y+1)} =\\sqrt{(1-x)(1-y)}\\implies xy + x + y + 1 = xy - x - y + 1\\implies x = -y.\\]Hence, $\\cos B = -\\cos C\\implies B = 180^\\circ - C$. However, this means $A = 0$, a contradiction.\n\ncomment[hide]it took me way too long to figure out that cos(B+C) + cos(B) + cos(C) +1 = 0 was impossible...[/hide]"
+        },
+        {
+            "author": {
+                "name": "Infinity_Integral",
+                "id": 966912
+            },
+            "post_number": 79,
+            "attachments": [],
+            "date": {
+                "str": "Sep 23, 2023, 7:50 AM",
+                "year": 2023,
+                "month": 9,
+                "day": 23,
+                "hour": 7,
+                "minute": 50,
+                "formatted": "23.09.2023 07:50"
+            },
+            "text": "Another question trivialised by Cartesian Coordinates.\nSet $F=(0,0),A=(a,0),B=(b,0),C=(0,1)$. Bashing will eventually work.\n\nFull proof here:\nhttps://infinityintegral.substack.com/p/usajmo-2019-contest-review"
+        },
+        {
+            "author": {
+                "name": "PaixiaoLover",
+                "id": 1113376
+            },
+            "post_number": 80,
+            "attachments": [],
+            "date": {
+                "str": "Jan 5, 2025, 3:35 AM",
+                "year": 2025,
+                "month": 1,
+                "day": 5,
+                "hour": 3,
+                "minute": 35,
+                "formatted": "05.01.2025 03:35"
+            },
+            "text": "nop. lets show it cannot.\n\nlet the excircle intersect line AC at X. Then if EF is tangent to the A-excircle, then $EF \\ge EX$ (since tangents are equal length, and EF can be tangent anywhere from E to F.)\n\n$EF=BC cosA$ from orthic triangle properties, and $AX=$semiperimeter of $ABC$ by excircle properties, so $EX=AX-AE=AC+AB+BC-ABcosA$\n\nSetting $EF \\ge EX$ we get $BC cos A \\ge \\frac{AB+AC+BC}{2} - ABcosA$ and factoring gives $(2cosA-1)(AB+BC) \\ge AC$, and by triangle inequality we have $AB+BC  \\ge AC$ so we need $(2cosA-1)=1$, so $cosA=1$ which gives $A=0$ degrees which is impossible."
+        },
+        {
+            "author": {
+                "name": "Nari_Tom",
+                "id": 968295
+            },
+            "post_number": 81,
+            "attachments": [],
+            "date": {
+                "str": "Jan 10, 2025, 1:21 PM",
+                "year": 2025,
+                "month": 1,
+                "day": 10,
+                "hour": 13,
+                "minute": 21,
+                "formatted": "10.01.2025 13:21"
+            },
+            "text": "If we assume that condition is true, there is two different inversions have to be same. (Here how it goes like).\n(1) Inverting through the circle centered at $A$ and radius $AB*AF$. Then EF transforms into $(ABC)$. And since lines $AB$ and $AC $ remains same after inversion, also image of excircles under inversion must be tangent to these lines. If we assume &EF& was tangent to A-excircle then it's image must be tangent to $(ABC)$. Which means that image of A-excircle must be A-mixtilinear circle of $ABC$.\n\n(2) Inverting through the circle centered at $A$ and radius $AB*AC$. Then A-excircle and A-mixtilinear circles have to be inversion pair.\n\nCombining (1) and (2) we get that these two inversions are same, which implies these two have same radius which is clearly impossible since $AC>AF$"
+        }
+    ]
+}

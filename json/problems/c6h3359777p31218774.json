@@ -1,0 +1,650 @@
+{
+    "source": "IMO 2024/5",
+    "tags": [
+        "combinatorics",
+        "troll",
+        "IMO 2024",
+        "IMO",
+        "Combinatorial games",
+        "ilostthegame",
+        "turbotheskibi"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "LLL2019",
+                "id": 488422
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 3:54 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 15,
+                "minute": 54,
+                "formatted": "17.07.2024 15:54"
+            },
+            "text": "Turbo the snail plays a game on a board with $2024$ rows and $2023$ columns. There are hidden monsters in $2022$ of the cells. Initially, Turbo does not know where any of the monsters are, but he knows that there is exactly one monster in each row except the first row and the last row, and that each column contains at most one monster.\n\nTurbo makes a series of attempts to go from the first row to the last row. On each attempt, he chooses to start on any cell in the first row, then repeatedly moves to an adjacent cell sharing a common side. (He is allowed to return to a previously visited cell.) If he reaches a cell with a monster, his attempt ends and he is transported back to the first row to start a new attempt. The monsters do not move, and Turbo remembers whether or not each cell he has visited contains a monster. If he reaches any cell in the last row, his attempt ends and the game is over.\n\nDetermine the minimum value of $n$ for which Turbo has a strategy that guarantees reaching the last row on the $n$-th attempt or earlier, regardless of the locations of the monsters.\n\nProposed by Cheuk Hei Chu, Hong Kong"
+        },
+        {
+            "author": {
+                "name": "LLL2019",
+                "id": 488422
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 3:56 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 15,
+                "minute": 56,
+                "formatted": "17.07.2024 15:56"
+            },
+            "text": "The answer is answer[hide]$3$[/hide].\n\nThis was initially proposed to our Test 1, which is very easy, but our coach told him to propose it IMO instead, resulting in most of our team being trolled by it."
+        },
+        {
+            "author": {
+                "name": "chronondecay",
+                "id": 117280
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 4:01 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 16,
+                "minute": 1,
+                "formatted": "17.07.2024 16:01"
+            },
+            "text": "Could you please spoiler the answer? This is the first place that many people are going to see the question, and putting the answer right there completely robs them of the experience. (I'm not a fan of the title either.)"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 4:16 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 16,
+                "minute": 16,
+                "formatted": "17.07.2024 16:16"
+            },
+            "text": "Solution[hide]Surprisingly the answer is $n = 3$ for any grid size $s \\times (s-1)$ when $s \\ge 4$. We prove this in that generality.\n\nProof that at least three attempts are needed. When Turbo first moves into the second row, Turbo could another a monster $M_1$ right away. Then on the next attempt, Turbo must enter the third row in different column as $M_1$, and again could encounter a monster $M_2$ right after doing so. This means no strategy can guarantee fewer than three attempts.\n\nStrategy with three attempts. On the first attempt, we have Turbo walk through the entire second row until he finds the monster $M_1$ in it. Then we get two possible cases.\n\nCase where $M_1$ is not on the edge. In the first case, if that monster $M_1$ is not on the edge of the row, then Turbo can trace two paths below it as shown below. At least one of these paths works, hence three attempts is sufficient.\n\n[asy][asy]\nusepackage(\"amssymb\"); unitsize(0.7cm); pen gr = grey+linetype(\"4 2\"); int n = 6; for (int i=0; i<=n-1; ++i) { draw((0,i)--(n,i), gr); } for (int i=0; i<=n; ++i) { draw((i,0)--(i,n-1), gr); } draw(box((0,-1), (n,0)), black); draw(box((0,n-1), (n,n)), black); draw(box((0,-1), (n,n)), black); label((n/2,n-0.5), \"Starting row\"); label((n/2,-0.5), \"Goal row\");\nlabel((2.5,4.5), \"$M_1$\", red); dotfactor *= 2; dot((1.5,4.5), deepgreen); dot((3.5,4.5), deepgreen); draw((1.5,4.5)--(1.5,3.5)--(2.3,3.5)--(2.3,0.2), deepgreen+1.2, EndArrow(TeXHead)); draw((3.5,4.5)--(3.5,3.5)--(2.7,3.5)--(2.7,0.2), deepgreen+1.2, EndArrow(TeXHead));\n[/asy][/asy]\n\nCase where $M_1$ is on the edge. WLOG, $M_1$ is in the leftmost cell. Then Turbo follows the green staircase pattern shown in the top figure below. If the staircase is free of monsters, then Turbo wins on the second attempt. Otherwise, if a monster $M_2$ is encountered on the staircase, Turbo has found a safe path to the left of $M_2$; then Turbo can use this to reach the column $M_1$ is in, and escape from there. This is shown in purple in the figure on the bottom.\n[asy][asy]\nusepackage(\"amssymb\"); unitsize(0.7cm); pen gr = grey+linetype(\"4 2\"); int n = 6; for (int i=0; i<=n-1; ++i) { draw((0,i)--(n,i), gr); } for (int i=0; i<=n; ++i) { draw((i,0)--(i,n-1), gr); } draw(box((0,-1), (n,0)), black); draw(box((0,n-1), (n,n)), black); draw(box((0,-1), (n,n)), black); label((n/2,n-0.5), \"Starting row\"); label((n/2,-0.5), \"Goal row\");\nlabel((0.5,4.5), \"$M_1$\", red); dotfactor *= 2; dot((1.5,4.5), deepgreen); draw((1.5,4.5)--(2.5,4.5)--(2.5,3.5)--(3.5,3.5)--(3.5,2.5) --(4.5,2.5)--(4.5,1.5)--(5.5,1.5)--(5.5,0.2), deepgreen+1.2, EndArrow(TeXHead));\n[/asy][/asy]\n[asy][asy]\nusepackage(\"amssymb\"); unitsize(0.7cm); pen gr = grey+linetype(\"4 2\"); int n = 6; for (int i=0; i<=n-1; ++i) { draw((0,i)--(n,i), gr); } for (int i=0; i<=n; ++i) { draw((i,0)--(i,n-1), gr); } draw(box((0,-1), (n,0)), black); draw(box((0,n-1), (n,n)), black); draw(box((0,-1), (n,n)), black); label((n/2,n-0.5), \"Starting row\"); label((n/2,-0.5), \"Goal row\");\nlabel((0.5,4.5), \"$M_1$\", red); label((4.5,2.5), \"$M_2$\", red); dotfactor *= 2; dot((1.5,4.5), deepgreen); draw((3.5,2.5)--(4.5,2.5)--(4.5,1.5)--(5.5,1.5)--(5.5,0.2), deepgreen+dashed); draw((1.5,4.5)--(2.5,4.5)--(2.5,3.5)--(3.5,3.5)--(3.5,2.5)--(0.5,2.5)--(0.5,0.2), purple+1.5, EndArrow(TeXHead));\n[/asy][/asy]\nThus the problem is solved in three attempts, as promised.[/hide]\n\nExtended comments[hide]Here are some additional comments on the problem, where I will try to give a description of the space of possible strategies, although this needs a bit of notation.\n\nThe happy triangle. For simplicity, we use $s$ even only in the figures below. We define the happy triangle as the following cells:\n\nAll $s-1$ cells in the first row (which has no monsters).\nThe center $s-3$ cells in the second row.\nThe center $s-5$ cells in the third row.\n\\dots\nThe center cell in the $\\frac s2$th row.\n\nFor $s=12$, the happy triangle is the region shaded in the thick border below.\n[asy][asy]\nusepackage(\"amssymb\"); unitsize(0.7cm); pen gr = grey+linetype(\"4 2\"); void setup(int n) { for (int i=0; i<=n-1; ++i) { draw((0,i)--(n,i), gr); } for (int i=0; i<=n; ++i) { draw((i,0)--(i,n-1), gr); } draw(box((0,-1), (n,0)), black); draw(box((0,n-1), (n,n)), black); draw(box((0,-1), (n,n)), black); label((n/2,n-0.5), \"Starting row\"); label((n/2,-0.5), \"Goal row\");\npath p = (0,n); for (int i=0; i<n/2; ++i) { p = p--(i,n-1-i)--(i+1,n-1-i); } for (int i=(n+1)#2; i<n; ++i) { p = p--(i,i)--(i+1,i); } p = p--(n,n)--cycle; filldraw(p, invisible, blue+1.8); } setup(11);\n[/asy][/asy]\nGiven a cell, define a shoulder to be the cell directly northwest or northeast of it. Hence there are two shoulders of cells outside the first and last column, and one shoulder otherwise.\n\nDescription of some solutions. Then solutions roughly must distinguish between these two cases:\n\nInside happy triangle: If the first monster $M_1$ is found in the happy triangle, and there is a safe path found by Turbo to the two shoulders (marked $\\bigstar$ in the figure), then one can finish in two more moves by considering the two paths from $\\bigstar$ that cut under the monster $M_1$; one of them must work. This slightly generalizes the easier case in the solution above (which focuses only on the case where $M_1$ is in the first row).   [asy][asy]\nusepackage(\"amssymb\"); unitsize(0.7cm); pen gr = grey+linetype(\"4 2\"); void setup(int n) { for (int i=0; i<=n-1; ++i) { draw((0,i)--(n,i), gr); } for (int i=0; i<=n; ++i) { draw((i,0)--(i,n-1), gr); } draw(box((0,-1), (n,0)), black); draw(box((0,n-1), (n,n)), black); draw(box((0,-1), (n,n)), black); label((n/2,n-0.5), \"Starting row\"); label((n/2,-0.5), \"Goal row\");\npath p = (0,n); for (int i=0; i<n/2; ++i) { p = p--(i,n-1-i)--(i+1,n-1-i); } for (int i=(n+1)#2; i<n; ++i) { p = p--(i,i)--(i+1,i); } p = p--(n,n)--cycle; filldraw(p, invisible, blue+1.8); } setup(7); label((2.5,4.5), \"$M_1$\", red); label((1.5,5.5), \"$\\bigstar$\", deepgreen); label((3.5,5.5), \"$\\bigstar$\", deepgreen); draw((1.5,5.5)--(1.5,3.5)--(2.3,3.5)--(2.3,0.2), deepgreen+1.2, EndArrow(TeXHead)); draw((3.5,5.5)--(3.5,3.5)--(2.7,3.5)--(2.7,0.2), deepgreen+1.2, EndArrow(TeXHead));  [/asy][/asy]\nOutside happy triangle Now suppose the first monster $M_1$ is outside the happy triangle. Of the two shoulders, take the one closer to the center (if in the center column, either one works; if only one shoulder, use it). If there is a safe path to that shoulder, then one can take a staircase pattern towards the center, as shown in the figure. In that case, the choice of shoulder and position guarantees the staircase reaches the bottom row, so that if no monster is along this path, the algorithm ends. Otherwise, if one encounters a second monster along the staircase, then one can use the third trial to cut under the monster $M_1$. [asy][asy]\nusepackage(\"amssymb\"); unitsize(0.7cm); pen gr = grey+linetype(\"4 2\"); void setup(int n) { for (int i=0; i<=n-1; ++i) { draw((0,i)--(n,i), gr); } for (int i=0; i<=n; ++i) { draw((i,0)--(i,n-1), gr); } draw(box((0,-1), (n,0)), black); draw(box((0,n-1), (n,n)), black); draw(box((0,-1), (n,n)), black); label((n/2,n-0.5), \"Starting row\"); label((n/2,-0.5), \"Goal row\");\npath p = (0,n); for (int i=0; i<n/2; ++i) { p = p--(i,n-1-i)--(i+1,n-1-i); } for (int i=(n+1)#2; i<n; ++i) { p = p--(i,i)--(i+1,i); } p = p--(n,n)--cycle; filldraw(p, invisible, blue+1.8); }\nsetup(9); label((1.5,3.5), \"$M_1$\", red); label((2.5,4.5), \"$\\bigstar$\", deepgreen); draw((2.5,4.5)--(2.5,3.5)--(3.5,3.5)--(3.5,2.5)--(4.5,2.5)--(4.5,1.5)--(5.5,1.5)--(5.5,0.2), deepgreen+1.2, EndArrow(TeXHead));  [/asy][/asy] \\qquad  [asy][asy]\nusepackage(\"amssymb\"); unitsize(0.7cm); pen gr = grey+linetype(\"4 2\"); void setup(int n) { for (int i=0; i<=n-1; ++i) { draw((0,i)--(n,i), gr); } for (int i=0; i<=n; ++i) { draw((i,0)--(i,n-1), gr); } draw(box((0,-1), (n,0)), black); draw(box((0,n-1), (n,n)), black); draw(box((0,-1), (n,n)), black); label((n/2,n-0.5), \"Starting row\"); label((n/2,-0.5), \"Goal row\");\npath p = (0,n); for (int i=0; i<n/2; ++i) { p = p--(i,n-1-i)--(i+1,n-1-i); } for (int i=(n+1)#2; i<n; ++i) { p = p--(i,i)--(i+1,i); } p = p--(n,n)--cycle; filldraw(p, invisible, blue+1.8); }\nsetup(9); label((1.5,3.5), \"$M_1$\", red); label((2.5,4.5), \"$\\bigstar$\", deepgreen); draw((2.5,4.5)--(2.5,3.5)--(3.5,3.5)--(3.5,2.5)--(4.5,2.5)--(4.5,1.5)--(5.5,1.5)--(5.5,0.2), deepgreen+dashed, EndArrow(TeXHead)); label((5.5,1.5), \"$M_2$\", red); draw((2.5,4.5)--(2.5,3.5)--(3.5,3.5)--(3.5,2.5)--(4.5,2.5)--(4.5,1.5)--(1.5,1.5)--(1.5,0.2), purple+1.5, EndArrow(TeXHead));  [/asy][/asy]\n\nAssertion that the staircase shape is necessary. We will prove the following proposition: in any valid strategy for Turbo, in the case where Turbo first encounters a monster upon leaving the happy triangle, the second path must outline the same staircase shape.\nThe monsters pre-commit to choosing their pattern to be either a NW-SE diagonal or NE-SW diagonal, with a single one-column gap; see figure below for an example. Note that this forces any valid path for Turbo to pass through the particular gap.\n[asy][asy]\nusepackage(\"amssymb\"); unitsize(0.7cm); pen gr = grey+linetype(\"4 2\"); void setup(int n) { for (int i=0; i<=n-1; ++i) { draw((0,i)--(n,i), gr); } for (int i=0; i<=n; ++i) { draw((i,0)--(i,n-1), gr); } draw(box((0,-1), (n,0)), black); draw(box((0,n-1), (n,n)), black); draw(box((0,-1), (n,n)), black); label((n/2,n-0.5), \"Starting row\"); label((n/2,-0.5), \"Goal row\");\npath p = (0,n); for (int i=0; i<n/2; ++i) { p = p--(i,n-1-i)--(i+1,n-1-i); } for (int i=(n+1)#2; i<n; ++i) { p = p--(i,i)--(i+1,i); } p = p--(n,n)--cycle; filldraw(p, invisible, blue+1.8); } setup(11);\nfor (int i=0; i<7; ++i) { label((i+0.5,9.5-i), \"$M$\", red); } for (int i=7; i<10; ++i) { label((i+1.5,9.5-i), \"$M$\", red); }  [/asy][/asy]\nWe may assume without loss of generality that Turbo first encounters a monster $M_1$ when Turbo first leaves the happy triangle, and that this forces an NW-SE configuration. Then the following is true:\nProposition: The strategy of Turbo on the second path must visit every cell in ``slightly raised diagonal'' marked with $\\clubsuit$ in the figure below in order from top to bottom, until it encounters a second Monster $M_2$ (or reaches the bottom row and wins anyway).\nIt's both okay and irrelevant if Turbo visits other cells above this diagonal, but the marked cells must be visited from top to bottom in that order.\n[asy][asy]\nusepackage(\"amssymb\"); unitsize(0.7cm); pen gr = grey+linetype(\"4 2\"); void setup(int n) { for (int i=0; i<=n-1; ++i) { draw((0,i)--(n,i), gr); } for (int i=0; i<=n; ++i) { draw((i,0)--(i,n-1), gr); } draw(box((0,-1), (n,0)), black); draw(box((0,n-1), (n,n)), black); draw(box((0,-1), (n,n)), black); label((n/2,n-0.5), \"Starting row\"); label((n/2,-0.5), \"Goal row\");\npath p = (0,n); for (int i=0; i<n/2; ++i) { p = p--(i,n-1-i)--(i+1,n-1-i); } for (int i=(n+1)#2; i<n; ++i) { p = p--(i,i)--(i+1,i); } p = p--(n,n)--cycle; filldraw(p, invisible, blue+1.8); } setup(13); label((0.5,11.5), \"($M$)\", red+fontsize(9pt)); label((1.5,10.5), \"($M$)\", red+fontsize(9pt)); label((2.5,9.5), \"($M$)\", red+fontsize(9pt)); label((3.5,8.5), \"$M_1$\", red); label((4.5,7.5), \"X\", brown); label((11.5,1.5), \"$M_2$\", red); for (int i=1; i<=6; ++i) { label((11.5-i,1.5+i), \"$\\clubsuit$\", deepgreen); }  [/asy][/asy]\nProof. If Turbo tries to sidestep by visiting the cell southeast of $M_1$ (marked X in the Figure), then Turbo clearly cannot finish after this (for $s$ large enough). Meanwhile, suppose Turbo tries to ``skip'' one of the $\\clubsuit$, say in column $C$, then the gap could equally well be in the column to the left of $C$. This proves the proposition. $\\blacksquare$\n\nRemark: [Memories of safe cells are important, not just monster cells] Here is one additional observation that one can deduce from this. We say a set $\\mathcal S$ of revealed monsters is called obviously winnable if, based on only the positions of the monsters (and not the moves or algorithm that were used to obtain them), one can identify a guaranteed winning path for Turbo using only $\\mathcal S$. For example, two monsters in adjacent columns which are not diagonally adjacent is obviously winnable.\nThen no strategy can guarantee obtaining an obviously winnable set in $2$ moves (or even $k$ moves for any constant $k$, if $s$ is large enough in terms of $k$). So any valid strategy must also use the memory of identified safe cells that do not follow just from the revealed monster positions.[/hide]"
+        },
+        {
+            "author": {
+                "name": "popop614",
+                "id": 525933
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 4:21 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 16,
+                "minute": 21,
+                "formatted": "17.07.2024 16:21"
+            },
+            "text": "Buh ?\nprobably a fakesolve[hide]Orient so that Turbo is going from bottom to top. The answer is $\\boxed{3}$. We first prove the bound. Indeed for any opening strategy we can find some configuration of monsters such that the only information that Turbo obtains is that there are no monsters in the cells in the same row and column as the one he revealed. But then monsters can be placed arbitrarily in the remaining cells, which gives no way to deduce anything and indeed we just find another configuration which kills him.\n\nNow for the construction. Sweep the first row until you hit a monster. Firstly suppose the monster is not on the edge of the board. Then, consider the row above. Just sweep the row again, and then because the monster is not on the edge of the board, we can just travel behind the first monster and win.\n\nNow if this first monster is on the edge, WLOG at the left, start searching the second row from the opposite edge, but don't search the second left most cell. If a monster is hit at this time, we can just go behind the first monster as before. Otherwise, we know that there is a monster directly up right of the first monster, in which case we search the third row in the same manner, except for the cell two up and two right of the first monster; repeat this inductively until either all monsters have been deduced or we can move behind one of the monsters and win.[/hide]"
+        },
+        {
+            "author": {
+                "name": "carefully",
+                "id": 254098
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 4:27 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 16,
+                "minute": 27,
+                "formatted": "17.07.2024 16:27"
+            },
+            "text": "This must be the most troll problem ever, even more troll than APMO 2019 P4."
+        },
+        {
+            "author": {
+                "name": "Blast_S1",
+                "id": 299697
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 4:33 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 16,
+                "minute": 33,
+                "formatted": "17.07.2024 16:33"
+            },
+            "text": "Redacted"
+        },
+        {
+            "author": {
+                "name": "Kingsbane2139",
+                "id": 900004
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 4:34 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 16,
+                "minute": 34,
+                "formatted": "17.07.2024 16:34"
+            },
+            "text": "Not suitable for IMO. No mathematical beauty. WHAT IS THE PSC DOING???"
+        },
+        {
+            "author": {
+                "name": "hotmonkey1",
+                "id": 364237
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 4:37 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 16,
+                "minute": 37,
+                "formatted": "17.07.2024 16:37"
+            },
+            "text": "second year in a row guessing the answer to a p5 combi wrong and completely failing it!!!!!!"
+        },
+        {
+            "author": {
+                "name": "kingu",
+                "id": 690810
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 4:39 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 16,
+                "minute": 39,
+                "formatted": "17.07.2024 16:39"
+            },
+            "text": "This problem is a cook.\nThe title should be changed, it is not inadequate"
+        },
+        {
+            "author": {
+                "name": "ABCDE",
+                "id": 142393
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 4:50 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 16,
+                "minute": 50,
+                "formatted": "17.07.2024 16:50"
+            },
+            "text": "Notably, the fifth problem of this IMO is the same as the fifth round of Squid Game, which is this problem on a $37\\times2$ grid with one monster in every other row."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 5:08 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 17,
+                "minute": 8,
+                "formatted": "17.07.2024 17:08"
+            },
+            "text": "The answer is $3$.\n\nRenumber the rows to start with $0$, so the first row with monsters is row $1$. Impose a coordinate system $(\\text{row},\\text{col})$ in the obvious way.\n\nTo see that at least $3$ attempts are required, suppose that Turbo first move out of the zeroth row is onto $(1,n)$. It could be the case that he encounters a monster there. In this case, if Turbo could win for $n=2$ then his next attempt must remain within either row $1$ or column $n$, since he could bump into another monster the instant he steps out. But since $(1,n)$ is occupied this is clearly impossible.\n\nFor a strategy for at least $3$ attempts, Turbo moves onto $(1,2)$ and then moves right until $(1,2022)$. If he encounters a monster on $(1,n)$, then his next attempts are $(0,n-1) \\to (1,n-1) \\to (2,n-1) \\to (2,n) \\to (2023,n)$ and $(0,n+1) \\to (1,n+1) \\to (2,n+1) \\to (2,n) \\to (2023,n)$, and one of these must work. Otherwise Turbo moves onto $(1,1)$ and then $(1,2023)$ if possible; one of these must have a monster on it; WLOG $(1,1)$ since both actually give the same amount of information.\n\nTurbo's next move repeats the following procedure for $k=2,3,\\ldots$: he moves onto $(k,k+1)$, then moves rightwards until $(k,2023)$. If Turbo doesn't encounter a monster during the process for $k$, then he gains the knowledge that there must be a monster on $(k,k)$ since there's nowhere else for it to go (by induction). If Turbo encounters a monster at some point, then he knows that there is no monster on $(k,k)$, but a monster on $(k-1,k-1)$. Then on his third and final attempt he can move to $(k,k) \\to (k,k-1) \\to (2023,k-1)$. If Turbo never encounters a monster then he eventually ends up on $(2022,2023)$, and can win by moving down. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "circlethm",
+                "id": 572611
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 5:13 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 17,
+                "minute": 13,
+                "formatted": "17.07.2024 17:13"
+            },
+            "text": "Rough writeup because I'm retired. Cute problem but idk what the committee was thinking\n\nStrategy.\nWe want a strategy that works in the 'worst case'. So start by assuming we hit a monster in Row 1 (start on leftmost cell, move right until we get the monster).\n\nCase 1. Hit it at the first or last cell.\n\nWLOG say monster at (1, 1). Then ideally we'd start at (2, 1), and we could try to go around it with (2, 2), (2, 3), (1, 3), and straight up to the top.Worst case we then hit a monster at one of (2, 2) or (2, 3). If we hit it at (2, 2), we keep having the problem of needing to take right steps and going up. So let's preempt that loop by just trying that strategy: we go (2, 1), (2, 2), (3, 2), etc.\n\nWorst case this fails at some step. If the step was an upward step, then we now have a cleared row so we can go back along to the original monster's column and go up, done. If the step was a rightward step, then we can retrace our steps until we are again beside the monster, but then go along that row until the column of the first monster. Go up, done\n\nCase 2. Hit it somewhere in the middle.\n\nWe try go around it on the right as before, if this fails we can just go in the other direction and it works.\n\nThis works in 3 moves.\n\nOptimal.\n\nTo see 3 is optimal, suppose we start at (k, 1). We place a monster at (k, 1). That's one attempt gone. Then they must go upwards at some point, and they only know a monster cannot be at column k, so when they eventually do move up to (l, 2), we can have placed a monster there already."
+        },
+        {
+            "author": {
+                "name": "Chus",
+                "id": 579028
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 6:05 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 18,
+                "minute": 5,
+                "formatted": "17.07.2024 18:05"
+            },
+            "text": "OMGGG that's my problem... Sorry for trolling y'all \nMore about the backstory in a bit..\nhow i wrote this problem inspired by my public exam listening paper (no not related to squid game, unfortunately)[hide]Basically a couple years ago back in high school we did this English listening past paper (from the public exam from Hong Kong) which introduced this (pretty stupid) Monsters game and we had to log down the rules as prompted:  We just ignored the rest of the lesson and and played around with the game - I eventually found the right tweaks to make it a presentable problem (it was still on a 6x6 chessboard at the time) and I thought it was a decent problem but not sophisticated enough for anything like the IMO..\nAfter I graduated I sent our team leader (Dr Ching) this problem intending for it to be a chill combo problem for one of the HK TSTs, but a while later he asked if I would be fine if this was submitted to the IMO (honestly I was unsure coz I thought I had better problems but he was pretty insistent - he later said he couldn't solve this himself at first try) So we changed it up to this 2024x2023 formulation, and voilaaa it appeared in the last place I would have expected as P5 \n(really happy that the PSC decided to keep Turbo and the monsters as they are tho; mines would probably have been the more sensible formulation honestlyyy)[/hide]\npersonal thoughts on problem difficulty[hide]To be honest I really didn't find this problem to be that hard - I was just playing around with different conditions on Turbo's movement/the monsters and trying to see if I could figure out optimal strategies, and I also solved it (in its current setting) in quite a short time without knowing beforehand the exact bound (or even whether such a bound is easy to find...) tho back at that time I was just using the 6x6 board and not the 2024x2023 one right now. That said I don't think this should be a major factor(?) coz when solving this everyone prolly should have experimented with smaller boards first anyways (and would have found the O(1) strat) so I definitely expected this to be a P1/4 if this appeared on the IMO at all... One point though after discussing with my teammates (obviously very frustrated at me lol, my bad  ) is it could have been an easy solve for everyone should this just appeared in a easy selection test/an easier position coz most people prolly thought a P5 problem should be more complicated than this. Also some pointed out that 2023/5 could mislead people into thinking the answer is something like log(2024) (but again I feel like these kinds of problems should always be approached first by testing out small examples rather than making wild guesses about the answer... would love to hear more about where people got stuck/misled/trolled on  )\n\nFrom what I heard about the jury meetings apparently the PSC really liked my problem (for some reason lol) and there was also a lot of support/cheering for Turbo among the team leaders when it got voted in  leaders of some (traditionally) stronger teams did try to replace/change it tho (understandable coz obviously people are gonna get trolled) tho I guess this problem is pretty \"populist\" in some sense (not my intention) so it was always gonna make it onto the paper - in all honesty though after trying both days I felt like either P2 should be harder or P3 should be tuned down for this to make a balanced paper as a whole and not screw up the cutoffs idkkk (I guess we'll see the stats in a few days!)[/hide]\n\nAnyways hope everyone still enjoyed the problem nevertheless : )\n\nps i think this broke the record for imo problem with the most words wow\npps turbo beats ai (at least for now) letsgoooooo"
+        },
+        {
+            "author": {
+                "name": "kingu",
+                "id": 690810
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 6:09 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 18,
+                "minute": 9,
+                "formatted": "17.07.2024 18:09"
+            },
+            "text": "Don't be! It is enjoyable and fun (tho yeah...)"
+        },
+        {
+            "author": {
+                "name": "TheStrayCat",
+                "id": 31660
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 6:14 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 18,
+                "minute": 14,
+                "formatted": "17.07.2024 18:14"
+            },
+            "text": "\n\ncarefully wrote:\nThis must be the most troll problem ever, even more troll than APMO 2019 P4.\n\n\nHard to beat IMO 2010/5."
+        },
+        {
+            "author": {
+                "name": "Sammy27",
+                "id": 965124
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 6:29 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 18,
+                "minute": 29,
+                "formatted": "17.07.2024 18:29"
+            },
+            "text": "The answer is $\\boxed{n=3}$.\n\nClaim: $n\\geq 3$.\n\nProof. It is easy to see that $n=1$ does not guarantee victory: There may be a monster hiding in any cell in the second row, and if the first cell in the second row we move to has a monster, then the attempt is over.\n\nTo see why $n=2$ does not guarantee victory, suppose we failed in our first attempt by falling victim to the monster at $(2, i)$ for some $i\\in[1, 2023]$. Hence, the second row except the cell $(2, i)$ is now safe. The safe $(3, i)$ cell is inaccessible from here, and any accessible cell in the third row may hide a monster in it. The first cell in the third row we move to could contain a monster, and that would end the attempt there. $\\blacksquare$\n\nWe proceed to show that $n=3$ is sufficient.\n\nUse the first attempt to scan the second row.\n\nCase 1: The monster in the second row is at $(2, 1)$ or $(2, 2023)$. WLOG, say it is hiding in the cell $(2, 1)$. In our second attempt, we go along the path\n$$(1,2)\\to(2,2)\\to(2,3)\\to\\text{P}\\to(2024,2023)$$where a 'staircase' path $\\text{P}$ is defined by\n$$(3,3)\\to(3,4)\\to(4,4)\\to(4,5)\\to\\cdots\\to(2022,2023)\\to(2023,2023).$$If path $\\text{P}$ is safe, then we are done. Otherwise, suppose we encounter a monster in path $\\text{P}$ at $(k,k)$ or $(k,k+1)$ for some $k\\in[3,2023]$. Either way, in our third attempt, we first go along the path\n$$(1,2)\\to(2,2)\\to(2,3)\\to\\cdots\\to(k-1,k-1)\\to(k,k-1)$$and then along the path\n$$(k,k-1)\\to(k,k-2)\\to\\cdots\\to(k,1)\\to(k+1,1)\\cdots\\to(2024,1),$$which finishes the game.\n\nCase 2: The monster in the second row is at $(2,i)$ where $i\\in[2,2022]$. Define paths $\\text{P}_1$ and $\\text{P}_2$ as\n$$(1,i-1)\\to(2,i-1)\\to(3,i-1)\\to(3,i)\\to(4,i)\\to(2024,i)$$and\n$$(1,i+1)\\to(2,i+1)\\to(3,i+1)\\to(3,i)\\to(4,i)\\to(2024,i)$$respectively.\n\nNotice that only one of the two cells $(3, i-1)$ and $(3,i+1)$ may hide a monster. Consider the worst-case scenario, where one of them indeed does. WLOG, suppose we go along path $\\text{P}_1$ in our second attempt and encounter a monster. Then $\\text{P}_2$ must be safe, and we go along $\\text{P}_2$ in our third attempt to finish. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "gghx",
+                "id": 485327
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 6:41 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 18,
+                "minute": 41,
+                "formatted": "17.07.2024 18:41"
+            },
+            "text": "I'm getting PTSD"
+        },
+        {
+            "author": {
+                "name": "David-Vieta",
+                "id": 939031
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 6:44 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 18,
+                "minute": 44,
+                "formatted": "17.07.2024 18:44"
+            },
+            "text": "The answer is $3$ for every $(m+1,m)$ board, where $m\\ge 3$.\nFirst prove that Turbo can't win in $2$ steps. Let the first step Turbo steps into the second row and the first step into the third row be a monster.\nThen we will give a strategy. Let $(i,j)$ be the $i$th row and the $j$th column.\nFirst, Turbo will explore $(2,2),(2,3),...,(2,m-1)$. If there is a monster at $(2,j)$, WLOG $j < m-1$, then explore $(3,j-1)$, if being safe then go back to column $j$, otherwise go to $(3,j+1)$ and turn left to $(3,j)$. Moving down then the problem is done.\nThus assuming that $(2,2),(2,3),...,(2,m-1)$ are safe. Next Turbo will explore $(3,2),(3,3),...,(3,m-1)$.\nCase 1: If there exists a monster at $(3,3),...,(3,m-2)$, in the same way we are done.\nCase 2: If there exists no monster, then explore  $(4,2),(4,3),...,(4,m-1)$. There must exist a monster because the first and $m$'th column's monsters hide in row $2$ and $3$. Grids $(4,2),(4,m-1)$ can't be both monsters, choose a safe one to turn into $(4,1)$ or $(4,m)$ and moves down, by that may we are down.\nCase 3: So the only case is that there exists a monster in $(3,2)$ WLOG. Then Turbo will explore $(2,m)$, if existing monsters then move from $(3,3)$ to $(3,m)$ and moves down. Then explore $(4,4),..,(4,m),(5,5),...,(5,m),...,(m,m)$ row by row. If all are safe then move to $(m+1,m)$. Otherwise there exists a monster at $(i,j),4\\le i \\le j \\le m$, then first go to $(i-1,i-1)$ as it's safe, then move to $(i,i-1)$ as row $i$th monster has been found. Move to $(i,2)$ next, then moving down.$\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "GuvercinciHoca",
+                "id": 713747
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 8:15 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 20,
+                "minute": 15,
+                "formatted": "17.07.2024 20:15"
+            },
+            "text": "The biggest disappointment I've seen in imo..."
+        },
+        {
+            "author": {
+                "name": "carefully",
+                "id": 254098
+            },
+            "post_number": 51,
+            "attachments": [],
+            "date": {
+                "str": "Jul 22, 2024, 4:06 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 22,
+                "hour": 16,
+                "minute": 6,
+                "formatted": "22.07.2024 16:06"
+            },
+            "text": "\n\nandychang wrote:\nSee\nClick to reveal hidden text[hide]https://oeis.org/A158799[/hide]\n\n\nSeems like we should add another definition to that entry."
+        },
+        {
+            "author": {
+                "name": "JuanOrtiz",
+                "id": 183149
+            },
+            "post_number": 52,
+            "attachments": [],
+            "date": {
+                "str": "Jul 22, 2024, 9:55 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 22,
+                "hour": 21,
+                "minute": 55,
+                "formatted": "22.07.2024 21:55"
+            },
+            "text": "Neat problem!\n\nWe have a $(n+2)\\times (n+1)$ board with $n=2022$ and $n$ is even. We $0$-index rows but $1$-index columns. Each row, except the $0$-th and last rows, has a monster. For a square $S$, we use the notation: $S+(i,j)$ to denote the square $i$ rows below $S$ and $j$ columns to the right of $S$. We will prove that the answer is X, where Answer, value of X[hide]X=3[/hide].\n\nBefore proceeding, I'd like to explain how an intuitive, heuristic, and logical way to arrive at the answer, since it seems like at first, it was highly surprising for a lot of us at first. It is not rigorous! But it's my attempt at Click to reveal hidden text[hide]explaining why most reasonable attempts at proving a non-trivial lower bound probably won't work[/hide]. My intuition to arrive at X (not part of the solution)[hide]I think it is reasonable to, at first, expect $X=n$ or $\\frac{n}{2}$ (perhaps cutting the board in half and using symmetry). Maybe using two symmetries it could be ${X=2024}/{4}$, or perhaps a more extravagant answer like $X=O(\\sqrt{n})$ or $X=O(\\log n)$. In fact, $\\log_2(n)$ doesn't seem crazy. From an Information Theory perspective, we can think of each attempt as giving us a bit of information (either it worked or it didn't), and perhaps we need at least $n$ bits of information to guarantee a safe path. However, our first realization is that each attempt gives us a lot more than one bit of data. Indeed, each path uses at least $n$ squares, and there are $\\ge n$ possible results, because we also discover exactly where the monster is on that path.\n\nThe second clue is that Turbo can go backwards and revisit squares. Immediately we know this is either useless, or it must be a key part of our strategy. If it's useless, we should be able to prove that any strategy that works can be adapted to a strategy that also works but never goes backwards (this could even be a Lemma that gives 1/2 points if this were the solution). I spent some time trying to prove this and didn't get anywhere; this made me suspect going backwards must actually be used in the solution. In fact, without going backwards, you always have at most $3$ new squares to visit. But with going backwards, you in fact have $P$ new squares you can visit, where $P$ is the \"perimeter\" of the region of squares you have currently visited (i.e. the set of squares you haven't visited but are adjacent to one you have). The extra flexibility makes the number of different possible paths to victory VERY large, roughly $O((n^2)^n)$, because \"most of the time\" $P\\approx O(n)$.\n\nNow, each strategy can be thought of as a directed tree of depth $X$ with an extra terminal \"winning\" node. Each node is a path (an attempt at winning). If a node's path visits $s$ squares, then it has $s+1$ children: either we won and the edge arrives at the winning node, or we fail and we get $s$ new nodes depending on which square the monster was on. Thus, each node has at least $O(n)$ children but can have as many as $O(n^2)$ children if we start going backwards. Thus, the number of nodes is between $O(n^{X-1})$ and $O(n^{2(X-1)})$.\n\nThus, even for small $X$, we get an absurd number of nodes. Specially compared to the number of possible configurations of monsters: there are roughly $(n+1)!$. In fact, the number of possible configurations should greatly exceed the number of nodes for an optimal tree: almost any given serious \"candidate path\" will work for many different configurations, e.g. just using one column works for $n!$ configurations. Thus we'd only need roughly $\\frac{(n+1)!}{n!}=n+1$ nodes, not $n^n$ or even $n^{\\log n}$.\n\nAll of this hints at $X=O(1)$.[/hide]\n\nProof that X tries suffice[hide]Consider the pyramid $P$ comprised of the middle $n-1$ squares of the first row, the middle $n-3$ squares of the second row, and so on, until we have the middle square of the $\\frac{n}{2}$-th row. On our first try, we can (try to) traverse $P$; the exact order won't matter as long as we go row-by-row.\n\nCase 1: We die before completing $P$.\nAssume we die on the $i$-th row, $1\\le i\\le \\frac{n}{2}$, on square $S$. If we reach the square below $S$, i.e. $S+(1,0)$, we win, because that column only has one monster (on $S$), so we can use it to safely descend. (The remainder of the proof for this case will assume, for linguistic convenience, that $i>1$, but the case $i=1$ is identical). Now, by construction, we can reach $S+(-1,-1), S+(-1,0), S+(-1,1)$ safely using $P$. Next, we can attempt to go around $S$ to the right $S+(-1,1) \\to S+(0,1) \\to S(1,1) \\to S+(1,0)$ or similarly the left. At most one of these attempts will fail, since only one of $S(1,1)$ and $S(1,-1)$ can have a monster in it. Thus, using 2 more tries, we can win.\n\nCase 2: We complete $P$.\nWe're now at the middle square of row $\\frac{n}{2}$ having died zero times; call this square $M$. Walk the entirety of this row until we find a monster and die. WLOG it is on square $S$ to the left of $M$. On our second try, we traverse $P$ again to reach $M$. Now, consider the following staircase $Q$: starting at $M$, draw the diagonal going right-and-down, and the horizontal line going right; these define an angle of $45^\\circ$, which along with the right edge of the board defines the limits of $Q$. It has $\\frac{n}{2}+1$ squares on the row of $M$, $\\frac{n}{2}$ squares on the next row, and so on, and it has $0$ squares on the last (monster-free) row.\n\nWe now (try to) traverse $Q$ row-by-row. We won't die on the first row of $Q$ because the monster on that row is to the left of $M$. If we succeed in traversing $Q$, when we reach its last square, we've won. Otherwise, we die at some point. Assume we die on $T = M + (i, j)$, where $j\\ge i \\ge 1$. Then, on our third try:\n\n1. Traverse $P$ to reach $M$\n2. Traverse $Q$ until you reach $T+(-1, -1)$.\n3. You can now safely walk $T +(-1,-1) \\to T+(0,-1) \\to T+(0,-2) \\to \\ldots \\to T+(0,-k)$, where $k$ is such that $T+(0,-k)$ is on the same column as $S$. This is because $T$ has a monster, so the rest of its row is vacant.\n4. Since $S$ has a monster and is above $T+(0,-k)$, the rest of that column is vacant. Thus, we can safely traverse $T+(0,-k) \\to T+(1,-k) \\to \\ldots \\to T+(\\ell, -k)$ such that the last square is on the last row.\n\nWe've won![/hide]\n\nProof that X-1 tries do not suffice[hide]We prove $2$ tries can never guarantee a win. We can always die on our very first step into the first row, say on square $S$. Then, on our second try, when we attempt to step into the second row, we cannot go directly into $S+(1,0)$, since that square is only accessible from above using $S$, but $S$ has a monster. Thus, we must use a square on the second row that is on a different column from $S$. That square can also always contain a monster! Thus, $2$ tries can never suffice.[/hide]"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 53,
+            "attachments": [],
+            "date": {
+                "str": "Jul 23, 2024, 1:27 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 23,
+                "hour": 13,
+                "minute": 27,
+                "formatted": "23.07.2024 13:27"
+            },
+            "text": "\n\nEthanWYX2009 wrote:\nMy main question is: Does anyone know who translated the problems? Because seems like in other languages it is \"Turbo the snail\", but in Chinese version, it is wrote as \"Mr Beans\", making the problem even more funny \n\nTeam leaders do the translations."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 54,
+            "attachments": [],
+            "date": {
+                "str": "Jul 23, 2024, 1:51 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 23,
+                "hour": 13,
+                "minute": 51,
+                "formatted": "23.07.2024 13:51"
+            },
+            "text": "I've added some extended comments in https://aops.com/community/p31218951 (post #4) about some partial classification on the space of possible algorithms to this problem."
+        },
+        {
+            "author": {
+                "name": "Jack_w",
+                "id": 1020558
+            },
+            "post_number": 55,
+            "attachments": [],
+            "date": {
+                "str": "Jul 25, 2024, 8:28 AM",
+                "year": 2024,
+                "month": 7,
+                "day": 25,
+                "hour": 8,
+                "minute": 28,
+                "formatted": "25.07.2024 08:28"
+            },
+            "text": "Goofy problem.\nWe claim the answer is $\\boxed{\\bf{n = 3}}$.\n\n$\\underline{\\text{Construction}}$\nIndex the rows ${1, 2, \\dots, 2022}$ (Turbo starts in row 0) and the columns ${1, 2, \\dots, 2023}$. We denote a cell by $(\\text{row}, \\text{column})$.\n\nThe idea is to locate the monster in the first row; then, if Turbo can get into the same column past it, he can move straight forward and win. On the first attempt, Turbo enters the first row at $(1, 1)$ and moves right, scanning the whole first row until he finds the monster. Let the monster be in cell $(1, m)$.\n\nIf $m \\notin \\{1, 2023\\}$, Turbo tries to go from $(1, m-1) \\rightarrow (2, m-1) \\rightarrow (2, m)$ and forward. The only way this could fail is if there is a monster in $(2, m-1)$; then, there is not a monster in $(2, m+1)$ so Turbo goes from $(1, m+1) \\rightarrow (2, m+1) \\rightarrow (2, m)$ and forward to win on attempt 3.\n\nThe other case is where the monster in the first row is on the end, i.e. $m \\in \\{1, 2023\\}$. WLOG, $m = 1$ by symmetry. Turbo can now win by attempting the silly zigzag path $(1, 2) \\rightarrow (1, 3) \\rightarrow (2, 3) \\rightarrow (2, 4) \\rightarrow (3, 4) \\dots (2021, 2022) \\rightarrow (2021, 2023) \\rightarrow (2022, 2023)$ and forward to win. If Turbo encounters a monster while going from $(n-1, n+1)$ to $(n, n+1)$, then he knows the $n$th row is clear to the left, so he can repeat the zigzag but instead go from $(n-1, n)$ to $(n, n)$, left to the first column (since the $n$th row is clear), and forward to win on attempt 3. Similarly, if Turbo encounters a monster while going right from $(n, n+1)$ to $(n, n+2)$, repeat the same path but instead go from $(n, n+1)$ left to $(n, 1)$ and forward to win on attempt 3.\n\n$\\underline{\\text{Necessity}}$\nIt suffices to show there is a configuration of monsters where Turbo fails on the second attempt. Suppose Turbo begins his first attempt by going to $(1, x)$. There exists a configuration with a monster in $(1, x)$, so it's possible for Turbo to hit a monster immediately. If so, all rows except the first are unknown. In particular, Turbo has no knowledge about the location of the monster in the second row besides the fact that it's not in the $x$th column.\n\nNow consider his next attempt. Suppose the first cell Turbo touches which is not in the first row is $(2, y)$. It follows that $x \\neq y$ because the monster on $(1, x)$ blocks a direct path to $(2, x)$. For all $1 \\leq x, y \\leq 2023$ with $x \\neq y$, there exists some configuration with monsters in $(1, x)$ and $(2, y)$. Therefore it's always possible for Turbo to die immediately upon entering both the first and second rows, regardless of his strategy. So $n = 2$ is impossible."
+        },
+        {
+            "author": {
+                "name": "TurboTheSnail",
+                "id": 1160644
+            },
+            "post_number": 57,
+            "attachments": [],
+            "date": {
+                "str": "Jul 25, 2024, 2:29 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 25,
+                "hour": 14,
+                "minute": 29,
+                "formatted": "25.07.2024 14:29"
+            },
+            "text": "Easy, solved it in 3 tries"
+        },
+        {
+            "author": {
+                "name": "kingafan",
+                "id": 1161038
+            },
+            "post_number": 58,
+            "attachments": [],
+            "date": {
+                "str": "Jul 26, 2024, 5:40 AM",
+                "year": 2024,
+                "month": 7,
+                "day": 26,
+                "hour": 5,
+                "minute": 40,
+                "formatted": "26.07.2024 05:40"
+            },
+            "text": "I initially thought the answer was O(log n), but then my friend reminded me that this is a high school math competition. That's when I realized the answer had to be a constant, and I solved it in five minutes."
+        },
+        {
+            "author": {
+                "name": "jerrome2685",
+                "id": 578886
+            },
+            "post_number": 59,
+            "attachments": [],
+            "date": {
+                "str": "Jul 26, 2024, 5:22 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 26,
+                "hour": 17,
+                "minute": 22,
+                "formatted": "26.07.2024 17:22"
+            },
+            "text": "Actually, log n bound also appears frequently in IMO (for example, see IMO 2023/5)"
+        },
+        {
+            "author": {
+                "name": "ryanbear",
+                "id": 620986
+            },
+            "post_number": 60,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/f/c/af563283d17d51221817eb5423cd0d9759a160.png",
+                    "name": "IMO2024_5.png"
+                }
+            ],
+            "date": {
+                "str": "Jul 26, 2024, 10:21 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 26,
+                "hour": 22,
+                "minute": 21,
+                "formatted": "26.07.2024 22:21"
+            },
+            "text": "note that n=2 doesn't work, since the first time the snail enters the second row, it could hit a monster, and then the first time it enters the third row, it could hit another monster\nn=3 works"
+        },
+        {
+            "author": {
+                "name": "john0512",
+                "id": 522745
+            },
+            "post_number": 61,
+            "attachments": [],
+            "date": {
+                "str": "Aug 2, 2024, 12:23 AM",
+                "year": 2024,
+                "month": 8,
+                "day": 2,
+                "hour": 0,
+                "minute": 23,
+                "formatted": "02.08.2024 00:23"
+            },
+            "text": "The answer is $3$. A death on the first row is unavoidable, and after that happens, a death on the second row is also unavoidable, as Turbo must enter the second row on a column that has not had a monster yet. Thus at least $3$ attempts are needed.\n\nThe strategy is as follows. Take a death on the first row (e.g. by trying to visit every cell). If the monster on the first row is not on the edge, then try to go to the cell beneath it from both directions, at least one will succeed, thus winning in at most $3$ attempts.\n\nNow, assume WLOG that the leftmost cell has the monster (it is actually symmetric to the right since Turbo knows where the monster is). Call the $k$th row good if it has a monster on the $k$th cell. We know that the first row is good.\n\nMain Claim: For $1\\leq n\\leq 2022$, If Turbo knows that the first $n$ rows are all good, Turbo can employ a strategy to either die on row $n+1$ and win on the next attempt, or learn that row $n+1$ is also good without dying.\n\nTurbo can simply visit cells $n+2$ through $2023$ of row $n+1$. If the row is not good, then he dies, but he can win on the next attempt by going back there and using cell $(n+1,n+1)$ to sneak under row $n$'s monster and win. Otherwise, he does not die and learns that row $n+1$ is also good.\n\nThus, by employing this strategy, if any row is not good, Turbo will die on the first non-good row and win on the third attempt. Otherwise, if all rows are good, he does not die at all during this process, and wins on his second attempt."
+        },
+        {
+            "author": {
+                "name": "Warideeb",
+                "id": 1084844
+            },
+            "post_number": 62,
+            "attachments": [],
+            "date": {
+                "str": "Aug 6, 2024, 7:33 PM",
+                "year": 2024,
+                "month": 8,
+                "day": 6,
+                "hour": 19,
+                "minute": 33,
+                "formatted": "06.08.2024 19:33"
+            },
+            "text": "Wow, just took 10 mins to solve"
+        },
+        {
+            "author": {
+                "name": "mathismyfriend24",
+                "id": 1146872
+            },
+            "post_number": 63,
+            "attachments": [],
+            "date": {
+                "str": "Aug 21, 2024, 4:11 AM",
+                "year": 2024,
+                "month": 8,
+                "day": 21,
+                "hour": 4,
+                "minute": 11,
+                "formatted": "21.08.2024 04:11"
+            },
+            "text": "By: mathismyfriend24\nAccording to my foremost calculations, The answer is n = 3.\nSolution\nFirst we demonstrate that there is no winning strategy if Turbo has 2 attempts. Suppose that (2, i) is the first cell in the second row that Turbo reaches on his first attempt. There can be a monster in this cell, in which case Turbo must return to the first row immediately, and he cannot have reached any other cells past the first row. Next, suppose that (3, j) is the first cell in the third row that Turbo reaches on his second attempt. Turbo must have moved to this cell from (2, j), so we know j \u2260 i. So it is possible that there is a monster on (3,j ), in which case Turbo also fails on his second attempt. Therefore Turbo cannot guarantee to reach the last row in 2 attempts. Next, we exhibit a strategy for n = 3. On the first attempt, Turbo travels along the path (1,1)  (2,1)  (2, 2) ... (2, 2023). This path meets every cell in the second row, so Turbo will find the monster in row 2 and his attempt will end. If the monster in the second row is not on the edge of the  board (that is, it is in cell (2, i) with 2<= i <=2022), then Turbo takes the following two paths in his second and third attempts: (1, i - 1)  (2, i -1)  (3, i -1) \u00d1(3, i)  (4, i)  \u2026.  (2024, i). (1, i -1) (2, i -1)  (3, i - 1)  (3, i)  (4, i)  \u2026.   (2024, i). The only cells that may contain monsters in either of these paths are (3, i -1) and (3, i -1). At most one of these can contain a monster, so at least one of the two paths will be successful. In conclusion, the final answer is n=3.\n(FYI, 2022 is the largest value of n) btw, \u00d1 is an arrow."
+        },
+        {
+            "author": {
+                "name": "megahertz13",
+                "id": 478256
+            },
+            "post_number": 64,
+            "attachments": [],
+            "date": {
+                "str": "Aug 29, 2024, 5:40 PM",
+                "year": 2024,
+                "month": 8,
+                "day": 29,
+                "hour": 17,
+                "minute": 40,
+                "formatted": "29.08.2024 17:40"
+            },
+            "text": ""
+        },
+        {
+            "author": {
+                "name": "Scilyse",
+                "id": 1087891
+            },
+            "post_number": 65,
+            "attachments": [],
+            "date": {
+                "str": "Sep 27, 2024, 8:32 AM",
+                "year": 2024,
+                "month": 9,
+                "day": 27,
+                "hour": 8,
+                "minute": 32,
+                "formatted": "27.09.2024 08:32"
+            },
+            "text": "The answer is three (which is not enough in my opinion). To show that Turbo cannot win in two attempts, simply kill Turbo when he moves onto the second row, then kill Turbo again when he moves onto the third row (necessarily in a different column).\n\nTo show that Turbo can always win in three attempts, first locate the monster in the second row, killing Turbo once in the process.\n\nIf the monster is not on either of the board's edges, then move to one of the cells diagonally below where the monster is; since both of the aforementioned cells cannot be occupied by monsters, Turbo dies at most once here, and hence he can move to the column below the first monster and proceed to win.\n[asy][asy]\nunitsize(0.75cm);\nint cols = 9;\n\nfor(int i = 1; i <= cols - 1; ++i) {\ndraw((i, 1) -- (i, cols),grey);\n}\ndraw((0, 1) -- (0, cols));\ndraw((cols, 1) -- (cols, cols));\nfor(int i = 2; i <= cols - 1; ++i) {\ndraw((0, i) -- (cols, i),grey);\n}\ndraw((0, 1) -- (cols, 1));\ndraw((0, cols) -- (cols, cols));\nfilldraw((0,1)--(0,0)--(cols,0)--(cols,1)--cycle,invisible,black);\nfilldraw((0,cols)--(0,cols+1)--(cols,cols+1)--(cols,cols)--cycle,invisible,black);\nlabel((3.5, cols-0.5),scale(1.5)*\"$\\times$\",red);\nlabel((2.5, cols-1.5),scale(1.5)*\"$\\times$\",red);\n// filldraw((4,cols-2)--(5,cols-2)--(5,cols-1)--(4,cols-1)--cycle,palegreen,grey);\ndraw((2.5,cols+0.5)--(2.5,cols-1.3),blue+linewidth(1.2),EndArrow(TeXHead));\ndraw((4.5,cols+0.5)--(4.5,cols-1.5)--(3.5,cols-1.5)--(3.5,0.5),blue+linewidth(1.2),EndArrow(TeXHead));\n[/asy][/asy]Otherwise, move Turbo in the following \"staircase\" (mirrored if the monster is on the other side):\n[asy][asy]\nunitsize(0.75cm);\nint cols = 9;\n\nfor(int i = 1; i <= cols - 1; ++i) {\ndraw((i, 1) -- (i, cols),grey);\n}\ndraw((0, 1) -- (0, cols));\ndraw((cols, 1) -- (cols, cols));\nfor(int i = 2; i <= cols - 1; ++i) {\ndraw((0, i) -- (cols, i),grey);\n}\ndraw((0, 1) -- (cols, 1));\ndraw((0, cols) -- (cols, cols));\nfilldraw((0,1)--(0,0)--(cols,0)--(cols,1)--cycle,invisible,black);\nfilldraw((0,cols)--(0,cols+1)--(cols,cols+1)--(cols,cols)--cycle,invisible,black);\nlabel((0.5,cols-0.5),scale(1.5)*\"$\\times$\",red);\ndraw((1.5,cols+0.5)--(1.5,cols-1.5)--(2.5,cols-1.5)--(2.5,cols-2.5)--(3.5,cols-2.5)--(3.5,cols-3.5)--(4.5,cols-3.5)--(4.5,cols-4.5)--(5.5,cols-4.5)--(5.5,cols-5.5)--(6.5,cols-5.5)--(6.5,cols-6.5)--(7.5,cols-6.5)--(7.5,cols-7.5)--(8.5,cols-7.5)--(8.5,cols-8.5),blue+linewidth(1.2),EndArrow(TeXHead));\n[/asy][/asy]If Turbo doesn't hit a monster, then he wins; otherwise, perform one of the following manoeuvres depending on the position of the monster relative to the staircase:\n[asy][asy]\nunitsize(0.75cm);\nint cols = 9;\n\nfor(int i = 1; i <= cols - 1; ++i) {\ndraw((i, 1) -- (i, cols),grey);\n}\ndraw((0, 1) -- (0, cols));\ndraw((cols, 1) -- (cols, cols));\nfor(int i = 2; i <= cols - 1; ++i) {\ndraw((0, i) -- (cols, i),grey);\n}\ndraw((0, 1) -- (cols, 1));\ndraw((0, cols) -- (cols, cols));\nfilldraw((0,1)--(0,0)--(cols,0)--(cols,1)--cycle,invisible,black);\nfilldraw((0,cols)--(0,cols+1)--(cols,cols+1)--(cols,cols)--cycle,invisible,black);\nlabel((0.5,cols-0.5),scale(1.5)*\"$\\times$\",red);\nlabel((4.5,cols-4.5),scale(1.5)*\"$\\times$\",red);\ndraw((1.5,cols+0.5)--(1.5,cols-1.5)--(2.5,cols-1.5)--(2.5,cols-2.5)--(3.5,cols-2.5)--(3.5,cols-3.5)--(4.5,cols-3.5)--(4.5,cols-4.3),blue+linewidth(1.2),EndArrow(TeXHead));\ndraw((3.5,cols-3.5)--(3.5,cols-4.5)--(0.5,cols-4.5)--(0.5,0.5),purple+linewidth(1.2),EndArrow(TeXHead));\n\nfor(int i = 1; i <= cols - 1; ++i) {\ndraw((i+cols+0.75, 1) -- (i+cols+0.75, cols),grey);\n}\ndraw((0+cols+0.75, 1) -- (0+cols+0.75, cols));\ndraw((cols+cols+0.75, 1) -- (cols+cols+0.75, cols));\nfor(int i = 2; i <= cols - 1; ++i) {\ndraw((0+cols+0.75, i) -- (cols+cols+0.75, i),grey);\n}\ndraw((0+cols+0.75, 1) -- (cols+cols+0.75, 1));\ndraw((0+cols+0.75, cols) -- (cols+cols+0.75, cols));\nfilldraw((0+cols+0.75,1)--(0+cols+0.75,0)--(cols+cols+0.75,0)--(cols+cols+0.75,1)--cycle,invisible,black);\nfilldraw((0+cols+0.75,cols)--(0+cols+0.75,cols+1)--(cols+cols+0.75,cols+1)--(cols+cols+0.75,cols)--cycle,invisible,black);\nlabel((0.5+cols+0.75,cols-0.5),scale(1.5)*\"$\\times$\",red);\nlabel((5.5+cols+0.75,cols-4.5),scale(1.5)*\"$\\times$\",red);\ndraw((1.5+cols+0.75,cols+0.5)--(1.5+cols+0.75,cols-1.5)--(2.5+cols+0.75,cols-1.5)--(2.5+cols+0.75,cols-2.5)--(3.5+cols+0.75,cols-2.5)--(3.5+cols+0.75,cols-3.5)--(4.5+cols+0.75,cols-3.5)--(4.5+cols+0.75,cols-4.5)--(5.3+cols+0.75,cols-4.5),blue+linewidth(1.2),EndArrow(TeXHead));\ndraw((4.5+cols+0.75,cols-4.5)--(3.5+cols+0.75,cols-4.5)--(0.5+cols+0.75,cols-4.5)--(0.5+cols+0.75,0.5),purple+linewidth(1.2),EndArrow(TeXHead));\n[/asy][/asy]and Turbo wins, as desired."
+        },
+        {
+            "author": {
+                "name": "Zfn.nom-_nom",
+                "id": 1080625
+            },
+            "post_number": 66,
+            "attachments": [],
+            "date": {
+                "str": "Dec 14, 2024, 1:36 PM",
+                "year": 2024,
+                "month": 12,
+                "day": 14,
+                "hour": 13,
+                "minute": 36,
+                "formatted": "14.12.2024 13:36"
+            },
+            "text": "Imagine using a braindead algorithm: there are $2023$ columns and $2022$ monsters. You can try distinct columns until you find the one without any monsters, which would take $2023$ attempts in the worst case.\n\nNow imagine a simple algorithm that uses memory: start at column $1$. If you hit a monster, reroute around it while staying as close as possible. If you encounter another monster while rerouting, restart at that column and reroute around the new monster. Repeat until you bypass the connected blob of monsters.\n\nA worst-case monster arrangement for this strategy is a diagonal line stretching from the end of column $1$ to the start of column $2022$, with column $2023$ free. This would also require $2023$ attempts.\n\nCan we do better? Yes, and here\u2019s how:\n\nThe simple algorithm requires $n$ steps to find any possible path through $n$ columns but fails because the first $2022$ attempts are tested on impossible column configurations. Note that every impossible configuration consists of monsters arranged in a diagonal line.\n\nTo improve, consider the following algorithm:\nFirst, check the first and last columns. If neither column is the gap, observe that there cannot be a diagonal line stretching from the monster in column $1$ to the monster in column $2023$. This guarantees a possible path through the $2023$ columns. Next, test the middle column. One or both sides of the split cannot form a solid diagonal line, so at least one half contains a valid path. Repeat this process, testing the middle of the remaining side, until the gap is found.\n\nSince the number of columns is $n = 2023$, the number of steps required is approximately:\n\\[\n2 \\text{ (initial setup)} + \\log_2(n) \\text{ (halvings)} + 1 \\text{ (final check)}.\n\\]For $n = 2023$, $\\log_2(2023) \\approx 11$, so the total number of steps is:\n\\[\n2 + 11 + 1 = 14.\n\\]\nThis binary search-like algorithm reduces the number of attempts from $2023$ to $14$, providing a significant improvement.\n\n\n\ni think i can get down to two .\n\nvisual solution(https://imgur.com/hIRP6QQ ) for 10*9, generalizable to (2n)*(2n-1)."
+        }
+    ]
+}

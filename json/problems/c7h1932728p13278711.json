@@ -1,0 +1,84 @@
+{
+    "source": "Simon Marais 2019 A4",
+    "tags": [
+        "Sequences",
+        "series",
+        "calculus",
+        "real analysis"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "Kayak",
+                "id": 345008
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Oct 13, 2019, 8:25 PM",
+                "year": 2019,
+                "month": 10,
+                "day": 13,
+                "hour": 20,
+                "minute": 25,
+                "formatted": "13.10.2019 20:25"
+            },
+            "text": "Suppose $x_1,x_2,x_3,\\dotsc$ is a strictly decreasing sequence of positive real numbers such that the series $x_1+x_2+x_3+\\cdots$ diverges.\n\nIs it necessary true that the series $\\sum_{n=2}^{\\infty}{\\min \\left\\{ x_n,\\frac{1}{n\\log (n)}\\right\\} }$ diverges?"
+        },
+        {
+            "author": {
+                "name": "Kayak",
+                "id": 345008
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Oct 13, 2019, 8:30 PM",
+                "year": 2019,
+                "month": 10,
+                "day": 13,
+                "hour": 20,
+                "minute": 30,
+                "formatted": "13.10.2019 20:30"
+            },
+            "text": "Spoiler[hide]No (Unless I made some mistake )[/hide]\nSolution[hide]We claim the answer is no, it isn't always guranteed to diverge by constructing a converging sequence. All sequences worked on here are strictly positive. Also without loss of generality the logarithm is in base $2$\n\n Lemma 1: Call a sequence of reals $\\{ s_i \\}_{i \\geq 0}$ to be  good  if there's a strictly decreasing sequence $\\{ x_i \\}_{i \\geq 1}$ of real numbers such that $s_k = 2^k x_{2^k}$. Then $\\{s_i \\}$ is good iff for every $j$, we have $s_j < 2 s_{j-1}$.\n\nProofOne direction is trivial to see, if the sequence is good then $2s_{j-1} - s_j = 2^j x_{j-1} - 2^j x_j = 2^j (x_{j-1} - x_j) > 0$. For the other direction, assume $s_j < 2s_{j-1}$, and define $x_{2^k} = \\frac{s_k}{2^k}$, and for $j \\in [0, 2^k]$, $x_{2^k+j} = x_{2^{k+1}} + (x_{2^k} - x_{2^{k+1}}) \\frac{j}{2^k}$. It's easy to see this sequence is monotonic.\n\n Lemma 2: We can find a sequence $\\{s_i \\}_{i \\geq 1}$ such that\n\n$\\{s_i \\}$ is good, i.e $s_i < 2s_{i-1}$ for all $i$\n$\\sum_{i \\leq 1} s_i$ is divergent\n$\\sum_{i \\leq 1} \\min(s_i, \\frac{1}{i})$ is convergent\n\n\nProofWe will construct a sequnce $\\{s_i \\}$ and a monotonically increasing sequence of positive integers $\\{a_i \\}_{i \\geq 0}$ with the following properties (it's easy to see the lemma follows if we are able to construct sequence with such property):\n\nFor $n \\in [a_{2i-1}, a_{2i})$, we have $s_n < \\frac{1}{n}$, for $n \\in (a_{2i}, a_{2i+1}]$, we have $\\frac{1}{n} < s_n$ and $s_{a_{2i}} = \\frac{1}{a_{2i}}$\n$\\sum_{j \\in [a_{2i-1}, a_{2i})} s_j < \\frac{1}{2^i}$\n$\\sum_{j \\in [a_{2i}, a_{2i+1})} s_j > 1$\n$\\sum_{j \\in [a_{2i}, a_{2i+1})} \\frac{1}{j} \\sim \\frac{1}{2^i}$ (We say $b_i \\sim c_i$ if $b_i = \\Theta(c_i)$)\n\n\nLet $c = \\frac{1.9}{1.9-1}$, so observe $1 + 1.9^{-1} + 1.9^{-2} + \\cdots < c$. Also set $a_{-1} = 0$.\n\nTo construct $a_{2i}, a_{2i+1}$, pick a really large $M_i$ such that $\\frac{1}{cM_i} < \\frac{1}{2^i}$, then pick an even larger $N_i > 1000M_i$ such that $\\frac{1.9^{N_i(e^{\\frac{1}{2^i}}-1)}}{N_i} > 1$ (we can find because top is exponential in $N_i$ and bottom is linear, so eventually top dominates the bottom). Now set $a_{2i} = N_i$, and $a_{2i+1} = e^{\\frac{1}{2^i}}N_i$. Now define $s$ in $[a_{2i-1}+1, a_{2i+1}]$ as follows:\n\n$s_{a_{2i}} = \\frac{1}{a_{2i}}$\nFor $a_{2i-1} < j \\leq a_{2i}$ with $j = a_{2i} - k$, let $s_j = 1.9^{-j} s_{a_{2i}}$\nFor $a_{2i} < j \\leq a_{2i+1}$ with $j = a_{2i} + k$ let $s_j = 1.9^j s_{a_{2i}}$.\n\n\nI claim this satisifies all the conditions.\n\n(1) is easy to see.\n(2) follows since $\\sum_{j \\in [a_{2i-1}, a_{2i}]} s_j < s_{a_{2i}} (1 + 1.9^{-1} + 1.9^{-2} + \\cdots) = c s_{a_{2i}} < \\frac{1}{2^i}$.\nAlso (3) follows since $\\sum_{j \\in [a_{2i}, a_{2i+1}]} s_{j} > s_{a_{2i+1}} = 1.9^{a_{2j+1}-a_{2j}} s_{a_{2j}} = 1.9^{N_i(e^\\frac{1}{2^i}-1)} \\frac{1}{N_i} > 1$.\n(4) follows since $\\sum_{j \\in [a_2i, a_{2i+1}) } \\frac{1}{j} \\sim \\log a_{2i+1} - \\log a_{2i} = \\log (\\frac{a_{2i+1}}{a_{2i}}) = \\log (e^{\\frac{1}{2^i}}) = \\frac{1}{2^i}$, hence done.\n\n Lemma 3  If $\\{x_i \\}$ and $\\{t_i \\}$ is monotonically decreasing, then $\\{ \\min(x_i, t_i) \\}$ is monotonically decreasing too.\nProofWe have $x_i > x_{i+1}$, $t_i > t_{i+1}$. If $\\min(x_i, t_i), \\min(x_{i+1}, t_{i+1})$ both come from the same sequence then we're done, otherwise if $\\min(x_{i+1}, t_{i+1}) = x_{i+1}$ and $\\min(x_i, t_i) = t_i$, then $\\min(x_{i+1}, t_{i+1}) = x_{i+1} \\leq t_{i+1} < t_i = \\min(x_i, t_i) $\n\nReturning to the main problem, let $\\{s_i \\}$ be the sequence constructed in Lemma-2. By Lemma-1, we can find a monotonically decreasing $\\{x_i \\}$ such that $s_i = 2^i x_{2^i}$. I claim that this sequence $\\{x_i \\}$ satisfies the hypothesis of the problem.\n\nBy the Cauchy condensation test applied on $\\sum x_i$, it diverges because $\\sum s_i$ diverges.\n\nDefine $t_i = \\min(x_i, \\frac{1}{i \\log i})$. By Lemma-3, $t_i$ is strictly decreasing. Also observe $2^k t_{2^k} = \\min(s_k, \\frac{1}{k})$. So again by Cauchy condensation theorem, $\\sum t_k = \\sum \\min(x_i, \\frac{1}{i \\log i})$ converges because $\\sum 2^k t_{2^k} = \\sum \\min(s_i, \\frac{1}{i})$ converges.[/hide]"
+        },
+        {
+            "author": {
+                "name": "rkm0959",
+                "id": 222968
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Oct 14, 2019, 3:38 AM",
+                "year": 2019,
+                "month": 10,
+                "day": 14,
+                "hour": 3,
+                "minute": 38,
+                "formatted": "14.10.2019 03:38"
+            },
+            "text": "darn we couldn't get this one"
+        },
+        {
+            "author": {
+                "name": "bubu_2001",
+                "id": 307051
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Oct 16, 2019, 2:16 PM",
+                "year": 2019,
+                "month": 10,
+                "day": 16,
+                "hour": 14,
+                "minute": 16,
+                "formatted": "16.10.2019 14:16"
+            },
+            "text": "The original problem said that $x_{n}$ is a decreasing sequence,but you claim that it's increasing!"
+        }
+    ]
+}

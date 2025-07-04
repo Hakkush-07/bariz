@@ -1,0 +1,83 @@
+{
+    "source": "Brazilian Mathematical Olympiad 2023, Level 3, Problem 6",
+    "tags": [
+        "number theory",
+        "Sequence",
+        "prime numbers"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "YLG_123",
+                "id": 482442
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Oct 21, 2023, 10:04 PM",
+                "year": 2023,
+                "month": 10,
+                "day": 21,
+                "hour": 22,
+                "minute": 4,
+                "formatted": "21.10.2023 22:04"
+            },
+            "text": "For a positive integer $k$, let $p(k)$ be the smallest prime that does not divide $k$. Given a positive integer $a$, define the infinite sequence $a_0, a_1, \\ldots$ by $a_0 = a$ and, for $n > 0$, $a_n$ is the smallest positive integer with the following properties:\n\n\u2022 $a_n$ has not yet appeared in the sequence, that is, $a_n \\neq a_i$ for $0 \\leq i < n$;\n\n\u2022 $(a_{n-1})^{a_n} - 1$ is a multiple of $p(a_{n-1})$.\n\nProve that every positive integer appears as a term in the sequence, that is, for every positive integer $m$ there is $n$ such that $a_n = m$."
+        },
+        {
+            "author": {
+                "name": "PHSH",
+                "id": 810841
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Oct 22, 2023, 5:22 AM",
+                "year": 2023,
+                "month": 10,
+                "day": 22,
+                "hour": 5,
+                "minute": 22,
+                "formatted": "22.10.2023 05:22"
+            },
+            "text": "I present the solution I find during the contenst.\n\n\nAssume for the sake of contradiction, that problem statement is false. So take $t$ as the minimal positive integer that does not appear on the sequence. So there must exist $N \\in {\\mathbb{Z}}_{>0}$ such that $\\{ 1,2, \\dots , t-1 \\} \\subset \\{a_0, a_1,a_2, \\dots , a_N \\}.$\n\nKey Step: Say an positive integer $l$ is k-good if\n$~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\\bullet$ $l \\equiv 0 \\pmod {p_1p_2 \\dots p_{k-1}}$\n$~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\\bullet$ $l \\equiv 1\\pmod {p_k}$\nwhere $k$ is an positive integer and $p_i$ is the i-th prime number.\n\n\nNote that $a_n$ cannot be a k-good number for any $n>N;$ else we would have $a_{n+1} = t$ (as $p_k =p(a_n) \\mid ({a_n}^t -1)$ and $1,2, \\dots t-1$ have already appeared) which cannot happen. In particular, there are finitely many k-good numbers that appears in the sequence.\n\nIn order to proceed, we first prove the following bound for $p()$\n\nLemma: $p(n) <D \\log n$, for some constant $D$ for all $n$ .\nproof[hide]Let $p_k = p(n).$ By definition $p_1p_2\\dots p_{k-1} \\mid n$ so\n\n$k! < p_1p_2\\dots p_{k-1} \\le n$\n\nBut we know that $k > C_1 \\dfrac{p_k}{\\log p_k}$ and $k! > C_2\\cdot {\\left(\\dfrac{k}{e}\\right)}^k$ for some constant $C_1, C_2$ (corollary's of Fundamental Theorem of Prime Numbers and Stirling's approximation, respectively) so that the conclusion follows $\\square$[/hide]\n\nNow take sufficiently large constants $P,Q$. As ${\\{a_n\\}}_{n\\ge 0}$ passes through each positive integer at most once, there must exist an $n$ satisfying:\n$~~~~~~~~~~~~~~\\bullet n> P;$\n$~~~~~~~~~~~~~~\\bullet a_n > Q;$\n$~~~~~~~~~~~~~~\\bullet a_{n+1}> a_n,;$\n\n\nNow let $q = p(a_n).$ Take $L$ as an positive integer larger than the quantity of good numbers in the sequence. Now take $k$ such that $p_k = p(q-1).$ Note that by the choice of $k$ and the Lemma we must have\n$~~~~~~~~~~~~~~ p_k \\nmid q-1$\n$~~~~~~~~~~~~~~ L \\cdot lcm( p_1,p_2, \\dots p_k ,q-1)= L \\cdot p_k \\cdot (q-1) < a_n$\n\nwhere the last inequality holds because of Lemma ( as $q<D \\cdot \\log(a_n)$ and $p_k < \\log(q-1) < D\\log (\\log a_n)$, and so the inequality must hold when taking $a_n$ large enough.)\n\nNote that the two condition above implie by Chinese Remainder Theorem that there must exist at least $L$ solutions smaller than $a_n$ to\n$~~~~~~~~~~~~~~ x \\equiv 0 \\pmod{ lcm (p_1, p_2, \\dots, p_{k-1}, q-1)}$\n$~~~~~~~~~~~~~~ x \\equiv 1 \\pmod {p_k}$\nAs all of these numbers are k-good and there are less than $L$ k-good numbers in the sequence, one of these numbers have not appeared in the sequence, say $c$ has not appeared in the sequence and satisfies all the above conditions. Note that as $q-1 \\mid c,$ we must have $q \\mid {a_n}^c -1$ and so $a_{n+1} \\le c \\le a_n$, which contradicts the choice of $n.$ And we are done."
+        },
+        {
+            "author": {
+                "name": "levifb",
+                "id": 618572
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Oct 25, 2023, 3:08 AM",
+                "year": 2023,
+                "month": 10,
+                "day": 25,
+                "hour": 3,
+                "minute": 8,
+                "formatted": "25.10.2023 03:08"
+            },
+            "text": "Solution with no analysis flavour by my friend Joao Guilherme, aka jooj:\n\nSuppose that the problem statement is false and let $p_1, p_2, \\dots$ the prime numbers in order.\n\nClaim: For every prime $q$, there are only finitely many $m$ satisfying $p(a_m) = q$.\n\n$\\textit{Proof.}$ Suppose that not and let $\\{ a_{b_n}\\}_{n=1}^\\infty$ be the whole and increasing subsequence of $\\{ a_n \\}_{n=1}^\\infty$ such that $p(a_{b_i}) = q~\\forall i$, for such prime $q$.\n\nNote that if a multiple of $q-1$, say $(q-1)l$, doesn't appear on the sequence, looking at $a_{b_{m}}$ for $m$ large enough we have that $a_{b_{m}+1} >  (q-1)t$ and $q \\mid a_{b_m}^{(q-1)t}-1$, contradiction by the definition. Hence, all multiples of $q-1$ appears on the sequence.\n\nTo finish the claim, if $q=p_{m}$, we have that $x_j := p_1p_2 \\dots p_{m-1}(p_m-1)j$ is on the sequence for all $j \\in \\mathbb{N}$. Take the subsequence of $x_j$ such that $x_j \\equiv 1 \\pmod{p_m}$, i.e, $j$ being a certain fixed value  in$\\pmod{p_m}$ . What happens is that, by definition, the term right after $x_j$ is the least integer that doesn't appeared yet. As this construction gives infinitely many $j$, we have that every positive integer appears on the sequence, contradicting our hypothesis.\n$~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ \\blacksquare$\n\nSo by the claim, it directly follows that for each $p_m$ there exists $n_0$ such that $\\forall n > n_0$ is true that $p_1p_2 \\dots p_m \\mid a_n$, as $m$ varies on positive integers.\n\nTake $k$ such that $p_1 p_2 \\dots p_m \\mid a_k$; $p_{m+1} \\nmid a_k$ and $p_1 \\dots p_m p_{m+1} \\mid a_{i}$ for all $i>k$ and certain $m$.\nSo $a_k ^{a_{k+1}} \\equiv 1 \\pmod{p_{m+1}}$. If $a_{k+1} = p_1 p_2 \\dots p_{m+1}l$, using lil fermat's we have that $a_k^{(p_1 p_2 \\dots p_m l)i} \\equiv 1 \\pmod{p_{m+1}}$ for all $i = 1, 2, \\dots p_{m+1}-1$, so all of those $y_i := (p_1 p_2 \\dots p_m l)i$ must appear on the sequence due definition. But in fact one of those $i$ makes $y_i \\equiv 1 \\pmod{p_{m+1}}$ by the existence of it's inverse, so the next term of $y_i$ on the sequence is the least integer that doesn't appeared yet, since $p(y_i) = p_{m+1}$.\n\nAs we can do this for every $m$ such that $p_m$ is the least prime to arrives in the sequence on it's gap break, i.e, infinitely many times (since there's no way such that infinitely many primes can arrive together), we have that all positive integers are on the sequence.\n$~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ \\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "kingu",
+                "id": 690810
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Feb 28, 2024, 9:05 PM",
+                "year": 2024,
+                "month": 2,
+                "day": 28,
+                "hour": 21,
+                "minute": 5,
+                "formatted": "28.02.2024 21:05"
+            },
+            "text": "Solved with @MathLuis\nPretty much same as above\n\nThe idea is to find a condition that forces the smallest number that haven't appeared yet in the sequence to appear (maybe it sounds a bit confusing), anyway let\n\nDefinition: A number $x$ is said to be nice, if it is $k$-nice, for some $k > 0$.\nDefinition: A number $x$ is $k$-nice if it satisfies the following system of equations\n\\begin{align*}\nx &\\equiv 0 \\mod p_1p_2 \\dots p_{k-1} \\\\\nx &\\equiv 1 \\mod p_k\n\\end{align*}where $p_k$ is the $k$-th prime.\n\nNotice that the problem statement is equivalent to prove that $\\{ a_n\\}_{n > 0}$ contains infinitely many nice numbers.\n\nNotice that $p(x) = \\mathcal{O}(\\log(x))$, because the product of the first $k-1$ primes (buzzword: primorial) will be be bounded below by $\\left(\\frac{\\frac{p_k}{\\log p_k}}{e}\\right)^{\\frac{p_k}{\\log p_k}}$ (this is true due to an elementary version of PNT and some loose estimates of factorials)\n\nNow, assume that the number of nice numbers in the list is finite.\nPick big $a_n$ with $a_n < a_{n+1}$, and notice that the number of $p(p(a_n) - 1)$-nice numbers that are also multiples of $p(a_n) - 1$ and smaller than $a_n$ is bounded below by $\\frac{a_n}{\\log(a_n)\\log(\\log(a_n))}$, therefore we can find an $x$ smaller than $a_n$ and not in the sequence satisfying the necessary properties. This gives a contradiction because $p(a_n) \\mid a_n^{x} - 1$, therefore $a_{n+1} \\leq x < a_n$"
+        }
+    ]
+}

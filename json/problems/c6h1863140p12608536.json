@@ -1,0 +1,210 @@
+{
+    "source": "USA TSTST 2019 Problem 6",
+    "tags": [
+        "algebra",
+        "tstst 2019",
+        "Integer Polynomial",
+        "Fibonacci"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "tastymath75025",
+                "id": 150426
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jun 25, 2019, 8:39 PM",
+                "year": 2019,
+                "month": 6,
+                "day": 25,
+                "hour": 20,
+                "minute": 39,
+                "formatted": "25.06.2019 20:39"
+            },
+            "text": "Suppose $P$ is a polynomial with integer coefficients such that for every positive integer $n$, the sum of the decimal digits of $|P(n)|$ is not a Fibonacci number. Must $P$ be constant?\n(A Fibonacci number is an element of the sequence $F_0, F_1, \\dots$ defined recursively by $F_0=0, F_1=1,$ and $F_{k+2} = F_{k+1}+F_k$ for $k\\ge 0$.)\n\nNikolai Beluhov"
+        },
+        {
+            "author": {
+                "name": "yayups",
+                "id": 177841
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jun 25, 2019, 9:15 PM",
+                "year": 2019,
+                "month": 6,
+                "day": 25,
+                "hour": 21,
+                "minute": 15,
+                "formatted": "25.06.2019 21:15"
+            },
+            "text": "Only one person at MOP got a 7 on this problem."
+        },
+        {
+            "author": {
+                "name": "TheUltimate123",
+                "id": 265663
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jun 25, 2019, 11:39 PM",
+                "year": 2019,
+                "month": 6,
+                "day": 25,
+                "hour": 23,
+                "minute": 39,
+                "formatted": "25.06.2019 23:39"
+            },
+            "text": "how so good\n\nThe answer is $\\boxed{\\text{yes}}$.\n\nLemma 1. Fibonacci numbers are surjective modulo $9$.\n\nProof. Omitted. $\\blacksquare$\n\nLemma 2. Let $n$ be the degree of $P$. The exists a (cubic) polynomial $Q$ such that $P(Q(x))$ has $x^{3n-1}$ as its only negative coefficient.\n\nProof. The key is that $Q(x)=x^3+x+1$ almost works for $P(x)=x^n$, except the $x^{3n-1}$ coefficient is $0$. Take large positive constants $C$ and $D$, and consider $$Q(x)=C(Dx^3-x^2+Dx+D).$$With $C$ sufficiently big, only the $x^n$ term of $P$ matters, so $Q$ works. $\\blacksquare$\n\nNow, for all sufficiently large $k$, consider $P(Q(10^k))$. The coefficients will all be isolated, besides the $x^{3n-1}$ term. As we increase $k$, we increase the decimal digit sum of $|P(Q(10^k))|$ by $9$, so there are a fixed $b$ and $c$ such that all numbers of the form $9a+b$ with $a\\ge c$ are achievable.\n\nSince Fibonacci numbers are periodic, we are done by Lemma 1. $\\square$"
+        },
+        {
+            "author": {
+                "name": "numbersandnumbers",
+                "id": 142273
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jun 30, 2019, 12:18 AM",
+                "year": 2019,
+                "month": 6,
+                "day": 30,
+                "hour": 0,
+                "minute": 18,
+                "formatted": "30.06.2019 00:18"
+            },
+            "text": "The answer is yes; for every nonconstant $P$ one can find a positive integer $n$ so that the sum of the digits of $\\lvert P(n)\\rvert$ is a Fibonacci number. Let $s(n)$ be the sum of the digits of $n$.\n\nLemma. There exist arbitrarily large Fibonacci numbers $F_n$ so that $F_n \\equiv k \\pmod 9$ for all $k \\in \\mathbb{Z}$.\nProof. Bash. $\\square$\n\nWLOG the leading coefficient of $P$ is positive. We now prove the problem assuming that\n\n$P$ has even degree $d > 0$, and\nand all coefficients of $P$ are positive (in particular, none are zero).\n\nIf $P$ is not of this form but $P$ is non-constant, then $Q(n) = P(a(n^2+n+1))$ is for large enough $a$, which solves the problem upon applying the result to $Q$.\n\nLet $P(n) = a_dn^d + a_{d-1}n^{d-1} + \\cdots + a_0$. We make the following definitions, where $N$ and $q$ are as-of-now undetermined (but imagine that $N \\gg q \\gg 1$):\n\\begin{align*}\nM &= (d-1)N-q \\\\\nt &= 10^N - 1 \\\\\nT &= 10^M t\n\\end{align*}We now consider the quantity\n\\[P(T) = \\sum_{k=0}^d a_k10^{kM}t^k.\\]For $k < d-1$, $a_kt^k \\leq a_k10^{Nk} < 10^M$ for sufficiently large $N$. So\n\\[s(P(T)) = \\sum_{k=0}^{d-2}s(a_kt^k) + s\\mathopen{}\\left(a_{d-1}t^{d-1} + a_dt^d10^M\\right)\\mathclose{}.\\]\nConsider\n\\[a_kt^k = a_k10^{kN} - \\binom{k}{1}a_k10^{(k-1)N} + \\cdots \\mp \\binom{k}{k-1}a_k10^{N} \\pm a_k.\\]If $N$ is large enough, this should separate all the terms into $k+1$ groups of random digits separated by stretches of 0's and 9's. Specifically, since there are $\\lceil\\tfrac{k}{2}\\rceil$ negative terms, increasing $N$ increases this digit sum by $9\\lceil\\tfrac{k}{2}\\rceil$. Note that this has no dependence on $q$.\n\nThe last term is similar. Since $d$ is even, we have\n\\[a_{d-1}t^{d-1} + a_dt^d10^M = \\begin{multlined}[t]a_d10^{(2d-1)N-q} - \\cdots - \\binom{d}{d-1}a_d10^{dN-q} + a_{d-1}10^{(d-1)N} \\\\ + a_d10^{(d-1)N-q} - \\binom{d-1}{1}a_{d-1}10^{(d-2)N} + \\cdots - a_{d-1}.\\end{multlined}\\]If $q$ is sufficiently large and $N$ is much larger than $q$ (specifically we need both $10^q$ and $10^{N-q}$ to exceed the coefficients), this should again separate out into terms. However, here, there are $\\lceil\\tfrac{d}{2}\\rceil + \\lceil\\tfrac{d-1}{2}\\rceil$ negative terms, where all but one are preceded by a \"gap\" of $10^N$ and the last is preceded by a gap of $10^{N-q}$. Therefore, increasing $N$ increases the digit sum by $9(\\lceil\\tfrac{d}{2}\\rceil + \\lceil\\tfrac{d-1}{2}\\rceil)$, while increasing $q$ decreases it by exactly $9$.\n\nTo recap, increasing $q$ by $1$ decreases the digit sum by $9$, while increasing $N$ by $1$ increases the digit sum by $9p$, where $p = \\textstyle\\sum_{k=0}^{d} \\lceil\\tfrac{k}{2}\\rceil$.\n\nNotice that for this construction to work, $q$ must still be small compared to $N$, so we can't just move around $q$ that much. However, we can do the following:\n\nPick $N \\gg q \\gg 1$ and consider $K = s(P(T))$.\nFind some $F_n > K$ so that $F_n \\equiv K \\pmod 9$.\nIncrease $N$ until $0\\leq K-F_n<9p$.\nIncrease $q$ at most $p$ times (possible if $N$ is sufficiently large) until $K = F_n$.\n\nHence we have made the digit sum of $P(T)$ equal to a Fibonacci number, as desired."
+        },
+        {
+            "author": {
+                "name": "Muriatic",
+                "id": 353319
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jun 30, 2019, 2:31 AM",
+                "year": 2019,
+                "month": 6,
+                "day": 30,
+                "hour": 2,
+                "minute": 31,
+                "formatted": "30.06.2019 02:31"
+            },
+            "text": "\n\nnumbersandnumbers wrote:\nLemma. There exist arbitrarily large Fibonacci numbers $F_n$ so that $F_n \\equiv k \\pmod 9$ for all $k \\in \\mathbb{Z}$.\nProof. Bash. $\\square$\n\n\nDear numbersandnumbers, how to check the \"arbitrarily large\" part? It seem pretty difficult to bash up to arbitrarily large Fibonacci number..."
+        },
+        {
+            "author": {
+                "name": "chocolatelover111",
+                "id": 367406
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jun 30, 2019, 2:43 AM",
+                "year": 2019,
+                "month": 6,
+                "day": 30,
+                "hour": 2,
+                "minute": 43,
+                "formatted": "30.06.2019 02:43"
+            },
+            "text": "Perhaps using fibonacci mod 9 list? ($1,1,2,3,5,8,4,3,7,1,8,0,8,...$)"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jul 3, 2019, 8:38 AM",
+                "year": 2019,
+                "month": 7,
+                "day": 3,
+                "hour": 8,
+                "minute": 38,
+                "formatted": "03.07.2019 08:38"
+            },
+            "text": "\n\nMuriatic wrote:\n\n\nnumbersandnumbers wrote:\nLemma. There exist arbitrarily large Fibonacci numbers $F_n$ so that $F_n \\equiv k \\pmod 9$ for all $k \\in \\mathbb{Z}$.\nProof. Bash. $\\square$\n\n\nDear numbersandnumbers, how to check the \"arbitrarily large\" part? It seem pretty difficult to bash up to arbitrarily large Fibonacci number...\n\n\nClaim:  \tThere are infinitely many Fibonacci numbers \tin each residue class modulo $9$.\n\nProof.  \tNote the Fibonacci sequence is periodic modulo $9$ \t(indeed it is periodic modulo any integer). \tMoreover (allowing negative indices), \t\\begin{align*} \t\tF_{0} = 0 &\\equiv 0 \\pmod 9 \\\\ \t\tF_{1} = 1 &\\equiv 1 \\pmod 9 \\\\ \t\tF_{3} = 2 &\\equiv 2 \\pmod 9 \\\\ \t\tF_{4} = 3 &\\equiv 3 \\pmod 9 \\\\ \t\tF_{7} = 13 &\\equiv 4 \\pmod 9 \\\\ \t\tF_{5} = 5 &\\equiv 5 \\pmod 9 \\\\ \t\tF_{-4} = -3 &\\equiv 6 \\pmod 9 \\\\ \t\tF_{9} = 34 &\\equiv 7 \\pmod 9 \\\\ \t\tF_{6} = 8 &\\equiv 8 \\pmod 9. \t\\end{align*}$\\blacksquare$\n\nIn bases $b$ for which surjectivity modulo $b-1$ fails, the problem is false. For example, $P(x) = 11x+4$ will avoid all Fibonacci numbers if we take sum of digits in base $12$, since its base $12$ sum is necessarily $4 \\pmod{11}$, hence not a Fibonacci number."
+        },
+        {
+            "author": {
+                "name": "mathisawesome2169",
+                "id": 243617
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jul 7, 2019, 4:58 AM",
+                "year": 2019,
+                "month": 7,
+                "day": 7,
+                "hour": 4,
+                "minute": 58,
+                "formatted": "07.07.2019 04:58"
+            },
+            "text": "How much progress was needed to earn a point of partial? I noticed that there were only six 1s and one 2 \n\nSpecifically, would this be enough:\n- Showing that there exists an arbitrarily large Fibonacci number for each residue mod 9 (admittedly trivial; just bash it out to $F_{23}$)\n- Proving that for $P(n)$ with $d$ negative coefficients, there exists a sufficiently large $M$ such that $S(|P(10^{m+1})|) = S(|P(10^m)|)+9d$ for all integers $m>M$\n- Attempting to adjust $d$ by trying $P(n \\pm c)$ and the like but (unfortunately ) not getting much of anywhere"
+        },
+        {
+            "author": {
+                "name": "IndoMathXdZ",
+                "id": 377323
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Feb 20, 2020, 3:15 PM",
+                "year": 2020,
+                "month": 2,
+                "day": 20,
+                "hour": 15,
+                "minute": 15,
+                "formatted": "20.02.2020 15:15"
+            },
+            "text": "Currently one of my most favorite problems!   \nThe answer is $\\textbf{yes}$.\nNow, suppose otherwise, we will prove the following statement:\n\nQuote:\nFor any nonconstant polynomial $P(x) \\in \\mathbb{Z}[x]$, there exists a positive integer $n$ such that\n\\[ S(|P(n)|) = F_k \\]for some positive integer $k$.\n\n$\\textbf{Claim 01.}$ The Fibonacci numbers are surjective modulo $9$ and in fact, there are infinitely many Fibonacci numbers with each residue modulo $9$.\n$\\textit{Proof.}$ It's enough to prove the existence of such Fibonacci numbers in each residue modulo $9$, since it is well known that Fibonacci numbers are periodic modulo $n$.\nBy allowing negative Fibonacci, $F_{k - 1} = F_{k + 1} - F_k$, we would have\n\\[ F_0 = 0 \\equiv 0 \\ (\\text{mod} \\ 9) \\]\\[ F_1 = 1 \\equiv 1 \\ (\\text{mod} \\ 9) \\]\\[ F_3 = 2 \\equiv 2 \\ (\\text{mod} \\ 9) \\]\\[ F_4 = 3 \\equiv 3 \\ (\\text{mod} \\ 9) \\]\\[ F_7 = 13 \\equiv 4 \\ (\\text{mod} \\ 9) \\]\\[ F_5 = 5 \\equiv 5 \\ (\\text{mod} \\ 9) \\]\\[ F_{-4} = -3 \\equiv 6 \\ (\\text{mod} \\ 9) \\]\\[ F_{9} = 34 \\equiv 7 \\ (\\text{mod} \\ 9) \\]\\[ F_{-2} = -1 \\equiv 8 \\ (\\text{mod} \\ 9) \\]\n\nWe could first WLOG that $a_n > 0$.\nDefine a polynomial of degree $n$ as $\\textit{nikolai}$ if and only if it has nonnegative coefficients of $x^k$ for $k = 0, 1, 2, \\dots, n - 2, n$ but has a negative coefficient of $x^{n - 1}$.\n$\\textbf{Claim 02.}$ For any nonconstant polynomial $P(x) \\in \\mathbb{Z}[x]$, there exists a polynomial $R(x) \\in \\mathbb{Z}[x]$ such that $P(R(x))$ is $\\textit{nikolai}$.\n$\\textit{Proof.}$ We will first ignore the condition of $R(x) \\in \\mathbb{Z}[x]$. Suppose we have a polynomial\n\\[ P(x) = a_n x^n + a_{n - 1} x^{n - 1} + \\dots + a_1 x + a_0 \\]We wanted\n\\[ P(R(x)) = a_n R(x)^n + a_{n - 1} R(x)^{n - 1} + \\dots + a_1 R(x) + a_0 \\]to be $\\textit{nikolai}$.\nSuppose that $a_i R(x)^i$ is $\\textit{nikolai}$ for each $i = 0, 1, \\dots, $. To ensure that the coefficient of each $x^k$ is positive, we could consider $C \\cdot R(x)$ instead of $R(x)$ with a large constant $C > 10^{100} \\cdot \\max r_i^{\\deg R}$ where $r_i$s are coefficients of $R(x)$. We could check easily that this works.\nNow, it suffices to prove that there exists a polynomial $R(x) \\in \\mathbb{Q}[x]$ such that $a_i R(x)^{i}$ is $\\textit{nikolai}$. We could easily check that $R(x) = (x^3 - \\varepsilon x^2 + x + 1)$ satisfy the requirement where $\\varepsilon \\to 0$, and $\\varepsilon \\in \\mathbb{Q}$.\nTherefore, we could take $\\varepsilon = \\frac{1}{D}$ with $D$ a large constant $D > 10^{10} \\cdot \\deg R $\nSince we want $C \\cdot R(x)$ to be an integer coefficient polynomial, then we could take $D | C$.\n\n$\\textbf{Claim 03.}$ All $\\textit{nikolai}$ polynomials satisfy the given problem's criteria.\n$\\textit{Proof.}$ Notice that $P(R(x))$ is $\\textit{nikolai}$ as stated. Let\n\\[ P(R(x)) = b_n x^n - b_{n - 1} x^{n - 1} + \\dots + b_1 x + b_0 \\]where $b_i \\ge 0$ for $0 \\le i \\le n -2$ and $b_{n - 1}, b_n > 0$.\nNow, consider $P(R(10^k))$ for a large integer $k > 10^{572} \\cdot \\max \\{ b_1, b_2, \\dots, b_n \\}$.\nTherefore, the decimal expansion of $P(R(10^k))$ consists of concatenation of $b_0, b_1, b_2, \\dots, b_{n - 2}$ with some spacing of \"0\"s and $10^k \\cdot b_n - b_{n - 1}$ in front, where as $k$ increases, the number of \"9\" will increase.\nTherefore, $S(P(R(10^k))$ is eventually surjective at all points $\\ge c$ for a constant $c$ which is unique modulo $9$.\nCombining this and $\\textbf{Claim 01.}$ finishes the problem.\n\n\nMotivation[hide]I began this problem by having an obvious answer I had in mind : \"yes\" because i thought that proving for any non constant polynomial $P(n)$ there exists a constant $c$ such that $|S(P(c))| = F_k$ for some $k$ is much more easier than trying to construct a \"monstrous\" looking polynomial that won't pass through Fibonacci numbers.\nI then continued this problem by figuring out what I could have done for proving that such a constant does exists for any non constant polynomial $P(n)$.\nNow, noticing that the statement involves sum of digit, this motivates me to consider the behavior of the polynomial in modulo $9$, as everyone knows that $n \\equiv S(n) \\ (\\text{mod} \\ 9)$. Therefore, by this reason, I try to consider Fibonacci modulo $9$ which turns out to be surjective as well.\nI then thought of some several false approaches and finally came up with the idea whether we can forces $S(P(n))$ to be surjective at some point, that is, $S(P(n)) = k$ has a solution for every $k \\ge c$. Turns out that we can eventually prove that $S(P(n))$ is surjective for all values $S(P(n)) \\equiv k \\ (\\text{mod} \\ 9 )$ and greater than $c$ for some fixed $k$. But something bothers me which is the fact that the polynomial given in a problem was arbitrary, and I somehow need to force the polynomial to have the property that can easily satisfies the conditions I wanted.[/hide]"
+        },
+        {
+            "author": {
+                "name": "squareman",
+                "id": 311064
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Jan 21, 2022, 7:15 AM",
+                "year": 2022,
+                "month": 1,
+                "day": 21,
+                "hour": 7,
+                "minute": 15,
+                "formatted": "21.01.2022 07:15"
+            },
+            "text": "Solved with rama1728.\n\nYes, it must be.\n\nFix $P(n) = a_1x^{k} + a_2x^{k-1} + \\dots + a_{k+1}.$ Suppose WLOG $a_1 > 0.$ Define a polynomial $Q(n) = a(bn^3-n^2+bn+b)$ for positive integers $a,b.$\n\nBy setting $b$ very large, we guarantee the expansion of $(bn^3-n^2+bn+b)^{k},$ and thus $a_1(Q(n))^k,$ have all coefficients positive except the $x^{3k-1}$ term which is negative.\n\nBy setting $a$ very large, the coefficients in $a_1(Q(n))^k$'s expansion grow arbitrarily large in proportion to any coefficient in the expansion of any other $a_i (Q(n))^{k+1-i},$ implying the $x^i$ term of $P(Q(n))$ is positive iff the $x^i$ term of $a_1(Q(n))^k$ is positive.\n\nSo we let $P(Q(n))$ have all coefficients positive except the $x^{3k-1}$ term which is negative. Let\n\n$$P(Q(n)) = b_1x^{3k} - b_2x^{3k-1} + \\dots + b_{3k+1}$$\nfor positive integers $b_1, b_2, \\dots b_{3k+1}.$ For all large enough $e,$ $P(Q(10^e))$ can be read as $b_1-1,$ then $10^{e} - b_2,$ then $b_3$ preceded by leading zeros, then $b_4$ preceded by leading zeros, and so on. Note $10^{e+1} - b_2$ is just $10^{e} - b_2$ with a $9$ tacked on, and zero digits don't affect sum of digits.\n\nThus, the sum of digits of $P(Q(10^e))$ is $9$ less than $P(Q(10^{e+1}))$ for all large enough $e.$ It is easily verified that there are an infinite number of Fibonacci numbers congruent to any residue $\\pmod{9}$ which finishes. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "dolphinday",
+                "id": 386242
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Aug 1, 2024, 7:28 AM",
+                "year": 2024,
+                "month": 8,
+                "day": 1,
+                "hour": 7,
+                "minute": 28,
+                "formatted": "01.08.2024 07:28"
+            },
+            "text": "Let $P(x) = \\sum_{i=0}^d a_ix^i$\nWe will show that the Fibonacci sequence $F_n$ has infinitely many $k$ so that $F_k \\equiv m\\pmod{p}$ for any $m$.\nNote that $F_1 \\equiv 1$, $F_3 \\equiv 2$, $F_4 \\equiv 3$, $F_5 \\equiv 5$, $F_6 \\equiv 8$, $F_7 \\equiv 4$, $F_9 \\equiv 7$, $F_{11} \\equiv 8$, $F_{12} \\equiv 0 \\pmod{9}$ so $F_n$ is surjective modulo $9$. Then it is well known that $F_n$ is periodic modulo $m$ for any $m$, so our claim is proven.\nThen let $Q(x) = \\sum_{i=0}^{3} b_ix^i$.\nWe will show that there is some choice of $b_i$ so that $P(Q(x))$ has all positive coefficients, except for the coefficient of $x^{3d-1}$. This is done by letting $b_3$ be extremely large and letting $b_2 = -1, b_1 = b_0 = 0$. This works since $b_3$ is sufficiently large enough that any coefficients of $P(Q(x))$ that are partially $b_3^ab_1^bb_0^c$ are positive. All coefficients can be written like this except for $x^{3d-1}$, which is clearly negative.\nNow plug in $x = 10^e$ for sufficiently large $e$, so that $P(Q(x))$ is are the coefficients of $P(Q(x))$ strung together by zeroes, with the exception of the coefficient of $x^{3d-1}$ since it is negative. We get $P(Q(x)) = \\overline{ABCD\\dots 999 \\dots 00 \\dots EFGH\\dots}$. The number of nines trailing $ABCD\\dots$ increases by exactly one if we plug in $10^{e+1}$ instead, so repeating this combined with the fact that there are infinitely many Fibonacci numbers modulo $m \\pmod{9}$ gives us that the sum of digits of $P(Q(x))$ will reach a Fibonacci number. So $P(x)$ must be constant.\nMotivation[hide]19 USAMO/3[/hide]"
+        }
+    ]
+}

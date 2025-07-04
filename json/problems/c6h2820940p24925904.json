@@ -1,0 +1,100 @@
+{
+    "source": "2022 Taiwan TST Round 2 Mock Exam Problem 6",
+    "tags": [
+        "combinatorics",
+        "Taiwan"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "USJL",
+                "id": 217315
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Apr 10, 2022, 5:18 PM",
+                "year": 2022,
+                "month": 4,
+                "day": 10,
+                "hour": 17,
+                "minute": 18,
+                "formatted": "10.04.2022 17:18"
+            },
+            "text": "Let $N>s$ be positive integers. Electricity park has a number of buildings; exactly $N$ of them are power plants, and another one of them is the headquarter. Some pairs of buildings have one-way power cables between them, satisfying:\n(i) The cables connected to a power plant will only send the power out of the plant.\n(ii) For each non-headquarter building, there is a unique sequence of cables that can transport the power from that building to the headquarter.\nA building is $s$-electrifed if, after removing any one cable from the park, the building can still receive power from at least $s$ different power plants. Find the maximum possible number of $s$-electrifed buildings.\n\nNote: There seems to be confusion about whether a power plant is $1$-electrified. For the sake of simplicity let's say that any power plant is not $s$-electrified for any $s\\geq 1$.\n\nProposed by usjl"
+        },
+        {
+            "author": {
+                "name": "wayneyam",
+                "id": 536969
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Apr 10, 2022, 5:27 PM",
+                "year": 2022,
+                "month": 4,
+                "day": 10,
+                "hour": 17,
+                "minute": 27,
+                "formatted": "10.04.2022 17:27"
+            },
+            "text": "int ans(int N, int s){\n    if(s == 1) return 2*N-1;\n    return 2 * (N / (s + 1)) - (N % (s+1) != s);\n}\n\nthe C++ function above gives the answer. I'll type the outline of the solution later (it's only an outline because I don't know how to deal with the details )"
+        },
+        {
+            "author": {
+                "name": "wayneyam",
+                "id": 536969
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Apr 10, 2022, 6:35 PM",
+                "year": 2022,
+                "month": 4,
+                "day": 10,
+                "hour": 18,
+                "minute": 35,
+                "formatted": "10.04.2022 18:35"
+            },
+            "text": "Let's start by having a few observations, each observation will simplify the graph (and the problem) progressively.\n\n1. we can forget the directions and treat this graph as a rooted tree.\nproof: just draw the graph and observe.\n\nnote that the definition for $s$-electrified might change a little, but it's trivial enough so I'll omit the detail.\n\n2. we can make every leaf a power plant, and every power plant a leaf in the tree.\nproof: every power plant must be a leaf, because its in degree is $0$, and out degree is at most one, meanwhile, if there's a leaf that isn't a power plant, it must be $0$-electrified, so it doesn't contribute to anything.\n\nCall a node a neck iff it has exactly one direct child.\n\n3. we can remove each neck node, and connect its parent and child together. the number won't get smaller.\nproof: neck nodes are all $0$-electrified, so they're useless, and by connecting its parent and child together and erasing the neck node, every node that is s-electrified before will still be s-electrified after.\n\nLet the weight of each node be the number of leafs its subtree contains. For some node $v$, let its child be $c_1, c_2, \\dots, c_k$, and their weights be $w_1 \\ge w_2 \\ge \\dots \\ge w_k$. Observe that, if we want to test whether $v$ is $s$-electrified, the best edge to remove is the edge between $v$ and $c_1$. so $$\\textbf{v is s-electrified} \\iff \\sum_{i=2}^k w_i \\ge s$$\nThe following claim is quite crucial.\n\n4. there exists an optimal configuration such that the headquarter is s-electrified, or the answer is zero.\nproof: if the headquarter isn't s-electrified, $\\sum_{i=2}^k w_i < s$, those other subtrees are practically useless, so we can remove them, and connect the isolated power plants to $c_1$, and make $c_1$ the new headquarter , and remove the original headquarter. This process does not decrease the answer, and it ends after repeated application. so we are done here.\n\nby using 4 on all nodes, we can have a even more useful property\n\n5. there exists an optimal configuration such that all s-electrified node is connected.\nproof: above.\n\nFrom now on, we'll only consider the tree of s-electrified nodes.\n\n6. if this tree has $a$ leafs and $b$ necks, then $N \\ge a(s+1) + bs $\nproof: for each leaf node, because it's $s$-electrified, it must have at least $s+1$ power plants connected to it. However for necks, because we'll remove its biggest child, it only needs $s$ power plants.\n\n7. a tree with $a$ leafs and $b$ necks has at most $2a-b-1$ nodes\nproof: for each node that isn't leaf nor neck, we have to merge two leafs for it, so there can only be at most $a-1$ such nodes.\n\n8. the optimal tree has at most one neck\nproof: if there's two necks, we just swap two necks out with one leaf, and we'll have a lot of power plants left over, so it's definitely better.\n\ntherefore we'll prioritize making leafs, only try to make necks when we can't make leafs, some computation leads to the formula above, so we have an upper bound. The way to construct for upper bound is also described with 6. 7. 8. Therefore it's the final answer.\n\n$s = 1$ is a weird edge case which should be easy to deal with."
+        },
+        {
+            "author": {
+                "name": "USJL",
+                "id": 217315
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Apr 10, 2022, 6:38 PM",
+                "year": 2022,
+                "month": 4,
+                "day": 10,
+                "hour": 18,
+                "minute": 38,
+                "formatted": "10.04.2022 18:38"
+            },
+            "text": "\n\nwayneyam wrote:\nLet's start by having a few observations, each observation will simplify the graph (and the problem) progressively.\n\n1. we can forget the directions and treat this graph as a rooted tree.\nproof: just draw the graph and observe.\n\nnote that the definition for $s$-electrified might change a little, but it's trivial enough so I'll omit the detail.\n\n2. we can make every leaf a power plant, and every power plant a leaf in the tree.\nproof: every power plant must be a leaf, because its in degree is $0$, and out degree is at most one, meanwhile, if there's a leaf that isn't a power plant, it must be $0$-electrified, so it doesn't contribute to anything.\n\nCall a node a neck iff it has exactly one direct child.\n\n3. we can remove each neck node, and connect its parent and child together. the number won't get smaller.\nproof: neck nodes are all $0$-electrified, so they're useless, and by connecting its parent and child together and erasing the neck node, every node that is s-electrified before will still be s-electrified after.\n\nLet the weight of each node be the number of leafs its subtree contains. For some node $v$, let its child be $c_1, c_2, \\dots, c_k$, and their weights be $w_1 \\ge w_2 \\ge \\dots \\ge w_k$. Observe that, if we want to test whether $v$ is $s$-electrified, the best edge to remove is the edge between $v$ and $c_1$. so $$\\textbf{v is s-electrified} \\iff \\sum_{i=2}^k w_i \\ge s$$\nThe following claim is quite crucial.\n\n4. there exists an optimal configuration such that the headquarter is s-electrified, or the answer is zero.\nproof: if the headquarter isn't s-electrified, $\\sum_{i=2}^k w_i < s$, those other subtrees are practically useless, so we can remove them, and connect the isolated power plants to $c_1$, and make $c_1$ the new headquarter , and remove the original headquarter. This process does not decrease the answer, and it ends after repeated application. so we are done here.\n\nby using 4 on all nodes, we can have a even more useful property\n\n5. there exists an optimal configuration such that all s-electrified node is connected.\nproof: above.\n\nFrom now on, we'll only consider the tree of s-electrified nodes.\n\n6. if this tree has $a$ leafs and $b$ necks, then $N \\ge a(s+1) + bs $\nproof: for each leaf node, because it's $s$-electrified, it must have at least $s+1$ power plants connected to it. However for necks, because we'll remove its biggest child, it only needs $s$ power plants.\n\n7. a tree with $a$ leafs and $b$ necks has at most $2a-b-1$ nodes\nproof: for each node that isn't leaf nor neck, we have to merge two leafs for it, so there can only be at most $a-1$ such nodes.\n\n8. the optimal tree has at most one neck\nproof: if there's two necks, we just swap two necks out with one leaf, and we'll have a lot of power plants left over, so it's definitely better.\n\ntherefore we'll prioritize making leafs, only try to make necks when we can't make leafs, some computation leads to the formula above, so we have an upper bound. The way to construct for upper bound is also described with 6. 7. 8. Therefore it's the final answer.\n\n$s = 1$ is a weird edge case which should be easy to deal with.\n\n\nThe weird edge case $s=1$ does not occur if we assume that no power plants are $1$-electrified, so it would be fine."
+        },
+        {
+            "author": {
+                "name": "USJL",
+                "id": 217315
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Sep 19, 2022, 8:15 PM",
+                "year": 2022,
+                "month": 9,
+                "day": 19,
+                "hour": 20,
+                "minute": 15,
+                "formatted": "19.09.2022 20:15"
+            },
+            "text": "Related:\nhttps://artofproblemsolving.com/community/c6h2918849p26078988"
+        }
+    ]
+}

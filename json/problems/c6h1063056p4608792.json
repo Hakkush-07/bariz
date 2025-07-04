@@ -1,0 +1,496 @@
+{
+    "source": "2015 China Tst 1 Day 1 Q3",
+    "tags": [
+        "combinatorics",
+        "combinatorics proposed"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "61plus",
+                "id": 114130
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 14, 2015, 8:13 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 14,
+                "hour": 20,
+                "minute": 13,
+                "formatted": "14.03.2015 20:13"
+            },
+            "text": "Fix positive integers $k,n$. A candy vending machine has many different colours of candy, where there are $2n$ candies of each colour. A couple of kids each buys from the vending machine $2$ candies of different colours. Given that for any $k+1$ kids there are two kids who have at least one colour of candy in common, find the maximum number of kids."
+        },
+        {
+            "author": {
+                "name": "yugrey",
+                "id": 76247
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Mar 15, 2015, 6:59 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 15,
+                "hour": 18,
+                "minute": 59,
+                "formatted": "15.03.2015 18:59"
+            },
+            "text": "Solution[hide]Rephrase the problem so we have a graph with labels on edges with the sum of the labels to any vertex at most $2n$.  We want to maximize the number of edges without having a matching of size $k+1$.  Alternatively we could say the maximal matching has size $k$, since if it's lower we can just make another edge off randomly somewhere to make the number of edges bigger.\n\nI claim the answer is $n(3k)$.  For $k=1$ this is trivial to check (make a triangle where each edge has $k$).  You can clone this a bunch of times to construct $n(3k)$.  Now, what you do is you take a minimal counterexample with greater than $n(3k)$ edges (minimize $k$), and among all such counterexamples you make this one have the minimal number of \"actual edges,\" and then among those you take the one with the greatest sum of labels.  So then this graph has funny properties.  Firstly, $k$ is clearly not $1$.  Also, there are no even cycles because if there is a cycle where all the edges have weights $(a_1,a_2,...a_2k)$, and $a_1$ is minimal (WLOG) we can instead make them have weights $(0,a_2+a_1,a_3-a_1,...a_2k+a_1)$ which decreases the number of actual edges.  Also there are no degree $1$ vertices, since if $A$ has degree $1$ and connects to $B$, remove all the edges touching $B$.  This graph has over $k(3n)-2n>k(3n-1)$ edges, but its maximal matching is at most $k-1$ since $AB$ could be added to any maximal matching is this reduced graph to create a matching in the bigger graph.  So this contradicts minimality.  Also, any edge $AB$ has label less than $n$, because else all the at most $3n$ edges incident to $A$ and $B$ could be removed, once again decreasing the matching number and decreasing the number of edges by at most $3n$, giving a smaller counterexample.  So now, because of the lack of even cycles this graph is a \"tree\" of odd cycles (oh, of course it's connected because $3a+3b=3(a+b)$).  In other words we can make a dual graph where every odd cycle is condensed to a blue vertex in this graph whereas every vertex outside a cycle is a red vertex.  This auxiliary graph has a blue vertex as a leaf, meaning that our graph has an odd cycle with at most one edge connected to the outside.  So then it has two adjacent vertices of degree two in this odd cycle, call them $AB$.  So because any edge is used less than $n$ times, we can add one to the label on $AB$ with no ill effects, and this contradicts the way our counterexample was chosen.\n\n\nEDIT: OK \"kissing\" cycles could prevent a real tree of odd cycles.  Fine, but two kissing odd cycles can be reduced the same way an even cycle can be.\n\nOr another way to patch is when you are constructing the auxiliary graph do it differently.  Vertices not in a cycle become themselves, and cycles become vertices but if at a vertex $A$ at least $3$ cycles kiss, you introduce a vertex $A'$ that connects to all of the vertices corresponding to the cycles, and the cycle vertices don't actually touch each other.  But now a leaf of this graph has to correspond to an actual leaf or an odd cycle where all but at most one vertex has degree $2$ and then we're happy.  This way is more complicated but proves the general result that in a graph without even cycles, there exists either a vertex of degree $1$ or two adjacent vertices of degree $2$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "mathocean97",
+                "id": 83280
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Mar 19, 2015, 2:26 AM",
+                "year": 2015,
+                "month": 3,
+                "day": 19,
+                "hour": 2,
+                "minute": 26,
+                "formatted": "19.03.2015 02:26"
+            },
+            "text": "Let the largest matching in this multigraph be $(u_1, v_1), (u_2, v_2), \\dots, (u_k, v_k)$, so there is an edge between $u_i, v_i$ for all $1 \\le i \\le k$.\nLet $M$ be the set of the $2k$ vertices in the above matching. For any vertex $v \\in M$, let $\\deg v$ denote the number of edges from $v$ to other vertices in $M$, not vertices not in $M$. Also for any vertex $v \\in M$, define $o(v)$ to be the number of edges from $v$ to vertices not in $M$. Let $e$ be the number of edges among vertices only in $M$.\n\nSince the above matching is the largest, we cannot have edges $u_ix_i$ and $v_iy_i$, where $x_i \\not= y_i$, and they are vertices in the graph, but not in $M$. Otherwise, we can increase the matching just by deleting edge $u_iv_i$ and adding in edges $u_ix_i$ and $v_iy_i$. Now I claim that $o(u_i)+o(v_i) \\le 3n - \\frac{\\deg u_i + \\deg v_i}{2}$. The proof has 2 cases:\n\nCase 1: $o(u_i) = 0$ or $o(v_i) = 0$. If $o(u_i) = 0$, then clearly $o(u_i)+o(v_i) \\le 2n- \\deg v_i$ since the number of edges to $v_i$ is at most $2n$. But $2n - \\deg v_i \\le 3n - \\frac{\\deg u_i + \\deg v_i}{2}$ reduces to $\\deg u_i \\le 2n+\\deg v_i$, which is trivial.\n\nCase 2: Otherwise, there must exist a vertex $w$ such that the only edges from $u_i, v_i$ to vertices not in $M$ are to $w$. This case gives us the inequality $o(u_i)+o(v_i) \\le \\min(2n, 4n - \\deg u_i - \\deg v_i) \\le \\frac{6n - \\deg u_i - \\deg v_i}{2} = 3n - \\frac{\\deg u_i + \\deg v_i}{2}$.\n\nSo the lemma is proven. Summing $o(u_i)+o(v_i)$ over all $i$ gives $3nk - \\sum \\frac{\\deg u_i + \\deg v_i}{2} = 3nk - e$. Including the $e$ edges within $M$ back in, we get $3nk$ total edges. The construction is as yugrey describes above."
+        },
+        {
+            "author": {
+                "name": "MathPanda1",
+                "id": 223099
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Mar 19, 2015, 4:27 AM",
+                "year": 2015,
+                "month": 3,
+                "day": 19,
+                "hour": 4,
+                "minute": 27,
+                "formatted": "19.03.2015 04:27"
+            },
+            "text": "Just wondering, what would you rate this problem's difficulty, say on the IMO?"
+        },
+        {
+            "author": {
+                "name": "mathlink",
+                "id": 27047
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Mar 20, 2015, 10:21 AM",
+                "year": 2015,
+                "month": 3,
+                "day": 20,
+                "hour": 10,
+                "minute": 21,
+                "formatted": "20.03.2015 10:21"
+            },
+            "text": "I don't know what are the vertices of the graph, and why the number of edges equal to the number of kids"
+        },
+        {
+            "author": {
+                "name": "mathocean97",
+                "id": 83280
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Mar 20, 2015, 8:51 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 20,
+                "hour": 20,
+                "minute": 51,
+                "formatted": "20.03.2015 20:51"
+            },
+            "text": "Since each kid chooses 2 distinct candies, we can think of each kid as an edge and each candy as a vertex, since each edge connects 2 vertices. Note that in this graph we can have multiedges though, that is, multiple edges between a pair of vertices."
+        },
+        {
+            "author": {
+                "name": "mathlink",
+                "id": 27047
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Mar 21, 2015, 2:39 AM",
+                "year": 2015,
+                "month": 3,
+                "day": 21,
+                "hour": 2,
+                "minute": 39,
+                "formatted": "21.03.2015 02:39"
+            },
+            "text": "But if one kid has 3 candies colour 1,2,3 then he is edge of 12, 23,31, so the number of kids is not a number of edges.\n\nor i don't understand this sentence: A couple of kids each buys from the vending machine $2$ candies of different colours.\n\nSo i can't see that each kid choose 2 diffirent candies and also have a quesstion above. Can you help me to understand?"
+        },
+        {
+            "author": {
+                "name": "mathocean97",
+                "id": 83280
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Mar 22, 2015, 11:52 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 22,
+                "hour": 23,
+                "minute": 52,
+                "formatted": "22.03.2015 23:52"
+            },
+            "text": "Sorry for not responding earlier. The problem says that each kids selects EXACTLY TWO CANDIES of different candies from the machine. I think you misunderstood the problem. "
+        },
+        {
+            "author": {
+                "name": "DVDthe1st",
+                "id": 100418
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Mar 27, 2015, 2:55 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 27,
+                "hour": 14,
+                "minute": 55,
+                "formatted": "27.03.2015 14:55"
+            },
+            "text": "Let $G$ be a multigraph without loops (i.e. multiple edge between two vertices are possible, but no edge with the same endpoints), such that its vertices correspond to the colors of the candies and the edges correspond to the kids. Then, given $k,n$, we want to find the maximal $|E|$ such that among every $k+1$ edges, there are two which are adjacent (sharing at least once vertex). Additionally, the degree of each vertex is $\\le 2n$.\n\nWe claim that $\\max |E| = 3kn$.\n\nConstruction: Consider a triplet of vertices, with $n$ edges between every two vertices, then duplicate until $k$ copies in total. Clearly, among $k+1$ edges, two of them belong to the same copy and are hence adjacent.\n\nProof: Suppose $|E|\\ge 3kn+1$. Our strategy is to show that we can color the edges in $3n$ colors at most (such that no two edges of the same color are adjacent). (old stuff)[hide]If there are $\\ge n+1$ vertices between some two vertices, then we temporarily ignore some of them and leave $n$ of them there. The unignored parts have maximum degree $\\Delta=2n$ and maximum edge multiplicity $\\mu = n$, so by generalized Vizing's theorem we can color it in at most $\\Delta + \\mu = 3n$ colors. Then, for the previously ignored edges, we color them in greedily (easy to check that this always works).[/hide] But by Shannon's theorem, any such graph can have its edges colored in $\\le \\frac{3}{2}\\Delta$ colors (where $\\Delta$ is the maximum degree).\n\nSo one of the colors must have at least $k+1$ edges which are all non-adjacent."
+        },
+        {
+            "author": {
+                "name": "JuanOrtiz",
+                "id": 183149
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Mar 29, 2015, 8:00 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 29,
+                "hour": 20,
+                "minute": 0,
+                "formatted": "29.03.2015 20:00"
+            },
+            "text": "We may assume that there exists a $k$-set of edges that don't share vertices $\\{(A_i,B_i) : i=1,...,k\\}$ and let $X$ be the $2k$-set of these vertices. If $A_i, B_i$ have edges exiting $X$ then they must be adjacent to the same vertex $C_i$. Let $E_i$ be the number of edges from $A_i$ or $B_i$. In this case, since the degree of $C_i$ is $\\le 2n$, then $E_i \\le 2n$. Also, let $a_i,b_i$ be the degree inside of $X$ of $A_i$ and $B_i$, and we get $E_i \\le 4n-(a_i+b_i)$ and so $E_i \\le \\text{min}\\{4n-(a_i+b_i),2n\\} \\le 3n-(a_i+b_i)/2$. If this is not the case then WLOG $A_i$ has no edges exiting $X$. Then $E_i \\le 2n-b_i \\le 3n-(a_i+b_i)/2$. So $E_i \\le 3n-(a_i+b_i)/2$ and then we count the number of edges by adding: it's $3nk$. Construction: $k$ triangles."
+        },
+        {
+            "author": {
+                "name": "pi37",
+                "id": 80125
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "May 24, 2015, 11:17 PM",
+                "year": 2015,
+                "month": 5,
+                "day": 24,
+                "hour": 23,
+                "minute": 17,
+                "formatted": "24.05.2015 23:17"
+            },
+            "text": "The problem can be restated as follows: consider all multigraphs with maximum degree $2n$ such that its maximum matching has size at most $k$. Find the maximum number of edges in such a graph.\n\nWe claim that the answer is $3kn$. This can be constructed easily by taking $k$ triangles, each of which consist of $3$ vertices with $n$ edges between each pair.\n\nNow suppose some multigraph $G$ satisfies the above properties and $v_1w_1$, $v_2,w_2,\\cdots v_\\ell w_\\ell$ are a maximum set of $\\ell$ non-adjacent edges of $G$ for some $\\ell\\le k$. Let $S$ consist of all vertices $v_i$ or $w_i$, and let $T$ consist of the rest of the vertices of $G$. Clearly, $G$ restricted to $T$ must be an independent set, or we could add another edge into the matching. Also, note that if for some $i$, $v_i$ is adjacent to $x$ in $T$ and $w_i$ is adjacent to $y$ in $T$, then $x=y$, or we could replace $v_iw_i$ with $v_ix$ and $w_iy$.\n\nNow for each $i$, let:\n$a_i$ be the degree of $v_i$ restricted to $T$\n$b_i$ be the degree of $w_i$ restricted to $T$\n$c_i$ be the degree of $v_i$ restricted to $S$\n$d_i$ be the degree of $w_i$ restricted to $S$\n\nNote that $a_i+b_i\\le 2n$, even if one of them is $0$, since any edges from $v_i,w_i$ into $T$ must go to the same vertex. If some edges from $v_i,v_j$ or $v_i,w_j$ connect to the same vertex in $T$, this only makes the bound stronger.\n\nSince there are no edges within $T$, the total number of edges in $G$ is\n\\[\nE=\\sum_{i} a_i+b_i+\\frac{c_i+d_i}{2}\n\\]\nWe claim that for each $i$, $a_i+b_i+\\frac{c_i+d_i}{2}\\le 3n$. Indeed, note that $c_i\\le 2n-a_i$ and $d_i\\le 2n-b_i$ so\n\\[\na_i+b_i+\\frac{c_i+d_i}{2}\\le 2n+\\frac{a_i+b_i}{2}\\le 3n\n\\]\nso this implies\n\\[\nE\\le 3\\ell n\\le 3kn\n\\]\nas desired."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Nov 28, 2015, 6:38 PM",
+                "year": 2015,
+                "month": 11,
+                "day": 28,
+                "hour": 18,
+                "minute": 38,
+                "formatted": "28.11.2015 18:38"
+            },
+            "text": "I'll use pi37's setup with a multigraph $G$ such that all vertices have degree $\\le 2n$ and the maximum matching has size $k$.\nThen I'll prove there are at most $3kn$ edges, with equality for example with $k$ triangles.\n\nConsider the maximal matching $M = \\{ a_1b_1, \\dots, a_kb_k \\}$. Then every edge in $G$ touches a vertex in $M$.\nCall an edge dangling if it touches exactly one vertex in $M$.\n\nClaim: Every edge $e = ab \\in M$ can be attached to at most $2n$ dangling edges.\nProof: If not, then we see there are dangling edges $av$, $bw$ with $v \\neq w$, contradicting maximality of $M$.\n\nThe sum of the degrees of vertices in $M$ is $4kn$; there are at most $2kn$ dangling edges (\"cost 1\"),\nand all other edges touch two vertices in $M$ (\"cost 2\"). So number of edges it at most $2kn + \\tfrac12(2kn) = 3kn$."
+        },
+        {
+            "author": {
+                "name": "anantmudgal09",
+                "id": 243741
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Sep 3, 2017, 6:34 AM",
+                "year": 2017,
+                "month": 9,
+                "day": 3,
+                "hour": 6,
+                "minute": 34,
+                "formatted": "03.09.2017 06:34"
+            },
+            "text": "Nice problem! \n\n61plus wrote:\nFix positive integers $k,n$. A candy vending machine has many different colours of candy, where there are $2n$ candies of each colour. A couple of kids each buys from the vending machine $2$ candies of different colours. Given that for any $k+1$ kids there are two kids who have at least one colour of candy in common, find the maximum number of kids.\n\n\nAnswer. $\\boxed{3nk}$.\n\nSolution. Consider the graph $G$ with colours of candies as vertices and kids as edges. According to the given conditions, $G$\n\nhas no vertex of degree higher than $2n$;\nhas no matching of more than $k$ edges.\n\nOur objective is to maximise the number of edges of $G$.\n\nPick a maximum matching $M=X \\cup Y$ of $G$, with $m \\le k$ edges. Suppose $X=\\{X_1, \\dots, X_m\\}$, $Y=\\{Y_1, \\dots, Y_m\\}$, and $X_i$ matches to $Y_i$ for all $i\\le m$. Let $x_j$ denote the number of edges $X_j$ has leading to vertices aside from those in $M$. Define $y_j$ similarly.\n\nClaim. $x_j+y_j \\le 2n$ for all $1 \\le j \\le m$.\n\n(Proof) If $\\min(x_j, y_j)<1$ then the claim is true because $\\max\\left(\\text{deg}(X_j), \\text{deg}(Y_j)\\right) \\le 2n$. Else, notice that by maximality of $M$, for any vertices $U, V$ outside $M$, both of $UX_j$ and $VY_j$ cannot be edges of $G$. Hence, $(x_j+y_j)$ simply counts the degree of a common neighbour of $X_j$ and $Y_j$; so $(x_j+y_j) \\le 2n$. $\\blacksquare$\n\nFinally, we remark that each edge of $G$ has a vertex in common with $M$, again due to maximality. Counting the number of edges, by degrees of vertices in $M$, we see that $$E=\\sum^m_{j=1} \\left(x_j+\\tfrac{1}{2}(2n-x_j)\\right)+\\sum^m_{j=1} \\left(y_j+\\tfrac{1}{2}(2n-y_j)\\right)=\\sum^m_{j=1} \\left(\\tfrac{1}{2}(x_j+y_j)\\right)+2nm \\le 3nm \\le 3nk$$as claimed. Observe that $k$-triangles, each with $n$ edges satisfy the condition, hence the bound is attained as well. $\\blacksquare$\n\nRemark: $G$ is actually a multi-graph, but that's not anything serious to worry about."
+        },
+        {
+            "author": {
+                "name": "yayups",
+                "id": 177841
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Sep 27, 2018, 10:21 PM",
+                "year": 2018,
+                "month": 9,
+                "day": 27,
+                "hour": 22,
+                "minute": 21,
+                "formatted": "27.09.2018 22:21"
+            },
+            "text": "Consider a graph $G$ where the vertices are the colors, and we connect two colors once for each kid that chooses those two colors. Note that $G$ is a multigraph (but no loops). Then, the problem is telling us that the largest matching has size $k$, and that the degrees are bounded above by $2n$. Note that a matching is a subset of the edges such that no two edges in that subset share a vertex. We claim that the maximal number of kids is $3nk$. Equality can be achieved by considering $k$ disjoint triangles with each edge repeated $n$ times.\n\nConsider a maximal matching (no edges can be added to make it larger), and suppose it has size $m$. Now, let $T$ be the sum of the degrees of all the vertices in the matching. This counts every edge twice, except those edges that have only one vertex in the matching (if some edge had none in the matching, then the matching could be made bigger by adding that vertex). Call these edges unfaithful.\n\nWe claim that the number of unfaithful edges adjacent to a particular edge in the matching is at most $2n$. If this wasn't the case, by pigeonhole, we could find two disjoint unfaithful edges, one adjacent to one vertex of the original edge, one adjacent to the other. By picking these two, and removing the original edge, we would get a bigger matching. Thus, the number of unfaithful edges is at most $2mn$.\n\n\nBut $T\\le (2m)(2n)=4mn$, and $T$ plus the number of unfaithful edges is as we noted twice the total number of edges, so the total number of edges is at most $3mn\\le 3nk$, so the total number of kids is at most $\\boxed{3nk}$, as desired."
+        },
+        {
+            "author": {
+                "name": "niyu",
+                "id": 274319
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Oct 11, 2018, 6:57 AM",
+                "year": 2018,
+                "month": 10,
+                "day": 11,
+                "hour": 6,
+                "minute": 57,
+                "formatted": "11.10.2018 06:57"
+            },
+            "text": "Same solution as above posts, but posting for storage anyway.\n\nVery nice problem!\n\nSolution[hide]We claim the answer is $\\boxed{3nk}$.\n\nConsider the graph $G$ with candy colors as vertices. Connect two vertices $u, v$ if some kid has taken the pair $(u, v)$. The givens now rephrase as follows: each vertex has degree at most $2n$, and the maximal matching of this graph has size at most $k$. The problem is then asking for the maximal number of edges on this graph. Suppose the maximal matching has size $k$; otherwise, we can replace $k$ with smaller value.\n\nOur answer of $3nk$ can be achieved in the following way: draw a graph on $3k$ vertices consisting of $k$ disjoint triangles. In each triangle, add each edge with multiplicity $n$. This clearly works.\n\nLet the edges in the maximal matching be $P_1Q_1, P_2Q_2, \\ldots, P_kQ_k$. Take any vertex $R$ that is not among the $P_i$ and $Q_i$. WLOG, assume that if $R$ has positive degree, it connects to at least one $P_i$. We first modify the graph as follows: if there are any edges of the form $P_iP_j$, replace them with the edges $P_iR_i$ and $P_jR_j$, where $R_i$ and $R_j$ are new vertices. If there are any edges of the form $P_iQ_j$, replace them with edges of the form $P_iR_i$ where $R_i$ is a new vertex. This ensures that there are no edges of the form $P_iP_j, Q_iQ_j, P_iQ_j$ for distinct $i, j$ (and no self loops obviously).\n\nNow, suppose some $P_i$ connects to two vertices not in the matching, $U$ and $V$. Note that $Q_i$ cannot connect to either of these: suppose WLOG that $Q_iU$ is an edge, then we can remove $P_iQ_i$ from the matching and add back $Q_iU$ and $P_iR$, contradicting the assumption that our matching was maximal. Therefore, $Q_i$ connects only to $P_i$. Hence, the number of edges that are incident to one of $P_i$ and $Q_i$ is at most $2n$, as all of these edges are incident to $P_i$.\n\nSimilarly, if some $P_i$ connects to exactly one vertex not in the matching, say $R$, we find that the number of edges incident to at least one of $P_i$ and $Q_i$ is at most $3n$. If some $P_i$ connects to no vertices not in the matching, then the number of edges adjacent to one of $P_i$ and $Q_i$ is at most $2n$.\n\nTherefore, each pair $(P_i, Q_i)$ contributes at most $3n$ edges to the graph. By the above modifications of the graph, these are the only edges. Since there are $k$ such pairs, we have at most $3nk$ edges in the graph, as desired. $\\Box$[/hide]"
+        },
+        {
+            "author": {
+                "name": "Aryan-23",
+                "id": 435766
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Sep 12, 2020, 3:08 PM",
+                "year": 2020,
+                "month": 9,
+                "day": 12,
+                "hour": 15,
+                "minute": 8,
+                "formatted": "12.09.2020 15:08"
+            },
+            "text": "Solution[hide]We claim that the answer is $\\boxed{3kn}$ .\n\nTake the obvious graph theoretic interpretation. We want to compute the maximal number of edges of a multi graph $\\mathcal G$ with no self-loops having maximal degree $2n$ and size of maximal matching being atmost $k.$\n\nConsider the maximal matching $\\mathcal M$ of $\\mathcal G.$ Note that due to maximality of $\\mathcal M$ , every edge in $\\mathcal G$ has atleast once vertex in $\\mathcal M.$ We will call a edge to be \"patriotic\" if both of its endpoints are in $\\mathcal M.$ Otherwise call the edge as a \"traitor\". The crucial claim is that every edge $ab \\in \\mathcal M$ can be the endpoint of atmost $2n$ traitor edges.(Where the endpoint of the traitor edge is a common neighbour of $a,b$.) Otherwise we would have a edge $ac$ and $bd$ , such that $c,d \\notin \\mathcal M$, and so $\\mathcal M\\setminus \\{a,b\\} \\cup \\{ac,bd\\}$ would contradict the maximality of $\\mathcal M$.\n\nNow consider the sum of degrees of the vertices in $\\mathcal M$. It is atmost $(2n)\\times (2k) =4kn$. However note that every patriotic edge is counted twice in this sum and every traitor is counted once . Hence there is a total of atmost  $2kn + \\frac {4kn-2kn}2 = 3kn$ edges.\n\nFor a construction , take draw a graph on $3k$ vertices consisting of $k$ disjoint triangles. In each triangle, add each edge with multiplicity $n$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "CANBANKAN",
+                "id": 426410
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Mar 8, 2021, 9:20 AM",
+                "year": 2021,
+                "month": 3,
+                "day": 8,
+                "hour": 9,
+                "minute": 20,
+                "formatted": "08.03.2021 09:20"
+            },
+            "text": "Solution[hide]The answer is $3kn$.\n\nLet each candy be a vertex and each child be an edge between the two candies they purchase.\n\nConstruction: Have $k K_3$'s with n parallel edges (in each $K_3$, there are $n$ edges between each pair of points).\n\nProof of Optimality: Some motivationI initially tried to induct and remove some vertices, tried local, global, they all fail because I can't bound on the number of vertices.\n\nWait a minute, isn't this a matching? Wow! I can just handshake bound!\n\nWe will show if the maximal graphing of the graph contains $k$ pairs of vertices, the graph can have at most $3kn$ edges.\n\nLet $(a_1,b_1),\\cdots, (a_k,b_k)$ be the maximal matching of the graph. Call an edge internal if both endpoints are either one of the $a_i$'s or one of the $b_i$'s, and external otherwise. The answer is then one half the internal edges plus the external edges. Let $\\deg^{-}(v)$ denote the internal degree (number of internal edges with $v$ as one endpoint) and $\\deg^{+}(v)$ denote the external degree. It suffices to show $\\deg^{+}(a_i) + \\deg^{+}(b_i) + \\frac 12 (\\deg^{-} (a_i) + \\deg^{-} (b_i)) \\le 3n$.\n\nNote $\\deg^{+}(v)+\\deg^{-}(v) \\le 2n$ by the problem condition. Therefore, it suffices to show $\\deg^{+}(a_i)+\\deg^{+}(b_i)\\le 2n$. If $\\deg^{+}(a_i)=0$ we are done. Otherwise, assume $\\deg^{+}(a_i), \\deg^{+}(b_i)>0$. It is easy to see they have only one common neighbour, call $c_i$. Then, $\\deg^{+}(a_i) + \\deg^{+}(b_i) \\le \\deg(c_i)\\le 2n$, as desired.[/hide]"
+        },
+        {
+            "author": {
+                "name": "L567",
+                "id": 554221
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Aug 14, 2021, 6:23 AM",
+                "year": 2021,
+                "month": 8,
+                "day": 14,
+                "hour": 6,
+                "minute": 23,
+                "formatted": "14.08.2021 06:23"
+            },
+            "text": "Nice problem!(Despite getting scammed) Solved with Rg230403\n\nFirst, we make a natural change. Replace candies with ice creams because they're nicer.\n\nRephrase the problem with graph theory with vertices as ice cream flavors and an edge between them if there is a kid who chose these two flavors. (It's a multigraph)\n\nWe claim the answer is $3nk$, which can be achieved by taking $k$ triangles and in each, an edge weight of $n$, which satisfies the condition and has exactly $3nk$ edges.\n\nNow, consider the graph that gets the most number of edges and consider its maximal matching, which has size $k$ because if not, just add another edge. Note that every edge has at least one vertex as part of the matching, as otherwise we could just add it.\n\nCall a vertex saturated if its degree is $2n$. See that if $ab$ is any edge in the graph, then at least one of the vertices is saturated, or we add $ab$ again.\n\nSuppose $xy$ is an edge in the matching. There are two possible cases, first, if one of them has no neighbours outside the matching. Then the other is saturated and so these two together have $2n$ neighbours outside the matching.\n\nNow suppose both of them do have a neighbour outside. Observe that they must have the same set of neighbours. If not, say $x$ is connected to $p$ and $y$ to $q$. Then $xp$ and $yq$ together form a $k+1$ matching. So, once again they have at most $2n$ neighbours outside the matching.\n\nWe are basically done now. Inside the matching, the sum of degrees is at most $(2k)(2n) = 4kn$ and for outside the matching, it is at most $(2n)(k)$ by the previous paragraph. Since every edge has a vertex from the matching, this means that the total sum of degrees is at most $4kn + 2kn = 6kn$. So, the number of edges is at most $3kn$, as desired. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Feb 22, 2022, 7:11 PM",
+                "year": 2022,
+                "month": 2,
+                "day": 22,
+                "hour": 19,
+                "minute": 11,
+                "formatted": "22.02.2022 19:11"
+            },
+            "text": "Easy for a China TST 3?\n\nThe answer is $3nk$. Let the colors of the candies be $c_1,c_2,\\ldots$. Then for a construction, let $n$ kids each take candies of the colors $\\{c_{2i-1},c_{2i}\\}$ for $1 \\leq i \\leq k$. Then let $n$ kids each take candies of the colors $\\{c_{2i-1},c_{2k+i}\\}$ and $n$ kids each take candies of the colors $\\{c_{2i},c_{2k+1}\\}$ for $1 \\leq i \\leq k$, for a total of $3nk$ children. Note that any two kids who take a candy colored in $\\{c_{2i-1},c_{2i}\\}$ for $1 \\leq i \\leq k$ must share at least one candy colored in common. As such, if some set of kids exists such that no two kids have a common-colored candy, there can only be one kid who takes a candy of color in $\\{c_{2i-1},c_{2i}\\}$ for each $1 \\leq i \\leq k$, for a total of at most $k$ kids.\nNow we prove that this is maximal. Consider an assignment of candies that has a maximal number of children. Then there must exist some set $S$ of $k$ children who do not share any colored candies in common, otherwise we can just add another kid arbitrarily (say, with two uniquely-colored candies). Write $S=\\{a_1,\\ldots,a_k\\}$, where each $a_i$ is a child who WLOG has candies colored $c_{2i-1},c_{2i}$. Then, any other child must have at least one candy whose color is in $c_1,\\ldots,c_{2k}$. Call a kid who has exactly one candy colored one of $c_1,\\ldots,c_{2k}$ quirky, and refer to the set $\\{c_{2i-1},c_{2i}\\}$ as \"color group $i$\" for $1 \\leq i \\leq k$.\nConsider two quirky children $C_1,C_2$ with candies colored $c_{2i-1},c_x$ and $c_{2i},c_y$ respectively. If $x \\neq y$, then the set $S \\cup \\{C_1,C_2\\} \\setminus {a_i}$ has $k+1$ kids who don't share any same-colored candies, which is not allowed. As such we must have $x=y$. This means that the candy colors of the quirky children in some color group $i$ follow two possibilities:\n\nAll of the quirky children share a candy color in color group $i$, so there are at most $2n-1$ quirky children there.\nNot all of the quirky children share a candy color in color group $i$, but they do share a candy color outside of color group $i$, so there are at most $2n$ quirky children there.\n\nCombined, this means that there are at most $2n$ quirky children for each color group, for a total of $2nk$. Letting $N$ denote the number of quirky children in total, one can check that we can have at most $\\tfrac{4nk-N}{2}$ non-quirky children, since there are $4nk-N$ candies of color $c_1,\\ldots,c_{2k}$ not already taken by quirky children, and each non-quirky child must take two candies of color $c_1,\\ldots,c_{2k}$. As such, it follows that the total number of kids is at at most\n$$N+\\frac{4nk-N}{2}=2nk+\\frac{N}{2}\\leq 3nk,$$as desired. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "YaoAOPS",
+                "id": 552480
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Jul 18, 2023, 9:54 AM",
+                "year": 2023,
+                "month": 7,
+                "day": 18,
+                "hour": 9,
+                "minute": 54,
+                "formatted": "18.07.2023 09:54"
+            },
+            "text": "Wall of text inbound.\n\nWe claim that the answer is $3kn$.\n\nClaim: $3kn$ can be achieved.\nProof. Call a triplet three kids that have pairs $\\{a, b\\}$, $\\{b, c\\}$, and $\\{c, a\\}$ for some candies $a, b, c$.\nThen take $k$ disjoint triplets, each duplicated $n$ times.\nBy pigeonhole among $k + 1$ kids, there must be two in the same triplet which means this holds. $\\blacksquare$\nWe now show that this is maximal. This is equivalent to the size of a multigraph with kids as edges such that each vertice has at most degree $2n$, and the maximal matching has size at most $k$.\n\nClaim: Assuming that the degree condition still holds, replacing one kid with a copy of another retains the maximal matching.\nProof. Suppose that edge $b$ is replaced with a copy of $a$. This preserves the size of the multigraph evidently.\nNow consider sets of $k + 1$ kids.  Any set not containing $b$ must still not be a matching.\nAny set containing $b$ and not $a$ becomes a set already present.\nAny set containing both $a$ and $b$ now has at least two copies of $a$, and thus can't be matching. $\\blacksquare$\nNote that we can add a kid that is the same as previous kid similarily. Repeat this until every edge has at least one vertex of degree $2n$.\n\nClaim: Every vertex must have degree $2n$ if maximal.\nProof. If the two edges of a vertex both have degree less than $2n$, then adding an edge between them increases both of their degree.\nFurthermore, if $A, B, C$ are vertices connected in that order, by moving the edge from $A$ to $B$ to the one the edge from $B$ to $C$, we can decrement the degree of $A$ by $1$ and increment the degree at $B$ by $1$.\nWe can reduce to connected components.  First, assume that the component has an odd cycle. By repeating the above operation, we can reduce the degree of any vertex and increase the one of another vertex.\nWe can repeat that to get adjacent vertices with degree less than $2n$ until all but one vertex has degree $2n$, with the last one having either degree $2n - 1$ or degree $2n$.\nOnly the latter is possible since the sum of all degrees is even.\nNow, suppose that the component has an odd cycle. Then we can $2$-color the component. Similarily, we can subtract one from the degree of one vertice and increment the others if they have the same color.\nBy using this, we can repeat this until the degrees of vertices of one color is all $2n$, and degrees of the other are all $2n$ except for at most one.\nThen the last vertex must also have degree $2n$ as the difference between the sum of degrees of one color and the other must be zero. $\\blacksquare$\nThus, the number of edges is $\\frac{2n}{2} = n$ times the number of vertices.\nNow, take a component. If it has an even cycle, by replacing one set of alternating edges in the cycle with another we maintain the conditions.\nWe can repeat this until there are no nontrivial even cycles.\n\nClaim: There is at most one odd cycle.\nProof. If there are more than one odd cycle, since the component is connected we can merge them to get an even cycle (potentially repeating vertices) that we can replace on, contradiction. $\\blacksquare$\n\nClaim: The component is a cycle.\nProof. If not, there must be some vertex with only one neighbor. However, since both the vertex and the neighbor have degree $2n$, this implies that they are disconnected, contradiction. $\\blacksquare$\nAs such, for a component of size $n$ we can get a matching of size $\\left\\lfloor \\frac{n}{2} \\right\\rfloor$.\nIt remains to maximize $a_1 + a_2 + \\dots + a_m$ where $\\left\\lfloor \\frac{a_1}{2} \\right\\rfloor + \\left\\lfloor \\frac{a_2}{2} \\right\\rfloor + \\dots + \\left\\lfloor \\frac{a_m}{2} \\right\\rfloor = n$ such $a_i$ are integers at least $2$.\nSince $\\left\\lfloor \\frac{a + 2}{2} \\right\\rfloor = \\left\\lfloor \\frac{3}{2} \\right\\rfloor + \\left\\lfloor \\frac{a}{2} \\right\\rfloor$ we can assume that each $a_i$ is $2$ or $3$. Then, since $\\left\\lfloor \\frac{2}{2} \\right\\rfloor = \\left\\lfloor \\frac{3}{2} \\right\\rfloor$ it follows that this is maximized when $a_1 = a_2 = \\dots = a_k = 3$ and $m = k$.\nSince this gives a maximum of $3k$ vertices, there's a maximum of $3nk$ edges.\n\nRemarks[hide]Hopefully this is correct. Motivation is to keep spamming local arguments.[/hide]"
+        },
+        {
+            "author": {
+                "name": "HamstPan38825",
+                "id": 560465
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "Aug 28, 2023, 1:44 AM",
+                "year": 2023,
+                "month": 8,
+                "day": 28,
+                "hour": 1,
+                "minute": 44,
+                "formatted": "28.08.2023 01:44"
+            },
+            "text": "Nice problem.\n\nThe key is to interpret the problem as a multigraph $G$ on the set of colors, such that two colors are connected by an edge if and only if some kid chooses both colors. The conditions are equivalent to $\\deg v \\leq 2n$ for all $v \\in G$, and that the maximal matching has size $k$.\n\nConsider such a maximal matching of the form $u_iv_i$ for $1 \\leq i \\leq k$. It follows that every edge in $G$ must be connected to one of the $v_i$ and $u_i$. The key claim is the following:\n\nClaim. For each vertex $u_iv_i$, there can be at most $2n$ edges pointing from one of the two vertices to a vertex not among the $u_i$ and $v_i$.\n\nProof. We will really analyze how these edges could exist. Notice that if there exists two vertices $a, b$ such that $u_ia$ and $v_ib$ are both edges, then we have a contradiction of the maximal matching. Therefore, the greatest possible total number of edges is $2n$, attained when $2n-1$ edges are pointing from $u_i$ to a vertex $a$ and one edge is pointing from $v_i$. $\\blacksquare$\n\nIt follows that the total number of edges is at most $2kn + \\frac 12(2kn) = 3kn$ by double counting the edges among the $u_iv_i$, as needed. Equality can obviously hold."
+        },
+        {
+            "author": {
+                "name": "signifance",
+                "id": 1073965
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Oct 14, 2023, 11:16 PM",
+                "year": 2023,
+                "month": 10,
+                "day": 14,
+                "hour": 23,
+                "minute": 16,
+                "formatted": "14.10.2023 23:16"
+            },
+            "text": "Very nice problem from a CHNTST !!\n\nWe claim the answer is $3nk$; let the colors be $C=\\{c_1,...,c_k\\}$. For the construction, interpret as a multigraph where an edge represents a kid selecting two colors' candies (colors are vertices). Then simply take k triangles, with n edges between any two vertices; it's obvious this works by Pigeonhole.\n\nNow take the maximal \\# of children; by maximality there must exist a set $S=\\{a_1,...,a_k\\}$, where each $a_i$ is a kid who WLOG has candies colored $c_{2i-1},c_{2i}$ (that is, their colors are all pairwise distinct), call these kids \\texit{normal}. Then, by the condition call the other kids $b_1,...:|b_i\\cap C|=1$ \\textit{special}; furthermore $|b_i\\cap b_j|=1$, for otherwise $\\lvert\\{\\{C\\setminus\\{C\\cap b_i,C\\cap b_j\\},b_i,b_j\\}\\rvert=k+1$ has no common elements. As a result, there's at most 2n special kids for each group $\\{c_{2i-1},c_{2i}\\}$, so there's $s\\le 2nk$ special kids. Evidently there's at most $\\frac{4nk-s}{2}$ normal kids, whence the total \\# of kids is at most $N+\\frac{4nk-N}{2}=2nk+\\frac{N}{2}\\leq 3nk$, as claimed.\n\n$\\textbf{Remark.}$ This is pretty much the same as the other solutions -- I just found it more natural to phrase in terms of set theory."
+        },
+        {
+            "author": {
+                "name": "KI_HG",
+                "id": 987397
+            },
+            "post_number": 25,
+            "attachments": [],
+            "date": {
+                "str": "Oct 15, 2023, 3:58 AM",
+                "year": 2023,
+                "month": 10,
+                "day": 15,
+                "hour": 3,
+                "minute": 58,
+                "formatted": "15.10.2023 03:58"
+            },
+            "text": "Could someoen check mine. We claim if we have more than $3nk$ edges, we can select $k+1$ edges such that they don't share any vertex. Whenever we select an edge, all its connected edges, can not be selected, which are at most $3n$. When we select $k$ edges, there are a few edges left. So we can select $k+1$ edges that don't share any vertex."
+        },
+        {
+            "author": {
+                "name": "asdf334",
+                "id": 417382
+            },
+            "post_number": 26,
+            "attachments": [],
+            "date": {
+                "str": "Dec 17, 2023, 6:58 AM",
+                "year": 2023,
+                "month": 12,
+                "day": 17,
+                "hour": 6,
+                "minute": 58,
+                "formatted": "17.12.2023 06:58"
+            },
+            "text": "bruh rip tunnel vision. im goin g to DIe. also my combo writeup skills are like garbage\n\nspam[hide]The answer is $3nk$, this is easy by taking the $k$ triplets\n\\[(3i-2,3i-1),(3i-1,3i),(3i-2,3i)\\]where $1\\le i\\le k$ and then taking $n$ copies of each pair.\n\nNow suppose by maximality that some pairs\n\\[(1,2),(3,4),\\dots,(2k-1,2k)\\]exist. Focus on just distinct pairs for a moment. Now any additional colors $c>2k$ should be part of pairs $(i,c)$ where $1\\le i\\le 2k$, hence are categorizable into one of $k$ groups based on $i$. At this point, remaining pairs can only be of the form $(i,j)$ where $1\\le i,j\\le 2k$ and the pair spans two groups.\n\nIn light of this, let the latter case be type $B$ pairs. Let all others be type $A$ pairs.\n\nThe key idea here is that: after determining the set of distinct pairs, it's enough to just optimally increase the multiplicities of the pairs, such that we maximize the number of kids while not violating the upper bound on color quantity. This is best done with \"global\" techniques.\n\nEvidently each group consists only of type $A$ pairs. After noting that each group satisfies the $k=1$ case of the problem (meaning every pair shares a color), we can actually identify the groups as one of two configurations: the first is the triplet $(x,y),(y,z),(z,x)$, and the second is $(x,y_1),(x,y_2),\\dots,(x,y_i)$. Call these types $1$ and $2$.\n\nIn the first case, note that the sum of the multiplicities doesn't exceed $3n$. In the second case, the sum of the multiplicities doesn't exceed $2n$. Unfortunately, we still need to deal with the multiplicities of type $B$ pairs.\n\n\"Leader\" denotes the value $x$ in a type $2$ group.\n\nIf a type $B$ pair was connected to a type $1$ group, then it was already included in our $3n$ bound! By the same logic, any type $B$ pairs connected to the \"leader\" of a type $2$ group are included in our $2n$ bound! Hence the remainder are only from the \"non-leaders.\"\n\nLet's suppose that, say, the leaders of type $2$ groups are only odd, and the non-leaders are even. Then the remaining type $B$ pairs contain only elements from $\\{2,4,\\dots,2k\\}$ hence there are at most $2nk$ elements and at most $nk$ pairs.\n\nThis probably makes no sense up to here. We're almost done, if there are $b$ of the aforementioned pairs then it suffices to show that they are connected to at least $\\frac{b}{n}$ type $2$ groups. (By inequality stuff.)\n\nI can see the light at the end of the tunnel. Gosh I do really suck at combo.\n\nRealize that having less than $\\frac{b}{n}$ of the type $2$ groups means having less than $\\frac{b}{n}$ evens/non-leaders to work with. That gives less than $2b$ candies and less than $b$ pairs, a fail.[/hide]\n\nM GOSH. I SPENT 10+ HOURS ON THAT. WHY DO I SUCK AT COMBO SO MUCH. IT WASNT EVEN THAT HARD"
+        },
+        {
+            "author": {
+                "name": "InterLoop",
+                "id": 885705
+            },
+            "post_number": 27,
+            "attachments": [],
+            "date": {
+                "str": "Aug 10, 2024, 1:24 PM",
+                "year": 2024,
+                "month": 8,
+                "day": 10,
+                "hour": 13,
+                "minute": 24,
+                "formatted": "10.08.2024 13:24"
+            },
+            "text": "Solved with Upwgs_2008\nTyped on mobile\nsolution[hide]Interpret the problem graph theoretically, candy colors being the vertices and the edges representing children pairs. Thus implies that the problem can be restated as follows:\n\nGiven a multigraph with every vertex having degree $\\le 2n$ and the maximal matching being of size $k$, prove that the maximal number of edges is $3nk$.\n\nThe construction is to consider $k$ copies of this structure: the vertices $(a,b,c)$ in a triangular arrangement with edges $ab$, $bc$, $ca$ repeated $n$ times. It is verifiable that this satisfies the necessary conditions and that there are $3nk$ edges.\n\nTo prove the other part, we will bound the degree globally. Consider the matching of size $k$. Clearly note that there are two types of edges: one with exactly one vertex in the matching, and the other with both vertices in the matching. We look at type 1 first. Note that if $(u,v)$ is an edge in the matching and $au$ and $bv$ are edges of the first type with $a \\neq b$ then they can be considered instead of $uv$ and a bigger matching is formed. Thus for any edge, both the vertices can be connected to one vertex outside the matching only. This leads to a maximum of $2n$ edges bounded from the point of view of the point outside the matching. Since there are $k$ edges in the matching, a bound of $2nk$ is established for the first type of edge.\n\nFor the second type of edge, since every edge of the matching has exactly $2n-2$ left in its collective degree thus a total of $2n - 2$ edges are created for every pair of vertices that are an edge of the matching. But this contributes only $(n-1)k$ since every edge is counted twice.\n\nThus the total is $2nk + (n-1)k + k$ where the last $k$ comes from the matching itself giving a total of $3nk$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "kotmhn",
+                "id": 1107138
+            },
+            "post_number": 28,
+            "attachments": [],
+            "date": {
+                "str": "Aug 20, 2024, 9:50 PM",
+                "year": 2024,
+                "month": 8,
+                "day": 20,
+                "hour": 21,
+                "minute": 50,
+                "formatted": "20.08.2024 21:50"
+            },
+            "text": "$\\textbf{The answer is: \\boxed{3nk}}$\nFirst state the problem graph theoretically. let vertices be the colors of candies and each vertex has degree $\\leq 2n$. and two vertices are joined iff a kid has candies of those two.\nNow consider the maximal matching $\\mathcal{M}$of the graph.\nObviously each edge outside $\\mathcal{M}$ has a neighbor in $\\mathcal{M}$.\n$\\textbf{Claim:}$ each edge in $\\mathcal{M}$ has at most $2n$ neighbors out side $\\mathcal{M}$.\n$\\textbf{Proof:}$ Let $ab\\in \\mathcal{M}$ be an edge.assume otherwise then there exist $u,v$ such that $ua,vb$ are edges as each edge had $deg\\leq 2n$. but then we can remove $ab$ and add $ua,vb$ to $\\mathcal{M}$. which contradicts the minimality.\nThen the maximum count of vertices inside $\\mathcal{M}$ is $(2n)(2k)=4nk$\nand outside the maximum is $(2n)(k)=2nk$.\nSo the total is $6nk$ and by handshake lemma the maximum number of edges is $3nk$. We are done.\n$\\textbf{Construction:}$ take $3n$ students and then give a pair of colors to the first $n$ and so on, i.e $3n$ ppl get the colors $(1,2)(2,3)(3,1)$. then make k such triangles.\nPS: this was a very fun problem i and a friend of mine group solved it it took us a good 5 hr but was very fun."
+        },
+        {
+            "author": {
+                "name": "shendrew7",
+                "id": 1053834
+            },
+            "post_number": 29,
+            "attachments": [],
+            "date": {
+                "str": "Dec 25, 2024, 10:01 PM",
+                "year": 2024,
+                "month": 12,
+                "day": 25,
+                "hour": 22,
+                "minute": 1,
+                "formatted": "25.12.2024 22:01"
+            },
+            "text": "Reinterpret the problem using a multigraph, where each distinct color represents a vertex of degree at most $2n$, the edges represent kids, and the maximum matching contains at most $k$ edges.\n\nWe claim the answer is $\\boxed{3nk}$, which can be constructed with $k$ copies of a graph with three vertices and $n$ edges between each pair of vertices.\n\nDefine $V$ as the vertex set of a maximum matching, and $\\overline V$ as the rest of the vertices. Since $V$ is maximal, the vertices in $\\overline V$ are only adjacent to vertices in $V$. For $v \\in V$, define $a_v$, $b_v$ as the number of edges connected from $v$ to vertices in $\\overline V$, $V$, respectively. Then\n\\begin{align*}\n\\text{Edges} &= \\sum_{v \\in V} a_v + \\frac 12 \\sum_{v \\in V} b_v \\\\\n&= \\frac 12 \\sum_{v \\in V} (a_v+b_v) + \\frac 12 \\sum_{v \\in V} a_v \\\\\n&\\leq \\frac{2n \\cdot 2k}{2} + \\frac 12 \\sum_{v \\in V} a_v.\n\\end{align*}\nTo get our desired bound of $3nk$, it suffices to show: For an edge $uw$ in the maximal matching, we have $a_u + a_w \\leq 2n$.\n\nSuppose FTSOC we have an edge $uw$ with $a_u + a_w > 2n$. Then there exist two vertices in $\\overline V$, one of which has at least one edge connecting to $u$ and other has at least one edge connecting to $w$. But then we are able to replace the edge $uw$ in our maximal matching with these two edges which still satisfy the matching, contradiction. $\\blacksquare$"
+        }
+    ]
+}

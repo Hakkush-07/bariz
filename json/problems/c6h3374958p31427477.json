@@ -1,0 +1,83 @@
+{
+    "source": "2024 IMOC C4 (Night 6)",
+    "tags": [
+        "combinatorics",
+        "graph",
+        "tree"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "laura0105_somali",
+                "id": 1152214
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Aug 8, 2024, 3:24 PM",
+                "year": 2024,
+                "month": 8,
+                "day": 8,
+                "hour": 15,
+                "minute": 24,
+                "formatted": "08.08.2024 15:24"
+            },
+            "text": "The REAL country has $n$ islands, and there are $n-1$ two-way bridges connecting these islands. Any two islands can be reached through a series of bridges. Arctan, the king of the REAL country, found that it is too difficult to manage $n$ islands, so he wants to bomb some islands and their connecting bridges to divide the country into multiple small areas. Arctan wants the number of connected islands in each group is less than $\\delta n$ after bombing these islands, and the island he bomb must be a connected area. Besides, Arctan wants the number of islands to be bombed to be as less as possible. Find all real numbers $\\delta$ so that for any positive integer $n$ and the layout of the bridge, the method of bombing the islands is the only one.\nProposed by chengbilly"
+        },
+        {
+            "author": {
+                "name": "shanelin-sigma",
+                "id": 1081727
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Aug 8, 2024, 3:26 PM",
+                "year": 2024,
+                "month": 8,
+                "day": 8,
+                "hour": 15,
+                "minute": 26,
+                "formatted": "08.08.2024 15:26"
+            },
+            "text": "My favorite problem during the camp\nFull score is 7 points, but I got 10 points on this problem  "
+        },
+        {
+            "author": {
+                "name": "CrazyInMath",
+                "id": 694150
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Aug 8, 2024, 6:08 PM",
+                "year": 2024,
+                "month": 8,
+                "day": 8,
+                "hour": 18,
+                "minute": 8,
+                "formatted": "08.08.2024 18:08"
+            },
+            "text": "Please picture me\nIn the trees\nI hit my peak at seven feet\n\nSolution with intense use of tree algorithm terms[hide]When $\\delta>1$ the unique bombing way is to bomb nothing.\nWhen $1\\geq \\delta>0.5$, note that there may be two centroids in a tree. Bombing any of the centroids works and the bombing method is not unique.\n\nNow consider $0.5\\geq \\delta$. Consider a rooted tree with the centroid as the root.\nClaim 1: the root must be bombed.\nProof: Let the root be not bombed, then all the bombed vertices is in one subtree, which is at most $0.5n$ vertices by the definition of the centroid. Which means at least $0.5n$ vertices are connected and un-bombed. Contradiction to $0.5\\geq \\delta$.\nClaim 2: if a vertex is bombed then all its direct ancestors are bombed.\nProof: the bombed vertices are connected. If a vertex and the root are both bombed, then so are all the vertices on the path from the vertex to the root, which is all of its direct ancestors.\nClaim 3: a vertex is bombed if and only if its subtree size if at least $\\delta n$\nProof: If we does not bomb a vertex with subtree size $\\delta n$, then a subtree would be at least $\\delta n$ size. If we bombed a vertex with subtree size less than $\\delta n$, then keeping it un-bombed would be a method with fewer vertices bombed.\n\nTherefore, when $\\delta\\leq 0.5$, whether each vertex is bombed or not is decided solely by the subtree size, so the method of bombing is unique.\nSo the answer is $\\delta>1$ and $\\delta\\leq 0.5$[/hide]\n\n(if you can't understand then you might need to learn tree DP and centroid decomposition first)\nwell I forget the negatives, but whatever"
+        },
+        {
+            "author": {
+                "name": "shanelin-sigma",
+                "id": 1081727
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Aug 9, 2024, 4:53 AM",
+                "year": 2024,
+                "month": 8,
+                "day": 9,
+                "hour": 4,
+                "minute": 53,
+                "formatted": "09.08.2024 04:53"
+            },
+            "text": "\n\nlaura0105_somali wrote:\nThe REAL country has $n$ islands, and there are $n-1$ two-way bridges connecting these islands. Any two islands can be reached through a series of bridges. Arctan, the king of the REAL country, found that it is too difficult to manage $n$ islands, so he wants to bomb some islands and their connecting bridges to divide the country into multiple small areas. Arctan wants the number of connected islands in each group is less than $\\delta n$ after bombing these islands, and the island he bomb must be a connected area. Besides, Arctan wants the number of islands to be bombed to be as less as possible. Find all real numbers $\\delta$ so that for any positive integer $n$ and the layout of the bridge, the method of bombing the islands is the only one.\nProposed by chengbilly\n\n\npre-knowledge: the centroids of a tree[hide]1. In a tree with $n$ vertices, if you can eliminate a vertice $v$ such that every connected components in the remain graph is less than $\\frac{n}{2}$, then we called it the centroid of the tree\n2. Each tree contains one or two centroid(s). Specially, a tree with odd number of vertices can only have one centroids.[/hide]\n\n$\\boxed{\\text{Solution}}$:\nThere are $n$ vertices and $n-1$ edges in the graph, so the graph must be a tree\nI will use $f_{\\delta}(G)$ to denote the least number of connected vertices we have to bomb in graph $G$ so that the size of any connected component is less then $\\delta |E(G)|$\n\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\nCase1. $\\delta \\in (1,\\infty)$ \nthen $f_{\\delta}(G)=0$ so the method of bombing the island is only one (Don\u2019t bomb anything)\n$\\therefore \\delta \\in (1,\\infty)$ is a solution\n\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\nCase2. $\\delta \\in (\\frac{1}{2},1]$\nlet\u2019s consider a chain with $n=2m+1$ vertices. If  $\\delta > \\frac{m+1}{2m+1}$ then $f_{\\delta}(G)=1$\nbut whether we bumb the $m-1^{th}$, $m^{th}$ or $m+1^{th}$ vertice, we can ensure the size of any connected component is less then $\\delta |E(G)|=m+1$, so the method of bombing the island is not only one\n$\\therefore\\forall m\\in \\mathbb{N}$, $1\\geq \\delta > \\frac{m+1}{2m+1}$ is not a solution.\nsince $lim_{m \\to \\infty}\\frac{m+1}{2m+1}=\\frac{1}{2}$, $\\therefore \\delta \\in (\\frac{1}{2},1]$ is not a solution\n\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\nCase3. $\\delta = \\frac{1}{2}$\napplying the property of centroids in a tree.\n\nCase3.1. if $2 \\nmid |V(G)|$ then there is only one centroid in the graph\nwe can easily bomb the centroid and separate the tree into two connected component with $\\frac{n-1}{2}$ vertices $\\therefore f_{\\frac{1}{2}}(G)=1$\nif the vertice we bomb is not the centroid, then after bombing there would be a connected component with at least $\\lfloor \\frac{n}{2} \\rfloor$, so the method of bombing is only one\n\nCase3.2. if 2||V(G)|\nCase3.2.1. if there are only one centroid in the tree\nafter bombing the centroid we can separate the tree into two connected component with $\\frac{n}{2}$ and $\\frac{n-2}{2}$ vertices respectively.\nIf there are more than $1$ vertices in the $\\frac{n}{2}$-vertices-component, then after bombing the tree would be separate into more then $2$ connected component and each contain less then $\\frac{n}{2}$ vertices, so $f_{\\frac{1}{2}}(G)=1$\nIf there is only $1$ vertice in the $\\frac{n}{2}$-vertices-component, then we bomb the connected vertice in the meantime, and the condition is satisfied, so $f_{\\frac{1}{2}}(G)=2$\nIn the above $2$ cases, the method of bombing are both only one. Otherwise, there exists a connected component with at least $\\frac{n}{2}$ vertices\nCase3.2.2. if there are two centroids in the tree\nafter bombing both centroids we can separate the tree into two connected components with at least $\\frac{n-2}{2}$ vertices, so $f_{\\frac{1}{2}}(G)=2$\nIf one of the island we bombed is not the centroid, then we have at least one connected component with at least $1+\\frac{n-2}{2}=\\frac{n}{2}$ vertices (remember that the island we bombed must ne connected), so the method of bombing is only one\n\n$\\therefore \\delta =\\frac{1}{2}$ is always a solution\n\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\nCase4. $\\delta \\in (0,\\frac{1}{2})$ (the most difficult part)\nit\u2019s easy to prove we can bomb some connected island to make the size every connected components less then$\\delta n$.\nIf $n \\leq 2$ we can just bomb all of the island, now suppose $n>2$\nconsider one of the bombing-least-island methods, let the set $S$ denotes islands we bombed, and after bombing, we separate the tree into $f_{\\delta}(G)=k$ connected components $S_1$, $S_2$,\u2026\u2026$S_k$ ($1 \\leq |S_i|< \\delta n$ $\\forall i$)\nBefore bombing, notice that  for $1 \\leq i \\leq k$, $S_i$ is a tree with exact one edge connected to $S$\n\nCase4.1. $f_{\\delta}(G)=|S|>1$\nSuppose there exists another method of bombing $f_{\\delta}(G)$ island and satisfied the condition, we must bomb at least one vertice in $S_i$ for some $i$ and also preserved at least one island in $S$ from\nBut since $|S_i| \\leq \\delta n$ we know even we don\u2019t bomb the vertice in $|S_i|$, the condition is also satisfied. So we bpcan bomb less then $k-1<f_{\\delta}(G)$, contradiction!\nSo the method of bomb is only one\n\nCase4.2 $f_{\\delta}(G)=|S|=1$\nif we don\u2019t bomb an island in $S_i$ instead the only point in $S$\nthen $\\sum_{j=1}^{i-1}|S_j|< \\delta n <\\frac{n}{2} $ $\\longrightarrow$ $\\sum_{j=1}^{i-1} \\leq\\lfloor\\frac{n}{2} \\rfloor-1$\nBut $|S_i|$ is also less than $\\delta n$ $\\longrightarrow$ $|S_i| \\leq \\lfloor \\frac{n}{2} \\rfloor -1$\nSo $n-1=\\sum_{j=1}^i |S_j| \\leq 2\\lfloor \\frac{n}{2} \\rfloor -2 \\leq n-2$, contradiction!\nSo the method of bombing is only one\n\n$\\therefore \\delta \\in (0,\\frac 12)$ is a solutiom\n\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\nCase5. $\\delta \\in (-\\infty,0]$\nIt\u2019s triviral that whether you bomb these island, the size of every connected component is non-negtive, so $\\delta <0$ is not a solution since we don\u2019t have any method of bombing\n\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\u2014\nIn conclusion, the answer is $\\boxed{\\delta \\in (0,\\frac 12] \\cup (1,\\infty)}$"
+        }
+    ]
+}

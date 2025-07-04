@@ -1,0 +1,106 @@
+{
+    "source": "2022 China TST, Test 2, P1",
+    "tags": [
+        "graph theory",
+        "grid",
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "JustPostChinaTST",
+                "id": 621197
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 28, 2022, 12:14 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 28,
+                "hour": 12,
+                "minute": 14,
+                "formatted": "28.03.2022 12:14"
+            },
+            "text": "Find all pairs of positive integers $(m, n)$, such that in a $m \\times n$ table (with $m+1$ horizontal lines and $n+1$ vertical lines), a diagonal can be drawn in some unit squares (some unit squares may have no diagonals drawn, but two diagonals cannot be both drawn in a unit square), so that the obtained graph has an Eulerian cycle."
+        },
+        {
+            "author": {
+                "name": "Sross314",
+                "id": 197135
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Mar 29, 2022, 6:46 AM",
+                "year": 2022,
+                "month": 3,
+                "day": 29,
+                "hour": 6,
+                "minute": 46,
+                "formatted": "29.03.2022 06:46"
+            },
+            "text": "My sol (BEWARE: AWFUL WORDING AND NO LATEX)[hide]CLAIM: m = n are the only integers such it is possible for the table to have an Eulerian cycle\nIt is well known that it is equivalent for every point to have an even degree for it to have an Eulerian cycle.\nAt m = n, we have a construction (Image 1)\n\nIt is sufficient to show 1) m and n have the same parity and 2) m, n do not differ by greater than 2 to show m must equal n.\n\nLemma 1) m and n have the same parity\nProof: Color each unit square according to a regularly colored chessboard (alternating white, black). WLOG, m is even, n is odd. Call a point\"cringe\" if it initially (without adding diagonals) has an odd degree. There are n-1/2 cringe black points and n-3/2 cringe white points in the first row of the table and n-3/2 cringe black and n-1/2 cringe white points in the bottom row of the table, and there are m-2/2 cringe black and m-2/2 cringe white points in the first and last columns of the table. In total, there are n+m-4 cringe black or cringe white points in total. HOWEVER, the number of cringe black (or white) points must be even, as otherwise we cannot have all vertices have a degree of 2, since black and white points cannot be connected through a diagonal.\n\nLemma 2) m and n differ by less than 2\nIf m and n are odd and even respectively, we are done by lemma 1\nOtherwise, assume WLOG that m >= n + 2. Then there are at least 2 cringe points in the first and last columns of the table that must have a path made up of only diagonals through them to the other side. (Note that if we CANNOT have 2 cringe points in the first/last rows of that are connected by a path of diagonals as this would intersect a path from 2 cringe points in the first and last columns of the table, leading to a contradiction)\nTherefore, each cringe point in the first or last rows must be connected to a cringe point in the first or last column of the table, to prevent contradiction we must have each of these cringe points corresponding IN THIS WAY (depends on parity of m,n, see Image 2/3) , otherwise we have two diagonals intersecting within a unit square. (This is true as if we have a path of only diagonals connecting two points on the same row/column we cannot have the degree of all points being even)\nIf m, n are even, note that if we color points again in the same way (white, black), we have for each point in the first column, the corresponding point in the same row but in the last row has an opposite color, therefore we must have at least 2 of the paths of diagonals must intersect.\nIf m, n are odd, we must have an arrangement of diagonals including THIS (see Image 3), as otherwise, the first and last rows would have a different number of unconnected cringe points, forcing a connection of cringe points in the same column, which. It is clear that in this arrangement, must have two diagonal paths must intersect.\nBy contradiction, we have m, n must differ by at most 1, and by the parity condition we must have m = n.[/hide]\nthe overall idea is simple I just am awful at explaining it here \nPlease tell me what is unclear, because it is uh pretty sus when I try to put the idea into words."
+        },
+        {
+            "author": {
+                "name": "CANBANKAN",
+                "id": 426410
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Mar 29, 2022, 10:50 AM",
+                "year": 2022,
+                "month": 3,
+                "day": 29,
+                "hour": 10,
+                "minute": 50,
+                "formatted": "29.03.2022 10:50"
+            },
+            "text": "The answer is $m=n$ only. Making the degree of all vertices even is the equivalent and sufficient condition to create an eulerian path.\n\nConstruction: let S be the set of points on an edge but not a corner. Connect each pair with a line of slope 1.\n\nProof of optimality: we prove a critical claim: let S be the set of points on an edge but not a corner. Then there exists a matching $(a_1, b_1), \\cdots, (a_k,b_k)$ in S such that $S=\\{ a_1, a_2, \\cdots, a_k, b_1, b_2, \\cdots, b_k\\}$ such that there is a path from $a_i$ to $b_i$ with only new edges.\n\nProof: focus on $a_i$. If I draw a diagonal containing $a_i$ it must affect the parity of degree of another vertex call $c$. Repeat the argument until $c\\in S$, in which case $a_i$ is paired with $c$. If it goes into an already paired vertex the degree of that vertex will be forever odd.\n\nThe paths connecting $a_i,b_i$ and $a_j,b_j$ must not be in the same square. Therefore, the only way they can intersect (geometrically) is in a 2x2 square, a path goes from top left corner to center to bottom right corner, and another goes from bottom left to center to top right. We can \"adjust\" the paths such that the two paths do not cross each other i.e. the edges of one side are always to one side of the other path.\n\nNow, it may be intuitive to think of $S$ as points of a circle, where two edges do not cross each other (i.e. one edge stays on one side of any other edge)\n\nWe can color all vertices black and white with the checkerboard coloring. Note a vertex can only be paired of another of the same color. If a vertex connects to a vertex on the same row or on the opposite row, we can show one arc it cuts into has an odd number of points if $m\\ne n$, contradicting continuity!"
+        },
+        {
+            "author": {
+                "name": "CT17",
+                "id": 408441
+            },
+            "post_number": 4,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/5/a/a260813d731350e1cc4c9085de071499265f0e.jpg",
+                    "name": "construction-for-66.jpg"
+                }
+            ],
+            "date": {
+                "str": "Mar 30, 2022, 8:39 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 30,
+                "hour": 20,
+                "minute": 39,
+                "formatted": "30.03.2022 20:39"
+            },
+            "text": "@above I don't think you can argue that two paths between four vertices of the same color do not intersect.\n\nMy solution[hide]It is well known that a graph has an Eulerian cycle if and only if all vertices have even degree. Let $G$ be the graph consisting only diagonal edges, and call a vertex $\\emph{strange}$ if it is on a side of the grid but is not a corner. Then all strange vertices have degree $1$ in $G$, and all other vertices have even degree.\n\nClaim: the set of strange vertices can be partitioned into pairs $(u_1,v_1)$, $(u_2,v_2), \\dots, (u_k,v_k)$ such that there exists a path from $u_i$ to $v_i$ for all $1\\le i\\le k$, and these $k$ paths are disjoint.\n\nProof: fix a strange vertex $u$, and walk along edges of $G$ until we are stuck (i.e. we are at a vertex $v$ such that all edges incident to $v$ have already been walked on). Then $v$ must be strange, so we can remove the path between $u$ and $v$ from $G$ and repeat this process $k-1$ times.\n\nDefine $P_i$ as the path between $u_i$ and $v_i$. For any $i$, $P_i$ divides the remaining strange vertices into two sets -- let $f(i)$ be the magnitude of the smaller of these two sets.\n\nNow, color the vertices of the grid black and white in a checkerboard pattern. Then for all $1\\le i\\le k$, $u_i$ and $v_i$ are the same color. The condition on diagonals implies that no path between two black vertices can cross a path between two white vertices.\n\nClaim: for all $1\\le i\\le k$, $u_i$ and $v_i$ lie on different sides of the grid.\n\nProof: Assume the contrary, and choose the $i$ with $f(i)$ minimal such that $u_i$ and $v_i$ lie on the same side of the grid. Let $S$ be the set of vertices between $u_i$ and $v_i$ on that side of the grid. WLOG let $u_i$ and $v_i$ be black. Then by the minimality of $f(i)$, any white vertex in $S$ is paired with a white vertex not in $S$ -- a contradiction and the claim is proved.\n\nClaim: either $m = n$ or for all $1\\le i\\le k$, $u_i$ and $v_i$ do not lie on opposite sides of the grid.\n\nProof: assume the contrary -- that $m\\neq n$ and there exists some $i$ such that $u_i$ and $v_i$ lie on opposite sides of the grid. Let $S_1$ and $S_2$ be the sets of strange vertices on either side of $P_i$. Note that $|S_1|$ and $|S_2|$ are both odd. WLOG let $u_i$ and $v_i$ be black and lie on the top and bottom sides of the grid, respectively. We have two cases.\n\nCase 1: there are an odd number of white vertices in $S_1$. Then at least one of these vertices must be paired with a white vertex in $S_2$, and we have a contradiction.\n\nCase 2: there are an odd number of black vertices in $S_1$. Then at least one black vertex $u$ in $S_1$ must be paired with a black vertex $v$ in $S_2$. If either $u$ or $v$ lies on a vertical side of the grid, then $P_i$ and the path between $u$ and $v$ will \"box in\" at least one white strange vertex, forcing a contradiction to the previous claim. Hence, $u$ and $v$ lie on the left and right sides of the grid (in some order). Now consider the four quadrants into which $P(i)$ and the path between $u$ and $v$ divide the grid. In any one of these quadrants, the number of white strange vertices on the vertical side must equal the number of white strange vertices on the horizontal side. In particular, the total number of white strange vertices on the top and bottom sides of the grid equals the total number of white strange vertices on the left and right sides of the grid. From here, quick casework on the parities of $m$ and $n$ is enough to conclude that $m = n$, so we have a contradiction and the claim is proved.\n\nNow, the claim implies that the total number of strange vertices on the top and bottom sides of the grid equals the total number of strange vertices on the left and right sides of the grid. This immediately implies $m = n$, as desired.\n\nFinally, we have the following construction for $m = n = 6$ which generalizes readily for all $m = n$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "CANBANKAN",
+                "id": 426410
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Mar 30, 2022, 9:04 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 30,
+                "hour": 21,
+                "minute": 4,
+                "formatted": "30.03.2022 21:04"
+            },
+            "text": "I think I see what you mean. First, the SQUARES they pass through don't intersect, which is true by the problem criteria.\n\nThe case that breaks the \"continuity\" argument is that if I have a 2x2 square, one path goes through the top left and bottom right square, and the other path goes through the bottom left and top right. In this case, all four edges must point to the vertex in the center, so we can argue for continuity by \"swapping\" the paths.\n\nThanks for pointing out my mistakes!"
+        }
+    ]
+}

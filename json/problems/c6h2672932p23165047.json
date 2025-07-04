@@ -1,0 +1,102 @@
+{
+    "source": "Puerto Rico TST 2019.6",
+    "tags": [
+        "geometry",
+        "3D geometry",
+        "pyramid",
+        "inequalities"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "parmenides51",
+                "id": 167643
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Sep 16, 2021, 5:15 PM",
+                "year": 2021,
+                "month": 9,
+                "day": 16,
+                "hour": 17,
+                "minute": 15,
+                "formatted": "16.09.2021 17:15"
+            },
+            "text": "Starting from a pyramid $T_0$ whose edges are all of length $2019$, we construct the Figure $T_1$ when considering the triangles formed by the midpoints of the edges of each face of $T_0$, building in each of these new pyramid triangles with faces identical to base. Then the bases of these new pyramids are removed. Figure $T_2$ is constructed by applying the same process from $T_1$ on each triangular face resulting from $T_1$, and so on for $T_3, T_4, ...$\n\nLet $D_0= \\max \\{d(x,y)\\}$, where $x$ and $y$ are vertices of $T_0$ and $d(x,y)$ is the distance between $x$ and $y$. Then we define $D_{n + 1} = \\max \\{d (x, y) |d (x, y) \\notin \\{D_0, D_1,...,D_n\\}$, where $x, y$ are vertices of $T_{n+1}$.\n\nFind the value of $D_n$ for all $n$."
+        },
+        {
+            "author": {
+                "name": "x3yukari",
+                "id": 801054
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Sep 16, 2021, 10:01 PM",
+                "year": 2021,
+                "month": 9,
+                "day": 16,
+                "hour": 22,
+                "minute": 1,
+                "formatted": "16.09.2021 22:01"
+            },
+            "text": "fixed solution[hide]The pyramid must be a tetrahedron. Otherwise, the base wouldn't be a triangle, which would make the construction impossible.\nLet $D_0=s\\sqrt{2}=2019$.\nNow consider the cube with edge length $s$, with four non-adjacent vertices being the vertices of the tetrahedron $T_1$. Consider the non-regular tetrahedrons with the base being an equilateral with side length $s\\sqrt2$ and the other three faces being isosceles right triangles of leg length $s$, that are formed by choosing any vertex of the cube and the three vertices adjacent to that vertex. Now, take the midpoints of the base of the equilateral and connect them to form an equilateral triangle with side length $\\frac{s\\sqrt2}{2}$. Additionally, the segments connecting the midpoints of the base to the top of the tetrahedron also have length $\\frac{s\\sqrt2}{2}$, so a tetrahedron is formed. Repeat this for the other three vertices of the cube not adjacent to each other, and to the first vertex chosen. This will form four smaller tetrahedrons, one on each side of the original tetrahedron, which will form a second tetrahedron of the same size as the first. The vertices of the figure are the vertices of the cube, plus the intersection points of the tetrahedrons, which are the centers of the faces of the cubes. Similarly, to form $D_2$, we split the cube in half all three ways, forming three faces of a tetrahedron in each of the smaller cubes. We then inscribe a second tetrahedron with different vertices than the first in each of the smaller cubes. This forms vertices of the figure on the midpoints of the edges, and on the midpoints of the segments formed by the midpoints on adjacent edges on each face. In general, if we consider the vertices of $D_n$, they will be the alternating intersections of the segments that split each face of the cube into $2^n$ identical rows and $2^n$ identical columns (i.e. no two intersections are adjacent to each other, with the vertices of the cubes being intersections.)\n\n$D_1$ is the distance between two opposite vertices of the cube, which is just $s\\sqrt{3}$. For $n>1$, we want to maximize the distance between two vertices, so we first take $V$, a vertex of the cube. Now we only need to consider the points closest to the opposite vertex. There are two distinct orientations for these points: $A$, $\\frac{s}{2^{n-1}}$ units away from the opposite vertex, on the edge of the cube, and $B$, $\\frac{\\sqrt2s}{2^{n}}$ units away from the opposite vertex, on the diagonal of the face of the cube. But we notice that the plane through the diagonal $B$ is on and through the point $V$ is perpendicular to $AB$, and thus $VBA$ is a right angle and $VA>VB$. By Pythagorean Theorem in 3D the distance is thus $\\sqrt{s^2+s^2+(s-\\frac{s}{2^{n-1}})^2}=s\\sqrt{3-\\frac{1}{2^{n-2}}+\\frac{1}{2^{2(n-1)}}}$\n\nSince $s=\\frac{2019\\sqrt{2}}{2}$,\n\n$D_n=\\left\\{\n\\begin{array}{cl}\n2019 & \\text{if } n = 0, \\\\\n\\frac{2019\\sqrt{6}}{2} & \\text{if } n =1 , \\\\\n\\frac{2019\\sqrt{6-\\frac{1}{2^{n-3}}+\\frac{1}{2^{2n-3}}}}{2} & \\text{if } n > 1.\n\\end{array}\n\\right.$[/hide]"
+        },
+        {
+            "author": {
+                "name": "parmenides51",
+                "id": 167643
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Sep 16, 2021, 11:22 PM",
+                "year": 2021,
+                "month": 9,
+                "day": 16,
+                "hour": 23,
+                "minute": 22,
+                "formatted": "16.09.2021 23:22"
+            },
+            "text": "pretty close, the result is[hide]$D_n=\\left\\{\n\\begin{array}{cl}\n2019 & \\text{if } n = 0, \\\\\n\\frac{2019\\sqrt{6}}{2} & \\text{if } n =1 , \\\\\n\\frac{2019\\sqrt{2}}{2}\\sqrt{3-2^{2-n}+ 2^{2-2n}} & \\text{if } n > 1.\n\\end{array}\n\\right.$[/hide]"
+        },
+        {
+            "author": {
+                "name": "x3yukari",
+                "id": 801054
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Sep 17, 2021, 12:19 AM",
+                "year": 2021,
+                "month": 9,
+                "day": 17,
+                "hour": 0,
+                "minute": 19,
+                "formatted": "17.09.2021 00:19"
+            },
+            "text": "i still don't see where i went wrong, do you have the official solution?"
+        },
+        {
+            "author": {
+                "name": "parmenides51",
+                "id": 167643
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Sep 17, 2021, 12:25 AM",
+                "year": 2021,
+                "month": 9,
+                "day": 17,
+                "hour": 0,
+                "minute": 25,
+                "formatted": "17.09.2021 00:25"
+            },
+            "text": "See here, page 89/90 of the pdf"
+        }
+    ]
+}

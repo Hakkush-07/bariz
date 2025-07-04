@@ -1,0 +1,458 @@
+{
+    "source": "IMO Shortlist 2023 G6",
+    "tags": [
+        "IMO Shortlist",
+        "geometry",
+        "ISL 2023"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "MarkBcc168",
+                "id": 276783
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 3:01 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 15,
+                "minute": 1,
+                "formatted": "17.07.2024 15:01"
+            },
+            "text": "Let $ABC$ be an acute-angled triangle with circumcircle $\\omega$. A circle $\\Gamma$ is internally tangent to $\\omega$ at $A$ and also tangent to $BC$ at $D$. Let $AB$ and $AC$ intersect $\\Gamma$ at $P$ and $Q$ respectively. Let $M$ and $N$ be points on line $BC$ such that $B$ is the midpoint of $DM$ and $C$ is the midpoint of $DN$. Lines $MP$ and $NQ$ meet at $K$ and intersect $\\Gamma$ again at $I$ and $J$ respectively. The ray $KA$ meets the circumcircle of triangle $IJK$ again at $X\\neq K$.\n\nProve that $\\angle BXP = \\angle CXQ$.\n\nKian Moshiri, United Kingdom"
+        },
+        {
+            "author": {
+                "name": "math90",
+                "id": 209049
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 3:02 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 15,
+                "minute": 2,
+                "formatted": "17.07.2024 15:02"
+            },
+            "text": "Solution[hide][asy][asy]\nsize(10cm);\ndefaultpen(fontsize(8));\n\npair A = dir(120);\npair B = dir(200);\npair C = dir(340);\npair MM = dir(270);\npair D = IP(A--MM, B--C);\npair P = IP(D--D+B-MM, A--B);\npair Q = IP(D--D+C-MM, A--C);\npath g = circumcircle(A, P, Q);\npair M = B * 2 - D;\npair N = C * 2 - D;\npair I = IP(L(M, P, 10), g);\npair J = IP(L(N, Q, 10), g);\npair K = IP(M--I, N--J);\npath h1 = circumcircle(A, M, C);\npath h2 = circumcircle(A, N, B);\npair X = IP(L(A, K, 100), circumcircle(I, J, K));\n\ndot(\"$A$\", A, dir(90));\ndot(\"$B$\", B, dir(225));\ndot(\"$C$\", C, dir(315));\ndot(\"$D$\", D, dir(240));\ndot(\"$P$\", P, dir(160));\ndot(\"$Q$\", Q, dir(20));\ndot(\"$M$\", M, dir(200));\ndot(\"$N$\", N, dir(-20));\ndot(\"$I$\", I, dir(90));\ndot(\"$J$\", J, dir(105));\ndot(\"$K$\", K, dir(75));\ndot(\"$X$\", X, dir(105));\n\ndraw(g, blue);\ndraw(B--A--C);\ndraw(M--N);\ndraw(h1 ^^ h2, heavygreen + dashed);\ndraw(M--I ^^ N--J, magenta);\ndraw(circumcircle(K, I, J), heavyred);\ndraw(D--X, lightolive + dashed);\ndraw(circumcircle(X, Q, D), orange + dashed);\ndraw(circumcircle(X, P, D), orange + dashed);\n\n[/asy][/asy]\n\nThe crux of the problem is that $X,B,D,Q$ and $X,C,D,P$ are quadruplets of concyclic points. After that, it is a simple angle chasing.\n\nDuring the proof, we will repeatedly use Reim's theorem.\n\nTheorem. Let $l_1,l_2$ be lines. For each $i=1,2$, let $A_i,B_i,C_i$ be distinct points on $l_i$, different from $l_1\\cap l_2$. Assume $A_1,A_2,B_1,B_2$ are concyclic. Then $A_1,A_2,C_1,C_2$ are concyclic if and only if $B_1B_2\\parallel C_1C_2$.\n\nProof. It is given that $\\angle(A_1A_2,l_1)=\\angle(l_2,B_1B_2)$. Is is equivalent to prove that $\\angle(A_1A_2,l_1)=\\angle(l_2,C_1C_2)$ if and only if $\\angle(B_1B_2,C_1C_2)=0$. It is true since\n$$\\angle(l_2,B_1B_2)+\\angle(B_1B_2,C_1C_2)=\\angle(l_2,C_1C_2).\\,\\square$$\n\nThe assumption that $\\omega,\\Gamma$ are tangent at $A$ implies that there is a homothethy $\\Phi$ centered at $A$ such that $\\Phi(P)=B$ and $\\Phi(Q)=C$. In particular, $PQ\\parallel BC$. Since $BC$ is tangent to $\\Gamma$, it follows that $D$ is the midpoint of arc $\\overarc{PQ}$ in $\\Gamma$. Hence if we denote $\\angle BAC=\\alpha$ then\n$$\\angle DPQ=\\angle PQD=\\angle PDB=\\angle CDQ=\\angle BAD=\\angle DAC=\\frac{\\alpha}{2}.$$\n\nClaim 1. Points $A,K,D$ are collinear.\nProof. Observe that\n$$MD\\cdot DC=2\\cdot BD\\cdot DC=BD\\cdot DN.$$Hence $D$ lies on the radical axis of $(AMC)$ and $(ABN)$. By the fact $PQ\\parallel BC$ and Reim's theorem the quadrilaterals $AICM$, $AJBN$ and $MJIN$ are cyclic. Hence $MK\\cdot KI=JK\\cdot KN$ so $K$ lies on the radical axis of $(AMC)$ and $(ABN)$. It follows that $A,K,D$ are collinear so $X,A,K,D$ are collinear. $\\square$\n\nClaim 2. Points $X,B,D,Q$ are concyclic, and points $X,C,D,P$ are concyclic.\nProof. Observe that\n$$\\angle DMI=\\angle NJI=\\angle DXI.$$Hence $X,I,D,M$ are concyclic. By Reim's theorem $AP\\parallel XM$. From $MB=BD$ we have $XA=AD$. Now\n$$\\angle BAD=\\angle DAQ=\\angle CDQ=\\frac{\\alpha}{2}.$$This implies that quadrilateral $XBDQ$ is harmonic, ao $X,B,D,Q$ are concyclic. Similarly $X,C,D,P$ are concyclic. $\\square$\n\nClaim 2 and its proof implies that $\\angle BXQ=\\frac{\\alpha}{2}=\\angle PDC$. Therefore,\n$$\\angle BXP=\\angle BXQ-\\angle PXQ=\\angle PXC-\\angle PXQ=\\angle QXC$$as desired.[/hide]"
+        },
+        {
+            "author": {
+                "name": "popop614",
+                "id": 525933
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 3:03 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 15,
+                "minute": 3,
+                "formatted": "17.07.2024 15:03"
+            },
+            "text": "Liked this one :3\n\nsol[hide]We rename the intersection of $AB$with $\\Gamma$ to $P$, and similarly rename the other point on $AC$ to $Q$. $MP \\cap NQ = K$, and we rename $KQ$ and $KP$ intersecting $\\Gamma$ to $S$ and $T$, because I dont remember the point names and only remember the diagram.\n\nNote that \\[ \\measuredangle TMD = \\measuredangle TMN = \\measuredangle TPQ = \\measuredangle TSQ = \\measuredangle TSK = \\measuredangle TXK = \\measuredangle TXD \\]so $XMDT$ is cyclic, whence $AP \\parallel XM$, and likewise $AQ \\parallel XN$. This readily implies that $A$ is the midpoint of $XD$.\n\nNow, \\[ \\frac{QA}{AX} = \\frac{QA}{AD} = \\frac{DQ}{BD}, \\]and \\[ \\measuredangle XAQ = \\measuredangle DAQ = \\measuredangle CDQ = \\measuredangle BDQ, \\]so we get $\\triangle XAQ \\sim \\triangle BDQ$. As such, $BDQX$ is cyclic, and now we note that \\[ \\measuredangle XBQ = \\measuredangle XDQ = \\measuredangle ADQ = \\measuredangle APQ = \\measuredangle ABC = \\measuredangle PBC, \\]so $BP$ and $BQ$ are isogonal in $\\triangle XBC$, Similarly $CP$ and $CQ$ are isogonal in $\\triangle XBC$, so in fact they are isogonal conjugates, whence we obtain $\\angle BXP = \\angle CXQ$ as desired.[\\hide][/hide]"
+        },
+        {
+            "author": {
+                "name": "bin_sherlo",
+                "id": 998369
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 3:05 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 15,
+                "minute": 5,
+                "formatted": "17.07.2024 15:05"
+            },
+            "text": "Claim $1$: $AD$ is the angle bisector of $\\angle A$.\nProof $1$: Invert from $A$. $B^*C^*\\parallel \\overline{P^*D^*Q^*}$ and $\\overline{P^*D^*Q^*}$ is tangent to $(AB^*C^*D^*)$ hence $D^*$ is the midpoint of the arc $B^*C^*$ not containing $A$ which gives that $AD^*$ is the angle bisector.$\\square$\n\nClaim $2$: $PQ\\parallel BC$.\nProof $2$: Let $O$ be the circumcenter of $(ADPQ)$. Both $O$ and $D$ lye on the perpendicular bisector of $PQ$ and $PQ\\perp OD\\perp BC$ which gives the result.$\\square$\n\nClaim $3$: $A,K,D$ are collinear.\nProof $3$: By trigonometric ceva, we have\n\\[1=\\frac{BD}{DC}.\\frac{AC}{AB}=\\frac{BM}{BP}.\\frac{CQ}{CN}=\\frac{\\sin BPM}{\\sin PMB}.\\frac{\\sin CNQ}{\\sin NQC}=\\frac{\\sin APK}{\\sin KPQ}.\\frac{\\sin PQK}{\\sin KQA}=\\frac{\\sin KAP}{\\sin QAK}\\]Thus, $\\angle KAP=\\angle QAK\\iff AK$ is the angle bisector of $\\angle A\\iff A,K,D$ are collinear.$\\square$\n\nClaim $4$: $X\\in (IDM),(JDN).$\nProof $4$:\n\\[\\angle IMD=\\angle IPQ=\\angle IJQ=\\angle IJK=\\angle IXK=\\angle IXD\\]\\[\\angle DNJ=\\angle PQJ=\\angle PIJ=\\angle KIJ=\\angle KXJ=\\angle DXJ\\]These give that $X,I,D,M$ and $X,J,D,N$ are cyclic.$\\square$\n\nClaim $5$: $XM\\parallel AB$ and $XN\\parallel AC$.\nProof $5$: We have $KA.KD=KI.KP$ and $KX.KD=KI.KM$ By dividing these we get $\\frac{KA}{KX}=\\frac{KP}{KM}\\iff AP\\parallel XM$ Similarily we have $KA.KD=KJ.KQ$ and $KX.KD=KJ.KN$ By dividing these we get $\\frac{KA}{KX}=\\frac{KQ}{KN}\\iff AQ\\parallel XN$. which gives the desired result.$\\square$\n\nClaim $6$: $X\\in (PDC),(QDB)$.\nProof $6$: $1=\\frac{DB}{BM}=\\frac{DA}{AX}\\implies AX=AD$.\nLet $PC\\cap (APDQ)=K$ and $PC\\cap AD=T$. Let's show that $AK\\parallel XC$ which proves the result since $\\frac{TA}{TK}=\\frac{TP}{TD}\\overset{?}{=}\\frac{TX}{TC}$\n\\[\\frac{TA}{AD}=\\frac{TA}{AX}\\overset{?}{=}\\frac{TK}{KC}\\implies \\frac{DK}{AP}=\\frac{TK}{TA}\\overset{?}{=} \\frac{KC}{AD}\\]$CKD\\sim CDP$ and $ADC\\sim APD$ hence\n\\[\\frac{DP}{DC}=\\frac{DK}{KC}\\overset{?}{=}\\frac{AP}{AD}\\]which is true. Thus, $X,P,D,C$ are cyclic and similarily we get that $X,Q,D,B$ are cyclic. $\\square$\n\nClaim $7$: $\\angle PXB=\\angle CXQ$.\nProof $7$:\n\\[\\angle PXB=\\angle DXB-\\angle DXP=\\angle DQB-\\angle DCP\\]\\[\\angle CXQ=\\angle CXD-\\angle QXD=\\angle CPD-\\angle QBD\\]$\\angle DQB-\\angle DCP=\\angle CPD-\\angle QBD\\iff \\frac{\\angle A}{2}=\\angle QDC=\\angle DQB+\\angle QBD=\\angle DCP+\\angle CPD=\\angle BDP=\\frac{\\angle A}{2}$ As desired.$\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "MarkBcc168",
+                "id": 276783
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 3:06 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 15,
+                "minute": 6,
+                "formatted": "17.07.2024 15:06"
+            },
+            "text": "We spam lots of midpoints. Let $P_1$, $Q_1$, $B_1$, $C_1$, and $A_1$ be the midpoints of $DP$, $DQ$, $DB$, $DC$, and $DA$, respectively. Also, it's well-known that $AD$ bisects $\\angle BAC$.\n\nPart 1. $\\boldsymbol K$ lies on $\\boldsymbol{AD}$.\n\nNotice that $MP\\parallel BP_1$ and $\\triangle BDP\\cup P_1\\sim\\triangle BDA\\cup A_1$. These two give\n$$\\measuredangle APK = \\measuredangle BPM = \\measuredangle PBP_1 = \\measuredangle ABA_1,$$and similarly, $\\measuredangle AQK = \\measuredangle ACA_1$. Thus, point $K$ in $\\triangle APQ$ and point $A_1$ in $\\triangle ABC$ are isogonal conjugate, implying that $K\\in AD$.\n\nPart 2. $\\boldsymbol{XA=AD}$\n\nFirst, notice that $\\measuredangle IXK = \\measuredangle IJK = \\measuredangle IPQ = \\measuredangle KMD$, so $XIMD$ is cyclic. Thus, $\\measuredangle MXD = \\measuredangle KID = \\measuredangle PID = \\measuredangle PAD$, so $MX\\parallel AB$. Similarly, $NX\\parallel AC$. Thus, $\\triangle XMN$ and $\\triangle ABC$ are homothetic at $D$ with ratio $1:2$, so we are done.\n\nPart 3. Finish\n\nNotice that $\\measuredangle BXP = \\measuredangle B_1AP_1$, and similarly $\\triangle CXQ = \\measuredangle C_1AQ_1$. However, observe\n\\begin{align*}\n\\triangle APD\\cup P_1\\sim\\triangle ADC\\cup C_1 &\\implies \\measuredangle P_1AD = \\measuredangle C_1AC \\\\\n\\triangle ABD\\cup B_1\\sim\\triangle AQC\\cup Q_1 &\\implies \\measuredangle B_1AD = \\measuredangle Q_1AC \\\\\n\\end{align*}Subtracting these two equations gives $\\measuredangle B_1AP_1 = \\measuredangle Q_1AC_1$."
+        },
+        {
+            "author": {
+                "name": "squarc_rs3v2m",
+                "id": 797380
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 3:38 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 15,
+                "minute": 38,
+                "formatted": "17.07.2024 15:38"
+            },
+            "text": "Let $L$ be the midpoint of minor arc $BC$; $D$ is $AL \\cap BC$ by shooting lemma. Note that if $PQ$ meets $AD$ at $T$, dilating at $A$ gives $APDTQ \\stackrel{+}{\\sim} ABLDC$ and so $PT/TQ = BD/DC = MD/DN$ means $MP$, $DT$, $QN$ intersect at a dilation centre $K$. Now we do a long length bash: \\[\\frac{AK}{KT} = \\frac{AP}{PT} \\frac{\\sin \\angle KPA}{\\sin \\angle TPK} = \\frac{AB}{BD} \\frac{\\sin \\angle MPB}{\\sin \\angle BMP} - \\frac{AB}{BP},\\]but $BP \\cdot BA = BD^2$ and $\\frac{AB}{AC} = \\frac{BD}{DC}$ so $\\frac{AB \\cdot AC}{BD \\cdot DC} = \\frac{AK}{KT}$. $BD \\cdot DC = AD \\cdot DL$ so $AB \\cdot AC \\cdot KT = AK \\cdot AD \\cdot DL$; $\\frac{AD}{DT} = \\frac{AL}{LD}$ by dilation at $A$ so $x \\cdot KT = AK \\cdot DT$ where $x = \\frac{AB \\cdot AC}{AL}$. But, inverting at $K$ to fix $(PQIJ)$, $X$ swaps with $T$, so $XK \\cdot KT = AK \\cdot KD$ and this rearranges to $XA \\cdot KT = AK \\cdot DT$ and so we get $\\frac{AX}{AQ} = \\frac{AC}{AQ} \\cdot \\frac{AB}{AL} = \\frac{AL}{AD} \\cdot \\frac{AB}{AL}$ by dilation at $A$, so by easy angle chase since $\\triangle BPD \\sim \\triangle BDA$ we get $\\triangle QDB \\sim \\triangle QAX$ which is the key idea. This gives us Miquel diagram so that $XBDQ$ and similarly $XCDP$ is cyclic and now it's an easy angle chase."
+        },
+        {
+            "author": {
+                "name": "TestX01",
+                "id": 998255
+            },
+            "post_number": 7,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/9/1/895ad86f6f07557b69c1c2d3cf6aa2d5f7bc0a.png",
+                    "name": "2023 isl g6.png"
+                }
+            ],
+            "date": {
+                "str": "Jul 17, 2024, 3:46 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 15,
+                "minute": 46,
+                "formatted": "17.07.2024 15:46"
+            },
+            "text": "how do people writeup so quickly\n\nClaim: $K$ lies on $AD$\n\nIntersect $MP$ with $AD$ at $K_1$, and $NQ$ with $AD$ at $K_2$. First of all, $PQ\\parallel BC$ by homothety. Now, by Menelaus,\n\\[\\frac{AK_1}{K_1D}=2\\frac{BP}{PA}=2\\frac{CQ}{QA}=\\frac{AK_2}{K_2D}\\]by addendo on parallel lines.\n\nClaim: $XPDC$, $XQDB$ cyclic\n\nThere are clearly synth ways to do this, however, the fast solution I found is by inversion. Invert at $D$ swapping $B,C$. $A$ is sent to the midpoint of arc $BC$, and $P,Q$ to points such $DA'P'C$, $DA'Q'B$ are isosceles trapeziums. In fact, as $\\measuredangle QDP=\\measuredangle QAP=\\angle B+\\angle C$, $BQ'$ is parallel to $CP'$ hence we actually have the two trapeziums congruent.\n\nNow, $N'$ is the midpoint of $BD$, $M'$ midpoint of $DC$. In addition, $K'=(DN'Q')\\cap (DM'P')$, and $J'=(DM'P')\\cap P'Q'$, $I'=(DN'Q')\\cap P'Q'$. Note that reconstructing $I',J'$ as midpoints of $Q'A', P'A'$, for example $Q'N'=J'C'=DJ'$ from parallels and trapezium, hence they work.\n\nLet $Y$ be the reflection of $K'$ over $A'$, by our previous lemma $D,A',K',Y$ collinear. By Reim from parallel lines & homothety $DP'YQ'$ is cyclic. Dilating factor half at $A'$ gives $X'$ as the midpoint of $A'D$, note inversion means $(K'I'X'J')$ cyclic. Now the collinearities are trivial, say by $180^\\circ$ rotation at $X'$.\n\nNow, in our initial diagram, we want $XP,XQ$ isogonal, or $\\measuredangle PXC=\\measuredangle PDC$, $\\measuredangle BXQ=\\measuredangle CDQ$. The two angles are obviously equal by Fact 5 and alternate segment theorem."
+        },
+        {
+            "author": {
+                "name": "Aiden-1089",
+                "id": 1045077
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 3:53 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 15,
+                "minute": 53,
+                "formatted": "17.07.2024 15:53"
+            },
+            "text": "\n\nTestX01 wrote:\nhow do people writeup so quickly\n\n\nThey probably type their solutions up beforehand (since they got the problems from TSTs/training), then release them as the problems go online."
+        },
+        {
+            "author": {
+                "name": "ohhh",
+                "id": 1133703
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 5:27 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 17,
+                "minute": 27,
+                "formatted": "17.07.2024 17:27"
+            },
+            "text": "\n\nMarkBcc168 wrote:\nLet $ABC$ be an acute-angled triangle with circumcircle $\\omega$. A circle $\\Gamma$ is internally tangent to $\\omega$ and also tangent to $BC$ at $D$. Let $AB$ and $AC$ intersect $\\Gamma$ at $P$ and $Q$ respectively. Let $M$ and $N$ be points on line $BC$ such that $B$ is the midpoint of $DM$ and $C$ is the midpoint of $DN$. Lines $MP$ and $NQ$ meet at $K$ and intersect $\\Gamma$ again at $I$ and $J$ respectively. The ray $KA$ meets the circumcircle of triangle $IJK$ again at $X\\neq K$.\n\nProve that $\\angle BXP = \\angle CXQ$.\n\n\nI think the problem is incomplete, since apparently everyone assumed that the point of tangency is A"
+        },
+        {
+            "author": {
+                "name": "ihatemath123",
+                "id": 419930
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2024, 5:37 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 17,
+                "hour": 17,
+                "minute": 37,
+                "formatted": "17.07.2024 17:37"
+            },
+            "text": "It's well known that $\\overline{AD}$ bisects $\\angle A$ and that $\\overline{PQ} \\parallel \\overline{BC}$.\n\nClaim: $A$, $K$ and $D$ are collinear.\nProof: $\\overline{BC}$ is sent to $\\overline{PQ}$ via a homothety centered at $A$ while $\\overline{PQ}$ is sent to $\\overline{MN}$ via a homothety centered at $K$. The composite of these two homotheties is one homothety centered at $D$, so with an argument similar to that of Monge's theorem, the claim follows.\n\nClam: $A$ is the midpoint of $\\overline{XD}$.\nProof: By Reim's theorem, the tangent to $(IJKX)$ at $K$ is parallel to $\\overline{BC}$; if $XJKK$ is cyclic, by Reim's theorem again, $XJDN$ is cyclic; since both quadrilaterals $AJDQ$ and $XJDN$ are cyclic, it follows from Reim's theorem again that $\\overline{XN} \\parallel \\overline{AC}$, which implies the claim.\n\nNow, just take a $\\sqrt{mn}$-inversion centered at $X$ which swaps points $M$ and $N$, which finishes.[hide]In particular, this inversion does the following:\n\nPoint $D$ is mapped to $D^*$, the midpoint of minor arc $MN$ in $(XMN)$.\nPoint $A$ is mapped to $A^*$, the reflection of $X$ over $D^*$.\nCircle $(APDQ)$ is mapped to the reflection of $(XMN)$ over $D^*$.\nPoint $J^*$ is mapped to the reflection of $N$ over $D^*$.The reason for this is that $XJDN$ is a cyclic quadrilateral (shown in our second claim); circle $(XJDN)$ maps to line $D^*N$ under our inversion. Similarly, $I^*$ is mapped to the reflection of $M$ over $D^*$.\n\nSo, $\\triangle A^*I^*J^*$ is the reflection of $\\triangle XMN$ over $D^*$. Line $AB$ maps to the circle $\\omega_B$ passing through $X$ and $A^*$ tangent to $\\overline{XM}$, while line $AC$ maps to the circle $\\omega_C$ passing through $X$ and $A^*$ tangent to $\\overline{XN}$. By symmetry, these circles are reflections of each other over $D^*$.\n\nEvidently, $B^*$ and $P^*$ are the second intersections of $\\omega_B$ with $(XMN)$ and $(AJ^*I^*)$ respectively, while $C^*$ and $Q^*$ are the second intersections of $\\omega_C$ with $(XMN)$ and $(AJ^*I^*)$ respectively. All that matters is that $D^*$ is the midpoint of $\\overline{B^*Q^*}$ as well as $\\overline{C^*P^*}$, implying that $B^*P^* = C^*Q^*$. Since the radii of $\\omega_B$ and $\\omega_C$ are equal by symmetry, $\\angle B^*XP^* = \\angle C^*XQ^*,$ so $\\angle BXP = \\angle CXQ$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "Mahdi_Mashayekhi",
+                "id": 797953
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Jul 18, 2024, 5:11 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 18,
+                "hour": 17,
+                "minute": 11,
+                "formatted": "18.07.2024 17:11"
+            },
+            "text": "Note that since $\\Gamma$ is tangent to $\\omega$, we have that $PQ \\parallel BC$.\nClaim $1: AD$ is the angle bisector of $BAC$.\nProof $: \\angle BDA = \\angle ADP + \\angle PDB = \\angle AQP + \\angle PAD = \\angle C + \\angle PAD $ so $\\angle PAD = \\angle DAC$.\nClaim $2: K$ lies on $AD$.\nProof $: \\frac{\\sin{PAK}}{\\sin{QAK}} = \\frac{PK}{KQ}.\\frac{\\sin{APK}}{\\sin{AQK}}$. Note that $MB^2 = BD^2 = BP.BA$ so $PAM$ is tangent to $MN$. similarly $QAN$ is tangent to $MN$. Note that $\\frac{PK}{KQ}.\\frac{\\sin{APK}}{\\sin{AQK}} = \\frac{QC}{CN}.\\frac{MB}{BP} = \\frac{QC}{PB}.\\frac{MB}{NC} = \\frac{AC}{AB}.\\frac{BD}{CD} = 1$ so $K$ lies on angle bisector of $BAC$ which is $AD$.\nClaim $3: XIDM$ and $XJDN$ are cyclic.\nProof $:$ Note that $\\angle DMI = \\angle QPI = \\angle QJI = \\angle KJI = \\angle KXI = \\angle DXI$. similarly we can prove $XJDN$ is cyclic.\nClaim $4: XM \\parallel AB$ and $XN \\parallel AC$.\nProof $:$ Note that $\\angle MXD = \\angle MID = \\angle PID = \\angle PAD$ so $XM \\parallel AB$. similarly we can prove $XN \\parallel AC$.\nLet $PQ$ meet $XM$ and $XN$ at $T_M,T_N$.\nClaim $5 : XT_MDQ$ and $XT_NDP$ are cyclic.\nProof $:$ Note that $\\angle T_MXD = \\angle PAD = \\angle PQD = \\angle T_MQD$. similarly we can prove $XT_NDP$ is cyclic.\nClaim $6 : T_MBDQ$ and $T_NCDP$ are cyclic.\nProof $:$ Note that $T_MP \\parallel BC$ and $T_MX \\parallel AB$ so $T_MPBM$ is parallelogram and since $MB=BD$, $T_MPDB$ is also parallelogram so $\\angle BT_MQ = \\angle BT_MP = \\angle PDB = \\frac{A}{2} = \\angle QDC$ so $T_MBDQ$ is cyclic. we can similarly prove that $T_NQCN$ and $T_NQDC$ are parallelogram and so $T_NCDP$ is cyclic.\n\nNote that since $T_MBDQ$ and $XT_MDQ$ are cyclic, we have that $XBDQ$ is cyclic as well. similarly we can prove $CDPX$ is cyclic. Now note that $\\angle BXQ = \\angle QDC = \\frac{A}{2} = \\angle PDB = \\angle PXC \\implies \\angle BXP = \\angle QXC$."
+        },
+        {
+            "author": {
+                "name": "pi_quadrat_sechstel",
+                "id": 580367
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Jul 19, 2024, 12:16 AM",
+                "year": 2024,
+                "month": 7,
+                "day": 19,
+                "hour": 0,
+                "minute": 16,
+                "formatted": "19.07.2024 00:16"
+            },
+            "text": "\n\nMarkBcc168 wrote:\nLet $ABC$ be an acute-angled triangle with circumcircle $\\omega$. A circle $\\Gamma$ is internally tangent to $\\omega$ at $A$ and also tangent to $BC$ at $D$. Let $AB$ and $AC$ intersect $\\Gamma$ at $P$ and $Q$ respectively. Let $M$ and $N$ be points on line $BC$ such that $B$ is the midpoint of $DM$ and $C$ is the midpoint of $DN$. Lines $MP$ and $NQ$ meet at $K$ and intersect $\\Gamma$ again at $I$ and $J$ respectively. The ray $KA$ meets the circumcircle of triangle $IJK$ again at $X\\neq K$.\n\nProve that $\\angle BXP = \\angle CXQ$.\n\n\nPascal and inversion forever!\n\nLet $S$ be the $A$-southpole of $ABC$ and let $\\Omega$ be the circumcircle of $IJK$. Let $E\\neq J,G,L$ be the intersections of $DJ$ with $\\Omega,AB,MP$ respectivly and let $F\\neq I,H,R$ be the intections of $DI$ with $\\Omega,AC,NQ$ respectivly.\n\nThere is a homothety $\\Phi$ with center $A$ mapping $\\Gamma$ to $\\gamma$. This map sends $P,Q,D$ to $B,C,S$. Thus $PQ\\parallel BC$ and $\\frac{AP}{PB}=\\frac{AQ}{QC}$. We also get that $D$ lies on the $A$-internal angle bisector of $ABC$.\n\nLet $K'$ be on $AD$ so that $\\frac{AK'}{K'D}=\\frac{1}{2}\\cdot\\frac{AP}{PB}=\\frac{1}{2}\\cdot\\frac{AQ}{QC}$. Then we have $\\frac{AP}{PB}\\cdot\\frac{BM}{MD}\\cdot\\frac{DK'}{K'A}=\\frac{AQ}{QC}\\cdot\\frac{QN}{ND}\\cdot\\frac{DK'}{K'A}=-1$. So by Menelaus $K'$ lies on $MP$ and $NQ$. Thus $K'=K$ and $K$ lies on $AD$.\n\nBy Pascal's on $DDIPQA$ and $DDJQPA$ we get that $K,G$ and $H$ lie on a line parallel to $BC$. By Pascal's on $DDIPQJ$ we get that $LP$ is parallel to $BC$. Thus\n\\[\n\\frac{KL\\cdot KI}{KR\\cdot KJ}=\\frac{KP\\cdot KI}{KQ\\cdot KJ}=1\n\\]and $IJLR$ is a cyclic quadrilateral. So we have\n\\[\n\\frac{DE}{DL}:\\frac{DF}{DR}=\\frac{DE\\cdot DJ}{DL\\cdot DJ}:\\frac{DF\\cdot DI}{DR\\cdot DI}=\\frac{DE\\cdot DJ}{DF\\cdot DI}:\\frac{DL\\cdot DJ}{DR\\cdot DI}=1\n\\]and thus $EF\\parallel BC$. By Pascal's on $KKIFEJ$ we get that the tangent at $K$ to $\\Omega$ is parallel to $BC$. Thus $GH$ is tangent to $\\Omega$. By Pascal's on $KKXEFI$ and $KKXFEJ$ we get that $X$ lies on $ME$ and $NF$.\n\nBy angle chasing $JGKA$ is cyclic and since $\\frac{DG}{DE}:\\frac{DA}{DX}=\\frac{DG\\cdot DJ}{DE\\cdot DJ}:\\frac{DA\\cdot DK}{DX\\cdot DK}=1$ we have $AB=AG\\parallel EX=MX$. Analogously $AC\\parallel NX$. So the homothety at $D$ with factor 2 maps $A,B,C$ to $X,M,N$. In particular $A$ is the midpoint of $DX$.\n\nInversion at $X$ with arbitrary radius. Denote the images of $A,B,C,D,P,Q$ with $A',B',C',D',P',Q'$. Then $D'$ is the midpoint of $A'X$ and the circumcircles of $XB'D'C'$ and $A'Q'D'P'$ are externally tangent at $D'$.  So they are symmetric w.r.t. $D'$. We have $\\angle XAB=\\angle CAX$ and thus $\\angle A'B'X=\\angle XC'A'$. So $AX$ has the same inscribed angle w.r.t. the circumcircles of $XB'P'A'$ and $XA'Q'C'$. Thus these two circles lie symmetric w.r.t. $D'$. So $D'$ must be the midpoint of $B'Q'$ and $C'P'$. Now $(XB'P'A')$ and $(XA'Q'C')$ are two circle with identical radii so that the arcs $B'P'$ and $Q'C'$ have the same length since they are symmetric w.r.t. $D'$. Thus $\\angle BXP=\\angle B'XP'=\\angle Q'XC'=\\angle QXC$."
+        },
+        {
+            "author": {
+                "name": "Shreyasharma",
+                "id": 785179
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Jul 19, 2024, 1:01 AM",
+                "year": 2024,
+                "month": 7,
+                "day": 19,
+                "hour": 1,
+                "minute": 1,
+                "formatted": "19.07.2024 01:01"
+            },
+            "text": "Claim: $IJMN$ is cyclic.\nProof. Note that $PQ \\parallel BC$ due to homothety so the result follows by Reim's on cyclic $IJPQ$. $\\square$\n\nClaim:  $K$ lies on $AD$.\nProof. Note that,\n\\begin{align*}\n\\frac{\\sin \\angle KAP}{\\sin \\angle KAQ} &= \\frac{KP \\sin \\angle APK}{KQ \\sin \\angle AQK}\\\\\n&= \\frac{KM \\sin \\angle BPM}{KN \\sin \\angle CQN}\\\\\n&= \\frac{BD \\cdot CQ}{CD \\cdot BP}\\\\\n&= \\frac{BD \\cdot AC}{CD \\cdot AB}\\\\\n&= 1\n\\end{align*}whence the claim follows. $\\square$\n\nClaim:  $XJDN$ and $XIDM$ are cyclic.\nProof. Note that,\n\\begin{align*}\n\\angle DXJ = \\angle KIJ = \\angle JND\n\\end{align*}which suffices. $\\square$\n\nClaim: $A$ is the midpoint of $XD$.\nProof. It suffices to show that $XM \\parallel AB$ which is true as,\n\\begin{align*}\n\\angle NXD = \\angle NJD = \\angle QAD\n\\end{align*}proving the claim. $\\square$\n\nHere I used a hint to use length ratios proven above to demonstrate a similarity.\n\nClaim: $P$ and $Q$ are isogonal conjugates in $\\triangle X BC$.\nProof. Note that $\\triangle DXP \\sim \\triangle NXC$ as,\n\\begin{align*}\n\\frac{DX}{DP} = \\frac{2AD}{DP} = \\frac{2AC}{CD} = \\frac{XN}{NC}\n\\end{align*}and we have that,\n\\begin{align*}\n\\angle XNC = \\angle ACD = \\angle AQP = \\angle ADP\n\\end{align*}as desired. In an identical manner we may prove $\\triangle AXP \\sim \\triangle DCP$ so that,\n\\begin{align*}\n\\angle XCQ = \\angle CXN = \\angle DXP = \\angle DCP\n\\end{align*}as desired. Thus $P$ and $Q$ are isogonal in $\\triangle XB C$ so the result follows. $\\square$"
+        },
+        {
+            "author": {
+                "name": "KST2003",
+                "id": 472068
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Jul 19, 2024, 7:31 AM",
+                "year": 2024,
+                "month": 7,
+                "day": 19,
+                "hour": 7,
+                "minute": 31,
+                "formatted": "19.07.2024 07:31"
+            },
+            "text": "Very nice problem  It does feel like two different problems combined into one though, because once you see that $A$ is the midpoint of $XD$ you can delete like half of the diagram.\n\nNote that $PQ \\parallel BC$ by homothety. Let $AD$ intersect $PQ$ at $D'$. Then $PD':D'Q = BD:DC = MD:DN$, so again by homothety, $K$ lies on $AD$. Now note that $(A, D';K, D) \\stackrel{P}{=} (B, P_\\infty; M, D) = -1$. Consider an inversion at $K$ with radius $\\sqrt{KA \\cdot KD}$ followed by a reflection around $K$. This sends $A, D', K, D$ to $D, X, P_\\infty, A$, and since inversion preserves cross ratios, we see that $(D, X; P_\\infty, A) = -1$, and hence $A$ is the midpoint of $DX$.\n\nNow note that we have $\\triangle ABD \\sim \\triangle ADQ$ by angle chasing, so $A$ is the $D$-Dumpty point of $\\triangle BDQ$. It is well-known that this then gives $\\triangle ABX \\sim \\triangle AXQ$, and similarly we get $\\triangle APX \\sim \\triangle AXC$. Hence\n\\[ \\angle BXP = \\angle XPA - \\angle XBA = \\angle CXA - \\angle QXA = \\angle CXQ. \\]"
+        },
+        {
+            "author": {
+                "name": "thepsserby",
+                "id": 578972
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Jul 20, 2024, 11:09 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 20,
+                "hour": 23,
+                "minute": 9,
+                "formatted": "20.07.2024 23:09"
+            },
+            "text": "Proposed by me \nWill add some more details here later."
+        },
+        {
+            "author": {
+                "name": "VicKmath7",
+                "id": 467676
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Jul 21, 2024, 3:34 AM",
+                "year": 2024,
+                "month": 7,
+                "day": 21,
+                "hour": 3,
+                "minute": 34,
+                "formatted": "21.07.2024 03:34"
+            },
+            "text": "Solution[hide]Notice that $AD$ is the angle bisector by shooting lemma. We have that $PQ \\parallel BC$ since $\\angle APQ=\\angle ADQ=\\angle ADC-\\angle QDC=\\angle ABC.$ Next, we claim that $K \\in AD.$ By trig Ceva in $\\triangle APQ$ we have to show that $\\frac{\\sin \\angle APK}{\\sin \\angle KPQ}=\\frac{\\sin \\angle AQK}{\\sin \\angle KQP}$. By law of sines in $\\triangle MPB, \\triangle NQC$ we have to show that $\\frac{MB}{BP}=\\frac{CN}{CQ}$ which is true since $PQ \\parallel BC.$\n\nBy Reim's theorem $MJIN$ is cyclic, so $\\angle JND=\\angle JIK=\\angle JXK$, so $DNXJ$ is cyclic. Thus, by Reim's again, $AC \\parallel XN$, which means that $A$ is the midpoint of $XD.$\n\nWe will show that $\\angle PXC=\\angle BXQ=\\frac{\\alpha}{2}$, which will imply that $\\angle PXB=\\angle QXC$, as desired. It suffices to show that $PXCD$ is cyclic, or $\\triangle PDC \\sim \\triangle PAX$. Hence, we only need $\\frac{DP}{DC}=\\frac{AP}{AX}=\\frac{AP}{AD}$, which indeed holds as $\\triangle APD \\sim \\triangle ADC$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "sami1618",
+                "id": 603010
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Jul 22, 2024, 4:06 AM",
+                "year": 2024,
+                "month": 7,
+                "day": 22,
+                "hour": 4,
+                "minute": 6,
+                "formatted": "22.07.2024 04:06"
+            },
+            "text": "The crux of the problem is that $A$ is the midpoint of $XD$. By homothety $PQ\\parallel BC$ and $AD$ bisects $\\angle A$. We invert about $D$*[hide]$ABC$ is moved such that $AB=AC$, $D$ lies on $BC$, $M$ and $N$ are the midpoints of $BD$ and $CD$, $\\Gamma$ is taken to the line parallel to $BC$ through $A$, $P$ and $Q$ are taken to the intersections of the line $\\Gamma$ with $(BDA)$ and $(CDA)$, $(PMD)$ and $(QMD)$ intersect at $K$ and meet line $\\Gamma$ at $I$ and $J$[/hide]. Let $X'$ be the midpoint of $AD$. One notices that letting $P$, $Q$, $I$, and $J$ to be the reflections of $C$, $B$, $D$, and $M$ about $X'$ satisfies all the properties so the reflections must hold*[hide]To see this notice that $MNIJ$ would be a rectangle and $I$ and $J$ would be the midpoints of $AQ$ and $AP$[/hide]. As the power of $X'$ in circle $(MDI)$ is $X'M\\cdot X'I$ and the power of $X'$ in circle $(NDJ)$ is $X'N\\cdot X'J$, $K$ must lie on the angle bisector of $\\angle BAC$. Now $X'IJK$ is cyclic as $$\\angle X'KJ=\\angle JQD=\\angle ABC=\\angle JIX'$$Thus $X=X'$, as desired.\n\nNow to finish, let $\\mathcal{J}$ be an inversion about $A$ followed by a reflection about the $\\angle A$-bisector such that $\\mathcal{J}\\colon B\\leftrightarrow Q$ and $\\mathcal{J}\\colon C\\leftrightarrow P$. As $\\mathcal{J}\\colon \\Gamma \\leftrightarrow BC$, $\\mathcal{J}$ preserves $D$ and $X$. However after inversion $\\angle BXP$ is mapped to $\\angle CXQ$, finishing the problem."
+        },
+        {
+            "author": {
+                "name": "La_Campanella",
+                "id": 1112150
+            },
+            "post_number": 19,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/5/a/23d761626d77504406c6c226223727902cc235.jpg",
+                    "name": "Image_1721704515099_edit_73080934958163.jpg"
+                }
+            ],
+            "date": {
+                "str": "Jul 23, 2024, 8:15 AM",
+                "year": 2024,
+                "month": 7,
+                "day": 23,
+                "hour": 8,
+                "minute": 15,
+                "formatted": "23.07.2024 08:15"
+            },
+            "text": "There's a good way to prove this elegant problem by using the inner product of vectors, as below:\n\nSuppose that there're three points called $O, A, B$ in a plane. denote the vectors $\\overrightarrow{OA}, \\overrightarrow{OB}$ by $\\vec{a}, \\vec{b}$ respectively. make $\\alpha=\\angle AOB$. Then\n$$\\tan\\alpha=\\frac{\\sin\\alpha}{\\cos\\alpha}=2\\cdot\\frac{|OA||OB|(\\sin\\alpha)/2}{|\\vec{a}||\\vec{b}|\\cos\\alpha}=2\\cdot\\frac{S_{\\triangle AOB}}{\\vec{a}\\cdot\\vec{b}}.$$So necessarily and sufficiently we need to prove\n$$\\tan\\angle BXP=\\tan\\angle CXQ\\quad\\Leftrightarrow\\quad\\frac{S_{\\triangle BXP}}{\\overrightarrow{XB}\\cdot\\overrightarrow{XP}}=\\frac{S_{\\triangle CXQ}}{\\overrightarrow{XC}\\cdot\\overrightarrow{XQ}}\\quad\\Leftrightarrow\\quad\\frac{S_{\\triangle BXP}}{S_{\\triangle CXQ}}=\\frac{\\overrightarrow{XB}\\cdot\\overrightarrow{XP}}{\\overrightarrow{XC}\\cdot\\overrightarrow{XQ}}.$$Construct the projections of X w.r.t lines AB and AC and denote them with U, V, respectively. Then XU=XV because AX bisects $\\angle UAV$. Also, $PQ\\parallel BC$. Hence\n$$\\frac{S_{\\triangle BXP}}{S_{\\triangle CXQ}}=\\frac{BP\\cdot XU}{CQ\\cdot XV}=\\frac{AB}{AC}.$$Thus, only the statement below need to be proved:\n$$\\frac{\\overrightarrow{XB}\\cdot\\overrightarrow{XP}}{\\overrightarrow{XC}\\cdot\\overrightarrow{XQ}}=\\frac{AB}{AC}.$$Similar to other solutions, it's proved that $XA=AD$. Then $\\overrightarrow{XA}=\\overrightarrow{AD}$. Set\n$$\\frac{AP}{AB}=\\frac{AD}{AS}=\\frac{AQ}{AC}=\\lambda, \\angle BAS=\\angle CAS=\\alpha\\quad\\text{(see the figure below)}.$$Thus\n\\begin{align*}\n\\overrightarrow{XB}\\cdot\\overrightarrow{XP}&=(\\overrightarrow{XA}+\\overrightarrow{AB})(\\overrightarrow{XA}+\\overrightarrow{AP})=(\\overrightarrow{AD}+\\lambda\\overrightarrow{AB})(\\overrightarrow{AD}+\\overrightarrow{AB})\\\\\n&=AD^2+\\lambda AB^2+(1+\\lambda)AB\\cdot AD\\cdot\\cos\\alpha\\\\\n&=\\lambda AD\\cdot AS+\\lambda AB^2+\\lambda(1+\\lambda)AB\\cdot AS\\cos\\alpha\\\\\n&=\\lambda AB\\cdot AC+\\lambda AB^2+\\lambda(1+\\lambda)AB\\cdot\\frac{AB+AC}{2}\\\\\n&=\\frac{\\lambda(AB+AC)}{2}\\cdot(2\\lambda AB+(1+\\lambda) AB)\\\\\n&=\\frac{\\lambda(3+\\lambda)(AB+AC)}{2}\\cdot AB.\n\\end{align*}The similar conclusion also holds for AC.  So\n$$\\frac{\\overrightarrow{XB}\\cdot\\overrightarrow{XP}}{\\overrightarrow{XC}\\cdot\\overrightarrow{XQ}}=\\frac{\\lambda(3+\\lambda)(AB+AC)\\cdot AB}{\\lambda(3+\\lambda)(AB+AC)\\cdot AC}=\\frac{AB}{AC}.$$That's what we desired."
+        },
+        {
+            "author": {
+                "name": "SHZhang",
+                "id": 569338
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Jul 23, 2024, 9:24 AM",
+                "year": 2024,
+                "month": 7,
+                "day": 23,
+                "hour": 9,
+                "minute": 24,
+                "formatted": "23.07.2024 09:24"
+            },
+            "text": "By a homothety from $\\omega$ to $\\Gamma$, $AP/AB = AQ/AC$, so $PQ \\parallel BC$. Since $\\angle CAD = \\angle QPD = \\angle PDB = \\angle BAD$, $AD$ bisects $\\angle BAC$. Since $\\angle JIM = \\angle JQP = \\angle JNM$, $(MNIJ)$ is cyclic. Since $\\angle BAJ = \\angle PQJ = \\angle BNJ$, $(ABNJ)$ is cyclic, and similarly $(ACMI)$ is cyclic. Let $\\ell$ be the radical axis of $(ABNJ)$ and $(ACMI)$. Since $DB \\cdot DN = 2DB \\cdot DC = DM \\cdot DC$, $D \\in \\ell$, and since $KM \\cdot KI = KJ \\cdot KN$ from $(MNIJ)$, $K \\in \\ell$. Let $G$ be the second intersection of $(ABNJ)$ and $(ACMI)$, so $G \\in \\ell$.\n\nSince $CD$ is tangent to $\\Gamma$, $CD^2 = CA \\cdot CQ$, so $CN^2 = CA \\cdot CQ$, and $CN$ is tangent to $(AQN)$. This gives $\\angle CAN = \\angle QAN = \\angle CNQ = \\angle BNJ = \\angle BAJ$, so \\[\\angle GNJ = \\angle GAJ = \\angle BAD + \\angle BAJ = \\angle CAD + \\angle CAN = \\angle GAN = \\angle GJN\\]. This gives $GN = GJ$, and similarly $GM = GI$. Also, $\\angle GMN = \\angle GAC = \\angle GAB = \\angle GNM$, and $GM = GN$. Therefore $G$ is the center of $(MNIJ)$. Furthermore, since \\[\\angle BJQ = \\angle BJN = \\angle BAN = \\angle BAC + \\angle CAN = \\angle BAC + \\angle BAJ = \\angle JAC = \\angle JAQ,\\]$BJ$, and similarly $CI$, are tangent to $\\Gamma$.\n\nLet $X'$ be the reflection of $D$ over $A$. Since $\\angle MX'D = \\angle BAD = \\angle PAD = \\angle PID = \\angle MID$, $(X'IDM)$ is cyclic, and similarly $(X'JDN)$ is cyclic. Let $E$ be the second intersection of $CK$ with $(ACMI)$ and let $F$ be the second intersection of $BK$ with $(ABNJ)$. Then \\[ \\angle APK = \\angle API = 180^\\circ - \\angle AIC = \\angle AEC = \\angle AEK, \\]so $(AEPK)$, and similarly $(AFQK)$, are cyclic. Since $KX' \\cdot KD = KI \\cdot KM = KA \\cdot KG = KB \\cdot KF$, $(X'BDF)$ is cyclic, and since \\[\\angle BFQ = \\angle KFQ = \\angle KAQ = \\angle PAD = \\angle PQD = \\angle CDQ = 180^\\circ - \\angle BDQ,\\]$(X'BDFQ)$ is cyclic, and similarly $(X'CDEP)$ is.\n\nSince $\\angle GMD = \\angle GAC = \\angle BAD = \\angle MX'D$, $GM$ is tangent to $(X'IDM)$. Let $\\Phi$ be the inversion about $(MNIJ)$ (so centered about $G$). Then $\\Phi$ sends $(X'IDM)$ to itself, so $\\Phi$ swaps $X'$ and $D$. Also, since $\\Phi$ swaps line $MI$ (containing $K$) with $(ACMIG)$, $\\Phi$ swaps $A$ and $K$. Then the image of $\\Gamma$ under $\\Phi$ contains $I$, $J$, $K$, and $X'$, so $(IJKX')$ is cyclic, and since $X' \\in KA$, $X = X'$.\n\nTo finish, it suffices to show that $P$ and $Q$ are isogonal conjugates with respect to $\\triangle XBC$. This is true since $\\angle XBQ = \\angle XDQ = \\angle APQ = \\angle PBC$ and similarly $\\angle XCP = \\angle QCB$."
+        },
+        {
+            "author": {
+                "name": "Aiden-1089",
+                "id": 1045077
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Aug 4, 2024, 6:05 PM",
+                "year": 2024,
+                "month": 8,
+                "day": 4,
+                "hour": 18,
+                "minute": 5,
+                "formatted": "04.08.2024 18:05"
+            },
+            "text": "We claim that $P$ and $Q$ are isogonal conjugates w.r.t $\\Delta XBC$, which directly implies the result.\n\nBy taking a homothety from $\\omega$ to $\\Gamma$, we see that $PQ // BC$ and $AD$ is the internal angle bisector of $\\angle BAC$.\nNote that $(A,P;D,J) \\stackrel{Q}{=} (C,\\infty_{BC};D,N)=-1$ and $(A,Q;D,I) \\stackrel{P}{=} (B,\\infty_{BC};D,M)=-1$.\nNow $(A, PQ \\cap AD; D, MP \\cap AD) \\stackrel{P}{=} (A,Q;D,I) = (A,P;D,J) \\stackrel{Q}{=} (A, PQ \\cap AD; D, NQ \\cap AD)$, so $MP \\cap NQ = K$ lies on $AD$.\n\n$\\measuredangle IXD = \\measuredangle IJQ = \\measuredangle IPQ = \\measuredangle IMD \\implies (XIDM)$ are concyclic.\nBy power of point, $KM \\cdot KI = KD \\cdot KX$ and $KP \\cdot KI = KD \\cdot KA$, so $\\frac{KM}{KP} = \\frac{KX}{KA} \\implies XM // AP$.\nSince $AB // XM$, $\\frac{DX}{DA} = \\frac{DM}{DB} = 2 \\implies A$ is the midpoint of $XD$.\n\nNow take an inversion at $D$. Use $T'$ to denote the inverted image of any point $T$.\nSince $\\angle BAD = \\angle CAD$, we have $\\angle A'B'D = \\angle A'C'D$.\n$X'$ is the midpoint of $A'$ and $D$.\n$\\Gamma$ is the line passing through $A'$ parallel to $BC$.\n$Q'$ lies on $(A'C'D)$ and $A'Q' // BC$.\nSince $\\angle A'B'D = \\angle A'C'D = \\angle A'Q'D$ and $B'D // A'Q'$, we have that $DB'A'Q'$ is a parallelogram. Thus $B'Q'$ passes through $X$.\nInverting back, we see that $(XBDQ)$ are conyclic.\n\nNow $\\measuredangle XBQ = \\measuredangle XDQ = \\measuredangle APQ = \\measuredangle PBC$, so $BP$ and $BQ$ are isogonal in $\\angle XBC$.\nSimilarly we may prove that $CP$ and $CQ$ are isogonal in $\\angle XCB$, so $P$ and $Q$ are isogonal conjugates w.r.t $\\Delta XBC$. It follows that $\\angle BXP = \\angle CXQ$. $\\square$"
+        },
+        {
+            "author": {
+                "name": "gambi",
+                "id": 804037
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Aug 22, 2024, 3:33 AM",
+                "year": 2024,
+                "month": 8,
+                "day": 22,
+                "hour": 3,
+                "minute": 33,
+                "formatted": "22.08.2024 03:33"
+            },
+            "text": "Let $L$ be the midpoint of arc $BC$ in $\\omega$ not containing $A$, and let $D'$ be the reflection of $D$ over $L$.\n\n[asy][asy]\n /* Geogebra to Asymptote conversion, documentation at artofproblemsolving.com/Wiki, go to User:Azjps/geogebra */\nimport graph; size(10cm); \nreal labelscalefactor = 0.5; /* changes label-to-point distance */\npen dps = linewidth(0.7) + fontsize(10); defaultpen(dps); /* default pen style */ \npen dotstyle = black; /* point style */ \nreal xmin = -4.34, xmax = 22.76, ymin = -4.7, ymax = 6.82;  /* image dimensions */\npen wwccqq = rgb(0.4,0.8,0.); pen ffzztt = rgb(1.,0.6,0.2); pen wwzzff = rgb(0.4,0.6,1.); \n /* draw figures */\ndraw((5.7,2.52)--(4.6,-1.04)); \ndraw((4.6,-1.04)--(9.34,-1.)); \ndraw((9.34,-1.)--(5.7,2.52)); \ndraw(circle((6.959866907500713,0.18077146116550968), 2.656925814077833), red); \ndraw((7.355218230266601,-3.929076102452998)--(2.590643382110303,-1.056956595931559)); \ndraw((4.6,-1.04)--(6.982287424078149,-2.47605975326072)); \ndraw((2.590643382110303,-1.056956595931559)--(4.7906433821103045,6.063043404068441)); \ndraw((4.6,-1.04)--(2.590643382110303,-1.056956595931559)); \ndraw((9.34,-1.)--(12.070643382110303,-0.9769565959315588)); \ndraw((6.982287424078149,-2.47605975326072)--(9.34,-1.)); \ndraw((12.070643382110303,-0.9769565959315588)--(7.355218230266601,-3.929076102452998)); \ndraw((12.070643382110303,-0.9769565959315588)--(4.7906433821103045,6.063043404068441)); \ndraw((4.91991570618593,-0.004636441798263189)--(8.28136984498474,0.02373025979497626)); \ndraw(circle((6.593456715306735,0.8610950520123435), 1.8842055430829807), wwccqq); \ndraw(circle((6.174954271208556,3.4927564006405407), 2.9193649853463612), ffzztt); \ndraw((4.7906433821103045,6.063043404068441)--(7.355218230266601,-3.929076102452998)); \ndraw((2.590643382110303,-1.056956595931559)--(8.349285160476356,1.54468630394426)); \ndraw((4.712190187914333,0.9662938233814242)--(12.070643382110303,-0.9769565959315588)); \ndraw((6.609356617889696,-1.0230434040684413)--(4.91991570618593,-0.004636441798263189)); \ndraw(circle((5.613298865641586,-2.053057670597737), 1.43285045802674), wwzzff); \ndraw((8.28136984498474,0.02373025979497626)--(4.2516440419678485,-2.4991031573291584)); \n /* dots and labels */\ndot((5.7,2.52),linewidth(2.pt) + dotstyle); \nlabel(\"$A$\", (5.32,2.5), NE * labelscalefactor); \ndot((4.6,-1.04),linewidth(2.pt) + dotstyle); \nlabel(\"$B$\", (4.26,-0.98), NE * labelscalefactor); \ndot((9.34,-1.),linewidth(2.pt) + dotstyle); \nlabel(\"$C$\", (9.42,-1.46), NE * labelscalefactor); \ndot((6.609356617889696,-1.0230434040684413),linewidth(2.pt) + dotstyle); \nlabel(\"$D$\", (6.64,-0.82), NE * labelscalefactor); \ndot((6.982287424078149,-2.47605975326072),linewidth(2.pt) + dotstyle); \nlabel(\"$L$\", (7.18,-2.9), NE * labelscalefactor); \ndot((7.355218230266601,-3.929076102452998),linewidth(2.pt) + dotstyle); \nlabel(\"$D'$\", (7.56,-4.2), NE * labelscalefactor); \ndot((4.7906433821103045,6.063043404068441),linewidth(2.pt) + dotstyle); \nlabel(\"$X$\", (4.64,6.16), NE * labelscalefactor); \ndot((2.590643382110303,-1.056956595931559),linewidth(2.pt) + dotstyle); \nlabel(\"$M$\", (2.24,-1.24), NE * labelscalefactor); \ndot((12.070643382110303,-0.9769565959315588),linewidth(2.pt) + dotstyle); \nlabel(\"$N$\", (12.16,-0.9), NE * labelscalefactor); \ndot((4.91991570618593,-0.004636441798263189),linewidth(2.pt) + dotstyle); \nlabel(\"$P$\", (4.52,-0.02), NE * labelscalefactor); \ndot((8.28136984498474,0.02373025979497626),linewidth(2.pt) + dotstyle); \nlabel(\"$Q$\", (8.36,0.1), NE * labelscalefactor); \ndot((6.199589385483384,0.5734953590735087),linewidth(2.pt) + dotstyle); \nlabel(\"$K$\", (6.26,0.88), NE * labelscalefactor); \ndot((8.349285160476356,1.54468630394426),linewidth(2.pt) + dotstyle); \nlabel(\"$I$\", (8.58,1.34), NE * labelscalefactor); \ndot((4.712190187914333,0.9662938233814242),linewidth(2.pt) + dotstyle); \nlabel(\"$J$\", (4.8,1.04), NE * labelscalefactor); \ndot((6.795822020983922,-1.7495515786645806),linewidth(2.pt) + dotstyle); \nlabel(\"$Y$\", (6.4,-1.84), NE * labelscalefactor); \ndot((4.2516440419678485,-2.4991031573291584),linewidth(2.pt) + dotstyle); \nlabel(\"$Z$\", (3.94,-2.8), NE * labelscalefactor); \ndot((6.344886195537849,0.007388625622428354),linewidth(2.pt) + dotstyle); \nlabel(\"$R$\", (6.42,0.08), NE * labelscalefactor); \nclip((xmin,ymin)--(xmin,ymax)--(xmax,ymax)--(xmax,ymin)--cycle); \n /* end of picture */\n[/asy][/asy]\n\nClaim 1. Points $A-K-D-L-D'$ are collinear.\nProof.\nThe homothety centered at $A$ mapping $\\Gamma$ to $\\omega$ maps $D$ to $L$, $P$ to $B$ and $Q$ to $C$, so $A-D-L$ collinear.\nThe homothety centered at $D$ of scale $2$ maps $B$ to $M$, $C$ to $N$ and $L$ to $D'$.\nThus\n$$\nDP\\parallel LB\\parallel D'M, \\qquad DQ\\parallel LC\\parallel D'N, \\qquad PQ\\parallel MN,\n$$which means that $\\triangle DPQ$ and $\\triangle L'MN$ are homothetic, so $K-D-L-D'$ collinear. $\\square$\n\nLet $R=AD\\cap PQ$.\nClaim 2. $XA=AD$.\nProof.\nThe inversion centered at $K$ mapping $I$ to $P$ and $J$ to $Q$ must hence map $X$ to $R$, so\n$$\nKI\\cdot KM=KI\\cdot KP\\cdot \\frac{KM}{KP}=KX\\cdot KR\\cdot \\frac{KM}{KP}=KX\\cdot KR\\cdot \\frac{KD}{KR} =KX\\cdot KD,\n$$so $IDMX$ is cyclic, which implies\n$$\n\\measuredangle MXD=\\measuredangle MID=\\measuredangle PID=\\measuredangle PAD=\\measuredangle BAD,\n$$so $AB\\parallel MX$, and so homothety centered at $D$ of scale $2$ maps $A$ to $X$. $\\square$\n\nLet $Y$ be the midpoint of $DL$ and let $QD$ meet $(BDL)$ at $Z$.\n\nClaim 3.  $XBDQ$ is cyclic.\nProof.\nConsider the inversion centered around $D$ of mapping $B$ to $C$.\nIt maps $A$ to $L$, $X$ to $Y$, $Q$ to $Z$.\nRecall $DQ\\parallel CL$. Also,\n$$\n\\measuredangle LZD=\\measuredangle LBD=\\measuredangle LBC=\\measuredangle BCL=\\measuredangle PQD,\n$$so $LZ\\parallel BC$. Thus $LZDC$ is a parallelogram, and so $C-Y-Z$ are collinear.\nTherefore the circle containing $B$, $X$, $Q$ also contains $D$, the center of inversion.  $\\square$\n\nBy the symmetry of the heading $XCDP$ is also cyclic, so\n$$\n\\measuredangle BXQ=\\measuredangle CDQ=\\measuredangle DAQ=\\measuredangle PAD=\\measuredangle PDB=\\measuredangle PXC \\, \\blacksquare\n$$"
+        },
+        {
+            "author": {
+                "name": "kamatadu",
+                "id": 784223
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "Oct 16, 2024, 1:31 PM",
+                "year": 2024,
+                "month": 10,
+                "day": 16,
+                "hour": 13,
+                "minute": 31,
+                "formatted": "16.10.2024 13:31"
+            },
+            "text": "Solved with SilverBlaze_SY and DistortedDragon1o4.\n\nTroll problem due to the fact that there are millions of other seemingly important claims that you can prove (which we did) that end up not being used in the proof at all. \n\n[asy][asy]\n/* Converted from GeoGebra by User:Azjps using Evan's magic cleaner https://github.com/vEnhance/dotfiles/blob/main/py-scripts/export-ggb-clean-asy.py */ /* A few re-additions are done using bubu-asy.py. This adds the dps, xmin, linewidth, fontsize and directions. https://github.com/Bubu-Droid/dotfiles/blob/master/bubu-scripts/bubu-asy.py */ pair A = (5.76993,18.70486); pair B = (-3.75514,-11.06193); pair C = (33.82533,-11.40203); pair D = (12.46621,-11.20873); pair M = (-19.97650,-10.91513); pair N = (55.18445,-11.59532); pair P = (-1.18902,-3.04254); pair Q = (26.26700,-3.29101); pair I = (27.68259,9.05563); pair J = (-3.11803,5.14757); pair K = (9.62390,1.48843); pair X = (-0.92634,48.61845);\nimport graph; size(12cm); pen dps = linewidth(0.5) + fontsize(13); defaultpen(dps); real xmin = -5, xmax = 5, ymin = -5, ymax = 5;\ndraw(A--B, linewidth(0.6)); draw(B--C, linewidth(0.6)); draw(C--A, linewidth(0.6)); draw(circle((12.60864,4.52943), 15.73881), linewidth(0.6)); draw(A--D, linewidth(0.6)); draw(B--M, linewidth(0.6)); draw(C--N, linewidth(0.6)); draw(M--I, linewidth(0.6)); draw(N--J, linewidth(0.6)); draw(circle((9.84830,26.28453), 24.79711), linewidth(0.6)); draw(X--A, linewidth(0.6)); draw(circle((-3.50455,16.62872), 32.09345), linewidth(0.6) + linetype(\"4 4\") + blue); draw(circle((23.45318,22.66332), 35.60940), linewidth(0.6) + linetype(\"4 4\") + red);\ndot(\"$A$\", A, NW); dot(\"$B$\", B, S); dot(\"$C$\", C, S); dot(\"$D$\", D, S); dot(\"$M$\", M, SW); dot(\"$N$\", N, SE); dot(\"$P$\", P, W); dot(\"$Q$\", Q, 2*dir(10)); dot(\"$I$\", I, dir(10)); dot(\"$J$\", J, SW); dot(\"$K$\", K, NE); dot(\"$X$\", X, NW);  [/asy][/asy]\n\n\nClaim: $PQ \\parallel BC$.\nProof. Note that the construction of $\\odot(APQ)$ is done by taking a homothety that maps the midpoint of arc $\\widehat{BC}$ of $\\odot(ABC)$ not containing $A$ to the point $D$. Note that from here it also follows that the line $AD$ is the angle bisector of $\\angle BAC$.\n\nIt follows that this homothety also maps $B\\mapsto P$ and $C\\mapsto Q$. This gives us that $PQ \\parallel BC$. $\\blacksquare$\n\n\nClaim: $K$ lies on $AD$.\nProof. Define $K'=MP\\cap AD$ and $K''=NQ\\cap AD$.  By Menelaus on $\\triangle ABD$ with $MP$ as the transversal, we get that, \\[ \\frac{AP}{PB}\\cdot \\frac{BM}{MD}\\cdot \\frac{DK'}{K'A}=-1 \\implies \\frac{DK'}{K'A} = - \\frac{PB}{AP}\\cdot (-2) = 2\\cdot \\frac{PB}{AP} .\\]\nSimilarly we also get that, \\[ \\frac{DK''}{K''A} = 2\\cdot \\frac{QC}{AQ} .\\]\nNow note that by Thales's theorem, as $PQ\\parallel BC$, we also get that $\\frac{PB}{AP}=\\frac{QC}{AQ}$.\n\nThis finally gives us that $\\frac{DK'}{K'A}= \\frac{DK''}{K''A}$, i.e., $K'\\equiv K''\\equiv K$. $\\blacksquare$\n\n\nClaim: $IJMN$ is cyclic.\nProof. Firstly, by Thales's theorem, we have, $\\frac{KP}{KM}=\\frac{KQ}{KN}$.\n\nNow we have, \\begin{align*} \\operatorname{Pow}_{\\odot(APQ)}(K)&=KI\\cdot KP =KJ\\cdot KQ \\\\ &\\implies KI\\cdot KP\\cdot \\frac{KM}{KP}=KJ\\cdot KQ \\cdot \\frac{KN}{KQ}\\\\ &\\implies KI\\cdot KM=KJ\\cdot KN\\\\ &\\implies IJMN \\text{ is cyclic} .\\blacksquare\\end{align*}\nClaim: $IDMX$ is cyclic.\nProof. We have, \\[ \\measuredangle DXI=\\measuredangle KXI=\\measuredangle KJI =\\measuredangle NJI=\\measuredangle NMI=\\measuredangle DMI .\\blacksquare\\]\nClaim: $AD=XA$.\nProof. Note that, \\[ \\measuredangle MXD=\\measuredangle MID=\\measuredangle PID =\\measuredangle PAD=\\measuredangle BAD \\]which gives us that $AB\\parallel XM$.\n\nNow as $B$ is the midpoint of $MD$, by Thales's theorem we also get that $A$ is the midpoint of $XD$. $\\blacksquare$\n\nClaim: $\\triangle CDP\\stackrel{+}{\\sim}\\triangle CAX$.\nProof. Firstly, we have, \\[ \\measuredangle CDP=\\measuredangle BDP=\\measuredangle DQP =\\measuredangle DAP=\\measuredangle QAD=\\measuredangle QAX .\\]\nNow we are going to prove that $\\triangle CDA\\stackrel{+}{=}\\triangle DPA$.\n\nFor this, we firstly have $\\measuredangle DAC =\\measuredangle PAD$. Now we have $\\measuredangle CDA =\\measuredangle DPA$ due to the tangency. This gives us that $\\triangle CDA\\stackrel{+}{=}\\triangle DPA$.\n\nNow to finish our original claim, we have, \\[ \\frac{CD}{CA}=\\frac{DP}{DA}=\\frac{DP}{AX}\\implies \\frac{CA}{AX}=\\frac{CD}{DP} .\\]\nSo by our SAS criterion, we have that $\\triangle CDP\\stackrel{+}{\\sim}\\triangle CAX$. $\\blacksquare$\n\nClaim: $XPDC$ is cyclic.\nProof. From $\\triangle CDP\\stackrel{+}{\\sim}\\triangle CAX$, we get $\\measuredangle AXC=\\measuredangle DPC$.\n\nThus to finish, we have, \\[ \\measuredangle DXC=\\measuredangle AXC=\\measuredangle DPC \\]which gives us our desired claim. $\\blacksquare$\n\nSimilarly, we also get that $XQDB$ is also cyclic.\n\n\nNow to finish, we have, \\[ \\measuredangle BXP=\\measuredangle BXD-\\measuredangle PXD = \\measuredangle BQD-\\measuredangle PCD =\\measuredangle BQD-\\measuredangle CPQ .\\]\nSimilarly, we also get that $\\measuredangle QXC =\\measuredangle DPC-\\measuredangle PQB$.\n\nThus,\n\\begin{align*} &\\measuredangle BXP=\\measuredangle QXC\\\\ &\\iff\\measuredangle BQD -\\measuredangle CPQ =\\measuredangle DPC-\\measuredangle PQB\\\\ &\\iff\\measuredangle BQD+\\measuredangle PQB =\\measuredangle DPC +\\measuredangle CPQ\\\\ &\\iff\\measuredangle PQD=\\measuredangle DPQ\\\\ &\\iff\\measuredangle PAD=\\measuredangle DAQ \\end{align*}which is indeed true and we are done."
+        },
+        {
+            "author": {
+                "name": "SomeonesPenguin",
+                "id": 1158656
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Nov 11, 2024, 12:36 AM",
+                "year": 2024,
+                "month": 11,
+                "day": 11,
+                "hour": 0,
+                "minute": 36,
+                "formatted": "11.11.2024 00:36"
+            },
+            "text": "Really beautiful problem .[hide]but how is this G6?[/hide]\n\nClearly, $AD$ is the angle bisector of $\\angle BAC$ and $PQ$ is parallel to $BC$.\n\nClaim 1: $K$ lies on $AD$\n\nProof: By trig Ceva, it suffices to prove that \\[\\frac{\\sin(\\angle AQJ)}{\\sin(\\angle API)}\\cdot\\frac{\\sin(\\angle QPI)}{\\sin(\\angle API)}=1\\]But this is equal to \\[\\frac{\\sin(\\angle CQN)}{\\sin(\\angle CNQ)}\\cdot\\frac{\\sin(\\angle PMB)}{\\sin(\\angle MPB)}=\\frac{CN}{CQ}\\cdot\\frac{BP}{BM}=\\frac{DC}{CQ}\\cdot\\frac{BP}{BD}=\\frac{AC}{CD}\\cdot\\frac{AB}{BD}=1\\]\nThe last ratio equality comes by PoP. Now let $IJ$ meet $BC$ at $S$ and let $T$ be the $D$ antipode in $\\Gamma$.\n\nClaim 2: $S$, $A$ and $T$ are collinear.\n\nProof: We have \\[-1=(M,D;B,\\infty_{BC})\\overset{P}{=}(I,D;A,Q)\\]So $CI$ is tangent to $\\Gamma$, therefore $CD=CI=CN$ or $\\angle DIN=90^\\circ$. This gives that $T$, $I$, $N$ are collinear and similarly $T$, $J$, $M$ are collinear. Now we also have \\[TI\\cdot TN=TD^2=TJ\\cdot TM\\]So $MJIN$ is cyclic. Notice that by ratio lemma, it suffices to prove that \\[\\frac{SJ}{SI}=\\frac{AJ}{AI}\\cdot\\frac{TJ}{TI}\\]Now we have $\\frac{SJ}{SI}=\\frac{JD^2}{ID^2}=\\frac{TJ\\cdot JM}{TI\\cdot IN}$ and \\[\\frac{AJ}{AI}=\\frac{\\sin(\\angle ADJ)}{\\sin(\\angle ADI)}=\\frac{\\sin(\\angle DJN)}{\\sin(\\angle NJI)}\\cdot\\frac{\\sin(\\angle JIM)}{\\sin(\\angle MID)}=\\frac{\\sin(\\angle KNM)}{\\sin(\\angle KMN)}=\\frac{KM}{KN}\\]Now it remains to prove that $\\frac{JM}{IN}=\\frac{KM}{KN}$ which is true since $\\triangle KMJ\\sim\\triangle KNI$.\n\nClaim 3: $X$ lies on the $D$-Apollonian circle of $\\triangle DJI$.\n\nProof: This is equivalent to \\[\\frac{JD}{ID}=\\frac{XJ}{XI}=\\frac{\\sin(\\angle XKJ)}{\\sin(\\angle XKI)}=\\frac{\\sin(\\angle DKN)}{\\sin(\\angle DKM)}=\\frac{DN}{DM}\\cdot\\frac{KM}{KN}=\\frac{DN}{DM}\\cdot\\frac{JM}{IN}\\]This is true since $\\frac{JD}{DM}=\\frac{TD}{DM}$ and $\\frac{ID}{DN}=\\frac{TD}{DN}$.\n\nFinally, note that this implies that $SX$ is tangent to $(XJI)$ so \\[SX^2=SJ\\cdot SI=SD^2\\]And since $\\angle SAD=90^\\circ$ we have that $A$ is the midpoint of $XD$.\n\nClaim 4: $P$ and $Q$ are isogonal conjugates in $\\triangle XBC$.\n\nProof: Note that $\\angle BAX=\\angle BDQ$ and \\[\\frac{AX}{AB}=\\frac{AD}{AB}=\\frac{PD}{BD}=\\frac{DQ}{BD}\\]Therefore $\\triangle BAX\\sim\\triangle BDQ$ so $\\angle CBQ=\\angle XBP$ and similarly $\\angle BCP=\\angle XCQ$ so the conclusion follows. $\\blacksquare$\n\nremarks[hide]I found this solution quite motivated after guessing that $P$ and $Q$ are isogonal conjugates. The main idea in the problem is to introduce the point $S$ but this is highly motivated by PoP things so it's not hard to find. The claims can probably be proved without any trig but I also didn't look for synthetic proofs so idk. I also want to add the most of the solution came by working the conclusion.[/hide]\n[asy][asy]\n/* Geogebra to Asymptote conversion, documentation at artofproblemsolving.com/Wiki go to User:Azjps/geogebra */\nimport graph; size(20cm); \nreal labelscalefactor = 0.5; /* changes label-to-point distance */\npen dps = linewidth(0.7) + fontsize(10); defaultpen(dps); /* default pen style */ \npen dotstyle = black; /* point style */ \nreal xmin = 3.1401617096896057, xmax = 34.04207532463339, ymin = -10.474224192569277, ymax = 5.8072874603554565;  /* image dimensions */\npen qqzzff = rgb(0.,0.6,1.); \n\ndraw((15.308449366085984,-2.9596803527578617)--(15.,-8.)--(25.,-8.)--cycle, linewidth(0.8) + qqzzff); \n /* draw figures */\ndraw((15.308449366085984,-2.9596803527578617)--(15.,-8.), linewidth(0.8) + qqzzff); \ndraw((15.,-8.)--(25.,-8.), linewidth(0.8) + qqzzff); \ndraw((25.,-8.)--(15.308449366085984,-2.9596803527578617), linewidth(0.8) + qqzzff); \ndraw(circle((20.,-5.776384131786268), 5.472153829103483), linewidth(0.8)); \ndraw(circle((18.16130508566657,-4.67247215943214), 3.3275278405678597), linewidth(0.8)); \ndraw((15.308449366085984,-2.9596803527578617)--(18.16130508566657,-8.), linewidth(0.8)); \ndraw((11.838694914333427,-8.)--(15.,-8.), linewidth(0.8)); \ndraw((25.,-8.)--(31.83869491433343,-8.), linewidth(0.8)); \ndraw((11.838694914333427,-8.)--(20.779590054041464,-2.6189324461233596), linewidth(0.8)); \ndraw((14.838141544762701,-4.842841200520707)--(31.83869491433343,-8.), linewidth(0.8)); \ndraw(circle((16.554770916571645,-0.38041655004582237), 4.781218480818781), linewidth(0.8)); \ndraw((12.455593646505426,2.0806392944842247)--(15.308449366085984,-2.9596803527578617), linewidth(0.8)); \ndraw((12.455593646505426,2.0806392944842247)--(6.403399604189786,-8.), linewidth(0.8)); \ndraw((6.403399604189786,-8.)--(18.16130508566657,-1.3449443188642813), linewidth(0.8)); \ndraw((11.838694914333427,-8.)--(18.16130508566657,-1.3449443188642813), linewidth(0.8)); \ndraw((18.16130508566657,-1.3449443188642813)--(31.83869491433343,-8.), linewidth(0.8)); \ndraw((18.16130508566657,-8.)--(14.838141544762701,-4.842841200520707), linewidth(0.8)); \ndraw((18.16130508566657,-8.)--(20.779590054041464,-2.6189324461233596), linewidth(0.8)); \ndraw((6.403399604189786,-8.)--(20.779590054041464,-2.6189324461233596), linewidth(0.8)); \ndraw((11.838694914333427,-8.)--(6.403399604189786,-8.), linewidth(0.8)); \n /* dots and labels */\ndot((15.308449366085984,-2.9596803527578617),dotstyle); \nlabel(\"$A$\", (15.161183007067115,-2.72784625030503), NE * labelscalefactor); \ndot((15.,-8.),dotstyle); \nlabel(\"$B$\", (15.057964571425602,-7.863908964003207), NE * labelscalefactor); \ndot((25.,-8.),dotstyle); \nlabel(\"$C$\", (25.150989537350254,-7.863908964003207), NE * labelscalefactor); \ndot((18.16130508566657,-8.),linewidth(4.pt) + dotstyle); \nlabel(\"$D$\", (18.308799620048282,-7.890275784493773), NE * labelscalefactor); \ndot((15.120886317767079,-6.0246168430953775),linewidth(4.pt) + dotstyle); \nlabel(\"$P$\", (15.17661526363315,-6.312764247701295), NE * labelscalefactor); \ndot((21.201723853566055,-6.024616843095367),linewidth(4.pt) + dotstyle); \nlabel(\"$Q$\", (21.354167386708698,-5.912764247701295), NE * labelscalefactor); \ndot((11.838694914333427,-8.),linewidth(4.pt) + dotstyle); \nlabel(\"$M$\", (11.39394611255764,-7.890275784493773), NE * labelscalefactor); \ndot((31.83869491433343,-8.),linewidth(4.pt) + dotstyle); \nlabel(\"$N$\", (31.893179454652227,-7.890275784493773), NE * labelscalefactor); \ndot((14.838141544762701,-4.842841200520707),linewidth(4.pt) + dotstyle); \nlabel(\"$J$\", (14.28658023823692,-4.639440735871092), NE * labelscalefactor); \ndot((20.779590054041464,-2.6189324461233596),linewidth(4.pt) + dotstyle); \nlabel(\"$I$\", (20.932298258859637,-2.5114444044182336), NE * labelscalefactor); \ndot((16.554770916571623,-5.161635030864605),linewidth(4.pt) + dotstyle); \nlabel(\"$K$\", (16.313606980369017,-4.955842581757888), NE * labelscalefactor); \ndot((6.403399604189786,-8.),linewidth(4.pt) + dotstyle); \nlabel(\"$S$\", (5.862381091500967,-7.890275784493773), NE * labelscalefactor); \ndot((12.455593646505426,2.0806392944842247),linewidth(4.pt) + dotstyle); \nlabel(\"$X$\", (12.013566394085949,2.1818496429025807), NE * labelscalefactor); \ndot((18.16130508566657,-1.3449443188642813),linewidth(4.pt) + dotstyle); \nlabel(\"$T$\", (18.208799620048282,-1.2458370208710479), NE * labelscalefactor); \nclip((xmin,ymin)--(xmin,ymax)--(xmax,ymax)--(xmax,ymin)--cycle); \n /* end of picture */[/asy][/asy]"
+        },
+        {
+            "author": {
+                "name": "iStud",
+                "id": 966325
+            },
+            "post_number": 25,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/d/6/2f3a14bc94c2b99c1159b29a2502fa08822874.png",
+                    "name": "ISL 2023 G6 comp.png"
+                }
+            ],
+            "date": {
+                "str": "Jan 19, 2025, 12:42 PM",
+                "year": 2025,
+                "month": 1,
+                "day": 19,
+                "hour": 12,
+                "minute": 42,
+                "formatted": "19.01.2025 12:42"
+            },
+            "text": "[ 200th post! ]\n\nwhy is everyone using lengths (even inversion & cross ratios) bruh  \n\nfunfact: I was stuck at this problem for about 30 minutes because I tried to prove that $J,I$ lies on the circle with diameter $DM,DN$, respectively, which turns out later to be useless lol  \n\nFirstly, by the infamous Shooting Star lemma (also mentioned on a handout by Evan Chen), we have that $AD$ is the angle bisector of $\\angle{A}$. Let $K'=MP\\cap AD$. By Thales', we have $\\frac{BP}{PA}=\\frac{CQ}{QA}$. Using Menelause's Theorem on $\\triangle{ABD}$ with transversal $MK'$, we have $\\frac{AK'}{K'D}\\cdot\\frac{DM}{MB}\\cdot\\frac{CQ}{QA}=\\frac{AK'}{K'D}\\cdot\\frac{DM}{MB}\\cdot\\frac{BP}{PA}=1$, so $\\overline{K,M,Q}$. In other words, $K'=MP\\cap NQ$, so $K=K'$. Hence, $K$ lies on $AD$.\n\nWe have $MJIN$ is cyclic by Reim's on $PJIQ$ since that $PQ\\parallel BC$ by the homothety at $A$ mapping $\\Gamma$ to $\\omega$. Now $\\angle{DMI}=\\angle{NMI}=\\angle{NJI}=\\angle{KJI}=\\angle{KXI}=\\angle{DXI}$, so $XIDM$ is cyclic. Similarly, we have $XJDN$ is also cyclic.\n\nNext, observe that $\\angle{MXD}=\\angle{MID}=\\angle{PID}=\\angle{PAD}=\\angle{BAD}$, so $AB\\parallel MX$. Analogously, $AC\\parallel NX$. Since $B,C$ are the midpoints of $DM,DN$, respectively, there exists a dilatation with center $D$ and scale $2$ that maps $\\triangle{ABC}\\mapsto\\triangle{XMN}$.\n\nLet $PQ$ cuts $XM$ and $XN$ at $F,G$, respectively. We have $FP=MB=BD$ and $GQ=NC=CD$, so $BFPD$ and $CGQD$ are parallelograms. Thus $BF=DP=DQ=CG$. Using the previous fact that $PQ\\parallel BC$, we have $BFQD$ and $CGPD$ are cyclic. After that, we can derive $\\angle{FXD}=\\angle{PAD}=\\angle{PQD}=\\angle{FQD}$, so $X$ lies on $(BFQD)$. With the same spirit, $X$ also lies on $(CGPD)$.\n\nAfter all, it's obvious that $\\angle{BDQ}=\\angle{CDP}$, so $180^\\circ-\\angle{BDQ}=180^\\circ-\\angle{CDP}\\Longleftrightarrow\\angle{BXQ}=\\angle{CXP}$. This means that $XP$ and $XQ$ are isogonal w.r.t. $\\angle{BXC}$, therefore $\\angle BXP = \\angle CXQ$, as desired. $\\blacksquare$"
+        }
+    ]
+}

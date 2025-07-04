@@ -1,0 +1,160 @@
+{
+    "source": "ELMO 2023/2",
+    "tags": [
+        "Elmo",
+        "number theory",
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "TheUltimate123",
+                "id": 265663
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jun 26, 2023, 8:14 AM",
+                "year": 2023,
+                "month": 6,
+                "day": 26,
+                "hour": 8,
+                "minute": 14,
+                "formatted": "26.06.2023 08:14"
+            },
+            "text": "Let \\(a\\), \\(b\\), and \\(n\\) be positive integers. A lemonade stand owns \\(n\\) cups, all of which are initially empty. The lemonade stand has a filling machine and an emptying machine, which operate according to the following rules:\n\nIf at any moment,         \\(a\\) completely empty cups are available,         the filling machine spends the next \\(a\\) minutes         filling those \\(a\\) cups simultaneously and doing nothing else.\nIf at any moment, \\(b\\) completely full cups are available,         the emptying machine spends the next \\(b\\) minutes         emptying those \\(b\\) cups simultaneously and doing nothing else.\n\nSuppose that after a sufficiently long time has passed, both the filling machine and emptying machine work without pausing. Find, in terms of \\(a\\) and \\(b\\), the least possible value of \\(n\\).\n\nProposed by Raymond Feng"
+        },
+        {
+            "author": {
+                "name": "a_n",
+                "id": 732927
+            },
+            "post_number": 2,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/7/1/3b1c4b3e5ab51f1b47abcaceb6b32458a9980f.pdf",
+                    "name": "p2.pdf (367kb)"
+                }
+            ],
+            "date": {
+                "str": "Jun 26, 2023, 10:46 AM",
+                "year": 2023,
+                "month": 6,
+                "day": 26,
+                "hour": 10,
+                "minute": 46,
+                "formatted": "26.06.2023 10:46"
+            },
+            "text": "The answer is $n=2(a+b-gcd(a,b))$\u2026\n\nbtw this is my first every IMO 2 level combo solve, and I couldn't be happier because when i read the problem i was almost sure i wouldn't even understand it, let alone solve it, but still i did : )\n\nLet me outline the basic points of the solution here (the full solution is in the pdf below)\n\nFirst, only care about coprime integers, because the extension to other gcd is trivial... Also, let EM=emptying machine and FM=filling machine\n\nFirst to prove $n \\ge 2(a+b-1)$ notice that if the machines are to work together without pausing there must have been an instant when they started to work together (since the state of rest or work of a machine does not change while the other machine is working.) So they will start working together again for $t=lcm(a,b)=ab$ minutes. If at the instant they started working together, there were $e$ empty glasses and $f$ full glasses, the number of glasses at a future time\n\n(latexing this solution is a work in progress)"
+        },
+        {
+            "author": {
+                "name": "starchan",
+                "id": 454455
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jun 26, 2023, 11:13 AM",
+                "year": 2023,
+                "month": 6,
+                "day": 26,
+                "hour": 11,
+                "minute": 13,
+                "formatted": "26.06.2023 11:13"
+            },
+            "text": "There are a few facts which solve the problem after some analysis:\nfacts[hide]1. $ka, kb$ is similar to $a, b$ after dividing by $k$, so we can assume $\\gcd(a, b) = 1$.\n\n2. The first machine never pauses working.\n\n3. The moment from which both start working consecutively is the smallest multiple of $a$ which is $\\equiv -1 \\pmod b$.\n\n4. If there have been $k$ operations of filling, at time $ka$ exactly $\\left\\lfloor \\frac{(k-1)a}{b} \\right\\rfloor$ emptying operations started before this time.[/hide]"
+        },
+        {
+            "author": {
+                "name": "TheBeast5520",
+                "id": 393519
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jun 26, 2023, 3:04 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 26,
+                "hour": 15,
+                "minute": 4,
+                "formatted": "26.06.2023 15:04"
+            },
+            "text": "Sol[hide]The answer is $n=2a+2b-2\\gcd(a,b).$\n\nFirst, note that if $\\gcd(a,b)\\neq1,$ all values will be a multiple of that gcd, so we can scale it down and the answer will be $\\gcd(a,b) \\cdot \\left(\\frac{a}{\\gcd(a,b)} + \\frac{b}{\\gcd(a,b)} - 2\\right).$ Thus, it is sufficient to prove that the answer is $n=2a+2b-2$ for coprime integers $a$ and $b,$ so assume $\\gcd(a,b)=1.$\n\nClaim: $n = 2a + 2b - 2$ works once equilibrium is reached.\n\nNote that if both machines work without stopping, the state will cycle every $\\text{lcm}(a,b)$ minutes, and within this time, there will be some point at which both machines simultaneously move to a new group of cups. Let us denote this time as time $0.$ Let $X$ be the number of empty cups plus the $a$ cups being filled at time $0 + \\epsilon$ where $\\epsilon$ is some extremely small number. Similarly, let $Y$ be the number of filled cups plus the $b$ cups being emptied at time $0 + \\epsilon.$ NoteIt might be easier to think of it as where the machine pauses for a very, very small amount of time between switching groups when no cups are in a machine, and then assign $X$ as the number of empty cups and $Y$ as the number of filled cups at time $0.$ We will have $n = X + Y.$\n\nAt time $kb,$ the emptying machine will need to switch to another group of $b$ filled cups to start emptying. At time $0$ there were $Y$ filled cups. Since then, there have been $kb$ additional cups emptied but also $\\left\\lfloor \\frac{kb}{a} \\right\\rfloor \\cdot a$ cups filled. This gives us the inequality\n$$Y - kb + \\left\\lfloor \\frac{kb}{a} \\right\\rfloor \\cdot a \\ge b \\implies Y \\ge b + (bk \\text{ mod } a)$$which must be satisfied for all nonnegative integers $k.$ Since $a$ and $b$ are coprime, $bk \\text{ mod } a$ can equal any residue from $0$ to $a-1$ for some $k.$ Thus, we must have\n$$Y \\ge b + (a-1).$$By studying the other machine, we can also similarly get\n$$X \\ge a + (b-1).$$Since $n = X + Y,$ we have $$n \\ge 2(a + b - 1).$$However, once the machines have reached this equilibrium state, the inequalities above guarantee that both machines will never have a time when they cannot switch to a new group, which means they can infinitely.\n\nClaim: The equilibrium stated above will be reached for $n = 2a + 2b - 2.$\n\nFirst, note that any period of time when both machines are running simultaneously will begin at a moment where both machines take new groups simultaneously (otherwise whichever machine started running after a break or for the first time could, and thus would, have started earlier.\n\nNow, using the logic above, we can prove by induction that the filling machine will never stop running. Assume that at time $ak$ the filling machine has not stopped running yet. There are initially $2a-2b-2$ empty cups. $ak$ of those will have been emptied, and less than or equal to $\\left\\lfloor \\frac{ak}{b}\\right\\rfloor \\cdot b$ have been emptied. We proved above that this number is sufficient that the machine will always be able to switch.\n\nNext, make the following observations:\n\n1. At the initial moment of a period when both machines are simultaneously running, both machines will have moved to a new group of cups, as otherwise the machine which had not been running previously could have started earlier).\n\n2. There are initially $n$ empty cups. In order for the filling machine to not stop running in a period of equilibrium, at the start of the period there must have been $X=n/2$ cups. Similarly, for the emptying machine to run, there must have been $Y=n/2$ cups. We know that $X$ always remains greater than $n/2$ from our earlier observation that the filling machine never stops running, so if $Y$ ever reaches greater than or equal to $n/2,$ it has reached a period of equilibrium when neither machine will stop running.\n\n3. Finally, notice that both machines are running at the same rate of cups per minute. Thus, at the beginning of a period when both machines run at the same time if the filling machine has run $k$ times and the emptying machine has run $k'$ times, the number of filled cups (the value $Y$ from above) upon entering the period will be\n$$ka - k'b.$$Note that this value is exactly equal to the number of minutes when the filling machine runs while the emptying machine does not run. Since a period when both machines are simultaneously running which eventually ends due to one machine not being able to continue is capped at $\\text{lcm}(a,b)-1$ minutes (otherwise it will have cycled and thus have entered equilibrium), there is a finite amount of time after which $Y$ will have had to have reached a value greater than or equal to $n/2,$ which from our observation above proves that it will reach equilibrium and neither machine will stop running.\n\nThus, the answer is $\\boxed{2a + 2b - 2\\gcd(a,b)}.$\n\n(Solved with input from yofro).[/hide]"
+        },
+        {
+            "author": {
+                "name": "ihatemath123",
+                "id": 419930
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jun 26, 2023, 9:13 PM",
+                "year": 2023,
+                "month": 6,
+                "day": 26,
+                "hour": 21,
+                "minute": 13,
+                "formatted": "26.06.2023 21:13"
+            },
+            "text": "how many points would just stating the answer and lowerbound proof get?"
+        },
+        {
+            "author": {
+                "name": "TheBeast5520",
+                "id": 393519
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jun 27, 2023, 12:12 AM",
+                "year": 2023,
+                "month": 6,
+                "day": 27,
+                "hour": 0,
+                "minute": 12,
+                "formatted": "27.06.2023 00:12"
+            },
+            "text": "\n\nihatemath123 wrote:\nhow many points would just stating the answer and lowerbound proof get?\n\n\nIt turns out that my proof for reaching equality (equilibrium) was complete overkill \u2014 the uniqueness of the final state, and there being a cycle within infinite iterations of states is enough to show that part.\n\nSo probably a decent partial."
+        },
+        {
+            "author": {
+                "name": "TheUltimate123",
+                "id": 265663
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Jul 1, 2023, 12:55 AM",
+                "year": 2023,
+                "month": 7,
+                "day": 1,
+                "hour": 0,
+                "minute": 55,
+                "formatted": "01.07.2023 00:55"
+            },
+            "text": "The answer is \\(2(a+b-\\gcd(a,b))\\). We view the problem through two models:\n\nthe discrete model,         where cups are filled instantly at the end of          each \\(a\\)-minute period,         and cups are emptied instantly at the end of         each \\(b\\)-minute period; and\nthe continuous model,         where cups are filled at a constant rate         during each \\(a\\)-minute period,         and cups are emptied at a constant rate         during each \\(b\\)-minute period.\n\n\nWe begin by assuming \\(\\gcd(a,b)=1\\).\n\nLower bound for \\(\\gcd(a,b)=1\\): Assume that at some time, say \\(t=0\\), both the filling machine and the emptying machine are starting their next cycle. Suppose that \\(c\\) cups are filled at \\(t=0\\).\n\nUsing the discrete model, it suffices to consider when \\(t\\) is a multiple of \\(a\\) or \\(b\\).\n\nAt \\(t=ka\\), the number of full cups is \\(c+(ka\\bmod b)\\), whose maximum value is \\(c+b-1\\). For the machines to continue working without pausing, we must have \\(n\\ge(c+b-1)+a\\).\nAt \\(t=\\ell b\\), the number of full cups is \\(c-(\\ell b\\bmod a)\\), whose minimum value is \\(c-a+1\\). For the machines to continue working without pausing, we must have \\(0\\le(c-a+1)-b\\).\n\nThus \\(n\\ge2(a+b-1)\\).\n\nUpper bound for \\(\\gcd(a,b)=1\\): Assume \\(n=2(a+b-1)\\), and consider the continuous model. Let \\(t\\) be the time and \\(L\\) be the total amount of liquid in the cups.\n\nWhen \\(t\\) is an integer and \\(L\\ge a+b-1\\),         there is at most \\(a-1\\) total liquid         in (at most \\(a\\)) cups being filled         and thus at least \\(b\\) totally filled cups.         Hence the emptying machine is active         and decreases \\(L\\) by 1 per minute.\nWhen \\(t\\) is an integer and \\(L\\le a+b-1\\),         there is at least 1 total liquid         (i.e.\\ at most \\(b-1\\) empty space)         in (at most \\(b\\)) cups being emptied         and thus at least \\(a\\) totally empty cups.         Hence the filling machine is active         and increases \\(L\\) by 1 per minute.\n\n\nEach minute, either both machines are active, or \\(L\\) gets 1 closer closer to \\(a+b-1\\) (if it is not equal to \\(a+b-1\\) already). The latter can only occur finitely many times, so \\(L\\) is eventually constant.\n\nFinish for \\(\\gcd(a,b)>1\\): From the perspective of the discrete model, events only happen when time is a multiple of \\(\\gcd(a,b)\\), and moreover the amount of total liquid is always a multiple of \\(\\gcd(a,b)\\).\n\nHence the problem for \\((a,b)\\) is the problem for \\((a/\\gcd(a,b),b/\\gcd(a,b))\\), with time and liquid scaled up by \\(\\gcd(a,b)\\). It readily follows that the general answer is \\(2(a+b-\\gcd(a,b))\\)."
+        },
+        {
+            "author": {
+                "name": "GrantStar",
+                "id": 430450
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Jul 18, 2023, 7:08 AM",
+                "year": 2023,
+                "month": 7,
+                "day": 18,
+                "hour": 7,
+                "minute": 8,
+                "formatted": "18.07.2023 07:08"
+            },
+            "text": "Im honestly extremely surprised this solution got a 7, my construction was kinda sus\nmy sol here"
+        }
+    ]
+}

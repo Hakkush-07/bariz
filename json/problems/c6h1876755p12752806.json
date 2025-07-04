@@ -1,0 +1,659 @@
+{
+    "source": "ISL 2018 G2",
+    "tags": [
+        "IMO Shortlist",
+        "geometry",
+        "geometry solved",
+        "symmetry",
+        "Angle Chasing",
+        "Miquel point"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "Neothehero",
+                "id": 408284
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2019, 3:11 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 17,
+                "hour": 15,
+                "minute": 11,
+                "formatted": "17.07.2019 15:11"
+            },
+            "text": "Let $ABC$ be a triangle with $AB=AC$, and let $M$ be the midpoint of $BC$. Let $P$ be a point such that $PB<PC$ and $PA$ is parallel to $BC$. Let $X$ and $Y$ be points on the lines $PB$ and $PC$, respectively, so that $B$ lies on the segment $PX$, $C$ lies on the segment $PY$, and $\\angle PXM=\\angle PYM$. Prove that the quadrilateral $APXY$ is cyclic."
+        },
+        {
+            "author": {
+                "name": "a1267ab",
+                "id": 175246
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2019, 3:17 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 17,
+                "hour": 15,
+                "minute": 17,
+                "formatted": "17.07.2019 15:17"
+            },
+            "text": "Inverting a G2 is a bit overkill, but I hope that someone finds this solution informative.\n\nWe invert about $P$. The new problem is as follows:\n\nQuote:\nLet $PBC$ be a triangle and $\\Gamma=(PBC)$. The $P$-Apollonius circle intersects $\\Gamma$ again at $M$ and the tangent to $\\Gamma$ at $P$ again at $A$. Points $X$ and $Y$ lie on segments $PB$ and $PC$ respectively so that $\\angle PMX=\\angle PMY$. Show that $A, X, Y$ are collinear.\n\n[asy][asy]\nsize(12cm);\npair P=dir(125); pair B=dir(200); pair C=dir(-20);\npair A= 2*extension(B, C, P, P+dir(90)*P)-P;\npair M=2*foot(origin, A, -P)+P;\npair X=P+0.6*(B-P);\npair Y=extension(A, X, P, C);\npair Z=extension(A, X, P, M);\n\ndraw(anglemark(P, M, X, t=10),green); \ndraw(anglemark(Y, M, P, t=10),green); \ndraw(unitcircle);\ndraw(P--B--C--cycle);\ndraw(M--A);\ndraw(circumcircle(P, A, M), dotted);\ndraw(A--P--M);\ndraw(X--M--Y, red);\ndraw(A--Y, dashed+blue);\n\nstring[] names = {\"$P$\", \"$B$\", \"$C$\", \"$A$\", \"$M$\", \"$X$\", \"$Y$\", \"$Z$\"};\npair[] pts = {P, B, C, A, M, X, Y, Z};\npair[] labels = {dir(90), B, C, A, M, dir(120), dir(45), Z};\nfor(int i=0; i<names.length; ++i){\ndot(names[i], pts[i], dir(labels[i]));\n}\n[/asy][/asy]\nLet $Z=PM\\cap AX$ and $Y'=AX\\cap PC$. Note that $\\angle PMA=90^{\\circ}$ by the inversion. Since $MP$ bisects $\\angle XMY$, we have\n\\[(MA, MZ; MX, MY)=-1=(P, M; B, C)\\stackrel{P}{=}(A, Z; X, Y').\\]Therefore $Y=Y'$, which solves the problem."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2019, 4:07 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 17,
+                "hour": 16,
+                "minute": 7,
+                "formatted": "17.07.2019 16:07"
+            },
+            "text": "Let $S = \\overline{XM} \\cap \\overline{PY}$, $T = \\overline{YM} \\cap \\overline{PX}$, so that quadrilateral $XYST$ is cyclic by the given angles. We denote by $O$ the center of this circle.\n[asy][asy]size(250); defaultpen(fontsize(11pt)); pair D = dir(130); pair E = -conj(D); pair M = midpoint(D--E); pair X = dir(230); pair Y = dir(25); pair S = -X+2*foot(origin, X, M); pair T = -Y+2*foot(origin, Y, M); pair B = extension(X, T, D, E); pair C = extension(Y, S, D, E); pair P = extension(X, T, S, Y); pair A = 1/conj(M); pair O = origin;\n\nmarkscalefactor *= 0.6; draw(anglemark(M, X, P), lightblue); draw(anglemark(P, Y, M), lightblue); filldraw(A--B--C--cycle, invisible, red); draw(P--X--S, lightblue); draw(P--Y--T, lightblue); draw(D--E, red); filldraw(unitcircle, invisible, heavycyan); draw(O--A, red); draw(P--A, dotted+red);\n\ndot(\"$D$\", D, dir(D)); dot(\"$E$\", E, dir(E)); dot(\"$M$\", M, dir(295)); dot(\"$X$\", X, dir(X)); dot(\"$Y$\", Y, dir(Y)); dot(\"$S$\", S, dir(S)); dot(\"$T$\", T, dir(T)); dot(\"$B$\", B, dir(B)); dot(\"$C$\", C, dir(C)); dot(\"$P$\", P, dir(P)); dot(\"$A$\", A, dir(A)); dot(\"$O$\", O, dir(-90));\n\n/* TSQ Source:\n\nD = dir 130 E = -conj(D) M = midpoint D--E R295 X = dir 230 Y = dir 25 S = -X+2*foot origin X M T = -Y+2*foot origin Y M B = extension X T D E C = extension Y S D E P = extension X T S Y A = 1/conj(M) O = origin R-90\n\n!markscalefactor *= 0.6; anglemark M X P lightblue anglemark P Y M lightblue A--B--C--cycle 0.1 lightred / red P--X--S lightblue P--Y--T lightblue D--E red unitcircle 0.1 lightcyan / heavycyan O--A red P--A dotted red\n\n*/ [/asy][/asy]\nClaim:  \tWe have $\\overline{OM} \\perp \\overline{BC}$. \tHence $\\overline{PA} \\perp \\overline{AOM}$.\n\nProof.  \tFollows by butterfly theorem \tif one extends $\\overline{BC}$ to a chord of the circle, \tsince then $M$ is the midpoint of that chord. $\\blacksquare$\n\nThus, since $M \\in \\overline{OA}$ and $\\overline{PA} \\perp \\overline{AOM}$, we conclude $A$ coincides with the Miquel point of quadrilateral $STXY$. Therefore $PAXY$ is cyclic."
+        },
+        {
+            "author": {
+                "name": "fastlikearabbit",
+                "id": 344076
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2019, 4:11 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 17,
+                "hour": 16,
+                "minute": 11,
+                "formatted": "17.07.2019 16:11"
+            },
+            "text": "Take $X$ and $Y$ as the intersection points of a circle $\\Omega$ passing through $A$ and $P$. I shall prove that $\\angle{PXM}=\\angle{PYM}$.\nLet $Q$ be the antipodal of $P$ in $\\Omega$. Then $Q \\in AM$ and $\\angle{CYQ}=\\angle{CMQ}=\\angle{BMQ}=\\angle{BXQ}=90^{\\circ}$, implying that both $CMQY$ and $BXQM$ are cyclic. Therefore, $=\\angle{PYM}=\\angle{CYM}=\\angle{CQM}=\\angle{BQM}=\\angle{BXM}=\\angle{PXM}.$ The conclusion follows."
+        },
+        {
+            "author": {
+                "name": "psi241",
+                "id": 352119
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2019, 4:13 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 17,
+                "hour": 16,
+                "minute": 13,
+                "formatted": "17.07.2019 16:13"
+            },
+            "text": "Let $X_1, Y_1$ be reflections of $B,C$ across $X,Y$ respectively. The angle condition gives\n$$\\angle BX_1C = \\angle BXM = \\angle CYM = \\angle BY_1C\\implies B,C,X_1,Y_1\\text{ concyclic.}$$Let $P_1$ be the reflection of $P$ across $A$. Observe that $\\triangle PX_1Y_1\\stackrel{-}{\\sim}\\triangle PCB\\stackrel{-}{\\sim}\\triangle P_1BC$. Thus Gliding Principle gives $\\triangle AXY\\stackrel{-}{\\sim}\\triangle PCB$, hence we can conclude that\n$$\\angle AXY = \\angle PCB = \\angle YPA\\implies A,P,X,Y\\text{ concyclic}$$as desired."
+        },
+        {
+            "author": {
+                "name": "Leartia",
+                "id": 294303
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2019, 4:22 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 17,
+                "hour": 16,
+                "minute": 22,
+                "formatted": "17.07.2019 16:22"
+            },
+            "text": "Perform inversion around the circle with center $M$ and radius $MC.$ We obtain the following equivalent problem: \"$M$- midpoint of $BC$ $P$ a random point (not on $BC$). Let $\\omega_1=(PBM)$ and $\\omega_2=(PCM)$. Let $D$ be the antipode of $M$ wrt $\\omega_2$. $A$ is a point on $PD$ such that $AB=AC$.Let $X \\in \\omega_1$ and $Y \\in \\omega_2$ such that $\\angle XPM=\\angle YPM$. Prove that $APXY$ is cyclic\"\n\n$\\angle XBC=\\angle YCB$ $\\Rightarrow$ $BX,CY$, and $AM$ are concurrent at $L.$\n\n$\\angle PMB=\\angle PAM=180-\\angle PMC=180-\\angle PYC=\\angle PYL$ $\\Rightarrow$ $APLY$ is cyclic. Symmetrically, $APXL$ is also cyclic. This implies that $APXY$ is cyclic."
+        },
+        {
+            "author": {
+                "name": "MarkBcc168",
+                "id": 276783
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2019, 4:58 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 17,
+                "hour": 16,
+                "minute": 58,
+                "formatted": "17.07.2019 16:58"
+            },
+            "text": "Easy for a G2\n[asy][asy]\nunitsize(2.7cm);\ndefaultpen(fontsize(10pt));\npair P = dir(110);\npair B = dir(230);\npair C = dir(310);\npair P1 = dir(70);\npair A = (P+P1)/2;\npair M = (B+C)/2;\npair Q = 1.4*M-0.4*A;\npair X = foot(Q,P,B);\npair Y = foot(Q,P,C);\n\ndot(P);dot(B);dot(C);dot(A);dot(Q);dot(X);dot(Y);dot(M);\ndraw(X--P--Y);\ndraw(P--B--C--cycle,linewidth(1.5));\ndraw(X--Q--A--P);\ndraw(Y--Q,dashed);\ndraw(X--M--Y);\ndraw(B--Q--C);\ndraw(circumcircle(A,X,Y),dotted);\nmarkscalefactor = 0.02;\ndraw(anglemark(M,X,P));\ndraw(anglemark(P,Y,M));\ndraw(anglemark(M,Q,B));\ndraw(anglemark(C,Q,M));\n\nlabel(\"$A$\",A,N);\nlabel(\"$B$\",B,W);\nlabel(\"$C$\",C,NE);\nlabel(\"$P$\",P,dir(P));\nlabel(\"$Q$\",Q,S);\nlabel(\"$X$\",X,SW);\nlabel(\"$Y$\",Y,SE);\nlabel(\"$M$\",M,2*NE);\n[/asy][/asy]\nLet $Q$ be the point on $AM$ such that $\\angle QXB=90^{\\circ}$. Notice the cylic quadrilateral $BMQX$, thus\n$$\\angle CYM = \\angle BXM = \\angle BQM = \\angle CQM\\implies CYQM\\text{ concyclic.}$$Thus $\\angle CYQ=90^{\\circ}$ or $A,X,Y,P,Q$ lies on circle with diameter $PQ$."
+        },
+        {
+            "author": {
+                "name": "a1267ab",
+                "id": 175246
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2019, 5:10 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 17,
+                "hour": 17,
+                "minute": 10,
+                "formatted": "17.07.2019 17:10"
+            },
+            "text": "Daniel Zhu notes that this problem and USA TSTST 2019/5 can be simultaneously generalized as follows:\n\nQuote:\nLet $ABC$ be a triangle with point $M$ on segment $BC$. Points $K$, $X$, and $Y$ are chosen so that $X$ and $Y$ lie on the extensions of $AB$ and $AC$ respectively, $K$ lies inside $ABC$, and\n\\[\\angle BXM=\\angle CYM=\\angle KBC=\\angle KCB.\\]Line $MK$ meets the parallel from $A$ to $BC$ at $P$. Show that $APXY$ is cyclic.\n\nIf you found the angle chasing solution to either problem, then this should be a breeze."
+        },
+        {
+            "author": {
+                "name": "liberator",
+                "id": 214539
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2019, 7:59 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 17,
+                "hour": 19,
+                "minute": 59,
+                "formatted": "17.07.2019 19:59"
+            },
+            "text": "Code golf solution[hide][asy][asy]\nsize(8cm);\npathpen=rgb(0.4,0.6,0.8); pointpen=black; pointfontpen=fontsize(10);\nreal r = 2.2;\npair P=dir(150), B=dir(230), C=dir(-50), A=extension(P,P+dir(0),(B+C)/2,origin), X=r*B+(1-r)*P, Y=IP(circumcircle(A,P,X),L(P,C,-0.1,10)), M=(B+C)/2, Xp=extension(M,X,P,C), Yp=extension(M,Y,P,B), R=extension(A,P,X,Y);\n\nDPA(R--X--P--Y^^X--Xp^^Y--Yp);\nDPA(M--A^^B--C,dashed+pathpen);\nD(P--R--Yp,red);\nD(circumcircle(X,Y,Xp),heavygreen+dashed);\nD(rightanglemark(M,A,P,3));\nD(anglemark(M,X,P));\nD(anglemark(P,Y,M));\n\nD(\"A\",A,N);\nD(\"B\",B,SW);\nD(\"C\",C,ENE);\nD(\"P\",P,NW);\nD(\"X\",X,SW);\nD(\"Y\",Y,SE);\nD(\"M\",M,SSE);\nD(\"X'\",Xp,NNE);\nD(\"Y'\",Yp,NW);\nD(R);\n[/asy][/asy]\nLet $X'=MX\\cap PC$, $Y'=MY\\cap PB$. As $P(X,Y;M,A)=-1$, it follows that $AP$, $XY$, $X'Y'$ concur. Then $A$ is the Miquel point of $XYX'Y'$, so done.[/hide]\n\nThe next solution drew the following reaction from graders when I submitted a version of it.\n\nSo consider yourself warned \nFor the memes[hide][asy][asy]\nsize(6cm);\npathpen=rgb(0.4,0.6,0.8); pointpen=black; pointfontpen=fontsize(10);\nreal r = 1.8;\npair P=dir(125), B=dir(230), C=dir(-50), A=extension(P,P+dir(0),(B+C)/2,origin), X=r*B+(1-r)*P, Y=IP(circumcircle(A,P,X),L(P,C,-0.1,10)), M=(B+C)/2;\n\nD(P--X--Y--cycle);\nD(X--M--Y,red);\nD(X--A--Y,heavygreen);\nD(circumcircle(A,P,X),heavygreen+dashed);\nDPA(B--C,dashed+pathpen);\nD(anglemark(M,X,P));\nD(anglemark(P,Y,M));\n\nD(\"A\",A,N);\nD(\"B\",B,SW);\nD(\"C\",C,SSW);\nD(\"P\",P,NW);\nD(\"X\",X,SW);\nD(\"Y\",Y,SE);\nD(\"M\",M,N);\n[/asy][/asy]\nFix $P$ and $\\triangle ABC$, and allow $X$ to vary on $PB$. Let $(APX)$ meet $PC$ again at $Y'$.\n\nClaim 1. $X\\mapsto Y$ is a homography.\n\nProof. The angle bisector of $\\angle XMY$ is parallel to the angle bisector of $\\angle BPC$, so $MX\\mapsto MY$ is a reflection with respect to a fixed line through $M$. Hence $X\\mapsto Y$ is projective. $\\square$\n\nClaim 2. $X\\mapsto Y'$ is a homography.\n\nProof. $\\angle XAY'=\\angle BPC$ is fixed, so $AX\\mapsto AY'$ is a rotation about $A$ through a fixed angle. Hence $X\\mapsto Y'$ is projective. $\\square$\n\nTo show that $Y=Y'$, by the fundamental theorem of projective geometry, it suffices to check three cases for $X$. Then pick $X=\\infty_{PB}$, $X$ as the midpoint of $\\overline{PB}$ and $X$ as the foot from $M$ to $PB$.\n\n[/hide]"
+        },
+        {
+            "author": {
+                "name": "hukilau17",
+                "id": 211658
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2019, 11:05 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 17,
+                "hour": 23,
+                "minute": 5,
+                "formatted": "17.07.2019 23:05"
+            },
+            "text": "Strange but effective complex bash[hide]Set the circumcircle of $PXY$ as the unit circle, so that\n$$|p|=|x|=|y|=1$$We now consider point $m$, which satisfies the following equation:\n$$\\frac{\\left(\\frac{p-x}{m-x}\\right)}{\\left(\\frac{m-y}{p-y}\\right)}\\in\\mathbb{R}$$$$\\frac{(p-x)(p-y)}{(m-x)(m-y)} = \\frac{\\left(\\frac1p-\\frac1x\\right)\\left(\\frac1p-\\frac1y\\right)}{\\left(\\overline{m}-\\frac1x\\right)\\left(\\overline{m}-\\frac1y\\right)} = \\frac{(p-x)(p-y)}{p^2(\\overline{m}x-1)(\\overline{m}y-1)}$$(Clearly, none of these factors are zero since $P, M, X, Y$ are all necessarily distinct.)\nSo\n$$\\boxed{(m-x)(m-y) = p^2(\\overline{m}x-1)(\\overline{m}y-1)}$$This equation is a little painful to work with, but we'll come back to it.\n\nNext, consider points $b$ and $c$. Since $B\\in PX$ and $C\\in PY$, we have\n$$\\overline{b} = \\frac{p+x-b}{px}$$$$\\overline{c} = \\frac{p+y-c}{py}$$We also have\n$$m = \\frac{b+c}2$$$$\\overline{m} = \\frac{\\overline{b} + \\overline{c}}2 = \\frac{px+py+2xy-by-cx}{2pxy}$$This gives us a system of two equations in two unknowns. We manipulate to get\n$$bx + cx = 2mx$$$$by + cx = px + py + 2xy - 2pxy\\overline{m}$$$$b(x-y) = 2mx + 2pxy\\overline{m} - px - py - 2xy$$$$\\boxed{b = \\frac{2mx + 2pxy\\overline{m} - px - py - 2xy}{x-y}}$$$$\\boxed{c = \\frac{2my + 2pxy\\overline{m} - px - py - 2xy}{y-x}}$$Now, we define point $A^*$ as follows:\n$$\\boxed{a^* = \\frac{p+m}{1+p\\overline{m}}}$$We see that $A$ is the intersection of the perpendicular bisector of $BC$ with the line through $P$ parallel to $BC$. We claim that $A^*$ lies on both of these lines, and thus that $A^*=A$, which will finish the problem since we quite clearly have $|a^*| = 1$.\n\nWe want to prove that $A^*M \\perp BC$ and $A^*P \\parallel BC$. We see first that $A^*P\\perp A^*M$:\n$$\\frac{a^*-p}{a^*-m} = \\frac{m-p^2\\overline{m}}{p(1-m\\overline{m})} = \\frac1{1-|m|^2}\\left[\\frac{m}p - \\overline{m}p\\right] \\in i\\mathbb{R}$$(Since $M\\in BC$, $M$ lies in the interior of $PXY$, so $|m| < 1$ and there's no danger of dividing by zero here.)\nThus it only remains to show that $A^*P\\parallel BC$; it will then follow that $A^*M\\perp BC$.\n\nNow\n$$a^*-p=\\frac{m-p^2\\overline{m}}{1+p\\overline{m}}$$$$b-c = \\frac{2(mx+my+2pxy\\overline{m}-px-py-2xy)}{x-y}$$$$\\frac{a^*-p}{b-c} = \\frac{(m-p^2\\overline{m})(x-y)}{2(1+p\\overline{m})(mx+my+2pxy\\overline{m}-px-py-2xy)}$$$$\\overline{\\left(\\frac{a^*-p}{b-c}\\right)} = \\frac{\\left(\\overline{m}-\\frac{m}{p^2}\\right)\\left(\\frac1x-\\frac1y\\right)}{2\\left(1+\\frac{m}p\\right)\\left(\\frac{\\overline{m}}x+\\frac{\\overline{m}}y+\\frac{2m}{pxy} - \\frac1{px}-\\frac1{py}-\\frac2{xy}\\right)} = \\frac{(m-p^2\\overline{m})(x-y)}{2(p+m)(px\\overline{m}+py\\overline{m}+2m-x-y-2p)}$$We will show that the denominators are equal, i.e., that\n$$(1+p\\overline{m})(mx+my+2pxy\\overline{m}-px-py-2xy) = (p+m)(px\\overline{m}+py\\overline{m}+2m-x-y-2p)$$which will imply the desired result. Indeed, subtracting the RHS from the LHS and expanding, the result is\n$$mx+my+\\cancel{2pxy\\overline{m}}-\\cancel{px}-\\cancel{py}-2xy+\\cancel{pxm\\overline{m}}+\\cancel{pym\\overline{m}}+2p^2xy\\overline{m}^2-p^2x\\overline{m}-p^2y\\overline{m}-\\cancel{2pxy\\overline{m}}$$$$-p^2x\\overline{m}-p^2y\\overline{m}-\\cancel{2pm}+\\cancel{px}+\\cancel{py}+2p^2-\\cancel{pxm\\overline{m}}-\\cancel{pym\\overline{m}}-2m^2+mx+my+\\cancel{2pm}$$$$=2mx+2my+2p^2xy\\overline{m}^2+2p^2-2xy-2p^2x\\overline{m}-2p^2y\\overline{m}-2m^2$$$$=2\\left[p^2(\\overline{m}x-1)(\\overline{m}y-1) - (m-x)(m-y)\\right]$$which is zero due to the equation at the top of the solution satisfied by $m$ and $\\overline{m}$. $\\blacksquare$[/hide]"
+        },
+        {
+            "author": {
+                "name": "JustKeepRunning",
+                "id": 481940
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Jul 17, 2019, 11:27 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 17,
+                "hour": 23,
+                "minute": 27,
+                "formatted": "17.07.2019 23:27"
+            },
+            "text": "\n\nliberator wrote:\nCode golf solution[hide][asy][asy]\nsize(8cm);\npathpen=rgb(0.4,0.6,0.8); pointpen=black; pointfontpen=fontsize(10);\nreal r = 2.2;\npair P=dir(150), B=dir(230), C=dir(-50), A=extension(P,P+dir(0),(B+C)/2,origin), X=r*B+(1-r)*P, Y=IP(circumcircle(A,P,X),L(P,C,-0.1,10)), M=(B+C)/2, Xp=extension(M,X,P,C), Yp=extension(M,Y,P,B), R=extension(A,P,X,Y);\n\nDPA(R--X--P--Y^^X--Xp^^Y--Yp);\nDPA(M--A^^B--C,dashed+pathpen);\nD(P--R--Yp,red);\nD(circumcircle(X,Y,Xp),heavygreen+dashed);\nD(rightanglemark(M,A,P,3));\nD(anglemark(M,X,P));\nD(anglemark(P,Y,M));\n\nD(\"A\",A,N);\nD(\"B\",B,SW);\nD(\"C\",C,ENE);\nD(\"P\",P,NW);\nD(\"X\",X,SW);\nD(\"Y\",Y,SE);\nD(\"M\",M,SSE);\nD(\"X'\",Xp,NNE);\nD(\"Y'\",Yp,NW);\nD(R);\n[/asy][/asy]\nLet $X'=MX\\cap PC$, $Y'=MY\\cap PB$. As $P(X,Y;M,A)=-1$, it follows that $AP$, $XY$, $X'Y'$ concur. Then $A$ is the Miquel point of $XYX'Y'$, so done.[/hide]\n\nThe next solution drew the following reaction from graders when I submitted a version of it.\n\nSo consider yourself warned \nFor the memes[hide][asy][asy]\nsize(6cm);\npathpen=rgb(0.4,0.6,0.8); pointpen=black; pointfontpen=fontsize(10);\nreal r = 1.8;\npair P=dir(125), B=dir(230), C=dir(-50), A=extension(P,P+dir(0),(B+C)/2,origin), X=r*B+(1-r)*P, Y=IP(circumcircle(A,P,X),L(P,C,-0.1,10)), M=(B+C)/2;\n\nD(P--X--Y--cycle);\nD(X--M--Y,red);\nD(X--A--Y,heavygreen);\nD(circumcircle(A,P,X),heavygreen+dashed);\nDPA(B--C,dashed+pathpen);\nD(anglemark(M,X,P));\nD(anglemark(P,Y,M));\n\nD(\"A\",A,N);\nD(\"B\",B,SW);\nD(\"C\",C,SSW);\nD(\"P\",P,NW);\nD(\"X\",X,SW);\nD(\"Y\",Y,SE);\nD(\"M\",M,N);\n[/asy][/asy]\nFix $P$ and $\\triangle ABC$, and allow $X$ to vary on $PB$. Let $(APX)$ meet $PC$ again at $Y'$.\n\nClaim 1. $X\\mapsto Y$ is a homography.\n\nProof. The angle bisector of $\\angle XMY$ is parallel to the angle bisector of $\\angle BPC$, so $MX\\mapsto MY$ is a reflection with respect to a fixed line through $M$. Hence $X\\mapsto Y$ is projective. $\\square$\n\nClaim 2. $X\\mapsto Y'$ is a homography.\n\nProof. $\\angle XAY'=\\angle BPC$ is fixed, so $AX\\mapsto AY'$ is a rotation about $A$ through a fixed angle. Hence $X\\mapsto Y'$ is projective. $\\square$\n\nTo show that $Y=Y'$, by the fundamental theorem of projective geometry, it suffices to check three cases for $X$. Then pick $X=\\infty_{PB}$, $X$ as the midpoint of $\\overline{PB}$ and $X$ as the foot from $M$ to $PB$.\n\n[/hide]\n\nWhat does $\\text{[D]DIT}$ mean?"
+        },
+        {
+            "author": {
+                "name": "AIME12345",
+                "id": 333162
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Jul 20, 2019, 1:54 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 20,
+                "hour": 13,
+                "minute": 54,
+                "formatted": "20.07.2019 13:54"
+            },
+            "text": "Solution[hide]We want to show $\\frac{AX}{\\sin{APX}}=\\frac{AY}{\\sin{APY}}$.\nLet $\\angle{BMX}=\\beta$, $\\angle{CMY}=\\alpha$, and $\\angle{CYM}=\\angle{BXM}=\\theta$.\nWLOG $BM=MC=1$ and $\\angle{ACM}=Z$. We want to find $Z$ in terms of the other three angles.\nBy law of sines on $\\triangle{BPC}$, we have $PC=BC \\cdot \\frac{\\sin{\\angle{PBC}}}{\\sin{\\angle{BPC}}}=\\frac{2\\sin(\\beta+\\theta)}{\\sin(2\\theta+\\alpha+\\beta)}$.\nBy law of sines on $\\triangle{APC}$, we have $\\frac{AC}{\\sin{\\angle{APC}}}=\\frac{PC}{\\sin{\\angle{PAC}}}$. From this we get $\\frac{\\sec(Z)}{\\sin(\\alpha+\\theta)}=\\frac{2\\sin(\\beta+\\alpha)}{\\sin(Z)\\sin(2\\theta+\\alpha+\\beta)}$. So we have $AM=\\tan(Z)=\\frac{2\\sin(\\beta+\\theta)\\sin(\\alpha+\\theta)}{\\sin(2\\theta+\\alpha+\\beta)}$.\nAgain, our goal is to show $\\frac{AX}{AY}=\\frac{\\sin(\\beta+\\theta)}{\\sin(\\alpha+\\theta)}$. So in $\\triangle{AMX}$, if we divide by $\\sin(\\beta+\\theta)$ from $AM$ and $MX$ to get $\\triangle{DEF}$ (where $A=D$,$M=E$,$X=F$) and show $DF$ is the same when we scale down $\\triangle{AMY}$, we\u2019re done.\nBy law of cosines on $\\triangle{DEF}$, we have $DF^2=\\frac{1}{\\sin^2{\\theta}}+\\frac{4\\sin^2(\\alpha+\\theta)}{\\sin^2(2\\theta+\\alpha+\\beta)}+\\frac{4\\sin{\\beta}\\sin(\\alpha+\\theta)}{\\sin{\\theta}\\sin(2\\theta+\\alpha+\\beta)}$. When we expand this, we get $\\frac{\\sin^2(2\\theta+\\alpha+\\beta)+4\\sin{\\theta}\\sin{\\alpha+\\theta}\\sin{\\beta+\\theta}\\sin{\\alpha+\\beta+\\theta}}{\\sin^2{\\theta}\\sin^2(2\\theta+\\alpha+\\beta)}$. Clearly we can see that since this expression is symmetric to $\\alpha$ and $\\beta$ variables, it\u2019s the same when we scale down $\\triangle{AMY}$ by $\\sin(\\alpha+\\theta)$. $\\square$[/hide]"
+        },
+        {
+            "author": {
+                "name": "BOBTHEGR8",
+                "id": 459454
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Jul 29, 2019, 8:33 AM",
+                "year": 2019,
+                "month": 7,
+                "day": 29,
+                "hour": 8,
+                "minute": 33,
+                "formatted": "29.07.2019 08:33"
+            },
+            "text": "I only used MPT!!!!\nProof[hide]Let $X'$ and $Y'$ be on $PX$ and $PY$ respectively such that $BX=XX'$ and $CY=YY'$. Then by midpoint theorem $\\angle BX'C=\\angle BXM=\\angle CYM =\\angle CY'B$. Hence $B,C,X',Y'$ are concyclic. Let their circumcentre be $O$ . Then as $X,Y$ and $M$ are midpoints of $BX',CY'$ and $BC$ ,respectively, we get $/angle OYP=/angle OXP=90$ and $OM\\perp BC$. So $OM$ is perpendicular bisector of $BC$. Hence $\\angle OAP=90$. Therefore $A,X,Y,P,O$ lie on circle with diameter $OP$[/hide]"
+        },
+        {
+            "author": {
+                "name": "lukamacho2001",
+                "id": 501006
+            },
+            "post_number": 15,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/6/5/3a0b20b4e817d1cc1f3cd6f7425f1cb427a446.pdf",
+                    "name": "30 Geometry problems solved by using complex numbers.pdf (364kb)"
+                }
+            ],
+            "date": {
+                "str": "Sep 10, 2019, 5:48 PM",
+                "year": 2019,
+                "month": 9,
+                "day": 10,
+                "hour": 17,
+                "minute": 48,
+                "formatted": "10.09.2019 17:48"
+            },
+            "text": "Nineth problem in this pdf"
+        },
+        {
+            "author": {
+                "name": "PUjnk",
+                "id": 369768
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Jan 1, 2020, 6:16 PM",
+                "year": 2020,
+                "month": 1,
+                "day": 1,
+                "hour": 18,
+                "minute": 16,
+                "formatted": "01.01.2020 18:16"
+            },
+            "text": "A slightly different solution :\nLet XM intersect PC at Z and YM intersect PB at W. Clearly XYZW is cyclic.\n\nCLAIM : A is the Miguel point wrt. XYZW.\n\nProof: We prove XY and ZW intersect on PA. Let PM intersect ZW at Q and let XY intersect ZW at R.\nThen -1=(Z,Y;Q,R)=(PC,PB;PM,PR). So PR parallel to BC.\nSo R lies on PA. So A is the foot of altitude from M to PR. Thus A is the  Miquel point of (XYZW) [Since (XYZW) is cyclic].\n\n\nXW intersects YZ at P so A lies on (PXY) proving the result."
+        },
+        {
+            "author": {
+                "name": "Physicsknight",
+                "id": 480935
+            },
+            "post_number": 17,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/b/5/e124ee1fb34ad40e0fce854c64324c7322b9eb.jpg",
+                    "name": "20200107_074024.jpg"
+                }
+            ],
+            "date": {
+                "str": "Jan 7, 2020, 5:29 AM",
+                "year": 2020,
+                "month": 1,
+                "day": 7,
+                "hour": 5,
+                "minute": 29,
+                "formatted": "07.01.2020 05:29"
+            },
+            "text": "\n\nGeneralisation of G2 wrote:\nLet $ABC$ be a triangle with point $M$ on segment $BC$. Points $K$, $X$, and $Y$ are chosen so that $X$ and $Y$ lie on the extensions of $AB$ and $AC$ respectively, $K$ lies inside $ABC$, and\n\\[\\angle BXM=\\angle CYM=\\angle KBC=\\angle KCB.\\]Line $MK$ meets the parallel from $A$ to $BC$ at $P$. Show that $APXY$ is cyclic.\n\n$\\widehat{AYQ}+\\widehat{AXQ}=\\widehat{BMQ}+\\widehat{CMQ}=180^{\\circ}\\implies Q\\in\\odot(AXY)$. Note, $K'\\cap\\odot(BQC)$.\n$\\widehat{K'QC}=\\widehat{MYC}=\\widehat{MXB}=\\widehat{K'QB}\\implies K'\\equiv K$. $M$,$P$,$Q$ are collinear.\nNow, $\\widehat{APQ}=\\widehat{PMB}=\\widehat{AXQ}$. Hence, $APXY$ is cyclic."
+        },
+        {
+            "author": {
+                "name": "aops29",
+                "id": 330954
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Jan 22, 2020, 4:43 PM",
+                "year": 2020,
+                "month": 1,
+                "day": 22,
+                "hour": 16,
+                "minute": 43,
+                "formatted": "22.01.2020 16:43"
+            },
+            "text": "is this a fakesolve?[hide]Let \\(D\\) be the second intersection of \\((BXM)\\) and \\((CYM)\\). Then \\(MD\\) bisects \\(\\angle BDC\\), so that \\(D\\in AM\\). In particular, \\(\\measuredangle DXP = \\measuredangle DYP = \\pi/2\\), so \\(D\\in(PXY)\\). But we also have \\(\\measuredangle DAP = \\pi/2\\), so in fact \\((APXY) \\equiv (DP)\\).[/hide]"
+        },
+        {
+            "author": {
+                "name": "MarkBcc168",
+                "id": 276783
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Jan 22, 2020, 4:48 PM",
+                "year": 2020,
+                "month": 1,
+                "day": 22,
+                "hour": 16,
+                "minute": 48,
+                "formatted": "22.01.2020 16:48"
+            },
+            "text": "\n\naops29 wrote:\nis this a fakesolve?[hide]Let \\(D\\) be the second intersection of \\((BXM)\\) and \\((CYM)\\). Then \\(MD\\) bisects \\(\\angle BDC\\), so that \\(D\\in AM\\). In particular, \\(\\measuredangle DXP = \\measuredangle DYP = \\pi/2\\), so \\(D\\in(PXY)\\). But we also have \\(\\measuredangle DAP = \\pi/2\\), so in fact \\((APXY) \\equiv (DP)\\).[/hide]\n\n\nAfter a quick glance, this is the roughly the same as my solution (and the official shortlist solution too). However, you might need to be a bit more careful about the case that $\\odot(BXM)$ and $\\odot(CYM)$ are tangent."
+        },
+        {
+            "author": {
+                "name": "aops29",
+                "id": 330954
+            },
+            "post_number": 23,
+            "attachments": [],
+            "date": {
+                "str": "Jan 22, 2020, 4:53 PM",
+                "year": 2020,
+                "month": 1,
+                "day": 22,
+                "hour": 16,
+                "minute": 53,
+                "formatted": "22.01.2020 16:53"
+            },
+            "text": "@above that case can be handled separately, I guess"
+        },
+        {
+            "author": {
+                "name": "DPS",
+                "id": 479119
+            },
+            "post_number": 27,
+            "attachments": [],
+            "date": {
+                "str": "Feb 13, 2020, 8:59 AM",
+                "year": 2020,
+                "month": 2,
+                "day": 13,
+                "hour": 8,
+                "minute": 59,
+                "formatted": "13.02.2020 08:59"
+            },
+            "text": "$$\\mathbf{SOLUTION}$$\nConsider an inversion around the circle centred at $M$ and radius $MB$. Then we have the following inverted problem:\n\nInverted Problem wrote:\nLet $A^*BC$ be an isosceles triangle with $A^*B=A^*C$  and $M$ be the midpoint of $BC$. Let $\\omega$ be the circle with diameter $MA^*$. Let $P^*$ be any  point on $\\omega$ such that $P^*B<P^*C$. Let $X^*$ be any  point on $\\odot (P^*BM)$ not lying in the region of $\\triangle ABC$. Let $Y^*$ be a point on $\\odot (P^*CM)$ such that $P^*M$ lies on angle bisector of $\\angle X^*P^*Y^*$. Then prove that $A^*P^*X^*Y^*$ is concyclic.\n\n\nLet $T=BX^*\\cap CY^*$. Then $TB=TC$. Clearly $T-M-A^*$. Also $\\measuredangle P^*X^*B=\\measuredangle P^*Y^*C=\\measuredangle P^*Y^* T$ which implies $P^*X^*TY^*$ is concyclic.\nNow, $\\measuredangle A^*TC=90^\\circ -\\measuredangle TCM=90^\\circ -\\measuredangle Y^*P^*M=\\measuredangle A^*P^*Y^*$. Hence $P^*A^*Y^*T$ is concyclic.\n$\\therefore A^*P^*X^*Y^*$ is concyclic.\n[asy][asy]\n /* Geogebra to Asymptote conversion, documentation at artofproblemsolving.com/Wiki go to User:Azjps/geogebra */\nimport graph; size(10cm); \nreal labelscalefactor = 0.5; /* changes label-to-point distance */\npen dps = linewidth(0.7) + fontsize(10); defaultpen(dps); /* default pen style */ \npen dotstyle = black; /* point style */ \nreal xmin = 7.667462578894224, xmax = 54.00025977272606, ymin = -62.97441228572777, ymax = -11.513636235807901;  /* image dimensions */\npen qqccqq = rgb(0,0.8,0); pen ccqqqq = rgb(0.8,0,0); pen ubqqys = rgb(0.29411764705882354,0,0.5098039215686274); \n /* draw figures */\ndraw((19.06967438831378,-40.83360946002954)--(40.788173072922454,-40.893938623042345), linewidth(1)); \ndraw((29.956308872027144,-31.00512313428571)--(19.06967438831378,-40.83360946002954), linewidth(1)); \ndraw((29.956308872027144,-31.00512313428571)--(40.788173072922454,-40.893938623042345), linewidth(1)); \ndraw(circle((29.94261630132263,-35.93444858791083), 4.929344471047745), linewidth(1) + qqccqq); \ndraw(circle((24.506816321799704,-38.142477310631804), 6.066688112173986), linewidth(1) + ccqqqq); \ndraw(circle((35.378416280845556,-33.72641986518985), 8.979910561558464), linewidth(1) + blue); \ndraw(circle((30.828114623730084,-38.11439838352692), 7.16253026787154), linewidth(1) + dotted + ubqqys); \ndraw((29.91682665685946,-45.21872059466098)--(40.788173072922454,-40.893938623042345), linewidth(1)); \ndraw((29.91682665685946,-45.21872059466098)--(19.06967438831378,-40.83360946002954), linewidth(1)); \ndraw((29.956308872027144,-31.00512313428571)--(29.91682665685946,-45.21872059466098), linewidth(1) + linetype(\"2 2\")); \ndraw((26.49537898620796,-32.41095716497108)--\n(26.546217827874187,-43.85610541783429),linewidth(1));\ndraw((26.49537898620796,-32.41095716497108)--\n(36.37047814841509,-42.65136283108624),linewidth(1));\ndraw((29.92892373061812,-40.86377404153595)--\n(26.49537898620796,-32.41095716497108),linewidth(1));\ndraw((26.49537898620796,-32.41095716497108)--(29.956308872027144,-31.00512313428571), linewidth(1) + linetype(\"2 2\")); \n /* dots and labels */\ndot((19.06967438831378,-40.83360946002954),dotstyle); \nlabel(\"$B$\", (18.310991040364986,-40.23031782990152), W* labelscalefactor); \ndot((40.788173072922454,-40.893938623042345),dotstyle); \nlabel(\"$C$\", (41.52948972497366,-40.290646992914326), SE * labelscalefactor); \ndot((29.956308872027144,-31.00512313428571),dotstyle); \nlabel(\"$A^*$\", (30.17024038266932,-30.39666425881484), NE * labelscalefactor); \ndot((29.92892373061812,-40.86377404153595),linewidth(4pt) + dotstyle); \nlabel(\"$M$\", (30.17024038266932,-40.41130531893993), NE * labelscalefactor); \ndot((29.92892373061812,-40.86377404153595),linewidth(4pt) + dotstyle); \ndot((26.49537898620796,-32.41095716497108),dotstyle); \nlabel(\"$P^*$\", (26.731478090939614,-31.78423500810928), NE * labelscalefactor); \ndot((26.546217827874187,-43.85610541783429),dotstyle); \nlabel(\"$X^*$\", (26.791807253952417,-43.246775980541614), NE * labelscalefactor); \ndot((36.37047814841509,-42.65136283108624),linewidth(4pt) + dotstyle); \nlabel(\"$Y^*$\", (36.62546082503913,-43.16085104631118), SE * labelscalefactor); \ndot((29.91682665685946,-45.21872059466098),linewidth(4pt) + dotstyle); \nlabel(\"$T$\", (30.17024038266932,-44.75500505586165), NE * labelscalefactor); \nclip((xmin,ymin)--(xmin,ymax)--(xmax,ymax)--(xmax,ymin)--cycle); \n /* end of picture */\n[/asy][/asy]\n\n\n\nSomebody please check my solution."
+        },
+        {
+            "author": {
+                "name": "GrantStar",
+                "id": 430450
+            },
+            "post_number": 69,
+            "attachments": [],
+            "date": {
+                "str": "Feb 3, 2024, 7:32 AM",
+                "year": 2024,
+                "month": 2,
+                "day": 3,
+                "hour": 7,
+                "minute": 32,
+                "formatted": "03.02.2024 07:32"
+            },
+            "text": "Me: ihatemath123, you should do 2018 g2\nihatemath123: I think i've already done that, isnt it a one liner?\nMe: What????? Is this the problem ur thinking of [proceeds to read problem]\nihatemath123: yeah\nMe: AAAAAAAAAAAAA\n\nProjective > elem\n\nLet $D=YM\\cap PX$ and $E=XM\\cap PY$. Note $DXYE$ is cyclic.\n\nClaim: $AP$, $DE$, and $XY$ concur at $T$.\nProof. Note that \\[-1=(BC;M\\infty)\\overset{P}{=}(X,E;M,XM\\cap AP)\\]and \\[-1=(CB;M\\infty)\\overset{P}{=}(Y,D;M,DY\\cap AP).\\]The prism lemma finishes. $\\blacksquare$\n\nThen, we can say the following which finishes.\n\nClaim: $A$ is the miquel point of $DXYE$.\nProof. It suffices to show $M$ inverts to $A$. By Brokard, the polar of $M$ is line $PT$ or $AP$, so the inverse of $M$ lies on $AP.$ Moreover, if $BC$ hits $(DXYE)$ at $P,Q$ the butterfly theorem gives $M$ is the midpoint of $PQ$. Thus $OM$ is the perpendicular bisector $BC$ so $M$ is sent to $OM\\cap AP$, which is $A$ as $AB=AC$. $\\blacksquare$\n\nThis finishes as $APDE$ is cyclic so $TY\\cdot TX=TE\\cdot TD=TA\\cdot TP$."
+        },
+        {
+            "author": {
+                "name": "shendrew7",
+                "id": 1053834
+            },
+            "post_number": 70,
+            "attachments": [],
+            "date": {
+                "str": "Feb 19, 2024, 1:47 AM",
+                "year": 2024,
+                "month": 2,
+                "day": 19,
+                "hour": 1,
+                "minute": 47,
+                "formatted": "19.02.2024 01:47"
+            },
+            "text": "The angle condition tells us that $(BMX)$ and $(CMY)$ congruent by LOS, so if we suppose they intersect for a second time at $N$, the two circles are symmetric about $MN$. From here, we can see\n\\[\\angle PAN = \\angle PYN = \\angle PXN = 90 \\implies APXYN \\text{ cyclic.} \\quad \\blacksquare\\]"
+        },
+        {
+            "author": {
+                "name": "dolphinday",
+                "id": 386242
+            },
+            "post_number": 72,
+            "attachments": [],
+            "date": {
+                "str": "May 24, 2024, 7:19 PM",
+                "year": 2024,
+                "month": 5,
+                "day": 24,
+                "hour": 19,
+                "minute": 19,
+                "formatted": "24.05.2024 19:19"
+            },
+            "text": "Solved with cursed_tangent1434(who also did the asy).\nLet $Z = (BXM) \\cap AM$. Note that $Z \\in (PAX)$ since $\\measuredangle XZA = \\measuredangle XZM = \\measuredangle XBM = \\measuredangle XPA$. We also have $Z \\in (CYM)$ since $\\angle CYM = \\angle BXM = \\angle BZM = \\angle MZC$. Since $\\angle ZMC = \\angle ZYC = \\angle ZYP = ZAP = 90^\\circ$ we have $Z \\in (PAY)$ and it follows that $X$, $Y \\in (PAZ)$ as desired.\n\n[asy][asy]\nimport geometry;\nsize(10cm);\ndefaultpen(fontsize(9pt));\n\npen pri; pri=RGB(24, 105, 174);\npen sec; sec=RGB(217, 165, 179);\npen tri; tri=RGB(126, 123, 235);\npen fil=invisible;\npen sfil=invisible;\npen tfil=invisible;\n\npair A,B,C,X,Y,P,Z,M;\n\npair A = dir(90);\npair B = dir(210);\npair C = dir(330);\npair M = midpoint(B--C);\nP=A-1;\nZ=(0, -1);\npair X = intersectionpoints(circle(B,M,Z),line(P,B))[0];\npair Y = intersectionpoints(circle(C,M,Z),line(P,C))[1];\n\nfilldraw((path)(A--B--C--cycle), white+0.1*pri, pri);\ndraw(A--P);\ndraw(circumcircle(B,M,Z), sec+dashed);\ndraw(circumcircle(Z,M,C), sec+dashed);\ndraw(P--X);\ndraw(P--C);\ndraw(A--Z);\nfilldraw(circumcircle(A,X,Y), tfil, tri);\n\n\ndot(\"$A$\",A,dir(90));\ndot(\"$B$\",B,dir(210));\ndot(\"$C$\",C,dir(260));\ndot(\"$M$\",M,dir(210));\ndot(\"$P$\",P,dir(180));\ndot(\"$X$\",X,dir(260));\ndot(\"$Y$\",Y,dir(260));\ndot(\"$Z$\",Z,dir(260));\n[/asy][/asy]"
+        },
+        {
+            "author": {
+                "name": "EpicBird08",
+                "id": 474135
+            },
+            "post_number": 73,
+            "attachments": [],
+            "date": {
+                "str": "May 25, 2024, 6:29 PM",
+                "year": 2024,
+                "month": 5,
+                "day": 25,
+                "hour": 18,
+                "minute": 29,
+                "formatted": "25.05.2024 18:29"
+            },
+            "text": "Hmmmm\n\nBy the Law of Sines, note that $(BMX)$ and $(CMY)$ have the same radius, so their radical axis by symmetry is just the perpendicular bisector of $BC,$ which $A$ lies on. Let the two circles intersect again at point $N.$ Note that $\\measuredangle PXN = \\measuredangle BXN = \\measuredangle BMN = 90^\\circ$ and similarly $\\measuredangle PYN = 90^\\circ.$ We also know that $\\measuredangle PAN = 90^\\circ$ since $AP \\parallel BC.$ Thus $$\\measuredangle PXN = \\measuredangle PAN = \\measuredangle PYN = 90^\\circ,$$which implies the result."
+        },
+        {
+            "author": {
+                "name": "lnzhonglp",
+                "id": 555305
+            },
+            "post_number": 74,
+            "attachments": [],
+            "date": {
+                "str": "Jun 6, 2024, 10:03 AM",
+                "year": 2024,
+                "month": 6,
+                "day": 6,
+                "hour": 10,
+                "minute": 3,
+                "formatted": "06.06.2024 10:03"
+            },
+            "text": "Let $(BMX)$ meet line $AM$ at $G$. Then $\\angle BXM = \\angle BGM = \\angle MGC = \\angle MYC$, so $MGYC$ is cyclic. We have that $\\angle PXG = \\angle PAG = 90^\\circ$, so $PAGX$ is cyclic. Similarly, $\\angle PXG = \\angle PAG = 90^\\circ$, so $PAYG$ is cyclic. Therefore, $X$ and $Y$ both lie on the circumcircle of $PAG$, so $PAXY$ is cyclic."
+        },
+        {
+            "author": {
+                "name": "fearsum_fyz",
+                "id": 1139545
+            },
+            "post_number": 75,
+            "attachments": [],
+            "date": {
+                "str": "Jun 26, 2024, 8:40 PM",
+                "year": 2024,
+                "month": 6,
+                "day": 26,
+                "hour": 20,
+                "minute": 40,
+                "formatted": "26.06.2024 20:40"
+            },
+            "text": "Claim:  The circumcircles of $\\Delta{BMX}$ and $\\Delta{CMY}$ intersect on $\\overrightarrow{\\rm AM}$.\nProof: Let $D'$ be the second intersection of these circles. We have to show that $A$ is on $MD'$, the radical axis, so it would suffice to show that $A$ has equal powers with respect to $(BMX)$ and $(CMY)$. However, by the extended law of sines in $\\Delta{BMX}$ and $\\Delta{CMY}$, they have equal circumradii. Hence it is only required to show that $AE^2 = AF^2$ where $E$ and $F$ are the circumcenters of $\\Delta{BMX}$ and $\\Delta{CMY}$. Notice that $ME = MF$ (equal circumradii) and $\\angle{AME} = 90^{\\circ} + \\angle{BME} = 90^{\\circ} + \\angle{CMF} = \\angle{AMF}$, so $\\Delta{AME} \\cong \\Delta{AMF}$by SAS, hence $AE = AF$ as desired.\n\nNow let us call this intersection $D$. Let $\\measuredangle$ denote directed angles modulo $180^{\\circ}$.\nNotice that $\\measuredangle{ADX} = \\measuredangle{MDX} = \\measuredangle{MBX} = \\measuredangle{MBP} = \\measuredangle{APX}$, hence $A, P, X, D$ are concyclic.\nSimilarly, $A, P, Y, D$ are concyclic.\nHence, $A, P, X, Y$ are concyclic as desired."
+        },
+        {
+            "author": {
+                "name": "P2nisic",
+                "id": 734707
+            },
+            "post_number": 76,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/7/f/2a52695d26d67230af2de7d83c4e31fdb14b4f.png",
+                    "name": "IMO SL 2018 G2.png"
+                }
+            ],
+            "date": {
+                "str": "Jul 2, 2024, 4:27 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 2,
+                "hour": 16,
+                "minute": 27,
+                "formatted": "02.07.2024 16:27"
+            },
+            "text": "\n\nNeothehero wrote:\nLet $ABC$ be a triangle with $AB=AC$, and let $M$ be the midpoint of $BC$. Let $P$ be a point such that $PB<PC$ and $PA$ is parallel to $BC$. Let $X$ and $Y$ be points on the lines $PB$ and $PC$, respectively, so that $B$ lies on the segment $PX$, $C$ lies on the segment $PY$, and $\\angle PXM=\\angle PYM$. Prove that the quadrilateral $APXY$ is cyclic.\n\n\nMake the circles $(BXM),(CYM)$ then since $\\angle PXM=\\angle PYM$ and $MB=MC$ we get that the two circle are equal.\nLet $F=(MBX)\\cap (MCY)$ then we have that $\\angle MBF=\\angle MCF$ so $A,M,F$ are collinear.\n\nNow $\\angle PXF=180-\\angle BMF=180-90=90=\\angle PYF=\\angle PAF$ so $A,P,X,Y,F$ lie on the same circle."
+        },
+        {
+            "author": {
+                "name": "AngeloChu",
+                "id": 606205
+            },
+            "post_number": 77,
+            "attachments": [],
+            "date": {
+                "str": "Jul 6, 2024, 3:02 AM",
+                "year": 2024,
+                "month": 7,
+                "day": 6,
+                "hour": 3,
+                "minute": 2,
+                "formatted": "06.07.2024 03:02"
+            },
+            "text": "construct circles $BXM$ and $CYM$\nthey intersect on $AM$ since $BXM=CYM$ and $BM=CM$\nlet that point be $O$\nwe also have that $PAM=AMB=AMC=CYO=BXO$ since cyclic quadrilaterals exist and $BMOX$ and $CMOY$ are cyclic\nthen, $APXO$ and $APYO$ are cyclic, and $X$ and $Y$ both lie on circle $APO$\nthus, $APXY$ are concyclic"
+        },
+        {
+            "author": {
+                "name": "Martin2001",
+                "id": 228163
+            },
+            "post_number": 78,
+            "attachments": [],
+            "date": {
+                "str": "Aug 17, 2024, 2:52 AM",
+                "year": 2024,
+                "month": 8,
+                "day": 17,
+                "hour": 2,
+                "minute": 52,
+                "formatted": "17.08.2024 02:52"
+            },
+            "text": "Let $K= \\overline{MY} \\cap \\overline{PB}, L=\\overline{MX} \\cap \\overline {PC}.$ Then $A$ is the Miquel point of cyclic quadrilateral $YXKL$ by butterfly. Therefore $APXY$ is also cyclic$.\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "kotmhn",
+                "id": 1107138
+            },
+            "post_number": 79,
+            "attachments": [],
+            "date": {
+                "str": "Sep 18, 2024, 11:08 PM",
+                "year": 2024,
+                "month": 9,
+                "day": 18,
+                "hour": 23,
+                "minute": 8,
+                "formatted": "18.09.2024 23:08"
+            },
+            "text": "Let $P = XM \\cap PC \\text{ } Q = YM \\cap PB \\text{ and } Z = (BXM) \\cap AM$\n\nBy the given angle We get that $XPQY$ is cyclic. Observe that by reim's we have $PAZX$ cyclic.\n\nAlso, as $ABC$ is isosceles so is $BZC$ then we have\n\\[ \\measuredangle MYC = \\measuredangle BXM = \\measuredangle BZM = \\measuredangle MZC\\]Where the last equality is due to the isosceles condition. So $YCMZ$ is cyclic hence\n\\[ \\measuredangle ZYP = \\measuredangle ZYC = \\measuredangle ZMC = 90^{\\circ} = \\measuredangle ZAP\\]Hence we get that $ZYAP$ is cyclic.\nCombining this with the above para we get that $PAYZX$ is cyclic proving the required result."
+        },
+        {
+            "author": {
+                "name": "Kappa_Beta_725",
+                "id": 1102284
+            },
+            "post_number": 80,
+            "attachments": [],
+            "date": {
+                "str": "Oct 10, 2024, 9:56 AM",
+                "year": 2024,
+                "month": 10,
+                "day": 10,
+                "hour": 9,
+                "minute": 56,
+                "formatted": "10.10.2024 09:56"
+            },
+            "text": "Inversion +  Harmonics! What else can one ask for?\n\nInvert about $P$ with radius $\\sqrt{PB\\cdot PC}$ then reflect about the angle bisector of $BPC$. Observe that $M*$ is the intersection of the symmedian and the circumcircle of $(PB^*C^*)$, lines $X^*M^*$ and $Y^*M^*$ are reflections over the symmedian and $X^*\\in PB^*$ and $Y^* \\in PC^*$. Let $\\ell$ be the line through $M^*$ perpendicular to $PM^*$. Observe that we need to prove that we need to prove that $X^*Y^*\\cap PP$ is the same as $X^*Y^* \\cap \\ell$. Observe that $(X^*Y^*\\cap PP,   X^*Y^* \\cap PM^*; X^*, Y^*)\\overset{P}{=} (B^*C^* \\cap PP, BC \\cap PM^*; B^*, C^* )=-1$ (harmonic quadrilateral) and $(X^*Y^*\\cap \\ell,   X^*Y^* \\cap PM^*; X^*, Y^*)=-1$ (angle bisector). $\\blacksquare$\n\nEdit: As it turns out this question could have been angle chased +Pop. But I think I have forgotten to do both of those things."
+        },
+        {
+            "author": {
+                "name": "Saucepan_man02",
+                "id": 771140
+            },
+            "post_number": 81,
+            "attachments": [],
+            "date": {
+                "str": "Oct 31, 2024, 6:37 AM",
+                "year": 2024,
+                "month": 10,
+                "day": 31,
+                "hour": 6,
+                "minute": 37,
+                "formatted": "31.10.2024 06:37"
+            },
+            "text": "Here are few proofs:\n\nProof-1: (Angle-Chase)\nLet $Z = (BMX) \\cap (CMY)$ with $Z \\neq M$. Note that: $(BMZX)$ is cyclic and $AP \\parallel BM$ which implies $APXZ$ to be cyclic. Similarly, $APYZ$ is also cyclic. Therefore, $APXYZ$ is cyclic and we are done.\n\nProof-2: (Config-Geo)\n\nLet $S=MX \\cap CY$ and $T=MY \\cap BX$. Note that: $STXY$ is cyclic. Extend $BC$ into chord $B'C'$ of circle $(STXY)$ and $O$ denote the center of $(STXY)$. As $M$ is midpoint of $BC$, by Butter-fly theorem $M$ is the midpoint of $B'C'$. Therefore, $OM \\perp BC$ and $OM \\perp AP$.\nNotice that: $A$ is the Miquel point of quadrilateral $STXY$ which implies $APXY$ to be cyclic and we are done."
+        },
+        {
+            "author": {
+                "name": "ezpotd",
+                "id": 490479
+            },
+            "post_number": 82,
+            "attachments": [],
+            "date": {
+                "str": "Dec 5, 2024, 7:50 PM",
+                "year": 2024,
+                "month": 12,
+                "day": 5,
+                "hour": 19,
+                "minute": 50,
+                "formatted": "05.12.2024 19:50"
+            },
+            "text": "Let $(BXM), (CYM)$ meet at $K$. I claim $(PK)$ contains $A,X,Y$, it is easy to see that $\\angle PXM = \\angle PYM$ implies $\\angle BXM = \\angle CYM$ implies $\\angle BKM = \\angle CKM$, so $K$ lies on the perpendicular bisector of $BC$, and so does $A$, so $AK \\perp BC$ and thus $AK \\perp PA$, as desired. Likewise, this implies $KM \\perp BC$, so $\\angle PXK = \\angle BXK = 180 - \\angle BMK = 90$, likewise $\\angle PYK = 90$, so we are done."
+        },
+        {
+            "author": {
+                "name": "SimplisticFormulas",
+                "id": 1130604
+            },
+            "post_number": 83,
+            "attachments": [],
+            "date": {
+                "str": "Dec 7, 2024, 4:49 PM",
+                "year": 2024,
+                "month": 12,
+                "day": 7,
+                "hour": 16,
+                "minute": 49,
+                "formatted": "07.12.2024 16:49"
+            },
+            "text": "Solution:\nLet $PB \\cap \\odot (APY)=X\u2019 \\neq P$. Let $AM \\cap \\odot (APY)= N \\neq A$.\nNote that $\\angle PAN=90=\\angle PX\u2019N=\\angle BMN$, so $BMX\u2019N$ must be cyclic. Also, $\\angle PYN=\\angle CYN=\\angle CMN$, which gives us that $YCMN$ is also cyclic. Now finally note that $ \\angle PX\u2019M=\\angle BX\u2019M=\\angle BNM=\\angle CNM=\\angle CYM=\\angle PYM=\\angle PXM$, so $X\u2019 \\equiv X$, and we are done. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "lelouchvigeo",
+                "id": 1101380
+            },
+            "post_number": 84,
+            "attachments": [],
+            "date": {
+                "str": "Dec 11, 2024, 9:28 AM",
+                "year": 2024,
+                "month": 12,
+                "day": 11,
+                "hour": 9,
+                "minute": 28,
+                "formatted": "11.12.2024 09:28"
+            },
+            "text": "Nice problem, took me some time  \nSol[hide]Let $Z$ be the $P$ antipode in $(PAX)$. Observe $AMZ$ are collinear. Since $PA$ is parallel to $BC$\n$BMZX$ are concylic points , since $\\angle BMZ= \\angle BXZ $. From this $\\angle BXM = \\angle BZM = \\angle CZM $ Since $Z$ lies on perpendicular bisector of $BC$.\nWe can observe that $MCYZ$ are concylic points which $\\implies$ that $APXY$ are cyclic\nWe are done[/hide]"
+        }
+    ]
+}

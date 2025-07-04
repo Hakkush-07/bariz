@@ -1,0 +1,372 @@
+{
+    "source": "USAMO 2022/5",
+    "tags": [
+        "combinatorics",
+        "algebra",
+        "function",
+        "USAMO"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "AwesomeYRY",
+                "id": 315365
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 24, 2022, 9:00 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 24,
+                "hour": 21,
+                "minute": 0,
+                "formatted": "24.03.2022 21:00"
+            },
+            "text": "A function $f: \\mathbb{R}\\to \\mathbb{R}$ is essentially increasing if $f(s)\\leq f(t)$ holds whenever $s\\leq t$ are real numbers such that $f(s)\\neq 0$ and $f(t)\\neq 0$.\n\nFind the smallest integer $k$ such that for any 2022 real numbers $x_1,x_2,\\ldots , x_{2022},$ there exist $k$ essentially increasing functions $f_1,\\ldots, f_k$ such that \\[f_1(n) + f_2(n) + \\cdots + f_k(n) = x_n\\qquad \\text{for every } n= 1,2,\\ldots 2022.\\]"
+        },
+        {
+            "author": {
+                "name": "pad",
+                "id": 177844
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Mar 24, 2022, 9:04 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 24,
+                "hour": 21,
+                "minute": 4,
+                "formatted": "24.03.2022 21:04"
+            },
+            "text": "The answer is $11 = \\lceil \\log_2(2022) \\rceil$.\n\nProof of bound: Take a strictly decreasing sequence $(x_1,\\ldots,x_{2022})$ which never hits $0$. Suppose there existed working functions $f_1,\\ldots,f_{10}$. Define $v(n) = (f_1(n),\\ldots,f_{10}(n))$. Simply consider which of these are zero and which are nonzero in the tuple, and that's a binary string of zero/nonzero. Since there are only $2^{10}<2022$ possible binary strings, by pigeonhole two must repeat. Suppose $v(n_1)$ and $v(n_2)$ have the same zero/nonzero pattern, WLOG $n_1<n_2$. Let $I=\\{i \\in [1,10]: v(n_1)[i]\\not=0\\}$. (The set $I$ is non-empty since if it was empty, then $f_i(n_1)=0$ for each $i$, so $x_{n_1}=0$, contradiction to assumption.) For $i\\in I$, we have $f_i(n_1)\\not = 0$ and $f_i(n_2)\\not = 0$, so $f_i(n_1) \\le f_i(n_2)$ since $f_i$ is essentially increasing. Now summing,\n\\[ \\sum_{i=1}^{10} f_i(n_1)=\\sum_{i\\in I}f_i(n_1) \\le \\sum_{i\\in I} f_i(n_2) = \\sum_{i=1}^{10} f_i(n_2) \\implies x_{n_1}\\le x_{n_2}. \\]But $\\vec{x}$ is strictly decreasing and $n_1<n_2$, contradiction.\n\nConstruction: We will prove a stronger claim which finishes by simply taking the first $2022$ values for $m=11$: For any integer $m\\ge 2$, reals $x_1,\\ldots,x_{2^m-1}$ are fixed. There exist essentially increasing functions $f_1,\\ldots,f_m$ for which $f_1(n)+\\cdots+f_m(n)=x_n$ for all $n\\in [1,2^m-1]$. We induct on $m$, base case of $m=1$ very easy. The main idea for the induction step is illustrated in the following example for $m=4$:\n\\[ \n\\begin{tabular}{ c|c|c|c|c|c| } \n$n$&$x_n$&$f_1(n)$&$f_2(n)$&$f_3(n)$&$f_4(n)$ \\\\ \\hline\n1 & $x_1$ & ~ & ~ & ~ & 0 \\\\ \\hline\n2 & $x_2$ & ~ & ~ &  ~& 0 \\\\ \\hline\n3 & $x_3$ & ~ & ~ &  ~ & 0 \\\\ \\hline\n4 & $x_4$ & ~ & ~ & ~& 0 \\\\ \\hline\n5 & $x_5$ & ~ & ~ & ~& 0 \\\\ \\hline\n6 & $x_6$ & ~ & ~ & ~& 0 \\\\ \\hline\n7 & $x_7$ & ~ & ~ & ~& 0 \\\\ \\hline\n8 & $x_8$ & $A$ & $2A$ & $4A$ & $-7A+x_8$ \\\\ \\hline\n9 & $x_9$ & $0$ & $2A$ & $4A$ & $-6A+x_9$ \\\\ \\hline\n10 & $x_{10}$ & $A$ & $0$ & $4A$ & $-5A+x_{10}$ \\\\ \\hline\n11 & $x_{11}$ & $0$ & $0$ & $4A$ & $-4A+x_{11}$ \\\\ \\hline\n12 & $x_{12}$ & $A$ & $2A$ & $0$ & $-3A+x_{12}$ \\\\ \\hline\n13 & $x_{13}$ & $0$ & $2A$ & $0$ & $-2A+x_{13}$ \\\\ \\hline\n14 & $x_{14}$ & $A$ & $0$ & $0$ & $-1A+x_{14}$ \\\\ \\hline\n15 & $x_{15}$ & $0$ & $0$ & $0$ & $x_{15}$ \\\\ \\hline\n\\end{tabular}\n\\]Fill in the blank table using the same values from the induction for $m-1$. Make the rightmost values in the first half of the table all $0$. Then the sum of these rows is the same. Make $A$ a real number larger than $100$ times the absolute value of all numbers in the inductive table above. Second half of rows: Fill in multiples of $A$ based on the binary representation of $2^m-1-n$ for row $n$. Then make the rightmost value $-(2^m-1-n)A+x_n$. Hence the sum is $x_n$ on row $n$ for each $n$. And it is easy to see that the columns are all essentially increasing -- the last is since $A$ is massive, and the rest are since they are essentially increasing in the first half by induction and then all are $0$ or an insanely large constant value.\n\nRemarks[hide]The idea is that what really matters is where the 0's are. With experimentation one can realize that this is what matters. Now basically the idea is that there should be ``enough freedom'' that all that matters is the zero/nonzero pattern. This is what motivates the construction -- make it work after making all possible zero/nonzero patterns occur.\n\nCondensed main idea to prove 10 fails: by proving that you cannot repeat a pattern of zero/nonzero by taking a strictly decreasing (x_i) sequence. Then at most 2^10-1=1023 x\u2019s can be done, which is less than 2022.\n\nCondensed construction for 11: think of it as a table. do an inductive construction by putting the last column of the first half of rows as 0, and repeating the induction table in the first half of rows. Then in the second half of rows do a binary construction.[/hide]"
+        },
+        {
+            "author": {
+                "name": "CANBANKAN",
+                "id": 426410
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Mar 24, 2022, 9:05 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 24,
+                "hour": 21,
+                "minute": 5,
+                "formatted": "24.03.2022 21:05"
+            },
+            "text": "Sketch: $n$ max is $2^k-1$. You can prove this by dividing the $x_j$ into $f_k(j)=0$, $f_k(j)\\ne 0$, and one freebie caused by $f_k(j)=x_j$, which allows everything else to be 0 and this to be removed.\n\nAnyways, first I show $2^k$ doesn't work with $k$ functions. I claim any $x_1>x_2>\\cdots>x_{2^k}>0$ works. We induct on $k$, with the base case $k=1$ being clear with $x_1=10, x_2=-1$. Let $y_t=x_t-f_k(t)$\n\nInductive Step: let $A$ be the set of $t$ such that $f_k(t)=0$. We have $\\sum\\limits_{j=1}^{k-1} f_j(t)=y_t=x_t$ for all $t\\in A$. Since $x_t$ is decreasing as $t$ increases in $a$, $|A|\\le 2^{k-1}-1$ by inductive hypothesis.\n\nLet $B$ be the set of $t$ such that $f_k(t)\\ne 0$. There exists at most one $t$ such that $y_t=0$ because $y_t$ is strictly decreasing. Therefore we are left with at least $2^k-2^{k-1}-1+1=2^{k-1}$ numbers for $k-1$, which doesn't work.\n\nNow I show $2^k-1$ works with $k$ functions. We do the iterative algorithm: keep a set of intervals. Initially we have an interval of length $2^k-1$. The idea is to divide and conquer on intervals.\n\nFor an interval with $2^l-1$ elements, call $a_1, \\cdots, a_{2^l-1}$, we make $f_l(a_1)=\\cdots=f_l(a_{2^{l-1}-1})=0$, $f_l(a_{2^{l-1}})\\le \\cdots \\le f_l(a_{2^l-2})< -5000C 2^l$ for some sufficiently large $C$. Note $f_l(a_{2^l-1})$ is out of the picture because we can set $f_1(a_{2^l-1})=\\cdots=f_{l-1}(a_{2^l-1})=0$ We can guarantee after dividing the interval, into two intervals $L,R$, if $t\\in L, u\\in R$ then $\\sum\\limits_{j=1}^{m} f_j(t) < \\sum\\limits_{j=1}^{m} f_j(u)$ for any $m<l$.\n\nBasically, you have $2^{k-l}$ sorted intervals of $2^l-1$ elements at a time and you divide and conquer.\n\nIn the end, $l=1$ so we have $2^{k-1}-1$ numbers out of the picture (0's) and not out of the picture numbers are monotonically increasing. One function $f_1$ suffices."
+        },
+        {
+            "author": {
+                "name": "adamov1",
+                "id": 226061
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Mar 24, 2022, 9:19 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 24,
+                "hour": 21,
+                "minute": 19,
+                "formatted": "24.03.2022 21:19"
+            },
+            "text": "Very beautiful problem, probably my favorite on the test.\n\nReplace $2022$ with $n$, the answer is $1+\\lfloor \\log_2 n\\rfloor$, so that for $2022$ the answer is $k=11$.\n\nTo show that $k\\ge 1+\\lfloor \\log_2 n\\rfloor$ is required, consider $x_m=-m$ for $1\\le m\\le n$. Suppose that there exist $\\lfloor\\log_2 n\\rfloor$ essentially increasing functions $f_1,\\dots, f_{\\lfloor\\log_2 n\\rfloor}$ satisfying the condition of the problem. For each $1\\le m\\le n$, let $S_{m}$ be the set of $i$ for which $f_i(m)\\not= 0$. Note that there cannot be $m$ such that $S_m=\\emptyset$, because then $f_1(m)+\\dots+f_{\\lfloor\\log_2n\\rfloor}(m)=0\\not=-m$. Thus the $S_i$ are nonempty subsets of $\\{1,\\dots,\\lfloor\\log_2n\\rfloor\\}$.\n\nBy the pigeonhole principle, there exist distinct $1\\le u<v\\le n$ such that $S_u=S_v$, since $n>2^{\\lfloor\\log_2n\\rfloor}-1$. This implies that for every $1\\le i\\le \\lfloor\\log_2n\\rfloor$, $f_i(u)\\le f_i(v)$, since they are either both $0$ in which case the inequality is obvious, or both nonzero in which case the inequality follows from the essentially increasing property. Adding these inequalities for all $1\\le i\\le\\lfloor\\log_2n\\rfloor$ yields that $x_u\\le x_v$, in contradiction with the fact that $-u>-v$. Thus at least $1+\\lfloor\\log_2 n\\rfloor$ functions are required.\n\nThe remainder of the solution is motivated by the construction for $x_m=-m$. Clearly it suffices to provide a construction for $n$ of the form $2^j-1$, for which $1+\\lfloor\\log_2n\\rfloor=j$.\n\nMotivating Construction[hide]Here we give a construction for $x_m=-m$. Analyzing the above argument, we see that the $S_m$ must all be distinct and furthermore, that every possible nonempty subset of $\\{1,\\dots,j\\}$ is achieved as some $S_m$. A natural way to achieve this is to have $S_m$ correspond to the binary representation of $m$, which yields the following construction for $x_m=-m$:\n\n\\[f_i(m)=\\begin{cases}\n-2^{i-1}&\\text{if the $i$th least significant bit of $m$ is $1$}\\\\\n0&\\text{otherwise}\n\\end{cases}\n\\]\nClearly we then have that for all $1\\le m\\le n=2^j-1$ that $f_1(m)+\\dots+f_j(m)=-m$, as desired. We can directly achieve $k=j+1$ for all $x_1,\\dots, x_n$ from this construction, by multiplying the above construction by a large positive constant $C$, and then letting $f_{j+1}(m)=Cm+x_m$, which will be increasing for sufficiently large $C$. To go from $k=j+1$ to $k=j$ we have to do a bit of work.[/hide]\n\nWe will show by induction on $j$ that given real numbers $x_1,\\dots, x_n$ with $n=2^j-1$, there exist $j$ essentially increasing functions $f_i$ such that $f_1(m)+\\dots+f_j(m)=x_m$ for all $1\\le m\\le n$.\n\nThe base case of $j=1$ is obviously given by just $f_1(1)=x_1$. Now suppose that we have shown the claim for $n=2^{j-1}-1$, then we will show it for $n=2^j-1$. First, note by the inductive hypothesis that there exist $j-1$ essentially increasing functions $f_1',\\dots, f_{j-1}'$ such that, for all $2^{j-1}+1\\le m\\le 2^j-1$, $f_1'(m)+\\dots+f_{j-1}'(m)=x_m$.\n\nWe now construct our $f_i$ as follows: let $C$ be a very large positive constant. For $1\\le i\\le j-1$\n\\[f_i(m)=\n\\begin{cases}\nf_i'(m)&\\text{if $m\\ge 2^{j-1}+1$}\\\\\n-C\\cdot 2^i&\\text{if $1\\le m\\le 2^{j-1}$ and the $i$th least significant bit of $m-1$ is $1$}\\\\\n0&\\text{otherwise}\n\\end{cases}\n\\]and\n\\[\nf_j(m)=\n\\begin{cases}\n0& \\text{if $2^{j-1}+1\\le m\\le 2^j-1$}\\\\\n2C\\cdot (m-1) +x_m &\\text{if $1\\le m\\le 2^{j-1}$}\n\\end{cases}\n\\]By inspection we can see that if $C$ is sufficiently large, all of the $f_i$ will be essentially increasing. Then note that\n\\[\nf_1(m)+\\dots+f_{j-1}(m)=\n\\begin{cases}\nx_m& 2^{j-1}+1\\le m\\le 2^j-1\\\\\n-2C\\cdot (m-1)&1\\le m\\le 2^{j-1}\n\\end{cases}\n\\]so adding $f_j$ completes the construction, as desired."
+        },
+        {
+            "author": {
+                "name": "SHZhang",
+                "id": 569338
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Mar 24, 2022, 9:49 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 24,
+                "hour": 21,
+                "minute": 49,
+                "formatted": "24.03.2022 21:49"
+            },
+            "text": "What score should I expect if I proved that at least 11 functions are needed and 12 functions are enough (using a not-as-smart construction)?"
+        },
+        {
+            "author": {
+                "name": "Marinchoo",
+                "id": 522319
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Mar 24, 2022, 9:51 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 24,
+                "hour": 21,
+                "minute": 51,
+                "formatted": "24.03.2022 21:51"
+            },
+            "text": "The answer is $\\textbf{11}$.\n\nProof that $k\\geq 11$: Consider a $k\\times 2022$ table ($k$ rows and $2022$ columns) with $f_{i}(j)$ written in the cell $(i,j)$ ($i$-th row and $j$-th column). Color the cells with nonzero value black and those with zeros white.\n\n$\\textbf{Lemma:}$ We can't have two columns be identically coloured.\n$\\textbf{Proof:}$ Let $x_{1}>x_{2}>\\cdots >x_{2022}$. Assume that the $a$-th and $b$-th columns ($a<b$) be identically coloured. Then notice that $\\forall 1\\leq i\\leq k$ we have that $f_{i}(a)\\leq f_{i}(b)$. Indeed, if $f_{i}(a)=0$, then because of the coloring, $f_{i}(b)=0$ as well and since $f$ is $\\textit{essentially increasing}$, then if $f_{i}(a)\\neq 0$ and $a<b$ (because the cells have the same colour) $f_{i}(b)\\geq f_{i}(a)$. Thus we reach a contradiction:\n\\[x_{b}<x_{a}=\\sum\\limits_{i=1}^{2022} f_{i}(a)\\leq \\sum\\limits_{i=1}^{2022} f_{i}(b) = x_{b}\\]Now, going back to the problem, each column has $k$ cells and each cell can be colored in one of two ways, so there are $2^{k}$ possibilities. Notice that if we take $x_{i}\\neq 0$, the possibility of an all-white column vanishes, so in reality there are $2^{k}-1$ possibilities. The Lemma implies that $2022\\leq 2^{k}-1$, so $k\\geq 11$.\n\nProof that $k=11$ works. Here is a binary coloring for $k=4$ and $n=15$ just to get an idea and visualise things:\n$ \\begin{array}[b]{|c|c|c|c|c|}\n\\hline\n& f_{1} & f_{2} & f_{3} & f_{4}\\\\\\hline\n1 & & & & \\bullet \\\\\\hline\n2 & & & \\bullet & \\bullet \\\\\\hline\n3 & & & \\bullet & \\\\\\hline\n4 & & \\bullet & \\bullet & \\bullet \\\\\\hline\n5 & & \\bullet & & \\bullet \\\\\\hline\n6 & & \\bullet & \\bullet & \\\\\\hline\n7 & &\\bullet& &  \\\\\\hline\n8 & \\bullet & \\bullet & \\bullet & \\bullet \\\\\\hline\n9 & \\bullet & & \\bullet & \\bullet \\\\\\hline\n10 & \\bullet& \\bullet & & \\bullet \\\\\\hline\n11 & \\bullet& & & \\bullet \\\\\\hline\n12 & \\bullet & \\bullet & \\bullet & \\\\\\hline\n13 & \\bullet& & \\bullet & \\\\\\hline\n14 & \\bullet&\\bullet& &  \\\\\\hline\n15 & \\bullet & & & \\\\\\hline\n\\end{array} $\nEach column represents a function and each row - a number from $1$ to $15$ (respectively $1$ to $2022$). By ordering the colored squares in the rows as shown, we have fixed the values of the functions in the rows where there's only one black cell. After that, just pick $f_{i}(j)=2^{i}M>>0$ (for completeness, one may choose $M>\\sum\\limits |x_{i}|$) for $8\\leq j\\leq 15$ and $2\\leq i\\leq 4$ (respectively $999\\leq j\\leq 2022$) and respectively determine $f_{1}(i)$ for $8\\leq i\\leq 15$ (the $M>>0$ condition implies that $f_{1}$ is $\\textit{essentially increasing}$ and so are the other functions going down the value of $i$ as they are constant in the interval $[8,15]$). Now, do the same for $f_{2}$ in the smaller interval, pick another big constant, smaller than $M$, but still big enough to satisfy the condition $f(s)\\leq f(t)$. This gives a construction for $k=11$, so we're done ($n=15$ was considered purely for a visualisation of the idea)."
+        },
+        {
+            "author": {
+                "name": "Intelligence_Inc",
+                "id": 464560
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Mar 24, 2022, 10:17 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 24,
+                "hour": 22,
+                "minute": 17,
+                "formatted": "24.03.2022 22:17"
+            },
+            "text": "When you forget about binary and think the answer is 1012 for some dumb reason"
+        },
+        {
+            "author": {
+                "name": "MortemEtInteritum",
+                "id": 330017
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Mar 25, 2022, 1:57 AM",
+                "year": 2022,
+                "month": 3,
+                "day": 25,
+                "hour": 1,
+                "minute": 57,
+                "formatted": "25.03.2022 01:57"
+            },
+            "text": "\n\nSHZhang wrote:\nWhat score should I expect if I proved that at least 11 functions are needed and 12 functions are enough (using a not-as-smart construction)?\n\n\nDepends on what your construction is. Typically, you get points for making progress towards the \"right\" solution (construction for 11, in this case); you usually don't get points for making progress towards a separate goal (constructing 12) if it doesn't help with the main goal."
+        },
+        {
+            "author": {
+                "name": "Serena_Xu",
+                "id": 751604
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Mar 25, 2022, 2:24 AM",
+                "year": 2022,
+                "month": 3,
+                "day": 25,
+                "hour": 2,
+                "minute": 24,
+                "formatted": "25.03.2022 02:24"
+            },
+            "text": "Can I get some point if I prove $k=12$ works but $k=11$ doesn't :yaw:"
+        },
+        {
+            "author": {
+                "name": "tigershark22",
+                "id": 281224
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Mar 25, 2022, 3:59 AM",
+                "year": 2022,
+                "month": 3,
+                "day": 25,
+                "hour": 3,
+                "minute": 59,
+                "formatted": "25.03.2022 03:59"
+            },
+            "text": "\n\nadamov1 wrote:\nWe now construct our $f_i$ as follows: let $C$ be a very large positive constant. For $1\\le i\\le j-1$\n\\[f_i(m)=\n\\begin{cases}\nf_i'(m)&\\text{if $m\\ge 2^{j-1}+1$}\\\\\n-C\\cdot 2^i&\\text{if $1\\le m\\le 2^{j-1}$ and the $i$th least significant bit of $m-1$ is $1$}\\\\\n0&\\text{otherwise}\n\\end{cases}\n\\]and\n\\[\nf_j(m)=\n\\begin{cases}\n0& \\text{if $2^{j-1}+1\\le m\\le 2^j-1$}\\\\\n2C\\cdot (m-1) +x_m &\\text{if $1\\le m\\le 2^{j-1}$}\n\\end{cases}\n\\]By inspection we can see that if $C$ is sufficiently large, all of the $f_i$ will be essentially increasing. Then note that\n\\[\nf_1(m)+\\dots+f_{j-1}(m)=\n\\begin{cases}\nx_m& 2^{j-1}+1\\le m\\le 2^j-1\\\\\n-2C\\cdot (m-1)&1\\le m\\le 2^{j-1}\n\\end{cases}\n\\]so adding $f_j$ completes the construction, as desired.\n\n\nDANG IT DUDE! I had almost this exact solutoin but couldn't figure out the details in test. I knew something like this would work ("
+        },
+        {
+            "author": {
+                "name": "amuthup",
+                "id": 214404
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Mar 25, 2022, 6:17 AM",
+                "year": 2022,
+                "month": 3,
+                "day": 25,
+                "hour": 6,
+                "minute": 17,
+                "formatted": "25.03.2022 06:17"
+            },
+            "text": "The answer is $\\boxed{11}.$\n\n$\\emph{Proof of Minimality:}$\nAssume $k\\le 10,$ and choose a strictly decreasing sequence $x_1,\\dots x_{2022}.$\n\nFor each $n\\in\\{1,\\dots,2022\\},$ let $S_n$ denote the set of all $i$ such that $f_i(n)\\neq 0.$ Since $S_n\\subseteq\\{1,\\dots,k\\}$ for all $n,$ there are only $2^k\\le 1024$ choices for each $S_n.$ Thus, by Pigeonhole, $S_a=S_b$ for some $a<b.$\n\nThis means that for all $i,$ one of the following is true:\n\n$f_i(a)=f_i(b)=0$\n$f_i(a)\\ne 0,f_i(b)\\ne 0,$ which implies $f_i(a)\\le f_i(b).$\n\nTherefore, $$\\sum_{i}f_i(a)\\le\\sum_{i}f_i(b),$$or $x_a\\le x_b.$\n\nThis contradicts the fact that $\\{x_i\\}$ is strictly decreasing.\n\n$\\emph{Construction:}$\nSay a sequence is $\\emph{doubly decreasing}$ if both the sequence and its first difference sequence are decreasing. We first show that $k=1+\\lfloor\\log_2(n)+1\\rfloor$ suffices if $\\{x_i\\}$ is doubly decreasing. We induct on $n;$ the base case is clear.\n\nNote that $\\{x_1,x_3,\\dots,\\}$ is doubly decreasing, so we can inductively construct $f_i(1),f_i(3),\\dots.$ Then, set $f_i(2)=f_i(1),f_i(4)=f_i(3),$ and etc. Finally, define $$f_{k+1}(1)=0,f_{k+1}(1)=x_{1}-x_{2},$$$$f_{k+1}(3)=0,f_{k+1}(4)=x_{3}-x_{4},$$$$\\vdots$$Clearly, $f_{k+1}$ is essentially increasing, and the sum condition is satisfied.\n\nNow, consider an arbitrary sequence $\\{x_i\\}.$ Choose $m$ sufficiently large, and create $f_1,\\dots,f_k$ for $\\{2^m,2^{m-1},\\dots,2^{m-n+1}\\}.$ Then, increment $f_1$ as follows: $$f_1(1)\\to f_1(1)+(x_1-2^m),$$$$f_1(2)\\to f_1(2)+(x_2-2^{m-1}),$$$$\\vdots$$If $m$ is large enough, then $f_1$ will still be essentially increasing. Moreover, the new sums will be $x_1,\\dots,x_n,$ as desired."
+        },
+        {
+            "author": {
+                "name": "L567",
+                "id": 554221
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Mar 25, 2022, 12:08 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 25,
+                "hour": 12,
+                "minute": 8,
+                "formatted": "25.03.2022 12:08"
+            },
+            "text": "Very nice problem!\n\nIn general with $k$ functions, we can achieve a maximum of upto $2^k - 1$ real numbers $x_i$. The problem is better thought of as trying to sort the $x_i$ into eventually something that is essentially increasing. Consider ignoring $f_k(n)$ and replacing $x_n \\rightarrow x_n - f_k(n)$, after doing this $k-1$ times, we want the sequence to be essentially increasing.\n\nFor the construction, do it inductively, let $C$ be a very large constant. Define $f_k(n)$ to be $C$ for the second to $2^{k-1}$th number, $f(x_1) = x_1$ and define it to be $0$ on all the remaining numbers. For $x_1$, define all the other $f$'s to be $0$ on it so we can ignore it. Now by the inductive hypothesis, we can sort each group into essentially increasing order, and so we can just take $C$ big enough so nothing in the first group is ever going to be bigger than something in the second group.\n\nNow, for the bound, consider the \"first sort\", replacing $x_k \\rightarrow x_k - f_k(n)$ and divide $x_i$ into groups $Z$ and $N$ which stand for zero and nonzero respectively. Take the sequence $x_i$ to be a strictly decreasing sequence with all terms nonzero. Note that there can be at most $2^{k-1} - 1$ numbers in $Z$ by the inductive hypothesis since the numbers in $Z$ are still strictly decreasing and none of them zero. Now, there can be at most $2^{k-1}$ numbers in $N$ because it is still strictly decreasing (since $f$ on these values is strictly increasing) and at most one of them can become $0$ and hence ignorable. Therefore, there can be at most $(2^{k-1}-1) + 2^{k-1} = 2^k - 1$ numbers overall, so we're done proving the bound.\n\nSo for the problem, since $k$ functions can do at most $2^k - 1$, $10$ can only do upto $1023$ and so the minimum value is $k = 11$. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "oVlad",
+                "id": 738252
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Mar 25, 2022, 10:25 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 25,
+                "hour": 22,
+                "minute": 25,
+                "formatted": "25.03.2022 22:25"
+            },
+            "text": "Let $0>x_1>\\cdots>x_{2022}.$ For each $1\\leq n\\leq 2022,$ define the set $S_n:=\\{i:f_i(n)=0\\}\\subseteq \\{1,2,\\ldots,k\\}.$ Notice that $\\forall i,$ $x_i\\neq 0$ so $S_i\\neq \\{1,2,\\ldots,k\\}.$ Assume that $2^k\\leq 2022.$ Then, by the pigeonhole principle, there exist $a>b$ such that $S_a=S_b:=S.$ Then, note that \\[\\sum_{i=1}^kf_i(a)=x_a<x_b=\\sum_{i=1}^kf_i(b)\\implies \\sum_{i=1}^kf_i(a)-f_i(b)<0.\\]This, however, is a contradiction, because for all $i\\in S$ we have $f_i(a)-f_i(b)=0$ and for all $i\\in \\{1,2,\\ldots,k\\}\\setminus S,$ since $f_i(a)f_i(b)\\neq0$ and $a>b$ we have $f_i(a)\\leq f_i(b),$ or in other words, $f_i(a)-f_i(b)\\geq 0.$ Thus, $2^k>2022.$\n\nThe above argument holds for any $n$ instead of $2022.$ In general, the smallest $k_n$ is at least $\\lfloor\\log_2(n)\\rfloor+1.$ We will show that for all $n,$ the minimal $k_n$ is indeed $\\lfloor\\log_2(n)\\rfloor+1,$ which also implies that the answer to our problem is $11.$ Notice that it is actually enough to show that if $t=2^n-1$ then for any $t$ real numbers $x_1,x_2,\\ldots,x_t,$ there exist $n$ essentially increasing functions which satisfy the given conditions.\n\nWe prove the latter via induction: assume the claim holds for $n$. Then, for $n+1$ consider the following construction:\n\nWe choose a constant $C$. By the induction hypothesis, we can consider $n$ essentially increasing functions $f_1',f_2',\\ldots,f_n'$ which satisfy the condition for $(x_2-C,x_3-C,\\ldots, x_{2^n}-C).$ Then, let $f_1'',f_2'',\\ldots,f_n''$ be $n$ essentially increasing functions that satisfy the condition for $(x_{2^n},x_{2^n+1},\\ldots,x_{2^{n+1}-1}).$ Finally, consider $f_1,f_2,\\ldots,f_{n+1}$ as such:\n\nLet $f_1(1)=x_1,$ for $2\\leq i\\leq 2^n$ let $f_1(i)=C,$ and for $2^n+1\\leq i\\leq 2^{n+1}-1$ let $f_1(i)=0.$\nFor all other $i,$ let $f_i(1)=0$ and for all $1\\leq j\\leq 2^n-1$ let $f_i(1+j)=f_{i-1}'(j)$ and $f_i(2^n-1+j)=f_{i-1}''(j).$\n\nNotice that by the definition of our functions, for all $i$ we indeed have $f_1(i)+\\cdots+f_{n+1}(i)=x_i.$ It only remains to show that for a proper choice of $C,$ all of $f_1,f_2,\\ldots,f_{n+1}$ are essentially increasing.\n\nIf $C\\geq x_1$ then $f_1$ is essentially increasing. Now, for $i>1,$ the values of $f_i(1),f_i(2),\\ldots,f_i(2^{n+1}-1)$ are, in order \\[0,f'_{i-1}(1),f'_{i-1}(2),\\ldots,f'_{i-1}(2^{n}-1),f''_{i-1}(1),f''_{i-1}(2),\\ldots,f''_{i-1}(2^{n}-1).\\]Note that $f'_{i-1}(1),\\ldots,f'_{i-1}(2^n-1)$ and $f''_{i-1}(1),\\ldots,f''_{i-1}(2^n-1)$ are essentially increasing sequences, so if \\[\\max_{\\neq 0}(f'_{i-1}(1),\\ldots,f'_{i-1}(2^n-1))\\leq\\min_{\\neq 0}(f''_{i-1}(1),\\ldots,f''_{i-1}(2^n-1)) \\qquad (*)\\]then $0,f'_{i-1}(1),\\ldots,f'_{i-1}(2^{n}-1),f''_{i-1}(1),\\ldots,f''_{i-1}(2^{n}-1)$ is an essentially increasing sequence, or in other words $f_i$ is essentially increasing, as desired. The catch, however, is that the RHS in $(*)$ is fixed for all $i,$ but since $f'_1,f'_2,\\ldots,f'_n$ satisfy the our condition for $(x_2-C,\\ldots,x_{2^n}-C),$ the LHS will always get as small as needed for big enough $C.$\n\nTherefore, for a suitable $C,$ using the inductive hypothesis, we can indeed find $n+1$ essentially increasing functions which satisfy our condition. The base case for $n=1$ is trivial, and the induction holds. The solution is complete.\n\nAmazing problem, harder than P3 in my opinion. Gabriel Carroll ORZ"
+        },
+        {
+            "author": {
+                "name": "jj_ca888",
+                "id": 248366
+            },
+            "post_number": 17,
+            "attachments": [],
+            "date": {
+                "str": "Jun 10, 2022, 9:58 PM",
+                "year": 2022,
+                "month": 6,
+                "day": 10,
+                "hour": 21,
+                "minute": 58,
+                "formatted": "10.06.2022 21:58"
+            },
+            "text": "in test solution that i almost finished , slightly different from what people have above\n\nWithin the sequence $x_1, \\ldots , x_{2022}$, define a chunk to be a consecutive nondecreasing subsection. Denote $F(n)$ as the minimum number of functions required for $n$ chunks. Clearly, $F(1) = 1$ under any context since a chunk can always be covered by one function.\n\nIn general, say we have $x_1, \\ldots , x_{k}$ split into $\\ell \\leq k$ chunks, $C_1, \\ldots , C_\\ell$ in order from $x_1$ to $x_k$, covered by $F(\\ell)$ functions. Choose one function $f$ to be defined as follows:\n\\[f \\equiv \n\\begin{cases} \nx_i & \\text{for all $x_i \\in C_1$} \\\\\nA >> \\max{|x_i|} & \\text{for all $x_i \\in C_{2m + 2}$}\\\\\n0 & \\text{for all $x_i \\in C_{2m + 3}$}\n\\end{cases}\\]Then, $C_1$ gets entirely covered (we don't have to worry about it in the other functions, just set values to be $0$), and then each of the adjacent pairs $(C_2 - \\{A\\}, C_3), (C_4 - \\{A\\}, C_5), \\ldots$ gets combined into one chunk each, possibly with one leftover that does not get combined. Either way, that leaves $\\lceil \\tfrac{\\ell - 1}{2}\\rceil$ chunks for the remaining $F(\\ell) - 1$ functions to cover. There may be a better way to choose the first function, but that does not matter, because we now have\\[F(\\ell) \\leq 1 + F\\left(\\left\\lceil \\frac{\\ell - 1}{2}\\right\\rceil\\right).\\]Going back to the original problem, note that $2022$ $x_i$'s form at most $2022$ chunks no matter what, so our answer is\\begin{align*}\\text{min \\# functions} = F(2022) &\\leq 1 + F(1011)\\\\\n&\\leq 2 + F(505)\\\\\n&\\leq 3 + F(252)\\\\\n&\\leq 4 + F(126)\\\\\n&\\leq 5 + F(63)\\\\\n&\\leq 6 + F(31)\\\\\n&\\leq 7 + F(15)\\\\\n&\\leq 8 + F(7)\\\\\n&\\leq 9 + F(3)\\\\\n&\\leq 10 + F(1)\\\\\n&= 11\n\\end{align*}hence our answer is $\\leq 11$, and the construction for $\\lceil \\log_2(\\ell) \\rceil$ can be extrapolated from repeatedly choosing a function of the same form as $f$ as we induct down to a smaller number of chunks.\n\nNow to show the answer is $\\geq 11$, we simply choose the sequence $x_i$ to be decreasing. Suppose there were $T < 11$ functions; there would be $\\leq 1024$ different possible zero configurations across the $2022$ T-tuples $(f_1(n), \\ldots , f_T(n))$, so some two of these tuples, say for $n_1 < n_2$, must have the same zero configuration. Then, note that\\[x_{n_1} = \\sum f_i(n_1) < \\sum f_i(n_2) = x_{n_2}\\]since $n_1 < n_2$, so each individual comparison $f_i(n_1) \\leq f_i(n_2)$ can be made because either they are both $0$, or else $f_i(n_1) < f_i(n_2)$ since $n_1 < n_2$. This is contradictory to our assumption of decreasingness, so $< 11$ functions cannot be sufficient in all cases.\n\nHence, our final answer is $\\boxed{11}$, and it can be achieved through the inductive construction described in the first part of the solution."
+        },
+        {
+            "author": {
+                "name": "mela_20-15",
+                "id": 408991
+            },
+            "post_number": 18,
+            "attachments": [],
+            "date": {
+                "str": "Jul 3, 2022, 12:42 AM",
+                "year": 2022,
+                "month": 7,
+                "day": 3,
+                "hour": 0,
+                "minute": 42,
+                "formatted": "03.07.2022 00:42"
+            },
+            "text": "Nice problem, ok the answer is $k=\\lceil \\log_2(n+1) \\rceil$ .\nIt is at least that much for obvious reasons.  If ,say , $(n,n-1,...,1)$ is the sum of $k$ essentially increasing sequences then record for each slot the subset of of the $k$ sequences that have a nonzero number there , due to decreasingness the same subset cannot be recorded $2$ times and the empty subset cannot be recorded, therefore $2^k-1\\ge n$.\nNow consider a random $(2^k-1)$-tuple $(x_1,x_2,...,x_{2^k-1})$ we are going to subtract succesively $k$ essentially increasing sequences to transform it to zero.(note: i use the same letters for different numbers)\n-In the first step subtract $(x_1,M,0,M,0,...,M,0)$ for $M$ large enough such that the resulting sequence is of the form:\n$(0,y(1,1)<y(1,2),y(2,1)<y(2,2),...,y(2^{k-1}-1,1)<y(2^{k-1}-1,2))$\n-In the second step subtract  $(0,y(1,1),y(1,2),M,M,0,0,M,M,0,0,...,M,M,0,0)$ such that the resulting sequence is of the form:\n$(0,0,0,y(1,1)<y(1,2)<y(1,3)<y(1,4),...,y(2^{k-2}-1,1)<y(2^{k-2}-1,2)<y(2^{k-2}-1,3)<y(2^{k-2}-1,4))$\nIn general if after the $j$ step the sequence has the form\n$(0,0,0,...,0,y(1,1)<...<y(1,2^j),...,y(2^{k-j}-1,1)<...<y(2^{k-j}-1,2^j))$\n($2^j-1$ initial $0$'s )\nIn the $j+1$ step subtract $(0,0,...,0,y(1,1),y(1,2),...,y(1,2^j),M,M,...,M,0,0,...,0,M,M,....,M,...,0,0,...,0)$ alternating blocks of $M$ and $0$ of size $2^j$ so that the resulting sequence has the form\n$(0,0,0,...,0,y(1,1)<...<y(1,2^{j+1}),...,y(2^{k-j-1}-1,1)<...<y(2^{k-j-1}-1,2^{j+1}))$\nAfter the $k-1$ step the sequence has the form $(0,0,0,...,0,y(1,1)<...<y(1,2^{k-1}))$ which is essentially increasing so we are done."
+        },
+        {
+            "author": {
+                "name": "Iora",
+                "id": 948405
+            },
+            "post_number": 19,
+            "attachments": [],
+            "date": {
+                "str": "Sep 29, 2022, 10:23 PM",
+                "year": 2022,
+                "month": 9,
+                "day": 29,
+                "hour": 22,
+                "minute": 23,
+                "formatted": "29.09.2022 22:23"
+            },
+            "text": "Claim 1. $k \\ge 11$\nChoose a monotonically decreasing sequence $\\{x_n\\}$ such that $x_i \\neq 0$ for any $i$.Let $I_m$ be the set of indexes of functions  $\\{ f_1(m),...,f_k(m) \\}$ such that $f_i(k) \\neq 0$. Then we have\n$$ x_m=\\sum_{i=1}^k f_i(m) = \\sum_{i \\in I_m} f_i(m) \\le  \\sum_{i \\in I_{m+t}} f_i(m+t)= \\sum_{i=1}^k f_i(m+t)=x_{m+t}$$Where $t \\in \\mathbb{N}$. Which is true if $I_m=I_{m+t}$. Since $I_m$ is depended on number of functions, this motivates us to check number of possible $I_m$, which is $2^{k}$. Hence, if $k>10$, then $2^{k}> 2022$, which means  that we can choose some functions that $I_m \\neq I_{m+t}$, if $k<11$, we have $2^k<2022$, by pigeonhole principle, for any $I_m$, there is some $t$ such that $I_m=I_{m+t}$, hence $k \\ge 11. \\ \\square$\n\nNow we have to show a construction for $k=11$.\nBy induction we will prove that there exists functions $f_1,f_2,..,f_m$ satisfying the properties in question and $f_1(n)+f_2(n)+...+f_m(n)=x_n$ for all $ 1 \\le x_n \\le 2^m-1$.\nWe will divide the functions to two sets with $f_1,f_2,...,f_{m-1}$ and $f_m$. Our main idea is we will give the functions $f_1,...,f_{m-1}$ $0$ and non-$0$ values in some intervals such that makes them essentially increasing, and choosing specific $f_m$ such that their sum gives $x_n$ and apply the same construction for the remaining part of $n$\n\nFor the base case $m=1$, it is trivially true. Hence by induction hypothesis, assume our claim is true for some $k$, we will show a construction for $ 2^{k-1} \\le n \\le 2^k-1$, the remaining part will be fulled with our induction.\n\nChoose arbitrarly bigger positive real $C$.We will Chooce functions for the first set such that $f_i$ gets values $2^{i-1}C,0$ only( for  $2^{k-1} \\le n \\le 2^k-1$). Change between these values after $2^{i-1}$ times.Starting from $n=2^{k-1}$, our example for $f_3$ is $4C,4C,4C,4C,0,0,0,0,4C,...$ while for $f_1$ is $C,0,C,0,...$. Then we can define $f_m(n)=-C(2^{m}-1-n) + x_n$ ( for the same interval $n$)\n\nIn the interval $[2^{k-1},2^k-1]$, our functions are clearly essentially increasing and their   sum gives $x_n$. For the other part of the $n$, define $f_m=0$, and make similiar construction for $f_1,...,f_{m-1}$, Hence  essentially this will end and we will have a construction for $k=11. \\ \\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "Leo.Euler",
+                "id": 565875
+            },
+            "post_number": 20,
+            "attachments": [],
+            "date": {
+                "str": "Nov 24, 2023, 5:26 AM",
+                "year": 2023,
+                "month": 11,
+                "day": 24,
+                "hour": 5,
+                "minute": 26,
+                "formatted": "24.11.2023 05:26"
+            },
+            "text": "The answer is $11$. When 2022 is replaced with arbitrary $N$, the answer is $1 + \\lfloor \\log_2 N \\rfloor$.\n\nDefine \\[ \\chi(n, i) := 1 - \\textbf{1}_{f_i(n)=0}, \\]and label the lattice points $(n, i)$ in $S=[1, 2022] \\times [1, k]$ with $\\chi(n, i)$.\n\nConstruction. What we do for each $n=1, \\dots, 2022$ is that we make $f_1, f_2, \\dots,  f_{k-1}$ ``free\" so that $f_k$ is fixed. Our construction is inductive, in that we define it in a piecewise fashion on intervals of the form $[2^i, 2^{i+1})$.\n\nLet $n$ be in the interval $[2^i, 2^{i+1})$. Choose $C>\\sum_{\\ell = 1}^{2022} |x_\\ell|$. Then we take $f_j(n)/C$ to be power of $2$ corresponding to the $j$th digit from the left in the binary representation of $2^{i+1}-1-n$ when $j \\le i$, $\\frac{1}{C} \\left[x_n - \\sum_{j=1}^i f_j(n)\\right]$ when $j=i+1$, and $0$ otherwise. The construction can be seen to easily work by induction on $m$, where we consider $n \\in [1, 2^m)$ with the base case $m=1$ trivial.\n\nLower bound. Assume for contradiction that $k=10$ works. Suppose that $(x_i)$ is a nonzero, strictly decreasing sequence.\n\nClaim: No two columns of $S$ are identical.\nProof. Assume for contradiction that two columns $x=r$ and $x=s$ with $r<s$ are identical. Call $m$ cool if $\\chi(r, m) = 1$. Then for cool $m$, $f_m(r) \\le f_m(s)$, as $f$ is essentially increasing. Thus we globally sum to obtain \\[ \\sum_{m \\in [1, 10]} f_m(r) = \\sum_{m \\ \\text{cool}} f_m(r) \\le \\sum_{m \\ \\text{cool}} f_m(s) = \\sum_{m \\in [1, 10]} f_m(s). \\]However, this means that $x_r \\le x_s$, a contradiction to the assumption that $(x_i)$ is strictly decreasing.\n\n\nBy the claim, there are at most $2^{10}$ columns in $S$, but this is a contradiction since there are $2022$ columns. Thus $k \\ge 11$."
+        },
+        {
+            "author": {
+                "name": "asdf334",
+                "id": 417382
+            },
+            "post_number": 21,
+            "attachments": [],
+            "date": {
+                "str": "Nov 24, 2023, 7:40 AM",
+                "year": 2023,
+                "month": 11,
+                "day": 24,
+                "hour": 7,
+                "minute": 40,
+                "formatted": "24.11.2023 07:40"
+            },
+            "text": "OMG 17 MINUTE SOLVE (BOUND) YO. THAT FELT REALLY DARN GOOD.\n\nThe answer is $11$. Construction is pretty simple and I didn't work out the details: you essentially take a grid of $k$ rows and $2022$ columns where row $i$ and column $j$ represents the value for $f_i(j)$, and then assign zeros so that the set of the zeros' positions in each column is distinct. Then you can form $2021$ systems of equations by subtracting consecutive rows and then assign values (this should work).\n\nActually, since I gave the construction first, the solution should make some sense. Taking the said grid, we define $S_i$ for $1\\le i\\le 2022$ as the set of $1\\le \\ell\\le k$ such that $f_\\ell(i)\\neq 0$. If $S_i=S_j$ then taking $x_j<x_i$ is a contradiction. This means $2^k$ (the possible number of $S_i$) is at least $2022$, so $k\\ge 11$. Done!\n\n\nok judging from above sols maybe construction isnt that easy but WTV we GOT THE DUB."
+        },
+        {
+            "author": {
+                "name": "Leo.Euler",
+                "id": 565875
+            },
+            "post_number": 22,
+            "attachments": [],
+            "date": {
+                "str": "Nov 24, 2023, 7:47 AM",
+                "year": 2023,
+                "month": 11,
+                "day": 24,
+                "hour": 7,
+                "minute": 47,
+                "formatted": "24.11.2023 07:47"
+            },
+            "text": "\n\nasdf334 wrote:\nOMG 17 MINUTE SOLVE (BOUND) YO. THAT FELT REALLY DARN GOOD.\n\nThe answer is $11$. Construction is pretty simple and I didn't work out the details: you essentially take a grid of $k$ rows and $2022$ columns where row $i$ and column $j$ represents the value for $f_i(j)$, and then assign zeros so that the set of the zeros' positions in each column is distinct. Then you can form $2021$ systems of equations by subtracting consecutive rows and then assign values (this should work).\n\nActually, since I gave the construction first, the solution should make some sense. Taking the said grid, we define $S_i$ for $1\\le i\\le 2022$ as the set of $1\\le \\ell\\le k$ such that $f_\\ell(i)\\neq 0$. If $S_i=S_j$ then taking $x_j<x_i$ is a contradiction. This means $2^k$ (the possible number of $S_i$) is at least $2022$, so $k\\ge 11$. Done!\n\n\nok judging from above sols maybe construction isnt that easy but WTV we GOT THE DUB.\n\n\norz\nrbo took less than a sixth of the time I took"
+        },
+        {
+            "author": {
+                "name": "ihatemath123",
+                "id": 419930
+            },
+            "post_number": 24,
+            "attachments": [],
+            "date": {
+                "str": "Sep 4, 2024, 1:49 AM",
+                "year": 2024,
+                "month": 9,
+                "day": 4,
+                "hour": 1,
+                "minute": 49,
+                "formatted": "04.09.2024 01:49"
+            },
+            "text": "The answer is $k=11$ \u2014 this is clearly a minimum, since if $x_1 > \\cdots > x_{2022}$, for each $n$, the subset of $f_1 (n), \\ldots , f_k (n)$ which equals zero must be distinct.\n\nTo prove that $11$ functions is always enough, we will show recursively that $k$ functions is enough to represent $2^k-1$ reals $x_1 , \\ldots$. When $k=1$, this is obvious \u2014 for $k> 1$, here is what we do. First, we set $f_k (n) = 0$ for $n = 1,\\ldots, 2^{k-1}-1$. By our inductive hypothesis, we can select the values that $f_1 (n), \\ldots, f_{k-1} (n)$ take when $n =1, \\ldots, 2^{k-1}-1$. Next, for $n=2^{k-1}, \\ldots 2^k-1$, it is possible to choose $f_k (n)$ such that $x_n-f_k(n)$ is an arithmetic sequence of positive integers of the form\n\\[D \\left( 2^{k-1}-1 \\right), D \\left( 2^{k-1}-2 \\right), \\ldots, D, 0\\]for any sufficiently large $D$. If $D$ is sufficiently large, for each $n$, we can fix each of $f_1 (n), \\ldots, f_{k-1} (n)$ so that the nonzero functions form the binary representation of $2^k-n-1$."
+        }
+    ]
+}

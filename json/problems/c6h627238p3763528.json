@@ -1,0 +1,247 @@
+{
+    "source": "7th RMM 2015, Problem 3",
+    "tags": [
+        "combinatorics proposed",
+        "combinatorics",
+        "RMM",
+        "algebra",
+        "algebra proposed"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "socrates",
+                "id": 10045
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Feb 28, 2015, 1:51 PM",
+                "year": 2015,
+                "month": 2,
+                "day": 28,
+                "hour": 13,
+                "minute": 51,
+                "formatted": "28.02.2015 13:51"
+            },
+            "text": "A finite list of rational numbers is written on a blackboard. In an operation, we choose any two numbers $a$, $b$, erase them, and write down one of the numbers \\[\n\ta + b, \\; a - b, \\; b - a, \\; a \\times b, \\; a/b \\text{ (if $b \\neq 0$)}, \\; b/a \\text{ (if $a \\neq 0$)}.\n\\] Prove that, for every integer $n > 100$, there are only finitely many integers $k \\ge 0$, such that, starting from the list \\[ k + 1, \\; k + 2, \\; \\dots, \\; k + n, \\] it is possible to obtain, after $n - 1$ operations, the value $n!$."
+        },
+        {
+            "author": {
+                "name": "math_explorer",
+                "id": 25458
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Mar 1, 2015, 12:34 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 1,
+                "hour": 12,
+                "minute": 34,
+                "formatted": "01.03.2015 12:34"
+            },
+            "text": "We use a proof by contradiction. Fix $n$. Firstly, note that there are only finitely many sequences of operations to reduce this list of $n$ numbers to one using the given allowed operations; you pick from at most $\\binom{n}{2}$ pairs of numbers and one of $6$ operations each time, so there are far less than $\\left(6\\binom{n}{2}\\right)^{n-1}$ possible sequences. So, if there are infinitely many integers $k$ such that $n!$ can be obtained from the numbers $k + 1, \\ldots, k + n$, then at least one such sequence of operations works for infinitely many integers $k$.\n\nBut now treat $k$ as an indeterminate and apply the sequence of operations to $k+1, k+2, \\ldots, k+n$ to get a rational function $f$ of $k$. This rational function is equal to the constant $n!$ for infinitely many $k$, which means it can only be the constant polynomial $n!$.\n\nIn particular, $f(k) = n!$ for integers $k$ satisfying $-n \\leq k \\leq -1$. However:\n\nLemma. It is impossible for any sequence of operations to produce $n!$ from the list of integers $k + 1, \\ldots, k+n$ for integer $k$ such that $-n \\leq k \\leq -1$.\n\nProof. Consider the function $w$ defined as such: for a fraction $p/q$ written in lowest terms, $w(p/q) = |p| + |q|$. Then if $a$ and $b$ are combined through any operation to get $c$, we may verify that $w(c) \\leq w(a)w(b)$. So the product of $w(x)$ across all $x$ on the blackboard is nonincreasing, a monovariant. But for $k$ satisfying $-n \\leq k \\leq -1$, since $k + 1 \\leq 0$ and $k + n \\geq 0$, the initial value of this monovariant is\n\n\\begin{align*} w(k+1)w(k+2)\\cdots w(k+n) &= (|k+1|+1)(|k+2|+1)\\cdots(|k+n|+1) \\\\ &= (-k)!(k+n+1)! \\\\ &= \\frac{(n+1)!}{\\binom{n+1}{-k}} \\\\ &\\leq \\frac{(n+1)!}{n+1} \\\\ &= n!. \\end{align*}\n\nSo, since \\[w(n!) = w(n!/1) = n! + 1 > n!, \\] it is impossible to obtain $n!$ for any of the $n$ values of $k$ in the range $-n \\leq k \\leq -1$.\n\n-- end proof --\n\nUnfortunately, this is not the contradiction we want yet, because it's possible that the sequence of operations, when applied to such a list, resulted in a division by zero that was masked by some factor being cancelled from the numerator and denominator in the process of calculating $f$. Still, we are quite close. (I'm somewhat expecting there's a simple way to finish at this point that I'm overlooking...)\n\nLet's calculate $f$ by applying the sequence of operations to the list, but without ever cancelling factors from the numerator and denominator, to get a fraction of polynomials $P(k)/Q(k)$. The result has to be the constant term $n!$ after cancelling common factors as above, but since we've proved in the lemma that the operations cannot produce $n!$ for $n$ values of $k$, that means $Q(k)$ must be zero for these $n$ values. $Q(k)$ certainly can't be constantly zero because the sequence of operations still has to work for infinitely many nonnegative values of $k$, so $Q(k)$ has degree at least $n$.\n\nWe now just have to prove this is impossible. For a \"generalized rational function\" $P(x)/Q(x)$ where $P$ and $Q$ may have common factors, denote $s(P(x)/Q(x)) = \\max(\\deg P, \\deg Q)$. Then, similar to the above, verify that if two \"generalized\" rational functions $A$ and $B$ are combined with any operation to get $C$ without cancelling factors, we have $s(C) \\leq s(A) + s(B)$, so the sum of $s(F)$ across all polynomials $f$ on the blackboard is nonincreasing, a monovariant. We start with $n$ linear functions $k+i$, each of which satisfies $s(k+i) = 1$, so the initial value of the monovariant is $n$. We must produce a ratio of polynomials $P(k)/Q(k)$ where $Q$ has degree at least $n$, so $s(P(k)/Q(k)) \\geq n$. This is just barely possible. However, obviously the sequence of operations can't be \"multiply everything\", since that doesn't produce $n!$ even for $k = 1$, and the resulting ratio of polynomials has constant denominator $1$. And we can also verify that the monovariant must strictly decrease when the first operation that isn't a multiplication is applied. Therefore, there is no way to produce a ratio of polynomials where the denominator has degree at least $n$, so all of the above is impossible, and we are done."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Mar 1, 2015, 3:59 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 1,
+                "hour": 15,
+                "minute": 59,
+                "formatted": "01.03.2015 15:59"
+            },
+            "text": "\n\nmath_explorer wrote:\nI'm somewhat expecting there's a simple way to finish at this point that I'm overlooking...\n\n\nBased on what I've heard from people being in general not too happy with this problem (and I guess from you being pretty good), I'm guessing this is not the case. The consensus seems to be that the \"rational function\" idea is the only redeeming part of the solution to this problem.\n\nEDIT: To clarify, I'm trying to say that the second half of the solution is probably going to be ugly regardless of how you do it, because no one I talked to found a nice way to complete the solution after noticing the \"rational function\" part."
+        },
+        {
+            "author": {
+                "name": "MathPanda1",
+                "id": 223099
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Mar 1, 2015, 6:20 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 1,
+                "hour": 18,
+                "minute": 20,
+                "formatted": "01.03.2015 18:20"
+            },
+            "text": "How would you rate this in difficulty on the IMO?"
+        },
+        {
+            "author": {
+                "name": "mssmath",
+                "id": 146038
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Mar 1, 2015, 6:27 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 1,
+                "hour": 18,
+                "minute": 27,
+                "formatted": "01.03.2015 18:27"
+            },
+            "text": "Seems very hard for a IMO #2 but relatively easy for IMO #3 (Not nearly as hard as last year's IMO #6 and definitely no the legendary IMO #6's like 2009)"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Mar 1, 2015, 6:52 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 1,
+                "hour": 18,
+                "minute": 52,
+                "formatted": "01.03.2015 18:52"
+            },
+            "text": "\n\nmssmath wrote:\nSeems very hard for a IMO #2 but relatively easy for IMO #3 (NOWHERE near last year's IMO #6)\n\nIt is an RMM 3 \n\nI personally think this problem is comparable to (in fact slightly easier than) last year's IMO #6 though (the solution to last year's IMO #6 is just greedy, and part of the reason people didn't solve it was because it was easy to spend a lot of time on IMO 2014/5). Previous IMO #6's like 2009 and 2011 are certainly much harder than this problem, I think."
+        },
+        {
+            "author": {
+                "name": "MathPanda1",
+                "id": 223099
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Mar 1, 2015, 6:54 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 1,
+                "hour": 18,
+                "minute": 54,
+                "formatted": "01.03.2015 18:54"
+            },
+            "text": "This problem is really combinatorics? Correct me if I'm wrong, but it looks like an algebra."
+        },
+        {
+            "author": {
+                "name": "math_explorer",
+                "id": 25458
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Mar 1, 2015, 6:55 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 1,
+                "hour": 18,
+                "minute": 55,
+                "formatted": "01.03.2015 18:55"
+            },
+            "text": "...and then I see it. I'm not sure if it doesn't count as \"ugly\" any more, but it was right there all along o_O (I hope this is correct)\n\nSubstitute, say, the indeterminate $x = k + 50$. For a \"generalized rational function\" $P(x)/Q(x)$ where $P$ and $Q$ may have common factors, consider the function $v(P(x)/Q(x))$ defined as the sum of the absolute values of the coefficients of every term in $P$ and in $Q$. Verify that if two \"generalized\" rational functions $A$ and $B$ are combined with any operation to get $C$ without cancelling factors, we have $v(C) \\leq v(A)v(B)$, so the product of $v(F)$ across all rational functions $F$ on the blackboard is nonincreasing, a monovariant. (We have to avoid canceling out factors for an entirely different reason this time: doing so can increase the monovariant! e.g. canceling $x - 1$ from $x^4 - 1$ gets $x^3 + x^2 + x + 1$) If there's a sequence of operations that results in the constant $n!$ from the list $k + 1, \\ldots, k+n$ for infinitely many $k$, then it results in a generalized rational function that simplifies to the constant $n!$ when applied to the list of rational functions $x - 49, \\ldots, x + (n - 50)$. But the list has initial monovariant value $\\frac{51! \\cdot (n-48)!}{2} \\ll n! + 1$, and the rational function that would simplify to $n!$ necessarily has a term with coefficient $n!$ in its numerator, so its monovariant value would be at least $n! + 1$ and we have the contradiction we want."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Mar 1, 2015, 7:11 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 1,
+                "hour": 19,
+                "minute": 11,
+                "formatted": "01.03.2015 19:11"
+            },
+            "text": "\n\nMathPanda1 wrote:\nThis problem is really combinatorics? Correct me if I'm wrong, but it looks like an algebra.\n\n\nWe can tag it as algebra too  It's admittedly a bit of a fine line; the bounding is quite algebraic but the idea of looking at rational functions to capture the \"infinitely many\" part of the process is quite combinatorial IMO."
+        },
+        {
+            "author": {
+                "name": "mathocean97",
+                "id": 83280
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Mar 1, 2015, 10:21 PM",
+                "year": 2015,
+                "month": 3,
+                "day": 1,
+                "hour": 22,
+                "minute": 21,
+                "formatted": "01.03.2015 22:21"
+            },
+            "text": "\n\nv_Enhance wrote:\nEDIT: To clarify, I'm trying to say that the second half of the solution is probably going to be ugly regardless of how you do it, because no one I talked to found a nice way to complete the solution after noticing the \"rational function\" part.\n\n\nI disagree with v_Enhance above a lot. My solution for this problem while I took it live was rather clean. (Jack Gurev and Andrew He did the same thing I believe). Given a polynomial $P$, define $g(P)$ to the sum of the absolute value of the coefficients. It is clear that $g(P+Q) \\le g(P)+g(Q), g(PQ) \\le g(P)g(Q)$. For a rational function, define $f(P/Q) = g(P)+g(Q)$. Throughout this proof, never simplify denominators or anything.\n\nLet $S$ be the set of rational functions on the blackboard. I claim that $\\prod_{s \\in S} f(s)$ is a nonincreasing monovariant, i.e. after each operation, this value never increases. This is trivial to prove: I'll just run it through for addition ($P, Q, R, S$ are polynomials): \\begin{align*}\n f(P/Q+R/S) &= f((PS+RQ)/(QS)) \\\\\n&= g(PS+RQ)+g(QS) \\\\\n&\\le g(P)g(S)+g(R)g(Q)+g(Q)g(S) \\\\\n&\\le (g(P)+g(Q))(g(R)+g(S)) \\\\\n&= f(P/Q)f(R/S).\n\\end{align*}\nLet $s$ be the rational function on the board after $n-1$ operations. If it is identically $n!$, obviously $f(s) \\ge n!$ because even if you don't simplify, the numerator will have a coefficient at least $n!$ somewhere. So our final trick is to shift $k \\rightarrow k-\\lfloor n/2 \\rfloor$. So the funcitons on the board are now $k - \\lfloor n/2 \\rfloor + 1, k - \\lfloor n/2 \\rfloor + 2, \\dots, k - \\lfloor n/2 \\rfloor + n$. Then \\[ \\prod_{s \\in S} f(s) < ((n/2 + 3)!)^2 < n! \\] for large enough $n$. You don't really need any sort of ugly bounding."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Mar 2, 2015, 4:03 AM",
+                "year": 2015,
+                "month": 3,
+                "day": 2,
+                "hour": 4,
+                "minute": 3,
+                "formatted": "02.03.2015 04:03"
+            },
+            "text": "\n\nmathocean97 wrote:\nI disagree with v_Enhance above a lot. My solution for this problem while I took it live was rather clean. (Jack Gurev and Andrew He did the same thing I believe). Given a polynomial $P$, define $g(P)$ to the sum of the absolute value of the coefficients. ...\n\nAh, that's a lot cleaner than things I had heard. I think you're probably right; I take back what I said."
+        },
+        {
+            "author": {
+                "name": "champion999",
+                "id": 160816
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "Mar 2, 2015, 5:04 AM",
+                "year": 2015,
+                "month": 3,
+                "day": 2,
+                "hour": 5,
+                "minute": 4,
+                "formatted": "02.03.2015 05:04"
+            },
+            "text": "Jack Gurev showed me a problem similar to this, except harder.\n\nWhat is the greatest number, in terms of n, that can be created by following the procedure of the original problem?"
+        },
+        {
+            "author": {
+                "name": "gurev",
+                "id": 12933
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Mar 2, 2015, 5:37 AM",
+                "year": 2015,
+                "month": 3,
+                "day": 2,
+                "hour": 5,
+                "minute": 37,
+                "formatted": "02.03.2015 05:37"
+            },
+            "text": "My solution (which is essentially Yang's but worse)\n\nDo the reduction to a polynomial identity. Now, define the constant term of a rational function $P(k)/Q(k)$ to be the quotient of the constant terms of $P$ and $Q$ when we divide by factors of $k$ which are present on both the top and bottom. Let the function $I$ be the product over all constant terms of rational functions on the blackboard of the maximum of the absolute values of the numerator and denominator.\n\nIt is clear that multiplication and subtraction cannot increase $I$, and addition and subtraction can change it by a factor of at most $2$ because $max(|ad|+|bc|,|bd|)\\leq 2max(|a|,|b|)max(|c|,|d|)$. Therefore, at the end of the $n-1$ moves $I$ has increased by a factor of at most $2^{n-1}$.\n\nNow, perform a shift by $\\lceil n/2\\rceil$ to the left, so that our rational functions in $k$ are now rational functions in $l=k+\\lceil n/2 \\rceil$. Then if at the end $I$ is $n!$, the ratio of $I$ at the end to at the beginning is ${n \\choose {\\lceil{n/2}\\rceil}}{\\lceil{n/2}\\rceil}$. But it is a simple exercise in bounding that this is bigger than $2^{n-1}$ when $n$ is large, so we are done."
+        }
+    ]
+}

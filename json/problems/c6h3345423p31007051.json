@@ -1,0 +1,210 @@
+{
+    "source": "TSTST 2024, problem 9",
+    "tags": [
+        "rectangle",
+        "combinatorics",
+        "USA TSTST",
+        "Tstst"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "tapir1729",
+                "id": 154659
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jun 24, 2024, 9:44 PM",
+                "year": 2024,
+                "month": 6,
+                "day": 24,
+                "hour": 21,
+                "minute": 44,
+                "formatted": "24.06.2024 21:44"
+            },
+            "text": "Let $n \\ge 2$ be a fixed integer. The cells of an $n \\times n$ table are filled with the integers from $1$ to $n^2$ with each number appearing exactly once. Let $N$ be the number of unordered quadruples of cells on this board which form an axis-aligned rectangle, with the two smaller integers being on opposite vertices of this rectangle. Find the largest possible value of $N$.\n\nAnonymous"
+        },
+        {
+            "author": {
+                "name": "pikapika007",
+                "id": 615278
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jun 24, 2024, 10:06 PM",
+                "year": 2024,
+                "month": 6,
+                "day": 24,
+                "hour": 22,
+                "minute": 6,
+                "formatted": "24.06.2024 22:06"
+            },
+            "text": "400 dollars obtained"
+        },
+        {
+            "author": {
+                "name": "DottedCaculator",
+                "id": 350053
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jun 24, 2024, 10:31 PM",
+                "year": 2024,
+                "month": 6,
+                "day": 24,
+                "hour": 22,
+                "minute": 31,
+                "formatted": "24.06.2024 22:31"
+            },
+            "text": "Count increasing 2-paths which have one edge in each direction."
+        },
+        {
+            "author": {
+                "name": "awesomeguy856",
+                "id": 465970
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jun 25, 2024, 12:47 AM",
+                "year": 2024,
+                "month": 6,
+                "day": 25,
+                "hour": 0,
+                "minute": 47,
+                "formatted": "25.06.2024 00:47"
+            },
+            "text": "Answer is $\\dfrac{n^4-n^2}{12}.$\n\nConstruction is to number complete diagonals in order, such as in the following:\n[asy][asy]\nfor (int i = 0; i < 6; ++i) {\ndraw((0,i)--(5,i));\ndraw((i,0)--(i,5)); \n}\nlabel(\"1\",(0.5,0.5));\nlabel(\"2\",(1.5,1.5));\nlabel(\"3\",(2.5,2.5));\nlabel(\"4\",(3.5,3.5));\nlabel(\"5\",(4.5,4.5));\nlabel(\"6\",(0.5,1.5));\nlabel(\"7\",(1.5,2.5));\nlabel(\"8\",(2.5,3.5));\nlabel(\"9\",(3.5,4.5));\nlabel(\"10\",(4.5,0.5));\nlabel(\"11\",(0.5,2.5));\nlabel(\"12\",(1.5,3.5));\nlabel(\"13\",(2.5,4.5));\nlabel(\"14\",(3.5,0.5));\nlabel(\"15\",(4.5,1.5));\nlabel(\"16\",(0.5,3.5));\nlabel(\"17\",(1.5,4.5));\nlabel(\"18\",(2.5,0.5));\nlabel(\"19\",(3.5,1.5));\nlabel(\"20\",(4.5,2.5));\nlabel(\"21\",(0.5,4.5));\nlabel(\"22\",(1.5,0.5));\nlabel(\"23\",(2.5,1.5));\nlabel(\"24\",(3.5,2.5));\nlabel(\"25\",(4.5,3.5));\n[/asy][/asy]\n\nclarity for later on[hide]Since none of the numbers 1-5, 6-10, etc. lie on the same row or column in this construction, we can consider them to be the same number when counting rectangles, as we only care about the ranking of adjacent corners within each rectangle.\n\nSo a simplification of the construction is as follows:\n[asy][asy]\nfor (int i = 0; i < 6; ++i) {\ndraw((0,i)--(5,i));\ndraw((i,0)--(i,5)); \n}\nlabel(\"1\",(0.5,0.5));\nlabel(\"1\",(1.5,1.5));\nlabel(\"1\",(2.5,2.5));\nlabel(\"1\",(3.5,3.5));\nlabel(\"1\",(4.5,4.5));\nlabel(\"2\",(0.5,1.5));\nlabel(\"2\",(1.5,2.5));\nlabel(\"2\",(2.5,3.5));\nlabel(\"2\",(3.5,4.5));\nlabel(\"2\",(4.5,0.5));\nlabel(\"3\",(0.5,2.5));\nlabel(\"3\",(1.5,3.5));\nlabel(\"3\",(2.5,4.5));\nlabel(\"3\",(3.5,0.5));\nlabel(\"3\",(4.5,1.5));\nlabel(\"4\",(0.5,3.5));\nlabel(\"4\",(1.5,4.5));\nlabel(\"4\",(2.5,0.5));\nlabel(\"4\",(3.5,1.5));\nlabel(\"4\",(4.5,2.5));\nlabel(\"5\",(0.5,4.5));\nlabel(\"5\",(1.5,0.5));\nlabel(\"5\",(2.5,1.5));\nlabel(\"5\",(3.5,2.5));\nlabel(\"5\",(4.5,3.5));\n[/asy][/asy][/hide]\n\nTo bound this, consider triples of cells such that exactly two are aligned on each axis (basically an L shape of any size and orientation). Call such a triple an elbow if the corner cell of the triple is either larger than or smaller than both the other two cells.\n\nWe will bound the number of elbows.\n\nFor each cell $c$ in the grid, let $f(c)$ denote the number of cells in its column smaller than it, and $g(c)$ be the number of cells in its row smaller than it.\n\nThen the number of elbows with $c$ as the corner cell is exactly $$f(c)g(c)+(n-1-f(c))(n-1-g(c)).$$\nBy considering each column, it is clear that the number of times $f(c)=k$ for $0\\le k\\le n-1$ is exactly $n$ times. (Consider the relative ordering of numbers within each column.) The same is true for $g(c).$\n\nSo the total number of elbows over all $c$ is\n\\begin{align*}\n&\\sum_c f(c)g(c)+(n-1)^2-(n-1)(f(c)+g(c))+f(c)g(c)\\\\\n&= n^2(n-1)^2-(n-1)\\sum_c (f(c)+g(c)) +2\\sum_c f(c)g(c)\\\\\n\\end{align*}\nBy rearrangement inequality, this value is maximized when $f(c)=g(c)$ for all $c.$ (This is why equality holds in our maximum construction.)\n\nThus the maximum number of elbows is exactly\n\\begin{align*}\n&n^2(n-1)^2-(n-1)\\cdot(n^2(n-1))+n\\cdot\\frac{(n-1)n(2n-1)}3\\\\\n&=\\frac{n^2(n-1)(2n-1)}3\\\\\n\\end{align*}\nNow consider the number of rectangles asked for in the problem, and let this be $x.$ Then there are $\\binom{n}2^2-x$ nondesired rectangles.\n\nEach of the desired rectangles contains exactly 4 elbows, while the nondesired rectangles contain exactly 2 elbows.\n\nThus, $$4x+2\\left(\\binom{n}2^2-x\\right)\\le\\frac{n^2(n-1)(2n-1)}3.$$\nSo $$x\\le\\frac{n^2(n-1)(2n-1)}6-\\frac{n^2(n-1)^2}4=\\frac{n^4-n^2}{12},$$as desired. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "ayeen_izady",
+                "id": 935611
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jun 25, 2024, 12:58 AM",
+                "year": 2024,
+                "month": 6,
+                "day": 25,
+                "hour": 0,
+                "minute": 58,
+                "formatted": "25.06.2024 00:58"
+            },
+            "text": "@above what a great solution!"
+        },
+        {
+            "author": {
+                "name": "amuthup",
+                "id": 214404
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jun 25, 2024, 4:44 AM",
+                "year": 2024,
+                "month": 6,
+                "day": 25,
+                "hour": 4,
+                "minute": 44,
+                "formatted": "25.06.2024 04:44"
+            },
+            "text": "Call a rectangle $\\emph{good}$ if its two smallest integers are on opposite vertices.\n\nLet $M$ be the number of ordered triples of distinct squares $(Q_1,P,Q_2)$ such that $P$ and $Q_1$ are in the same row, $P$ and $Q_2$ are in the same column, the the number in $P$ is less than the numbers in $Q_1$ and $Q_2.$\n\nFor each good rectangle, exactly $2$ of its $4$ sets of three consecutive vertices correspond to valid triples. For each non-good rectangle, exactly $1$ does. Thus, $M=2N+\\binom{n}{2}^2-N=N+\\binom{n}{2}^2.$\n\nOn the other hand, the number of triples with a given $P$ is equal to the product of the row \"ranking\" of $P$ (i.e. the number of squares in its row with greater numbers) and the column \"ranking\" of $P$ (i.e. the number of squares in its column with greater numbers). Also, exactly $n$ squares have row ranking $i$ for any $0\\leq i\\leq n-1$, and exactly $n$ squares have column ranking $i$ for any $0\\leq i\\leq n-1.$ So by the rearrangement inequality, $$M\\leq n\\cdot 0^2+n\\cdot 1^2+\\dots+n\\cdot (n-1)^2=\\frac{n^2(n-1)(2n-1)}{6}.$$\nThus, $$N\\leq M-\\binom{n}{2}^2=\\frac{n^2(n^2-1)}{12}.$$This is constructed by just labeling the diagonals in order."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jun 27, 2024, 12:09 AM",
+                "year": 2024,
+                "month": 6,
+                "day": 27,
+                "hour": 0,
+                "minute": 9,
+                "formatted": "27.06.2024 00:09"
+            },
+            "text": "after many hours of thinking about this problem I have concluded it is absolutely trivial\n\nThe answer is $\\frac{n^2(n^2-1)}{12}$.\n\nWe minimize the number of rectangles that don't work instead. Note that each of these rectangles has exactly two vertices whose values are between their two neighboring vertices', while working rectangles have none. Thus, between any pair of cells sharing a row or column draw an arrow from the smaller to the larger; the number of directed paths $v_1 \\to v \\to v_2$ is twice the number of bad rectangles.\n\nIn each row (resp. column) there's a vertex with \"row-indegree\" $i$ for all $0 \\leq i \\leq n-1$, and \"row-outdegree\" is equal to $n-1$ minus \"row-indegree\". Let $x_{ij}$ and $y_{ij}$ denote the row and column indegrees of cell $(i,j)$ for $1 \\leq i,j \\leq n$, so we have $\\{x_{ik}\\}_k=\\{y_{kj}\\}_k=\\{0,\\ldots,n-1\\}$ and the quantity we're counting is $\\sum_{1 \\leq i,j \\leq n} x_{ij}y_{ij}+(n-1-x_{ij})(n-1-y_{ij})=\\sum_{1 \\leq i,j \\leq n} (n-1)^2-(n-1)(x_{ij}+y_{ij})+2x_{ij}y_{ij}$. Maximizing this clearly amounts to maximizing $2\\sum x_{ij}y_{ij}$ (actually these expressions are equal lmao), which by rearrangement is $n\\sum_{i=0}^{n-1} i(n-1-i)=\\frac{n^2(n-1)(n-2)}{12}$ (achieved when $x_{ij}+y_{ij}=n-1$), so the quantity we're counting is at least $\\frac{n^2(n-1)(n-2)}{6}$ and the number of good rectangles is at most $\\frac{n^2(n-1)^2}{4}$ minus this or $\\frac{n^2(n^2-1)}{12}$ as desired.\n\nFor a construction color by diagonal; it's easy to see that this fits the rearrangement equality case"
+        },
+        {
+            "author": {
+                "name": "math_comb01",
+                "id": 590560
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jul 8, 2024, 3:57 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 8,
+                "hour": 15,
+                "minute": 57,
+                "formatted": "08.07.2024 15:57"
+            },
+            "text": "Very Nice.\nWe claim that the answer is $n^2(n^2-1)/12$ achieved by diagonal type construction; that is, $1,2, \\cdots n$ in center diagonal $n+1,n+2 \\cdots$ in the following diagonal and continue in similar fashion.\nLet $f(i,j)$ denote the number of cells in row $j$ less than $C_{i,j}$ and similarly we define $g(i,j)$ for columns.  Define $L$ to be three cells $C_{i,j},C_{k,j},C_{i,k}$ such that $C_{i,k},C_{i,j},C_{k,j}$ is neither in increasing or decreasing order, we count the number of $L$ in the grid, which evidently equal to $\\sum f(i,j)g(i,j)+(n-1-f(i,j))(n-1-g(i,j))$, considering each row/column we know that the number of times $f(i,j)$ appears in $n$, and so the sum becomes $n^2(n-1)^2-(n-1)\\sum f(i,j)+g(i,j) + \\quad + \\sum 2f(i,j)g(i,j)$ which is clearly maximized when all $f(i,j)=g(i,j)$ which gives the same answer as desired."
+        },
+        {
+            "author": {
+                "name": "Martin2001",
+                "id": 228163
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Sep 21, 2024, 5:54 PM",
+                "year": 2024,
+                "month": 9,
+                "day": 21,
+                "hour": 17,
+                "minute": 54,
+                "formatted": "21.09.2024 17:54"
+            },
+            "text": "In each row and column, draw an arrow for each pair of squares in the row and and column pointing from large to small. Let the row indegree and the column indegree be the number of arrows pointing to that square in that row and column, respectively. Note that for every rectangle that doesn't work there are exactly $2$ paths in arrows from one corner to another. For a rectangle that works there are obviously none. Therefore we try to minimize the number of paths of length $2$ on the arrows.\nNote that in each row each indegree from $0$ to $n-1$ inclusive must be assigned to a square. Same for columns. Let the row indegree and column indegree for an arbitrary square be $a_i,b_i,$ respectively.\nThen we are finding the minimum $a_i(n-1-b_i)+b_i(n-1-a_i)=(a_i+b_i)(n-1)-2a_ib_i.$ Summing over all possible $a_i,b_i$ for all rows is obviously $2\\cdot n\\cdot \\frac{n(n-1)}{2},$\nso the first term is $n^2(n-1)^2.$ As we want to maximize the sum of all $a_ib_i,$ by the rearrangement inequality we have that the maximum is when all $a_i=b_i.$\nAs this is $n$ times the sum of squares from $1$ to $(n-1)^2,$ which is $\\frac{(n^2(n-1)(2n-1))}{6}.$ Therefore by subtracting $\\frac 12(n^2(n-1)^2-\\frac{(n^2(n-1)(2n-1))}{3})$ from $\\frac{n^2(n-1)^2}{4},$ our answer is $$\\boxed{\\frac{n^2(n-1)(n+1)}{12}}.$$Construction is just having the smallest $n$ numbers be on the diagonal from lower left to top right, the next $n$ numbers being on the smaller diagonal to the immediate left of that main diagonal and the lower right corner, the next $n$ numbers being on the next diagonal to the immediate left of the previous diagonal and the remaining numbers not fitting in that diagonal on the diagonal on the immediate left of that lower right corner, and so on$.\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "N3bula",
+                "id": 1055493
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Sep 28, 2024, 3:55 AM",
+                "year": 2024,
+                "month": 9,
+                "day": 28,
+                "hour": 3,
+                "minute": 55,
+                "formatted": "28.09.2024 03:55"
+            },
+            "text": "I claim the answer is $\\frac{n^4-n^2}{12}$, for a cell $k$ let $f(k)$ denote the coloumn indegree and $g(k)$ denote the row indegree, and let $C$ be the\nset of cells, than the number of rectangles which are not of the form is at least half the number of bend shapes which are increasing. This is equal to:\n\\[\\sum_{i\\in C}(n-f(i)-1)g(i)+(n-g(i)-1)f(i)\\]Which by rearrangement inequality is minimsed when $f(i)=g(i)$, thus giving us our minimum."
+        },
+        {
+            "author": {
+                "name": "HamstPan38825",
+                "id": 560465
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Oct 27, 2024, 6:24 AM",
+                "year": 2024,
+                "month": 10,
+                "day": 27,
+                "hour": 6,
+                "minute": 24,
+                "formatted": "27.10.2024 06:24"
+            },
+            "text": "Really beautiful and perfectly placed at #9. The answer is $\\frac 1{12} n^2(n+1)(n-1)$ rectangles.\n\nProof of Bound: We consider pivots, or cells $a, b, c$ such that $a$ and $b$ share a row, $b$ and $c$ share a column, and $b > a$ and $b>c$.\n\nClaim: There are at most $\\frac 16n^2(n-1)(2n-1)$ pivots.\n\nProof: For each cell $(i, j)$, denote by $a_{ij}$ the number of cells in the same row as $(i, j)$ with lesser value, and denote $b_{ij}$ to be the same number for the column. The number of pivots is given by the sum of $a_{ij}b_{ij}$ across all cells $(i, j)$. Observe that for any index $i$,\n\\[\\{a_{i1}, a_{i2}, \\dots, a_{in}\\} = \\{0, 1, 2, \\dots, n-1\\} = \\{b_{i1}, b_{i2}, \\dots, b_{in}\\}\\]so by the Rearrangement inequality,\n\\[\\sum_{j=1}^n a_{in}b_{in} \\leq \\sum_{j=1}^n j^2 = \\frac 16n(n-1)(2n-1).\\]Summing across all columns yields the result. $\\blacksquare$\n\nSuppose that there are $x$ rectangles that satisfy the condition. Then among the vertices of each of these $x$ rectangles, we can find exactly two pivots; conversely, among the vertices of any of the $y$ remaining rectangles, we can find precisely one pivot. If there are $P$ pivots, it follows that\n\\begin{align*}\nx &= (x+2y) - (x+y) = P - {n \\choose 2}^2 \\\\\n&\\leq \\frac 16n^2(n-1)(2n-1) - \\frac 14 n^2(n-1)^2 = \\frac 1{12} n^2(n+1)(n-1)\n\\end{align*}as required.\n\nConstruction: We just need the bound in the claim to be tight. A valid construction (among many) is to take the number in position $(i, j)$ to be $i + n(j-i) \\pmod {n^2}$; see the $n=5$ case as an illustration:\n\\[\\begin{tabular}{ccccc}\n1 & 6 & 11 & 16 & 21 \\\\\n22 & 2 & 7 & 12 & 17 \\\\\n18 & 23 & 3 & 8 & 13 \\\\\n14 & 19& 24 & 4 & 9 \\\\\n10 & 15 & 20 & 25 & 5\n\\end{tabular}\\]"
+        }
+    ]
+}

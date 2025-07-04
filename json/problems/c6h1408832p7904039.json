@@ -1,0 +1,138 @@
+{
+    "source": "2017 China TST 4 Problem 3",
+    "tags": [
+        "combinatorics",
+        "set theory",
+        "Quadratic Residues",
+        "China TST"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "HuangZhen",
+                "id": 328962
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 22, 2017, 5:55 PM",
+                "year": 2017,
+                "month": 3,
+                "day": 22,
+                "hour": 17,
+                "minute": 55,
+                "formatted": "22.03.2017 17:55"
+            },
+            "text": "Find the numbers of ordered array $(x_1,...,x_{100})$ that satisfies the following conditions:\n($i$)$x_1,...,x_{100}\\in\\{1,2,..,2017\\}$;\n($ii$)$2017|x_1+...+x_{100}$;\n($iii$)$2017|x_1^2+...+x_{100}^2$."
+        },
+        {
+            "author": {
+                "name": "angiland",
+                "id": 80442
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Mar 22, 2017, 7:30 PM",
+                "year": 2017,
+                "month": 3,
+                "day": 22,
+                "hour": 19,
+                "minute": 30,
+                "formatted": "22.03.2017 19:30"
+            },
+            "text": "The key idea is to use the identity\n$$4(x_1^2+x_2^2+x_3^2+x_4^2) = (x_1+x_2+x_3+x_4)^2 + (x_1+x_2-x_3-x_4)^2 + (x_1-x_2+x_3-x_4)^2 + (x_1-x_2-x_3+x_4)^2.$$This allows us to replace the conditions with $2017|y_1+ \\dots + y_{25}$ and $2017|y_1^2 + \\dots + y_{100}^2$. Iterating this procedure, we can reduce it to $2017|a+b+c+d$ and $2017|a^2+4b^2+4c^2+16d^2+z_1^2+ \\dots + z_{96}^2$. The rest should be relatively easy."
+        },
+        {
+            "author": {
+                "name": "62861",
+                "id": 62861
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Mar 29, 2017, 6:03 PM",
+                "year": 2017,
+                "month": 3,
+                "day": 29,
+                "hour": 18,
+                "minute": 3,
+                "formatted": "29.03.2017 18:03"
+            },
+            "text": "@angiland: Can you elaborate more please? I don't see how it works.\n\nSolution[hide]Interpret the $x_i$ as residue classes modulo $2017$. Let $\\omega = e^{2 \\pi i / 2017}$. Say that a $100$-tuple $(x_1, \\dots, x_{100})$ is smooth if it satisfies the conditions.\n\nObserve that\n\\[\\sum_{a, b} \\omega^{a(x_1^2 + \\dots + x_{100}^2) + b(x_1 + \\dots + x_{100})} = \\begin{cases*} 2017^2 & if $(x_1, \\dots, x_{100})$ is smooth\\\\ 0 & otherwise, \\end{cases*}\\]where $a$ and $b$ range over all residue classes modulo $2017$.\n\nThus, the desired count is equal to\n\\begin{eqnarray*}\n& & \\frac{1}{2017^2} \\sum_{a, b} \\sum_{x_1, \\dots, x_{100}} \\omega^{a(x_1^2 + \\dots + x_{100}^2) + b(x_1 + \\dots + x_{100})}\\\\\n& = & \\frac{1}{2017^2} \\sum_{a, b} \\left(\\sum_{x} \\omega^{ax^2 + bx}\\right)^{100},\n\\end{eqnarray*}where $x$ ranges over all residues modulo $2017$.\n\nThus, for each $a$ and $b$, it suffices to find $\\left(\\sum_{x} \\omega^{ax^2 + bx}\\right)^{100}$.\n\nFirst, we deal with the case $a = 0$. In this case, we wish to find $\\left(\\sum_{x} \\omega^{bx}\\right)^{100}$, which is $2017^{100}$ if $b = 0$ and $0$ otherwise.\n\nNow, suppose $a \\neq 0$, and let $s = \\sum_{x} \\omega^{ax^2 + bx}$; this becomes\n\\[s = \\sum_{x} \\omega^{ax^2 + bx} = \\omega^{-\\frac{b^2}{4a}} \\sum_{x} \\omega^{a(x + \\frac{b}{2a})^2} = \\omega^{-\\frac{b^2}{4a}} \\sum_{x} \\omega^{ax^2}.\\]\nNow, we see that\n\\[s^2 = \\omega^{-\\frac{b^2}{2a}} \\sum_{x, y} \\omega^{a(x^2 + y^2)}.\\]\nClaim. For each residue $t$ modulo $2017$, the number of solutions to $x^2 + y^2 = t$ is $4033$ if $t = 0$ and $2016$ otherwise.\n\nProof. Well-known; will edit in later if requested.\n\nThus, we see that $\\sum_{x, y} \\omega^{a(x^2 + y^2)} = 4033 + \\sum_{x \\neq 0} 2016 \\omega^x = 2017$, so $\\sum_{x} \\omega^{ax^2} = \\pm \\sqrt{2017}$. This means that\n\\[\\left(\\sum_{x} \\omega^{ax^2 + bx}\\right)^{100} = \\left(\\omega^{-\\frac{b^2}{4a}} \\sum_{x} \\omega^{ax^2}\\right)^{100} = \\omega^{-\\frac{25b^2}{a}} 2017^{50}.\\]Thus, we see that\n\\begin{eqnarray*}\n& & \\frac{1}{2017^2} \\sum_{a, b} \\left(\\sum_{x} \\omega^{ax^2 + bx}\\right)^{100}\\\\\n& = & \\frac{1}{2017^2} \\sum_{b} \\left(\\sum_{x} \\omega^{bx}\\right)^{100} + \\frac{1}{2017^2} \\sum_{\\substack{a, b \\\\ a \\neq 0}} \\left(\\sum_{x} \\omega^{ax^2 + bx}\\right)^{100}\\\\\n& = & \\frac{2017^{100}}{2017^2} + \\frac{1}{2017^2} \\sum_{\\substack{a, b \\\\ a \\neq 0}} \\omega^{-\\frac{25b^2}{a}} 2017^{50}\\\\\n& = & 2017^{98} + 2017^{48} \\sum_{\\substack{a, b \\\\ a \\neq 0}} \\omega^{ab^2}\\\\\n& = & 2017^{98} + 2017^{48} \\sum_{a \\neq 0} 1 + 2017^{48} \\sum_{\\substack{a, b \\\\ a \\neq 0, b \\neq 0}} \\omega^{ab^2}\\\\\n& = & 2017^{98} + 2017^{48} \\cdot 2016 + 2017^{48} \\sum_{b \\neq 0} -1\\\\\n& = & 2017^{98},\n\\end{eqnarray*}so the number of smooth $100$-tuples is $2017^{98}$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "angiland",
+                "id": 80442
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Mar 29, 2017, 9:37 PM",
+                "year": 2017,
+                "month": 3,
+                "day": 29,
+                "hour": 21,
+                "minute": 37,
+                "formatted": "29.03.2017 21:37"
+            },
+            "text": "Very nice solution Canton. My solution is to use the identity\n$$4(x_1^2+x_2^2+x_3^2+x_4^2) = (x_1+x_2+x_3+x_4)^2 + (x_1+x_2-x_3-x_4)^2 + (x_1-x_2+x_3-x_4)^2 + (x_1-x_2-x_3+x_4)^2.$$We now define $y_1 = x_1 + x_2 + x_3 + x_4$, $y_2 = x_1 + x_2 - x_3 - x_4$, $y_3 = x_1 - x_2 + x_3 - x_4$, $y_4= x_1 - x_2 - x_3 + x_4$, $y_5 = x_5 + x_6 + x_7 + x_8$, etc etc. Then the two conditions become\n$$ 2017 | y_1 + y_5 + y_9 + \\dots + y_{97} $$and $$2017 | y_1^2 + \\dots + y_{100}^2.$$This pair of conditions is drastically simpler than the original, because only $25$ variables appear in the first condition. Furthermore, the linear transformations involved are bijective, so we can simply count the number of tuples $(y_1, \\dots, y_{100})$. We can iterate this reduction procedure to further reduce the number of variables appearing in the first condition, until $2017|a+b+c+d$ and $2017|a^2+4b^2+4c^2+16d^2+z_1^2+ \\dots + z_{96}^2$. This last pair of conditions is sufficiently easy to work out by brute force."
+        },
+        {
+            "author": {
+                "name": "NewBeginning",
+                "id": 382972
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Mar 7, 2018, 4:01 AM",
+                "year": 2018,
+                "month": 3,
+                "day": 7,
+                "hour": 4,
+                "minute": 1,
+                "formatted": "07.03.2018 04:01"
+            },
+            "text": "Hi,\n\nQuote:\nClaim. For each residue $t$ modulo $2017$, the number of solutions to $x^2 + y^2 = t$ is $4033$ if $t = 0$ and $2016$ otherwise.\n\nProof. Well-known; will edit in later if requested.\n\n\nI was wondering how to prove this.\n\nThanks"
+        },
+        {
+            "author": {
+                "name": "djmathman",
+                "id": 102024
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Mar 7, 2018, 4:41 AM",
+                "year": 2018,
+                "month": 3,
+                "day": 7,
+                "hour": 4,
+                "minute": 41,
+                "formatted": "07.03.2018 04:41"
+            },
+            "text": "(Credit goes to the AMSP NT3 notes for reminding me of some of the details of this argument.)\n\nIt is easy to check $t=0$, so assume $t\\neq 0$.  First remark that the number of solutions to $x^2-y^2\\equiv t\\pmod p$ is $p-1$ upon rewriting as $(x-y)(x+y)\\equiv t\\pmod p$.  Since the number of solutions to $x^2\\equiv a\\pmod p$ is $1+(\\tfrac ap)$ (just case on whether $a$ is a quadratic residue or not), we obtain \\[p - 1 = N(x^2 - y^2 = t) = \\sum_y\\left[1 + \\left(\\frac{t + y^2}p\\right)\\right] = p + \\left(\\frac{-1}p\\right)\\sum_y\\left(\\frac{-t-y^2}p\\right),\\]which rearranges to $\\textstyle\\sum_y(\\tfrac{-t-y^2}p) = -(\\tfrac{-1}p) = -(-1)^{(p-1)/2}$.  Now the number of solutions to $x^2 + y^2 = -t$ is by a similar argument equal to \\[\\sum_y\\left[1 + \\left(\\frac{-t-y^2}p\\right)\\right] = p + \\sum_y\\left(\\frac{-t-y^2}p\\right) = p - (-1)^{(p-1)/2}.\\]Plugging in $p=2017$ gives the desired."
+        },
+        {
+            "author": {
+                "name": "HKIS200543",
+                "id": 221335
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Apr 2, 2018, 8:21 PM",
+                "year": 2018,
+                "month": 4,
+                "day": 2,
+                "hour": 20,
+                "minute": 21,
+                "formatted": "02.04.2018 20:21"
+            },
+            "text": "Main idea is the same as Canton's but with details nontrivially different.\nSolution[hide]We'll generalise to an arbitrary prime $p$.\nThis is simply the case $p=2017$.\n\nSay that an ordered tuple that satisfies the above three conditions is \"cool.\"We shall use a classical roots of unity filter to count the number of cool-tuples. Let $\\omega = e^{\\frac{2 \\pi i }{p}}$ and $N$ be the total number of cool ordered tuples.\n\nThe key observation is that\n\\[ \\sum_{(0 \\leq a,b \\leq p-1} \\omega^{b(x_1+x_2+\\dots+x_{100}) + a (x_1^2 + x_2^2 + \\dots + x_{100}^2 )} = \n            \\begin{cases} \n            p^2 &\\text{ if $(x_1, x_2, \\dots x_{100})$ is cool } \\\\\n            0 &\\text{ otherwise.} \n            \\end{cases} \n        \\]This follows from summing the terms of a geometric sequence.\n\nFrom the above observation, we see that\n\\[ p^2 \\cdot N = \\sum_{(x_1, x_2, \\dots, x_n)} \\sum_{0 \\leq a,b \\leq p-1} \\omega^{b(x_1+x_2+\\dots+x_{100}) + a (x_1^2 + x_2^2 + \\dots + x_{100}^2 )} .\\]Swapping sums makes it easier to factor:\n\\[ p^2N = \\sum_{0 \\leq a,b, \\leq p-1} \\left( \\sum_{x=0}^{p-1} \\omega^{ax^2+bx} \\right)^{100} .\\]We deal with the edge case $a=0$ first.  If $b$ is nonzero, then $1+\\omega^b+\\omega^{2b}+\\dots+\\omega^{(p-1)b}=0$.        On the other hand if $b=0$, then the sum evaluates to $p$.\n\nHence\n\\[ p^2 N = p^{100} + \\sum_{\\substack{ 1 \\leq a \\leq p-1 \\\\ 0 \\leq b \\leq p-1}} \\left( \\sum_{x=0}^{p-1} \\omega^{ax^2+bx} \\right)^{100} . \\]In an effort to relate the inner sums to Gauss sums, we complete the square.\n\\[ p^2N = \\sum_{b=0}^{p-1}   \\sum_{a=1}^{p-1}\\omega^{\\frac{-25b^2}{a^2}} \\left(\\sum_{x=0}^{p-1} \\omega^{a(x+\\frac{b}{2a})^2} \\right)^{100}. \\]Since $\\omega$ is a primitive $p$th root of unity,\n\\[\\sum_{x=0}^{p-1} \\omega^{a(x+\\frac{b}{2a})^2} = \\sum_{x=0}^{p-1} \\omega^{ax^2}. \\]For $a$ not divisible by $p$, define $G(a)=\\sum_{x=0}^{p-1} \\omega^{ax^2}$ and for brevity's sake denote $G(1)$ by $G$.We wish to compute $G(a)$.\nClaim: $G(a) = \\left(\\frac{a}{p}\\right) G$.\nMerely split into cases for proof.\n\nFirst, that $\\left(\\frac{a}{p}\\right)=1.$Then $(ax^2)_{x=0}^{p-1}$ is merely a permutation of $(x^2)_{x=0}^{p-1}$ so $G(a)=G$.\n\nSecondly, we consider the case that  $\\left(\\frac{a}{p}\\right) = -1$.Then $G(a)$ runs over zero and each of the quadratic non-residues twice.\nNote\n\\begin{align*}\n                G(a) \n                &= 2\\sum_{\\left(\\frac{x}{p} \\right)= -1} \\omega^ x \\\\\n                &= 1 + 2 \\left( \\sum_{i=1}^{p-1} \\omega^i - \\sum_{\\left(\\frac{x}{p} \\right) = 1} \\omega^x \\right) \\\\\n                &= -G.\n            \\end{align*}This concludes the proof of the claim.\n\nRecall that the $G(a)$ is raised to an even power so its sign does not matter. What is left is to evaluate $G^{100}$.\n\nClaim: $G^2 = (-1)^{\\frac{p-1}{2}} p$.\nFirst note that $\\overline{G}=\\left(\\frac{-1}{p}\\right)G$. For proof, again consider the two possible cases based on the value of the Legendre symbol.\nIf -1 is a quadratic residue than $-x^2$ is also a quadratic residue by multiplicativity so $(-x^2)_{x=0}^{p-1}$ permutes $(x^2)_{x=0}^{p-1}$.\nThe other case cycles over zero and the non-residues, which we've already shown to be equal to $-G$ earlier.\n\nNow consider the product\n\\begin{align*} \n            \\left(\\frac{-1}{p}\\right) G^2 &= G \\cdot \\overline{G} \\\\\n            &= \\left( \\sum_{x=0} \\omega^{x^2} \\right) \\left( \\sum_{y=0}^{p-1} \\omega^{-y^2} \\right) \\\\\n            &= \\sum_{x=0}^{p-1} \\sum_{y=0}^{p-1} \\omega^{x^2-y^2} \\\\\n            &= \\sum_{x=0}^{p-1} \\sum_{y=0}^{p-1} \\omega^{(x+y)(x-y)} .\n        \\end{align*}There is a bijection between ordered pairs $(x,y)$ and ordered pairs $(u,v)$ such that\n\\[ \\begin{cases} x+y = u \\\\\n        x-y = v \n        \\end{cases} \\]Hence\n\\[  \\left( \\frac{-1}{p}\\right) G^2 = \\sum_{u=0}^{p-1}  \\sum_{v=0}^{p-1} \\omega^{uv}. \\]If $u$ is nonzero, then  $\\sum_{v=0}^{p-1} \\omega^{uv}=0$ and otherwise it is $p$. It follows that the total sum is $p$. With an application of Euler's Criterion, we conclude that $G^2=(-1)^{\\frac{p-1}{2}}p$.\n\nComing back to our expression for $N$,\n\\begin{align*}\n        \tp^2 N &= p^{100} + \\sum_{b=0}^{p-1} \\sum_{a=1}^{p-1} \\omega^{\\frac{-25b^2}{a}} G^{100} \\\\\n        \t&= p^{100} + (p-1)p^{50} \\sum_{b=0}^{p-1} \\sum_{a=1}^{p-1}  \\omega^{\\frac{-25b^2}{a}} . \n        \\end{align*}We need to evaluate that pesky last sum. Like before, observe that for any fixed $b$\n\\begin{align*} \\sum_{a=1}^{p-1} \\omega^{\\frac{-25b^2}{a}} &= \\sum_{a=1}^{p-1} \\omega^{ab^2}\\\\\n        &=\\sum_{a=1}^{p-1}G(a)\\\\\n        &= \\sum_{a=1}^{p-1}\\left(\\frac{a}{p}\\right)G. \\\\\n        &= 0 \n        \\end{align*}as there are precisely $\\frac{p-1}{2}$ quadratic nonresidues and the same number of nonzero quadratic residues.\n\nWe conclude $N = p^{98}.$[/hide]"
+        }
+    ]
+}

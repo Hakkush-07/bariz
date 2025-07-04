@@ -1,0 +1,163 @@
+{
+    "source": "USA January TST for IMO 2013, Problem 3",
+    "tags": [
+        "geometry",
+        "rectangle",
+        "combinatorics",
+        "USA",
+        "TST",
+        "2013"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jul 30, 2013, 8:26 AM",
+                "year": 2013,
+                "month": 7,
+                "day": 30,
+                "hour": 8,
+                "minute": 26,
+                "formatted": "30.07.2013 08:26"
+            },
+            "text": "In a table with $n$ rows and $2n$ columns where $n$ is a fixed positive integer, we write either zero or one into each cell so that each row has $n$ zeros and $n$ ones.  For $1 \\le k \\le n$ and $1 \\le i \\le n$, we define $a_{k,i}$ so that the $i^{\\text{th}}$ zero in the $k^{\\text{th}}$ row is the $a_{k,i}^{\\text{th}}$ column.  Let $\\mathcal F$ be the set of such tables with $a_{1,i} \\ge a_{2,i} \\ge \\dots \\ge a_{n,i}$ for every $i$ with $1 \\le i \\le n$.  We associate another $n \\times 2n$ table $f(C)$ from $C \\in \\mathcal F$ as follows: for the $k^{\\text{th}}$ row of $f(C)$, we write $n$ ones in the columns $a_{n,k}-k+1, a_{n-1,k}-k+2, \\dots, a_{1,k}-k+n$ (and we write zeros in the other cells in the row).\n\n(a) Show that $f(C) \\in \\mathcal F$.\n(b) Show that $f(f(f(f(f(f(C)))))) = C$ for any $C \\in \\mathcal F$."
+        },
+        {
+            "author": {
+                "name": "math154",
+                "id": 37259
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 30, 2013, 8:54 PM",
+                "year": 2013,
+                "month": 7,
+                "day": 30,
+                "hour": 20,
+                "minute": 54,
+                "formatted": "30.07.2013 20:54"
+            },
+            "text": "First, since $a_{n,k}\\le\\cdots\\le a_{2,k}\\le a_{1,k}$, the $i$th `1' in the $k$th row of $f(C)$ is at $(k,a_{n+1-i,k}-k+i)$.\n\n(a) $C\\in\\mathcal{F}$ iff the $i$th `0's of the columns are nonincreasing iff there are no more `0's in the first $\\ell$ columns of row $k_1$ than in each row $k_2>k_1$ iff there are no fewer `0's in the first $\\ell$ columns of row $k_1$ than in each row $k_2>k_1$ iff the $i$th `1's of the columns are nondecreasing. But for fixed $i$, $a_{n+1-i,k}$ is strictly increasing in $k$, so $a_{n+1-i,k}-k+i$ is nondecreasing in $k$, as desired.\n\n(b) We already know the $i$th `1' in the $k$th row of $f(C)$ lies at $(i,a_{n+1-i,k}-k+i)$, but we really want to find $a'_{k,i}$, the position of the $i$th `0' in the $k$th row (of $f(C)$). The key is the following\n\nLemma. Given a sequence of $M$ `0's and $N$ `1's (in any order), let $x_1<\\cdots<x_M$ denote the positions of the `0's and $y_1<\\cdots<y_N$ denote the positions of the `1's. (Define $x_0=y_0=0$ and $x_{M+1}=y_{N+1}=M+N+1$ by convention.) Then for fixed $1\\le i\\le N$, $y_i = t$ iff $i\\le t\\le i+M$ and $x_{t-i}+1\\le t\\le x_{t-i+1}-1$.\n\nProof. We have $y_i=t$ iff there are exactly $t-i$ `0's in positions $1,2,\\ldots,t-1$ iff $0\\le t-i\\le M$ and $x_{t-i}+1\\le t\\le x_{t-i+1}-1$. $\\blacksquare$\n\nBy the lemma, we have $a'_{k,i} = t$ iff $0\\le t-i\\le n$ and \\[ a_{n+1-(t-i),k}-k+(t-i) + 1 \\le t \\le a_{n+1-(t-i+1),k}-k+(t-i+1) - 1. \\] For convenience, define $b_{k,i} = a_{k,i}-i \\in [0,n]$ for $1\\le k,i\\le n$, so $C\\in\\mathcal{F}$ iff $b_{k,0} \\le b_{k,1}\\le \\cdots \\le b_{k,n} \\le b_{k,n+1}$ and $b_{n+1,i} \\le b_{n,i} \\le \\cdots \\le b_{1,i} \\le b_{0,i}$, where $b_{k,0}=b_{n+1,i}=b_{n+1,0}=0$ and $b_{k,n+1}=b_{0,i}=b_{0,n+1}=n$ by convention. Then for $1\\le k,i\\le n$, $b'_{k,i} = j$ iff $a'_{k,i} = j+i$ iff $0\\le j\\le n$ and $b_{n+1-j,k}+1 \\le i\\le b_{n-j,k}$.\n\nIt will be convenient to work with $b'_{k,i} \\ge j$ and $b'_{k,i} \\le j$ separately. From the previous paragraph, we easily deduce\n\n(1) If $k\\in[0,n]$, $i\\in[1,n+1]$, and $j\\in[0,n]$, then $b'_{k,i} \\ge j$ iff $b_{n+1-j,k} \\le i-1$. (If $k=0$, this is equivalent to $n\\ge j$ iff $0\\le i-1$; if $i=n+1$, to $n\\ge j$ iff $b_{n+1-j,k} \\le n$. If $1\\le k,i\\le n$, just consider the possible values $j,j+1,\\ldots,n$ of $b'_{k,i}$.)\n\n(2) If $k\\in[1,n+1]$, $i\\in[0,n]$, and $j\\in [0,n]$, then $b'_{k,i} \\le j$ iff $b_{n-j,k} \\ge i$. (If $k=n+1$, this is equivalent to $0\\le j$ iff $n\\ge i$; if $i=0$, to $0\\le j$ iff $b_{n-j,k} \\ge i$. If $1\\le k,i\\le n$, just consider the possible values $j,j-1,\\ldots,0$ of $b'_{k,i}$.)\n\nThus for $k\\in[0,n]$, $i\\in[1,n+1]$, and $j\\in[0,n]$, $b'''_{k,i}\\ge j$ iff $b''_{n+1-j,k}\\le i-1$ iff $b'_{n-(i-1),n+1-j}\\ge k$ iff $b_{n+1-k,n-(i-1)}\\le (n+1-j)-1$.\n\nSimilarly, for $k\\in[1,n+1]$, $i\\in[0,n]$, and $j\\in[0,n]$, $b'''_{k,i}\\le j$ iff $b''_{n-j,k}\\ge i$ iff $b'_{n+1-i,n-j}\\le k-1$ iff $b_{n-(k-1),n+1-i}\\ge n-j$.\n\nWe conclude that for $k,i\\in[1,n]$, $b'''_{n+1-k,n+1-i} = n - b_{k,i}$ for $1\\le k,i\\le n$ (which in fact holds as long as $0\\le k,i\\le n+1$ and $(k,i)\\ne(0,0),(n+1,n+1)$). Hence $b^{(6)}_{k,i} = b_{k,i}$ for all $k,i$, as desired."
+        },
+        {
+            "author": {
+                "name": "Sung-yoon Kim",
+                "id": 445
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jul 31, 2013, 9:30 PM",
+                "year": 2013,
+                "month": 7,
+                "day": 31,
+                "hour": 21,
+                "minute": 30,
+                "formatted": "31.07.2013 21:30"
+            },
+            "text": "This problem was proposed by me. Hint: Click to reveal hidden text[hide]members of $\\mathcal{F}$ are corresponding to some figures just looking like the logo of AoPS that you can see by scrolling up this page [/hide]"
+        },
+        {
+            "author": {
+                "name": "JuanOrtiz",
+                "id": 183149
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jan 16, 2014, 8:53 PM",
+                "year": 2014,
+                "month": 1,
+                "day": 16,
+                "hour": 20,
+                "minute": 53,
+                "formatted": "16.01.2014 20:53"
+            },
+            "text": "I bashed this problem. I'm very sure there is an easier, nicer solution, but I couldn't find it. Here is my ugly solution.\n\nPart (a) is easy[hide](a) Take a rectangle in $f(C)$ formed by the first $X$ columns. Say there are $\\alpha_k$ $1$\u2019s in the $k$-th row of this rectangle. Clearly it is sufficient to prove $\\alpha_1 \\ge \\ldots \\ge \\alpha_n$ (for all $X$).\n\nNote that $a_{n,k}-k+1 \\textless \\ldots \\textless a_{1,k}-k+n$. Therefore, $\\alpha_k$ is equal to the maximum number $j$ such that $a_{n+1-j,k}-k+j \\le X$, defining $a_{n+1,k}=-\\infty$ for convenience.\n\nBut if $j$ satisfies $a_{n+1-j,k}-k+j \\le X$, then $a_{n+1-j,k-1}-(k-1)+j \\le a_{n+1-j,k}-k+j \\le X$ and so $\\alpha_k \\le \\alpha_{k+1}$. Since this is true for any $k$, we\u2019re done.[/hide]\n\nPart (b) is not so easy. This solution is so ugly I am ashamed of myself.[hide](b) Notice that we know the location of 0s in each row of $C$, but we know the location of 1s in each row of $f(C)$. We want to know the location of 0s (not 1s) in each row of $f(C)$. This is the basic idea behind my solution of (b).\n\nWe know the $i$-th 0 in the $k$-th row of $C$ is in column $a_{k,i}$. We also know that the $i$-th 1 in the $k$-th row of $f(C)$ is in column $a_{n+1-i,k}-k+i$. Therefore, considering the $k$-th row of $f(C)$, we will determine the location of the $j$-th 0. Before the first 1 there are $a_{n,k}-k$ 0s, between the first and the second there are $a_{n-1,k}-a_{n,k}$ 0s, ..., between the $(n+1-i)$-th and the $(n-i)$-th there are $a_{i,k} - a_{i+1,k}$ 0s.  So if the $j$-th 0 is between the $(n+1-i)$-th 1 and the $(n-i)$-th 1, then $i$ is the maximum number such that $a_{i,k}-k \\ge j$, and the $j$-th 0 is in column $n+j-i$.\n\nTherefore, the $j$-th zero of the $k$-th zero of $f(C)$ is in column $n+j-l$ where $l$ is the maximum number such that $a_{l,k}\\ge j+k$. We use the notation:\n\u201cmax $l$ s.t. $a_{l,k}\\ge j+k$\u201d.\nWe also denote $b_{k,i}=a_{k,i}-i$ for all $k,i$. Finally, we denote $f(b_{k,i})$ as $b_{k,i}$ but taken in $f(C)$ (we use $f(f(b))$ when referring to $f(f(C))$, $f(f(f(b)))$ when referring to $f(f(f(C)))$, and so on). We get a very important formula:\n\n$f(b_{k,j}) =$ min $l$ s.t. $b_{n-l,k} \\ge j$.\n\nNow, using the formula two more times, we get\n\n$f(f(b_{k,j}))=$ min $l$ s.t. min $x$ s.t. $b_{n-x,n-l} \\ge k$ satisfies $x \\ge j$\n\n$f(f(f(b_{k,j})))=$ min $l$ s.t. min $x$ s.t. min $y$ s.t. $b_{n-y,n-x} \\ge n-l$ satisfies $y \\ge k$ satisfies $x \\ge j$\n\nNow, we prove $f(f(f(b_{k,j})))=n-b_{n+1-k,n+1-j}$.\n\nFirst, we prove $f(f(f(b_{k,j})))= A$ is impossible if $A \\le n-1-b_{n+1-k,n+1-j}$. To do this, consider any $l \\le A$ and take $x=j-1$. Clearly\n\nmin $y$ s.t. $b_{n-y,n-x} \\ge n-l$ satisfies $y \\ge k$\n\nis impossible, since this would make $x$ work but also $x \\textless j$. So there exists a $y \\textless k$ such that $b_{n-y,n-x} \\ge n-l$. But since $b_{a,c}$ does not decrease as $a$ decreases, clearly $y=k-1$ must satisfy $b_{n-y,n-x} \\ge n-l$. This implies $b_{n+1-k, n+1-j} \\ge n-l \\ge n-A \\ge 1+ b_{n+1-k,n+1-j}$ which is impossible.\n\n\nNow we prove $l= n-b_{n+1-k,n+1-j}$ works. This will guarantee $f(f(f(b_{k,j})))=n-b_{n+1-k,n+1-j}$. To do this, we must prove\n\nmin $x$ s.t. min $y$ s.t. $b_{n-y,n-x} \\ge n-l$ satisfies $y \\ge k$ satisfies $x \\ge j$\n\nSuppose not. Then $x \\le j-1$ exists such that\n\nmin $y$ s.t. $b_{n-y,n-x} \\ge n-l$ satisfies $y \\ge k$\n\nBut taking $y=k-1$ gives $b_{n-y,n-x} \\ge b_{n+1-k, n+1-j} = n-l$ since $b_{a,c}$ does not increase as $c$ decreases. We therefore get a contradiction.\n\nFinally, we have proved $\\boxed{f(f(f(b_{k,j})))=n-b_{n+1-k,n+1-j}}$.\n\nThis implies $f^3(C)$ equals $C$ reflected across its center. Therefore $f^6(C)$ equals $C$ itself, and we\u2019re done.[/hide]\n\nEDIT: Author of the problem, I have read your hint. I will try to find the nice solution and post it here."
+        },
+        {
+            "author": {
+                "name": "McTeague",
+                "id": 218716
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jul 23, 2016, 3:23 PM",
+                "year": 2016,
+                "month": 7,
+                "day": 23,
+                "hour": 15,
+                "minute": 23,
+                "formatted": "23.07.2016 15:23"
+            },
+            "text": "Some intuition[hide]Using the above hint, we can proceed by creating a $1$-to-$1$ correspondence between tables in $\\mathcal{F}$ and special \"mountain range\"-like $3D$ structures which can be formed, for example, by thinking of what the current AoPS logo would look like in $3D$. Then the application of $f$ is the result of flattening the structure back into $2D$ (as a hexagon) and rotating by $60^{\\circ}$ clockwise, then viewing the new structure in $3D$ again. Then $f^{(6)}(C)$ would correspond to a rotation by $360^{\\circ}$, yielding the same mountain range, which corresponds to the unique $C$.[/hide]\n\nSome of this may be less rigorous. We will be concerned with lattice cubes in $[0,n]^3$. For $x,y \\in \\{0,1,\\ldots, n-1\\}$, let $s(x,y)$ denote the lattice square in the $xy$-plane with vertices $(x,y), (x+1,y), (x,y+1), (x+1,y+1)$. Define $c(x,y,z)$ analogously for lattice cubes.\n\nDefine an $\\bold{n-slope}$ $M$ to be a collection of lattice cubes in $[0,n]^3$ together with the intersection of $[0,n]^3$ with the planes $x=n, y=n, z=0$ such that:\n\nif $c(x,y,z) \\in M$ with $z \\ge 1$, then $c(x,y,k) \\in M$ as well for all $k \\in \\{0,\\ldots,z-1\\}$\nif $c(x,y,z) \\in M$ with $z \\le m-2$, then $c(x+1,y,z) \\in M$ (if $x \\le n-2$) and $c(x,y+1,z) \\in M$ (if $y \\le n-2$).\n\nMore intution[hide]In other words, an $n$-slope is like a discrete mountainside/incline such that if you walk forward in the $x$ or $y$ direction, then you can't go down (in the $z$ direction). The AoPS logo, as thought of in $3D$, is a $3$-slope and the older AoPS logo is a $5$-slope, where the lowest vertex of the $2D$ hexagon corresponds to the point $(0,0,0)$.\n\n [/hide]\n\nLemma $1$: There is a $1$-to-$1$ correspondence between tables $C \\in \\mathcal{F}$ and $n$-slopes.\nProof[hide]For a table $C \\in \\mathcal{F}$, we construct the slices of the corresponding $n$-slope $M$ parallel to the $xz$-plane individually. From row $k$ of $C$ we construct the slice of the $n$-slope between $y = n-k$ and $y=n+1-k$. Let the elements of row $k$ of $C$ be $b_{k,1}, b_{k,2}, \\ldots, b_{k,2n}$ from left to right. I guess this is not completely rigorous but consider a $2D$ lattice of size $n$ by $n$. Starting at $0$, traverse the lattice to $(n,n)$ by going up and to the right: if having gone $i < 2n$ steps and $b_{k,i+1} = 0$, then go right $1$ unit while if $b_{k,i+1} = 1$, then go up $1$ unit. (Since there are $n$ $1$s and $n$ $0$s, this will end at $(n,n)$.) Use the resulting path as the outline (in the $xz$-plane) for the $n$-slope slice between $y = n-k$ and $y = n+1-k$. We claim that $M$ is an $n$-slope. By construction, if $c(r,s,t) \\in M$, then $c(r+1,s,t)$ is as well.\n\nAssume for contradiction that $c(r,s,t) \\in M$ but $c(r,s+1,t) \\not \\in M$. Then under the construction, the traversal corresponding to the slice between $y=s$ and $y=s+1$ must cross from $(r,m)$ to $(r+1,m)$ in the $2D$ lattice for some $m \\ge t+1$ so that $a_{n-r,r+1} = r+1+m$. Meanwhile for the slice between $y=s+1$ and $y=s+2$, the $2D$ lattice traversal must cross from $(r,v)$ to $(r+1,v)$ for some $v \\le t$ so that $a_{n-r-1,r+1} = r+1+v$. So:\n\\[a_{n-r,r+1}-m = a_{n-r-1,r+1} - v \\Rightarrow a_{n-r,r+1}-t-1 \\ge a_{n-r-1,r+1} -t \\Rightarrow a_{n-r,r+1} > a_{n-r-1,r+1}\\]where the last conclusion is a contradiction. Thus, $M$ is an $n$-slope.\n\nFrom an $n$-slope, we obtain a table in $\\mathcal{F}$ by basically applying the above argument in reverse, establishing the correspondence.[/hide]\n\nWe can \"flatten\" a $3D$ $n$-slope to a $2D$ tessellation of rhombuses forming a hexagon in a natural way (less rigorous again -- sorry). From such an $n$-slope, we can also color the faces parallel to the $xy$-plane in green, to the $yz$-plane in yellow, and to the $zx$-plane in blue (as in the AoPS logo). From such a hexagon in $2D$, we can \"pull\" it to an $n$-slope using the same convention of colors for rhombuses. (It's a bit of an optical illusion giving different $3D$ structures depending on which color appears on the tops of the cubes. Again, see the AoPS logo.)\n\nLemma $2$: If $M$ is the $n$-slope corresponding to a table $C$, then the $n$-slope corresponding to $f(C)$ is is obtained by flattening $M$, rotating clockwise by $60^{\\circ}$, and pulling back to an $n$-slope such that, instead of the above description, blue corresponds to faces parallel to the $xy$-plane, green to the $yz$-plane, and yellow to the $zx$-plane.\nVery rough proof sketch[hide]It suffices to show that the $k$-th $yz$-slice of an $n$-slope after the operation, constructed using $f(C)$ as in the proof of lemma $1$, is consistent with the original $n$-slope. It comes down to counting green and blue rhombuses.[/hide]\n\nFrom the lemmas and the geometry of $n$-slopes, it becomes clear that $f(C) \\in \\mathcal{F}$ as well. As said in the intuition, the bijection and this interpretation of $f$ then imply that $f^{(6)}(C) = C$, as a rotation by $360^\\circ$. (There may be a way of using the rotation idea without dealing with $3D$ structures, but I had trouble fitting in the condition $a_{1,i} \\ge a_{2,i} \\ge \\cdots a_{n,i}$.)"
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jan 1, 2019, 9:30 AM",
+                "year": 2019,
+                "month": 1,
+                "day": 1,
+                "hour": 9,
+                "minute": 30,
+                "formatted": "01.01.2019 09:30"
+            },
+            "text": "Six years belated, here is a picture of the solution mentioned by the problem proposer and McTeague above.\n\n[asy][asy]size(11cm);\npair O = (0,0);\ndefaultpen(fontsize(7pt));\n\npair T(real x, real y, real z) {\n\treturn x * dir(90) + y * dir(210) + z * dir(330);\n}\n\nreal M = 10.5;\ntransform t = shift(11,0)*rotate(-60);\n\npair[] yrs = { // lower left corner of yellow rhombi\n\t// help\n\tT(0, 5, 0),\n\tT(0, 5, 1),\n\tT(0, 5, 2),\n\tT(0, 5, 3),\n\tT(0, 2, 4),\n\tT(1, 4, 0),\n\tT(1, 4, 1),\n\tT(1, 3, 2),\n\tT(2, 4, 0),\n\tT(2, 2, 1),\n\tT(2, 1, 2),\n\tT(3, 3, 0),\n\tT(3, 1, 1),\n\tT(3, 1, 2),\n\tT(4, 2, 0),\n\tT(4, 1, 1),\n\t// argh\n\tT(1, 0, 3),\n\tT(1, 0, 4),\n\tT(2, 0, 3),\n\tT(2, 0, 4),\n\tT(3, 0, 3),\n\tT(3, 0, 4),\n\tT(4, 0, 2),\n\tT(4, 0, 3),\n\tT(4, 0, 4),\n};\npath yellow_rhombus = O--dir(90)--dir(30)--dir(-30)--cycle;\n\nfor (int i=0; i<yrs.length; ++i) {\n\tfilldraw(shift(yrs[i])*yellow_rhombus, paleyellow, black);\n\tfilldraw(t*shift(yrs[i])*yellow_rhombus, paleyellow, black);\n\tlabel(\"$0$\", t*shift(yrs[i])*(0.5*dir(30)));\n}\n\npair[] grs = { // upper corner of green rhombi\n\t// help\n\tT(0, 2, 4),\n\tT(0, 3, 4),\n\tT(0, 4, 4),\n\tT(1, 4, 0),\n\tT(1, 4, 1),\n\tT(1, 4, 2),\n\tT(1, 3, 2),\n\tT(1, 4, 3),\n\tT(1, 3, 3),\n\tT(1, 2, 3),\n\tT(1, 1, 3),\n\tT(1, 0, 3),\n\tT(1, 1, 4),\n\tT(1, 0, 4),\n\tT(2, 3, 1),\n\tT(2, 2, 1),\n\tT(2, 2, 2),\n\tT(2, 1, 2),\n\tT(3, 3, 0),\n\tT(3, 1, 1),\n\tT(4, 2, 0),\n\tT(4, 0, 2),\n\tT(5, 1, 0),\n\tT(5, 0, 1),\n\tT(5, 0, 0),\n};\npath green_rhombus = O--dir(210)--dir(270)--dir(330)--cycle;\n\nfor (int i=0; i<grs.length; ++i) {\n\tfilldraw(shift(grs[i])*green_rhombus, palegreen, black);\n\tfilldraw(t*shift(grs[i])*green_rhombus, palegreen, black);\n\tlabel(\"$1$\", shift(grs[i])*(0.5*dir(-90)));\n}\n\n\npair[] brs = { // upper left corner of blue rhombi\n\tT(5, 3, 0),\n\tT(5, 4, 0),\n\tT(5, 5, 0),\n\tT(4, 4, 0),\n\tT(4, 5, 0),\n\tT(3, 5, 0),\n\tT(2, 5, 0),\n\tT(4, 1, 0),\n\tT(3, 1, 0),\n\tT(3, 2, 0),\n\tT(2, 2, 0),\n\tT(2, 3, 0),\n\tT(0, 2, 0),\n\tT(1, 0, 0),\n\tT(4, 0, 1),\n\tT(3, 0, 2),\n\tT(2, 0, 2),\n\tT(1, 0, 2),\n\tT(0, 0, 1),\n\tT(0, 1, 1),\n\tT(0, 4, 3),\n\tT(0, 3, 3),\n\tT(0, 2, 3),\n\tT(0, 1, 4),\n\tT(0, 0, 4),\n};\npath blue_rhombus = O--dir(270)--dir(330)--dir(30)--cycle;\nfor (int i=0; i<brs.length; ++i) {\n\tfilldraw(shift(brs[i])*blue_rhombus, palecyan, black);\n\tfilldraw(t*shift(brs[i])*blue_rhombus, palecyan, black);\n\tlabel(\"$0$\", shift(brs[i])*(0.5*dir(-30)));\n\tlabel(\"$1$\", t*shift(brs[i])*(0.5*dir(-30)));\n}\n\nlabel(\"Row $1$\", T(5, 0.2, 0), dir(160));\nlabel(\"Row $2$\", T(5, 1.2, 0), dir(160));\nlabel(\"Row $3$\", T(5, 2.2, 0), dir(160));\nlabel(\"Row $4$\", T(5, 3.2, 0), dir(160));\nlabel(\"Row $5$\", T(5, 4.2, 0), dir(160));\n\nlabel(\"Row $1$\", shift(M+0.5,0)*T(5, 0.2, 0), dir(160));\nlabel(\"Row $2$\", shift(M+0.5,0)*T(5, 1.2, 0), dir(160));\nlabel(\"Row $3$\", shift(M+0.5,0)*T(5, 2.2, 0), dir(160));\nlabel(\"Row $4$\", shift(M+0.5,0)*T(5, 3.2, 0), dir(160));\nlabel(\"Row $5$\", shift(M+0.5,0)*T(5, 4.2, 0), dir(160));\n\nlabel(scale(2)*\"$C$\", T(0, 5, 5), dir(-90));\nlabel(scale(2)*\"$f(C)$\", shift(M+0.5,0)*T(0, 5, 5), dir(-90));\npath ar = shift(2,-0.5)*T(0,5,5)--shift(M-1.5,-0.5)*T(0,5,5);\ndraw(ar, EndArrow);\nlabel(\"Rotate cubes $60^{\\circ}$\", ar, dir(-90));\n[/asy][/asy]"
+        },
+        {
+            "author": {
+                "name": "stroller",
+                "id": 407592
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "May 10, 2020, 4:30 AM",
+                "year": 2020,
+                "month": 5,
+                "day": 10,
+                "hour": 4,
+                "minute": 30,
+                "formatted": "10.05.2020 04:30"
+            },
+            "text": "took the word bash route instead of the algebra bash \n\nGeneralization: Suppose we have a $m\\times n$ rectangular grid of unit squares, in each square a $0$ or a $1$ is written such that the number of $0$ in every row is the same (say equal to $k$). Let $a_{ij}$ denote the $j$th square (counting from the left) containing $0$ in row $i$. Then make chains $C_j = (a_{mj} \\to a_{m-1,j} \\to a_{m-2,j} \\to ... \\to a_{2j} \\to a_{1j})$ of $0$'s. We say that the table $C$ has property $\\mathcal{F}$ if the arrows connecting adjacent members of $C_j$ never point leftwards and suppose $C\\in \\mathcal F$. $k$ bugs called $B_1,...,B_k$ initially rest in row $m$ and $B_i$ would move through all members of $C_i$. The bugs move for a total of $m+(n-k)$ times, each time moving simultaneously. A bug goes up when hitting $0$'s and go right when hitting $1$'s on the grid. All bugs start at $(0,0)$. The bug labelled $i$ ignores all $0$'s to the left of the member of $C_i$ in row $m$ but cares about $1$'s, in each step jumping to the closest $1$ to its right until reaching the first member of $C_i$, then going up. Thereafter, bug $B_i$ ignores any $0$ that is in any other chain and pretends they are $1$'s instead of skipping over them. After $B_i$ moves up from the final member in $C_i$, suppose there is still time left (i.e. $\\le m+(n-k)$ moves have been made), then for the remainder of the time, the bug moves right as if it is on a $1$, despite being above row $1$ and outside the grid. Next we form $f(C)$ as an $m+(n-k) \\times k$ table. Consider the sequence $s_i$ of Up/Right directions of moves made by $B_i$, there are $m+(n-k)$ such moves. In row $i$ and column $j$, write $0$ if the $j$th element of $s_i$ is Right and $1$ if it is Up. Prove that\n\n(a)' No two bugs ever collide on any $C\\in \\mathcal F$ (except at the beginning where they are all gathered somewhere to the left of the grid but on row $m$)\n\n(b)' $f^3(M)$ is the grid obtained by rotating $M$ around its center 180 degrees.\n\n\nWe observe that $f(C) \\in \\mathcal F\\iff$ (a)' is true, and (b)' would imply (b). The original problem is the case when $m=n/2=k$.\n\nIn view of the process (a)' is pretty much by definition.\nWe will prove (b)' by induction on the number of rows, $m$. When $k = 0$ there is nothing to prove. Suppose $k \\ge 1$. For $m=1$ the verification is direct for any $k$ by the formula approach, say there are $t_i$ $1$'s between the $i-1$th and $i$th $0$, we can pin down the paths directly.\nNow suppose $m \\ge 2$. Before we find the $f(C)$'s we will duplicate $C$ and delete its bottommost row, reducing the row by one. The bugs get bumped up to row $m-1$ and they move still according to the rules before. Call this new grid $C'$. After the first round of bug movements, $f(C')$ is the grid obtained by deleting the first $1$ in each row of $f(C)$ then aligning to the left (because deletion of first row results only in the removal of the first element from each of the direction sequences $s_i$). Thus $f(f(C'))$ is the grid obtained by deleting the first $0$ (since removal of the first $1$ in each row is equivalent to removal of the first right turn in each $s_i$ of $f(C)$), so $f^3(C')$ only loses the first row of $f^3(C)$. By induction hypothesis $f^3(C')$ is $C'$ rotated 180 degrees, so the rows $2\\sim m$ of $f^3(C)$ are exactly the rows $1\\sim m-1$ of $C$ flipped through the center. Likewise the rows $1\\sim m-1$ of $f^3(C)$ are exactly rows $2\\sim m$ of $C$ flipped through the center, from which (b)' follows. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "YaoAOPS",
+                "id": 552480
+            },
+            "post_number": 8,
+            "attachments": [
+                {
+                    "url": "https://cdn.artofproblemsolving.com/attachments/a/c/15b42bd06ceea9a4673c7b11c34c828cf83002.png",
+                    "name": "meow.png"
+                }
+            ],
+            "date": {
+                "str": "Apr 25, 2024, 4:15 AM",
+                "year": 2024,
+                "month": 4,
+                "day": 25,
+                "hour": 4,
+                "minute": 15,
+                "formatted": "25.04.2024 04:15"
+            },
+            "text": "LOCAL SPAM. This sol is probably incomprehensible to someone who isn't me so here's an attached diagram.\n\n\nWe can interpret $f$ as the following operation. Take diagonals $a_{1,i}, a_{2,i}, \\dots, a_{n,i}$. For each element of the diagonal, map $a_{k,i} \\to a_{k,i} - i + (n+1-k)$. This corresponds to fixing $a_{k,n+1-k}$ and \"shearing\" the other elements of the column based off their distance from this element.\nThen project this shifted diagonal into the $i$th row, and turn it all into $1$s.\n\nClaim: $f(C) \\in \\mathcal{F}$.\nProof. For each $a_{i,j}$, write its elements in a grid to form a young tableaux which increases left to right and bottom to up.\nThen $f$ corresponds to following operations: first, adding \\[ \\begin{bmatrix} n-1 & \\dots & 0 \\\\ \\vdots & 0 & \\vdots \\\\ 0 & \\dots 0 & -(n-1) \\end{bmatrix} \\]to the young tableaux, which preserves the fact that it is a young tableaux.\nThen, it rotates the young tableaux, (so now it increases left to right and up to down), and replaces each row with the elements of $\\{1, \\dots, 2n\\}$ not in that row preserving the left to right order.\nThis fixes the up to down ordering, because the mex of the first $k$ elements of a higher row is higher. $\\blacksquare$\n\nClaim: $f(f(f(C)))$ rotates $C$ around its center $180^\\circ$.\nProof. We now induct on starting with $C$ having all zeros in a $n \\times n$ right most, and moving them leftward, whic.\nConsider $f(C)$. Call each row of $f(C)$ a main controller. Call zeros in each main controller a main input, and the ones main controls.\nOrder the main controllers such that the bottom one is first.\nThen consider $f(f(C))$, which we call based off colors.\nInitially, color each row of $f(f(C))$ a specific color $c_1, \\dots, c_n$. Call these rows color rows. Color each main  input based off its image in the rows (so the rightmost one has color $c_n$). Color the image of the zeros in $f(f(C))$ in these color rows in $f(f(f(C)))$ the same color (these would be columns, so from left to the right colors are $c_n, \\dots, c_1$).\nNow, have each main input's image be called a color control. Call the zeros in $f(f(C))$ the color inputs, and call their images the color outputs. Also order the color inputs so the leftmost one is the \"first\" one. Note that this also orders the color outputs so the \"first\" one is in the first row.\nOrder the zeros as $a_{n,1}, a_{n-1,1} \\dots$ based off the earlier the diagonal and larger the row is. This is the order in which we will move them.\nNow, suppose what happens when we move $a_{n,1}$ to the left. This makes its image in the first main controller to move left, which moves the $c_n$ main input to the right. This main input corresponds to the $c_n$ color control in the $n$th row, moving that to the right.\nThis moves the first color input to the left in the bottom row, which finally moves the top row $c_n$ color output in $f(f(f(C)))$ to the left, which means that the flipping of $a_{n,1}$ moves to the right as desired.\nNow, note that this changes the complete state in two ways: The next time we move the $c_n$ color control to the right, it actually moves the 2nd color input, which moves the 2nd color output. Mark this main input/color control as prepared.  Now, suppose that we move $a_{n,1}$ again. This time, we end up moving the $c_{n-1}$ color controller, which at the end moves the top row $c_{n-1}$ color output to the left as desired.\nThis means that we can move $a_{n,1}$ as many times as necessary, all in the first controller.\nNow consider moving $a_{n-1,1}$. As the condition has that $a_{n,1} \\le a_{n-1,1}$, this means that we can only move $a_{n-1,1}$ at most the same number of times we moved $a_{n,1}$. This means that all the main inputs that $a_{n,1}$'s main control could swap with are prepared, which means that it all functions the same. We likewise can redefine the prepared controls to be the ones that $a_{n-1,1}$ interacted with so forth.\nAt the end of all this, we've finished moving all of the $a_{i,1}$.\nNow consider moving the 2nd diagonal $a_{i,2}$. We can only move $a_{k,2}$ at most the same number of times we moved $a_{k,1}$. This guarentees that the color controls don't collide, and also means that the colors are likewise prepared for all elements of the second diagonal and all swaps.\nRepeating this for all $a_{i,j}$, we win. $\\blacksquare$\nNow, note that this implies applying $f^3$ twice finishes."
+        }
+    ]
+}

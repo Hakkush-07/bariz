@@ -1,0 +1,209 @@
+{
+    "source": "2018 China TST 3 Day 1 Problem 2",
+    "tags": [
+        "combinatorics",
+        "TST",
+        "graph theory"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "Photaesthesia",
+                "id": 365131
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 27, 2018, 4:29 PM",
+                "year": 2018,
+                "month": 3,
+                "day": 27,
+                "hour": 16,
+                "minute": 29,
+                "formatted": "27.03.2018 16:29"
+            },
+            "text": "Let $G$ be a simple graph with 100 vertices such that for each vertice $u$, there exists a vertice $v \\in N \\left ( u \\right )$ and $ N \\left ( u \\right ) \\cap  N \\left ( v \\right ) = \\o $. Try to find the maximal possible number of edges in $G$. The $ N \\left ( . \\right )$  refers to the neighborhood."
+        },
+        {
+            "author": {
+                "name": "ThE-dArK-lOrD",
+                "id": 243405
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Mar 28, 2018, 7:50 PM",
+                "year": 2018,
+                "month": 3,
+                "day": 28,
+                "hour": 19,
+                "minute": 50,
+                "formatted": "28.03.2018 19:50"
+            },
+            "text": "Hmm can you clarify the \"100-rank simple graph\"?"
+        },
+        {
+            "author": {
+                "name": "math90",
+                "id": 209049
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Mar 28, 2018, 11:43 PM",
+                "year": 2018,
+                "month": 3,
+                "day": 28,
+                "hour": 23,
+                "minute": 43,
+                "formatted": "28.03.2018 23:43"
+            },
+            "text": "I infer it as a $100$-regular graph."
+        },
+        {
+            "author": {
+                "name": "v_Enhance",
+                "id": 53544
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Mar 29, 2018, 1:42 AM",
+                "year": 2018,
+                "month": 3,
+                "day": 29,
+                "hour": 1,
+                "minute": 42,
+                "formatted": "29.03.2018 01:42"
+            },
+            "text": "The original text is \"100 \u9636\u56fe\" which means \"graph with order 100\" (see first term here), so I think it should be a graph with 100 vertices (not a 100-regular graph)."
+        },
+        {
+            "author": {
+                "name": "ABCDE",
+                "id": 142393
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Apr 2, 2018, 5:43 AM",
+                "year": 2018,
+                "month": 4,
+                "day": 2,
+                "hour": 5,
+                "minute": 43,
+                "formatted": "02.04.2018 05:43"
+            },
+            "text": "Here is a solution with help from adamov1 and msinghal. Hopefully there are no mistakes.\n\nConsider the graph $H$ on the 100 vertices where we connect two vertices $u$ and $v$ if in $G$, $u$ and $v$ are connected and $N(u)\\cap N(v)=\\emptyset$. The condition tells us that there are no isolated vertices in $H$. First, we partition the vertices into groups $A_1,A_2,\\ldots,A_k$ so that the $H$-induced subgraphs on $A_i$ is a star graph for all $i$. This is easy to do by the following algorithm: If there are no vertices of degree 1, then remove any two connected vertices and put them in a group. Otherwise, take a vertex $u$ of degree 1 and look at the sole vertex $v$ it is connected to. Remove $v$ and all vertices of degree 1 it is connected to and put them in a group.\n\nNow suppose we have our groups $A_1,A_2,\\ldots,A_k$, and let the vertex in $A_i$ that does not have degree 1 be $v_i$ (if $|A_i|=2$, let either vertex be $v_i$). Let $|A_i|=x_i+1$ for all $i$, so $x_i$ is the number of vertices in degree 1 (different from $v_i$ if $|A_i|=2$) in $A_i$.\n\nThe key claim here is that there are at most $x_ix_j+1$ edges between $A_i$ and $A_j$ for any $i,j$. Indeed, note that if $u\\in A_i$, $u\\ne v_i$, and $u$ is connected to $v_j$, then $u$ cannot be connected to any other vertex $w$ in $A_j$. This is because otherwise, $u\\in N(v_j)\\cap N(w)$, a contradiction. Now, if $u$ is connected to $v_j$, then replace the edge between $u$ and $v_j$ with edges between $u$ and the rest of the vertices in $A_j$. This does not decrease the number of edges between $A_i$ and $A_j$. At the end, $v_i$ and $v_j$ can only be adjacent to each other. The other edges form a subgraph of the $K_{a_i,a_j}$ between $A_i\\setminus\\{v_i\\}$ and $A_j\\{\\setminus v_j\\}$, so the claim is proven.\n\nAlso, within $A_i$ there are exactly $x_i$ edges. Indeed, $v_i$ is connected to the rest of the vertices in $A_i$ and if $u_1,u_2\\in A_i$ are connected with $u_1,u_2\\ne v_i$, then $u_1\\in N(v_i)\\cap N(u_2)$, a contradiction. Summing over all $A_i$ and $A_i,A_j$ gives that there are at most $\\binom k2+\\sum_{1\\le i<j\\le k} x_ix_j+\\sum_{1\\le i\\le k} x_i$ edges. This is achievable by taking drawing an edge between $v_i,v_j$ for all $i,j$, $v_i$ and the rest of the vertices in $A_i$ for all $i$, and a $K_{x_1,x_2,\\ldots,x_k}$ on $A_1\\setminus\\{v_1\\},A_2\\setminus\\{v_2\\},\\ldots,A_k\\setminus\\{v_k\\}$. It is easy to check that this graph satisfies the conditions.\n\nHence, we want to maximize $\\binom k2+100-k+\\binom{100-k}2-\\sum_{i=1}^k\\binom{x_k}2$ over all positive integers $k,x_1,x_2,\\ldots,x_k$ with $x_1+x_2+\\cdots+x_k=100-k$. Now I leave the computation to adamov1:"
+        },
+        {
+            "author": {
+                "name": "adamov1",
+                "id": 226061
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Apr 2, 2018, 5:52 AM",
+                "year": 2018,
+                "month": 4,
+                "day": 2,
+                "hour": 5,
+                "minute": 52,
+                "formatted": "02.04.2018 05:52"
+            },
+            "text": "Note that if we let the $x_i$ instead be positive reals, then this function is at most\n\\[f(k)=\\binom{k}{2}+100-k+\\binom{100-k}{2}-k\\binom{\\frac{100}{k}-1}{2}\\]by the convexity of $\\binom{x}{2}$. It is not difficult to see that this is increasing on $k\\le 7$ and decreasing on $9\\le k\\le 50$, and furthermore we know that $f(7)=\\frac{26745}{7}<3822$ and $f(9)=\\frac{34267}{9}<3822$. So if $k\\not=8$, the number of edges is less than $3822$. Now note that if $k=8$, we would like to minimize the expression $\\sum_{i=1}^8 \\binom{x_i}{2}$ subject to $x_1+...+x_8=92$. Again by convexity, this is minimized at $(x_1,...,x_8)=(12,12,12,12,11,11,11,11)$ (and permutations), so the maximum of the given expression for $k=8$ is $\\binom{8}{2}+92+\\binom{92}{2}-4\\binom{12}{2}-4\\binom{11}{2}=3822$, which is greater than the possible values for $k\\not=8$ and thus the answer is $3822$. What a nice answer!\n\n(The equality case is a $K_{12,12,12,12,11,11,11,11}$ (colored with 8 colors) along with a $K_8$ such that each element of the $K_8$ is connected to all the elements of a distinct color.)"
+        },
+        {
+            "author": {
+                "name": "yayups",
+                "id": 177841
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Mar 19, 2020, 7:01 AM",
+                "year": 2020,
+                "month": 3,
+                "day": 19,
+                "hour": 7,
+                "minute": 1,
+                "formatted": "19.03.2020 07:01"
+            },
+            "text": "We claim the answer is $\\boxed{3822}$. We will describe the equality case after proving the bound.\n\nCall an edge good if it is not part of any triangles. The problem condition is equivalent to the statement that every vertex is incident to some good edge. Consider a minimal set $S$ of good edges such that every vertex is incident to some edge in $S$. We claim that $S$ is a collection of disjoint star graphs. Indeed, there are no cycles in $S$, as removing one edge in that cycle from $S$ is a smaller valid set, and similarly there are no paths of length $3$ or more, since removing a middle edge from the path is also a valid set.\n\nSuppose the stars in $S$ have sizes $a_1,\\ldots,a_m$, where a star of size $a$ is a vertex connected to $a$ leaves. In particular, we have that \\[\\sum_{i=1}^m (a_i+1)=100.\\]Note that we can't add any edges within the vertices of any given star, since that would create a triangle involving some edge of the star. We now have the following key estimate.\n\nLemma:  Suppose we have two stars of sizes $a$ and $b$. We add a set $E$ of edges between them such that none of the edges of the stars is part of a triangle. Then, $|E|\\le ab+1$.\n\nProof:  Suppose $\\alpha$ is the root of the $a$-star and $x$ is some leaf of the $a$-star. Let $d_a$ be the number of edges of $E$ incident to $\\alpha$, and let $d_x$ be the number of edges of $E$ incident to $x$. We claim that \\[\\frac{1}{a}d_a+d_x\\le b+\\frac{1}{a},\\]and summing this over all leaves $x$ finishes. Indeed, each vertex in the $b$-star can be connected to only one of $a$ or $x$, so $d_a+d_x\\le b+1$. However, $x$ cannot be connected to both the root and a leaf of the $b$-star, so $d_x\\le b$. Thus, \\[\\frac{1}{a}d_a+d_x\\le \\frac{1}{a}(b+1)+\\frac{a-1}{a}b=b+\\frac{1}{a},\\]as desired. $\\blacksquare$\n\nThus, the total number of edges is at most \\[\\sum_{i=1}^m a_i+\\sum_{1\\le i<j\\le m}(1+a_ia_j).\\]Letting $b_i=a_i+1$, we see after much omitted computation that the number of edges is at most \\[\\frac{100^2}{2}-(100-m)(m-2)-\\frac{1}{2}\\sum_{i=1}^m b_i^2.\\]It suffices now to show that the maximum of the above expression over all sequences $(b_1,\\ldots,b_m)$ that sum to $100$ and have $b_i\\ge 2$ is $3822$. Since $b_i\\ge 2$ for all $i$, we have $1\\le m\\le 50$.\n\nBy Cauchy-Schwarz, we have \\[\\sum_{i=1}^m b_i^2\\ge\\frac{100^2}{m},\\]so \\[\\frac{100^2}{2}-(100-m)(m-2)-\\frac{1}{2}\\sum_{i=1}^m b_i^2\\le \\frac{100^2}{2}-(100-m)(m-2)-\\frac{1}{2}\\frac{100^2}{m}.\\]It is ``not hard'' to see that \\[f(m):=\\frac{100^2}{2}-(100-m)(m-2)-\\frac{1}{2}\\frac{100^2}{m}<3822\\]for $m\\in[1,50]\\setminus\\{8\\}$. We see $f(8)=3823$, so if there is a graph with more than $3822$ edges, then equality is achieved for our CS bound, so all the $b_i$ are equal to $100/8$, which is not an integer. Therefore, we have \\[\\frac{100^2}{2}-(100-m)(m-2)-\\frac{1}{2}\\sum_{i=1}^m b_i^2\\le 3822,\\]as desired. As a side note, equality is achieved at $(b_1,\\ldots,b_8)=(12,12,12,12,13,13,13,13)$, which motivates the equality case.\n\nThe equality case is four $11$-stars and four $12$-stars, with all the roots of the stars connected to each other, and the $8$ groups of sizes $(11,11,11,11,12,12,12,12)$ connected to make the  complete $8$-partite graph $K_{11,11,11,11,12,12,12,12}$.\n>>>"
+        },
+        {
+            "author": {
+                "name": "Aryan-23",
+                "id": 435766
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Sep 13, 2020, 11:06 PM",
+                "year": 2020,
+                "month": 9,
+                "day": 13,
+                "hour": 23,
+                "minute": 6,
+                "formatted": "13.09.2020 23:06"
+            },
+            "text": "\n\nSolution[hide]We claim that the answer is $\\boxed {3822}$\n\nWe will denote the set of kids as $S$. First we will introduce some definitions. Call two kids to be in love  if they are friends and have no mutual neighbours. Now we pick a set $X$ of $S$ , such that every kid in $S\\setminus X$ , is in love with atleast one kid in $X$. Further pick $X$ to be minimal. Call a kid in $X$ to be a hot kid. Call a kid in $S \\setminus X$ to be a common kid. Call the set of common kids in love with some hot kid to be its fanclub. By minimality of $X$ , the fanclub of every hot kid contains atleast one common kid who is in love with only that hot kid. Note that members of a fanclub must form a independent set. Note that a common kid may be present in more than one fanclubs. Allow that kid to reside in any of them in that case.\n\n Claim :  There is some graph $G$ which has optimal number of edges and achieves the following conditions  :\n\nIf two common kids do not share the same fanclub, then they are friends.\n\nIf a common kid $C$ is not in the fanclub of a hot kid $H$ , then $H,C$ are not friends.\n\nAll the hot kids are friends with themselves.\n\n\nProof : We will construct a graph $G'$ from an arbitrary graph $G$ satisfying the above conditions and show that the number of edges does not decrease.\n\nSuppose we change $G$ , such that first condition now holds. It is obvious that the number of edges doesn't decrease.\n\nSuppose now we change $G$ so that the first and second conditions both hold. Note that if some common kid $C$ , is not friends with a hot kid $H$, then $C$ can be friends with those common kids in $H$'s fanclub , which do not share any same fanclub with $C$. This number is atleast one by minimality of $X$ , so once again number of edges doesnt decrease.\n\nSuppose now that all the hot kids are friends with themselves. This doesnt decrease the number of edges , since any common kid $C$ of the fanclub of a certain hot kid $H_1$ and not in the fanclub of a hot kid $H_2$ is not friends with $H_2$.\n\nHence the claim holds good.$\\blacksquare$\n\nNow we are ready for the computation.\nEnumerate the hot kids as $\\{H_1,H_2,\\dots , H_k\\}$. Suppose that the size of fanclub of $H_i$ is $x_i$. So we have $\\sum_{i=1}^k x_i =100-k$.\n\nNote that $\\operatorname {deg} H_i = x_i + (k-1)$\nAlso if $C$ is an arbitrary common kid in the fanclub of $H_i$ ,then $\\operatorname {deg} C= (101-k-x_i)$.\n\nSo we have $:=$\n\n$$ \\sum_{v \\in S} \\operatorname {deg} v = \\sum_{v \\in X} \\operatorname {deg} v + \\sum_{v\\in S\\setminus X} \\operatorname {deg} v $$$$ \\implies \\sum_{v\\in S} \\operatorname {deg} v = \\sum_{i=1}^{k}(x_i+k-1) + \\sum_{i=1}^{k} (101-k-x_i)\\cdot x_i$$$$ \\implies \\sum_{v\\in S} \\operatorname {deg} v =\nk(k-1)+(100-k) + (101-k)(100-k) - \\sum_{i=1}^k x_i^2$$\n$$\\quad \\quad \\leq (102-k)(100-k)+k(k-1)- \\frac {(100-k)^2}{k} \\overset {\\text {def}}{:=} f(k)$$\nNote that for $k=8$ , we get $\\sum_{i=1}^k x_i^2 \\geq 4(11)^2+4(12)^2=1060 $\n\nThis gives $ \\sum_{v \\in S} \\operatorname {deg} v = 7644$ , which leads to an answer of $\\boxed {3822}$ edges .\n\nIt is easy to verifyWe have : $$f'(k) = 4k - 204+\\frac{10\\,000}{k^2}$$which is positive for $k\\leq7$ and negative for $k\\geq 9$. So we have :\n\n\nIf $k\\leq 7$ , then $f(k) \\leq f(7) \\approx 7641.4 <7644$\n\nIf $k \\geq 9$ , then $f(k) \\leq f(9) \\approx 7614.89 < 7644$\n that we cant do better than $k=8$.\n\nFor the construction, we will take $8$ hot kids with $4$ of them having a fanclub of size $11$ and the other $4$ having a fanclub of size $12$.\n\nWe are done. $\\blacksquare$.[/hide]"
+        },
+        {
+            "author": {
+                "name": "EthanWYX2009",
+                "id": 971975
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Mar 28, 2023, 6:01 PM",
+                "year": 2023,
+                "month": 3,
+                "day": 28,
+                "hour": 18,
+                "minute": 1,
+                "formatted": "28.03.2023 18:01"
+            },
+            "text": "\u82e5 ${G}$ \u4e2d\u7684\u67d0\u4e00\u6761\u8fb9 ${e}$ \u4e0d\u5728\u4efb\u4f55\u4e09\u89d2\u5f62\u4e2d, \u5219\u79f0 ${e}$ \u4e3a\u4e00\u6761\u597d\u8fb9.\n$G(V$,$E)$ \u4e2d, $\\forall X\\in V(G)$, ${X}$ \u5f15\u51fa\u4e86\u81f3\u5c11\u4e00\u6761\u597d\u8fb9, \u5373\u53ea\u9700\u6c42\u51fa $f=|E(G)|$ \u7684\u6700\u5927\u503c.\n\u5bf9\u4e8e ${X}$, ${Y}\\in V(G)$, \u82e5 $XY$ \u8fde\u8fb9, \u4e14 $d(X)$, $d(Y)\\geq 2$, \u53bb\u6389\u8fb9 $XY$, \u4ecd\u7136\u65e0\u5b64\u7acb\u70b9.\n\u4e00\u76f4\u8fdb\u884c\u4e0b\u53bb, \u4f1a\u5f97\u5230\u82e5\u5e72\u4e2a\u661f\u56fe, \u6b64\u65f6\u65e0\u6cd5\u518d\u53bb\u8fb9. \u8bbe\u6709 ${m}$ \u4e2a\u661f\u56fe, \u5206\u522b\u6709 $n_1$, $n_2$, $\\cdots$, $n_m$ \u4e2a\u70b9.\n\u5219 $\\sum\\limits_{i=1}^mn_i=100$. \u5bf9\u6709 $n_i$ \u4e2a\u70b9\u7684\u661f\u56fe, \u4ee5\u4e00\u70b9\u4e3a\u4e2d\u5fc3\u5f15\u51fa\u4e86 $n_i-1$ \u4e2a\u70b9. \u53bb\u8fdb\u884c\u52a0\u8fb9, \u5373\u53ea\u9700\u6c42\u51fa\u6700\u591a\u53ef\u52a0\u8fb9\u6570 ${f}$.\n\u8003\u8651\u5bf9\u4e8e $\\forall 1\\leq i<j\\leq n$, \u770b\u6709 $n_i$, $n_j$ \u4e2a\u70b9\u7684 ${2}$ \u4e2a\u661f\u56fe $U$ \u8fde $U_1$ \u81f3 $U{n_i-1}$, \u4ee5\u53ca $V$ \u8fde $V_1$ \u81f3$V{n_j-1}$.\u8003\u8651\u6700\u591a\u53ef\u52a0\u8fb9\u6570.\n\u82e5 $UV$ \u76f8\u8fde, \u4e14 $U$ \u4e0d\u8fde $V_1$ \u81f3$V{n_j-1}$, ${V}$ \u4e0d\u8fde $U_1$ \u81f3 $U{n_i-1}$. \u5219\u53ef\u52a0\u8fb9\u81f3\u591a\u4e3a $(n_i-1)(n_j-1)+1$.\n\u82e5 $UV$ \u4e0d\u8fde, \u8bbe $U$ \u8fde\u4e86 ${x}$ \u4e2a $V_1$ \u81f3$V{n_j-1}$ \u4e2d\u7684\u70b9, $V$ \u8fde\u4e86 ${y}$ \u4e2a $U_1$ \u81f3$U{n_i-1}$ \u4e2d\u7684\u70b9. \u5219\u6240\u52a0\u8fb9\u81f3\u591a\u4e3a\n$$\\begin{aligned}x+y+(n_i-y-1)(n_j-x-1)&=(n_i-1)+(n_j-1)+(n_i-y-2)(n_j-x-2)-1\\\\&\\leqslant (n_i-1)+(n_j-1)+(n_i-2)(n_j-2)-1+1\\\\&=(n_i-1)(n_j-1)+1.\\end{aligned}$$\u56e0\u6b64\u53ef\u4ee5\u5f97\u5230\n$$\\begin{aligned}f\n&\\leqslant\\sum\\limits_{i=1}^m(n_i-1)+\\sum\\limits_{1\\leq i<j\\leq m}\\left( (n_i-1)(n_j-1)+1\\right)\\\\\n&=100-m+\\sum\\limits_{i=1}^m(n_i-1)+\\sum\\limits_{1\\leq i<j\\leq m}\\left( n_in_j-n_i-n_j+2\\right)\\\\\n&=100-m+2\\dbinom{m}{2}-(m-1)\\sum\\limits_{i=1}^mn_i+\\sum\\limits_{1\\leq i<j\\leq m}n_in_j\\\\\n&=100-m+m^2-m-100(m-1)+\\frac 12\\left(\\left(\\sum\\limits_{i=1}^mn_i\\right)^2-\\sum\\limits_{i=1}^mn_i^2\\right)\\\\\n&=m^2-102m+200+\\frac{100^2}2-\\frac 12\\sum\\limits_{i=1}^mn_i^2\\\\\n&=m^2-102m+5200-\\frac 12\\sum\\limits_{i=1}^mn_i^2\\\\\n&\\leqslant m^2-102m+5200-\\frac 1{2m}\\left(\\sum\\limits_{i=1}^mn_i\\right)^2\\\\\n&=m^2-102m+5200-\\frac{5000}{m}.\\end{aligned}$$\u7531 $f'=2m-102+\\frac{5000}{m^2}$. \u4ee4 $f'=0$, \u77e5 $m=8$ \u4e3a\u6b63\u6574\u6570\u65f6\u53ef\u53d6\u5f97\u6700\u5c0f\u503c, \u6545 $f\\leqslant 3823$.\n\u82e5 $f=3823$, \u5219 $m=8$ \u4e14 $n_1=n_2=\\cdots =n_8=\\frac{100}8\\notin\\mathbb Z_+$, \u77db\u76fe. \u6545 $f\\leqslant 3822$.\n\u53d6 $m=8$, \u8ba9 $n_1=n_2=n_3=n_4=13$, $n_5=n_6=n_7=n_8=12$, \u53ef\u53d6\u5f97 $3822$. \u6545\u6240\u6c42\u6700\u5927\u503c\u4e3a $\\boxed{3822}$.$\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "signifance",
+                "id": 1073965
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "Dec 22, 2023, 5:03 AM",
+                "year": 2023,
+                "month": 12,
+                "day": 22,
+                "hour": 5,
+                "minute": 3,
+                "formatted": "22.12.2023 05:03"
+            },
+            "text": "This is a nice problem, probably one of my favorites. Looking back on what i've typed, it's actually a decently easy problem, maybe 25 mohs! the annoying part was the algebra\n\n\\textit{Setup (boring trivial):}\nThe answer is 3822, with construction as four $11$-stars and four $12$-stars, with all the roots of the stars connected to each other, and the $8$ groups of points of sizes $(11,11,11,11,12,12,12,12)$ connected pairwise. We rephrase the problem to a graph $G'$ with $E(V)=\\{(u,v):N(u)\\cap N(v)=\\emptyset\\}$: The statement tells us that it's a forest, but we can group in stars as follows: for $v:\\text{deg}(v)=1$ connected to u, simply take u as the center and the other deg 1 vertices connected to it as the star; otherwise since it's easy to deduce there's no triangle we may remove two connected vertices and put them together (since if u,v are removed, and w was deg 2, it can't be connected to both u and v). Furthermore, let $v_i\\in S_i$ be the center of the star (for $|S_i|=2$ anything), with $a_i=|S_i|-1$ the number of ``points'' (deg. 1s).\n\\begin{claim*}\n[Actual work but still trivial] Between any two stars $S_i,S_j$ there are at most $x_ix_j+1$ edges for all $i\\ne j$. So there are at most $\\tbinom k2+\\sum_{1\\le i<j\\le k}a_ia_j+\\sum_{1\\le i\\le k}a_i$ edges.\n\\end{claim*}\n\\begin{proof}\nObvious: Follows from $w_i\\in S_i$ is either only connected to $v_j\\in S_j$ (by no triangles) or connected to the other $a_j$ vertices; the maximum (!!) would then be when the $w_i,w_j$ are connected pairwise and $v_i$ connected to $v_j$.\n\\end{proof}\nSo we'd like to maximize $$\\tbinom k2+\\tfrac12(\\sum_ia_i)^2 - \\sum_ia_i^2 + \\sum_i a_i = \\tbinom k2 +\\tfrac12((100-k)^2 - \\sum_i a_i^2) + (100-k) =\\tfrac12((2k^2-203k) - \\sum a_i^2) + 5100;$$we obviously know by smoothing it happens when the $a_i$ are close to each other, so trying each of the values we see that k=8 is best. Nice!"
+        },
+        {
+            "author": {
+                "name": "YaoAOPS",
+                "id": 552480
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "Jan 11, 2025, 6:58 AM",
+                "year": 2025,
+                "month": 1,
+                "day": 11,
+                "hour": 6,
+                "minute": 58,
+                "formatted": "11.01.2025 06:58"
+            },
+            "text": "Was it really necessary to choose $n = 100$? Why not choose $n = 1984$ so the answer extract is easier? Not that hard but wow what a scary problem statement.\n\n\nClaim: Let $a_1 + a_2 + \\dots + a_{n} = 100 - n$. Then \\[ \\frac{1}{2} \\cdot \\left((100-n)^2 - \\sum_{i=1}^n a_i^2\\right) + \\frac{n(n-1)}{2} + 100 - n \\le 3822 \\]with equality when $n = 8$ with four occurences of $a_i = 11$ and four occurences of $a_i = 12$.\nProof. Note that for fixed $n$ the bound is tightest when $|a_i - a_j| \\le 1$ over all $i, j$, which is unique for each $n$, and thus this is maximal for $n = 8$.\nThen we can verify that \\[ f(n) = \\frac{1}{2} \\cdot \\left((100-n)^2 - n \\left(\\frac{100-n}{n}\\right)^2\\right) + \\frac{n(n-1)}{2} + 100 - n \\]is at least the right hand side, and $f'(n)$ is zero at $n = \\frac{1}{2} \\pm \\frac{\\sqrt{201}}{{2}}, 50$ where $50$ is a local maximum and the other two are negative / minimum. As such, it remains to verify that $f(n) \\le 3822$ for $n = 7, 9$ which can be done and suffices. $\\blacksquare$\nThis gives our construction of taking four stars with $11$ leafs, four stars with $12$ leafs, and connecting every two leafs and every two star centers.\nConversely, given any graph $G$, consider the induced subgraph $G'$ consisting of any edge $u, v$ where $u$ and $v$ don't have any common neighbors but are neighbors. Then we can take a subgraph of $G'$ by repeatedly removing any edge where both $u, v$ have degree at least $2$ to get a subgraph of $G'$ which consists of some star graphs $S_1, S_2, \\dots, S_n$ with $a_1, a_2, \\dots, a_n$ leaves respectivley.\nWe can then show that the max number of edges connecting $S_i$ and $S_j$ is $a_i \\cdot a_j + 1$ by noting that if the center vertex $c_i$ of $S_i$ is connected to any leaf $\\ell \\in S_j$, then removing the edge from $c_i$ to $\\ell$ and adding all connections from $\\ell$ to the leaves of $S_i$ increases the bound. Then the LHS of our bounding claim results."
+        }
+    ]
+}

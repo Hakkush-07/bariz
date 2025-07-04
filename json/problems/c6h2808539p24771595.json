@@ -1,0 +1,302 @@
+{
+    "source": "2022 China TST, Test 1, P6",
+    "tags": [
+        "combinatorics",
+        "colorings",
+        "graph theory",
+        "Hall s marriage theorem",
+        "TST",
+        "China TST"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "JustPostChinaTST",
+                "id": 621197
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 24, 2022, 11:24 AM",
+                "year": 2022,
+                "month": 3,
+                "day": 24,
+                "hour": 11,
+                "minute": 24,
+                "formatted": "24.03.2022 11:24"
+            },
+            "text": "Let $m$ be a positive integer, and $A_1, A_2, \\ldots, A_m$ (not necessarily different) be $m$ subsets of a finite set $A$. It is known that for any nonempty subset $I$ of $\\{1, 2 \\ldots, m \\}$,\n\\[ \\Big| \\bigcup_{i \\in I} A_i \\Big| \\ge |I|+1. \\]Show that the elements of $A$ can be colored black and white, so that each of $A_1,A_2,\\ldots,A_m$ contains both black and white elements."
+        },
+        {
+            "author": {
+                "name": "CANBANKAN",
+                "id": 426410
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Mar 24, 2022, 8:09 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 24,
+                "hour": 20,
+                "minute": 9,
+                "formatted": "24.03.2022 20:09"
+            },
+            "text": "I think this works?[hide]Consider a bipartite graph $(S,T)$ with $S=\\{A_1,\\cdots,A_m\\}$ representing the sets and $T=\\cup_{j=1}^m A_j$ representing the elements. Connect an edge between $A_j$ and $b_i$ if $b_i\\in A_j$. WLOG, the graph is connected, since we can solve for each connected component separately.\n\nThe key structural claim is this: in each connected component, there exists a tree that covers all $A_{x_i}$ and has leaves at $b_j$'s only.\n\nWe induct on $|S|$. If there is a set $X\\subseteq S, X\\ne \\emptyset$ with $|N(X)|=|X|+1$ we can replace $(X, N(X))$ with a single vertex $V$ on the elements $T$ side. All other $A_j$ incident to at least one vertex from $N(X)$ is incident to this single vertex. Suppose now there is a set $Y\\subseteq S\\backslash X$ such that $|N(Y)| \\le Y$.\n\nCase 1: $V\\in N(Y)$\n\nIn this case, adding $X$ to $Y$ brings $|X|$ vertices to both left hand side and right hand side, so $|N(Y\\cup X)|=|N(Y)|+|X| \\le |Y|+|X|=|Y\\cup X|$, contradiction.\n\nCase 2: $V\\notin N(Y)$, well, $Y$ fails in the original graph as well because the addition of $X,N(X)$ doesn't give $Y$ any extra edges.\n\nTherefore, this merge gives a new graph with the same properties. We extract the tree in the new graph as well as $(X,N(X))$ and merge them.\n\nThe only other possibility is that for every $X\\subset S$, $|N(X)| \\ge |X|+2$, which means we can remove at least one edge such that the graph still works.\n\nNow root the tree at an arbitrary leaf $l$. Let $S_j$ be the set of vertices in $B$ such that $dist(l,v)=2j$ for all $v\\in j$. Color $S_j$ black if $j$ odd and white if $j$ even.[/hide]\nRemarks[hide]This solution is similar to how you prove Hall's theorem.[/hide]"
+        },
+        {
+            "author": {
+                "name": "dgrozev",
+                "id": 96532
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Mar 30, 2022, 9:48 AM",
+                "year": 2022,
+                "month": 3,
+                "day": 30,
+                "hour": 9,
+                "minute": 48,
+                "formatted": "30.03.2022 09:48"
+            },
+            "text": "An application of Hall's theorem. We use a natural interpretation of the relation \"set - element\" as a bipartite graph. So, we have a bipartite graph $ G(S, P)$ with the vertices in $ S=\\{s_1,s_2,\\dots,s_m\\}$ (sets) and $ P$ (points). A vertex $ s\\in S$ is connected to $ p\\in P$ if $ p\\in s$. Note that the given condition is a bit stronger than the Hall's condition.\n\nthe idea is to construct a matching (injection) $ M: S\\to P$, then remove a point from $ P$ and construct another matching $ M':S\\to P.$ By Hall's marriage theorem both objects exist. Assume for a moment, $ M(S)\\cap M'(S)=\\emptyset$. In this case we can color $ M(S)$ in white and $ M'(S)$ in black and we are done. In real life, $ M(S)$ and $ M'(S)$ are intertwined  and more attention is needed, but that's the basic idea.\nMore details can be found in my blog."
+        },
+        {
+            "author": {
+                "name": "math90",
+                "id": 209049
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Mar 31, 2022, 9:59 AM",
+                "year": 2022,
+                "month": 3,
+                "day": 31,
+                "hour": 9,
+                "minute": 59,
+                "formatted": "31.03.2022 09:59"
+            },
+            "text": "Solution[hide]Consider a bipartite graph $G(S,T,E)$ with $S=\\{A_1,\\cdots,A_m\\}$ representing the sets, $T=\\bigcup_{j=1}^m A_j$ representing the elements and $E$ representing the edges. Connect an edge between $A_j$ and $b\\in T$ if and only if $b\\in A_j$. It is equivalent to prove that there exists a coloring of $T$ in black and white such that each vertex in $S$ has at least one black neighbor and at least one white neighbor. The edges will be denoted by ordered pairs $(s,t)$ where $s\\in S$ and $t\\in T$.\n\nBy Hall's marriage theorem, there exists an injection $M\\colon S\\to T$ such that $M(s)\\in N_G(s)$ for all $s\\in S$. Let $E(M)$ denote the set of pairs $\\{(s,M(s))\\mid s\\in S\\}$.\n\nThe main claim is as follows:\n\nClaim. Let $k$ be an integer with $0\\le k\\le m$. Then there exists a subgraph $G_k(S,T,E_k)\\subset G(S,T,E)$ and a subset $S_k\\subset S$ such that the following conditions hold:\n\n$|S_k|=k$,\n$E(M)\\subset E_k$,\nfor a vertex $s\\in S$ we have $\\deg_{G_k}(s)=\\begin{cases}2 & s\\in S_k \\\\ 1 & s\\notin S_k\\end{cases}$,\n$N_{G_k}(S_k)\\cap M(S\\setminus S_k)=\\emptyset$, and\nthere exists a coloring of $N_{G_k}(S_k)$ in black and white such that for each vertex $s\\in S_k$, the two neighbors of $s$ in $G_k$ are of distinct colors.\n\n\nProof. We prove the claim by induction on $k$. For the base case $k=0$ choose $E_0=E(M)$, $S_0=\\emptyset$ and the empty coloring. Now assume the claim is true for some $k<m$ and we will prove it for $k+1$. Pick a subgraph $G_k(S,T,E_k)\\subset G(S,T,E)$, a subset $S_k\\subset S$ and a coloring $c_k$ of $N_{G_k}(S_k)$ satisfying the induction hypothesis. Define $Y_k\\doteqdot S\\setminus S_k$. By the problem statement we have $N_G(Y_k)\\ge |Y_k| + 1$. Hence there exist vertices $u_0\\in Y_k$ and $v_0\\in T\\setminus M(Y_k)$ such that $e_0\\doteqdot(u_0,v_0)\\in E$. Moreover we have $M(u_0)\\notin N_{G_k}(S_k)$ by condition (4) in the induction hypothesis. Now define a subgraph $G_{k+1}(S,T,E_{k+1})\\subset G(S,T,E)$ by $E_{k+1}\\doteqdot E_k\\cup\\{e_0\\}$. Moreover define a subset $S_{k+1}\\doteqdot S_k\\cup\\{u_0\\}\\subset S$. It is easily seen that conditions (1)-(4) hold. It remains to provide a coloring of $N_{G_{k+1}}(S_{k+1})$ satisfying the induction step. We divide into cases.\n\nCase 1. $v_0\\in N_{G_k}(S_k)$. Then use the coloring $c_k$ and color $M(u_0)$ with the color not presented in $v_0$.\nCase 2. $v_0\\notin N_{G_k}(S_k)$. Then use the coloring $c_k$, color $v_0$ white and $M(u_0)$ black.\n\nIn both cases the new coloring satisfies condition (5). Hence the induction step is proved. $\\square$\n\nTo finish the proof of the problem, substitute $k=m$ in the claim. Then we have a graph $G_m(S,T,E_m)\\subset G(S,T,E)$ such that $\\deg_{G_m}(s)=2$ for every $s\\in S$, and there exists a coloring of $N_{G_m}(S)$ such that for each vertex $s\\in S$, the two neighbors of $s$ in $G_m$ are of distinct colors. Now color the rest of vertices in $T$ arbitrarily (e.g color all of them white). This coloring satisfies the problem statement.[/hide]\n\nHere is an informal and more intuitive version of the solution for better understanding.\n\nInformal solution[hide]Let $X\\doteqdot\\bigcup_{i=1}^m A_i$. By Hall's marriage solution, there exists distinct elements $a_1,\\ldots,a_m\\in X$ such that $a_i\\in A_i$ for every $i\\in[m]$. By the conditions of the problem we have $|X|\\ge m+1$. Hence there exists an element $b_1\\in X$ such that $b_1\\notin\\{a_1,\\ldots,a_m\\}$. WLOG we have $b_1\\in A_1$. By the conditions of the problem again we have $\\left|\\bigcup_{i=2}^m A_i\\right|\\ge m$. Hence there exists an element $b_2\\in\\bigcup_{i=2}^m A_i$ with $b_2\\notin\\{a_2,\\ldots,a_m\\}$. We can assume WLOG that $b_2\\in A_2$. Continuing this way, after rearranging the $A_i$ we can assume that there exist $b_1,\\ldots,b_n\\in X$ such that $b_i\\in A_i$ for every $i\\in[m]$, and moreover $b_i\\ne a_j$ for every $i,j\\in[m]$ with $i\\le j$. We will inductively color the pairs $\\{a_1,b_1\\},\\{a_2,b_2\\},\\ldots,\\{a_m,b_m\\}$ such that at each step, if an element was colored previously then we will skip it. Moreover, we will make sure that for each $k\\in[m]$, each pair among $\\{a_1,b_1\\},\\{a_2,b_2\\},\\ldots,\\{a_k,b_k\\}$ is colored with both colors. At the first step, note that $a_1\\ne b_1$ so we can color $a_1$ black and $b_1$ white. For the induction step, assume $2\\le k\\le m$ and $\\{a_1,b_1\\},\\{a_2,b_2\\},\\ldots,\\{a_{k-1},b_{k-1}\\}$ are already colored. Since $a_k\\notin\\bigcup_{i=1}^{k-1}\\{a_i,b_i\\}$ we can color it as we wish. If $b_k$ is already colored, color $a_k$ with the opposite color. Otherwise color $a_k$ black and $b_k$ white. Now we have obtained a partial coloring of $X$ such that each set $A_i$ consists of elements of both colors. Then we can color the rest of elements of $X$ arbitrarily (e.g. color all of them white). This finishes the solution.[/hide]"
+        },
+        {
+            "author": {
+                "name": "math90",
+                "id": 209049
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Mar 31, 2022, 8:22 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 31,
+                "hour": 20,
+                "minute": 22,
+                "formatted": "31.03.2022 20:22"
+            },
+            "text": "\n\nCANBANKAN wrote:\nI think this works?[hide]Consider a bipartite graph $(S,T)$ with $S=\\{A_1,\\cdots,A_m\\}$ representing the sets and $T=\\cup_{j=1}^m A_j$ representing the elements. Connect an edge between $A_j$ and $b_i$ if $b_i\\in A_j$. WLOG, the graph is connected, since we can solve for each connected component separately.\n\nThe key structural claim is this: in each connected component, there exists a tree that covers all $A_{x_i}$ and has leaves at $b_j$'s only.\n\nWe induct on $|S|$. If there is a set $X\\subseteq S, X\\ne \\emptyset$ with $|N(X)|=|X|+1$ we can replace $(X, N(X))$ with a single vertex $V$ on the elements $T$ side. All other $A_j$ incident to at least one vertex from $N(X)$ is incident to this single vertex. Suppose now there is a set $Y\\subseteq S\\backslash X$ such that $|N(Y)| \\le Y$.\n\nCase 1: $V\\in N(Y)$\n\nIn this case, adding $X$ to $Y$ brings $|X|$ vertices to both left hand side and right hand side, so $|N(Y\\cup X)|=|N(Y)|+|X| \\le |Y|+|X|=|Y\\cup X|$, contradiction.\n\nCase 2: $V\\notin N(Y)$, well, $Y$ fails in the original graph as well because the addition of $X,N(X)$ doesn't give $Y$ any extra edges.\n\nTherefore, this merge gives a new graph with the same properties. We extract the tree in the new graph as well as $(X,N(X))$ and merge them.\n\nThe only other possibility is that for every $X\\subset S$, $|N(X)| \\ge |X|+2$, which means we can remove at least one edge such that the graph still works.\n\nNow root the tree at an arbitrary leaf $l$. Let $S_j$ be the set of vertices in $B$ such that $dist(l,v)=2j$ for all $v\\in j$. Color $S_j$ black if $j$ odd and white if $j$ even.[/hide]\nRemarks[hide]This solution is similar to how you prove Hall's theorem.[/hide]\n\n\nWhat if $X=S$?"
+        },
+        {
+            "author": {
+                "name": "CANBANKAN",
+                "id": 426410
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Mar 31, 2022, 9:20 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 31,
+                "hour": 21,
+                "minute": 20,
+                "formatted": "31.03.2022 21:20"
+            },
+            "text": "\n\nmath90 wrote:\n\nWhat if $X=S$?\n\n\nCANBANKAN wrote:\nThe only other possibility is that for every $X\\subset S$, $|N(X)| \\ge |X|+2$, which means we can remove at least one edge such that the graph still works.\n\n"
+        },
+        {
+            "author": {
+                "name": "math90",
+                "id": 209049
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Mar 31, 2022, 10:27 PM",
+                "year": 2022,
+                "month": 3,
+                "day": 31,
+                "hour": 22,
+                "minute": 27,
+                "formatted": "31.03.2022 22:27"
+            },
+            "text": "Let me explain in more details. I found an easy way to fix the hole.\n\nCANBANKAN wrote:\nIf there is a set\n$X\\subseteq S, X\\ne \\emptyset$ with $|N(X)|=|X|+1$\n\nThis works only if you assume in addition that $X\\ne S$. Otherwise you can't use induction hypothesis.\n\nCANBANKAN wrote:\nThe only other possibility is that for every $X\\subset S$, $|N(X)| \\ge |X|+2$, which means we can remove at least one edge such that the graph still works.\n\nThis works if $|S|\\ge 2$ and you again assume that $X\\ne\\emptyset$ and $X\\ne S$. Verification requires some details, but it is easy.\n\nTo complete the proof you also need to prove the claim in the case $|S|=1$, but it is easy.\n\nAnyway, my comments are less important than finding the main claim, so congrats."
+        },
+        {
+            "author": {
+                "name": "CANBANKAN",
+                "id": 426410
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Apr 1, 2022, 2:55 AM",
+                "year": 2022,
+                "month": 4,
+                "day": 1,
+                "hour": 2,
+                "minute": 55,
+                "formatted": "01.04.2022 02:55"
+            },
+            "text": "I see. I considered what happened with all $X\\subseteq S$ not working, but I didn't consider this a hole because it is so easy. Maybe my use of minimality made me forget about base cases. In the future, I will be more careful with the base cases."
+        },
+        {
+            "author": {
+                "name": "chirita.andrei",
+                "id": 491854
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Apr 24, 2022, 12:16 PM",
+                "year": 2022,
+                "month": 4,
+                "day": 24,
+                "hour": 12,
+                "minute": 16,
+                "formatted": "24.04.2022 12:16"
+            },
+            "text": "Solution[hide]We will prove the following main claim:\n\nClaim. It is possible to construct a graph $G$ where the vertices are the elements of $ A_1\\cup A_2\\cup....\\cup A_m$ and for each set $A_i$ we construct an edge between two of its elements such that the obtained graph is acyclic (in particular, it has no double edges)\n\nProofWe know $ |A_1|\\ge 2 $ hence just connect two elements of $A_1$ at the first step.\n\nNow assume we have built the edges for $ A_1,A_2,...,A_k$ and we want to do for $ A_{k+1} $.\nIf there are two elements of $A_{k+1}$ in different connected components of $G$ (that includes isolated vertices), we connect them.\n\nIf not, then all elements of $A_{k+1}$ belong to the same connected component $C$ of $G$. If $C$ has $a$ edges, then, since it is a tree, it has $a+1$ vertices. Hence, by hypothesis, there is a set $A_i$ such that its edge belongs to $C$ and it has an element in another connected component (call this element c).\nCut the edge coresponding to $A_i$ (say it connected elements $c_1,c_2$). Then $C$ is broken into two connected components $C_1,C_2$, containing $c_1,c_2$ respectively. If both $ C_1,C_2 $ contain elements of $A_{k+1}$, connect these two elements and then connect $c,c_1$. If not, then wlog all elements of $A_{k+1}$ belong to $C_1$ and then connect $c,c_2$.\n\nSince $C_1$ has strictly less vertices than $C$, by repeating this process we will finally construct an edge between two elements of $A_{k+1}$.\n\nNow this claim finishes the problem, because $G$ is bipartite, thus we can color its vertices such that each edge connects two elements of different color. Since for each set we have such an edge, each set contains two elements of different colors.[/hide]\n\nRemark[hide]Actually the claim is equivalent to the condition. If the claim is true, then for any nonempty subset $I$ of $\\{1, 2 \\ldots, m \\}$ , the graph restricted to the edges of $A_i$, $i\\in I$  has no cycles, hence has at least $|I|+1$ vertices[/hide]"
+        },
+        {
+            "author": {
+                "name": "turmax2005",
+                "id": 581190
+            },
+            "post_number": 10,
+            "attachments": [],
+            "date": {
+                "str": "May 10, 2022, 5:52 PM",
+                "year": 2022,
+                "month": 5,
+                "day": 10,
+                "hour": 17,
+                "minute": 52,
+                "formatted": "10.05.2022 17:52"
+            },
+            "text": "solution[hide]We will proof stronger statement by the induction\nIn some sets $A_{i}$ we will need white and black both,but in some we will need just one colour (black or white),we will call such subsets partials.\nThe statement that we will hold will be:\nfor each subset $T$ of $A$:\ncount of $A_{i}$ in $T$ (all elements of $A_{i}$ is in $T$) is at most:\n$|T|$ if there is a partials among them\n$|T|-1$ otherwise\nStep of induction:\n1) if we have $T \\neq A$,such that there is partials in $T$ and count of $A_{i}$ in $T$ is $|T|$\nWe will solve problem for $T$ and then we will solve problem for $A-T$ by induction.\nIf there will be set $T_{1}$ in which statement for $A-T$ will fail,then initially statement fails\nif $T_{1}$ has partials now: in $T+T_{1}$ ($|T|+|T_{1}|+1$>$|T|+|T_{1}|$)\notherwise: in $T_{1}$ because in this case there is not a set $A_{i}$ that intersects with $T_{1}$ and $T$ both.\n2)there is not such a set $T$ , in this case we will choose an element $a \\in A$ and paint it to get rid of some partial,or if there is not partials,we choose every element and paint it in every color.After that our statement remains true.[/hide]"
+        },
+        {
+            "author": {
+                "name": "Tintarn",
+                "id": 212018
+            },
+            "post_number": 11,
+            "attachments": [],
+            "date": {
+                "str": "May 11, 2022, 10:15 PM",
+                "year": 2022,
+                "month": 5,
+                "day": 11,
+                "hour": 22,
+                "minute": 15,
+                "formatted": "11.05.2022 22:15"
+            },
+            "text": "My solution (it seems a bit too simple, but I think it works):\nWe do induction over $m$ where the base case $m=1$ is trivial.\nIn the induction step, we can use that we can already colour any subfamily of the $A_i$.\nNow start by choosing any element $x$ of one of the $A_i$ and colouring it black.\nNow by Hall's Marriage Theorem, we can find distinct $x_i \\in A_i$ which are also distinct from $x$.\nNow for all the $A_i$ containing $x$, colour $x_i$ white.\nNow for all the $A_i$ with $x_i$ not yet coloured but containing a coloured element, colour $x_i$ black.\nNow for all the $A_i$ with $x_i$ not yet coloured but containing a coloured element, colour $x_i$ white.\nIterate until the process stops. (Since we only ever colour elements $x_i$ and they are distinct, there can be no conflict.)\nAll the sets containing coloured elements already have both colours by construction.\nThe remaining sets have no coloured elements and hence can be dealt with by the induction hypothesis. Done!"
+        },
+        {
+            "author": {
+                "name": "math90",
+                "id": 209049
+            },
+            "post_number": 12,
+            "attachments": [],
+            "date": {
+                "str": "May 11, 2022, 11:01 PM",
+                "year": 2022,
+                "month": 5,
+                "day": 11,
+                "hour": 23,
+                "minute": 1,
+                "formatted": "11.05.2022 23:01"
+            },
+            "text": "\n\nTintarn wrote:\nMy solution (it seems a bit too simple, but I think it works):\n****[hide]We do induction over $m$ where the base case $m=1$ is trivial.\nIn the induction step, we can use that we can already colour any subfamily of the $A_i$.\nNow start by choosing any element $x$ of one of the $A_i$ and colouring it black.\nNow by Hall's Marriage Theorem, we can find distinct $x_i \\in A_i$ which are also distinct from $x$.\nNow for all the $A_i$ containing $x$, colour $x_i$ white.\nNow for all the $A_i$ with $x_i$ not yet coloured but containing a coloured element, colour $x_i$ black.\nNow for all the $A_i$ with $x_i$ not yet coloured but containing a coloured element, colour $x_i$ white.\nIterate until the process stops. (Since we only ever colour elements $x_i$ and they are distinct, there can be no conflict.)\nAll the sets containing coloured elements already have both colours by construction.\nThe remaining sets have no coloured elements and hence can be dealt with by the induction hypothesis. Done![/hide]\n\n\nYes, it is correct. Here is a solution, which is a simplified version of both your solution and my solution (post #4).\n\nBy Hall's marriage theorem, we can find distinct elements $x_i \\in A_i$. The main claim is as follows.\n\nClaim. Given distinct $x_i\\in A_i$, any coloring of $A\\setminus\\{x_1,\\ldots,x_m\\}$ in black and white can be extended to a coloring of $A$ such that each $A_i$ contains elements of both colors.\nProof. By induction on $m$. The base case is true since $|A_1|\\ge 2$. So now assume $m\\ge 2$. In the induction step, since $\\left|\\bigcup_{i=1}^m A_i\\right|\\ge m+1$, there exist $i_0\\in[m]$ and $y\\in A_{i_0}$ different from $x_1,\\ldots,x_m$. Without loss of generality assume $i_0=1$. Now color $x_1$ with the color not presented in $y$. So now $A_1$ contains elements of both colors and only $x_2,x_3,\\ldots,x_m$ have not been colored yet. By induction hypothesis we can color $x_2,x_3,\\ldots,x_m$ such that $A_2,A_3,\\ldots,A_m$ all contain elements of both colors. This coloring of $A$ satisfies the induction step. $\\square$\n\nNow choose any initial coloring of $A\\setminus\\{x_1,\\ldots,x_m\\}$, for instance all black, and use the claim."
+        },
+        {
+            "author": {
+                "name": "mela_20-15",
+                "id": 408991
+            },
+            "post_number": 13,
+            "attachments": [],
+            "date": {
+                "str": "Jul 4, 2022, 2:34 PM",
+                "year": 2022,
+                "month": 7,
+                "day": 4,
+                "hour": 14,
+                "minute": 34,
+                "formatted": "04.07.2022 14:34"
+            },
+            "text": "Yeah basically the same as above.\nIn view of the condition choose a system of distinct representatives $(x_1,x_2,x_3,...,x_n)$ of $A_1,A_2,...,A_n$. Since the union of all $A_i$ is at least $n+1$ there is a remaining subset of elements $Y$ which is to be painted white. Now construct a directed graph whose :\nVertex set is labelled $A_1,A_2,...,A_n$ and $Y$\nThere is a directed edge $A_i\\to A_j$ iff $A_i$ contains the representative of $A_j$ , $x_j\\in A_i$ and a directed edge $A_i\\to Y$ iff $A_i\\cap Y\\neq\\emptyset $\nFor any subset of indices $I\\subseteq \\{1,2,...,n\\}$ we have that $\\bigcup_{i\\in I}A_i $ contains at least $|I|+1$ elements therefore at least one element from $Y\\cup \\{x_1,x_2,...,x_n\\} \\backslash \\bigcup_{i\\in I} A_i$ and this shows that in our directed graph for every subset of vertices from $A_1,...,A_n$ the edge cut contains an outward directed edge. This ofc shows that $Y$ can be reached from any $A_i$ by means of a directed path.\nNow color the representative of $A_i$ ,$x_i$ , black or white according to the distance of $A_i$ to $Y$ (minimum directed path , black if odd and white if even) and say $A_i$ itself is colored black or white . For every $A_i$ there is a minimal path $(i_1=i)$, $A_{i_1}\\to A_{i_2}\\to ...\\to A_{i_k}\\to Y$ , the next vertex in this path (it can be $Y$ which is white ) has different color but this means that $A_i$ contains another representative $x_{i_2}$ or some $y\\in Y$ that has different color from $x_i$ therefore we are done."
+        },
+        {
+            "author": {
+                "name": "th1nq3r",
+                "id": 693855
+            },
+            "post_number": 14,
+            "attachments": [],
+            "date": {
+                "str": "Sep 1, 2022, 12:10 AM",
+                "year": 2022,
+                "month": 9,
+                "day": 1,
+                "hour": 0,
+                "minute": 10,
+                "formatted": "01.09.2022 00:10"
+            },
+            "text": "Let $S = \\{s_1, s_2, \\dots, s_m \\}$ be the \"set-vertices\", i.e., each $s_i \\in S$ represents $A_i$, and let $P$ be the \"element-vertices\", i.e., each $p_i \\in A$. Connect an edge from an element of $S$ to $P$ if $p \\in A_i = s_i$. We then have that for all $S' \\subseteq S, |N(S')| \\geq |S'| + 1 > |S'|$, so by Hall's lemma we have a matching. Assume without loss of generality the matching is $s_i \\rightarrow p_i$, for all $1 \\leq i \\leq m$.\n\nThe main idea for the construction of the coloring is to observe that if we remove a an element $p_i$ from $P$, we still have a matching for $S$ by Hall's lemma.\n\nRemove the vertex $p_1$ from $P$. We still obtain from the problem that for all $S' \\subseteq S, |N(S')| \\geq |S'|$. Therefore a matching still exists and in particular we may still pair each $s_2, s_3, \\dots, s_m$ with $p_2, p_3, \\dots, p_m$ respectively, and a new element $q_1 \\neq p_1$ with $s_1$. Now as $\\{p_1, q_1 \\} \\in s_1$ we may color $\\{p_1, q_1 \\}$ as black and white respectively. Now continuing on in the identical fashion, we obtain that $\\{p_2, q_2 \\} \\in s_2, \\dots, \\{q_m, p_m \\} \\in s_m$. We now adopt the coloring $p_i$ as black, and therefore $q_i$ as white. If we now have some strange thought such as \"what if the $q_i$ aren't distinct?\" This still does not affect our construction, and so we are done. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "Stuttgarden",
+                "id": 949933
+            },
+            "post_number": 15,
+            "attachments": [],
+            "date": {
+                "str": "Sep 2, 2022, 8:04 PM",
+                "year": 2022,
+                "month": 9,
+                "day": 2,
+                "hour": 20,
+                "minute": 4,
+                "formatted": "02.09.2022 20:04"
+            },
+            "text": "Here's a solution with linear algebra. We apply induction on $m$. The case $m=1$ is trivial, as $|A_1|\\geq 2$.\n\nWe can suppose that every element of $A$ is contained in some $A_i$. We assign each element $a\\in A$ a real variable $x_a$. Consider the system of equations in which, for each $A_i$, the sum of the variables associated to elements of $A_i$ is zero.  This is a linear system of $m$ equations, and by the condition in the statement we have $|A|\\geq m+1$, which means that the system has a nontrivial solution. Color the elements $a\\in A$ with $x_a>0$ in black, the elements with $x_a<0$ in white, and the elements with $x_a=0$ uncolored (for now).\n\nSince the sum of the variables corresponding to each set $A_i$ is zero, either all elements of $A_i$ are uncolored or $A_i$ contains elements of both colors. Moreover, at least one set $A_i$ contains some colored element. Consider the family $\\mathcal{F}\\subseteq\\{A_1, A_2, \\dots, A_m\\}$ of subsets where all elements are uncolored. Since $|\\mathcal{F}|<m$, we can apply induction to $\\mathcal{F}$ (if $|\\mathcal{F}|>0$) to color its elements. This ensures that every set $A_i$ contains both black and white elements. Color arbitrarily any element of $A$ that is still uncolored at this point, and we are done."
+        },
+        {
+            "author": {
+                "name": "ChanandlerBong",
+                "id": 800757
+            },
+            "post_number": 16,
+            "attachments": [],
+            "date": {
+                "str": "Nov 25, 2022, 10:38 AM",
+                "year": 2022,
+                "month": 11,
+                "day": 25,
+                "hour": 10,
+                "minute": 38,
+                "formatted": "25.11.2022 10:38"
+            },
+            "text": "Well, China is too good at giving difficult 2/5s and easy 3/6s...\n\nConsider a bipartite graph $ G=(X,A;E),  X:=\\{A_1,\\dots,A_m \\}$. For $A_k\\in X, a\\in A, A_k a\\in E$ if and only if $a\\in A_k$. We know that for any $k$ vertices in $X$, they have at least $k+1$ neighbors in $A$. By Hall's marriage theorem, we can find $m$ vertices $v_1,\\dots v_m$ in $A$, such $A_kv_k\\in E$ for $1\\leq k\\leq m$.  Let us call the  vertices in $A$ other than $v_1,\\dots v_m$, say $v_0,v_{-1}\\dots$. We claim that we can rearrange the index on $A_1,\\dots A_m$ such that for every $k$, there exists an index $j<k$, such that $A_kv_j\\in E$. Use some induction and the claim above is almost trivial. ( But the important thing is that the claim actually helps us find a clear and simple subgraph of $G$ that also satisfies the original statement.) Hence now we just have to color the vertices in $A$ in the following way: first color $v_0,v_{-1}\\dots $ black, then we just color $v_k$ based on the color that $A_k$ need ($A_k$ only need at most one more color, because it is connected to some $v_{<k}$).\nAnd then we are done!!! "
+        }
+    ]
+}

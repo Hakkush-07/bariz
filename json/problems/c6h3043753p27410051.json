@@ -1,0 +1,46 @@
+{
+    "source": "Russian TST 2017, Day 7 P3 (Group NG)",
+    "tags": [
+        "number theory",
+        "residue"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "oVlad",
+                "id": 738252
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Apr 1, 2023, 3:59 PM",
+                "year": 2023,
+                "month": 4,
+                "day": 1,
+                "hour": 15,
+                "minute": 59,
+                "formatted": "01.04.2023 15:59"
+            },
+            "text": "Let $a_1,\\ldots , a_{p-2}{}$ be nonzero residues modulo an odd prime $p{}$. For every $d\\mid p - 1$ there are at least $\\lfloor(p - 2)/d\\rfloor$ indices $i{}$ for which $p{}$ does not divide $a_i^d-1$. Prove that the product of some of $a_1,\\ldots , a_{p-2}$ gives the remainder two modulo $p{}$."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Apr 3, 2023, 3:40 AM",
+                "year": 2023,
+                "month": 4,
+                "day": 3,
+                "hour": 3,
+                "minute": 40,
+                "formatted": "03.04.2023 03:40"
+            },
+            "text": "Very artificial combinatorics problem!\n\nFirst off, by taking $d=1$, we find that none of the residues are $1$ either. Let $n=p-1$, $g$ be an arbitrary primitive root mod $p$, and define the sequence $b_1,\\ldots,b_{n-1}$ such that $a_i \\equiv g^{b_i} \\pmod{p}$ and $1 \\leq b_i \\leq n-1$. It then suffices to prove the following more general statement.\n\nRestatement wrote:\nLet $n$ be a positive integer and $S=\\{b_1,\\ldots,b_{n-1}\\}$ be a multiset of nonzero residues modulo $n$. For every $d \\mid n$ there are at least $d-1$ elements of $S$ which are not divisible by $d$. Prove that every residue modulo $n$ is congruent to the sum of the elements of a (possibly empty) subset of $S$.\n\n\nOf course, work modulo $n$. The idea is to add elements in \"one at a time\" in a clever fashion: I will show that we can always do this in a way such that with each additional element added, the number of possible sums increases by at least $1$. Because we have two possible sums with a single element (namely $0$ and whatever first element we choose\u2014which is nonzero), this will finish the problem. Obviously, every previous possible sum is still possible after we start considering one more element $b_i$ (since we can just not include $b_i$). On the other hand, if no additional sums become possible, then if a sum $s$ was possible before, $s+b_i$ also should've been, and thus so should $s+2b_i,s+3b_i,\\ldots$. This means that the set of previously possible sums is the union of some complete arithmetic progressions with common difference $d:=\\gcd(n,b_i)$, so in fact the number of possible elements previously must have been a multiple of $n/d$, i.e. $kn/d$ for some $1 \\leq k \\leq d-1$\u2014in particular, we can have a union of complete arithmetic progressions with common difference $d$ at most $d-1$ times, due to the fact that by by induction, up to this point the number of possible sums is strictly increasing. But we have at least $d-1$ choices of $b_i$ not divisible by $d$, so whenever this arithmetic sequence happens we should never be forced to pick some $b_i$ with $d \\mid \\gcd(n,b_i)$.\n\nThis is not 100% rigorous, but it should be intuitively true. To prove this idea rigorously, we may use Hall's Marriage Lemma (!!) to obtain a perfect matching between the $n-1$ numbers $1,\\ldots,n-1$, which represent the number of possible sums, and $b_1,\\ldots,b_{n-1}$. We allow each integer $1 \\leq k \\leq n-1$ to be paired with precisely the $b_i$ which aren't divisible by $\\gcd(k,n)$, of which there are at least $\\gcd(k,n)-1$. Since for some $d \\mid n$ we have exactly $d-1$ values of $k$ which have $d \\mid \\gcd(k,n)$, it is not hard to see that the condition for Hall's is satisfied (just consider each $\\gcd$ independently), so a perfect matching does exist. Then just use the matched $b_i$ for each $k$, which is guaranteed to never \"be a difference in an arithmetic progression\"\u2014i.e. provide an additional possible sum. So we are done. $\\blacksquare$"
+        }
+    ]
+}

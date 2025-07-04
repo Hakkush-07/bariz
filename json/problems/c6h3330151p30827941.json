@@ -1,0 +1,171 @@
+{
+    "source": "India IMOTC 2024 Day 3 Problem 2",
+    "tags": [
+        "number theory"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "Rijul saini",
+                "id": 50172
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "May 31, 2024, 7:26 AM",
+                "year": 2024,
+                "month": 5,
+                "day": 31,
+                "hour": 7,
+                "minute": 26,
+                "formatted": "31.05.2024 07:26"
+            },
+            "text": "Let $a$ and $n$ be positive integers such that:\n1. $a^{2^n}-a$ is divisible by $n$,\n2. $\\sum\\limits_{k=1}^{n} k^{2024}a^{2^k}$ is not divisible by $n$.\n\nProve that $n$ has a prime factor smaller than $2024$.\n\nProposed by Shantanu Nene"
+        },
+        {
+            "author": {
+                "name": "Rijul saini",
+                "id": 50172
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "May 31, 2024, 8:48 AM",
+                "year": 2024,
+                "month": 5,
+                "day": 31,
+                "hour": 8,
+                "minute": 48,
+                "formatted": "31.05.2024 08:48"
+            },
+            "text": "Solution A[hide]Let $n$ be a positive integer. Call a positive integer $a$ good for $n$ if $n \\mid a^{2^n}-a$.\n\nDefine $d_n(a)=d$ to be the smallest positive integer such that $n \\mid a^{2^d}-a$. Then $a^{2^{d+k}} \\equiv a^{2^k} \\pmod n$ holds for $k \\geq 0$ $\\implies$ $a^{2^i} \\pmod n$ is periodic with period $d$. The minimality of $d$ implies that it is in fact the smallest period. Therefore $d \\mid n$. So $d \\mid n \\mid a^{2^d}-a$ $\\implies$ $a$ is good for $d$ as well.\n\nAssume $n>1$. If $\\gcd(a,n)>1$, then the sequence $a^{2^i} \\pmod n$ for $i=1,2, \\dots n$ does not contain any residues relatively prime to $n$. Else the sequence doesn't contain the residue $0$. In any case the sequence cannot contain all distinct elements, so $d_n(a) < n$.\n\nLemma A1. If $a$ is good for $n$, then the numbers $a^{2^i}+i$ for $i=1, \\dots n$ form a complete residue system modulo $n$.\nProof: We will prove this by induction on $n$. Base case $n=1$ is true since there's only one number. Consider $n>1$ for the induction step. Assume for the sake of contradiction that there exist distinct $i,j \\leq n$ such that $a^{2^i}+i \\equiv a^{2^j}+j \\pmod n$. Let $d=d_n(a)$. Then $d \\mid n$, $d<n$ and $a$ is good for $d$ as well. So $a^{2^i}+i \\equiv a^{2^j}+j \\pmod d$. Note that, since $a$ is good for $d$, reducing $i,j$ modulo $d$ does not change the values of $a^{2^i}+i \\pmod d$ and $a^{2^j}+j \\pmod d$. Therefore, by induction hypothesis, $i \\equiv j \\pmod d$.\n\nBut then $a^{2^i} \\equiv a^{2^j} \\pmod n$ $\\implies$ $i \\equiv j \\pmod n$. Contradiction! Hence the numbers are pairwise distinct modulo $n$, and so form a complete residue system.\n\nLemma A2. If $a$ is good for $n$, then so is $a^t$ for every $t \\in \\mathbb{N}$.\nProof: $n \\mid a^{2^n}-a \\mid a^{t \\cdot 2^n}-a^t$.\n\nWe return to the main problem. Clearly we must have $n>1$. Assume for the sake of contradiction that all the prime factors of $n$ are $ \\geq 2024$. We will prove using induction on $i$ that $$\\sum_{k=1}^n k^ia^{2^k}$$is divisible by $n$ for any good $a$ and $0 \\leq i \\leq 2024$, which will give us the desired contradiction.\n\nFor the base case, $i=0$. By Lemma A1, $$\\sum_{k=1}^n (a^{2^k}+k)\\equiv \\sum_{k=1}^n k \\pmod n\\implies \\  \\sum_{k=1}^n a^{2^k} \\equiv 0 \\pmod n.$$Assume that the hypothesis holds for all $i < m$ for some $m \\leq 2024$. Then by Lemma A1, $$\\sum_{k=1}^n (a^{2^k}+k)^{m+1}\\equiv \\sum_{k=1}^n k^{m+1} \\pmod n\\implies \\sum_{i=0}^m \\binom{m+1}{i} \\sum_{k=1}^n k^i a^{(m+1-i)2^k} \\equiv 0 \\pmod n.$$By Lemma A2 and induction hypothesis, all the sums of the form $$\\sum_{k=1}^n k^i a^{(m+1-i)2^k}$$for $0 \\leq i \\leq m-1$ are divisible by $n$. Hence we get $$n \\mid (m+1) \\sum_{k=1}^n k^m a^{2^k}$$But $m+1 \\leq 2025$, and $2024$, $2025$ are not primes. So all prime factors of $m+1$ are $< 2024$ which implies $\\gcd(n,m+1)=1$. Therefore $$n \\mid \\sum_{k=1}^n k^m a^{2^k}$$which completes the induction.[/hide]\n\nSolution B[hide]We begin by observing that proving the following claim is sufficient:\n\nClaim B1. Let $p$ be any prime $>2025$. Now, let $m$ be an integer such that $p\\nmid m$. Then for any integer $i\\ge 1$, if $p^i\\mid a^{2^{m\\cdot p^i}}-a$ then for any $\\le \\alpha \\le 2024$, \\[p^i\\mid \\sum_{k=1}^{m\\cdot p^i}k^{\\alpha}a^{2^k}\\]\nObserve that if the above claim follows then, we have that if $n$ does not have any prime factors $\\le 2025$ and $n|a^{2^n}-a$ then $n\\mid\\sum\\limits_{k=1}^n k^{2024}a^{2^n}$ since the divisibility follows for all prime factors of $n$ from Claim $1$. Thus, if $n$ satisfies the problem conditions then it must have a prime factor $\\le 2025$ i.e. some prime factor $<2024$ since $2024=2\\cdot 1012$ and $2025=45^2$ are not primes.\n\nThus, we just prove Claim B1!\n\nProof of Claim B1.\n\nLemma B1. If $p^i\\mid a^{2^{m\\cdot p^i}}-a$ then $p^i\\mid a^{2^{m\\cdot p^{i-1}}}-a$.\n\nLemma B2. If $t\\in \\mathbb{N}$ and $t<p-1$ then\n\\[p\\mid 1^t+2^t+\\cdots (p-1)^t\\]\nWe delay the proof of Lemma $B1$ and Lemma $B2$ to the end of the proof. Now, assuming above lemmas, observe that we can prove Claim $B1$ by induction on $i$:\n\nWe begin by proving the base case $i=1$:\n\n\\begin{align*}\n    \\sum_{k=1}^{m\\cdot p}k^{\\alpha}a^{2^k} & \\equiv \\sum_{k=1}^{m} \\sum_{j=0}^{p-1}a^{2^{k+mj}}(k+mj)^{\\alpha} & \\pmod{p}\\\\\n    & \\equiv \\sum_{k=1}^m a^{2^k}\\left(\\sum_{j=0}^{p-1} (k+mj)^{\\alpha}\\right) & \\pmod{p}\\\\\n    & \\equiv \\sum_{k=1}^m a^{2^k}\\left(pk^\\alpha+\\sum_{t=1}^{\\alpha }\\binom{\\alpha}{t}k^{\\alpha - t}m^t\\left(\\sum_{j=0}^{p-1} j^{t}\\right)\\right) & \\pmod{p}\\\\\n    & \\equiv 0& \\pmod{p}\n\\end{align*}\nThe last part follows since when $0<t\\le \\alpha \\le 2024<p-1$, by Lemma B2, \\[p\\mid 0^t+1^t+2^t+\\cdots (p-1)^t\\]\nNow, for the induction step $i+1>1$:\n\n\\begin{align*}\n    \\sum_{k=1}^{m\\cdot p^{i+1}}k^{\\alpha}a^{2^k} & \\equiv \\sum_{k=1}^{mp^{i}} \\sum_{j=0}^{p-1}a^{2^{k+p^imj}}(k+p^imj)^{\\alpha} & \\pmod{p^{i+1}}\\\\\n    & \\equiv \\sum_{k=1}^{mp^i} a^{2^k}\\left(\\sum_{j=0}^{p-1} (k+p^imj)^{\\alpha}\\right) & \\pmod{p^{i+1}}\\\\\n    & \\equiv \\sum_{k=1}^{mp^i} a^{2^k}\\left(pk^\\alpha+ \\alpha p^im\\left(\\sum_{j=1}^{p-1}j\\right) \\right) & \\pmod{p^{i+1}}\\\\\n    & \\equiv p\\left(\\sum_{k=1}^{mp^i}a^{2^k}k^{\\alpha}\\right)& \\pmod{p^{i+1}}\\\\\n    & \\equiv 0 & \\pmod{p^{i+1}}\n\\end{align*}\nThe last step follows since inductively we have $p^i\\mid \\sum\\limits_{k=1}^{mp^i}a^{2^k}k^{\\alpha}$. Thus, we are done with the proof of Claim $B1$!\n\nNow, we just prove Lemma B1 and B2.\n\nProof of Lemma B2. Let $c$ be any number from $\\{1,\\cdots p-1\\}$ such that $c^t-1\\neq 0\\pmod{p}$. This exists since $x^t-1$ can only have $t<p-1$ roots $\\pmod{p}$.\n\nThen, \\[\\sum_{j=1}^{p-1} j^t \\equiv \\sum_{j=1}^{p-1} (cj)^t\\equiv c^t\\sum_{j=1}^{p-1} j^t\\implies \\left(c^t-1\\right)\\left(\\sum_{j=1}^{p-1} j^t\\right)\\equiv 0\\pmod{p}\\implies \\sum_{j=1}^{p-1} j^t\\equiv 0 \\pmod{p}\\]\nAlternately, lemma B2 is often proved by letting $g$ be a primitive root $\\pmod{p}$, then \\[\\sum_{j=0}^t j^t\\equiv \\sum_{j=1}^{p-2} g^{jt}\\equiv \\frac{g^{(p-1)t}-1}{g^t-1}\\equiv 0 \\pmod{p}\\]\nThis follows since $g^t\\ne 0$ and $g^{(p-1)t}\\equiv 1 \\pmod{p}$ by Fermat's little theorem. (Another alternative is to consider the complete residue systems $\\{0, 1,2, \\ldots, p-1 \\}$ and $\\{0, g, 2g, \\ldots, (p-1)g \\}$ and compare the sum of $t^{th}$ powers)\n\nProof of Lemma B1.\n\nLemma B3. If $k|a^b-1$ then $k|a^c-1$ then $k|a^{\\gcd(b,c)}-1$.\nProof:\nThis follows since, if we let $0<d$ be the lowest number such that $k|a^d-1$ then, we if $b=dq+r$ then $k\\mid a^{dq}a^r-1\\implies k\\mid a^r-1$ but $r<d$. Thus, $r=0$ and $d|b$. Similarly, $d|c$. Now, $d|\\gcd(b,c)$ so $\\left(a^d\\right)^{\\gcd(b,c)/d}-1\\equiv 1 \\pmod{k}$. $\\spadesuit$\n\nIn particular, this means that if $k|a^b-1$ then $\\gcd(a,k)=1$, so $k|a^{\\gcd(b, \\phi(k))}-1$ since $k\\mid a^{\\phi(k)}-1$.\n\nApplying this to our problem, if $p^i\\mid a^{2^{mp^i}}-a$ and $p\\mid a$ then we have that $p^i\\mid a$ so $p\\mid a^{2^{mp^{i-1}}}-a$.\n\nAnd now if, $\\gcd(a,p)=1$ then we have that \\[p^i\\mid a^{2^{mp^i}-1}-1\\implies p^i\\mid a^{\\gcd(2^{mp^i}-1, (p-1)p^{i-1})}-1\\]\nNow, observe that \\[\\gcd(p-1, 2^{mp^i}-1)=\\gcd(p-1, 2^{\\gcd(mp^i), \\phi(p-1)}-1)=\\gcd(p-1, 2^{\\gcd(m), \\phi(p-1)}-1)=\\gcd(p-1, 2^{mp^{i-1}}-1)\\]\nAlso, if $p|2^{mp^i}-1$, then $p\\mid 2^m-1$. Thus, $\\nu_p(2^{mp^i}-1)=i+\\nu_p(2^m-1)$. Thus, if $p|2^m-1$, then $p^i\\mid 2^{mp^{i-1}}-1$. If $p\\nmid 2^m-1$, then $p\\nmid 2^{mp^{i-1}}-1$. Thus, $\\gcd(p^{i-1}, 2^{mp^i})=\\gcd(p^{i-1}, 2^{mp^{i-1}})$. Thus, \\[\\gcd(2^{mp^i}-1, (p-1)p^{i-1})=\\gcd(2^{mp^{i-1}}-1, (p-1)p^{i-1})\\]\nSo, we get that $p^i\\mid a^{2^{mp^{i-1}}-1}-1\\implies p^i\\mid a^{2^{mp^{i-1}}}-a$ as desired![/hide]"
+        },
+        {
+            "author": {
+                "name": "Supercali",
+                "id": 337289
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Jun 3, 2024, 10:21 PM",
+                "year": 2024,
+                "month": 6,
+                "day": 3,
+                "hour": 22,
+                "minute": 21,
+                "formatted": "03.06.2024 22:21"
+            },
+            "text": "The following generalization is true:\n\nLet $P$ be a polynomial with integer coefficients such that $P(0)=0$. We denote the $k$-fold application of $P$ by $P^k$. Let $a$, $n$ and $m$ be positive integers such that:\n\n1. $P^n(a)-a$ is divisible by $n$,\n2. $\\sum\\limits_{k=1}^{n} k^mP^k(a)$ is not divisible by $n$.\n\nThen $n$ has a prime factor not exceeding $m+1$.\n\nThe original problem is recovered by $P(x)=x^2$ and $m=2024$.\n\nAlso this generalization is false if we don't assume $P(0)=0$. For instance, for $P(x)=x+1$, we can take $m=p-2$ and $a=n=p$ where $p$ is any prime."
+        },
+        {
+            "author": {
+                "name": "math_comb01",
+                "id": 590560
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jun 3, 2024, 10:49 PM",
+                "year": 2024,
+                "month": 6,
+                "day": 3,
+                "hour": 22,
+                "minute": 49,
+                "formatted": "03.06.2024 22:49"
+            },
+            "text": "\n\nSupercali wrote:\nThe following generalization is true:\n\nLet $P$ be a polynomial with integer coefficients such that $P(0)=0$. We denote the $k$-fold application of $P$ by $P^k$. Let $a$, $n$ and $m$ be positive integers such that:\n\n1. $P^n(a)-a$ is divisible by $n$,\n2. $\\sum\\limits_{k=1}^{n} k^mP^k(a)$ is not divisible by $n$.\n\nThen $n$ has a prime factor not exceeding $m+1$.\n\nThe original problem is recovered by $P(x)=x^2$ and $m=2024$.\n\n\nFixed Solution for the generalization[hide]Let $d$ be the smallest integer so that $n \\mid P^{d}(a)-a$\nLemma 1: If $n \\mid P^{n}(a)-a$ then the sequence $P^i(a)+i$ for $i=1,2,3 \\cdots n$ forms a complete residue class mod $n$\nProofInduct on $n$ with base case obvious. Clearly $d \\mid n$. Assume FTSOC $P^i(a)+i \\equiv P^j(a)+j (\\mod n)$ then $P^i(a)+i \\equiv P^j(a)+j (\\mod d)$, now as $d \\mid n \\mid P^{n}(a)$, reducing $(\\mod d)$ contradicts induction hypothesis.\nNow we prove by induction on $m$ that if $n$ has no prime factor exceeding $m+1$ then $n \\mid \\sum k^m P^k(a)$ which clearly finishes.\nFor base case, $\\sum _{k=1}^{n}(P^k(a)+k) \\equiv \\sum_{k=1}^{n} k \\iff \\sum_{k=1}^{n} P^k(a) \\equiv 0 (\\mod n)$,\n$$\\sum_{k=1}^n (P^k(a)+k)^{m+1} \\equiv \\sum k^{m+1} (\\mod n) \\iff \\sum \\binom{m+1}{i} \\sum k^i P^k(a)^{(m+1-i)} \\equiv 0$$now by induction hypothesis, the sums $\\sum k^i P^k(a)^{(m+1-i)}$ are divisble by $n$, this completes the induction step.[/hide]"
+        },
+        {
+            "author": {
+                "name": "Supercali",
+                "id": 337289
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jun 4, 2024, 9:07 AM",
+                "year": 2024,
+                "month": 6,
+                "day": 4,
+                "hour": 9,
+                "minute": 7,
+                "formatted": "04.06.2024 09:07"
+            },
+            "text": "\n\nmath_comb01 wrote:\nSolution for the generalization[hide]Let $d$ be the smallest integer so that $n \\mid P^{d}(a)-a$\nLemma 1: If $n \\mid P^{n}(a)-a$ then the sequence $P^i(a)+i$ for $i=1,2,3 \\cdots n$ forms a complete residue class mod $n$\nProofInduct on $n$ with base case obvious. Clearly $d \\mid n$. Assume FTSOC $P^i(a)+i \\equiv P^j(a)+j (\\mod n)$ then $P^i(a)+i \\equiv P^j(a)+j (\\mod d)$, now as $d \\mid n \\mid P^{n}(a)$, reducing $(\\mod d)$ contradicts induction hypothesis.\nNow we prove by induction on $m$ that if $n$ has no prime factor exceeding $m+1$ then $n \\mid \\sum k^m P^k(a)$ which clearly finishes.\nFor base case, $\\sum _{k=1}^{n}(P^k(a)+k) \\equiv \\sum_{k=1}^{n} k \\iff \\sum_{k=1}^{n} P^k(a) \\equiv 0 (\\mod n)$,\n$$\\sum_{k=1}^n (P^k(a)+k)^{m+1} \\equiv \\sum k^{m+1} (\\mod n) \\iff \\sum \\binom{m+1}{i} \\sum k^i P^k(a)^{(m+1-i)} \\equiv 0$$now by induction hypthesis and by noting by $a \\rightarrow a^t$ $n \\mid P^{n}(a^t)-a^t$ we are done.[/hide]\n\n\nThe proof of the lemma is incomplete, why is $d<n$? Also the last step seems wrong, you can't just replace $a$ by $a^t$ here."
+        },
+        {
+            "author": {
+                "name": "rama1728",
+                "id": 544997
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Jun 13, 2024, 9:12 AM",
+                "year": 2024,
+                "month": 6,
+                "day": 13,
+                "hour": 9,
+                "minute": 12,
+                "formatted": "13.06.2024 09:12"
+            },
+            "text": "Standard, but I couldn't solve it in test because the antibiotics threw me off   ... missed my chance to solve the best NT in TST\n\nI will solve the generalization, I think the generalization is not far from the ideas I had. Before moving on to the solution, I would like to remark the very obvious and trivial fact not worth stating in the main body of the solution that $n$ is odd, otherwise we are done. \n\nAssume FTSOC that the problem statement is false.\n\nI begin with a claim:\n\nClaim. Let $a,n$ be positive integers so that the chain $a\\rightarrow P(a)\\rightarrow \\cdots$ forms a cycle modulo $n$. If $d$ is the length of the least cycle, then we have $d<n$.\n\nProof. Assume not, let $d\\ge n$. Consider the valuation at $a$ of the polynomials $P^0, P^1,\\cdots, P^{d-1}$. If they do not form a complete residue system mod $n$, then there exist $0\\leq i<j\\le d-1$ so that the valuation at $a$ of $P^i$ and $P^j$ modulo $n$ coincide. This implies that \\[P^{d-i}(P^i(a))\\equiv P^{d-i}(P^j(a)) \\pmod{n}\\]or equivalently that $P^{j-i}(a)\\equiv a\\pmod{n}$, but this is a contradiction, as $j-i< d$.\n\nSo, these numbers form a complete residue system modulo $n$. This forces $d=n$ for obvious reasons. Choose $i$ so that the valuation at $a$ of $P^{i}$ is zero modulo $n$, then, from the condition that $P(0)=0$, we see that $P^i(a) \\mid P^{i+1}(a)$ and so the valuation at $a$ of $P^{i+1}$ is zero, impossible. Thus, both cases lead to a contradiction and therefore indeed we have $d\\le n$.\n\nBack to our problem, define \\[f(t) = \\sum_{k=1}^tk^mP^{k}(a)\\]and $d_t$ to be the length of the smallest cycle in the chain $a\\rightarrow P(a)\\cdots$ modulo $t$.\n\nLet $p$ be any prime divisor of $n$. I will prove by induction on $i$ that $p^{i}\\mid f\\left(\\frac{n}{p^{\\nu_{p}(n)-i}}\\right)$ for all $0\\le i\\le \\nu_{p}(n)$ with the base-case being straightforward. Assume this is true for $i$, then, for $i+1$, note that $d_{p^{i+1}}$ is a proper divisor of $\\frac{n}{p^{\\nu_p(n)-i}}$, because firstly it divides $n$, due to the first condition, and secondly, the $\\nu_p$ of it cannot exceed $i$, as otherwise it will exceed $p^{i+1}$, contradicting my claim above. Therefore, we have that $$p^{i+1}\\mid P^{\\frac{n}{p^{\\nu_p(n)-i}}}(a)-a$$\nNow, the idea is to re-write $f\\left(\\frac{n}{p^{\\nu_p(n)-i-1}}\\right)$ in a very tractable manner. One thing which we can certainly take advantage of is, the divisibility relation presented above. Let us see how:\n\\begin{align*}\nf\\left(\\frac{n}{p^{\\nu_p(n)-i-1}}\\right) &= \\sum_{i=1}^{\\frac{n}{p^{\\nu_p(n)-i-1}}}i^mP^{i}(a) \\\\\n&\\equiv \\sum_{i=1}^{\\frac{n}{p^{\\nu_p(n)-i}}}\\sum_{j=0}^{p-1}\\left(i+j\\cdot\\frac{n}{p^{\\nu_p(n)-i}}\\right)^mP^{i}(a)\\pmod{p^{i+1}} \\\\\n&\\equiv \\sum_{i=1}^{\\frac{n}{p^{\\nu_p(n)-i}}}P^i(a) \\sum_{j=0}^{p-1}i^m + m\\cdot\\frac{n}{p^{\\nu_p(n)-i}}\\cdot j\\pmod{p^{i+1}} \\\\\n&\\equiv \\sum_{i=1}^{\\frac{n}{p^{\\nu_p(n)-i}}}p\\cdot P^i(a)i^m+m\\left(\\frac{n}{p^{\\nu_p(n)-i}}\\cdot\\frac{p(p-1)}{2}\\right)\\pmod{p^{i+1}} \\\\\n&\\equiv p\\sum_{i=1}^{\\frac{n}{p^{\\nu_p(n)-i}}}P^i(a)i^m\\pmod{p^{i+1}} \\\\\n&\\equiv pf\\left(\\frac{n}{p^{\\nu_p(n)-i}}\\right)\\pmod{p^{i+1}} \\\\\n&\\equiv 0\\pmod{p^{i+1}}\n\\end{align*}Note that above we used the fact that $p$ is odd. This proves my claim that $p^i\\mid f\\left(\\frac{n}{p^{\\nu_p(n)-i}}\\right)$ for all $0\\le i\\le\\nu_p(n)$, and therefore we have proven that $p^{\\nu_p(n)}\\mid n$ for all primes $p$ dividing $n$, meaning that $n\\mid f(n)$, a contradiction to the second condition. Therefore we are done.\n\nRemarks[hide]Nice problem, I think this should have been used on the test, but the ideas are very well known, for example the main claim and all these calculations. A funny anecdote is that, I had a different type of induction to prove that $p^{\\nu_p(n)}\\mid f(n)$ in mind (which i could complete after the test ended and I became well of course), which was also the standard $n\\rightarrow pn$ type induction, but I did not consider inducting seriously on the prime powers of $p$. However, this failed for the more general statement, because, the expression given in test is a lot more tractable due to Euler's totient stuff, but here a different type of induction was used. Overall it's nice, congrats to the proposer.[/hide]\n\n\nEDIT: OMG It's my 800th post and this is problem 8!\n\n@below right.. but the fix is not too hard, like the terms inside form a complete residue system mod $p$, and we want to prove that $p\\mid 1^m+\\cdots+(p-1)^m$ which is obvious when $p\\ge m+2$.\n\nAlso I think there is a confusion as I used the same index $i$ twice.... will fix later"
+        },
+        {
+            "author": {
+                "name": "Supercali",
+                "id": 337289
+            },
+            "post_number": 7,
+            "attachments": [],
+            "date": {
+                "str": "Jun 13, 2024, 11:07 AM",
+                "year": 2024,
+                "month": 6,
+                "day": 13,
+                "hour": 11,
+                "minute": 7,
+                "formatted": "13.06.2024 11:07"
+            },
+            "text": "\n\nrama1728 wrote:\n\\begin{align*}\nf\\left(\\frac{n}{p^{\\nu_p(n)-i-1}}\\right) &= \\sum_{i=1}^{\\frac{n}{p^{\\nu_p(n)-i-1}}}i^mP^{i}(a) \\\\\n&\\equiv \\sum_{i=1}^{\\frac{n}{p^{\\nu_p(n)-i}}}\\sum_{j=0}^{p-1}\\left(i+j\\cdot\\frac{n}{p^{\\nu_p(n)-i}}\\right)^mP^{i}(a)\\pmod{p^{i+1}} \\\\\n&\\equiv \\sum_{i=1}^{\\frac{n}{p^{\\nu_p(n)-i}}}P^i(a) \\sum_{j=0}^{p-1}i^m + m\\cdot\\frac{n}{p^{\\nu_p(n)-i}}\\cdot j\\pmod{p^{i+1}} \\\\\n&\\equiv \\sum_{i=1}^{\\frac{n}{p^{\\nu_p(n)-i}}}p\\cdot P^i(a)i^m+m\\left(\\frac{n}{p^{\\nu_p(n)-i}}\\cdot\\frac{p(p-1)}{2}\\right)\\pmod{p^{i+1}} \\\\\n&\\equiv p\\sum_{i=1}^{\\frac{n}{p^{\\nu_p(n)-i}}}P^i(a)i^m\\pmod{p^{i+1}} \\\\\n&\\equiv pf\\left(\\frac{n}{p^{\\nu_p(n)-i}}\\right)\\pmod{p^{i+1}} \\\\\n&\\equiv 0\\pmod{p^{i+1}}\n\\end{align*}\n\n\n@above this calculation fails for the case $i=0$ (i.e., for the first step in the induction step). In fact this is where you have to use $p \\geq m+2$.\n\nHere is my original solution (Solution A) adapted for the generalization:\n\nLet $n$ be a positive integer. Call a positive integer $a$ good for $n$ if $n \\mid P^n(a)-a$.\n\nDefine $d_n(a)=d$ to be the smallest positive integer such that $n \\mid P^d(a)-a$. Then $P^{d+k}(a) \\equiv P^k(a) \\pmod n$ holds for $k \\geq 0$ $\\implies$ $P^i(a) \\pmod n$ is periodic with period $d$. The minimality of $d$ implies that it is in fact the smallest period. Therefore $d \\mid n$. So $d \\mid n \\mid P^d(a)-a$ $\\implies$ $a$ is good for $d$ as well.\n\nAssume $n>1$. If the sequence contains the residue $0$ modulo $n$, then since $P(0)=0$ and the sequence is periodic, all terms are $0$ modulo $n$. Else the sequence doesn't contain the residue $0$. In any case the sequence cannot contain all residues modulo $n$, so $d_n(a) < n$.\n\nLemma. If $a$ is good for $n$, then for any non-negative integer $t$, the numbers $P^i(a)^t+i$ for $i=1, \\dots n$ form a complete residue system modulo $n$.\nProof: We will prove this by induction on $n$. Base case $n=1$ is true since there's only one number. Consider $n>1$ for the induction step. Assume for the sake of contradiction that there exist distinct $i,j \\leq n$ such that $P^i(a)^t+i \\equiv P^j(a)^t+j \\pmod n$. Let $d=d_n(a)$. Then $d \\mid n$, $d<n$ and $a$ is good for $d$ as well. So $P^i(a)^t+i \\equiv P^j(a)^t+j  \\pmod d$. Note that, since $a$ is good for $d$, reducing $i,j$ modulo $d$ does not change the values of $P^i(a)^t+i \\pmod d$ and $P^j(a)^t+j \\pmod d$. Therefore, by induction hypothesis, $i \\equiv j \\pmod d$.\n\nBut then $P^i(a)^t \\equiv P^j(a)^t \\pmod n$ $\\implies$ $i \\equiv j \\pmod n$. Contradiction! Hence the numbers are pairwise distinct modulo $n$, and so form a complete residue system. $\\blacksquare$\n\nWe return to the main problem. Clearly we must have $n>1$. Assume for the sake of contradiction that all the prime factors of $n$ are $ \\geq m+2$. We will prove using induction on $i$ that $$\\sum_{k=1}^n k^iP^k(a)^t$$is divisible by $n$ for any good $a$, any non-negative integer $t$, and all $0 \\leq i \\leq m$, which will give us the desired contradiction.\n\nFor the base case, $i=0$. By Lemma A1, $$\\sum_{k=1}^n (P^k(a)^t+k)\\equiv \\sum_{k=1}^n k \\pmod n\\implies \\  \\sum_{k=1}^n P^k(a)^t \\equiv 0 \\pmod n.$$Assume that the hypothesis holds for all $i < l$ for some $l \\leq m$. Then by the Lemma, $$\\sum_{k=1}^n (P^k(a)^t+k)^{l+1}\\equiv \\sum_{k=1}^n k^{l+1} \\pmod n\\implies \\sum_{i=0}^l \\binom{l+1}{i} \\sum_{k=1}^n k^i P^k(a)^{t(l+1-i)} \\equiv 0 \\pmod n.$$By induction hypothesis, all the sums of the form $$\\sum_{k=1}^n k^i P^k(a)^{t(l+1-i)}$$for $0 \\leq i \\leq l-1$ are divisible by $n$. Hence we get $$n \\mid (l+1) \\sum_{k=1}^n k^l P^k(a)^t.$$But all prime factors of $n$ are at least $m+2 \\geq l+2$, which implies $\\gcd(n,l+1)=1$. Therefore $$n \\mid \\sum_{k=1}^n k^l P^k(a)^t,$$which completes the induction."
+        },
+        {
+            "author": {
+                "name": "megarnie",
+                "id": 663515
+            },
+            "post_number": 8,
+            "attachments": [],
+            "date": {
+                "str": "Jul 12, 2024, 11:36 PM",
+                "year": 2024,
+                "month": 7,
+                "day": 12,
+                "hour": 23,
+                "minute": 36,
+                "formatted": "12.07.2024 23:36"
+            },
+            "text": "Solved with brainfertilzer\n\nSuppose otherwise.\n\nIt's well known that for any nonnegative integer $i$, $1^i + 2^i + \\cdots + p^i$ is $0\\pmod p$ iff $p-1 \\nmid i$, so for all primes $p > 2024$, $1^i + 2^i + \\cdots + p^i \\equiv 0\\pmod p\\forall i \\le 2024$ since $2025$ isn't a prime.\n\nClaim: $n$ has a prime factor not dividing $a$\nProof: Suppose otherwise. Then for any prime factor dividing $n$, we have $\\nu_p(a^{2^n} - a ) =  \\nu_p(a)$, so $\\nu_p(n) \\le \\nu_p(a)$, meaning that $n \\mid a$. Now, the second condition will be false. $\\square$\n\nLet $p$ be an arbitrary prime divisor of $n$ and $f(k) = a^{2^k}$. Also let $d$ be the smallest nonnegative integer such that $a^{2^d}  - a$ is a multiple of $n$. Clearly $d < n$ and $d\\mid n$.\n\nLet $g(x) = x^2$. Notice that $f(x) = g^x(a)$. Additionally, $g^x(a_1) \\equiv g^x(a_2) \\pmod r$ if $a_1 \\equiv a_2 \\pmod r$ for any positive integer $r$.\nClaim: If $f(x) \\equiv a\\pmod r$, then $f(mx) \\equiv a\\pmod r$ for any positive integers $m$ and $r$. Also if $f(x) \\equiv f(y) \\equiv a\\pmod r$ for $x < y$, then $f(y - x )  \\equiv f(x + y) \\equiv a\\pmod r$.\nProof: To show $f(mx) \\equiv a\\pmod r$ when $f(x) \\equiv a\\pmod r$, we induct on $m$. This is clearly true for $m = 1$. If it's true for $m - 1$, then we have\\[f(mx) = g^{mx} (a) = g^x(g^{(m-1) x} (a) ) \\equiv g^x(a)  \\equiv a\\pmod r \\]Now if $f(x) \\equiv f(y) \\equiv a\\pmod r$, then we have\\[a \\equiv f(y) \\equiv  g^y(a) \\equiv g^{y - x} (g^x (a)) \\equiv g^{y - x} (a)  \\equiv f(y-x) \\pmod r \\]and\\[ a \\equiv g^y(a) \\equiv g^y(g^x(a)) \\equiv g^{y + x} (a)\\equiv f(x+y) \\pmod r \\ \\ \\ \\ \\square\\]\nClaim: For any divisor $d > 1$ dividing $n$ that has a prime factor not dividing $a$, the smallest positive integer $k$ where $f(k)  \\equiv a\\pmod d$ is less than $d$ and divides $n$.\nProof: Suppose otherwise. Choose $k$ to be the smallest number where $f(k) \\equiv a\\pmod d$ (must exist since it is true for $n$). First we show that $k < d$. Suppose otherwise. Then none of $f(1), f(2), \\ldots, f(d  - 1)$ are $a\\pmod d$. Additionally, none of these numbers are $0\\pmod d$ as $d$ cannot divide a power of $a$.\n\nTherefore $\\{f(1), f(2), \\ldots, f(d-1)\\}$ occupy at most $d - 2$ residues modulo $d$, so two of them are the same modulo $d$. Suppose $f(i) \\equiv f(j) \\pmod d$ for some $i <  j$. Notice that since $f(x+N) = f(x)^{2^N} $, we have that $f(i + N) \\equiv f(j + N) \\pmod d$ for any positive integer $N$, so $f(x) \\equiv f(x  - (j - i) ) \\pmod d$ for any positive integer $x > j$. Now we claim that $f(x)  \\not \\equiv a\\pmod d$ for any positive integer $x$. This is done by induction on $x$, where the base cases $1, 2, \\ldots, t - 1$ are obvious. Suppose $x > t - 1$ and the result was true for everything less than $x$. We have that $f(x) \\equiv f(x - (j - i)) \\pmod d$, and we know that $f(x - (j - i) ) \\not \\equiv a\\pmod d$ by the inductive hypothesis, so $f(x) \\not \\equiv a\\pmod d$, which completes the induction. However, this is absurd since $f(n) \\equiv a\\pmod n$, so $f(n) \\equiv a\\pmod d$.\n\nThus, $k < d$. Now we prove that $k$ divides $n$. There exist positive integers $b_1,b_2$ where $b_1k - b_2n = \\gcd(n,k)$. We have $f(b_1 k) \\equiv a\\pmod t$ and $f(b_2 n) \\equiv a\\pmod d$, so $f(b_1 k - b_2 n)  = f(\\gcd(n,k)) \\equiv a\\pmod d$ also. If $k$ didn't divide $n$, then $\\gcd(n,k) < k$, contradiction to the minimality of $k$. $\\square$\n\nLet $c = \\frac{n}{\\nu_p(n)}$.\n\nClaim: If $p^t$ is a divisor of $n$ for some positive integer $t$ and $p^{t-1} $ divides $\\sum_{k=1}^{c  \\cdot p^{t-1} } k^{2024} f(k)$, then $p^t$ divides $\\sum_{k=1}^{c  \\cdot p^t } k^{2024} f(k)$.\nProof: If $p\\mid a$, then $\\nu_p(n) \\le \\nu_p(a^{2^n} - a) = \\nu_p(a)$. This also implies $ p^t \\mid a$, so $p^t$ has to divide the sum. Henceforth assume $p\\nmid a$. Note that if we choose $k < p^t $ where $f(k) \\equiv a\\pmod{p^t}$, then since $\\nu_p(k) < t$ and $k \\mid n$, $k$ must divide $c p^{t-1}$, so $f(c p^{t-1}) \\equiv a\\pmod{p^t}$. Now we split into cases depending whether or not $t = 1$.\n\nCase 1: $t > 1$\nFirst we prove that $(m \\cdot c \\cdot p^{t-1} + j)^{2024}  \\equiv 2024 m \\cdot c \\cdot j^{2023} p^{t-1} + j^{2024} \\pmod{p^t}$. We have\\[ (m \\cdot c \\cdot p^{t-1} + j)^{2024} = \\sum_{i=0}^{2024} (mc)^i p^{i(t-1) } j^{2024 - i} \\cdot \\binom{2024}{i} \\]This is clearly $0\\pmod{p^t}$ for $i > 1$, since if $i > 1$, then $i(t-1) \\ge 2(t-1)  \\ge t$ for $ t > 1$. Hence the sum only need be taken from $i = 0$ and $i = 1$, which gives us the desired result.\n\n\nWe have\\begin{align*} \n\\sum_{k=1}^{c  \\cdot p^t } k^{2024} a^{2^k}  \\equiv \\sum_{j=1}^{c  \\cdot  p^{t-1} } \\sum_{m=0}^{p - 1} (m\\cdot c \\cdot p^{t-1} + j)^{2024} f(j) \\\\\n \\equiv \\sum_{j=1}^{c\\cdot p^{t-1}} \\sum_{m=0}^{p - 1  } ( 2024 m \\cdot c \\cdot j^{2023}  \\cdot p^{t-1} + j^{2024}) f(j)  \\equiv \\sum_{j=1}^{c\\cdot p^{t-1}} f(j)  \\sum_{m=0}^{p - 1 }  ( 2024 m \\cdot c \\cdot j^{2023} p^{t-1} + j^{2024})   \\\\\n\\equiv \\sum_{j=1}^{c\\cdot p^{t-1}}  f(j)  \\left( j^{2024} \\cdot p +  2024 c \\cdot j^{2023} p^{t-1} \\left( 1 + 2 + \\cdots +  \\left(p - 1 \\right)   \\right)  \\right)  \\equiv \\sum_{j=1}^{c \\cdot p^{t - 1} } f(j) (j^{2024} \\cdot p)   \\pmod{p^t} \\\\\n\\end{align*}Now note that $p^{t-1}$ divides $\\sum_{j=1}^{c \\cdot p^{t-1}} f(j) j^{2024}$, so $p^t $ must divide $\\sum_{j=1}^{c \\cdot p^{t-1} }  f(j) (j^{2024} \\cdot p)$, as desired.\n\nCase 2: $t = 1$\nNow we have $f(c) \\equiv a\\pmod p$. Now using the fact that\\[1^i + 2^i + \\cdots + (p-1)^i \\equiv 0\\pmod p \\forall 0 \\le i \\le 2024\\](which follows since $p > 2024$), we find that\\begin{align*} \n \\sum_{k=1}^{cp} k^{2024} a^{2^k} \\equiv  \\sum_{j=1}^{c} \\sum_{m=0}^{p - 1} (m c  + j)^{2024} f(j)   \\\\\n\\equiv \\sum_{j=1}^{c} f(j) \\sum_{m=0}^{p - 1} (m c + j)^{2024}  \\equiv  \\sum_{j=1}^{c} f(j) \\sum_{m=0}^{p-1} \\sum_{i=0}^{2024} m^i c^i j^{2024 - i} \\binom{2024}{i}  \\\\\n\\equiv \\sum_{j=1}^c f(j) \\sum_{i=0}^{2024} \\sum_{m=0}^{p- 1} m^i c ^i j^{2024 - i} \\binom{2024}{i} \\\\ \n= \\sum_{j=1}^c f(j) \\sum_{i=0}^{2024} j^{2024 - i} \\binom{2024}{i} \\sum_{m=0}^{p - 1} m^i \\\\\n\\equiv 0 \\pmod p,\n\\end{align*}as desired. $\\square$\n\nClaim: For any nonnegative integer $t \\le \\nu_p(n)$, we have $p^t $ divides $\\sum_{k=1}^{c \\cdot p^t} k^{2024} f(k)$.\nProof: This is done by induction. The base case $t = 0$ is obvious. If for any $t > 0$, the result was true for $t - 1$, then it is also true for $t$ by the above claim, so the induction is complete. $\\square$\n\nNow choosing $t = \\nu_p(n)$, we get that $p^{\\nu_p(n)}$ divides $\\sum_{k=1}^n k^{2024} f(k)$. This is true for all primes $p$ dividing $n$, so combining gives that $n $ divides $\\sum_{k=1}^n k^{2024} f(k)$, absurd. Therefore, $n$ must have a prime factor smaller than $2024$."
+        },
+        {
+            "author": {
+                "name": "MathLuis",
+                "id": 734204
+            },
+            "post_number": 9,
+            "attachments": [],
+            "date": {
+                "str": "Nov 26, 2024, 2:27 AM",
+                "year": 2024,
+                "month": 11,
+                "day": 26,
+                "hour": 2,
+                "minute": 27,
+                "formatted": "26.11.2024 02:27"
+            },
+            "text": "Suppose we have a positive integer $n$ with all prime factors greater or equal to $2027$, then call funny any number $a$ that satisfies condition 1 on the problem statement. We will now spam propeties of it and some well-known lemmas to contradict statement 2.\nClaim 1: If $a$ is funny so is $a^{\\kappa}$\nProof: Simply note that $n \\mid a^{2^n}-a \\mid a^{2^n \\cdot \\kappa}-a^{\\kappa}$\nClaim 2: Denote $O_{2,a}(n)=d$ the minimal positive integer such that $n \\mid a^{2^d}-a$, then $d \\mid n$.\nProof: Note that the sequence $b_i=a^{2^{i}}$ has period $d$ in $\\pmod n$ and since $d$ is the smallest possible positive value for which we get all of the $b_i$'s are congruent to $b_0=a$ in $\\pmod n$ we must have that $d \\mid n$ as desired.\nNow this implies that if $n$ is funny so is $O_{2,a}(n)=d$ and we can make a smaller funny number always, because notice that $\\pmod n$ the sequence $b_i$, by doing small casework on $\\gcd(a,n)$ we can see that it will always miss at least one residue $\\pmod n$ which forces $d<n$, we use this to go backwards and do something cool.\nClaim 3: The sequence $c_i=a^{2^i}+i$ for $a$ being a funny number (w.r.t. $n$), $i$ spanning from $0$ to $n-1$, it then covers all residues $\\pmod n$.\nProof: We prove this by strong induction on $n$, with the base case $n=1$ being trivial, now suppose it's true for all $n \\le k-1$, we prove it for $n=k$, so if we had $a^{2^i}+i \\equiv a^{2^j}+j \\pmod k$, let $O_{2,a}(k)=l$ then $l \\mid k$ but also $a$ is a funny number w.r.t. $l$ so from inductive hypothesis we get that $i \\equiv j \\pmod l$ which means $a^{2^i} \\equiv a^{2^j} \\pmod k$ therefore $i \\equiv j \\pmod k$ which is a contradiction, thus the inductive step is completed.\nWe now prove the stronger statement that for all $0 \\le \\ell \\le 2024$ it's true that $\\sum_{k=1}^{n} k^{\\ell} a^{2^k} \\equiv 0 \\pmod n$ (where $a$ is some funny number w.r.t $n$) by strong induction on $\\ell$, we start with $\\ell=0$.\n\\[ \\sum_{k=1}^{n} a^{2^k}+k \\equiv \\sum_{k=1}^{n} k \\pmod n \\; \\implies \\; \\sum_{k=1}^{n} a^{2^k} \\equiv 0 \\pmod n \\]Now for the inductive indcutive hypothesis assume the statement is true for all $\\ell \\le l-1<2024$ then  we prove it for $\\ell=l$.\n\\[ \\sum_{k=1}^{n} (a^{2^k}+k)^{l+1} \\equiv \\sum_{k=1}^{n} k^{l+1} \\pmod n \\; \\implies \\; \\sum_{j=0}^{l} \\binom{l+1}{j} \\sum_{k=1}^{n} k^j a^{(l+1-j)2^k}= \\sum_{k=1}^{n} \\sum_{j=0}^{l} \\binom{l+1}{j} k^{j}a^{(l+1-j) \\cdot 2^k} \\equiv 0 \\pmod n \\]Now here we use inductive hypothesis along with Claim 1 to get that:\n$(l+1) \\cdot \\sum_{k=1}^{n} k^l a^{2^k} \\equiv 0 \\pmod n$ and now since $l+1<2026$ we have that all of it's prime factors must be less than $2027$ therefore $\\gcd(l+1,n)=1$ which gives the desired inductive hypothesis proof.\nTherefore we are done as $2025=45^2$ and $2024$ is even, ."
+        }
+    ]
+}

@@ -1,0 +1,119 @@
+{
+    "source": "2022 Brazilian National Mathematical Olympiad - Problem 3",
+    "tags": [
+        "algebra",
+        "Sequences",
+        "Finite Differences"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "rcorreaa",
+                "id": 409482
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Nov 22, 2022, 4:21 AM",
+                "year": 2022,
+                "month": 11,
+                "day": 22,
+                "hour": 4,
+                "minute": 21,
+                "formatted": "22.11.2022 04:21"
+            },
+            "text": "Let $\\{a_n\\}_{n=0}^{\\infty}$ be a sequence of integers numbers. Let $\\Delta^1a_n=a_{n+1}-a_n$ for a non-negative integer $n$. Define $\\Delta^Ma_n= \\Delta^{M-1}a_{n+1}- \\Delta^{M-1}a_n$. A sequence is patriota if there are positive integers $k,l$ such that $a_{n+k}=\\Delta^Ma_{n+l}$ for all non-negative integers $n$. Determine, with proof, whether exists a sequence that the last value of $M$ for which the sequence is patriota is $2022$."
+        },
+        {
+            "author": {
+                "name": "bruckner",
+                "id": 449894
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Nov 22, 2022, 5:04 AM",
+                "year": 2022,
+                "month": 11,
+                "day": 22,
+                "hour": 5,
+                "minute": 4,
+                "formatted": "22.11.2022 05:04"
+            },
+            "text": "I have the following constructive NT-flavored solution, but I'm not 100% certain about it. Please point out any possible inaccuracies!\nFirstly, some better notation. We write $a_n^M=\\Delta^Ma_n$, and we have the relation $a_n^{M}+a_n^{M+1}=a_{n+1}^M$. We can think of this as \"gluing together\" Pascal triangles in the plane, which induces us to try and find some explicit formula based on binomials.\n\nI claim $a_n^M = \\sum_{k \\in \\mathbb Z} \\binom{n}{kt-M}$ will satisfy what we want, where $t=2022$ (the generalized binomial coefficiente $\\binom{x}{y}, x \\geq 0, y \\in \\mathbb Z$ is said to be zero whenever $y < 0$ or $y > x$. In particular, the infinite sum is only nonzero for $k$ in a bounded interval). Stifel, i.e., $\\binom{x}{y-1}+\\binom{x}{y}=\\binom{x+1}{y}$ still holds, and so it is imediate to verify $a_n^M$ satisfies the patriota relation, as $\\sum_{k \\in \\mathbb Z} \\binom{n}{kt-M} + \\sum_{k \\in \\mathbb Z} \\binom{n}{kt-M-1} = \\sum_{k \\in \\mathbb Z} \\binom{n+1}{kt-M}$.\nMoreover, for $k=l=0$ we have $a_n^t=\\sum_{k \\in \\mathbb Z} \\binom{n}{kt-t} = \\sum_{k \\in \\mathbb Z} \\binom{n}{k(t-1)} = \\sum_{k \\in \\mathbb Z} \\binom{n}{kt} = \\sum_{k \\in \\mathbb Z} \\binom{n}{kt-0} = a_n^0$, so the sequence indeed is patriota for $t$.\n\n\nNow, suppose there exist $p,q,s \\in \\mathbb N, 0 < s < t$ such that $a_{n+p}=a_{n+q}^s$. Computing directly in our formula, we get that\n$\\sum_{k \\in \\mathbb Z} \\binom{n+p}{kt}=\\sum_{k \\in \\mathbb Z} \\binom{n+q}{kt-s}$, and if we change $n$ by $n+1$ and calculate the difference of these two relations, we get by Stifel $\\sum_{k \\in \\mathbb Z} \\binom{n+p}{kt-1}=\\sum_{k \\in \\mathbb Z} \\binom{n+q}{kt-s-1}$.\nIn general, we can write $\\sum_{k \\in \\mathbb Z} \\binom{n+p}{kt-m}=\\sum_{k \\in \\mathbb Z} \\binom{n+q}{kt-s-m}$ for each $m \\in \\{0,1,\\dots, t-1\\}$. Summing over all this $m$, we imediately get as we run through all residues $\\bmod\\,t$, that $\\sum_{j \\in \\mathbb Z} \\binom{n+p}{j}=\\sum_{j \\in \\mathbb Z} \\binom{n+q}{j} \\iff 2^{n+p}=2^{n+q} \\iff p=q$.\n\nWe have $\\sum_{k \\in \\mathbb Z} \\binom{n}{kt}=\\sum_{k \\in \\mathbb Z} \\binom{n}{kt-s}$ for all big $n$. Recall that $k=6r$, for $r=337$ a prime and choose $n=6r^l$, for big enoguh $l>1$. We analyse this last relation $\\pmod r$.\nBy Lucas' Theorem, we have a cute lemma: $\\nu_r(\\alpha) > \\nu_r(\\beta) \\implies \\binom{\\alpha}{\\beta} \\equiv 0 \\mod r$ if $\\alpha, \\beta > 0$.\n\nThe only binomials candidates not to vanish in LHS are the ones for which $\\nu_r(6rk) \\geq \\nu_r(6r^l) \\iff \\nu_r(k) \\geq l-1$ or $k=0$. But we also have that out of bounds $k$ will lead to generalized binomial coefficients vanishing directly, so the additional condition $0 \\leq 6rk \\leq 6r^l \\iff 0 \\leq k \\leq r^{l-1}$ must be satisfied. So, \\[\\sum_{k \\in \\mathbb Z} \\binom{n}{kt} \\equiv \\sum_{k \\in \\{0, r^{l-1}\\}} \\binom{6r^l}{6rk} \\equiv 1 + 1 \\equiv 2 \\pmod p\\]\nNow we look at the RHS. $0$ is never attained in the down part of the binomial, because $t \\nmid s$. So a non-vanishing binomial coefficient satisfies $\\nu_r(6rk-s) \\geq \\nu_r(6r^l) \\implies 6k-s'=xr^{l-1}$, for some $x$, where we used $s'=s/r$.\nAs $r \\equiv 1 \\pmod 6$, it follows $x+s' \\equiv 0 \\pmod 6$. By $0 < xr^l < 6r^l$, $0 < x < 6$. By $0 < s < 6r$, $0 < s' < 6$. From these we get $x+s'=6$, therefore if there is such an $x$ it is unique and belongs to $\\{1,2,3,4,5\\}$.\nBut again by Lucas' Theorem, $\\binom{6r^l}{xr^l} = \\binom{6}{x}\\binom{0}{0}^l = \\binom{6}{x} \\in \\{6, 15, 20\\}$ and none of these is $2 \\pmod r$."
+        },
+        {
+            "author": {
+                "name": "soryn",
+                "id": 344350
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Nov 22, 2022, 6:51 AM",
+                "year": 2022,
+                "month": 11,
+                "day": 22,
+                "hour": 6,
+                "minute": 51,
+                "formatted": "22.11.2022 06:51"
+            },
+            "text": "Congratulations!"
+        },
+        {
+            "author": {
+                "name": "cyshine",
+                "id": 1018
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Nov 22, 2022, 10:08 PM",
+                "year": 2022,
+                "month": 11,
+                "day": 22,
+                "hour": 22,
+                "minute": 8,
+                "formatted": "22.11.2022 22:08"
+            },
+            "text": "One slick solution (found by my students) is first considering the sequence $b_{n+M} - b_n = b_{n+1}$, with $b_0,b_1,\\ldots,b_{M-1}$ large consecutive numbers (say, $M,M+1,\\ldots,2M-1$ respectively). Then $b_n$ is increasing, as $b_M = b_0+b_1 = 2M+1 > b_{M-1} = 2M-1$ and, for $n>M$, $b_n = b_{n-M} + b_{n-M+1} > b_{n-M-1} + b_{n-M} = b_{n-1}$. In particular, all numbers in the sequence $b_n$ are distinct.\nThen $a_n = b_{nM}$. One can prove that $\\Delta^i a_n = b_{i+nM}$ (induct on $i$), so $a_n,\\Delta^1 a_n,\\ldots,\\Delta^{M-1}a_n$ partition $b_n$. Since all terms in $b_n$ are distinct, $\\Delta^ia_n$ does not work. However, $\\Delta^M a_n = b_{M+nM} = a_{n+1}$ works and we're done."
+        },
+        {
+            "author": {
+                "name": "soryn",
+                "id": 344350
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Nov 25, 2022, 12:22 PM",
+                "year": 2022,
+                "month": 11,
+                "day": 25,
+                "hour": 12,
+                "minute": 22,
+                "formatted": "25.11.2022 12:22"
+            },
+            "text": "Thanks..Nice..."
+        },
+        {
+            "author": {
+                "name": "exdan_lol",
+                "id": 644267
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Aug 29, 2023, 12:19 PM",
+                "year": 2023,
+                "month": 8,
+                "day": 29,
+                "hour": 12,
+                "minute": 19,
+                "formatted": "29.08.2023 12:19"
+            },
+            "text": "(I mistunderstood whoops)"
+        }
+    ]
+}

@@ -1,0 +1,63 @@
+{
+    "source": "St Petersburg Olympiad 2011, Grade 10, P6",
+    "tags": [
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "RagvaloD",
+                "id": 279587
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Sep 15, 2017, 3:51 PM",
+                "year": 2017,
+                "month": 9,
+                "day": 15,
+                "hour": 15,
+                "minute": 51,
+                "formatted": "15.09.2017 15:51"
+            },
+            "text": "We have garland with $n$ lights. Some lights are on, some are off. In one move we can take some turned on light (only turned on) and turn off it and also change state of neigbour lights. We want to turn off all lights after some moves.. For what $n$ is it always possible?"
+        },
+        {
+            "author": {
+                "name": "Pathological",
+                "id": 426228
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "May 25, 2019, 1:33 AM",
+                "year": 2019,
+                "month": 5,
+                "day": 25,
+                "hour": 1,
+                "minute": 33,
+                "formatted": "25.05.2019 01:33"
+            },
+            "text": "This solution assumes that a garland is a circular shape, not a line.\n\nSolution[hide]We claim that the answer is when $3 \\nmid n$ and $n \\neq 2.$ If $3|n$, then if we let $a_i = 1$ if the $i$th lightbulb is on and $a_i = 0$ else, then $a_1 a_2 + a_4-a_5 + \\cdots + a_{n-2} - a_{n-1}$ is invariant modulo $2$. Therefore, if we simply let the $1$st lightbulb be on and everything else be off initially, there's no way to get everything off. If $n = 2$, then let one be one, the other be off initially, there's clearly no way to make everything off.\n\nHence, it only suffices to show that when $n>2$ and $3 \\nmid n$, we can always turn all lights off. Let's interpret the problem in $F_2$. Define the vectors $v_1 = (1, 1, 0, \\cdots, 1), v_2 = (1, 1, 1, 0, 0, \\cdots, 0), v_3 = (0, 1, 1, 1, 0, \\cdots, 0), \\cdots v_n = (1, 0, \\cdots, 0, 1, 1).$ If the vector corresponding to our state is currently $v$, then we can add $v_i$ if the $i$th coordinate of $v$ is $1$. Our goal is to eventually make $v$ the zero vector.\n\n Lemma.  The $v_i$'s form a basis of $\\{0, 1\\}^n$ in $F_2$.\n\n Proof.  Just show that there is no nonzero kernel. This is very easy to do.\n\n$\\blacksquare$\n\nWith the lemma, we can associate every vector $v \\in \\{0, 1\\}^n$ with a \"todo-list,\" which is a set of indices from $1$ to $n$, so that if we add $v_i$ for those $i$'s to this vector $v$, then it becomes the zero vector. It's clear that every vector $v$ has a unique todo-list $T \\subseteq \\{1, 2, \\cdots, n\\}$ and that $v = \\sum_{i \\in T} v_i$. We will describe an algorithm which strictly decreases the todo-list of a given state vector $v$ using only permissible moves.\n\nFirst of all, if there exists an $i \\in T$ so that the $i$th coordinate of $v$ is $1$, then we simply add $v_i$ to $v$ (this is allowed), which changes the todo-list from $T$ to $T / \\{i\\}.$ Otherwise, suppose that for all $i \\in T$, we have that the $i$th coordinate of $v$ is zero. This implies that for $i \\in T$, exactly one of $\\{i-1, i+1\\}$ is also in $T$. Therefore, we have that the indices in $T$ \"come in adjacent pairs,\" in the sense that we can pair up the elements of $T$ into adjacent pairs of indices which are non-touching. Call these adjacent pairs  blocks . Since $3 \\nmid n$, there must exist two neighboring blocks for which the arc between them contains more than one index. Say that the block $\\{i, i+1\\}$ and the block $\\{j, j+1\\}$ satisfy that $i+2, i+3, \\cdots, j-1 \\notin T$ and $j \\equiv i+k$ mod $n$ where $3 < k < n.$ Then, notice that the $(i+2)$th coordinate of $v$ is $1$, and so we can add $v_{i+2}$, then $v_{i+1}$ (since adding $v_{i+2}$ would've changed the $(i+1)$th coordinate to $1$), and then $v_{i+2}$ again. This removes $i+1$ from our todo-list, hence decreasing the size of the todo-list.\n\nAs we've described an algorithm which eventually makes the todo-list the empty set starting from any state vector $v$, we're done.\n\n$\\square$[/hide]"
+        },
+        {
+            "author": {
+                "name": "OrangeOrange",
+                "id": 502466
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Oct 6, 2019, 3:49 PM",
+                "year": 2019,
+                "month": 10,
+                "day": 6,
+                "hour": 15,
+                "minute": 49,
+                "formatted": "06.10.2019 15:49"
+            },
+            "text": "Let $a,b,c$ are lights and $b$ is on. Then call $f(a,b,c)$ a move if it switches the states of $a,b,c$ and do not affect any other lamp in the garland. Call $f(a,b,c)$ a legal move if $a,b,c$ are consecutive (in a problem we can do only legal moves).\nLets call consecutive lamps $a,b,c$ a telephone-1 if $a,c$ is on, $b$ is off. Call consecutive lamps $a,b,c$ a telephone-2 if $a,b$ is off, $c$ is on.\n\nIf $n=3k$ color all lights in two colors one in black then two in white then one in black then two in white etc. Then every legal move affects two lights of white color, so their number mod 2 is invariant. So we can't do all lights off from the position where 1 white light is on and all other lights are off.\n\nIt is easy to check than for $n=5$ and $n=4$ problem condition holds.\n\n\nLemma 1. Let $a,c,d,e,f,g,h$ be consecutive lamps in a garland of length $\\geq 7$ such that $d,e,f$ is telephone-1 or telephone-2 and $c$ is on. We can do a sequence of legal moves so the result will be equal to move $f(a,c,g)$.\n\nProof. $d,e,f$ is telephone, so do legal moves $f(a,c,d),f(e,f,g),f(d,e,f)$.It is easy to check that result will be equal to $f(a,c,g)$.\n\n\nLemma 2. If for condition holds for $n>3$ it holds for $n+3$.\n\nProof. If all lights are off we are done. If all lights are on do legal move $f(a,b,c)$ for some light b in garland. So there is at least one light that is off and at least one light that is on in garland.\nIt is obvious that there is at least one telephone in garland. Let $a,c,d,e,f,g,h$ be a part of a garland where $d,e,f$ is a telephone. By lemma 1 we can ignore the telephone. And because the problem condition holds for n,  we can do all lights off except $d,e,f$. And after this as $n\\neq 3k$ it is obvious from construction of telephones that we can do all lights off.\n\nSo the answer is $n\\neq 3k$."
+        }
+    ]
+}

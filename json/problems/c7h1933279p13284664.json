@@ -1,0 +1,82 @@
+{
+    "source": "Simon Marais MC 2019 B2",
+    "tags": [
+        "factorial",
+        "number theory"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "ThE-dArK-lOrD",
+                "id": 243405
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Oct 14, 2019, 6:30 PM",
+                "year": 2019,
+                "month": 10,
+                "day": 14,
+                "hour": 18,
+                "minute": 30,
+                "formatted": "14.10.2019 18:30"
+            },
+            "text": "For each odd prime number $p$, prove that the integer\n$$1!+2!+3!+\\cdots +p!-\\left\\lfloor \\frac{(p-1)!}{e}\\right\\rfloor$$is divisible by $p$\n(Here, $e$ denotes the base of the natural logarithm and $\\lfloor x\\rfloor$ denotes the largest integer that is less than or equal to $x$.)"
+        },
+        {
+            "author": {
+                "name": "ThE-dArK-lOrD",
+                "id": 243405
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Oct 14, 2019, 9:23 PM",
+                "year": 2019,
+                "month": 10,
+                "day": 14,
+                "hour": 21,
+                "minute": 23,
+                "formatted": "14.10.2019 21:23"
+            },
+            "text": "We have\n\\begin{align*}\n\\left\\lfloor \\frac{(p-1)!}{e}\\right\\rfloor & = \\lfloor (p-1)!\\cdot e^{-1}\\rfloor \\\\\n& = \\left\\lfloor (p-1)!\\left( \\sum_{k=0}^{\\infty}{\\frac{(-1)^k}{k!}}\\right) \\right\\rfloor \\\\\n& = (p-1)!\\left( \\sum_{k=0}^{p-2}{\\frac{(-1)^k}{k!}}\\right)\\\\\n& \\equiv \\sum_{k=0}^{p-2}{(p-k-1)!} \\pmod{p}\\\\\n& = \\sum_{t=1}^{p-1}{t!}.\n\\end{align*}"
+        },
+        {
+            "author": {
+                "name": "soy_un_chemisto",
+                "id": 113136
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Oct 16, 2019, 8:55 AM",
+                "year": 2019,
+                "month": 10,
+                "day": 16,
+                "hour": 8,
+                "minute": 55,
+                "formatted": "16.10.2019 08:55"
+            },
+            "text": "I solved it the same way. With a bit more elaboration...\n\nWe begin by making the computation\n\n\\[ \\begin{aligned}\n\\sum_{k = 1}^{p - 1} k! &\\equiv \\dfrac{(p - 1)!}{1} + \\dfrac{(p - 1)!}{p - 1} + \\dfrac{(p - 1)!}{(p - 1)(p - 2)} + \\cdots + \\dfrac{(p - 1)!}{(p - 1) \\cdots (2)} &\\pmod{p} \\\\\n&\\equiv \\dfrac{-1}{1} + \\dfrac{-1}{-1} + \\dfrac{-1}{(-1)(-2)} + \\cdots + \\dfrac{-1}{(-1) \\cdots (2 - p)} &\\pmod{p} \\\\\n&\\equiv -\\sum_{k = 0}^{p - 2} \\dfrac{(-1)^k}{k!}. &\\pmod{p} \\\\\n\\end{aligned} \\]\nWe then take a slight detour into Maclaurin series. The closest fraction of the form $\\dfrac{q_k}{k!}$ to $\\dfrac{1}{e} = e^{-1}$ is exactly of the form $\\displaystyle{\\sum_{j = 0}^k \\dfrac{(-1)^j}{j!}}$. This is motivated by expanding $\\displaystyle{e^x = \\sum_{i = 0}^{\\infty} \\frac{x^i}{i!}}$. By analyzing the error, we determine that it is indeed at most $\\dfrac{1}{(k + 1)!}$, meaning that a different choice of $q_k$ yields a larger error.\n\nNow let $k$ be an odd number. We can easily see that\n\n\\[ \\displaystyle{\\frac{k!}{e} = q_k + \\sum_{j = k + 1}^{\\infty} \\frac{k! (-1)^j}{j!}}, \\]\nwhere $\\displaystyle{\\left|\\sum_{j = k + 1}^{\\infty} \\frac{k! (-1)^j}{j!}\\right| < 1}$. Therefore $\\displaystyle{q_k = \\left\\lfloor \\frac{k!}{e} \\right\\rfloor}$, because then the error term is $> 0$. We can also see that\n\n\\[ \\displaystyle{\\frac{(k + 1)!}{e} = (k + 1)q_k + \\sum_{j = k + 1}^{\\infty} \\frac{(k + 1)! (-1)^j}{j!} = (k + 1)q_k + (-1)^{k + 1} + \\sum_{j = k + 2}^{\\infty} \\frac{(k + 1)! (-1)^j}{j!}}, \\]\nwhere $\\displaystyle{\\left|\\sum_{j = k + 2}^{\\infty} \\frac{(k + 1)! (-1)^j}{j!}\\right| < 1}$. We then see that $\\displaystyle{(k + 1)q_k = \\left\\lfloor \\frac{(k + 1)!}{e} \\right\\rfloor}$. Let us substitute $k = p - 2$. We obtain,\n\n\\[ \\left \\lfloor \\frac{(p - 1)!}{e} \\right \\rfloor \\equiv (p - 1) q_{p - 2} \\equiv -q_{p - 2} \\equiv -\\left \\lfloor \\frac{(p - 2)!}{e} \\right \\rfloor \\pmod{p}. \\]\nWe can then compute\n\n\\[ -(p - 2)! \\sum_{k = 0}^{p - 2} \\dfrac{(-1)^k}{k!} \\equiv -q \\equiv -\\left\\lfloor \\frac{(p - 2)!}{e} \\right\\rfloor \\equiv \\left\\lfloor \\frac{(p - 1)!}{e} \\right\\rfloor \\pmod{p}, \\]\nand with a bit more magic we get\n\n\\[ \\begin{aligned}\n-(p - 1)! \\sum_{k = 0}^{p - 2} \\dfrac{(-1)^k}{k!} &\\equiv (p - 1)\\left\\lfloor \\frac{(p - 1)!}{e} \\right\\rfloor &\\pmod{p} \\\\\n-(-1) \\sum_{k = 0}^{p - 2} \\dfrac{(-1)^k}{k!} &\\equiv -\\left\\lfloor \\frac{(p - 1)!}{e} \\right\\rfloor &\\pmod{p} \\\\\n-\\sum_{k = 0}^{p - 2} \\dfrac{(-1)^k}{k!} &\\equiv \\left\\lfloor \\frac{(p - 1)!}{e} \\right\\rfloor &\\pmod{p} \\\\\n\\sum_{k = 1}^{p - 1} k! &\\equiv \\left\\lfloor \\frac{(p - 1)!}{e} \\right\\rfloor, &\\pmod{p} \\\\\n\\end{aligned} \\]\nas desired."
+        },
+        {
+            "author": {
+                "name": "suisserageur",
+                "id": 971166
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Aug 13, 2022, 12:28 PM",
+                "year": 2022,
+                "month": 8,
+                "day": 13,
+                "hour": 12,
+                "minute": 28,
+                "formatted": "13.08.2022 12:28"
+            },
+            "text": "Same proof as above, notice however that we don't need p to be prime"
+        }
+    ]
+}

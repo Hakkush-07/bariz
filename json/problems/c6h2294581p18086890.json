@@ -1,0 +1,118 @@
+{
+    "source": "Tuymaada 2020 Senior, P8",
+    "tags": [
+        "algebra",
+        "polynomial"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "IndoMathXdZ",
+                "id": 377323
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Oct 6, 2020, 5:01 AM",
+                "year": 2020,
+                "month": 10,
+                "day": 6,
+                "hour": 5,
+                "minute": 1,
+                "formatted": "06.10.2020 05:01"
+            },
+            "text": "The degrees of polynomials $P$ and $Q$ with real coefficients do not exceed $n$. These polynomials satisfy the identity\n\\[ P(x) x^{n + 1} + Q(x) (x+1)^{n + 1} = 1. \\]Determine all possible values of $Q \\left( - \\frac{1}{2} \\right)$."
+        },
+        {
+            "author": {
+                "name": "IndoMathXdZ",
+                "id": 377323
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Oct 6, 2020, 5:10 AM",
+                "year": 2020,
+                "month": 10,
+                "day": 6,
+                "hour": 5,
+                "minute": 10,
+                "formatted": "06.10.2020 05:10"
+            },
+            "text": "Solution[hide]Here's my solution involving bashing by induction and binomial manipulation.\n\nThe answers are all values of $2^n$, where $n \\in \\mathbb{N}_0$.\nWe'll now prove that these values are achievable, and these are the only ones.\nBefore that, we define $\\binom{0}{0} = 1$, and\n\\[ A_n = \\binom{n}{n} + \\frac{1}{2} \\binom{n + 1}{n} + \\dots + \\frac{1}{2^n} \\binom{2n}{n} \\]Claim 01. $A_n = 2^n$ for all $n$.\nWe'll prove this via induction. Before that, we'll prove a few supporting lemmas.\n\nLemma. $\\binom{a}{n} - \\binom{a - 1}{n} = \\binom{a - 1}{n - 1}$ for all $a \\ge n + 1$.\nProof. To prove this, just notice that $\\binom{a}{n} - \\binom{a - 1}{n} = \\frac{(a - 1)!}{(a - n - 1)! n!} \\cdot \\frac{n}{a - n} = \\binom{a -1}{n - 1}$.\n\nNow, we have\n\\begin{align*}\nA_n - \\frac{1}{2} A_n &= \\binom{n}{n} + \\frac{1}{2} \\left( \\binom{n + 1}{n} - \\binom{n}{n} \\right) + \\frac{1}{2^2} \\left( \\binom{n + 2}{n} - \\binom{n + 1}{n} \\right) + \\dots + \\frac{1}{2^n} \\left( \\binom{2n}{n} - \\binom{2n - 1}{n} \\right) - \\frac{1}{2^{n + 1}} \\binom{2n}{n} \\\\ \n&=1 + \\frac{1}{2} \\binom{n}{n - 1} + \\frac{1}{2^2} \\binom{n + 1}{n - 1} + \\dots + \\frac{1}{2^{n - 1}}\\binom{2n - 2}{n - 1} + \\frac{1}{2^n} \\binom{2n - 1}{n - 1} - \\frac{1}{2^{n + 1}} \\binom{2n}{n} \\\\\n&= A_{n - 1} + \\frac{1}{2^{n + 1}} \\left( 2 \\binom{2n - 1}{n - 1} - \\binom{2n}{n} \\right) \\\\\n&= A_{n - 1}\n\\end{align*}Thus, we established $A_n = 2A_{n - 1}$ for all $n \\in \\mathbb{N}$. It is also easy to check that $A_0 = \\binom{0}{0} = 1 = 2^0$. Therefore, by induction we are done.\n\nClaim 02 (Main Claim). $Q(x) = \\sum_{i = 0}^n \\binom{n + i}{n} (-x)^i $\nProof. To prove this, we'll consider the equation for all terms with degree $\\le n$.\nThus, we will attain the equality\n\\[ Q(x) \\left( \\sum_{i = 0}^n \\binom{n + 1}{i} x^i \\right) = 1 \\]by comparing coefficient of both sides.\nNow, we let $Q(x) = a_n x^n + a_{n - 1} x^{n - 1} + \\dots + a_0$.\n\\[ \\left( \\sum_{j = 0}^n a_j x^j \\right) \\left( \\sum_{i = 0}^n \\binom{n + 1}{i} x^i \\right) = 1 \\]This gives us $a_0 = 1$ and\n\\[ \\sum_{i + j = k} \\binom{n + 1}{i} a_j = 0 \\]for all $k \\ge 1$ by observing the coefficient of $x^k$.\nWe'll now prove by induction that $a_i = (-1)^i \\binom{n + i}{n}$, which is what we wanted for $0 \\le i \\le n$.\nBase case is true as for $i = 0$, $a_0 = \\binom{n}{n} = 1$, which is true.\nNow, notice that $a_i$ is uniquely determined from all $a_j$, $0 \\le i \\le j - 1$. Thus, it suffices to just verify that\n\\[ \\sum_{j = 0}^{k + 1} (-1)^j \\binom{n + j}{n} \\binom{n + 1}{k + 1 - j} = 0 \\]However,\n\\[ \\sum_{j = 0}^{k + 1} (-1)^j \\binom{n + j}{n} \\binom{n + 1}{k + 1 - j} = \\frac{n + 1}{k + 1} \\sum_{j = 0}^{k + 1} (-1)^j \\binom{k + 1}{j} \\binom{n + j}{k} = 0 \\]The last part is true by observing that the polynomial $P(n + j) = \\binom{n + j}{k} = \\frac{1}{k!} (n + j) (n + j - 1) \\dots (n + j -k + 1)$ has degree $k$, and therefore by finite difference we have that\n\\[ \\Delta^{k + 1}(P(n + j))= \\sum_{j = 0}^{k + 1} (-1)^j \\binom{k + 1}{j} P(n + j) = 0\\]\nClaim 03. $Q \\left( - \\frac{1}{2} \\right) = A_n$ if $Q$ is of degree $n$.\nProof. By Claim 02, we notice that\n\\[ Q \\left( - \\frac{1}{2} \\right) = \\sum_{i = 0}^n \\binom{n + i}{n} \\left( \\frac{1}{2} \\right)^i = A_n \\]by definition.\n\nClaim 04. For every such $n$, $P(x)$ exists.\nProof. To prove this, notice that we now have\n\\[ P(x) x^{n + 1} + \\sum_{i + j \\ge n + 1} \\binom{n + i}{n} (-1)^i \\binom{n + 1}{j} x^{i + j} = 0 \\]Let $P(x) = p_n x^n + \\dots + p_1 x + p_0$. We can just take\n\\[ p_k = -\\sum_{i + j = n + k + 1} \\binom{n + i}{n} (-1)^i \\binom{n + 1}{j} \\]and this satisfies.[/hide]"
+        },
+        {
+            "author": {
+                "name": "ACGNmath",
+                "id": 334249
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Oct 6, 2020, 1:06 PM",
+                "year": 2020,
+                "month": 10,
+                "day": 6,
+                "hour": 13,
+                "minute": 6,
+                "formatted": "06.10.2020 13:06"
+            },
+            "text": "Claim: The polynomials $P$ and $Q$ are uniquely determined.\nProof: Suppose otherwise, i.e. suppose $P_1, P_2, Q_1, Q_2$ are polynomials such that\n$$P_1(x)x^{n+1}+Q_1(x)(x+1)^{n+1}=P_2(x)x^{n+1}+Q_2(x)(x+1)^{n+1}=1$$Then\n$$(P_1(x)-P_2(x))x^{n+1}+(Q_1(x)-Q_2(x))(x+1)^{n+1}=0$$Since $(x+1)^{n+1}$ divides $(Q_1(x)-Q_2(x))(x+1)^{n+1}$ and the right hand side, it follows that\n$$(x+1)^{n+1}|(P_1(x)-P_2(x))x^{n+1}$$Since $x+1$ and $x$ are coprime, we have\n$$(x+1)^{n+1}|P_1(x)-P_2(x)$$But the degree of $P$ is less than $n$. This means that $P_1(x)-P_2(x)=0$, or $P_1(x)=P_2(x)$. Similarly, we can get $Q_1(x)=Q_2(x)$.\n\nBack to the question. We want to \"swap\" the terms on the left hand side. We can do this by letting $x=-y-1$.\n$$Q(-y-1)(-1)^{n+1}y^{n+1}+P(-y-1)(-y-1)^n(-1)^{n+1}=1$$By the lemma,\n$$P(x)=(-1)^{n+1}Q(-x-1)$$$$Q(x)=(-1)^{n+1}P(-x-1)$$Setting $x=-\\frac{1}{2}$, we have\n$$P\\left(-\\frac{1}{2}\\right)=(-1)^{n+1}Q\\left(-\\frac{1}{2}\\right)$$$$P\\left(-\\frac{1}{2}\\right)\\cdot\\left(-\\frac{1}{2}\\right)^{n+1}+Q\\left(-\\frac{1}{2}\\right)\\cdot\\left(\\frac{1}{2}\\right)^{n+1}=1$$Hence,\n$$Q\\left(-\\frac{1}{2}\\right)=2^n$$"
+        },
+        {
+            "author": {
+                "name": "BOBTHEGR8",
+                "id": 459454
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "May 31, 2021, 9:11 PM",
+                "year": 2021,
+                "month": 5,
+                "day": 31,
+                "hour": 21,
+                "minute": 11,
+                "formatted": "31.05.2021 21:11"
+            },
+            "text": "\n\nIndoMathXdZ wrote:\nThe degrees of polynomials $P$ and $Q$ with real coefficients do not exceed $n$. These polynomials satisfy the identity\n\\[ P(x) x^{n + 1} + Q(x) (x+1)^{n + 1} = 1. \\]Determine all possible values of $Q \\left( - \\frac{1}{2} \\right)$.\n\n\nSolved together with  L567, PUjnk, Rg230403 \nDifferentiate to get $$(n+1)P(x)x^n + P'(x)x^{n+1}+(n+1)Q(x)(x+1)^n+Q'(x)(x+1)^{n+1} = 0$$$$\\implies x^n | ((n+1)Q(x)+Q'(x)(x+1))(x+1)^n \\implies x^n|(n+1)Q(x)+Q'(x)(x+1)$$As degree of $Q$ is at most $n$ we have $(n+1)Q(x)+Q'(x)(x+1) = cx^n$\n$$\\implies (Q(x)(x+1)^{n+1})' = ((n+1)Q(x)+Q'(x)(x+1))(x+1)^n = cx^n(x+1)^n$$Integrating from $-1$ to $x$ we have that\n$$Q(x)(x+1)^{n+1} =c \\int_{-1}^{x} x^n(x+1)^n= c(F(x)-F(-1))$$Where $F(x) = \\int_{0}^{x} x^n(x+1)^n$, now by similar logic we have $(P(x)x^{n+1})' = dx^n(x+1)^n$\n$$\\implies P(x)x^{n+1} = d F(x)$$Plugging in original equation we get $(d+c)F(x) - cF(-1) = 1 \\implies d+c = 0 , c = \\frac{-1}{F(-1)}$\nHence $Q(\\dfrac{-1}{2})(\\frac{1}{2})^{n+1} = \\frac{(F(-1)-F(\\frac{-1}{2})}{F(-1)} = 1-\\frac{F(\\frac{-1}{2})}{F(-1)}$\nBut due to symmetry of $F$ around $\\frac{-1}{2}$ we have $F(-1) = 2 F(\\frac{-1}{2})$\n$$\\implies Q\\left(\\frac{-1}{2}\\right ) = 2^n$$$$QED$$"
+        },
+        {
+            "author": {
+                "name": "ILOVEMYFAMILY",
+                "id": 522208
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jul 26, 2022, 5:20 PM",
+                "year": 2022,
+                "month": 7,
+                "day": 26,
+                "hour": 17,
+                "minute": 20,
+                "formatted": "26.07.2022 17:20"
+            },
+            "text": "\n\nACGNmath wrote:\nClaim: The polynomials $P$ and $Q$ are uniquely determined.\nProof: Suppose otherwise, i.e. suppose $P_1, P_2, Q_1, Q_2$ are polynomials such that\n$$P_1(x)x^{n+1}+Q_1(x)(x+1)^{n+1}=P_2(x)x^{n+1}+Q_2(x)(x+1)^{n+1}=1$$Then\n$$(P_1(x)-P_2(x))x^{n+1}+(Q_1(x)-Q_2(x))(x+1)^{n+1}=0$$Since $(x+1)^{n+1}$ divides $(Q_1(x)-Q_2(x))(x+1)^{n+1}$ and the right hand side, it follows that\n$$(x+1)^{n+1}|(P_1(x)-P_2(x))x^{n+1}$$Since $x+1$ and $x$ are coprime, we have\n$$(x+1)^{n+1}|P_1(x)-P_2(x)$$But the degree of $P$ is less than $n$. This means that $P_1(x)-P_2(x)=0$, or $P_1(x)=P_2(x)$. Similarly, we can get $Q_1(x)=Q_2(x)$.\n\nBack to the question. We want to \"swap\" the terms on the left hand side. We can do this by letting $x=-y-1$.\n$$Q(-y-1)(-1)^{n+1}y^{n+1}+P(-y-1)(-y-1)^n(-1)^{n+1}=1$$By the lemma,\n$$P(x)=(-1)^{n+1}Q(-x-1)$$$$Q(x)=(-1)^{n+1}P(-x-1)$$Setting $x=-\\frac{1}{2}$, we have\n$$P\\left(-\\frac{1}{2}\\right)=(-1)^{n+1}Q\\left(-\\frac{1}{2}\\right)$$$$P\\left(-\\frac{1}{2}\\right)\\cdot\\left(-\\frac{1}{2}\\right)^{n+1}+Q\\left(-\\frac{1}{2}\\right)\\cdot\\left(\\frac{1}{2}\\right)^{n+1}=1$$Hence,\n$$Q\\left(-\\frac{1}{2}\\right)=2^n$$\n\n\nsomething 's wrong. (x+1)^(n+1) divides (Q1(x)-Q2(x))(x+1)^(n+1) if Q1(x)-Q2(x) is integer"
+        },
+        {
+            "author": {
+                "name": "M11100111001Y1R",
+                "id": 933348
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Oct 11, 2022, 10:10 PM",
+                "year": 2022,
+                "month": 10,
+                "day": 11,
+                "hour": 22,
+                "minute": 10,
+                "formatted": "11.10.2022 22:10"
+            },
+            "text": "Here is another solution by  Arvin Sahami;\nPlugging $x-1$ instead of $x.$ We obtain\n$$P(x-1)(x-1)^{n+1}+Q(x-1)x^{n+1}=1.$$It follows that $(x-1)^{n+1}\\mid T(x)=x^{n+1}Q(x-1)-1$ and $deg\\ T(x)\\le2n+1$ Now, we have following lemma:\nLemma: If $deg\\ P(x)\\le d$ and for all $k\\ge d,$ if $(x-1)^a\\mid P(x)$ then $(x-1)^a\\mid x^kP(\\frac{1}{x}).$\nProof: Write $P(x)=(x-1)^aR(x).$ Then,\n$$x^kP(\\frac{1}{x})=x^k(\\frac{1}{x}-1)^aR(\\frac{1}{x})=x^{k-a}(1-x)^a(x^{d-a}R(\\frac{1}{x})).$$This completes our proof.\nNow, setting $Q(x-1)=T(x)$ it follows that $(x-1)^{n+1} \\mid x^{n+1}T(x)-1,$ putting $k=2n+1$ in the lemma, it follows that $(x-1)^{n+1}\\mid x^nT(\\frac{1}{x})-x^{2n+1}.$ $S(x)=x^nT(\\frac{1}{x})$ then $deg\\ S(x)\\le n.$ Moreover, $Q(-\\frac{1}{2})=T(\\frac{1}{2})=2^{-n}S(2).$ Whence, $(x-1)^{n+1}\\mid S(x)-x^{2n+1}.$ That is, $x^{n+1} \\mid S(x+1)-(x+1)^{2n+1}.$ Letting $A(x)=S(x+1),$ it follows that $x^{n+1} \\mid A(x)-(x+1)^{2n+1}.$ Since $deg\\ A(x)\\le n,$ it follows that $A(x)$ is the remainder of the division of $(x+1)^{2n+1}$ by $x^{n+1}.$ Thus:\n$$A(x)=\\sum_{i=0}^n \\binom {2n+1} i  x^i.$$Thus, $A(1)=S(2)= \\sum_{i=0}^n \\binom {2n+1} i=2^{2n}.$ Whence\n$$Q(-\\frac{1}{2})=T(\\frac{1}{2})=2^{-n}S(2)=2^n.$$"
+        }
+    ]
+}

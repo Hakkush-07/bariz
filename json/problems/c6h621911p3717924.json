@@ -1,0 +1,100 @@
+{
+    "source": "Romania TST 2013 Day 5 Problem 3",
+    "tags": [
+        "combinatorics unsolved",
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "ComplexPhi",
+                "id": 233601
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Jan 21, 2015, 9:44 PM",
+                "year": 2015,
+                "month": 1,
+                "day": 21,
+                "hour": 21,
+                "minute": 44,
+                "formatted": "21.01.2015 21:44"
+            },
+            "text": "Given a positive integer $n$, consider a triangular array with entries $a_{ij}$ where $i$ ranges from $1$ to $n$ and $j$ ranges from $1$ to $n-i+1$. The entries of the array are all either $0$ or $1$, and, for all $i > 1$ and any associated $j$ , $a_{ij}$ is $0$ if $a_{i-1,j} = a_{i-1,j+1}$, and $a_{ij}$ is $1$ otherwise. Let $S$ denote the set of binary sequences of length $n$, and define a map $f \\colon S \\to S$ via $f \\colon (a_{11}, a_{12},\\cdots ,a_{1n}) \\to (a_{n1}, a_{n-1,2}, \\cdots , a_{1n})$. Determine the number of fixed points of $f$."
+        },
+        {
+            "author": {
+                "name": "Cristiano-Ezio",
+                "id": 437675
+            },
+            "post_number": 2,
+            "attachments": [],
+            "date": {
+                "str": "Jul 11, 2019, 11:55 AM",
+                "year": 2019,
+                "month": 7,
+                "day": 11,
+                "hour": 11,
+                "minute": 55,
+                "formatted": "11.07.2019 11:55"
+            },
+            "text": "why no solutions here?"
+        },
+        {
+            "author": {
+                "name": "hendrata01",
+                "id": 1088
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Jul 11, 2019, 6:48 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 11,
+                "hour": 18,
+                "minute": 48,
+                "formatted": "11.07.2019 18:48"
+            },
+            "text": "This can be done recursively. Call an array \"valid\" if it satisfies the condition in the problem.\n\nNote that when we have a valid array of size $n$, and delete the first column, we get a valid array of size $n-1$. Moreover, when we have a valid array of size $n-1$, there are only two valid arrays of size $n$ that's an extension of that array. (By extension I mean shift everything to the right by one and then populate the first column). That is, once you pick $a(1,1)$, it completely determines the rest of the first column.\n\nDefinition: call a valid array \"good\" if it's a fixed point of $f$\n\nA good array of size $n$ can be reduced to good array of size $n-1$ by deleting first column. But good array of size $n-1$ may or may not be extended to be a good array of size $n$.\n\nDefinition: call a valid array \"awesome\" if it has an even number of ones in the first column.\n\nLemma 1: A good array of size $n-1$ can only be extended to be a good array of size $n$ if and only if it is awesome. Furthermore, when we are extending an awesome array, there are two good arrays of size $n$ that are possible.\n\nProof of lemma 1 is fairly easy. Just populate $a(1,1)$ and work your way down the first column making sure to keep the arrays valid. Each $1$ in the first column of former array (so now becomes column 2) would cause your entry to flip. So in order for you to have $a(n,1) = a(1,1)$ then you must encounter an even number of $1$s. If you do have an even number of ones then each choice of $a(1,1)$ would result in a good array. If you have an even number of ones, then you'll end up with $a(n,1)$ that is different from $a(1,1)$ making the resulting array valid but not good. Now, for each choice of $a(1,1)=0,1$ the resulting extension will be valid and good, so we have two good arrays that are possible.\n\nLemma 2: Part 1: Every awesome array is also good. Part 2: A good array must have the first column palindromic (that is, when it's reversed it is the same).\n\nProof of lemma 2 is also easy by induction. I put it 2 parts because we need both parts in the induction step (so that's why it's not lemma 2 and lemma 3). This is easily verified for small $n$. For induction step: a good array must be an extension of an awesome array of size $n-1$, and it is also good and therefore palindromic. Just observe what happens when you populate $a(1,1)$ first or $a(n,1)$ first, and the process is the same.\n\nSo from the lemma 1 we know each awesome array of size $n-1$ can be extended to 2 good arrays of size $n$. If $n$ is odd, then out of these two good arrays, exactly one is awesome, one is good but not awesome. (Proof: each choice of $a(1,1)=0$ or $a(1,1)=1$ produces completely opposite result, so one of them must have an even number of one, the other one an odd number).\n\nBut if $n$ is even, then both of these two good arrays are awesome. This can be shown by lemma 2, because the first column is palindromic. If a binary sequence of even length is palindromic then it must have an even number of zeros and ones.\n\nSo putting it together, let $x(n)$ be the number of good arrays of size $n$, and $y(n)$ be the number of awesome arrays.\nIn general, if $n$ is even: $x(n) = 2y(n-1), y(n) = 2y(n-1)$ because both extensions of awesome arrays will be awesome again.\nAnd if $n$ is odd: $x(n) = 2y(n-1), y(n) = y(n-1)$ because exactly one extension will be awesome.\nThe first few values:\n$x(1) = 2, y(1) = 1$\n$x(2) = 2, y(2) = 2$\n$x(3) = 4, y(3) = 2$\n$x(4) = 4, y(4) = 4$\n$x(5) = 8, y(5) = 4$\n\nEasily proved by induction: $x(n) = 2^{\\lceil n/2 \\rceil}, y(n) = 2^{\\lfloor n/2 \\rfloor}$\n\nThe final answer that you want is $x(n) = 2^{\\lceil n/2 \\rceil}$"
+        },
+        {
+            "author": {
+                "name": "utkarshgupta",
+                "id": 167924
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jul 11, 2019, 7:03 PM",
+                "year": 2019,
+                "month": 7,
+                "day": 11,
+                "hour": 19,
+                "minute": 3,
+                "formatted": "11.07.2019 19:03"
+            },
+            "text": "\n\nComplexPhi wrote:\nGiven a positive integer $n$, consider a triangular array with entries $a_{ij}$ where $i$ ranges from $1$ to $n$ and $j$ ranges from $1$ to $n-i+1$. The entries of the array are all either $0$ or $1$, and, for all $i > 1$ and any associated $j$ , $a_{ij}$ is $0$ if $a_{i-1,j} = a_{i-1,j+1}$, and $a_{ij}$ is $1$ otherwise. Let $S$ denote the set of binary sequences of length $n$, and define a map $f \\colon S \\to S$ via $f \\colon (a_{11}, a_{12},\\cdots ,a_{1n}) \\to (a_{n1}, a_{n-1,2}, \\cdots , a_{1n})$. Determine the number of fixed points of $f$.\n\n\nHere's outline of a proof which involves linear algebra (not a lot really).\nFor the sake of ease, call $a_{1i}$ as $x_i$. Throughout the steps, we will work in $\\mathbb{F}_2$\nStep 1[hide]Show that $a_{n-i+1,i} = \\sum_{j=i}^{n} \\dbinom{n-i}{j-i}x_j$[/hide]\nStep 2[hide]Now the problem reduces to solving the following system of equations :\n$\\begin{pmatrix}\n\\binom{n-1}{1} & \\binom{n-1}{2} & \\cdots & \\binom{n-1}{n-1} \\\\\n0  & \\binom{n-2}{1} & \\cdots & \\binom{n-2}{n-2} \\\\\n\\vdots & \\vdots & \\ddots & \\vdots \\\\\n0 & \\cdots & 0 & \\binom{1}{1} \\\\\n\\end{pmatrix} \n\\begin{pmatrix}\nx_2 \\\\\nx_3 \\\\\n\\vdots \\\\\nx_n\n\\end{pmatrix} = \n\\begin{pmatrix}\n0 \\\\\n0 \\\\\n\\vdots \\\\\n0\n\\end{pmatrix}\n$[/hide]\nStep 3[hide]Observe that whenever $n-i$ is even, the $i^{th}$ row is dependent on (that is the same as) the $(i+1)^{th}$ and all such rows (that is when $n-i$ odd) are obviously independent.\nHence the rank of the above matrix is $\\lfloor \\frac{n}{2} \\rfloor$.\nNow since $x_1$ can be anything and the rank implies we have $n-1-\\lfloor \\frac{n}{2} \\rfloor$ independent variables,\nWe must have $2 \\times 2^{n-1-\\lfloor \\frac{n}{2} \\rfloor} = \\boxed{2^{\\lceil \\frac{n}{2} \\rceil}}$ fixed points.[/hide]"
+        },
+        {
+            "author": {
+                "name": "L567",
+                "id": 554221
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Feb 25, 2022, 9:29 AM",
+                "year": 2022,
+                "month": 2,
+                "day": 25,
+                "hour": 9,
+                "minute": 29,
+                "formatted": "25.02.2022 09:29"
+            },
+            "text": "The answer is $2^{\\lceil \\frac{n}{2} \\rceil}$ which I will prove by induction.\n\nNote that the given condition is just addition mod $2$ of the previous two elements on the previous row. First, observe that every diagonal of the triangular array must be symmetric. This is easy to see by first looking at the first diagonal (with one element) and then inductively looking at the next diagonal and since the start and end elements are same and since its just adding a previously symmetric thing, the order of this diagonal shouldn't matter which way you start from.\n\nAlso, see that if we want to add a new diagonal, then the bottom element of the new diagonal is going to be the top element added to the sum of numbers of the previous diagonal. Therefore, we must have that there are an even number of $1$'s on all but the last diagonal. Suppose we focus on only looking for arrays with all diagonals having an even number of $1$'s on its diagonals.\n\nIf $n$ is odd, and we're looking for $n+1$, then since its symmetric, it has an even number of $1$'s anyway so it doesn't matter if we start with a $0$ or $1$ so we get two times the number of ways. If $n$ was even instead, then we want the \"middle\" element of the new diagonal to be a $0$, since changing the first element toggles this one, exactly one of $0$ and $1$ will work as the new element, so we have the same number of ways to do it. So inducting, we have that there are $2^{\\lceil \\frac{n+1}{2} \\rceil} - 1$ arrays with all diagonals an even number of $1$'s so for the problem, we have twice these, so its $2^{\\lceil \\frac{n}{2} \\rceil}$, as claimed. $\\blacksquare$"
+        }
+    ]
+}

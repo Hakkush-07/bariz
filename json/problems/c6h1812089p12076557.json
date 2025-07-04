@@ -1,0 +1,100 @@
+{
+    "source": "2019 China TST Test 4 P2",
+    "tags": [
+        "graph theory",
+        "combinatorics"
+    ],
+    "contains_all": true,
+    "posts": [
+        {
+            "author": {
+                "name": "liekkas",
+                "id": 342151
+            },
+            "post_number": 1,
+            "attachments": [],
+            "date": {
+                "str": "Mar 29, 2019, 4:05 PM",
+                "year": 2019,
+                "month": 3,
+                "day": 29,
+                "hour": 16,
+                "minute": 5,
+                "formatted": "29.03.2019 16:05"
+            },
+            "text": "A graph $G(V,E)$ is triangle-free, but adding any edges to the graph will form a triangle. It's given that $|V|=2019$, $|E|>2018$, find the minimum of $|E|$ ."
+        },
+        {
+            "author": {
+                "name": "a1267ab",
+                "id": 175246
+            },
+            "post_number": 3,
+            "attachments": [],
+            "date": {
+                "str": "Mar 30, 2019, 6:37 AM",
+                "year": 2019,
+                "month": 3,
+                "day": 30,
+                "hour": 6,
+                "minute": 37,
+                "formatted": "30.03.2019 06:37"
+            },
+            "text": "Solution[hide]This follows from the results of the paper Size in maximal triangle-free graphs and minimal graphs of diameter 2. For completeness I will present a self-contained solution using their paper. Let $n=2019$. (The following steps require $n\\geq 5$.)\n\nWe claim the answer is $2n-5$. The bound is attained for a graph formed in the following way: take a $5$-cycle $C_5$, and replace one of the vertices by an independent set of $n-4$ vertices (each of these vertices is still adjacent to the two neighbors of the original vertex).\n\nFirst, $G$ has diameter $2$ because any two vertices with distance greater than $2$ could have an edge added between them without forming a triangle. (A diameter $1$ graph is complete so we don't bother with this.)\n\nLet $d$ denote the minimum degree of $G$. If $d\\geq 4$, then $G$ has at least $\\frac{4n}{2} > 2n-5$ edges. If $d=1$, then let $v$ be a vertex connected to only $w$. Then every other vertex in $G$ must be connected to $w$ as $G$ has diameter $2$. We cannot add any more edges. Since $\\lvert E \\rvert > n-1$, this case does not occur. Now we are left with $d=2, 3$.\n\nd=2 caseSuppose $d=2$. Let $v$ be a vertex connected to only $w$ and $x$. By the diameter $2$ condition, every other vertex in $G$ is connected to $w, x$ or both. Let $A$ be the set of vertices adjacent to $w$ but not $x$, $B$ be the set of vertices adjacent to both $w$ and $x$, and $C$ be the set of vertices adjacent to $x$ but not $w$. Then $\\lvert A\\rvert + \\lvert B\\rvert + \\lvert C\\rvert = n-2$ (note that $B$ contains $v$). We have fixed the neighbors of $v, w, x$. Any edges in $B\\cup C$ would result in a triangle, and any edges in $A\\cup B$ would also form a triangle. Hence the only edges we can add are those between $A$ and $C$, and adding all of those will indeed create a maximal triangle-free graph (implicitly we assume $w$ and $x$ are not adjacent).\n\nAlso note that $A$ and $C$ are both non-empty. Otherwise, if e.g. $A$ were empty, $w$ would be at distance $3$ from vertices in $C$. Therefore we have \\[\\lvert A\\rvert +\\lvert C\\rvert +\\lvert A\\rvert\\lvert C\\rvert\\geq 2(\\lvert A\\rvert + \\lvert C\\rvert)-1,\\]as it is equivalent to $(\\lvert A\\rvert - 1)(\\lvert C\\rvert -1)\\geq 0$.\n\nThe number of edges is\n\\[2\\lvert B\\rvert + \\lvert A\\rvert +\\lvert C\\rvert +\\lvert A\\rvert\\lvert C\\rvert\\geq 2\\lvert B\\rvert + 2\\lvert A\\rvert +2\\lvert C\\rvert -1=2n-5.\\]\nd=3 caseSuppose $d=3$ and let $v$ be adjacent to only $w, x,$ and $y$. Denote $S=V\\setminus\\{v, w, x, y\\}.$ Each vertex in $S$ is adjacent to one of $w, x,$ or $y,$ so $\\deg(w)+\\deg(x)+\\deg(y)\\geq n-1$ (adding $3$ for the edges to $v$). Also, each vertex in $S$ has degree at least $3$, by the definition of $d$. We compute the number of edges as the average of the degrees, which will be\n\\[\\frac{1}{2}\\left(\\deg(v)+\\deg(w)+\\deg(x)+\\deg(y)+\\sum_{u\\in S}\\deg(u) \\right)\\geq\\frac{1}{2}(3+n-1+3(n-4))=2n-5.\\]\n\nTherefore we have shown that $G$ must have at least $2n-5$ edges.[/hide]"
+        },
+        {
+            "author": {
+                "name": "stroller",
+                "id": 407592
+            },
+            "post_number": 4,
+            "attachments": [],
+            "date": {
+                "str": "Mar 29, 2020, 8:51 PM",
+                "year": 2020,
+                "month": 3,
+                "day": 29,
+                "hour": 20,
+                "minute": 51,
+                "formatted": "29.03.2020 20:51"
+            },
+            "text": "Solved with franchester, ingenio, GameMaster402, anish9876, mira74, AIME12345, SD2014, AOPS12142015, huangyi_99, sriraamster, kothasuhas, budu, tworigami and mathfun5.\n\nIn what follows, replace $2019$ by $n$. IT'S OBVIOUS WHY WE SHOULD DO SO. We will apply Engineer's Mathematical Induction on $n$ to show that there are $\\ge 2n-5$ edges in each such graph ($n\\ge 5$).\n\n\nEstablishment of Upper Bound and Preliminaries\n\nThe partisanship decides unanimously that the base case and constructions for the lower bound are both TRIVIAL by the Fundamental Theorem of Mathematician's Induction. We will call the graphs in the problem PHILLYCHEESESTEAKS.\n\nEstablishment of Lower Bound\nBefore proceeding with Engineer's Induction Step, the party contends\n\n[The Grand Hypothesis] Suppose the statement holds for $n-1$ but not for $n$.\n\nTake a PHILLYCHEESESTEAK with $\\le 2n-6$ edges. The intuition behind the solution from this point onward is that we will Trust The Process. The heart of the proof lies in the following consideration.\n\nCase 1: $\\min\\deg v = 1$.\nSuppose $v \\sim w$ then $\\forall x \\not \\sim v, w \\sim x$, else adding $vx$ will not create triangles, contradiction. Through a tricky application of Kobayashi's Theorem, we obtain that the PHILLYCHEESESTEAK is in fact a tree, but PHILLYCHEESESTEAKS are more tasty than trees, contradiction. $\\blacksquare$\n\nCase 2: $\\min\\deg v = 2$.\nSuppose $\\deg u = 2$ and $u\\sim u_1, u_2$. Denote by $\\mathcal {U}_i$ the neighborhood of $u_i, i = 1,2$ with $u$ removed. Then $\\bigcap_{i=1}^2 \\mathcal {U}_i = \\emptyset$, else we can delete $u$ and the PHILLYCHEESESTEAK is still a PHILLYCHEESESTEAK, a blatant contradiction to the grand hypothesis in Engineer's Mathematical Induction.\n\nThe partisanship proceeds to declare that that any crossing edge between $\\mathcal{U}_1, \\mathcal{U}_2$ must be in the PHILLYCHEESESTEAK and every $ w \\ne u_1, u_2, u$ must be in one of $\\mathcal{U}_1,\\mathcal{U}_2$, from which it follows that there are $|\\mathcal{U}_1||\\mathcal{U}_2|+n-1 \\ge 1(n-4) + n-1 = 2n-5$ edges.\n\nIndeed, surely so many brilliant problem solvers cannot ALL be wrong. The following facts are OBVIOUS:\n\n$\\mathcal{U}_1, \\mathcal{U}_2$ are independent components.\nIf $w_1 \\in \\mathcal{U}_1, w_2 \\in \\mathcal{U}_2$ are such that $w_1 \\not \\sim w_2$ then there are no other vertex joining both.\n\n\nAfterwards, the proof follows from Zsigmondy's Theorem. $\\blacksquare$\n\nCase 3: $\\min \\deg v = 3$.\n\nSuppose $\\deg u = 3$. Proceeding as in the previous case, we obtain a tree structure $u \\sim u_1, u_2, u_3$ and each of the other $n-4$ vertices is adjacent to at least one of $u_1, u_2, u_3$. Thus $\\sum_{i=1}^3 (d(u_i)-1) \\ge n-4$, so that\n$d(u)+\\sum_{i}d(u_i)+\\sum_{v \\ne u, u_i}d(v) \\ge 3+n-4+3+3(n-4)=4n-10$, hence $|E| \\ge 2n-5$, a contradiction to the PHILLYCHEESESTEAK having $\\le 2n-6$ vertices. $\\blacksquare$\nTherefore all PHILLYCHEESESTEAKs on $n$ vertices have $\\ge 2n-5$ vertices. From the Engineer's Mathematical Induction principle the proof is complete."
+        },
+        {
+            "author": {
+                "name": "IAmTheHazard",
+                "id": 448942
+            },
+            "post_number": 5,
+            "attachments": [],
+            "date": {
+                "str": "Jul 25, 2023, 10:01 PM",
+                "year": 2023,
+                "month": 7,
+                "day": 25,
+                "hour": 22,
+                "minute": 1,
+                "formatted": "25.07.2023 22:01"
+            },
+            "text": "Replace $2019$ with $n \\geq 5$. The answer is then $2n-5$.\n\nFor a construction, construct a pentagon with $5$ vertices and edges, and then take the $n-5$ vertices and connect all of them to two non-adjacent vertices of this pentagon. This clearly works.\n\nThe key idea is the following: the neighborhood of the neighborhood of any vertex must be the entire graph. Therefore, suppose that we have at most $2n-6$ edges. Obviously, $G$ should be connected. If some vertex $v$ with degree $1$ exists, then every other vertex must be adjacent to its sole neighbor $w$. But the no more edges can be added without forming triangles, yet we have $|E|=2018$: contradiction.\n\nIf there exists some vertex $v$ with degree $2$, let $w_1$ and $w_2$ be its neighbors. Obviously, $w_1$ and $w_2$ are not connected, else we have a triangle. Let the set of vertices adjacent to $w_1$ but not $w_2$ be $A$, the set of vertices adjacent to $w_2$ but not $w_1$ be $B$, and the set of vertices adjacent to both, other than $v$, be $C$. Obviously, no edges exist between vertices in $A \\cup C$, as well as vertices in $B \\cup C$, else triangles are formed. This immediately implies that if $A$ is nonempty, then $B$ must be as well, else every vertex in $A$ has degree $1$, and likewise if $B$ is nonempty, then $A$ must be as well. Furthermore, if the exist some $u_1 \\in A$ and $u_2 \\in B$ such that $\\overline{u_1u_2}$ is not an edge, then drawing in $\\overline{u_1u_2}$ will evidently not form any triangles: contradiction. Therefore, we find that there should be at least $|A||B|+|A|+|B|+2|C|+2$ edges in $G$. Since $|A|+|B|+|C|=n-3$, we have\n$$|A||B|+|A|+|B|+2|C|+2=|A||B|-|A|-|B|+2n-4=(|A|-1)(|B|-1)+2n-5,$$and since we either have $|A|=|B|=0$ or $|A|,|B| \\geq 1$, it follows that there are at least $2n-5$ edges in $G$.\n\nIf there are no vertices $v$ with degree $2$ (or less), it follows that there exists some vertex $v$ with degree exactly $3$, adjacent to $w_1,w_2,w_3$, since we assumed that $|E|\\leq 2n-6<2|V|$. Consider the sum of the degrees of the vertices: every vertex other than $v$ or $w_1,w_2,w_3$ must be adjacent to one of $w_1,w_2,w_3$, contributes a sum of $n-4$ to the degrees of $w_1,w_2,w_3$. Since $v$ is also adjacent to $w_1,w_2,w_3$, a further sum of $3$ is contributed. Finally, both $v$ and the $n-4$ other vertices must have degree at least $3$. Therefore, the sum of degrees is at least\n$$n-4+3+3(n-3)=4n-10,$$so there must be at least $2n-5$ edges.\n\nSince these cases cover all possibilities for the structure of $G$, it follows that we must always have $|E|\\geq 2n-5$, as desired. $\\blacksquare$"
+        },
+        {
+            "author": {
+                "name": "bin_sherlo",
+                "id": 998369
+            },
+            "post_number": 6,
+            "attachments": [],
+            "date": {
+                "str": "Oct 26, 2024, 7:31 PM",
+                "year": 2024,
+                "month": 10,
+                "day": 26,
+                "hour": 19,
+                "minute": 31,
+                "formatted": "26.10.2024 19:31"
+            },
+            "text": "We claim that the answer is $4033$. Let $v_1v_2v_3v_4v_5$ create a cycle with length $5$ and $S=\\{v_6,...,v_{2019}\\}$. Draw edges between the sets $\\{v_2,v_5\\}$ and $S$. There are $5+2.2014=4033$ edges in this construction. Suppose that there are at most $4032$ edges.\nLet $A$ be the vertex with minimum degree (if there exist several vertices, then we choose one of them arbitrarily). If $deg A\\geq 4$, then $\\frac{4.2019}{2}>4033>E$ which results in a contradiction. Hence we can assume that $deg A\\leq 3$. If $deg A=1$, adding an edge between $A$ and any other vertex, there won't exist any triangle so $deg A\\geq 2$. Now we split into two cases.\nCase $I$: If $deg A=2$, let $B,C$ be the friends of $A$ (friendship is equavilent to the existence of edge as usual). Let $T$ be the common friend set of $B$ and $C$ except $A$. Let $S_B,S_C$ be the sets of friends of $B,C$ which are not in $T$ and $A\\not \\in S_B,S_C$. Note that the minimal distance between any two vertices is at most $2$. In particular, $u$ and $v$ are friends or they have a common friend. Take $u\\in S_B, \\ v\\in S_C$. $u,v$ have no friend in $T$ since $G$ is triangle-free. Also there is no edge in $S_B$ or $S_C$. Since $u,v$ cannot have a common friend in $S_B\\cup S_C\\cup T$ and $A,B,C$ are not the common friends of them, they don't have a common friend. Thus, $u$ and $v$ must be friends.\n\\[4032\\geq E\\geq 2+2|T|+|S_B|+|S_C|+|S_B||S_C|=4034+|S_B||S_C|-|S_B|-|S_C|\\implies -1\\geq (|S_B|-1)(|S_C|-1)\\geq 0\\]Which is imppossible.\nCase $II$: If $deg A=3$, let $B,C,D$ be the friends of $A$. $T$ is their common friend set, $K_{BC}$ is the set of common friends of $B,C$ which are not in $T$. Define $K_{BD},K_{CD}$ simultaneously. Let $S_B$ be the friends of $B$ which are not $K_{BC},K_{BD},T$. We also have $A\\in S_B,S_C,S_D,K_{CD},K_{BD},K_{BC},T$. Assume that $K_{BC},K_{BD},K_{CD}\\geq 1$. Vertices from $S_B$ and $K_{CD}$ cannot have common friend in $S_C,S_D,K_{BD},K_{BC},T$ and $A,B,C,D$ are not their common friends hence they cannot have a common friend. This implies any vertex in $S_B$ is friend with any vertex in $K_{CD}$.\n\\[4032\\geq E\\geq S_BK_{CD}+S_CK_{BD}+S_DK_{BC}+3T+3+S_B+S_C+S_D+2K_{CD}+2K_{BD}+2K_{BC}\\]\\[\\geq (S_B+S_C+S_D+K_{CD}+K_{BD}+K_{BC}+T+3)+T+(T+K_{CD}+K_{BD}+K_{BC}+S_B+S_C+S_D)\\]\\[\\geq 2019+2016+T=4035\\]Which is not correct. Now consider the case where at least one of $K_{CD},K_{BD},K_{BC}$ is equal to $0$, WLOG $K_{BC}=0$. If $K_{BD}=0$, then $D$ and $S_C$ cannot have a common friend hence $K_{BD},K_{BC}\\geq 1$. Since each vertex in $S_B$ in graph $S_B\\cup S_C\\cup S_D$ have positive degree and $S_B$ has no edge inside itself, there are at least $S_b$ edges in $S_B\\cup S_C\\cup S_D$.\n\\[4032\\geq E\\geq 3+3T+S_B+S_C+S_D+2K_{BD}+2K_{BC}+S_B+S_CK_{BD}+S_DK_{BC}\\]\\[\\geq (3+T+S_B+S_C+S_D+K_{BD}+K_{BC})+K_{BD}+K_{BC}+S_B+S_CK_{BD}+S_DK_{BC}+2T\\]\\[2019+K_{BD}+K_{BC}+S_B+S_CK_{BD}+S_DK_{BC}+T+(2018-S_B-S_C-S_D-K_{BD}-K_{BC})>4034\\]As desired.$\\blacksquare$"
+        }
+    ]
+}
