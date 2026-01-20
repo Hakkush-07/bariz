@@ -6,6 +6,7 @@ from requests import get
 from hashlib import sha1
 import re
 from random import choice
+from egfd import egfd_to_asy
 
 app = Flask(__name__)
 
@@ -16,6 +17,20 @@ def home():
 @app.route("/about")
 def about():
     return render_template("about.html")
+
+@app.route("/egfd2asy", methods=["GET", "POST"])
+def egfd2asy():
+    if request.method == "GET":
+        with open("egfd/example.egfd", "r+") as file:
+            example_egfd = file.read()
+        return render_template("egfd2asy.html", title="EGFD to ASY", egfd_code=example_egfd)
+    elif request.method == "POST":
+        egfd_code = request.form["egfd_code"]
+        try:
+            asy_code = egfd_to_asy(egfd_code)
+            return render_template("egfd2asy.html", title="EGFD to ASY", egfd_code=egfd_code, asy_code=asy_code)
+        except Exception as e:
+            return render_template("egfd2asy.html", title="EGFD to ASY", egfd_code=egfd_code, error=e)
 
 @app.route("/search", methods=["GET", "POST"])
 def search():
