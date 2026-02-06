@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="page-layout">
+    {% include "_sidebar.html" %}
+
+    <div class="page-main">
+      <h2 class="page-title">Countries</h2>
+
+      <table class="countries-table">
+        <thead>
+          <tr>
+            <th class="center">Code</th>
+            <th>Country</th>
+            <th>Contact</th>
+            <th>National MO site</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr class="{% if not row.is_active %}is-inactive{% elif loop.index is even %}is-alt{% endif %}">
+            <td class="center"><a href="{{ url_for('imo.country_info', code=row.code) }}">{{ row.code }}</a></td>
+            <td><a href="{{ url_for('imo.country_info', code=row.code) }}">{{ row.name }}</a></td>
+            <td>
+              {% if row.contact_name %}{{ row.contact_name }}{% endif %}
+              {% if row.contact_email %}
+                &lt;<a href="mailto:{{ row.contact_email }}">{{ row.contact_email }}</a>&gt;
+              {% endif %}
+            </td>
+            <td>
+              {% if row.mo_website %}
+                <a href="{{ row.mo_website }}">{{ row.mo_website }}</a>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

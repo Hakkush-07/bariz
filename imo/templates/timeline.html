@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="page-layout">
+    {% include "_sidebar.html" %}
+
+    <div class="page-main">
+      <h2 class="page-title">Timeline</h2>
+
+      <table class="timeline-table">
+        <thead>
+          <tr>
+            <th rowspan="2">#</th>
+            <th rowspan="2">Year</th>
+            <th rowspan="2">Country</th>
+            <th rowspan="2">City</th>
+            <th rowspan="2">Date</th>
+            <th rowspan="2">Countries</th>
+            <th colspan="3">Contestants</th>
+          </tr>
+          <tr>
+            <th>All</th>
+            <th>M</th>
+            <th>F</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr class="{% if loop.index is even %}is-alt{% endif %}">
+            <td class="right">{{ row.contest_number }}</td>
+            <td class="center">
+              <a href="{{ url_for('imo.year_info', year=row.year) }}">{{ row.year }}</a>
+            </td>
+            <td>
+              {% if row.host_country_code %}
+              <a href="{{ url_for('imo.country_info', code=row.host_country_code) }}">{{ row.host_country_name }}</a>
+              {% else %}
+                {{ row.host_country_name }}
+              {% endif %}
+            </td>
+            <td>{{ row.city }}</td>
+            <td>{{ row.date_text }}</td>
+            <td class="center">{{ row.num_countries or "" }}</td>
+            <td class="right">{{ row.num_contestants or "" }}</td>
+            <td class="right">{{ row.num_contestants_male or "" }}</td>
+            <td class="right">{{ row.num_contestants_female or "" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

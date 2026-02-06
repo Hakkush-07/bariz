@@ -6,9 +6,19 @@ from requests import get
 from hashlib import sha1
 import re
 from random import choice
+import importlib.util
+from pathlib import Path
 from egfd import egfd_to_asy
 
 app = Flask(__name__)
+
+IMO_APP_PATH = Path(__file__).resolve().parent / "imo" / "app.py"
+spec = importlib.util.spec_from_file_location("imo_app", IMO_APP_PATH)
+if spec is None or spec.loader is None:
+    raise RuntimeError(f"Unable to load IMO app module from {IMO_APP_PATH}")
+imo_module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(imo_module)
+app.register_blueprint(imo_module.imo_bp, url_prefix="/imo")
 
 @app.route("/")
 def home():

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="page-layout">
+    {% include "_sidebar.html" %}
+
+    <div class="page-main">
+      <h2 class="page-title year-title">
+        {% if prev_link %}<a class="year-nav" href="{{ prev_link }}">◄</a>{% endif %}
+        {{ title }}
+        {% if next_link %}<a class="year-nav" href="{{ next_link }}">►</a>{% endif %}
+      </h2>
+      {% include "_year_links.html" %}
+
+      {% if not rows %}
+        <p class="empty">No country results available for this year.</p>
+      {% else %}
+      <table class="country-results-table">
+        <thead>
+          <tr>
+            <th rowspan="2">Country</th>
+            <th colspan="3">Team size</th>
+            <th rowspan="2">
+              <a class="sort-link {% if sort_by == 'p1' %}active{% endif %}" href="?sort=p1">P1</a>
+            </th>
+            <th rowspan="2">
+              <a class="sort-link {% if sort_by == 'p2' %}active{% endif %}" href="?sort=p2">P2</a>
+            </th>
+            <th rowspan="2">
+              <a class="sort-link {% if sort_by == 'p3' %}active{% endif %}" href="?sort=p3">P3</a>
+            </th>
+            <th rowspan="2">
+              <a class="sort-link {% if sort_by == 'p4' %}active{% endif %}" href="?sort=p4">P4</a>
+            </th>
+            <th rowspan="2">
+              <a class="sort-link {% if sort_by == 'p5' %}active{% endif %}" href="?sort=p5">P5</a>
+            </th>
+            <th rowspan="2">
+              <a class="sort-link {% if sort_by == 'p6' %}active{% endif %}" href="?sort=p6">P6</a>
+            </th>
+            <th rowspan="2">
+              <a class="sort-link {% if sort_by == 'total' %}active{% endif %}" href="?sort=total">Total</a>
+            </th>
+            <th rowspan="2">Rank</th>
+            <th colspan="4">
+              <a class="sort-link {% if sort_by == 'awards' %}active{% endif %}" href="?sort=awards">Awards</a>
+            </th>
+            <th rowspan="2">Leader</th>
+            <th rowspan="2">Deputy leader</th>
+          </tr>
+          <tr>
+            <th>All</th>
+            <th>M</th>
+            <th>F</th>
+            <th>G</th>
+            <th>S</th>
+            <th>B</th>
+            <th>HM</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+          <tr class="{% if loop.index is even %}is-alt{% endif %}">
+            <td><a href="{{ url_for('imo.country_team_year', code=row.country_code, year=year) }}">{{ row.country_name }}</a></td>
+            <td class="center">{{ row.team_size }}</td>
+            <td class="center">{{ row.team_male or "" }}</td>
+            <td class="center">{{ row.team_female or "" }}</td>
+            <td class="right">{{ row.p1 }}</td>
+            <td class="right">{{ row.p2 }}</td>
+            <td class="right">{{ row.p3 }}</td>
+            <td class="right">{{ row.p4 }}</td>
+            <td class="right">{{ row.p5 }}</td>
+            <td class="right">{{ row.p6 }}</td>
+            <td class="right">{{ row.total }}</td>
+            <td class="right">{{ row.rank }}</td>
+            <td class="center">{{ row.gold }}</td>
+            <td class="center">{{ row.silver }}</td>
+            <td class="center">{{ row.bronze }}</td>
+            <td class="center">{{ row.hm }}</td>
+            <td></td>
+            <td></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}
