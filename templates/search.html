@@ -10,55 +10,124 @@
             </legend>
             <label><b>Post Text Keyword</b></label><br>
             <div class="form-group">
-                <label>Include</label>
-                <input type="text" class="form-control" id="post_text_1" name="post_text_1" value="{{ '' if empty else values.post_text_1 }}">
-                <br>
-                <input type="text" class="form-control" id="post_text_2" name="post_text_2" value="{{ '' if empty else values.post_text_2 }}">
-                <br>
-                <input type="text" class="form-control" id="post_text_3" name="post_text_3" value="{{ '' if empty else values.post_text_3 }}">
-                <label>Include Or</label>
-                <div class="row">
-                    <div class="col">
-                        <input type="text" class="form-control" id="post_text_4" name="post_text_4" value="{{ '' if empty else values.post_text_4 }}">
-                    </div>
-                    <div class="col">
-                        <input type="text" class="form-control" id="post_text_5" name="post_text_5" value="{{ '' if empty else values.post_text_5 }}">
-                    </div>
+                <div class="d-flex align-items-center justify-content-between">
+                    <label class="mb-1">Include</label>
+                    <button type="button" class="btn btn-sm btn-outline-secondary add-field" data-kind="single" data-target="post-text-include-fields" data-name="post_text_include">+</button>
                 </div>
-                <label>Include Regex (Use "." after special regex symbols, use "\.." for regex ".", for example "\frac{\..+.}{[.xyz].}" would match a_1/y)</label>
+                <div id="post-text-include-fields" class="dynamic-fields">
+                    {% for value in ([''] if empty else values.post_text_include) %}
+                    <div class="input-group mb-2">
+                        <input type="text" class="form-control" name="post_text_include" value="{{ value }}">
+                        <div class="input-group-append">
+                            <button type="button" class="btn btn-outline-danger remove-field">-</button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between mt-2">
+                    <label class="mb-1">Include Or</label>
+                    <button type="button" class="btn btn-sm btn-outline-secondary add-field" data-kind="or-pair" data-target="post-text-or-fields" data-left-name="post_text_or_left" data-right-name="post_text_or_right">+</button>
+                </div>
+                <div id="post-text-or-fields" class="dynamic-fields">
+                    {% for pair in ([{'left': '', 'right': ''}] if empty else values.post_text_or_groups) %}
+                    <div class="input-group mb-2 or-group">
+                        <input type="text" class="form-control" name="post_text_or_left" value="{{ pair.left }}">
+                        <input type="text" class="form-control" name="post_text_or_right" value="{{ pair.right }}">
+                        <div class="input-group-append">
+                            <button type="button" class="btn btn-outline-danger remove-field">-</button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between mt-2">
+                    <label class="mb-1">Exclude</label>
+                    <button type="button" class="btn btn-sm btn-outline-secondary add-field" data-kind="single" data-target="post-text-exclude-fields" data-name="post_text_exclude">+</button>
+                </div>
+                <div id="post-text-exclude-fields" class="dynamic-fields">
+                    {% for value in ([''] if empty else values.post_text_exclude) %}
+                    <div class="input-group mb-2">
+                        <input type="text" class="form-control" name="post_text_exclude" value="{{ value }}">
+                        <div class="input-group-append">
+                            <button type="button" class="btn btn-outline-danger remove-field">-</button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <label class="mt-2">Include Regex (Use "." after special regex symbols, use "\.." for regex ".", for example "\frac{\..+.}{[.xyz].}" would match a_1/y)</label>
                 <input type="text" class="form-control" id="post_text_7" name="post_text_7" value="{{ '' if empty else values.post_text_7 }}">
-                <label>Exclude</label>
-                <input type="text" class="form-control" id="post_text_6" name="post_text_6" value="{{ '' if empty else values.post_text_6 }}">
             </div>
             <label><b>Tags</b></label><br>
             <div class="row">
                 <div class="col">
-                    <label>Include</label>
-                    <input type="text" class="form-control" id="tag_1" name="tag_1" value="{{ '' if empty else values.tag_1 }}">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <label class="mb-1">Include</label>
+                        <button type="button" class="btn btn-sm btn-outline-secondary add-field" data-kind="single" data-target="tag-include-fields" data-name="tag_include">+</button>
+                    </div>
+                    <div id="tag-include-fields" class="dynamic-fields">
+                        {% for value in ([''] if empty else values.tag_include) %}
+                        <div class="input-group mb-2">
+                            <input type="text" class="form-control" name="tag_include" value="{{ value }}">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-outline-danger remove-field">-</button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
                 </div>
                 <div class="col">
-                    <label>Include</label>
-                    <input type="text" class="form-control" id="tag_2" name="tag_2" value="{{ '' if empty else values.tag_2 }}">
-                </div>
-                <div class="col">
-                    <label>Exclude</label>
-                    <input type="text" class="form-control" id="tag_3" name="tag_3" value="{{ '' if empty else values.tag_3 }}">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <label class="mb-1">Exclude</label>
+                        <button type="button" class="btn btn-sm btn-outline-secondary add-field" data-kind="single" data-target="tag-exclude-fields" data-name="tag_exclude">+</button>
+                    </div>
+                    <div id="tag-exclude-fields" class="dynamic-fields">
+                        {% for value in ([''] if empty else values.tag_exclude) %}
+                        <div class="input-group mb-2">
+                            <input type="text" class="form-control" name="tag_exclude" value="{{ value }}">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-outline-danger remove-field">-</button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
                 </div>
             </div>
             <br>
             <label><b>Source</b></label><br>
             <div class="row">
                 <div class="col">
-                    <label>Include</label>
-                    <input type="text" class="form-control" id="source_1" name="source_1" value="{{ '' if empty else values.source_1 }}">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <label class="mb-1">Include</label>
+                        <button type="button" class="btn btn-sm btn-outline-secondary add-field" data-kind="single" data-target="source-include-fields" data-name="source_include">+</button>
+                    </div>
+                    <div id="source-include-fields" class="dynamic-fields">
+                        {% for value in ([''] if empty else values.source_include) %}
+                        <div class="input-group mb-2">
+                            <input type="text" class="form-control" name="source_include" value="{{ value }}">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-outline-danger remove-field">-</button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
                 </div>
                 <div class="col">
-                    <label>Include</label>
-                    <input type="text" class="form-control" id="source_2" name="source_2" value="{{ '' if empty else values.source_2 }}">
-                </div>
-                <div class="col">
-                    <label>Exclude</label>
-                    <input type="text" class="form-control" id="source_3" name="source_3" value="{{ '' if empty else values.source_3 }}">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <label class="mb-1">Exclude</label>
+                        <button type="button" class="btn btn-sm btn-outline-secondary add-field" data-kind="single" data-target="source-exclude-fields" data-name="source_exclude">+</button>
+                    </div>
+                    <div id="source-exclude-fields" class="dynamic-fields">
+                        {% for value in ([''] if empty else values.source_exclude) %}
+                        <div class="input-group mb-2">
+                            <input type="text" class="form-control" name="source_exclude" value="{{ value }}">
+                            <div class="input-group-append">
+                                <button type="button" class="btn btn-outline-danger remove-field">-</button>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
                 </div>
             </div>
             <br>
@@ -130,5 +199,95 @@
 {% endfor %}
 
 {% endif %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    function createFieldRow(name) {
+        var wrapper = document.createElement("div");
+        wrapper.className = "input-group mb-2";
+
+        var input = document.createElement("input");
+        input.type = "text";
+        input.className = "form-control";
+        input.name = name;
+
+        var append = document.createElement("div");
+        append.className = "input-group-append";
+
+        var removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "btn btn-outline-danger remove-field";
+        removeButton.textContent = "-";
+
+        append.appendChild(removeButton);
+        wrapper.appendChild(input);
+        wrapper.appendChild(append);
+        return wrapper;
+    }
+
+    function createOrGroupRow(leftName, rightName) {
+        var wrapper = document.createElement("div");
+        wrapper.className = "input-group mb-2 or-group";
+
+        var leftInput = document.createElement("input");
+        leftInput.type = "text";
+        leftInput.className = "form-control";
+        leftInput.name = leftName;
+
+        var rightInput = document.createElement("input");
+        rightInput.type = "text";
+        rightInput.className = "form-control";
+        rightInput.name = rightName;
+
+        var append = document.createElement("div");
+        append.className = "input-group-append";
+
+        var removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "btn btn-outline-danger remove-field";
+        removeButton.textContent = "-";
+
+        append.appendChild(removeButton);
+        wrapper.appendChild(leftInput);
+        wrapper.appendChild(rightInput);
+        wrapper.appendChild(append);
+        return wrapper;
+    }
+
+    document.querySelectorAll(".add-field").forEach(function(button) {
+        button.addEventListener("click", function() {
+            var kind = button.getAttribute("data-kind");
+            var targetId = button.getAttribute("data-target");
+            var container = document.getElementById(targetId);
+            if (!container) {
+                return;
+            }
+            if (kind === "or-pair") {
+                var leftName = button.getAttribute("data-left-name");
+                var rightName = button.getAttribute("data-right-name");
+                container.appendChild(createOrGroupRow(leftName, rightName));
+                return;
+            }
+            var inputName = button.getAttribute("data-name");
+            container.appendChild(createFieldRow(inputName));
+        });
+    });
+
+    document.addEventListener("click", function(event) {
+        if (!event.target.classList.contains("remove-field")) {
+            return;
+        }
+        var container = event.target.closest(".dynamic-fields");
+        if (!container) {
+            return;
+        }
+        var rows = container.querySelectorAll(".input-group");
+        if (rows.length <= 1) {
+            return;
+        }
+        event.target.closest(".input-group").remove();
+    });
+});
+</script>
 
 {% endblock content %}

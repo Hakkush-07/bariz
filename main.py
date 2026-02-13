@@ -8,6 +8,7 @@ import re
 from random import choice
 import importlib.util
 from pathlib import Path
+from itertools import zip_longest
 from egfd import egfd_to_asy
 
 app = Flask(__name__)
@@ -49,41 +50,46 @@ def search():
     elif request.method == "POST":
         if request.form["button"] == "Clear":
             return render_template("search.html", show=False, empty=True)
-        post_text_1 = request.form["post_text_1"]
-        post_text_2 = request.form["post_text_2"]
-        post_text_3 = request.form["post_text_3"]
-        post_text_4 = request.form["post_text_4"]
-        post_text_5 = request.form["post_text_5"]
-        post_text_6 = request.form["post_text_6"]
+        post_text_include_values = request.form.getlist("post_text_include")
+        post_text_or_left_values = request.form.getlist("post_text_or_left")
+        post_text_or_right_values = request.form.getlist("post_text_or_right")
+        post_text_exclude_values = request.form.getlist("post_text_exclude")
         post_text_7 = request.form["post_text_7"]
-        tag_1 = request.form["tag_1"]
-        tag_2 = request.form["tag_2"]
-        tag_3 = request.form["tag_3"]
-        source_1 = request.form["source_1"]
-        source_2 = request.form["source_2"]
-        source_3 = request.form["source_3"]
+        tag_include_values = request.form.getlist("tag_include")
+        tag_exclude_values = request.form.getlist("tag_exclude")
+        source_include_values = request.form.getlist("source_include")
+        source_exclude_values = request.form.getlist("source_exclude")
         random_problem = "random" in request.form.keys()
         problem_statement = "question" in request.form.keys()
+
+        post_text_or_groups = [
+            {"left": left, "right": right}
+            for left, right in zip_longest(post_text_or_left_values, post_text_or_right_values, fillvalue="")
+        ]
         values = {
-            "post_text_1": post_text_1,
-            "post_text_2": post_text_2,
-            "post_text_3": post_text_3,
-            "post_text_4": post_text_4,
-            "post_text_5": post_text_5,
-            "post_text_6": post_text_6,
+            "post_text_include": post_text_include_values if post_text_include_values else [""],
+            "post_text_or_groups": post_text_or_groups if post_text_or_groups else [{"left": "", "right": ""}],
+            "post_text_exclude": post_text_exclude_values if post_text_exclude_values else [""],
             "post_text_7": post_text_7,
-            "tag_1": tag_1,
-            "tag_2": tag_2,
-            "tag_3": tag_3,
-            "source_1": source_1,
-            "source_2": source_2,
-            "source_3": source_3,
+            "tag_include": tag_include_values if tag_include_values else [""],
+            "tag_exclude": tag_exclude_values if tag_exclude_values else [""],
+            "source_include": source_include_values if source_include_values else [""],
+            "source_exclude": source_exclude_values if source_exclude_values else [""],
             "question": problem_statement,
             "random": random_problem,
         }
-        text_keywords = [a.lower() for a in [post_text_1, post_text_2, post_text_3] if a]
-        tag_keywords = [a.lower() for a in [tag_1, tag_2] if a]
-        source_keywords = [a.lower() for a in [source_1, source_2] if a]
+        text_keywords = [a.strip().lower() for a in post_text_include_values if a.strip()]
+        text_exclude_keywords = [a.strip().lower() for a in post_text_exclude_values if a.strip()]
+        include_or_groups = []
+        for group in post_text_or_groups:
+            left_keyword = group["left"].strip().lower()
+            right_keyword = group["right"].strip().lower()
+            if left_keyword or right_keyword:
+                include_or_groups.append((left_keyword, right_keyword))
+        tag_include_keywords = [a.strip().lower() for a in tag_include_values if a.strip()]
+        tag_exclude_keywords = [a.strip().lower() for a in tag_exclude_values if a.strip()]
+        source_include_keywords = [a.strip().lower() for a in source_include_values if a.strip()]
+        source_exclude_keywords = [a.strip().lower() for a in source_exclude_values if a.strip()]
         results = []
         with open("json/all_problems_national_a.json", "r+") as file:
             json_national_a = load(file)
@@ -97,13 +103,15 @@ def search():
             json_international_and_other_b = load(file)
         json = json_national_a | json_national_b | json_national_c | json_international_and_other_a | json_international_and_other_b
         for aops_id, problem in json.items():
-            if not all([tag in list(map(lambda s: s.lower(), problem["tags"])) for tag in tag_keywords]):
+            lowered_tags = list(map(lambda s: s.lower(), problem["tags"]))
+            if not all([tag in lowered_tags for tag in tag_include_keywords]):
                 continue
-            if tag_3 and (tag_3.lower() in list(map(lambda s: s.lower(), problem["tags"]))):
+            if any([tag in lowered_tags for tag in tag_exclude_keywords]):
                 continue
-            if not all([source in problem["source"].lower() for source in source_keywords]):
+            source_text = problem["source"].lower()
+            if not all([source in source_text for source in source_include_keywords]):
                 continue
-            if source_3 and (source_3.lower() in problem["source"].lower()):
+            if any([source in source_text for source in source_exclude_keywords]):
                 continue
             contains_text_keywords = True
             search_in = [problem["posts"][0].lower()] if problem_statement else list(map(lambda s: s.lower(), problem["posts"]))
@@ -111,20 +119,19 @@ def search():
                 if not any([text in post for post in search_in]):
                     contains_text_keywords = False
                     break
-            contains_kw4 = any([post_text_4.lower() in post for post in search_in])
-            contains_kw5 = any([post_text_5.lower() in post for post in search_in])
-            if post_text_4 and post_text_5:
-                if not (contains_kw4 or contains_kw5):
-                    continue
-            elif post_text_4:
-                if not contains_kw4:
-                    continue
-            elif post_text_5:
-                if not contains_kw5:
-                    continue
-            else:
-                pass
-            if post_text_6 and any([post_text_6.lower() in post for post in search_in]):
+            for left_keyword, right_keyword in include_or_groups:
+                if left_keyword and right_keyword:
+                    matched_or_group = any([(left_keyword in post) or (right_keyword in post) for post in search_in])
+                elif left_keyword:
+                    matched_or_group = any([left_keyword in post for post in search_in])
+                else:
+                    matched_or_group = any([right_keyword in post for post in search_in])
+                if not matched_or_group:
+                    contains_text_keywords = False
+                    break
+            if not contains_text_keywords:
+                continue
+            if any([any([exclude_keyword in post for post in search_in]) for exclude_keyword in text_exclude_keywords]):
                 continue
             if post_text_7:
                 q = post_text_7
