@@ -1,0 +1,126 @@
+{% extends "layout.html" %}
+{% set show_map = kind == 'collection' and aops_id == 'c16' %}
+{% set international = kind == 'country' and aops_id == 'c14' %}
+{% set initial_filter = request.args.get('filter', '') if kind == 'folder' else '' %}
+{% set show_filter = entries|length > 8 or initial_filter %}
+{% block styles %}
+  {% if show_map %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='country-map.css') }}">
+  <script defer src="{{ url_for('static', filename='country-map.js') }}"></script>
+  {% endif %}
+{% endblock %}
+{% block content %}
+{% set unit = {'collection': 'countries and regions', 'country': 'competitions', 'folder': 'contests'}[kind] %}
+{% set imo = imo_codes.get(title.removesuffix(' Contests')) if kind == 'country' else none %}
+{{ breadcrumbs(parents) }}
+<header class="page-heading">
+  <h1>{{ title }}</h1>
+  {% if imo %}
+  <div class="country-links">
+    <a class="text-link" href="https://www.imo-official.org/countries/{{ imo }}/">View on IMO {{ icon('external') }}</a>
+    {% if entries and aops_id != imo %}{{ aops_link(aops_id) }}
+    {% elif entries|length == 1 %}{{ aops_link(entries[0].id) }}{% endif %}
+  </div>
+  {% else %}
+  {{ aops_link(aops_id) }}
+  {% endif %}
+</header>
+{% if imo and not entries %}
+<p class="paper empty">No contests archived yet.</p>
+{% else %}
+{% if show_map %}{% include "_country_map.html" %}{% endif %}
+<div class="directory-tools" id="list-top">
+  <span id="directory-count" aria-live="polite"><b>{{ entries|length }}</b> {{ unit.removesuffix('s') if entries|length == 1 else unit }}</span>
+  {% if show_map %}
+  <label class="contests-only" hidden>
+    <input type="checkbox" id="contests-only"> Only show countries with contests
+  </label>
+  {% endif %}
+  {% if show_filter %}
+  <label class="directory-filter" hidden>
+    {{ icon('search') }}
+    <input type="search" autocomplete="off" id="filter" value="{{ initial_filter }}"
+           aria-label="Filter {{ unit }}" placeholder="Filter {{ unit }}…">
+  </label>
+  {% endif %}
+</div>
+{% if international %}
+{% include "_international.html" %}
+{% else %}
+<ul class="directory paper" id="directory" {% if not entries %}hidden{% endif %}>
+  {% for entry in entries %}
+  <li>
+    {% if kind == 'folder' and entry.missing %}
+    <span class="unavailable">{{ entry.title }} · Contest unavailable</span>
+    {% else %}
+    {% set name = entry.title.removesuffix(" Contests") if kind == 'collection' else entry.title %}
+    <a href="{{ url_for('aops_page', aops_id=entry.id, view='contest' if kind == 'folder' and entry.shared_id else none) }}"
+       {% if show_map %}data-contests="{{ entry.contests }}"{% endif %}
+       {% if show_map and (entry.contests or name in imo_codes) %}data-country="{{ name }}"{% endif %}>
+      {% if show_map %}
+      <span><span class="country-name">{{ name }}</span>
+        {% if entry.contests %}
+        <small>{{ "{:,}".format(entry.contests) }} contest{{ 's' if entry.contests != 1 }} · {{ "{:,}".format(entry.problems) }} problem{{ 's' if entry.problems != 1 }}</small>
+        {% elif name in imo_codes %}
+        <small>IMO profile available</small>
+        {% else %}
+        <small>No contests archived yet</small>
+        {% endif %}
+      </span>
+      {% else %}
+      {{ name }}
+      {% endif %}
+      {{ icon('chevron') }}
+    </a>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+<p id="no-matches" class="paper empty" {% if entries %}hidden{% endif %}>No entries found.</p>
+{% if show_filter %}
+<script>
+  const filter = document.getElementById('filter');
+  const contestsOnly = document.getElementById('contests-only');
+  const items = [...document.querySelectorAll('#directory li')];
+  const groups = [...document.querySelectorAll('.competition-group')];
+  function normalize(text) {
+    return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+      .replace(/['’]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  }
+  for (const group of groups) {
+    const heading = group.querySelector('h2').textContent;
+    for (const item of group.querySelectorAll('li')) {
+      item.dataset.search = normalize([heading, item.textContent, item.dataset.aliases].join(' '));
+    }
+  }
+  function updateDirectory() {
+    const term = filter.value.toLowerCase().trim();
+    const words = normalize(term).split(' ');
+    const archived = Boolean(contestsOnly?.checked);
+    let count = 0;
+    for (const item of items) {
+      const label = item.querySelector('.country-name') || item;
+      const match = item.dataset.search
+        ? words.every(word => item.dataset.search.includes(word))
+        : label.textContent.toLowerCase().includes(term);
+      item.hidden = !match || (archived && item.querySelector('a').dataset.contests === '0');
+      if (!item.hidden) count++;
+    }
+    for (const group of groups) group.hidden = !group.querySelector('li:not([hidden])');
+    document.querySelector('#directory-count b').textContent = count < items.length ? count + ' of ' + items.length : count;
+    document.getElementById('no-matches').hidden = count !== 0;
+    document.getElementById('directory').hidden = !count;
+  }
+  filter.parentElement.hidden = false;
+  filter.addEventListener('input', updateDirectory);
+  if (contestsOnly) {
+    contestsOnly.parentElement.hidden = false;
+    contestsOnly.addEventListener('change', updateDirectory);
+  }
+  updateDirectory();
+  window.addEventListener('pageshow', updateDirectory);
+</script>
+{% endif %}
+{% endif %}
+{% endblock %}

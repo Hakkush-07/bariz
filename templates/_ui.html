@@ -1,0 +1,75 @@
+{% macro wordmark(alt='Bariz') -%}
+<img class="wordmark" src="{{ url_for('static', filename='wordmark.svg') }}" alt="{{ alt }}" width="210" height="64">
+{%- endmacro %}
+
+{% macro icon(name) -%}
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+{% if name == 'search' %}<circle cx="10.5" cy="10.5" r="6.75"/><path d="m16 16 5 5"/>
+{% elif name == 'help' %}<circle cx="12" cy="12" r="9"/><path d="M9.3 9a2.8 2.8 0 1 1 4.3 2.35Q12 12.4 12 14m0 3h.01"/>
+{% elif name == 'filter' %}<path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/>
+{% elif name == 'random' %}<path d="M3 6h3c4 0 8 12 12 12h3m-3-3 3 3-3 3M3 18h3c1.5 0 2.5-1 4-3m4-6c1.5-2 2.5-3 4-3h3m-3-3 3 3-3 3"/>
+{% elif name == 'reply' %}<path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3V6a2 2 0 0 1 2-2Z M8 9h9m-9 4h6"/>
+{% elif name == 'arrow' %}<path d="M4 12h15m-6-6 6 6-6 6"/>
+{% elif name == 'share' %}<path d="m10 14 4-4m-6.5 1.5-2 2a4 4 0 0 0 5.7 5.7l2-2m-2.4-10.4 2-2a4 4 0 0 1 5.7 5.7l-2 2"/>
+{% elif name == 'external' %}<path d="M10 5H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-6M14 4h6v6M20 4 10 14"/>
+{% elif name == 'chevron' %}<path d="m9 5 7 7-7 7"/>
+{% endif %}
+</svg>
+{%- endmacro %}
+
+{% macro breadcrumbs(parents=[]) %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="{{ url_for('home') }}">Library</a>
+  {% for parent in parents %}
+  {{ icon('chevron') }}
+  <a href="{{ url_for('aops_page', aops_id=parent.id) }}">{{ parent.title }}</a>
+  {% endfor %}
+</nav>
+{% endmacro %}
+
+{% macro aops_link(key) %}
+<a class="text-link" href="https://artofproblemsolving.com/community/{{ key }}">View on AoPS {{ icon('external') }}</a>
+{% endmacro %}
+
+{% macro figure_links(figures) -%}
+  {% for figure in figures %}
+  {% if figure.asset %}
+  <figure class="diagram">
+    <a href="{{ figure.url }}" target="_blank" rel="noopener noreferrer">
+      <img src="{{ url_for('static', filename=figure.asset) }}" alt="{{ figure.alt }}" loading="lazy">
+    </a>
+  </figure>
+  {% else %}
+  <a class="text-link" href="{{ figure.url }}" target="_blank" rel="noopener noreferrer">View figure{% if figures|length > 1 %} {{ loop.index }}{% endif %} {{ icon('external') }}</a>
+  {% endif %}
+  {% endfor %}
+{%- endmacro %}
+
+{% macro search_bar(value='') %}
+<div class="s-bar">
+  {{ icon('search') }}
+  <input type="search" name="q" id="query" value="{{ value }}" maxlength="4096" aria-label="Search query" spellcheck="false" placeholder="Technique, phrase or LaTeX…">
+  <button type="submit" class="s-primary">Search</button>
+</div>
+{% endmacro %}
+
+{% macro blocks(content) %}
+  {% for kind, item in content %}
+    {% if kind == "hide" %}
+      <details class="hidden-text">
+        <summary>{{ item[0] }}</summary>
+        {{ blocks(item[1]) }}
+      </details>
+    {% elif kind == "asy" %}
+      <figure class="diagram">
+        <img src="{{ item[0] }}" data-fallback="{{ item[1] }}" alt="Geometry diagram" loading="lazy">
+        <details class="hidden-text tex2jax_ignore">
+          <summary>Asymptote source</summary>
+          <pre>{{ item[2] }}</pre>
+        </details>
+      </figure>
+    {% else %}
+      <div class="math-copy">{{ item|trim }}</div>
+    {% endif %}
+  {% endfor %}
+{% endmacro %}

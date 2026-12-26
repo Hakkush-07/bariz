@@ -1,22 +1,21 @@
 # Bariz
 
-To create a virtual environment (one time)
+A searchable archive of math olympiad problems, contest papers, and discussions.
 
-`python3 -m venv venv`
+## Run locally
 
-To activate the venv
+Requires Python 3.11+ and SQLite with FTS5 trigram support.
 
-`source venv/bin/activate`
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m flask --app main run
+```
 
-To install dependencies (one time)
+Open [Bariz](http://127.0.0.1:5000/). The catalogue builds automatically on first launch.
 
-`pip install -r requirements.txt`
+## Development
 
-To run the website
-
-`flask --app main run`
-
-Then go to
-
-`127.0.0.1:5000`
-
+- Rebuild the catalogue with `python -m catalogue.build`.
+- Run tests with `python -m unittest discover -s tests`.

@@ -1,23 +1,29 @@
 {% extends "layout.html" %}
-
 {% block content %}
-
-<article class="media content-section">
-    <div class="media-body">
-        <h2><a class="article-title" href="/c16">National and Regional Contests</a></h2>
-    </div>
-</article>
-
-<article class="media content-section">
-    <div class="media-body">
-        <h2><a class="article-title" href="/c14">International Contests</a></h2>
-    </div>
-</article>
-
-<article class="media content-section">
-    <div class="media-body">
-        <h2><a class="article-title" href="/c100">Other Contests</a></h2>
-    </div>
-</article>
-
-{% endblock content %}
+<header class="page-heading">
+  <h1>Olympiad problem library</h1>
+  <p>Search <strong>{{ "{:,}".format(problem_count) }} problems</strong> and their discussions from <strong>{{ "{:,}".format(contest_count) }} contests</strong>.</p>
+</header>
+<form class="paper search-panel" action="{{ url_for('search') }}" method="get" role="search">
+  {{ search_bar() }}
+  <div class="search-actions">
+    <a class="text-link" href="{{ url_for('search') }}">{{ icon('filter') }} Search filters</a>
+    <a class="text-link s-random" href="{{ url_for('search', random=1) }}">{{ icon('random') }} Random problem</a>
+  </div>
+</form>
+<section class="collections" id="contests" aria-labelledby="collections-title">
+  <h2 id="collections-title">Browse contests</h2>
+  <div class="paper">
+    {% for group in collections %}
+    <a class="collection" href="{{ url_for('aops_page', aops_id=group.id) }}">
+      <img src="{{ url_for('static', filename='contest-icons/' ~ group.symbol ~ '.svg') }}" alt="" width="52" height="52">
+      <div class="collection-name">
+        <h3>{{ group.title }}</h3>
+        <p>{{ group.count }} {{ group.unit }}</p>
+      </div>
+      {{ icon('arrow') }}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

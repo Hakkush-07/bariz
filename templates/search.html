@@ -1,293 +1,197 @@
 {% extends "layout.html" %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='search.css') }}">
+<script defer src="{{ url_for('static', filename='search.js') }}"></script>
+{% endblock %}
+{% block body_class %}search-page{% endblock %}
+
+{% macro field(name, label, placeholder, list='') %}
+<label class="s-field">{{ label }}
+  <input data-single="{{ name }}" value="{{ query[name] }}" placeholder="{{ placeholder }}" {% if list %}list="{{ list }}"{% endif %}>
+</label>
+{% endmacro %}
+
+{% macro multiple(name, label, placeholder, list='') %}
+<div class="s-field s-multiple" data-multiple="{{ name }}" data-placeholder="{{ placeholder }}" data-list="{{ list }}">
+  <span>{{ label }}</span>
+  <div class="s-rows"></div>
+  <button type="button" class="s-add" aria-label="Add {{ label|lower }}">+</button>
+</div>
+{% endmacro %}
+
+{% macro highlight(parts) -%}
+{% for value, hit in parts %}{% if hit %}<mark>{{ value }}</mark>{% else %}{{ value }}{% endif %}{% endfor %}
+{%- endmacro %}
 
 {% block content %}
+<div id="problem-search">
+  <header class="page-heading">
+    <h1>Problem search</h1>
+    <p>Use a query or the filters below to search <strong>{{ "{:,}".format(size) }} problems</strong>.</p>
+    <button type="button" class="s-quiet" data-panel="search-guide" aria-expanded="false" aria-controls="search-guide">{{ icon('help') }} Query guide</button>
+  </header>
+  <aside id="search-guide" hidden class="s-panel s-guide tex2jax_ignore">
+    <h2>Query guide</h2>
+    <p>Type a phrase or build your query with the filters. Plain words together form one phrase. Use uppercase AND between separate terms.</p>
+    <dl>
+      <dt><code>"spiral similarity" AND incircle</code></dt><dd>Require both terms, even across different posts.</dd>
+      <dt><code>(inversion OR homothety) -barycentric</code></dt><dd>Require an alternative and exclude a term. Quote multiword alternatives.</dd>
+      <dt><code>contest:IMO year:2019 problem:P6</code></dt><dd>Match a competition or an exact edition, year and number on the same appearance.</dd>
+      <dt><code>country:Turkey year:2015-2024 replies:&gt;5</code></dt><dd>Filter by country, inclusive range and reply count.</dd>
+      <dt><code>tag:geometry -tag:algebra subject:"number theory"</code></dt><dd>Tags and subjects match exact archive tags. Repeat tags to require all.</dd>
+      <dt><code>source:"IMO 2019" -source:USA</code></dt><dd>Search the original source label by substring.</dd>
+      <dt><code>in:replies match:post</code></dt><dd>Search all posts, statements or replies. Require all positive terms in one post. Exclusions cover the selected scope.</dd>
+      <dt><code>practice:on</code></dt><dd>Hide tags, matches and reply previews while solving.</dd>
+      <dt><code>"\frac{a}{b+c}" mode:normalized</code></dt><dd>Ignore LaTeX spacing, fraction styles and sizing commands. Use quotes around parentheses.</dd>
+      <dt><code>"\frac{a}{b+c}" mode:structural</code></dt><dd>Also allow consistent single-letter renaming and simple reversed two-letter sums in braces. This checks syntax only.</dd>
+      <dt><code>regex:"\frac{\..+.}{[.xyz].}"</code></dt><dd>Original Bariz regex. Add a dot after a regex operator to enable it. Search runs on lowercase text.</dd>
+    </dl>
+  </aside>
 
-<div class="content-section">
-    <form action="{{ url_for('search') }}" method="post">
-        <fieldset class="form-group">
-            <legend class="border-bottom mb-4">
-                Search
-            </legend>
-            <label><b>Post Text Keyword</b></label><br>
-            <div class="form-group">
-                <div class="d-flex align-items-center justify-content-between">
-                    <label class="mb-1">Include</label>
-                    <button type="button" class="btn btn-sm btn-outline-secondary add-field" data-kind="single" data-target="post-text-include-fields" data-name="post_text_include">+</button>
-                </div>
-                <div id="post-text-include-fields" class="dynamic-fields">
-                    {% for value in ([''] if empty else values.post_text_include) %}
-                    <div class="input-group mb-2">
-                        <input type="text" class="form-control" name="post_text_include" value="{{ value }}">
-                        <div class="input-group-append">
-                            <button type="button" class="btn btn-outline-danger remove-field">-</button>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-
-                <div class="d-flex align-items-center justify-content-between mt-2">
-                    <label class="mb-1">Include Or</label>
-                    <button type="button" class="btn btn-sm btn-outline-secondary add-field" data-kind="or-pair" data-target="post-text-or-fields" data-left-name="post_text_or_left" data-right-name="post_text_or_right">+</button>
-                </div>
-                <div id="post-text-or-fields" class="dynamic-fields">
-                    {% for pair in ([{'left': '', 'right': ''}] if empty else values.post_text_or_groups) %}
-                    <div class="input-group mb-2 or-group">
-                        <input type="text" class="form-control" name="post_text_or_left" value="{{ pair.left }}">
-                        <input type="text" class="form-control" name="post_text_or_right" value="{{ pair.right }}">
-                        <div class="input-group-append">
-                            <button type="button" class="btn btn-outline-danger remove-field">-</button>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-
-                <div class="d-flex align-items-center justify-content-between mt-2">
-                    <label class="mb-1">Exclude</label>
-                    <button type="button" class="btn btn-sm btn-outline-secondary add-field" data-kind="single" data-target="post-text-exclude-fields" data-name="post_text_exclude">+</button>
-                </div>
-                <div id="post-text-exclude-fields" class="dynamic-fields">
-                    {% for value in ([''] if empty else values.post_text_exclude) %}
-                    <div class="input-group mb-2">
-                        <input type="text" class="form-control" name="post_text_exclude" value="{{ value }}">
-                        <div class="input-group-append">
-                            <button type="button" class="btn btn-outline-danger remove-field">-</button>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-
-                <label class="mt-2">Include Regex (Use "." after special regex symbols, use "\.." for regex ".", for example "\frac{\..+.}{[.xyz].}" would match a_1/y)</label>
-                <input type="text" class="form-control" id="post_text_7" name="post_text_7" value="{{ '' if empty else values.post_text_7 }}">
-            </div>
-            <label><b>Tags</b></label><br>
-            <div class="row">
-                <div class="col">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <label class="mb-1">Include</label>
-                        <button type="button" class="btn btn-sm btn-outline-secondary add-field" data-kind="single" data-target="tag-include-fields" data-name="tag_include">+</button>
-                    </div>
-                    <div id="tag-include-fields" class="dynamic-fields">
-                        {% for value in ([''] if empty else values.tag_include) %}
-                        <div class="input-group mb-2">
-                            <input type="text" class="form-control" name="tag_include" value="{{ value }}">
-                            <div class="input-group-append">
-                                <button type="button" class="btn btn-outline-danger remove-field">-</button>
-                            </div>
-                        </div>
-                        {% endfor %}
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <label class="mb-1">Exclude</label>
-                        <button type="button" class="btn btn-sm btn-outline-secondary add-field" data-kind="single" data-target="tag-exclude-fields" data-name="tag_exclude">+</button>
-                    </div>
-                    <div id="tag-exclude-fields" class="dynamic-fields">
-                        {% for value in ([''] if empty else values.tag_exclude) %}
-                        <div class="input-group mb-2">
-                            <input type="text" class="form-control" name="tag_exclude" value="{{ value }}">
-                            <div class="input-group-append">
-                                <button type="button" class="btn btn-outline-danger remove-field">-</button>
-                            </div>
-                        </div>
-                        {% endfor %}
-                    </div>
-                </div>
-            </div>
-            <br>
-            <label><b>Source</b></label><br>
-            <div class="row">
-                <div class="col">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <label class="mb-1">Include</label>
-                        <button type="button" class="btn btn-sm btn-outline-secondary add-field" data-kind="single" data-target="source-include-fields" data-name="source_include">+</button>
-                    </div>
-                    <div id="source-include-fields" class="dynamic-fields">
-                        {% for value in ([''] if empty else values.source_include) %}
-                        <div class="input-group mb-2">
-                            <input type="text" class="form-control" name="source_include" value="{{ value }}">
-                            <div class="input-group-append">
-                                <button type="button" class="btn btn-outline-danger remove-field">-</button>
-                            </div>
-                        </div>
-                        {% endfor %}
-                    </div>
-                </div>
-                <div class="col">
-                    <div class="d-flex align-items-center justify-content-between">
-                        <label class="mb-1">Exclude</label>
-                        <button type="button" class="btn btn-sm btn-outline-secondary add-field" data-kind="single" data-target="source-exclude-fields" data-name="source_exclude">+</button>
-                    </div>
-                    <div id="source-exclude-fields" class="dynamic-fields">
-                        {% for value in ([''] if empty else values.source_exclude) %}
-                        <div class="input-group mb-2">
-                            <input type="text" class="form-control" name="source_exclude" value="{{ value }}">
-                            <div class="input-group-append">
-                                <button type="button" class="btn btn-outline-danger remove-field">-</button>
-                            </div>
-                        </div>
-                        {% endfor %}
-                    </div>
-                </div>
-            </div>
-            <br>
-            <div class="form-check">
-                {% if not empty and values.question %}
-                <input class="form-check-input" type="checkbox" id="question" name="question" checked>
-                {% else %}
-                <input class="form-check-input" type="checkbox" id="question" name="question">
-                {% endif %}
-                <label class="form-check-label" for="question">
-                    Search only in the problem statements
-                </label>
-            </div>
-            <div class="form-check">
-                {% if not empty and values.random %}
-                <input class="form-check-input" type="checkbox" id="random" name="random" checked>
-                {% else %}
-                <input class="form-check-input" type="checkbox" id="random" name="random">
-                {% endif %}
-                <label class="form-check-label" for="random">
-                    Bring random question
-                </label>
-            </div>
-        </fieldset>
-        <div class="form-group">
-            <input type="submit" name="button" value="Search" class="btn btn-outline-primary">
-            <input type="submit" name="button" value="Clear" class="btn btn-outline-secondary">
+  <form action="{{ url_for('search') }}" method="get" role="search" id="search-form" class="paper search-panel tex2jax_ignore" autocomplete="off">
+    {{ search_bar(raw) }}
+    <div id="query-error" role="alert" {% if not error %}hidden{% endif %}>{{ error or '' }}</div>
+    <div id="visual-controls">
+      <div class="s-grid s-common">
+        {{ field("contest", "Competition", "Any competition", "competitions") }}
+        {{ field("year", "Year or range", "e.g. 2010-2024") }}
+        {{ multiple("tags", "Tags", "Any tag", "tags") }}
+        <label class="s-field">Search in
+          <select data-single="scope">
+            <option value="all">Full discussions</option>
+            <option value="statements">Statements only</option>
+            <option value="replies">Replies only</option>
+          </select>
+        </label>
+      </div>
+      <div id="advanced" hidden>
+        <div class="s-grid">
+          {{ field("country", "Country", "Any country", "countries") }}
+          {{ field("subject", "Subject", "Any subject", "subjects") }}
+          {{ field("problem", "Problem number", "P6, G7, 3…") }}
+          {{ field("replies", "Reply count", "e.g. >=5") }}
         </div>
-    </form>
-</div>
-
-{% if show %}
-
-{{ count }} results are found.
-
-{% for result in results %}
-
-<article class="media content-section">
-    <div class="media-body">
-        <div class="flex justify-between">
-            <div class="row">
-                <div class="col-md-auto">
-                    <a href="/{{ result.id }}" class="btn btn-primary">Problem</a>
-                </div>
-                <div class="col-md-auto">
-                    <p><b>Source:</b> {{ result.source }}</p>
-                </div>
-                <div class="col-md-auto">
-                    <p><b>Tags:</b> {{ ', '.join(result.tags) }}</p>
-                </div>
-                <div class="col-md-auto">
-                    <p><b>Occurrences:</b>
-                        {% if result.sources|length == 1 %}
-                            {{ result.sources[0].contest }}
-                        {% elif result.sources|length > 1 %}
-                            {{ result.sources[0].contest }}
-                            and {{ result.sources|length - 1 }} more.
-                        {% endif %}
-                    </p>
-                </div>
-            </div>
+        <div class="s-grid s-pairs">
+          {{ multiple("required", "Required terms", "A word or exact phrase") }}
+          {{ multiple("excluded", "Excluded terms", "Hide problems containing…") }}
+          {{ multiple("either", "Either term", "Alternative") }}
+          <label class="s-field">Required terms must appear
+            <select data-single="match">
+              <option value="discussion">Anywhere in the discussion</option>
+              <option value="post">Together in one post</option>
+            </select>
+          </label>
+          {{ multiple("sources", "Source contains", "e.g. IMO 2019") }}
+          {{ multiple("excluded_sources", "Source excludes", "e.g. USA") }}
+          {{ multiple("excluded_tags", "Excluded tags", "Exclude a tag", "tags") }}
+          <label class="s-field">Text matching
+            <select data-single="mode">
+              <option value="literal">Literal</option>
+              <option value="normalized">Normalized LaTeX</option>
+              <option value="structural">Structural LaTeX</option>
+            </select>
+          </label>
         </div>
-        <div class="media-body">
-            <p class="article-content math display">{{ result.text }}</p>
-        </div>
+        {{ field("regex", "Math regex", "Use the original Bariz syntax shown in the query guide") }}
+      </div>
+      <datalist id="competitions"></datalist><datalist id="countries"></datalist><datalist id="tags"></datalist>
+      <datalist id="subjects">{% for subject in ['Geometry','Algebra','Number theory','Combinatorics','Inequalities'] %}<option value="{{ subject }}"></option>{% endfor %}</datalist>
     </div>
-</article>
-
-{% endfor %}
-
-{% endif %}
-
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-    function createFieldRow(name) {
-        var wrapper = document.createElement("div");
-        wrapper.className = "input-group mb-2";
-
-        var input = document.createElement("input");
-        input.type = "text";
-        input.className = "form-control";
-        input.name = name;
-
-        var append = document.createElement("div");
-        append.className = "input-group-append";
-
-        var removeButton = document.createElement("button");
-        removeButton.type = "button";
-        removeButton.className = "btn btn-outline-danger remove-field";
-        removeButton.textContent = "-";
-
-        append.appendChild(removeButton);
-        wrapper.appendChild(input);
-        wrapper.appendChild(append);
-        return wrapper;
-    }
-
-    function createOrGroupRow(leftName, rightName) {
-        var wrapper = document.createElement("div");
-        wrapper.className = "input-group mb-2 or-group";
-
-        var leftInput = document.createElement("input");
-        leftInput.type = "text";
-        leftInput.className = "form-control";
-        leftInput.name = leftName;
-
-        var rightInput = document.createElement("input");
-        rightInput.type = "text";
-        rightInput.className = "form-control";
-        rightInput.name = rightName;
-
-        var append = document.createElement("div");
-        append.className = "input-group-append";
-
-        var removeButton = document.createElement("button");
-        removeButton.type = "button";
-        removeButton.className = "btn btn-outline-danger remove-field";
-        removeButton.textContent = "-";
-
-        append.appendChild(removeButton);
-        wrapper.appendChild(leftInput);
-        wrapper.appendChild(rightInput);
-        wrapper.appendChild(append);
-        return wrapper;
-    }
-
-    document.querySelectorAll(".add-field").forEach(function(button) {
-        button.addEventListener("click", function() {
-            var kind = button.getAttribute("data-kind");
-            var targetId = button.getAttribute("data-target");
-            var container = document.getElementById(targetId);
-            if (!container) {
-                return;
-            }
-            if (kind === "or-pair") {
-                var leftName = button.getAttribute("data-left-name");
-                var rightName = button.getAttribute("data-right-name");
-                container.appendChild(createOrGroupRow(leftName, rightName));
-                return;
-            }
-            var inputName = button.getAttribute("data-name");
-            container.appendChild(createFieldRow(inputName));
-        });
-    });
-
-    document.addEventListener("click", function(event) {
-        if (!event.target.classList.contains("remove-field")) {
-            return;
-        }
-        var container = event.target.closest(".dynamic-fields");
-        if (!container) {
-            return;
-        }
-        var rows = container.querySelectorAll(".input-group");
-        if (rows.length <= 1) {
-            return;
-        }
-        event.target.closest(".input-group").remove();
-    });
-});
-</script>
-
-{% endblock content %}
+    <div class="search-actions s-tools">
+      <button type="button" data-panel="advanced" class="s-quiet" aria-expanded="false" aria-controls="advanced">{{ icon('filter') }} Advanced <span id="extra-count"></span></button>
+      <label class="s-practice"><input type="checkbox" id="practice"> Practice mode</label>
+      <a class="s-reset" href="{{ url_for('search') }}">Clear</a>
+      <button type="submit" name="random" value="1" class="s-quiet s-random">{{ icon('random') }} Random problem</button>
+    </div>
+    {% if order != "relevance" %}<input type="hidden" name="sort" value="{{ order }}">{% endif %}
+    <noscript>Enter the search syntax in the main box. The synchronized filters require JavaScript.</noscript>
+  </form>
+  <script id="search-data" type="application/json">{{ query|tojson }}</script>
+  {% if not submitted %}
+  <section class="s-start">
+    <div class="s-start-head"><h2>Try a search</h2><a href="{{ link() }}">Browse all problems {{ icon('arrow') }}</a></div>
+    <div class="s-examples tex2jax_ignore">
+      {% for name, example in [
+        ('Find a technique', '"spiral similarity" contest:IMO year:2010-2024'),
+        ('Combine methods', 'tag:geometry (inversion OR homothety) -barycentric'),
+        ('Explore a country', 'country:Turkey year:2015-2024 replies:>5')
+      ] %}
+      <a href="{{ url_for('search', q=example) }}"><strong>{{ name }}</strong><code>{{ example }}</code>{{ icon('arrow') }}</a>
+      {% endfor %}
+    </div>
+  </section>
+  {% elif not error %}
+  <div class="s-results-head">
+    <h2>{{ "{:,}".format(total) }} {{ 'problem' if total == 1 else 'problems' }}{% if pages > 1 %} <small>{{ (page-1)*per_page + 1 }}–{{ (page-1)*per_page + results|length }}</small>{% endif %}</h2>
+    <button type="button" class="s-quiet" id="copy-search" data-url="{{ link(page) }}">{{ icon('share') }} <span>Copy link</span></button>
+    <form action="{{ url_for('search') }}" method="get" class="s-order">
+      <input type="hidden" name="q" value="{{ raw }}">
+      <select aria-label="Sort results" name="sort" id="result-sort">
+        {% for value, name in sorts.items() %}<option value="{{ value }}"{% if order == value %} selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+      <noscript><button>Sort</button></noscript>
+    </form>
+  </div>
+  {% if not results %}
+  <section class="s-panel s-empty">
+    <h2>No problems found</h2>
+    {% if query.scope != "all" %}<a href="{{ link(scope='all') }}">Search full discussions instead</a>
+    {% elif query.match == 'post' %}<a href="{{ link(match='discussion') }}">Allow terms in different posts</a>
+    {% else %}Try fewer filters or check the name of the competition. <a href="{{ url_for('search') }}">Clear search</a>{% endif %}
+  </section>
+  {% endif %}
+  <div id="search-results">
+  {% for result in results %}
+    {% set problem_url = url_for('aops_page', aops_id=result.id, paper=result.paper, position=result.position, practice=1 if query.practice else none) %}
+    <article class="s-panel s-result" id="result-{{ result.id }}">
+      <div class="s-result-head">
+        <a class="s-title" href="{{ problem_url }}">{{ result.titles[0] if result.titles else result.source or 'Problem' }} {{ icon('arrow') }}</a>
+        {% if not query.practice %}
+          {% if result.statement_match %}<span class="s-hit">Statement match</span>{% endif %}
+          {% if not result.matches %}<span class="s-muted">{{ result.replies }} {{ 'reply' if result.replies == 1 else 'replies' }}</span>{% endif %}
+        {% endif %}
+      </div>
+      {% if result.source or result.titles %}
+      <div class="s-meta">
+        {% if query.sources and result.source %}<span>{{ result.source }}</span>{% endif %}
+        {% for occurrence in result.sources %}
+          <a href="{{ link(contest=occurrence.contest, year='', country='', problem='') }}">{% if loop.first %}All {{ occurrence.contest }} problems{% else %}{{ result.titles[loop.index0] }}{% endif %}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <div class="s-statement">{% if result.statement_match and not query.practice %}{{ highlight(result.statement_parts) }}{% else %}{{ result.text }}{% endif %}</div>
+      {{ figure_links(result.figures) }}
+      {% if not query.practice and (result.tags or result.matches) %}
+      <div class="s-bottom">
+        {% if result.tags %}<div class="s-tags">{% for tag in result.tags %}<a href="{{ tag_link(tag) }}">{{ tag }}</a>{% endfor %}</div>{% endif %}
+        {% if result.matches %}
+        <details class="s-matches">
+          <summary>{{ icon('reply') }} {{ result.matches|length }} matching {{ 'reply' if result.matches|length == 1 else 'replies' }}</summary>
+          <div class="s-previews tex2jax_ignore">
+            {% for post in result.matches %}
+            <div class="s-preview">
+              <a href="{{ problem_url }}#{{ post.anchor }}">{{ post.author or "Bariz" }}{% if post.number is not none %} · #{{ post.number }}{% endif %} {{ icon('arrow') }}</a>
+              <p>{{ highlight(post.excerpt) }}</p>
+            </div>
+            {% endfor %}
+          </div>
+        </details>
+        {% endif %}
+      </div>
+      {% endif %}
+    </article>
+  {% endfor %}
+  </div>
+  {% if pages > 1 %}
+    <nav class="s-pages" aria-label="Result pages">
+      {% if page > 1 %}<a rel="prev" href="{{ link(page-1) }}" aria-label="Previous page">‹</a>{% endif %}
+      {% for n in page_links %}
+        {% if not loop.first and n - loop.previtem > 1 %}<span>…</span>{% endif %}
+        {% if n == page %}<strong aria-current="page">{{ n }}</strong>{% else %}<a href="{{ link(n) }}">{{ n }}</a>{% endif %}
+      {% endfor %}
+      {% if page < pages %}<a rel="next" href="{{ link(page+1) }}" aria-label="Next page">›</a>{% endif %}
+    </nav>
+  {% endif %}
+  {% endif %}
+</div>
+{% endblock %}

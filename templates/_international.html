@@ -1,0 +1,24 @@
+<div class="international" id="directory">
+  {% for group in entries|map(attribute='group')|unique %}
+  <section class="competition-group paper" aria-labelledby="group-{{ loop.index }}">
+    <h2 id="group-{{ loop.index }}">{{ group }}</h2>
+    <ul>
+      {% for entry in entries|selectattr('group', 'equalto', group) %}
+      <li data-aliases="{{ entry.aliases }}">
+        <a class="competition" href="{{ url_for('aops_page', aops_id=entry.id) }}">
+          <span>
+            <strong>{{ entry.short }}</strong>
+            {% if entry.name %}<small>{{ entry.name }}</small>{% endif %}
+          </span>
+          {% if not entry.shortlist %}{{ icon('chevron') }}{% endif %}
+        </a>
+        {% if entry.shortlist %}
+        <a class="shortlist" aria-label="{{ entry.short }} shortlist"
+           href="{{ url_for('aops_page', aops_id=entry.shortlist, filter='Shortlist' if entry.shortlist == entry.id else none) }}">Shortlist</a>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</div>

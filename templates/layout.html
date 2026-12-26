@@ -1,66 +1,44 @@
+{% from "_ui.html" import wordmark, icon, breadcrumbs, aops_link, figure_links, blocks, search_bar %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-  <link rel="shortcut icon" href="{{ url_for('static', filename='favicon.ico') }}">
-
-  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
-  <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='main.css') }}">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}Bariz</title>
+  <link rel="icon" sizes="16x16 32x32 48x48" href="{{ url_for('static', filename='favicon.ico', v=3) }}">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="{{ url_for('static', filename='favicon.svg', v=3) }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+  {% block styles %}{% endblock %}
+  {% if request.endpoint == 'search' or kind == 'contest' or problem %}
   <script type="text/x-mathjax-config">
     MathJax.Hub.Config({
       tex2jax: {
         inlineMath: [ ['$','$'], ["\\(","\\)"] ],
         processEscapes: true
-      }
+      },
+      showMathMenu: true,
+      messageStyle: "none"
     });
   </script>
-
-  <script type="text/javascript" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_CHTML"></script>
-
-  {% if title %}
-  <title>Bariz - {{ title }}</title>
-  {% else %}
-  <title>Bariz</title>
+  <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_CHTML"></script>
   {% endif %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
+  <a href="#main" class="skip-link">Skip to content</a>
   <header class="site-header">
-    <nav class="navbar navbar-expand-md navbar-dark bg-steel fixed-top">
-      <a href="{{ url_for('home') }}">
-        <span style="color: white; font-size: x-large;">Bariz</span><span style="color: white; font-size: medium;">.org</span>
+    <nav class="wrap site-nav" aria-label="Main">
+      <a href="{{ url_for('home') }}" class="brand" aria-label="Bariz home">
+        {{ wordmark(alt='') }}
       </a>
-      <div class="navbar-nav ml-auto" style="flex-direction: row; gap: 10px;">
-        <a class="nav-item nav-link" href="{{ url_for('about') }}">About</a>
-        <a class="nav-item nav-link" href="/imo">IMO</a>
-        <a class="nav-item nav-link" href="{{ url_for('egfd2asy') }}">egfd2asy</a>
-        <a class="nav-item nav-link" href="{{ url_for('search') }}">Search</a>
+      <div class="nav-links">
+        <a href="{{ url_for('home') }}" {% if request.endpoint in ('home','aops_page') and not error_page %}aria-current="page"{% endif %}>Library</a>
+        <a href="{{ url_for('search') }}" {% if request.endpoint == 'search' %}aria-current="page"{% endif %}>Search</a>
+        <a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}aria-current="page"{% endif %}>About</a>
       </div>
     </nav>
   </header>
-  <main role="main" class="container-fluid">
-    <div class="row">
-      <div class="col-md-2">
-      </div>
-      <div class="col-md-8">
-        {% with messages = get_flashed_messages(with_categories=true) %}
-          {% if messages %}
-            {% for category, message in messages %}
-              <div class="alert alert-{{ category }}">
-                {{ message }}
-              </div>
-            {% endfor %}
-          {% endif %}
-        {% endwith %}
-        {% block content %}{% endblock %}
-      </div>
-      <div class="col-md-3">
-      </div>
-    </div>
+  <main class="wrap" id="main">
+    {% block content %}{% endblock %}
   </main>
-
-  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
 </body>
 </html>
