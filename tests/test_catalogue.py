@@ -15,6 +15,7 @@ import catalogue
 from catalogue.build import build
 from catalogue.countries import IMO_CODES
 from catalogue.editorial import apply_edits
+from catalogue.formalizations import LEAN, load_proofs, solution_blocks
 from catalogue.import_papers import import_papers
 from catalogue.snapshot import SNAPSHOT, SNAPSHOT_VERSION, insert_problem, open_snapshot
 from catalogue.query import parse, QueryError
@@ -835,6 +836,45 @@ class PublishedCatalogueTests(WebTests):
         self.assertIn("Grade level 9 · Problem 1", question)
         self.assertIn("2 white and 2 black cats", question)
         self.assertIn("Solutions and discussion", question)
+
+    def test_turkish_solutions_are_linked_to_individual_problems(self):
+        proofs = load_proofs()
+        self.assertEqual(len(proofs), len(list((LEAN / "Bariz/Turkey").glob("*/P*.lean"))))
+        for key, proof in proofs.items():
+            with self.subTest(source=proof.filename):
+                page = self.client.get("/" + key)
+                self.assertEqual(page.status_code, 200)
+                self.assertEqual(page.text.count('id="bariz-solution"'), 1)
+                self.assertIn("Verified in Lean", page.text)
+                self.assertNotIn("## Formalization", page.text)
+                self.assertNotIn("public theorem solution", page.text)
+                if proof.author_url:
+                    self.assertIn(proof.author_url, page.text)
+                for kind, value in solution_blocks(proof.solution):
+                    if kind == "figure":
+                        self.assertIn("/static/figures/" + value[1], page.text)
+                        self.assertTrue((LEAN.parent / "static/figures" / value[1]).is_file())
+        for key in ("c3203", "c4778451", "c6h3598617p35193254"):
+            page = self.client.get("/" + key)
+            self.assertEqual(page.status_code, 200)
+            self.assertNotIn("bariz-solution", page.text)
+            self.assertNotIn("solution.js", page.text)
+            self.assertEqual(self.client.get(f"/{key}/proof.lean").status_code, 404)
+
+    def test_solution_is_closed_before_discussion_and_has_a_separate_download(self):
+        key = "c6h3496650p33954202"
+        page = self.client.get("/" + key).text
+        self.assertIn('<details id="bariz-solution" class="discussion bariz-solution">', page)
+        self.assertLess(page.index('id="bariz-solution"'), page.index('id="discussion"'))
+        self.assertIn('id="lean-tab"', page)
+        self.assertIn('id="written-proof"', page)
+        source = self.client.get(f"/{key}/proof.lean")
+        self.assertIn("GTST2025-P5.lean", source.headers["Content-Disposition"])
+        self.assertEqual(source.data, (LEAN / "Bariz/Turkey/GTST2025/P5.lean").read_bytes())
+        highlighted = self.client.get(f"/{key}/proof.lean?view=highlight")
+        tree = ElementTree.fromstring("<code>" + highlighted.text + "</code>")
+        self.assertTrue(tree.findall("span"))
+        self.assertEqual("".join(tree.itertext()), source.text)
 
     def test_turkey_homepage_link_uses_the_existing_national_directory(self):
         home = self.client.get("/").text

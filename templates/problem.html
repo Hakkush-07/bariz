@@ -1,5 +1,11 @@
 {% extends "layout.html" %}
 
+{% block styles %}
+  {% if proof %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='solution.css') }}">
+  {% endif %}
+{% endblock %}
+
 {% macro article(post, statement=false) %}
 <article class="paper post" id="{{ post.anchor }}">
   {% if post.heading %}<h3>{{ post.heading }}</h3>{% endif %}
@@ -78,6 +84,7 @@
 {% else %}
 {{ article(problem.posts[0], true) }}
 {% endif %}
+{% if proof %}{% include "_solution.html" %}{% endif %}
 {% if problem.posts|length > 1 or problem.paper_text %}
 <details class="discussion" id="discussion">
   <summary>{{ icon('reply') }} Solutions and discussion

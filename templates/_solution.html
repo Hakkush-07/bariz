@@ -1,0 +1,45 @@
+{% set download = url_for('lean_proof', aops_id=aops_id) %}
+<details id="bariz-solution" class="discussion bariz-solution">
+  <summary>
+    {{ icon('book') }} Bariz solution
+    <span><img src="{{ url_for('static', filename='favicon.svg') }}" alt="" width="17" height="17"> Verified in Lean</span>
+    {{ icon('chevron') }}
+  </summary>
+  <div class="paper proof-paper">
+    <div class="proof-tools">
+      <div role="tablist" aria-label="Bariz solution" hidden>
+        <button type="button" id="solution-tab" role="tab" aria-controls="written-proof" aria-selected="true">Solution</button>
+        <button type="button" id="lean-tab" role="tab" aria-controls="lean-proof" aria-selected="false" tabindex="-1">Lean 4</button>
+      </div>
+      <div class="proof-actions" hidden>
+        <button type="button" class="text-link" id="copy-proof" disabled>{{ icon('copy') }} <span aria-live="polite">Copy</span></button>
+        <a class="text-link" href="{{ download }}" download>{{ icon('download') }} Download</a>
+      </div>
+      <noscript><a href="{{ download }}" download>Download Lean proof</a></noscript>
+    </div>
+    <div id="written-proof" class="written-proof tex2jax_ignore" role="tabpanel" aria-labelledby="solution-tab" tabindex="0">
+      {% for kind, value in proof.solution|solution_blocks %}
+        {% if kind == "heading" %}
+        <h3>{{ value }}</h3>
+        {% elif kind == "grid" %}
+        <pre class="tex2jax_ignore">{{ value }}</pre>
+        {% elif kind == "figure" %}
+        {% set image = url_for('static', filename='figures/' ~ value[1]) %}
+        <figure class="diagram"><a href="{{ image }}" target="_blank" rel="noopener"><img src="{{ image }}" loading="lazy" alt="{{ value[0] }}"></a></figure>
+        {% elif kind == "list" %}
+        <ul>{% for item in value %}<li>{{ item }}</li>{% endfor %}</ul>
+        {% else %}
+        <p>{{ value }}</p>
+        {% endif %}
+      {% endfor %}
+      {% if proof.author_url %}
+      <footer>Adapted from <a href="{{ proof.author_url }}">Hakan Karakuş’s solution {{ icon('external') }}</a></footer>
+      {% endif %}
+    </div>
+    <div id="lean-proof" class="lean-proof tex2jax_ignore" role="tabpanel" aria-labelledby="lean-tab" hidden>
+      <p>Lean checks the formal statement and proof below. The written solution may use a different argument.</p>
+      <pre tabindex="0" aria-label="{{ proof.filename }}"><code data-url="{{ url_for('lean_proof', aops_id=aops_id, view='highlight') }}"></code></pre>
+    </div>
+  </div>
+</details>
+<script defer src="{{ url_for('static', filename='solution.js') }}"></script>

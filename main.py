@@ -3,17 +3,20 @@ from hashlib import sha1
 from random import choice
 import re
 
-from flask import Flask, abort, redirect, render_template, request, url_for
+from flask import Flask, Response, abort, redirect, render_template, request, url_for
 
 import catalogue
 from catalogue.countries import IMO_CODES
+from catalogue.formalizations import load_proofs, solution_blocks
 from catalogue.query import quote
 from catalogue.search import post_anchor
 from catalogue.web import filter_options, search_page, sync_query
 
 app = Flask(__name__)
 app.jinja_env.filters["query_quote"] = quote
+app.jinja_env.filters["solution_blocks"] = solution_blocks
 app.config["CATALOGUE_DATABASE"] = catalogue.DEFAULT_DB
+proofs = load_proofs()
 
 # Prepare the bundled catalogue on first use. Deployments build it once before starting workers.
 catalogue.ensure_ready(catalogue.DEFAULT_DB)
@@ -47,6 +50,18 @@ def search():
 
 app.add_url_rule("/search/parse", view_func=sync_query, methods=["POST"])
 app.add_url_rule("/search/options", view_func=filter_options)
+
+
+@app.get("/<aops_id>/proof.lean")
+def lean_proof(aops_id):
+    proof = proofs.get(aops_id)
+    if not proof:
+        abort(404)
+    if request.args.get("view") == "highlight":
+        return proof.highlighted()
+    response = Response(proof.source, mimetype="text/plain")
+    response.headers.set("Content-Disposition", "attachment", filename=proof.filename)
+    return response
 
 
 @app.route("/<aops_id>")
@@ -106,7 +121,7 @@ def aops_page(aops_id):
     if sorted(re.findall(r"\w+", source.casefold())) == sorted(re.findall(r"\w+", title.casefold())):
         source = ""
     return render_template(
-        "problem.html", aops_id=aops_id, title=title, problem=problem,
+        "problem.html", aops_id=aops_id, title=title, problem=problem, proof=proofs.get(aops_id),
         appearances=appearances, source=source, practice=request.args.get("practice") == "1",
     )
 
