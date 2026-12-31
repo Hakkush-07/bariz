@@ -13,9 +13,8 @@ import Mathlib.Tactic.Ring
 
 ## Restatement
 
-Let $C$ be a fixed point in a circle with center $O$. As a chord $AB$ of
-the circle varies subject to $AB\parallel OC$, prove that $AC^2+BC^2$ is
-constant.
+Let $C$ be a fixed point inside a circle with center $O$, with $C\ne O$.
+Prove that $AC^2+BC^2$ is constant as the chord $AB$ varies parallel to $OC$.
 
 ## Solution
 

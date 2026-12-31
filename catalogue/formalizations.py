@@ -25,7 +25,7 @@ class Proof:
     source: str
     solution: str
     author_url: str | None
-    restatement: str | None = None
+    restatement: str
 
     def highlighted(self):
         # Pygments escapes every source token, including the module comment.
@@ -50,16 +50,17 @@ def _read(root, *, checking=False):
         header = source.partition("/-!")[2].partition("-/")[0]
         intro, _, body = header.partition("\n## Solution\n")
         solution = body.partition("\n## Formalization\n")[0].strip()
-        # Only an explicit restatement replaces the public question. Other
-        # introductions may use special coordinates or a stronger hypothesis.
-        restatement = intro.partition("\n## Restatement\n")[2].strip()
-        ids = SOURCE.findall(intro)
+        # Unwrap source lines but keep parts and proposer credits on separate paragraphs.
+        metadata, _, statement = intro.partition("\n## Restatement\n")
+        restatement = "\n\n".join(" ".join(p.split()) for p in re.split(r"\n\s*\n", statement.strip()))
+        if not restatement:
+            raise ValueError(f"{path} needs a reviewed problem statement under ## Restatement")
+        ids = SOURCE.findall(metadata)
         if len(ids) != 1 or not solution or ids[0] in proofs:
             raise ValueError(f"{path} needs a unique AoPS link and a solution")
-        author = AUTHOR.search(intro)
+        author = AUTHOR.search(metadata)
         proofs[ids[0]] = Proof(f"{path.parent.name}-{path.name}", source, solution,
-                               author.group() if author else None,
-                               " ".join(restatement.split()) or None)
+                               author.group() if author else None, restatement)
         records.append(record)
     return proofs, records
 
@@ -69,7 +70,7 @@ def load_proofs(root=LEAN):
 
 
 def turkey_progress(db, proofs):
-    """Count published problems and distinguish full seasons from standalone editions."""
+    """Group published papers by season, keeping standalone editions separate."""
     papers = defaultdict(set)
     published = set()
     for path, key in db.execute("""
@@ -81,27 +82,26 @@ def turkey_progress(db, proofs):
         if key in proofs:
             published.add(key)
 
-    # The two olympiads open the season. The three selection tests follow next year.
-    olympiads = {"turkey/mo", "turkey/jmo"}
-    selection_tests = {"turkey/tst", "turkey/jbmo-tst", "turkey/egmo-tst"}
-    complete = defaultdict(set)
+    # A selection test belongs to the season that started the previous year.
+    seasons = defaultdict(set)
+    standalone = {"revenge": "Turkey Olympic Revenge", "akdeniz": "Akdeniz University MO"}
+    covered = set()
     for path, problems in papers.items():
         series, _, year = path.rpartition("/")
-        if year.isdecimal() and problems <= published:
-            complete[int(year)].add(series)
-
-    seasons = [
-        f"{year}–{year + 1}" for year in sorted(complete)
-        if olympiads <= complete[year] and selection_tests <= complete.get(year + 1, set())
-    ]
+        if not year.isdecimal():
+            continue
+        series = series.removeprefix("turkey/")
+        if series in {"mo", "jmo"}:
+            seasons[int(year)].update(problems)
+        elif series in {"tst", "jbmo-tst", "egmo-tst"}:
+            seasons[int(year) - 1].update(problems)
+        elif series in standalone and problems <= published:
+            covered.add(series)
 
     return {
         "count": len(published),
-        "seasons": seasons,
-        "editions": {
-            series: [year for year in sorted(complete) if f"turkey/{series}" in complete[year]]
-            for series in ("revenge", "akdeniz")
-        },
+        "seasons": [f"{y}–{y + 1}" for y in sorted(seasons) if seasons[y] <= published],
+        "standalone": [name for series, name in standalone.items() if series in covered],
     }
 
 

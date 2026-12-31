@@ -13,10 +13,10 @@ import Mathlib.Tactic.Ring
 
 ## Restatement
 
-Let $ABC$ be acute with circumcenter $O$. Choose $P$ on line $BC$
-outside segment $BC$. Reflect the second intersection of $AP$ with
-$(ABC)$ across $OP$ to obtain $K$. If $M=AK\cap OP$, prove that
-$\angle OMB+\angle OMC=180^\circ$.
+Let $ABC$ be an acute triangle with circumcenter $O$. Choose $P$ on
+the line $BC$ outside the segment $BC$. Reflect the second intersection
+of $AP$ with $(ABC)$ across $OP$ to obtain $K$. If $M=AK\cap OP$,
+prove that $\angle OMB+\angle OMC=180^\circ$.
 
 ## Solution
 

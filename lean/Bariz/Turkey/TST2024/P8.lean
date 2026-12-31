@@ -25,9 +25,6 @@ How many divisors of $2024^{2024}$ occur in this sequence?
 
 **Answer.** $36$.
 
-We apply the rule starting at $n=1$, so $a_1=2$. The wording $n>1$ in the
-archived statement would leave $a_1$ unspecified.
-
 **Claim.** After $1$, the sequence consists of all numbers $p^{2^j}$ with $p$
 prime and $j\ge 0$, in increasing order.
 

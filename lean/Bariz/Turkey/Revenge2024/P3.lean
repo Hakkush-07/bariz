@@ -10,14 +10,17 @@ import Mathlib.Tactic.ByContra
 /-!
 # Turkey Olympic Revenge 2024, Problem 3
 
-Proposed by Deniz Can Karaçelebi.
-
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3373539p31408061)
 
-Choose two adjacent vertices $u,v$ of a simple graph with a common
-neighbor. Delete $uv$ and add a vertex $w$ whose neighbors are precisely
-the common neighbors of $u$ and $v$. Starting with $K_n$, where $n\ge3$,
-find the maximum possible number of operations.
+## Restatement
+
+In a simple graph, choose two adjacent vertices $u,v$ that have a common
+neighbor. Delete the edge $uv$ and add a vertex $w$ whose neighbors are
+precisely the common neighbors of $u$ and $v$. Starting with the complete
+graph $K_n$, where $n\ge3$, how many times at most can we perform this
+operation?
+
+Proposed by Deniz Can Karaçelebi
 
 ## Solution
 

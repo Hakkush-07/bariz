@@ -18,9 +18,12 @@ import Mathlib.Tactic.Ring
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3529930p34307852) ·
 [Author's solution](https://hakan-karakus.com/problems#2025-turkiye-tst-p5)
 
+## Restatement
+
 Let $P$ be a simple polygon formed by unit edges of an infinite chessboard.
-Let $a_i$ count the unit squares having exactly $i$ edges on the boundary of $P$,
-for $i=1,2,3$. Find the largest real $k$ such that $a_1+a_2>ka_3$ for every $P$.
+For $i=1,2,3$, let $a_i$ be the number of unit squares, inside or outside $P$,
+with exactly $i$ edges on its boundary. Find the largest real number $k$ such
+that $a_1+a_2>ka_3$ for every such polygon.
 
 ## Solution
 

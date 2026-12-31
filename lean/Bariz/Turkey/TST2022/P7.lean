@@ -13,6 +13,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h2800677p24671061)
 
+## Restatement
+
 Let $x,y,z$ be positive real numbers. Find the minimum value of
 $$
 xy+yz+zx+\frac1x+\frac2y+\frac5z.

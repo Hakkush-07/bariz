@@ -19,8 +19,8 @@ $n\ge3$ for which $T(n)^3<n^4$.
 
 ## Solution
 
-**Answer.** Every $n\ge3$ except $4,6,12$. The original assertion overlooks
-these three cases. Indeed, $T(4)=7$, $T(6)=12$ and $T(12)=28$.
+**Answer.** Every $n\ge3$ except $4,6,12$. Indeed, $T(4)=7$, $T(6)=12$
+and $T(12)=28$, so the inequality fails in these three cases.
 
 Put $R(n)=T(n)^3/n^4$. This function is multiplicative. For a prime power
 $q=p^k$ with $k>0$ we have

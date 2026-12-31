@@ -12,6 +12,8 @@ import Mathlib.Tactic.NormNum.NatSqrt
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3279866p30201233)
 
+## Restatement
+
 Find all positive integer pairs $(a,b)$ for which
 $$
 \frac{10^{a!}-3^b+1}{2^a}

@@ -14,6 +14,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h2751585p24027865)
 
+## Restatement
+
 Let $a,b,c,d$ be positive integers. Suppose only finitely many primes
 divide at least one of the numbers $ab^n+cd^n$, $n=1,2,\ldots$.
 Prove that $b=d$.

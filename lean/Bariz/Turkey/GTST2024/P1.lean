@@ -22,9 +22,6 @@ and parallel if $\angle A=60^\circ$.
 
 ## Solution
 
-The original statement omits the case $\angle A=60^\circ$, when the three
-lines are parallel. We prove both cases together.
-
 Use trilinear coordinates $(z,x,y)$ with respect to $ABC$. Thus the
 barycentric coordinates are $(az,bx,cy)$, where $a=BC,b=CA,c=AB$. Put
 $$

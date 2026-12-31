@@ -13,10 +13,13 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3279871p30201264)
 
+## Restatement
+
 Let $H$ and $G$ be the orthocenter and centroid of a scalene triangle $ABC$.
-Choose $A_b$ on $AB$ and $A_c$ on $AC$ such that $B,C,A_b,A_c$ are concyclic
-and $A_b,H,A_c$ are collinear. Let $O_a$ be the circumcenter of $AA_bA_c$.
-Define $O_b,O_c$ similarly. Prove that the centroid of $O_aO_bO_c$ lies on $HG$.
+Choose points $A_b,A_c$ on the lines $AB,AC$, respectively, such that
+$B,C,A_b,A_c$ are concyclic and $A_b,H,A_c$ are collinear. Let $O_a$ be the
+circumcenter of $AA_bA_c$. Define $O_b,O_c$ cyclically. Prove that the
+centroid of $O_aO_bO_c$ lies on $HG$.
 
 ## Solution
 

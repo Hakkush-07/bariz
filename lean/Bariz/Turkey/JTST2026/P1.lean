@@ -8,6 +8,8 @@ import Mathlib.Data.ZMod.Basic
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3822398p37946481)
 
+## Restatement
+
 Find all pairs of nonnegative integers $(a,b)$ for which $6^a-7^b$ is a
 perfect square.
 

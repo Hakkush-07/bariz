@@ -17,8 +17,10 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3529931p34307913)
 
+## Restatement
+
 Let $ABC$ be a scalene triangle with incenter $I$ and incircle $\omega$, touching
-$BC,AC,AB$ at $D,E,F$ respectively. The line $EF$ meets the circumcircle $\Omega$
+$BC,AC,AB$ at $D,E,F$, respectively. The line $EF$ meets the circumcircle $\Omega$
 at $G,H$, with $E$ between $F$ and $G$. A circle $\Gamma$ through $G,H$ touches
 $\omega$ at $M$, with $M,D$ on opposite sides of $EF$. Let $\Gamma$ meet $BC$
 at $K,L$, and let $N$ be the second intersection of $\Omega$ and $(AKL)$.

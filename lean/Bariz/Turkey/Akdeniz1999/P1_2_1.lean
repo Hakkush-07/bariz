@@ -12,8 +12,8 @@ import Mathlib.Tactic.Ring
 
 ## Restatement
 
-Prove that there are infinitely many positive integers of the form $1999k+1$,
-with $k$ a positive integer, whose decimal digits are all equal.
+Prove that there are infinitely many positive integers $k$ for which
+all the decimal digits of $1999k+1$ are equal.
 
 ## Solution
 

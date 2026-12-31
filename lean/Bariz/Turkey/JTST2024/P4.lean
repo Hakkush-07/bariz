@@ -9,8 +9,10 @@ import Mathlib.Tactic.Linarith
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3318999p30687774)
 
-Let $d(n)$ denote the number of positive divisors of a positive integer $n$.
-Suppose their remainders modulo $d(n)+1$ are pairwise distinct. Prove that
+## Restatement
+
+Let $n$ be a positive integer with $d(n)$ positive divisors. Suppose these
+divisors leave pairwise distinct remainders modulo $d(n)+1$. Prove that
 $d(n)+1$ is either prime or equal to $4$.
 
 ## Solution

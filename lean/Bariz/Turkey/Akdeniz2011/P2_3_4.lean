@@ -17,9 +17,6 @@ Prove that the sequence $a_n/p_n$ is unbounded.
 
 ## Solution
 
-We omit a possible initial term $1$, which has no prime factor. The note in
-the archived question defines the desired property as unboundedness.
-
 Write the progression as $a+nd$ for $n\ge0$, where $a,d$ are positive integers.
 Given a positive integer $M$, choose a term $x>M$. Now
 $$

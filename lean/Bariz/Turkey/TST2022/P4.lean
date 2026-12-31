@@ -23,14 +23,7 @@ Prove that $A,B,R,S$ are concyclic or collinear.
 
 ## Solution
 
-The archived statement misses the collinear case. For example, let
-$\ell$ be the horizontal axis and take $\Gamma$ with center $(0,2)$
-and radius $1$. Put $K=(0,0)$ and $L=(9,0)$ and take the two radii
-to be $1/2$ and $14$, respectively. Then $R=(0,-1)$ and $S=(3/5,-14/5)$.
-The circle $x^2+y^2-9x-7y=0$ meets $\Gamma$ at $A=(-1,2)$ and
-$B=(-4/5,7/5)$. All four points lie on $3x+y+1=0$.
-
-In general take $\ell$ as the horizontal axis, with $K=(k,0)$ and
+Take $\ell$ as the horizontal axis, with $K=(k,0)$ and
 $L=(l,0)$. Write $(0,h)$ for the center of $\Gamma$ and $g$ for its
 radius. Thus $h\ge g$. Put $t=h+g$ and $d=h^2-g^2$.
 

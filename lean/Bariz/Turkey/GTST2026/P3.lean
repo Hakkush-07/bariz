@@ -14,6 +14,8 @@ import Mathlib.Tactic.Ring
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3765176p37136500) ·
 [Author's solution](https://hakan-karakus.com/problems#2026-turkiye-egmo-tst-p3)
 
+## Restatement
+
 In an acute scalene triangle $ABC$ with orthocenter $H$ and circumcenter $O$,
 let $M$ be the midpoint of $BC$. The line $AH$ meets $(ABC)$ again at $P$.
 The perpendicular to $HM$ through $A$ meets the parallel to $BC$ through $H$

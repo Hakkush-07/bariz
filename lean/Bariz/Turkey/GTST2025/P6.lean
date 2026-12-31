@@ -19,6 +19,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3496651p33954206)
 
+## Restatement
+
 In a chess tournament with $200$ participants, $700$ matches are arranged so that
 among any $100$ participants at least $N$ matches are played. Determine the largest
 possible value of $N$.

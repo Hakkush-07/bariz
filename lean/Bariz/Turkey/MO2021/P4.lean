@@ -21,9 +21,6 @@ Prove that $AZ\perp BC$.
 
 ## Solution
 
-The sides containing $D,E$ in the archived statement are mislabelled.
-Each bisector meets the side opposite its vertex.
-
 We claim that $BX$ is the altitude from $B$. Take $BC=1$, $BA=b$ and
 $\cos B=d$. Write $P=(0,p)$, $Q=(p,0)$ in the basis of unit vectors
 along $BA,BC$, with origin $B$. These two distances are equal since $BD$

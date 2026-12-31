@@ -10,6 +10,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3279877p30201356)
 
+## Restatement
+
 Find all functions $f:\mathbb R\to\mathbb R$ such that for all real $x,y$,
 $$
 f(x+y)^3=(x+2y)f(x^2)+f(f(y))(x^2+3xy+y^2).

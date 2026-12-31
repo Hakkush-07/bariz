@@ -11,7 +11,10 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h2802473p24692999)
 
-Find all positive real numbers $x$ satisfying
+## Restatement
+
+For a real number $a$, let $\lfloor a\rfloor$ denote the greatest
+integer not exceeding $a$. Find all positive real numbers $x$ satisfying
 $$
 x\lfloor x\rfloor+2022=\lfloor x^2\rfloor.
 $$

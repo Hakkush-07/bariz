@@ -11,6 +11,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3041991p27390268)
 
+## Restatement
+
 For each integer $n>1$, let $f(n)$ be its greatest proper divisor.
 Does there exist a positive integer $k$ such that $n-f(n)=k$ has
 exactly $2023$ solutions?

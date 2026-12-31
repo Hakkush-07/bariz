@@ -12,6 +12,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h2752328p24036811)
 
+## Restatement
+
 Let $x,y,z$ be real numbers satisfying $x+y+z=2$ and $xy+yz+zx=1$.
 Find the maximum possible value of $x-y$.
 

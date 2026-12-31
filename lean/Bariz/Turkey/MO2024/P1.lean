@@ -12,7 +12,10 @@ import Mathlib.Tactic.Linarith
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3463943p33476783)
 
-Let $n \ge 3$. Assign a real number to each edge of the complete graph $K_n$.
+## Restatement
+
+Let $n\ge 3$ be an integer. Assign a real number to each edge of the
+complete graph $K_n$.
 In every triangle, two numbers must be equal and the third strictly larger.
 The weight of a vertex is the sum of the numbers on its incident edges.
 All vertices must have equal weight. Find all possible values of $n$.

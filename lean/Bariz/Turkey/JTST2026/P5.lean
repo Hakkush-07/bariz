@@ -9,7 +9,9 @@ import Mathlib.Tactic.Linarith
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3822394p37946467)
 
-For positive real numbers $x,y,z$ with $x^2+y^2+z^2=2$, prove
+## Restatement
+
+For positive real numbers $x,y,z$ with $x^2+y^2+z^2=2$, prove that
 $$
 \frac{1+xy}{xz+yz}+\frac{1+xz}{xy+yz}+\frac{1+yz}{xy+xz}\ge\frac{15}{4}.
 $$

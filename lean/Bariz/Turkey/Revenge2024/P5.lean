@@ -18,14 +18,17 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3373549p31408099)
 
-Let $a$ be a positive real number. Prove that
+## Restatement
 
-a) There exists $n\in\mathbb N$ with $\frac{\sigma(\varphi(n))}{\varphi(\sigma(n))}>a$.
+Let $\sigma(n)$ be the sum of the positive divisors of $n$ and $\varphi(n)$
+the number of integers $1\le m\le n$ coprime to $n$. Let $a$ be a positive
+real number.
 
-b) There exists $n\in\mathbb N$ with $\frac{\sigma(\varphi(n))}{\varphi(\sigma(n))}<a$.
+a) Prove that some positive integer $n$ satisfies
+$\frac{\sigma(\varphi(n))}{\varphi(\sigma(n))}>a$.
 
-Here $\sigma(n)=\sum_{d\mid n}d$ and $\varphi(n)$ is the number of integers
-$1\le m\le n$ coprime with $n$.
+b) Prove that some positive integer $n$ satisfies
+$\frac{\sigma(\varphi(n))}{\varphi(\sigma(n))}<a$.
 
 Proposed by Deniz Can Karaçelebi
 

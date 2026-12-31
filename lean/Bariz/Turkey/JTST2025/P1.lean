@@ -15,6 +15,8 @@ import Mathlib.Tactic.Linarith
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3566372p34801445) ·
 [Author's solution](https://hakan-karakus.com/problems#2025-turkiye-jbmo-tst-p1)
 
+## Restatement
+
 Let $ABCD$ be a cyclic quadrilateral and let $E$ be the intersection of the
 lines $AB$ and $CD$. Points $K$ and $L$ lie on the sides $CD$ and $AB$,
 respectively, and satisfy

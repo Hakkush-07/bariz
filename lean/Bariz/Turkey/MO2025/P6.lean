@@ -18,6 +18,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3733858p36709972)
 
+## Restatement
+
 Let $S$ consist of all integers that are sums of two integer squares. Suppose
 $P\in\mathbb Z[X]$ satisfies $P(n)\in S\iff n\in S$ for every nonnegative integer
 $n$. Prove that the degree of $P$ is odd.

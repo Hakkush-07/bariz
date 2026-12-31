@@ -14,6 +14,8 @@ import Mathlib.Tactic.IntervalCases
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3463950p33476818)
 
+## Restatement
+
 Let $m,n\ge 2$ be integers. Place rooks on distinct squares of an $m\times n$
 chessboard so that each rook is attacked by an odd number of other rooks.
 Two rooks attack each other if they share a row or column and no other rook

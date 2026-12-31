@@ -15,8 +15,8 @@ import Mathlib.Tactic.Ring
 
 ## Restatement
 
-Let $D$ lie on line $BC$ of triangle $ABC$. Take $E$ on $AC$ and $F$ on
-$AB$ such that $DE\parallel AB$ and $DF\parallel AC$. The circles $(AEF)$
+Let $D$ lie on line $BC$ of triangle $ABC$. Take $E$ and $F$ on lines $AC$
+and $AB$ such that $DE\parallel AB$ and $DF\parallel AC$. The circles $(AEF)$
 and $(ABC)$ meet again at $G$. Let $I$ be the second intersection of
 $(DEF)$ with $BC$. Let $H$ and $O$ be the orthocenter and circumcenter
 of triangle $DEF$. Assuming $G\ne H$, prove that $A,O,I$ are collinear
@@ -26,7 +26,6 @@ Proposed by Kaan Bilge
 
 ## Solution
 
-We assume that $G$ and $H$ are distinct so that the line $GH$ is defined.
 Take $A$ as origin and $\overrightarrow{AB},\overrightarrow{AC}$ as basis.
 Write $u=AB^2$, $v=AC^2$ and $w=\overrightarrow{AB}\cdot\overrightarrow{AC}$.
 For a point $X=(x,y)$ write $U_X=ux+wy$, $V_X=wx+vy$. These are its

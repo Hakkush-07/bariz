@@ -8,6 +8,8 @@ import Mathlib.Tactic.Linarith
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h2983561p26754317)
 
+## Restatement
+
 Let $x,y,z$ be positive reals with $x\le 1$. Prove that
 $$
 xy+y+2z\ge 4\sqrt{xyz}.

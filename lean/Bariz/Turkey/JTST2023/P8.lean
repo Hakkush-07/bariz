@@ -13,7 +13,7 @@ import Mathlib.Tactic.Ring
 
 ## Restatement
 
-Can there be a prime $p$ for which exactly $777$ positive integers $n$ make
+Is there a prime $p$ for which exactly $777$ positive integers $n$ make
 $$
 \frac{n^3+np+1}{n+p+1}
 $$

@@ -13,10 +13,13 @@ import Mathlib.Tactic.LinearCombination
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3318985p30687381)
 
-In an acute triangle $ABC$, let $P$ be the midpoint of $BC$ and $K$ the
-foot of the altitude from $A$. Choose $D$ on $AP$ so that $\angle BDC=90^\circ$.
-The circle $(ADK)$ meets $BC$ again at $E$, and $AE$ meets $(ABC)$ again
-at $F$. Prove that $\angle AFD=90^\circ$.
+## Restatement
+
+In an acute triangle $ABC$ with $AB\ne AC$, let $P$ be the midpoint of
+$BC$ and $K$ the foot of the altitude from $A$. Choose $D$ on the
+segment $AP$ so that $\angle BDC=90^\circ$. The circle $(ADK)$ meets
+$BC$ again at $E$, and $AE$ meets $(ABC)$ again at $F$. Prove that
+$\angle AFD=90^\circ$.
 
 ## Solution
 

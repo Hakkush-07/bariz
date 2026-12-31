@@ -11,14 +11,17 @@ import Mathlib.Tactic.Ring
 /-!
 # Turkey Junior Mathematical Olympiad 2025, Problem 4
 
-Proposed by Hakan Karakuş.
-
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3734795p36720261) ·
 [Author's solution](https://hakan-karakus.com/problems#2025-turkiye-junior-national-p4)
 
+## Restatement
+
 Let $ABCD$ be a convex quadrilateral with perpendicular diagonals meeting at $E$.
-Let $M$ be the midpoint of $BD$. The circumcircle of $AEM$ meets the circumcircles
-of $BEC$ and $DEC$ again at $K$ and $L$, respectively. Prove that $KM=LM$.
+Let $M$ be the midpoint of $BD$ and suppose $M\ne E$. The circumcircle of $AEM$
+meets the circumcircles of $BEC$ and $DEC$ again at $K$ and $L$, respectively.
+Prove that $KM=LM$.
+
+Proposed by Hakan Karakuş.
 
 ## Solution
 

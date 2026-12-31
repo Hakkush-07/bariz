@@ -11,10 +11,12 @@ import Mathlib.Tactic.IntervalCases
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3221907p29483137)
 
+## Restatement
+
 Call a nine-digit number balanced if it contains each of the digits $1$ to $9$.
 Write the balanced numbers in increasing order, one after another, to obtain
-a sequence $S$. Find the least $k$ such that no two strings of $k$ consecutive
-digits of $S$ are equal.
+a sequence $S$. Find the least positive integer $k$ such that no two strings
+of $k$ consecutive digits starting at different positions in $S$ are equal.
 
 ## Solution
 

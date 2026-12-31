@@ -17,9 +17,12 @@ import Mathlib.Tactic.Choose
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3529903p34307569)
 
-Let $n$ be a positive integer and $a_1,\ldots,a_n$ be integers. For each $k=1,\ldots,n$,
-consider the sequence $(a_i+ki)_{i=1}^n$. What is the largest possible number of these
-sequences whose terms have pairwise distinct remainders modulo $n$?
+## Restatement
+
+Let $n$ be a positive integer and let $a_1,\ldots,a_n$ be integers.
+For each $k=1,\ldots,n$, consider the sequence $(a_i+ki)_{i=1}^n$.
+What is the largest possible number of these sequences whose terms have
+pairwise distinct remainders modulo $n$?
 
 ## Solution
 

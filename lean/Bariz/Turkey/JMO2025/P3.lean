@@ -13,6 +13,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3734791p36720228)
 
+## Restatement
+
 Find all positive integers $n$ for which $3n^3-7n^2-15n+35$ is a perfect square.
 
 ## Solution

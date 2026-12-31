@@ -10,6 +10,8 @@ import Mathlib.Tactic.Linarith
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3254483p29882965)
 
+## Restatement
+
 Let $a_1,a_2,\ldots$ be a strictly increasing sequence of real numbers satisfying
 $$
 a_n(a_n-2a_{n-1})+a_{n-1}(a_{n-1}-2a_{n-2})\ge 0

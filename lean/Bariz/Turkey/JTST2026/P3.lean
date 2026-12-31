@@ -9,15 +9,16 @@ import Mathlib.Tactic.Ring
 /-!
 # Turkey JBMO Team Selection Test 2026, Problem 3
 
-Proposed by Hakan Karakuş.
-
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3822400p37946490) ·
 [Author's solution](https://hakan-karakus.com/problems#2026-turkiye-jbmo-tst-p3)
 
-A hexagon $ABCDEF$ is inscribed in a circle of center $O$, with
+## Restatement
+
+A hexagon $ABCDEF$ inscribed in a circle with center $O$ satisfies
 $AB=CD=EF$. Its diagonals $AD,BE,CF$ meet at $K$. Let $S$ be the circumcenter
 of the triangle formed by the lines $AF,BC,DE$. Prove that $K,O,S$ are collinear.
-We prove the author's stronger conclusion that $O$ is the midpoint of $KS$.
+
+Proposed by Hakan Karakuş.
 
 ## Solution
 

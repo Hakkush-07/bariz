@@ -11,6 +11,8 @@ import Mathlib.Data.Nat.Squarefree
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3463946p33476789)
 
+## Restatement
+
 For each integer $n \ge 2$, let $f(n)$ be the product of its distinct prime divisors.
 For example, $f(5)=5$, $f(8)=2$ and $f(12)=6$. Let $a_1,a_2,\ldots$ be a sequence
 of positive integers with $a_1 \ge 2$ and $a_{n+1}=a_n+f(a_n)$ for all $n \ge 1$.

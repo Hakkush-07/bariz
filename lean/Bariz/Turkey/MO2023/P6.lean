@@ -13,7 +13,10 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3221910p29483178)
 
-In triangle $ABC$, points $D,E,F$ lie on $BC,CA,AB$ respectively, with
+## Restatement
+
+In a triangle $ABC$ with $AB\ne AC$, points $D,E,F$ lie on sides
+$BC,CA,AB$, respectively, with
 $DE\parallel AB$, $DF\parallel AC$ and $BD/DC=AB^2/AC^2$. The circumcircle
 of $AEF$ meets $AD$ again at $R$ and the tangent to $(ABC)$ at $A$ again
 at $S$. The line $EF$ meets $BC$ at $L$ and $SR$ at $T$. Prove that $SR$

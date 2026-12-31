@@ -12,6 +12,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3319000p30687788)
 
+## Restatement
+
 Find all positive integers $n$ for which
 $$
 \frac{2^{n!}-1}{2^n-1}

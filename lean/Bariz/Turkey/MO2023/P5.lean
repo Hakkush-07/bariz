@@ -16,6 +16,8 @@ import Mathlib.Tactic.FieldSimp
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3221909p29483167)
 
+## Restatement
+
 Is there a set of $23$ real numbers having exactly $2422$ nonempty
 subsets whose elements have rational product?
 

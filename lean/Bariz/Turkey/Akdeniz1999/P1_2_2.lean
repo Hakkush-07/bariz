@@ -18,9 +18,6 @@ $$
 
 ## Solution
 
-Here $m,n$ are understood to be integers. Over the positive reals, for
-instance, $n=1$ and $m=(\sqrt{33}-1)/2$ would work.
-
 Put $t=n(n+1)$. Expanding the equation gives $m(m+1)=t(t+2)$.
 But
 $$

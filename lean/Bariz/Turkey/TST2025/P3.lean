@@ -15,6 +15,8 @@ import Mathlib.Tactic.Ring
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3529929p34307842) ·
 [Author's solution](https://hakan-karakus.com/problems#2025-turkiye-tst-p3)
 
+## Restatement
+
 Find all functions $f:\mathbb{R}\to\mathbb{R}$ such that for all nonzero real
 numbers $x,y$ we have $f(x)\ne 0$ and
 $$

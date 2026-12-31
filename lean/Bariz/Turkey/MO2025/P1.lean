@@ -10,6 +10,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3733881p36710205)
 
+## Restatement
+
 Find all triples of positive integers $(a,b,c)$ such that
 $$
 2^a+a^2-b^2,\qquad 2^b+b^2-c^2,\qquad 2^c+c^2-a^2

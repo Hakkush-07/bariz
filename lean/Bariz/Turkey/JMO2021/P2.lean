@@ -15,13 +15,12 @@ public import Mathlib.Data.Finset.Prod
 Number the rows of a $29\times29$ board from top to bottom and the columns
 from left to right. We choose some squares. For each chosen square, at most
 one other chosen square has both row and column numbers at least as large.
-How many squares can we choose at most?
+What is the maximum number of squares we can choose?
 
 ## Solution
 
-**Answer.** $43$. As in the discussion, we count only the other chosen
-squares when checking the condition. More generally, for an $n\times n$
-board the answer is $n+\lfloor n/2\rfloor$.
+**Answer.** $43$. More generally, for an $n\times n$ board the answer
+is $n+\lfloor n/2\rfloor$.
 
 Mark the rightmost chosen square in each nonempty row and the bottommost
 chosen square in each nonempty column. Every chosen square gets a mark,

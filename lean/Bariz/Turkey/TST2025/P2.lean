@@ -13,11 +13,13 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3529928p34307815)
 
-Let $\gamma(1)=0$ and $\gamma(p_1^{\alpha_1}\cdots p_k^{\alpha_k})=
-\alpha_1+\cdots+\alpha_k$ for distinct primes $p_1,\ldots,p_k$.
-Let $(x_i)$ be an arithmetic sequence of positive integers. If for some integer
-$a>1$ the sequence $\bigl(\gamma(a^{x_i}-1)\bigr)$ is also arithmetic, prove
-that $(x_i)$ is constant.
+## Restatement
+
+For each positive integer $n$, let $\gamma(n)$ be the number of prime
+factors of $n$ counted with multiplicity, with $\gamma(1)=0$.
+Let $(x_i)$ be an infinite arithmetic sequence of positive integers.
+If for some integer $a>1$ the sequence $\bigl(\gamma(a^{x_i}-1)\bigr)$
+is also arithmetic, prove that $(x_i)$ is constant.
 
 ## Solution
 

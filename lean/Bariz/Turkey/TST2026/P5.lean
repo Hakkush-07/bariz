@@ -10,8 +10,15 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3804650p37636484)
 
-Find all infinite sequences of positive integers satisfying
-$\varphi(a_i)\varphi(a_{i+1})=a_i^2$ for every $i\ge1$.
+## Restatement
+
+For a positive integer $n$, let $\varphi(n)$ be the number of positive
+integers at most $n$ that are coprime to $n$. Find all infinite sequences
+$a_1,a_2,\ldots$ of positive integers satisfying
+$$
+\varphi(a_i)\varphi(a_{i+1})=a_i^2
+$$
+for every $i\ge1$.
 
 ## Solution
 

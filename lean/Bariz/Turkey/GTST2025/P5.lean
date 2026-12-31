@@ -15,8 +15,10 @@ import Mathlib.Tactic.Ring
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3496650p33954202) ·
 [Author's solution](https://hakan-karakus.com/problems#2025-turkiye-egmo-tst-p5)
 
+## Restatement
+
 In triangle $ABC$, the incircle touches $BC$ at $D$. The excircle opposite $B$
-touches line $AB$ at $X$, and the excircle opposite $C$ touches line $AC$ at $Y$.
+touches the line $AB$ at $X$, and the excircle opposite $C$ touches the line $AC$ at $Y$.
 Let $T$ be the midpoint of $AD$ and $U$ the circumcenter of triangle $AXY$.
 Prove that $UT\perp BC$.
 

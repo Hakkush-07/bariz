@@ -20,9 +20,6 @@ is greater than $100$ cm.
 
 ## Solution
 
-The archived question omits the word “sum”. The discussion makes the
-intended meaning clear, since any single distance is at most $2$ cm.
-
 Choose a diameter $XY$ whose endpoints are different from all the given
 points. For each given point $P$, the strict triangle inequality gives
 $$

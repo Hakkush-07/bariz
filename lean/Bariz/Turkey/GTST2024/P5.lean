@@ -15,6 +15,8 @@ import Mathlib.Tactic.LinearCombination
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3254481p29882958)
 
+## Restatement
+
 Let $p$ be a prime. Each of $n$ sets of squares on a board with $p$ rows and
 $k$ columns contains exactly one square in each column. Any two sets have
 exactly one square in common, and every pair of squares in different columns

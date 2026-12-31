@@ -8,6 +8,8 @@ import Mathlib.Data.Nat.ModEq
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3254485p29882973)
 
+## Restatement
+
 Find all functions $f:\mathbb Z_{>0}\to\mathbb Z_{>0}$ satisfying
 $$
 a-b\mid f(a)-f(b)\quad(a\ne b),\qquad f(\varphi(a))=\varphi(f(a))

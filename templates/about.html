@@ -1,7 +1,4 @@
 {% extends "layout.html" %}
-{% macro year_list(years) -%}
-  {% if years|length > 1 %}{{ years[:-1]|join(', ') }} and {% endif %}{{ years[-1] }}
-{%- endmacro %}
 {% block content %}
 <header class="page-heading">
   <h1>About {{ wordmark() }}</h1>
@@ -16,29 +13,30 @@
     statements and archived replies from the
     <a href="https://artofproblemsolving.com/community">Art of Problem Solving community</a>.
     Follow the <em>Discussion on AoPS</em> link to read the original thread.</p>
-  <p>Problems we reword are marked <em>Restated by Bariz</em>.</p>
   {% if progress.count %}
   <section aria-labelledby="formalization">
     <h2 id="formalization">Formalization</h2>
     <p>So far, we have formalized <strong>{{ progress.count }} problem{{ 's' if progress.count != 1 }}</strong>
       from <a href="{{ section_url('c3203') }}">Turkey’s contests</a>.
       Each comes with a written solution and a complete proof checked by Lean 4.</p>
+    <p>As we formalize each problem, we review its English statement, correct errors
+      and clarify ambiguities.</p>
     {% set seasons = progress.seasons %}
-    {% if seasons %}
-    <p>We have covered every problem from the {{ year_list(seasons) }} season{{ 's' if seasons|length > 1 }}.
-      Each season includes the Turkish Mathematical Olympiad, the Junior Mathematical Olympiad
-      and the following year’s IMO & BMO, JBMO and EGMO team selection tests.</p>
-    {% endif %}
-    {% set editions = progress.editions %}
-    {% if editions.revenge or editions.akdeniz %}
-    <p>We have also covered
-      {% if editions.revenge -%}
-        <a href="{{ section_url('c3307738') }}">Turkey Olympic Revenge</a> ({{ year_list(editions.revenge) }})
-      {%- endif -%}
-      {% if editions.revenge and editions.akdeniz %} and {% endif -%}
-      {% if editions.akdeniz -%}
-        <a href="{{ section_url('c218087') }}">Akdeniz University MO</a> ({{ year_list(editions.akdeniz) }})
-      {%- endif %}.</p>
+    {% if seasons or progress.standalone %}
+    <p>
+      {% if seasons %}
+      We cover the Turkish Mathematical Olympiad, the Junior Mathematical Olympiad
+      and the IMO &amp; BMO, JBMO and EGMO team selection tests
+      {% if seasons|length > 1 -%}
+        from the {{ seasons[0] }} season through {{ seasons[-1] }}.
+      {% else -%}
+        for the {{ seasons[0] }} season.
+      {% endif %}
+      {% endif %}
+      {% if progress.standalone %}
+      We {{ 'also ' if seasons }}cover {{ progress.standalone|join(' and ') }}.
+      {% endif %}
+    </p>
     {% endif %}
   </section>
   {% endif %}

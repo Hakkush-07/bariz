@@ -11,7 +11,9 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3318989p30687475)
 
-Find all positive reals $x,y,z$ such that
+## Restatement
+
+Find all positive real numbers $x,y,z$ such that
 $$
 \{23x+24y+25z,23y+24z+25x,23z+24x+25y\}
 =\{x^5+y^5,y^5+z^5,z^5+x^5\}.

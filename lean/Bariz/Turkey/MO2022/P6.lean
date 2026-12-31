@@ -25,10 +25,9 @@ two trips together. What is the maximum number of trips?
 
 **Answer.** $77$.
 
-We count only trips with at least one participant. Suppose there are at
-least $78$ trips. At most $29$ of them have fewer than $30$ participants,
-so choose $49$ trips with at least $30$ participants each. These account
-for at least
+Suppose there are at least $78$ trips. At most $29$ of them have fewer than
+$30$ participants, so choose $49$ trips with at least $30$ participants each.
+These account for at least
 $$
 30+31+\cdots+78=2646
 $$

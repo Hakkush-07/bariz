@@ -12,10 +12,13 @@ import Mathlib.Tactic.Ring
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3804645p37636457) ·
 [Author's solution](https://hakan-karakus.com/problems#2026-turkiye-tst-p8)
 
-Let $P$ lie on $(ABC)$, with $D,K$ on $AB$ and $E,L$ on $AC$ such that
-$PKDLE$ is a cyclic pentagon. Let $U$ be the second intersection of
-$(PBD)$ and $(PCL)$, and $V$ that of $(PCE)$ and $(PBK)$. Put
-$X=BE\cap DV$, $Y=CD\cap EU$. Prove that $XL,YK,BC$ are concurrent.
+## Restatement
+
+Let $P$ lie on the circumcircle of triangle $ABC$. Choose points $D,K$ on the
+line $AB$ and $E,L$ on the line $AC$ so that $PKDLE$ is a cyclic pentagon.
+Let $U$ be the second intersection of $(PBD)$ and $(PCL)$, and let $V$ be
+the second intersection of $(PCE)$ and $(PBK)$. Put $X=BE\cap DV$ and
+$Y=CD\cap EU$. Prove that $XL,YK,BC$ are concurrent.
 
 ## Solution
 

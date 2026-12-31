@@ -12,6 +12,8 @@ import Mathlib.Tactic.Positivity
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3466021p33505387)
 
+## Restatement
+
 Find all pairs of nonnegative integers $(a,b)$ such that $3^a 5^b - 2024$ is the square
 of a positive integer.
 

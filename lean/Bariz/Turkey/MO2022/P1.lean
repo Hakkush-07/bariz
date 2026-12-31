@@ -21,9 +21,6 @@ prove that it is also tangent to $(KLM)$, assuming $K\ne M$.
 
 ## Solution
 
-The condition $K\ne M$ is implicit in the notation $(KLM)$. In fact the
-argument works for the circle with diameter $KL$ even if $K=M$.
-
 Choose $M=(0,0)$, $B=(-1,0)$ and $C=(1,0)$. Write $K=(k,0)$ and
 $L=(0,y)$, since $L$ is the midpoint of the arc $BC$ opposite $A$.
 Put $A=K+t(L-K)$ with $t<0$. By the power of $K$ with respect to

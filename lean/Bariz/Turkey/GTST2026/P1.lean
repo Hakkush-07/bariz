@@ -12,9 +12,12 @@ import Mathlib.Data.Fintype.Card
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3765173p37136488)
 
-For a positive integer $n$, let $a_1,\ldots,a_n$ be positive integers.
-For each $i$, $a_{i+1}$ is the number of indices $j$ for which
-$\gcd(a_i,a_j)=1$, with $a_{n+1}=a_1$. Determine all possible $n$.
+## Restatement
+
+Let $a_1,\ldots,a_n$ be positive integers and set $a_{n+1}=a_1$.
+For each $1\le i\le n$, the number $a_{i+1}$ equals the number of
+indices $1\le j\le n$ for which $\gcd(a_i,a_j)=1$.
+Determine all possible positive integers $n$.
 
 ## Solution
 

@@ -15,7 +15,7 @@ import Mathlib.Tactic.NormNum
 
 ## Restatement
 
-Find all triples $(n,k,p)$ with $n,k$ integers and $p$ prime such that
+Find all triples $(n,k,p)$ of integers with $p$ prime such that
 $$
 |6n^2-17n-39|=p^k.
 $$

@@ -17,11 +17,14 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3373532p31407999)
 
-Let $m,n$ be positive integers. The cell in row $i$ and column $j$ of an
-$n\times n$ board has color $r_{i+j-1}$, where the indices of the $m$
-colors are taken modulo $m$. Find all pairs $(m,n)$ for which Ahmet can
-place $n$ stones, one in each row and column, with equally many stones
-of each color.
+## Restatement
+
+Let $m,n$ be positive integers. Number the rows and columns of an $n\times n$
+board from $1$ to $n$. The cell in row $i$ and column $j$ has color
+$r_{i+j-1}$, where the subscripts of the $m$ colors $r_1,\ldots,r_m$
+are taken modulo $m$. Find all pairs $(m,n)$ for which Ahmet can place
+$n$ stones, one in each row and column, so that each color receives the
+same number of stones.
 
 Proposed by Sena Başaran
 

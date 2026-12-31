@@ -15,6 +15,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3496644p33954167)
 
+## Restatement
+
 Does there exist a sequence of positive real numbers $a_1,a_2,\ldots$ such that
 $$
 \sum_{i=1}^n a_i \ge n^2

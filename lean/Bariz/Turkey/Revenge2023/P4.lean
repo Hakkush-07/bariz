@@ -7,12 +7,14 @@ import Mathlib.Tactic.Ring
 /-!
 # Turkey Olympic Revenge 2023, Problem 4
 
-Proposed by Barış Koyuncu.
-
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3027074p27225693)
+
+## Restatement
 
 Find all functions $f:\mathbb Z\to\mathbb Z$ for which
 $f(x)^2+2xf(y)+y^2$ is a perfect square for all integers $x,y$.
+
+Proposed by Barış Koyuncu
 
 ## Solution
 

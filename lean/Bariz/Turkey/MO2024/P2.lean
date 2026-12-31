@@ -15,6 +15,8 @@ import Mathlib.Tactic.Ring
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3463945p33476786) ·
 [Author's solution](https://hakan-karakus.com/problems#2024-turkiye-national-p2)
 
+## Restatement
+
 In an acute triangle $ABC$ with orthocenter $H$, let $D,E,F$ be the feet of the
 altitudes from $A,B,C$, respectively. A circle tangent to $(DEF)$ at $D$ meets
 the line $EF$ at two points $P,Q$. The lines $PH,QH$ meet $(BHC)$ again at

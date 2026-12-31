@@ -12,6 +12,8 @@ import Mathlib.Tactic.Linarith
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3496649p33954192)
 
+## Restatement
+
 Find all positive integers $n$ for which
 $$
 \frac{3+\sqrt{4n+9}}{2}

@@ -12,7 +12,7 @@ import Mathlib.Order.Interval.Set.Infinite
 
 ## Restatement
 
-Let $n$ be a positive integer and $P,Q$ be real polynomials satisfying
+Let $n$ be a positive integer and let $P,Q$ be real polynomials satisfying
 $$
 P(x)=x^nQ(1/x)\quad(x\ne0),\qquad P(x)\ge Q(x)\quad(x\in\mathbb R).
 $$
@@ -20,8 +20,7 @@ Prove that $P(x)=Q(x)$ for all real $x$.
 
 ## Solution
 
-The reciprocal identity only makes sense for $x\ne0$. Applying it at
-both $x$ and $1/x$, we get for every $x>0$
+For $x>0$, applying the first identity at both $x$ and $1/x$ gives
 $$
 P(x)=x^nQ(1/x)\le x^nP(1/x)=Q(x)\le P(x).
 $$

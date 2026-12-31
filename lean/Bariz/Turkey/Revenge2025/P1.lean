@@ -54,11 +54,8 @@ these in $deH=LS$ and canceling the known roots $m=0$ and $n=0$ gives
 $$
 bce(m-1)=gh,\qquad bcd(n-1)=gh.
 $$
-Both points therefore lie on the tangent at $X$. $\square$
-
-When $\angle A=60^\circ$, we have $h=0$, so $B'=C'=I$. The line joining
-them is then undefined, but our conclusion that both lie on the tangent at
-$X$ still holds.
+Both points therefore lie on the tangent at $X$. This includes the case
+$\angle A=60^\circ$, when $h=0$ and $B'=C'=I$. $\square$
 -/
 
 namespace Bariz.Turkey.Revenge2025.P1

@@ -1084,52 +1084,117 @@ class PublishedCatalogueTests(WebTests):
         self.assertNotIn("Solutions and discussion", question)
         self.assertIn("Discussion on AoPS", question)
 
-    def test_about_reports_published_proofs_and_complete_seasons(self):
+    def test_about_reports_published_proofs_and_season_range(self):
         proofs = load_proofs()
-        page = self.client.get("/about").text
+        page = " ".join(self.client.get("/about").text.split())
         self.assertIn(f"{len(proofs)} problems", page)
-        self.assertIn("2021–2022", page)
-        self.assertIn("2022–2023", page)
-        self.assertIn("2023–2024", page)
-        self.assertIn("2024–2025", page)
-        self.assertIn("2025–2026", page)
-        self.assertIn("2023, 2024 and 2025", page)
-        self.assertIn('href="/turkey/revenge">Turkey Olympic Revenge</a>', page)
-        self.assertIn("1996, 1997, 1998, 1999 and 2011", page)
-        self.assertIn('href="/turkey/akdeniz">Akdeniz University MO</a>', page)
+        self.assertIn("review its English statement", page)
+        self.assertNotIn("Restated by Bariz", page)
         self.assertNotIn("github.com", page)
+        self.assertIn(
+            "from the 2011–2012 season through 2025–2026. We also cover "
+            "Turkey Olympic Revenge and Akdeniz University MO.",
+            page,
+        )
+        self.assertNotIn("2014–2015", page)
+        self.assertNotIn('href="/turkey/revenge"', page)
+        self.assertNotIn('href="/turkey/akdeniz"', page)
 
-        # Standalone editions are independent of the five papers in a regular season.
+        # Standalone editions do not affect the season range.
         partial = proofs.copy()
         del partial[resolve(self.db, "turkey/revenge/2024/p1").key]
         del partial[resolve(self.db, "turkey/akdeniz/1998/p3.1").key]
         with patch("main.proofs", partial):
             page = self.client.get("/about").text
-        self.assertIn("2023 and 2025", page)
-        self.assertIn("1996, 1997, 1999 and 2011", page)
-        self.assertIn("2021–2022", page)
-        self.assertIn("2022–2023", page)
-        self.assertIn("2023–2024", page)
-        self.assertIn("2024–2025", page)
-        self.assertIn("2025–2026", page)
+        self.assertIn("We also cover Turkey Olympic Revenge and Akdeniz University MO.", page)
+        self.assertIn("from the 2011–2012 season through 2025–2026", page)
 
-        # An incomplete paper on either side of January affects only its own season.
-        for paper in ("mo/2025", "jmo/2025", "tst/2026", "jbmo-tst/2026", "egmo-tst/2026"):
+        # A changed proof at either end moves the range until it is verified again.
+        for paper in ("mo/2011", "jbmo-tst/2012", "mo/2025", "jmo/2025",
+                      "tst/2026", "jbmo-tst/2026", "egmo-tst/2026"):
             with self.subTest(paper=paper):
                 partial = proofs.copy()
                 del partial[resolve(self.db, f"turkey/{paper}/p1").key]
                 with patch("main.proofs", partial):
                     page = self.client.get("/about").text
                 self.assertIn(f"{len(partial)} problems", page)
-                self.assertIn("2021–2022", page)
-                self.assertIn("2022–2023", page)
-                self.assertIn("2023–2024", page)
-                self.assertIn("2024–2025", page)
-                self.assertNotIn("2025–2026", page)
+                if paper.endswith(("2011", "2012")):
+                    self.assertIn("from the 2012–2013 season through 2025–2026", page)
+                else:
+                    self.assertIn("from the 2011–2012 season through 2024–2025", page)
+
+    def test_verified_proofs_for_turkish_papers(self):
+        proofs = load_proofs()
+        for paper, count in (
+            ("jmo/2011", 4), ("mo/2011", 6), ("jbmo-tst/2012", 8), ("tst/2012", 9),
+            ("jmo/2012", 4), ("mo/2012", 6), ("jbmo-tst/2013", 8), ("tst/2013", 9),
+            ("jmo/2013", 4), ("mo/2013", 6), ("jbmo-tst/2014", 8),
+            ("egmo-tst/2014", 6), ("tst/2014", 9),
+            ("jmo/2014", 4), ("mo/2014", 6), ("jbmo-tst/2015", 8),
+            ("egmo-tst/2015", 6), ("tst/2015", 9),
+            ("jmo/2015", 4), ("mo/2015", 6), ("jbmo-tst/2016", 8),
+            ("egmo-tst/2016", 6), ("tst/2016", 9),
+            ("egmo-tst/2017", 6), ("tst/2017", 9),
+            ("jmo/2017", 4), ("mo/2017", 6), ("jbmo-tst/2018", 8),
+            ("egmo-tst/2018", 6), ("tst/2018", 9),
+            ("jmo/2018", 4), ("mo/2018", 6), ("egmo-tst/2019", 6), ("tst/2019", 9),
+            ("jmo/2019", 4), ("mo/2019", 6), ("egmo-tst/2020", 6), ("tst/2020", 9),
+            ("jmo/2020", 4), ("mo/2020", 6), ("jbmo-tst/2021", 8), ("tst/2021", 9),
+        ):
+            for number in range(1, count + 1):
+                path = f"turkey/{paper}/p{number}"
+                self.assertIn(resolve(self.db, path).key, proofs, path)
 
     def test_restatements_match_the_verified_proof_without_rewriting_aops(self):
         proofs = load_proofs()
         for paper, number, original, correction in (
+            ("jmo/2011", 4, "No same pair", "No two students choose the same pair"),
+            ("mo/2011", 2, "different than $A$ and $B$", "an interior point of side $BC$"),
+            ("mo/2011", 6, "with same airline", "using only that airline"),
+            ("jbmo-tst/2012", 8, "When we add an edge", "has two nonadjacent vertices"),
+            ("tst/2012", 6, "if all pieces are placed", "Alice chooses an unused piece"),
+            ("jmo/2012", 2, "points $B, R, Q$ are concurrent", "$B,R,Q$ are collinear"),
+            ("jmo/2012", 4, "For any box, all pockets", "each box satisfying at least one"),
+            ("mo/2012", 2, "not belongs to", "on ray $AP$ beyond $P$"),
+            ("jbmo-tst/2013", 3, "moves the ball to an adjacent box", "She may also leave it"),
+            ("jbmo-tst/2013", 8, "we can reach $k$ vertices", "can be reached from every city"),
+            ("jmo/2013", 4, "none of two are consecutive", "no two adjacent in the original circle"),
+            ("jbmo-tst/2014", 5, "(2x+a)(x+a+1)", "(2x+a+1)(x+a)"),
+            ("egmo-tst/2014", 1, "if $A,C,D,Q$ are concyclic", "the four distinct points"),
+            ("egmo-tst/2014", 3, "$P(n)>1$", "$|P(n)|>1$"),
+            ("tst/2014", 3, r"$E \in (BD)$", "open segment"),
+            ("tst/2014", 5, "concur.", "are concurrent or all parallel"),
+            ("jmo/2014", 4, "lie on segment", "distinct points $D,E$"),
+            ("mo/2014", 1, "if we want to", "remove one black ball and one white ball"),
+            ("mo/2014", 4, "non-parallel chords", "Assuming the ratios are defined"),
+            ("mo/2014", 6, "properly-connected", "a route and its reverse only once"),
+            ("egmo-tst/2015", 3, "two indices", "two distinct positions"),
+            ("tst/2015", 8, "a second time at $F_2$", "counting a tangency twice"),
+            ("mo/2015", 4, "Fake Artist", "comparisons give a chain"),
+            ("jbmo-tst/2016", 5, "$KL$ intersects $ED$", "meet at a unique point $M$"),
+            ("tst/2016", 1, "on the $A$-altitude", r"$AB\ne AC$"),
+            ("tst/2016", 2, "have watched a movie together", "each pair meets exactly once"),
+            ("tst/2016", 5, r"\mathbb{N} \to \mathbb{N}", "for all positive integers"),
+            ("tst/2016", 6, "intersects $AB$ at $K$", "meets rays $AB$ and $AC$"),
+            ("tst/2016", 7, "forms an arithmetic sequence", "including the empty set"),
+            ("egmo-tst/2017", 2, "one for each", "at most one marble per move"),
+            ("tst/2017", 2, "from each city", "including each special city"),
+            ("tst/2017", 3, "is tangent to incircle", "other than $BC$"),
+            ("tst/2017", 4, "younger than the other", "nobody younger than $A$"),
+            ("mo/2017", 2, "XA.XB+r_2^2=XC.XD+r_1^2", r"XA\cdot XB+r_1^2=XC\cdot XD+r_2^2"),
+            ("egmo-tst/2018", 1, "at $F$ inside", "at $F$ between $D$ and $E$"),
+            ("jbmo-tst/2018", 4, "we choose some boxes", "possibly empty"),
+            ("jmo/2018", 2, "Every two rooks will threaten", "two rooks that do not attack each other"),
+            ("mo/2018", 3, r"a_{\lfloor \frac{n}{i}\rfloor }", "$a_0=0$"),
+            ("tst/2019", 3, "parallel to $DM$", "at a unique point $T$"),
+            ("tst/2019", 9, r"$y\geq 2z \geq 4x$", "$y>2z>4x$"),
+            ("jmo/2019", 3, "If $AI$ intersects", r"$AB\ne AC$"),
+            ("jmo/2019", 4, "of moves required.", "every box contains two balls of the same colour"),
+            ("tst/2020", 6, "and tangent to $BC$.", "If $AP=BC$, prove that these tangents are parallel."),
+            ("mo/2020", 1, "there exist $x, y$", "two distinct elements $x,y$"),
+            ("mo/2020", 6, "there exist an arc", "an arc containing $P$"),
+            ("jbmo-tst/2021", 7, "$a_1x^2+b_1x+c=0$", "$a_1x^2+b_1x+c_1=0$"),
+            ("tst/2021", 7, "intersection of exterior angle bisector", "repeated intersection"),
             ("jmo/2021", 2, "at most one square", "at most one other chosen square"),
             ("jmo/2021", 4, "tangent to the incenter", "tangent to the incircle"),
             ("mo/2021", 1, "performing moves in order", "alternately from $A$ and $B$"),
@@ -1156,16 +1221,21 @@ class PublishedCatalogueTests(WebTests):
             with self.subTest(paper=paper, number=number):
                 path = f"turkey/{paper}"
                 url = f"{path}/p{number}"
-                key = resolve(self.db, url).key
+                entry = resolve(self.db, url)
+                key = entry.key
                 self.assertIn(original, catalogue.statement(self.db, key)["text"])
                 corrected = proofs[key].restatement
                 self.assertIn(correction, corrected)
                 rendered = escape(corrected)
                 page = self.client.get("/" + url).text
-                self.assertIn("Restated by Bariz", page)
                 self.assertIn(rendered, page.split('id="bariz-solution"')[0])
                 self.assertIn(rendered, self.client.get("/" + path).text)
-                query = f"contest:{resolve(self.db, path).key} problem:{str(number).split('.')[-1]}"
+                # The printed problem number can restart each day or grade.
+                printed = self.db.execute(
+                    "SELECT number FROM contest_entries WHERE contest_id=? AND position=?",
+                    (entry.paper, entry.position),
+                ).fetchone()[0]
+                query = f"contest:{entry.paper} problem:{printed}"
                 self.assertIn(rendered, self.client.get("/search", query_string={"q": query}).text)
 
     def test_akdeniz_proofs_follow_the_grade_and_problem_numbers(self):
@@ -1191,6 +1261,9 @@ class PublishedCatalogueTests(WebTests):
             with self.subTest(source=proof.filename):
                 page = self.client.get("/" + key, follow_redirects=True)
                 self.assertEqual(page.status_code, 200)
+                self.assertNotIn("Restated by Bariz", page.text)
+                self.assertNotIn("Statement edited by Bariz", page.text)
+                self.assertIn(escape(proof.restatement), page.text.split('id="bariz-solution"')[0])
                 self.assertEqual(page.text.count('id="bariz-solution"'), 1)
                 self.assertIn("Verified in Lean", page.text)
                 self.assertNotIn("## Formalization", page.text)

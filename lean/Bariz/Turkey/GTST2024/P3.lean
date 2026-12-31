@@ -11,8 +11,11 @@ import Mathlib.Data.Fintype.EquivFin
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3254484p29882970)
 
-The edges of $K_{2024}$ are colored with $13$ colors. Find the least $k$ such that
-we can always choose $k$ colors whose edges form a connected spanning subgraph.
+## Restatement
+
+The edges of the complete graph $K_{2024}$ are colored with $13$ colors.
+Find the least $k$ such that we can always choose $k$ colors whose edges
+form a connected spanning subgraph.
 
 ## Solution
 

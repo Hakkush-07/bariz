@@ -14,8 +14,8 @@ import Mathlib.Tactic.IntervalCases
 ## Restatement
 
 One marble is placed on each of $33$ distinct squares of a $10\times10$
-chessboard. On each empty square, write the number of marbles in its row
-or column. What is the maximum sum of the numbers written on the board?
+chessboard. On each empty square, write the total number of marbles in
+its row and column. What is the maximum sum of the numbers written on the board?
 
 ## Solution
 

@@ -16,9 +16,15 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3041964p27390011)
 
-Let $S$ be a family of $k$-element sets, where $k$ is a positive integer.
-If $A,B$ are distinct members, then $A\triangle B$ also belongs to $S$.
-Find the possible $k$ for $|S|=1023$ and for $|S|=2023$.
+## Restatement
+
+Let $k$ be a positive integer and $S$ a family of $k$-element sets.
+For any two distinct members $A,B$ of $S$, their symmetric difference
+$$
+A\triangle B=(A\setminus B)\cup(B\setminus A)
+$$
+also belongs to $S$. Find all possible values of $k$ when $|S|=1023$
+and when $|S|=2023$.
 
 ## Solution
 

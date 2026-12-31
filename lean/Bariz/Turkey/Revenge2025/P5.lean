@@ -13,15 +13,17 @@ import Mathlib.Tactic.ByContra
 /-!
 # Turkey Olympic Revenge 2025, Problem 5
 
-Proposed by Deniz Can Karacelebi.
-
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3636124p35703913)
+
+## Restatement
 
 A graph on $2n$ vertices, where $n\ge2$, has maximum degree at most three.
 An unordered partition of its vertices into two sets of size at least two
 is called quiet if no cycle consists entirely of edges between the two sets.
 If the number of quiet partitions is even, prove that the graph contains
 a Hamiltonian cycle.
+
+Proposed by Deniz Can Karacelebi
 
 ## Solution
 

@@ -19,8 +19,9 @@ be equal? What if the numbers are bounded below?
 
 ## Solution
 
-As originally stated, the answer is **no**. Number the columns by the
-integers and put $i$ in every square of column $i$.
+The answer to the first question is **no**. Number the columns by the
+integers and put $i$ in every square of column $i$. Its four neighbors
+have values $i-1,i,i,i+1$, whose mean is $i$.
 
 With a lower bound the answer is **yes**. Subtract the bound and add one,
 so all entries are positive. Write $f$ for the resulting array, and call

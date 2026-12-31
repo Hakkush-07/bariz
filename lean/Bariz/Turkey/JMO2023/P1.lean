@@ -10,10 +10,14 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3222137p29485858)
 
-There are $n$ red and $n$ white boxes, each color numbered from $1$ to $n$.
+## Restatement
+
+Let $n$ be a positive integer. There are $n$ red boxes and $n$ white boxes,
+all initially empty. The boxes of each colour are numbered from $1$ to $n$.
 In each move we put one ball in a red box and one in a white box. In the end,
 for each number, either the red box has $6$ more balls than the white one or
-the white box has $16$ more balls than the red one. Find all possible $n$.
+the white box has $16$ more balls than the red one. Find all possible values
+of $n$.
 
 ## Solution
 

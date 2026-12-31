@@ -16,10 +16,13 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3765174p37136492)
 
-Real numbers of total sum zero are written at the vertices of a regular $n$-gon.
-For a pair of vertices with entries $x,y$, let $S,T$ be the sums strictly on
-the two sides of the line through them. The pair is good if $|x-y|\ge |S-T|$.
-Find the minimum number of good pairs.
+## Restatement
+
+Real numbers with sum zero are written at the vertices of a regular $n$-gon.
+For any two distinct vertices with entries $x,y$, let $S,T$ be the sums of
+the entries lying strictly on the two sides of the line through them.
+The pair is good if $|x-y|\ge|S-T|$. Find the least possible number
+of good pairs.
 
 ## Solution
 

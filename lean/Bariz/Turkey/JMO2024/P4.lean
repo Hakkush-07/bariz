@@ -13,6 +13,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3466030p33505474)
 
+## Restatement
+
 Let $n \ge 2$ be an integer and let $a_1,\ldots,a_n > 1$ be real numbers. With
 $a_{n+1} = a_1$, prove that
 $$

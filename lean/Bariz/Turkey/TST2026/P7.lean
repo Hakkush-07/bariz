@@ -15,9 +15,14 @@ import Mathlib.Tactic.Ring
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3804644p37636444) ·
 [Author's solution](https://hakan-karakus.com/problems#2026-turkiye-tst-p7)
 
-For positive integers $a,d,r$, let $x_n$ be the smallest prime divisor of
-$a^{dn+r}+1$ for $n\ge1$. Prove that some value occurs infinitely often.
-Determine exactly when the sequence is unbounded.
+## Restatement
+
+Let $a,d,r$ be positive integers. For each $n\ge1$, let $x_n$ be the smallest
+prime divisor of $a^{dn+r}+1$.
+
+(a) Prove that some value occurs infinitely often in the sequence $(x_n)$.
+
+(b) Determine all triples $(a,d,r)$ for which $(x_n)$ is unbounded.
 
 ## Solution
 

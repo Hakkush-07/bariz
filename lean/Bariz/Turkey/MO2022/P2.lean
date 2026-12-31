@@ -11,8 +11,10 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h2983569p26754351)
 
+## Restatement
+
 Let $k,n$ be positive integers with $k\ge n!$.
-Prove that $\varphi(k)\ge(n-1)!$.
+Prove that $\varphi(k)\ge(n-1)!$, where $\varphi$ is Euler’s totient function.
 
 ## Solution
 

@@ -12,10 +12,13 @@ import Mathlib.Order.Interval.Finset.Nat
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3466029p33505451)
 
-Let $n \ge 2$ be an integer and let $a_1,\ldots,a_n$ be distinct positive real numbers. There is a
-two-way flight between every pair of cities $C_i,C_j$, costing $a_i+a_j$. A traveler
-pays strictly more for each flight than for the preceding one. What is the maximum
-number of flights the traveler can take?
+## Restatement
+
+Let $n\ge 2$ be an integer and let $a_1,\ldots,a_n$ be distinct positive
+real numbers. A country has $n$ cities $C_1,\ldots,C_n$. Between any two
+cities $C_i,C_j$ there are flights in both directions, each costing $a_i+a_j$.
+A traveler pays strictly more for each flight than for the preceding one.
+What is the maximum number of flights the traveler can take?
 
 ## Solution
 

@@ -14,9 +14,12 @@ import Mathlib.Tactic.Positivity
 ## Restatement
 
 For every positive integer $n$, let $I_n=\{k/n:k=0,1,2,\ldots\}$.
-Prove that for every $n$ there is a point of $I_n$ at distance less than
-$1/(2n)$ from $\sqrt2$. Show also that for some $n$ there is a point of $I_n$
-at distance less than $1/(2011n)$ from $\sqrt2$.
+
+a) Prove that for every $n$ there is a point of $I_n$ at distance less
+than $1/(2n)$ from $\sqrt2$.
+
+b) Prove that for some $n$ there is a point of $I_n$ at distance less
+than $1/(2011n)$ from $\sqrt2$.
 
 ## Solution
 

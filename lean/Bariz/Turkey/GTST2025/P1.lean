@@ -12,12 +12,14 @@ import Mathlib.Data.Fintype.Powerset
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3496654p33954221)
 
-Some squares of a board are marked. The board is *good* if, for every ordered
+## Restatement
+
+Some squares of a board are marked. The board is good if, for every ordered
 pair of rows $(s,t)$, a rook can start on some marked square of row $s$ and
 reach a marked square of row $t$. Each move goes up, down or right along a
 row or column and must end on a marked square.
 
-A board has $220$ rows and $12$ columns, with exactly $9$ marked squares in
+Suppose the board has $220$ rows and $12$ columns, with exactly $9$ marked squares in
 each row. Find the largest $k$ such that, for every marking, we can delete
 $k$ columns and rearrange the rest to obtain a good board.
 

@@ -15,6 +15,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3222138p29485860)
 
+## Restatement
+
 Let $ABCD$ be a cyclic quadrilateral. Let $I,J$ be the incenters of triangles
 $BAD,CAD$, respectively. The perpendicular to $BD$ through $I$ and the
 perpendicular to $AC$ through $J$ meet at $K$. Prove that $KI=KJ$.

@@ -17,11 +17,14 @@ import Mathlib.Tactic.GCongr
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3027076p27225696)
 
+## Restatement
+
+Let $s(n)$ be the sum of the decimal digits of $n$.
 Find all polynomials $P$ with integer coefficients such that
 $$
 s(x)=s(y)\implies s(|P(x)|)=s(|P(y)|)
 $$
-for all $x,y\in\mathbb N$. Here $s(x)$ denotes the sum of the digits of $x$.
+for all nonnegative integers $x,y$.
 
 Proposed by Şevket Onur YILMAZ
 

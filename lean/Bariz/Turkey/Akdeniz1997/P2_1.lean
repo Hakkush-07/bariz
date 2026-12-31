@@ -14,8 +14,6 @@ Prove that the equation $15x^2-7y^2=9$ has no solutions in integers.
 
 ## Solution
 
-The wording in the archive is ambiguous. We show that no integer pair works.
-
 Reducing modulo $3$ gives $3\mid y$. Write $y=3b$. Then $5x^2-21b^2=3$,
 so $3\mid x$ as well. Writing $x=3a$ and dividing by $3$ once more gives
 $$

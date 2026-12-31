@@ -13,9 +13,11 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3279869p30201261)
 
+## Restatement
+
 In a scalene triangle $ABC$ with incenter $I$ and circumcenter $O$, the line
-$IO$ meets $BC,CA,AB$ at $D,E,F$, respectively. Let $A_1=BE\cap CF$ and
-define $B_1,C_1$ cyclically. The incircle touches $BC,CA,AB$ at $X,Y,Z$.
+$IO$ meets the lines $BC,CA,AB$ at $D,E,F$, respectively. Let $A_1=BE\cap CF$
+and define $B_1,C_1$ cyclically. The incircle touches $BC,CA,AB$ at $X,Y,Z$.
 Let $A_2=XA_1\cap IO$, $B_2=YB_1\cap IO$ and $C_2=ZC_1\cap IO$. Prove
 that the circles with diameters $AA_2,BB_2,CC_2$ have a common point.
 

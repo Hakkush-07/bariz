@@ -27,11 +27,13 @@ import Mathlib.Topology.Order.IntermediateValue
 
 ## Restatement
 
-Aslı and Zehra take turns replacing a star in
-$$\star\frac{1}{x-1}\star\frac{1}{x-2}\star\frac{1}{x-4}
-\ldots\star\frac{1}{x-2^{2023}}=0$$
-by $+$ or $-$. Aslı moves first. How many distinct real solutions can
-she guarantee once all the stars have been replaced?
+Aslı and Zehra take turns replacing one star in the equation
+$$
+\star\frac{1}{x-1}\star\frac{1}{x-2}\star\frac{1}{x-4}
+\ldots\star\frac{1}{x-2^{2023}}=0
+$$
+by $+$ or $-$. Aslı moves first. What is the largest number of distinct
+real solutions she can guarantee once all the stars have been replaced?
 
 ## Solution
 

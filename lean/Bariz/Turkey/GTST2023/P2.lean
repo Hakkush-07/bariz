@@ -8,18 +8,20 @@ import Mathlib.Data.ZMod.Basic
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3038033p27345873)
 
+## Restatement
+
 Find all pairs of primes $p,q$ satisfying
 $$
-p(p ^ 4+p ^ 2+10q)=q(q ^ 2+3).
+p(p^4+p^2+10q)=q(q^2+3).
 $$
 
 ## Solution
 
 **Answer.** $(p,q)=(2,5)$.
 
-Modulo $5$, the left side is $p(p ^ 2+1)$ by Fermat's little theorem.
+Modulo $5$, the left side is $p(p^2+1)$ by Fermat's little theorem.
 For residues $0,\pm1,\pm2$ it takes the values $0,\pm2,0$, respectively.
-The corresponding values of $q(q ^ 2+3)$ are $0,\mp1,\mp1$. The only
+The corresponding values of $q(q^2+3)$ are $0,\mp1,\mp1$. The only
 common residue is $0$, which forces $5\mid q$, so $q=5$.
 
 Now $p^5<5(25+3)=140<3^5$, so $p=2$. This pair indeed works. $\square$

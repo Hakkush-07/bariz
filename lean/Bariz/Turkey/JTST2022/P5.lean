@@ -12,7 +12,9 @@ import Mathlib.Data.Fin.Tuple.Basic
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h2802498p24693155)
 
-Each of $n$ students writes one of $1,2,3$ on each of $29$ boards.
+## Restatement
+
+Each of $n$ students writes one of the numbers $1,2,3$ on each of $29$ boards.
 Any two students disagree on some board, and any three agree on some board.
 Find the largest possible value of $n$.
 

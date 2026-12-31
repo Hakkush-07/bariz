@@ -11,10 +11,13 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3804593p37635733)
 
-The incircle of triangle $ABC$ with center $I$ touches $BC,CA,AB$ at $D,E,F$.
-The circle through $A$ tangent to $BC$ at $D$ meets $DF,DE$ again at
-$F_1,E_1$. Let $T=BF_1\cap CE_1$ and let $U$ be the second intersection
-of $(DBF_1)$ and $(DCE_1)$. Prove $\angle BTA=\angle CTU$.
+## Restatement
+
+The incircle of triangle $ABC$, with center $I$, touches $BC,CA,AB$ at
+$D,E,F$, respectively. The circle through $A$ tangent to $BC$ at $D$ meets
+$DF,DE$ again at $F_1,E_1$, respectively. Let $T=BF_1\cap CE_1$ and let $U$
+be the second intersection of $(DBF_1)$ and $(DCE_1)$. Prove that
+$\angle BTA=\angle CTU$.
 
 ## Solution
 

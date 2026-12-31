@@ -13,18 +13,20 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3765168p37136465)
 
-In triangle $ABC$ take $D$ on the ray opposite to $AC$ with $AD=AB$.
-The perpendicular to $BD$ through $C$ meets $AB$ at $E$ and $BD$ at $K$.
-Let $M,N$ be the midpoints of $CD,BE$, respectively. Let $P,Q$ be the
-midpoints of the arcs $BC$ containing and excluding $A$, respectively.
-If $PM$ meets $QN$ at $L$, prove that $KL\perp MN$.
+## Restatement
+
+In a triangle $ABC$ with $AB\ne AC$, choose $D$ on the extension of $CA$
+beyond $A$ so that $AD=AB$. The perpendicular to $BD$ through $C$ meets
+$AB$ at $E$ and $BD$ at $K$. Let $M,N$ be the midpoints of $CD,BE$,
+respectively. Let $P,Q$ be the midpoints of the arcs $BC$ of $(ABC)$
+containing and excluding $A$, respectively. If $PM$ meets $QN$ at $L$,
+prove that $L$ lies on the line through $K$ perpendicular to $MN$.
 
 ## Solution
 
 Take $A$ as origin and denote position vectors by lower-case letters. Write $c=-td$
-with $t>0$. Then $b-d$ and $b+d$
-are perpendicular since $AB=AD$. Thus $e=tb$, and intersecting $BD$
-with $CE$ gives $k=m+n$, where $m=(1-t)d/2$ and $n=(1+t)b/2$.
+with $t>0$. Then $b-d$ and $b+d$ are perpendicular since $AB=AD$.
+Thus $e=tb$, and intersecting $BD$ with $CE$ gives $k=m+n$, where $m=(1-t)d/2$ and $n=(1+t)b/2$.
 
 The arc midpoints are antipodes. The internal and external angle bisectors
 at $A$ are parallel to $b-d$ and $b+d$, so $q$ is perpendicular to $b+d$

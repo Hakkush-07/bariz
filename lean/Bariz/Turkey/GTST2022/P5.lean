@@ -13,11 +13,11 @@ import Mathlib.Tactic.Ring
 
 ## Restatement
 
-Let $A,B,C$ be distinct points on a semicircle. The tangents at $A,B$
-meet the line of the diameter at $M,N$, respectively. The perpendiculars
-to the diameter through $A,B$ meet $NC,MC$ at $R,S$, respectively.
-If $RS$ meets the line of the diameter at $Z$, prove that $ZC$ is
-tangent to the semicircle.
+Let $A,B,C$ be distinct points on a semicircle with diameter $XY$.
+The tangents at $A,B$ meet the line $XY$ at $M,N$, respectively.
+The perpendiculars to $XY$ through $A,B$ meet $NC,MC$ at $R,S$,
+respectively. If $RS$ meets $XY$ at $Z$, prove that $ZC$ is tangent
+to the semicircle.
 
 ## Solution
 

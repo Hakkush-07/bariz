@@ -49,15 +49,6 @@ $$
 This is a fixed circle through $A$. In fact, it is the image of $(ABC)$
 under the homothety with center $A$ and ratio $1-a/(b+c)$. $\square$
 
-The original wording permits $D$ anywhere on line $BC$. For exterior
-points we must instead use $u=ac|t|$ and $v=ab|s|$. The same proof then
-replaces $b+c$ by $b\,\mathrm{sgn}(s)+c\,\mathrm{sgn}(t)$. A zero
-coefficient gives a line for finite points. Even when both loci are circles,
-they need not agree. For example, take $(a,b,c)=(3,5,4)$. For $-2/3<t<0$ the
-two points $E,F$ still lie on the segments, but the ratio is now $-2$,
-whereas for $0<t<1$ it is $2/3$. In each interval different lines $AD$
-give different conjugates, so a single circle cannot work for both.
-
 ## Formalization
 
 Here is the coordinate form of the first step. Put $U=c^2-u$, $V=b^2-v$,

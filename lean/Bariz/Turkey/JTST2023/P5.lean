@@ -10,7 +10,9 @@ import Mathlib.Tactic.Positivity
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3063104p27627652)
 
-Prove that for positive real numbers $a,b,c$,
+## Restatement
+
+Prove that for all positive real numbers $a,b,c$,
 $$
 \frac{a^4+1}{b^3+b^2+b}+\frac{b^4+1}{c^3+c^2+c}+\frac{c^4+1}{a^3+a^2+a}\ge 2.
 $$

@@ -11,6 +11,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3635507p35695160)
 
+## Restatement
+
 Let $O,H$ be the circumcenter and orthocenter of triangle $ABC$. Let $BE,CF$
 be the altitudes with $E\in AC$ and $F\in AB$. Let $S$ be the antipode of $A$
 on $(ABC)$ and let $ABA'C$ be a parallelogram. The circle with diameter $AH$
@@ -23,8 +25,7 @@ Proposed by bin_sherlo
 
 ## Solution
 
-We take $(AH)$ to mean the circle with diameter $AH$. We claim that
-the common point is the antipode of $O$ on $(OEF)$.
+We claim that the common point is the antipode of $O$ on $(OEF)$.
 
 Take $A=(0,1)$, $B=(b,0)$, $C=(c,0)$ and write $u=b+c$, $v=bc$. Then
 $$

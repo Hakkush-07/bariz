@@ -10,9 +10,11 @@ import Mathlib.Data.Fintype.Prod
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3734793p36720233)
 
-Some squares of a $100\times 2025$ chessboard contain a red or a white marble.
-No two squares containing marbles of the same color share a vertex or a side.
-Find the maximum number of marbles.
+## Restatement
+
+Each square of a $100\times 2025$ chessboard is either empty or contains
+one red or white marble. No two squares containing marbles of the same
+colour share a vertex or a side. Find the maximum number of marbles.
 
 ## Solution
 
@@ -20,7 +22,7 @@ Find the maximum number of marbles.
 
 On a $2m\times n$ board, group consecutive rows in pairs and do the same for the
 columns, leaving the last column alone if $n$ is odd. Any two squares in the same
-block touch, so each block contains at most one marble of each color. This gives
+block touch, so each block contains at most one marble of each colour. This gives
 at most $2m\lceil n/2\rceil$ marbles.
 
 Fill the first, third, fifth, and every subsequent odd column, alternating red

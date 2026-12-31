@@ -11,16 +11,21 @@ import Mathlib.Tactic.Ring
 /-!
 # Turkey Olympic Revenge 2024, Problem 2
 
-Proposed by Deniz Can Karaçelebi.
-
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3373538p31408041)
 
-Three noncollinear points $A,B,C$ are marked. Ege may reflect a marked point
-about another, intersect two lines determined by four distinct marked points,
-or mark the center of the spiral similarity taking $XY$ to $ZT$, where
-$X,Y,Z,T$ are four distinct marked points which do not form a parallelogram.
+## Restatement
 
-Can Ege always mark the circumcenter of $ABC$? What about the incenter?
+Three noncollinear points $A,B,C$ are marked in the plane. In each move,
+Ege may mark the reflection of a marked point about another marked point
+or the intersection of two nonparallel lines determined by four distinct
+marked points. Given four distinct marked points $X,Y,Z,T$ that do not
+form a parallelogram, Ege may also mark the center of the spiral similarity
+taking $X$ to $Z$ and $Y$ to $T$.
+
+Can Ege always mark the circumcenter of triangle $ABC$ in finitely many
+moves? What about the incenter?
+
+Proposed by Deniz Can Karaçelebi
 
 ## Solution
 

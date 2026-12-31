@@ -16,6 +16,7 @@ class ProofTests(unittest.TestCase):
         self.path.parent.mkdir(parents=True)
         self.path.write_text(
             "/-!\n[AoPS](https://artofproblemsolving.com/community/c6h12p34)\n"
+            "## Restatement\n\nFind all\npositive integers $n$.\n\nProposed by Ada\n\n"
             "## Solution\n\nFirst proof.\n\n## Formalization\n\nAnother argument.\n-/"
         )
 
@@ -26,6 +27,7 @@ class ProofTests(unittest.TestCase):
         self.assertEqual([c.args[0] for c in run.call_args_list],
                          [["lake", "build"], ["lake", "lean", "Check.lean"]])
         proof = load_proofs(self.root)["c6h12p34"]
+        self.assertEqual(proof.restatement, "Find all positive integers $n$.\n\nProposed by Ada")
         self.assertEqual(proof.solution, "First proof.")
         self.assertIn("Another argument.", proof.source)
         self.path.write_text(proof.source + "\n-- edited")
@@ -39,6 +41,15 @@ class ProofTests(unittest.TestCase):
         self.path.with_name("P2.lean").write_text(self.path.read_text())
         with self.assertRaisesRegex(ValueError, "unique AoPS"):
             verify(self.root)
+
+    def test_public_statement_required_before_build(self):
+        source = self.path.read_text()
+        for heading in ("", "## Restatement\n\n"):
+            with self.subTest(heading=heading):
+                self.path.write_text(source.partition("## Restatement")[0] + heading +
+                                     "## Solution\n\nProof.\n-/")
+                with self.assertRaisesRegex(ValueError, "reviewed problem statement"):
+                    verify(self.root)
 
     def test_typeset_prose_escapes_html_and_preserves_tex(self):
         blocks = list(solution_blocks("**Claim.** $a<b$\nby *symmetry*. <script>"))

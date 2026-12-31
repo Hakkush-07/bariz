@@ -10,7 +10,9 @@ import Mathlib.Tactic.Positivity
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3222139p29485862)
 
-Let $m,n$ be relatively prime positive integers. Prove that
+## Restatement
+
+Let $m,n$ be distinct relatively prime positive integers. Prove that
 $$
 \frac{n^4+m}{m^2+n^2},\qquad \frac{n^4-m}{m^2-n^2}
 $$

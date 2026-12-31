@@ -13,8 +13,10 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3279888p30201481)
 
-Let $S$ be a set of twelve numbers. What is the maximum number of ordered pairs
-$(a,b)\in S^2$ for which $b/a$ is a prime number?
+## Restatement
+
+Let $S$ be a set of $12$ real numbers. What is the maximum possible number of
+ordered pairs $(a,b)\in S^2$ such that $a\ne0$ and $b/a$ is a prime number?
 
 ## Solution
 

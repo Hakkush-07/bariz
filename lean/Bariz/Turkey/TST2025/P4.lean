@@ -10,18 +10,19 @@ import Mathlib.Data.Nat.ModEq
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3529922p34307793)
 
-Let $a,b,c$ be pairwise coprime positive integers with $a>bc$. For positive integers
-$m<n$, call $m$ a *grandson* of $n$ if from every pile of stones of masses $a,b,c$
-with total mass $n$, we can remove some stones to leave a pile of mass $m$.
-Find the greatest positive integer with no grandsons.
+## Restatement
+
+Let $a,b,c$ be pairwise coprime positive integers with $a>bc$. For positive
+integers $m<n$, call $m$ a grandson of $n$ if every pile of stones of total
+mass $n$, each stone having mass $a$, $b$ or $c$, contains a collection of
+stones of total mass $m$. Find the greatest positive integer with no grandsons.
 
 ## Solution
 
 **Answer.** $abc$.
 
-We prove that this holds even without the assumption $a>bc$. Consider three piles of
-mass $abc$,
-each made of stones of just one kind. A grandson would be divisible by $a,b,c$,
+We prove that this holds even without the assumption $a>bc$. Consider three piles
+of mass $abc$, each made of stones of just one kind. A grandson would be divisible by $a,b,c$,
 hence by $abc$, which is impossible.
 
 For $n>abc$, the Chinese remainder theorem gives a target $m$ with

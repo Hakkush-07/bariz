@@ -10,7 +10,9 @@ import Mathlib.Tactic.Positivity
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h2752323p24036781)
 
-Find all pairs of positive integers $(m,n)$ for which both $3n^2/m$ and
+## Restatement
+
+Find all pairs of positive integers $(m,n)$ for which both $\frac{3n^2}{m}$ and
 $\sqrt{n^2+m}$ are integers.
 
 ## Solution

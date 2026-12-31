@@ -13,6 +13,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3221904p29483121)
 
+## Restatement
+
 Prove that there are infinitely many positive integers $k$ for which
 $$
 \frac{n^2+m^2}{m^4+n}=k

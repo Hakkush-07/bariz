@@ -11,15 +11,21 @@ import Mathlib.Tactic.Push
 /-!
 # Turkey Olympic Revenge 2024, Problem 6
 
-Proposed by Mehmet Can Baştemir and Deniz Can Karaçelebi.
-
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3373556p31408126)
 
-Azer starts at $0$ with a full tank of capacity $2^n$ and drives to the
-right, using a unit of fuel per unit of distance. He can stop at any positive
-integer to refill. If he stops at a station with $k$ thieves, his capacity
-is divided by $2^k$ before he refills. What is the minimum number of thieves
-needed to make him run out of fuel, regardless of his choices?
+## Restatement
+
+Let $n$ be a positive integer. Azer starts at $0$ on the number line with
+a full tank of capacity $2^n$ and drives to the right, using one unit of
+fuel per unit of distance. There is a gas station at every positive integer.
+Azer may pass a station or stop there to refill his tank. If he stops at
+a station with $k$ thieves, the tank's capacity is divided by $2^k$ before
+he fills it.
+
+What is the minimum number of thieves that can be placed at the stations
+to make Azer run out of fuel regardless of where he stops?
+
+Proposed by Mehmet Can Baştemir and Deniz Can Karaçelebi
 
 ## Solution
 

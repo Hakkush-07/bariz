@@ -12,6 +12,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3566392p34801690)
 
+## Restatement
+
 Find all triples of positive real numbers $(a,b,c)$ satisfying
 $$
 \begin{aligned}

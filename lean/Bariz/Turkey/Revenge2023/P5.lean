@@ -13,16 +13,20 @@ import Mathlib.Tactic.ByContra
 /-!
 # Turkey Olympic Revenge 2023, Problem 5
 
-Proposed by Emre Osman.
-
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3027453p27229812)
 
-There are ten cups with ten pebbles each. In each round $B$ takes one
-pebble from each remaining cup and redistributes these pebbles as $A$
-requests. Then $B$ announces the number of pebbles in each cup, destroys
-the empty cups and secretly interchanges two remaining cups. Player $A$
-cannot see the cups. What is the largest number of cups $A$ can guarantee
-to destroy in finitely many rounds?
+## Restatement
+
+Players $A$ and $B$ play a game with ten cups, each containing ten pebbles.
+Player $A$ cannot see the cups. In each round $B$ takes one pebble from
+each remaining cup and redistributes these pebbles as $A$ requests. Then
+$B$ announces the number of pebbles in each cup, destroys the empty cups
+and secretly interchanges two remaining cups.
+
+What is the largest number of cups that $A$ can guarantee will be
+destroyed in finitely many rounds?
+
+Proposed by Emre Osman
 
 ## Solution
 

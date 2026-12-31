@@ -11,6 +11,8 @@ import Mathlib.Tactic.LinearCombination
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h2802965p24699184)
 
+## Restatement
+
 Find all pairs of integers $(a,b)$ such that
 $$
 a^7(a-1)=19b(19b+2).

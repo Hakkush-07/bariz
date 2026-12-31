@@ -12,10 +12,14 @@ import Mathlib.Data.Fintype.Powerset
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3319012p30687895)
 
-Aslı places a red ball in each of $100$ of the $207$ numbered boxes and a
-white ball in each remaining box. Zehra writes down $N$ pairs $(i,j)$,
-$1\le i\le j\le207$. Aslı then tells her for each pair whether the two
-colors agree. Find the least $N$ for which Zehra can always recover all colors.
+## Restatement
+
+There are $207$ boxes numbered $1$ through $207$. Aslı puts a red ball in
+each of $100$ boxes and a white ball in each remaining box. Zehra writes
+down $N$ pairs $(i,j)$ with $1\le i\le j\le207$. For each pair, Aslı
+then tells her whether the balls in boxes $i$ and $j$ have the same color.
+Find the least $N$ for which Zehra can always determine the color of
+every ball.
 
 ## Solution
 

@@ -16,6 +16,8 @@ import Mathlib.Algebra.Polynomial.Roots
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3635506p35695156)
 
+## Restatement
+
 Let $\sigma(m)$ be the sum of the positive integer divisors of $m$. Find all
 polynomials $P$ with positive integer coefficients for which there exist a
 polynomial $Q\not\equiv\pm1$ with integer coefficients and a polynomial $R$

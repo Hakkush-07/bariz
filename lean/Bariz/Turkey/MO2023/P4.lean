@@ -15,10 +15,16 @@ import Mathlib.Tactic.Linarith
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3221908p29483150)
 
-Initially the $31$ unit vectors are written on a board. In each move we choose
-two vectors on the board and add their sum to the board. Find the minimum
-number of moves needed to obtain all $31$ vectors with a zero in one place and
-ones everywhere else.
+## Restatement
+
+Initially the $31$ tuples
+$$
+(1,0,\ldots,0),\quad(0,1,\ldots,0),\quad\ldots,\quad(0,0,\ldots,1)
+$$
+are written on a board. In each move we choose two tuples on the board
+and write down their sum, adding corresponding entries. What is the
+minimum number of moves needed to obtain all $31$ tuples with one
+entry equal to $0$ and all other entries equal to $1$?
 
 ## Solution
 

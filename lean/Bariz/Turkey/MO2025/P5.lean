@@ -11,11 +11,14 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3733856p36709957)
 
-In triangle $ABC$ let $D,E,F$ be the feet of the altitudes from $A,B,C$
-and let $H$ be the orthocenter. A line through $H$ meets $EF,FD,DE$ at
-$X,Y,Z$, respectively. Let $A_1$ be the second intersection of the circles
-$XBF$ and $XCE$. Define $B_1$ from $YCD,YAF$ and $C_1$ from $ZAE,ZBD$
-in the same way. Prove that $A_1D,B_1E,C_1F$ are concurrent.
+## Restatement
+
+In triangle $ABC$, let $D,E,F$ be the feet of the altitudes from
+$A,B,C$, respectively, and let $H$ be the orthocenter. A line through $H$
+meets $EF,FD,DE$ at $X,Y,Z$, respectively. The circles $(XBF)$ and $(XCE)$
+meet again at $A_1$, the circles $(YCD)$ and $(YAF)$ meet again at $B_1$,
+and the circles $(ZAE)$ and $(ZBD)$ meet again at $C_1$. Prove that
+$A_1D,B_1E,C_1F$ are concurrent.
 
 ## Solution
 

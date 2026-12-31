@@ -13,6 +13,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3822395p37946472)
 
+## Restatement
+
 Triangle $ABC$ is right-angled at $A$. Points $P,Q$ satisfy
 $$
 \angle BPA=\angle BPC=90^\circ+\angle ABC,\qquad

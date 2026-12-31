@@ -11,11 +11,14 @@ import Mathlib.Data.Fin.VecNotation
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3566386p34801615)
 
+## Restatement
+
 Let $n$ be a positive integer. Aslı and Zehra play on an $n\times n$ board
-that initially holds $10n^2$ stones. Aslı chooses a row or column containing
-two squares with different numbers of stones. Zehra redistributes the stones
-in that line so that the numbers in any two of its squares differ by at most
-one. At least one square must change.
+that initially holds $10n^2$ stones. In each move, Aslı chooses a row or
+column containing two squares with different numbers of stones. Zehra
+redistributes the stones in that line so that the numbers in any two of
+its squares differ by at most one. The number of stones must change in
+at least one square.
 
 For which $n$ can Aslı guarantee that all squares have the same number of
 stones after finitely many moves, regardless of the initial distribution?
@@ -25,7 +28,7 @@ stones after finitely many moves, regardless of the initial distribution?
 **Answer.** $n=1,2$.
 
 For any positive integer $m$, with $mn^2$ stones Aslı can guarantee a win
-exactly when $n=1$ or $n=2$. The original problem takes $m=10$.
+exactly when $n=1$ or $n=2$. Here $m=10$.
 A single square is already equalized.
 
 **Case 1.** On a $2\times 2$ board, Aslı first balances both rows, skipping any row
@@ -39,8 +42,7 @@ change a square, she has to swap the entries. Both columns now sum to $2m$.
 Balancing each column gives $m$ stones per square in at most five moves overall.
 
 **Case 2.** For $n\ge 3$, put $m-1$ and $m+1$ in two squares in different rows and
-columns
-and $m$ everywhere else. Any eligible row contains exactly one exceptional
+columns and $m$ everywhere else. Any eligible row contains exactly one exceptional
 square. Zehra swaps it with an entry of $m$ in a column containing neither
 exception. Such a column exists, and the new row is balanced. The exceptions
 still lie in different rows and columns. The same response works for a column

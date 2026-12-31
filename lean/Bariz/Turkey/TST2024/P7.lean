@@ -13,9 +13,12 @@ import Mathlib.Tactic.IntervalCases
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3279870p30201262)
 
+## Restatement
+
 Let $r\ge 2$ be an integer. Each positive integer is painted in one of $r$ colors.
-For every positive integer $n$, the numbers of divisors of $n$ of any two colors
-differ by at most one. Find all possible values of $r$.
+For every positive integer $n$ and any two colors, the numbers of positive
+divisors of $n$ painted in those colors differ by at most one. Find all
+possible values of $r$.
 
 ## Solution
 

@@ -17,7 +17,7 @@ import Mathlib.Tactic.Ring
 ## Restatement
 
 A polynomial of degree $d$ with real coefficients has at least $d$
-coefficients equal to $1$ and all its roots are real, counted with
+coefficients equal to $1$ and $d$ real roots counted with
 multiplicity. What is the largest possible value of $d$?
 
 ## Solution

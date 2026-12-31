@@ -13,9 +13,12 @@ import Mathlib.Tactic.Linarith
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3804591p37635680)
 
-Balls numbered from $1$ to $n$ are arranged in a line. If the last ball
-has label $k$, Aslı takes the ball in position $k$ and puts it at the end.
-She stops when $k=n$. What is the maximum number of moves?
+## Restatement
+
+A row of $n$ balls is numbered from $1$ to $n$ in some order. If the last ball
+has label $k<n$, Aslı takes the ball in position $k$, counting from the front,
+and moves it to the end of the row. She repeats this until the last ball has
+label $n$. What is the maximum possible number of moves?
 
 ## Solution
 

@@ -15,9 +15,14 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3804581p37635566)
 
-An infinite integer sequence satisfies
-$$a_n+a_{n+1}x+\cdots+a_{n+33}x^{33}=0\quad\text{at }x=a_{n+34}$$
-for every $n\ge1$. Given that $2026$ occurs, determine all possible $a_1$.
+## Restatement
+
+Let $a_1,a_2,\ldots$ be an infinite sequence of integers. For every $n\ge1$,
+the number $a_{n+34}$ is a root of the polynomial
+$$
+P_n(x)=a_{n+33}x^{33}+\cdots+a_{n+1}x+a_n.
+$$
+Given that $2026$ occurs in the sequence, find all possible values of $a_1$.
 
 ## Solution
 

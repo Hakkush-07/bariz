@@ -20,10 +20,6 @@ Prove that $RN=RL$.
 
 ## Solution
 
-**Note.** We use the correction in the AoPS discussion. The quadrilateral
-is inscribed in a circle. The assertion can fail for a quadrilateral
-circumscribed about a circle.
-
 Take complex coordinates with the circumcenter of $ABCD$ as origin.
 Write $u=p-k$, $v=q-k$, $r'=r-k$. We first show
 $$

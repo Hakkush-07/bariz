@@ -16,6 +16,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3566373p34801452)
 
+## Restatement
+
 Find the minimum value of
 $$
 f(x,y,z)=\frac{x^3+1}{(y-1)(z+1)}+\frac{y^3+1}{(z-1)(x+1)}

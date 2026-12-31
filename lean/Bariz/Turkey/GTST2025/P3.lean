@@ -17,12 +17,15 @@ import Mathlib.Tactic.IntervalCases
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3496647p33954182)
 
-For a positive integer $n$, let $S_n$ be the set of positive integers at most $n$
-and coprime to $n$. Let $f(n)$ be the smallest positive number of parts in a partition
-of $S_n$ into arithmetic progressions.
+## Restatement
 
-Prove that there are infinitely many pairs $(a,b)$ with $a,b>2025$, $a\mid b$
-and $f(a)\nmid f(b)$.
+For a positive integer $n$, let $S_n$ be the set of positive integers
+at most $n$ and coprime to $n$. Let $f(n)$ be the least number of
+arithmetic progressions into which $S_n$ can be partitioned.
+A single term counts as an arithmetic progression.
+
+Prove that there are infinitely many pairs of integers $(a,b)$ with
+$a,b>2025$, $a\mid b$ and $f(a)\nmid f(b)$.
 
 ## Solution
 

@@ -15,7 +15,9 @@ import Mathlib.Algebra.Group.Fin.Basic
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h2751589p24027897)
 
-In a school of $2021$ students each student has exactly $k$ friends.
+## Restatement
+
+In a school of $2021$ students, each student has exactly $k$ friends.
 No three students are pairwise friends. Find the maximum possible $k$.
 
 ## Solution

@@ -16,9 +16,12 @@ import Mathlib.Tactic.NormNum
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3822401p37946493)
 
-Let $T$ be the sum of $33$ numbers in $[0,1]$. Suppose that for every such
-list with sum $T$ we can split it into two groups of sums at most $5$ and
-$15$, respectively. Find the greatest possible $T$.
+## Restatement
+
+Let $T$ be the sum of $33$ real numbers in $[0,1]$. Suppose that every
+list of $33$ such numbers with sum $T$ can be split into two groups
+whose sums are at most $5$ and $15$, respectively.
+Find the greatest possible value of $T$.
 
 ## Solution
 

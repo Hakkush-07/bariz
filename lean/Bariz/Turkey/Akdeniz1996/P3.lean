@@ -16,15 +16,17 @@ import Mathlib.Tactic.Ring
 
 Let $x>2$ be real. Bob writes $1,x,x^2,\ldots,x^{1996}$ on $1997$ labels,
 one number per label, and puts each label in one of his two pockets.
-Prove that the two sums cannot be equal.
+Prove that the sum of the numbers in one pocket cannot equal the sum
+of the numbers in the other.
 
 ## Solution
 
-The pocket containing $x^{1996}$ wins. Indeed, for any $n\ge 0$ and $x\ge 2$,
+The pocket containing $x^{1996}$ has the larger sum. Indeed, for any
+$n\ge 1$ and $x\ge 2$,
 $$
 1+x+\cdots+x^{n-1}<x^n.
 $$
-This follows by induction, since adding $x^n$ gives a sum less than
+This holds for $n=1$. For the induction step, adding $x^n$ gives a sum less than
 $2x^n\le x^{n+1}$. $\square$
 -/
 

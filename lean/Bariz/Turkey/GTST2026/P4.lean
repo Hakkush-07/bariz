@@ -17,9 +17,14 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3765167p37136444)
 
+## Restatement
+
 Let $x_1,\ldots,x_{1001}$ be real numbers in $[0,1]$, with indices taken
 cyclically. Find the maximum of
-$$\sum_i x_i-\sum_i x_i x_{i+1}-\sum_i x_i x_{i+2}.$$
+$$
+\sum_{i=1}^{1001} x_i-\sum_{i=1}^{1001} x_i x_{i+1}
+-\sum_{i=1}^{1001} x_i x_{i+2}.
+$$
 
 ## Solution
 

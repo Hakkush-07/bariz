@@ -21,9 +21,6 @@ tangent to the incircle of $ABC$.
 
 ## Solution
 
-The archived statement says “tangent to the incenter”. The intended
-object is the incircle.
-
 Take $A$ as origin and $\overrightarrow{AB},\overrightarrow{AC}$ as
 basis, with side length $1$. Write $X=(b,a)$, where $a+b=1$ and
 $a,b>0$. Since $CY,BZ$ are parallel to $AX$,

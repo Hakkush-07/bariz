@@ -20,14 +20,6 @@ $\angle PBC=\angle CDQ$. Prove that $(APQ)$ is tangent to $AB$.
 
 ## Solution
 
-The notation for $AC$ is incomplete in the archived statement. The angle
-condition alone can give two choices on the ray. For example, in the unit square
-$A=(0,0)$, $B=(1,0)$, $C=(1,1)$, $D=(0,1)$, take
-$P=(6/5,3/5)$. Both $Q=(3/4,3/4)$ and $Q=(3/2,3/2)$ give the required
-angle, whose tangent is $1/3$. The circle through $A,P$ tangent to $AB$
-at $A$ has equation $x^2+y^2=3y$, so only the latter point works.
-This is why we take $Q$ beyond $C$.
-
 By cyclicity, $\angle PAQ=\angle PBC=\angle CDQ$. Also
 $\angle ABP=\angle QDA$ since $AB\parallel CD$ and $BC\parallel AD$,
 and $\angle APB=\angle ACB=\angle QAD$. Thus

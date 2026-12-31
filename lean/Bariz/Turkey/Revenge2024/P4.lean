@@ -11,9 +11,11 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3373541p31408074)
 
+## Restatement
+
 The tangents to the circumcircle $\Gamma$ of triangle $ABC$ at $B,C$ meet
 at $E$. Let $F$ be a point on line $BC$ outside the segment $BC$, and $G$
-the midpoint of $EF$. Lines $GB,GC$ meet $\Gamma$ again at $I,H$ respectively.
+the midpoint of $EF$. Lines $GB,GC$ meet $\Gamma$ again at $I,H$, respectively.
 Let $M$ be the midpoint of $BC$. Prove that $F,I,H,M$ lie on a circle.
 
 Proposed by Mehmet Can Baştemir

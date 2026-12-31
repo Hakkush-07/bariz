@@ -7,6 +7,8 @@ public import Mathlib.Basic.Real.Basic
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3063103p27627649)
 
+## Restatement
+
 Find all nondecreasing functions $f:\mathbb R\to\mathbb R$ satisfying
 $$
 f(x+f(x))=f(-x)

@@ -13,9 +13,9 @@ import Mathlib.Data.Fintype.Card
 
 ## Restatement
 
-For each integer $1\le l\le 99$, there is a student in a school with exactly $l$
-friends. No three students are pairwise friends. What is the smallest possible
-number of students in the school?
+For each integer $\ell$ from $1$ to $99$, a school has a student with
+exactly $\ell$ friends. No three students are pairwise friends.
+What is the smallest possible number of students in the school?
 
 ## Solution
 

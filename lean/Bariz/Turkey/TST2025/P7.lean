@@ -14,8 +14,10 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3529932p34307949)
 
+## Restatement
+
 Two circles $\omega_1,\omega_2$ with centers $O_1,O_2$ are internally tangent to
-$\omega$ at $A,B$ respectively. They meet at $X,Y$, with $X$ on the line $AB$.
+$\omega$ at $A,B$, respectively. They meet at $X,Y$, with $X$ on the line $AB$.
 The common external tangent closer to $Y$ touches $\omega_1,\omega_2$ at $K,L$.
 Let $AK$ meet $\omega$ again at $P$, and let $(PKL)$ meet $\omega$ again at $S$.
 Let $Q$ be the circumcenter of $AKL$ and $R=SQ\cap O_1O_2$. Prove that

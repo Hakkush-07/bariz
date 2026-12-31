@@ -15,7 +15,7 @@ import Mathlib.Tactic.Ring
 ## Restatement
 
 Points $A,B,K,L,X$ lie in that order on a circle $\Gamma$ with equal arcs
-$BK$ and $KL$. The circle through $A$ tangent to $BK$ at $B$ meets segment
+$\widehat{BK}$ and $\widehat{KL}$. The circle through $A$ tangent to $BK$ at $B$ meets segment
 $KX$ at $P,Q$. The circle through $A$ tangent to $BL$ at $B$ meets segment
 $BX$ again at $T$. Prove that $\angle PTB=\angle XTQ$.
 

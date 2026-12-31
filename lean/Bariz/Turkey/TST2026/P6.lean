@@ -13,6 +13,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3804651p37636645)
 
+## Restatement
+
 Find all functions $f:\mathbb R_{>0}\to\mathbb R_{>0}$ satisfying
 $$f(x+yf(x))=f(f(x))f(x^2+y)\qquad(x,y>0).$$
 

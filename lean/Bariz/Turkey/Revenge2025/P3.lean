@@ -11,16 +11,19 @@ import Mathlib.Tactic.Ring
 /-!
 # Turkey Olympic Revenge 2025, Problem 3
 
-Proposed by Deniz Can Karacelebi.
-
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3636110p35703852)
+
+## Restatement
 
 Is there a bijection $g:\mathbb R\to\mathbb R$ for which the only function
 $f:\mathbb R\to\mathbb R$ satisfying the following conditions is $f(x)=x$?
 
-1. For every $x\in\mathbb R$, there is an integer $\ell$ such that
-   $f(x+1)=f(x)+2\ell+1$.
-2. $g^{-1}(f(g(x+1)))-g^{-1}(f(g(x)))=1$ for every $x\in\mathbb R$.
+i) For every $x\in\mathbb R$, there is an integer $\ell$ such that
+$f(x+1)=f(x)+2\ell+1$.
+
+ii) $g^{-1}(f(g(x+1)))-g^{-1}(f(g(x)))=1$ for every $x\in\mathbb R$.
+
+Proposed by Deniz Can Karacelebi
 
 ## Solution
 

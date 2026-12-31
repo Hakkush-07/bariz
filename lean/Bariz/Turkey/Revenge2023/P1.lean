@@ -8,9 +8,9 @@ import Mathlib.Tactic.Ring
 /-!
 # Turkey Olympic Revenge 2023, Problem 1
 
-Proposed by Kaan Bilge.
-
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3027077p27225698)
+
+## Restatement
 
 Find all real numbers $c$ for which there is a function $f:\mathbb R\to\mathbb R$
 satisfying
@@ -18,6 +18,8 @@ $$
 (f(x)+1)(f(y)+1)=f(x+y)+f(xy+c)
 $$
 for all real $x,y$.
+
+Proposed by Kaan Bilge
 
 ## Solution
 

@@ -18,8 +18,11 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h2983566p26754341)
 
+## Restatement
+
 Let $a_1,\ldots,a_{2022}$ be nonnegative real numbers with sum $1$.
-Find the maximum number of ordered pairs $(i,j)$ such that
+Find the maximum number of ordered pairs $(i,j)$ with $1\le i,j\le 2022$
+satisfying
 $$
 a_i^2+a_j\ge\frac 1{2021}.
 $$

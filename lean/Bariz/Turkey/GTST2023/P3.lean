@@ -24,10 +24,6 @@ $$
 
 **Answer.** $-8$.
 
-The archived statement ends in $-4/(yz)$. With $x=y=1$ the first inequality
-holds, yet $z^2-4z-4/z$ tends to $-\infty$ as $z\to0^+$. We use $-4/(xy)$
-as the last term.
-
 Put $a=xy$ and $b=yz$. The expression becomes
 $$
 E=ab^2+\frac{4b}{a}-8b-\frac4a.

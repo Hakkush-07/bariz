@@ -9,9 +9,12 @@ import Mathlib.Tactic.NormNum
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3822396p37946475)
 
-A set of $n$ integers is beautiful if their residues modulo $n$ are all
-distinct. Find all positive $n$ for which both $\{a_1,\ldots,a_n\}$ and
-$\{a_1,2a_2,\ldots,na_n\}$ can be beautiful.
+## Restatement
+
+A set of $n$ integers is beautiful if its elements have pairwise distinct
+residues modulo $n$. Find all positive integers $n$ for which there exist
+integers $a_1,\ldots,a_n$ such that both $\{a_1,\ldots,a_n\}$ and
+$\{a_1,2a_2,\ldots,na_n\}$ are beautiful.
 
 ## Solution
 

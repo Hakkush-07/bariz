@@ -19,8 +19,10 @@ import Mathlib.Tactic.Positivity
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3318987p30687437)
 
+## Restatement
+
 The real numbers on a $2024\times2024$ board sum to $2024$. The board is
-tiled with dominoes. For each domino Aslı replaces the two numbers by
+tiled with dominoes. For each domino, Aslı replaces the two numbers by
 their sum on one square of her choice and zero on the other. Find the
 largest $k$ for which Aslı can always make the sum in some row or column
 at least $k$, whatever the initial numbers and tiling.

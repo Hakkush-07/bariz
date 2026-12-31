@@ -13,6 +13,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3319001p30687815)
 
+## Restatement
+
 Two real sequences start with $a_0=40$, $b_0=41$ and satisfy
 $$
 a_{n+1}=a_n+\frac1{b_n},\qquad b_{n+1}=b_n+\frac1{a_n}

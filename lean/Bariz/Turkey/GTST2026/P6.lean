@@ -12,6 +12,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3765170p37136478)
 
+## Restatement
+
 Find all polynomials $P$ with integer coefficients such that
 $\gcd(n+P(m),mP(n))=1$ for every pair of coprime positive integers $m,n$.
 

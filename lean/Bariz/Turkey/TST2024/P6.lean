@@ -16,6 +16,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3279916p30201663)
 
+## Restatement
+
 Let $a_1,\ldots,a_n$ be real numbers, with indices taken cyclically. Put
 $b_i=a_i+\max(a_{i+1},a_{i+2})$. Find the least constant $\lambda$ such that
 $$

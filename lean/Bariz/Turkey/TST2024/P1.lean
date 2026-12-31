@@ -13,14 +13,17 @@ import Mathlib.Tactic.Ring
 /-!
 # Turkey Team Selection Test 2024, Problem 1
 
-Proposed by Hakan Karakuş.
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3279885p30201463) ·
 [Author's solutions](https://hakan-karakus.com/problems#2024-turkiye-tst-p1)
+
+## Restatement
 
 Let $I$ and $O$ be the incenter and circumcenter of a scalene triangle $ABC$.
 The line $AI$ meets the circumcircle again at $P$. The perpendicular to $AI$
 through $I$ meets $BC$ at $X$. Let $Y$ be the foot of the perpendicular from
 $X$ to $IO$. Prove that $A,P,X,Y$ are concyclic.
+
+Proposed by Hakan Karakuş.
 
 ## Solution
 

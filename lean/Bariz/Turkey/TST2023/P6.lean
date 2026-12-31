@@ -12,6 +12,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3041975p27390127)
 
+## Restatement
+
 Let $a,b,c,d$ be positive real numbers. Find the minimum value of
 $$
 \frac{(a^2+b^2+2c^2+3d^2)(2a^2+3b^2+6c^2+6d^2)}{(a+b)^2(c+d)^2}.

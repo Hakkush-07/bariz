@@ -13,11 +13,18 @@ import Mathlib.Order.Interval.Finset.Nat
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3804647p37636471) ·
 [Author's solution](https://hakan-karakus.com/problems#2026-turkiye-tst-p9)
 
-On a planet with finitely many cities some pairs are connected by
-one-way flights. Partition the cities into countries and designate a
-capital in each so that no two distinct cities of the same country are
-reachable from one another in either direction, while for any two
-capitals one can reach the other.
+## Restatement
+
+On a planet with finitely many cities, some pairs of cities are connected by
+one-way flights. Prove that the cities can be partitioned into countries,
+with one city in each country designated as its capital, so that both of
+the following conditions hold.
+
+(i) No city can be reached from a different city in the same country by a
+sequence of flights.
+
+(ii) For any two capitals, at least one can be reached from the other by a
+sequence of flights.
 
 ## Solution
 

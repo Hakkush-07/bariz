@@ -16,7 +16,8 @@ public import Mathlib.Data.Nat.Choose.Basic
 
 Let $n\ge29$. We are given a family of three-element subsets of
 $\{1,\ldots,n\}$, any two distinct members having at most one common
-element. A set is called nice if it contains no member of the family.
+element. A subset of $\{1,\ldots,n\}$ is nice if it contains no member
+of the family.
 Find the least $n$ for which, no matter how the family is chosen, every
 nice set of size $29$ can be enlarged by one element while remaining nice.
 
@@ -24,8 +25,7 @@ nice set of size $29$ can be enlarged by one element while remaining nice.
 
 **Answer.** $29+\binom{29}{2}+1=436$.
 
-We take $n\ge29$ so that a set of the required size can exist. More
-generally, let $A$ be a nice set of size $r$. If we cannot add an element
+Let $A$ be a nice set of size $r$. If we cannot add an element
 $x$ outside $A$, there must be a forbidden triple consisting of $x$ and
 a pair from $A$. Choose one such pair for each $x$ that we cannot add.
 No pair can be chosen twice, since two different triples would then have

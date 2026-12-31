@@ -14,9 +14,12 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3733852p36709947)
 
-For each $1\le i<j\le 2025$ write $1-|a_i-a_j|$ on one board and
-$|a_i+a_j|-1$ on another. Find all real tuples for which the two boards
-contain the same numbers with the same multiplicities.
+## Restatement
+
+Let $a_1,\ldots,a_{2025}$ be real numbers. For each $1\le i<j\le 2025$,
+write $1-|a_i-a_j|$ on the first board and $|a_i+a_j|-1$ on the second.
+Find all such $2025$-tuples for which the two boards contain the same
+numbers with the same multiplicities.
 
 ## Solution
 

@@ -20,7 +20,7 @@ app.jinja_env.globals.update(section_url=section_url, paper_url=paper_url, probl
 app.config["CATALOGUE_DATABASE"] = catalogue.DEFAULT_DB
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 24 * 60 * 60
 proofs = load_proofs()
-app.config["RESTATEMENTS"] = {key: p.restatement for key, p in proofs.items() if p.restatement}
+app.config["RESTATEMENTS"] = {key: p.restatement for key, p in proofs.items()}
 
 # Prepare the bundled catalogue on first use. Deployments build it once before starting workers.
 catalogue.ensure_ready(catalogue.DEFAULT_DB)

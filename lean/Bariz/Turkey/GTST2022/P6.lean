@@ -19,8 +19,8 @@ Let $x,y,z$ be positive real numbers satisfying $xyz=1$ and
 $$
 \frac yz(y-x^2)+\frac zx(z-y^2)+\frac xy(x-z^2)=0.
 $$
-Find the minimum of the sum of the largest and smallest of $x,y,z$
-divided by their median.
+Find the minimum possible ratio of the sum of the largest and smallest
+of $x,y,z$ to their median.
 
 ## Solution
 

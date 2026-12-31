@@ -8,6 +8,8 @@ public import Mathlib.Data.Fintype.Fin
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h2983559p26754313)
 
+## Restatement
+
 In a school of $101$ students, each student has at least one friend among
 the other students. Show that for each integer $1<n<101$, we can select
 $n$ students so that each has a friend among the other selected students.

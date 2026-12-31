@@ -18,10 +18,16 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3804726p37638167)
 
-Aslı writes integers on an $m$ by $n$ board, with no repetition within a row.
-Zehra and Aslı then alternately choose unchosen numbers, starting with Zehra.
-All cells with the chosen number are colored red on Zehra's turn and blue
-on Aslı's. How many all-blue rows can Aslı guarantee?
+## Restatement
+
+Aslı writes an integer in each cell of a board with $m$ rows and $n$ columns,
+with no repetition within a row. Zehra and Aslı then take turns choosing a
+number on the board that has not yet been chosen, starting with Zehra. Zehra
+colors all cells containing her chosen number red, and Aslı colors all cells
+containing hers blue.
+
+What is the largest number of entirely blue rows Aslı can guarantee by the
+time all the cells are colored?
 
 ## Solution
 

@@ -10,6 +10,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3566401p34801760)
 
+## Restatement
+
 Let $p$ and $q$ be primes. Prove that if $pq(p+1)(q+1)+1$ is a perfect
 square, then $pq+1$ is also a perfect square.
 

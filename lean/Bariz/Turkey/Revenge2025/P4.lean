@@ -11,15 +11,17 @@ import Mathlib.Tactic.Ring
 /-!
 # Turkey Olympic Revenge 2025, Problem 4
 
-Proposed by swynca and bin_sherlo.
-
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3635508p35695166)
+
+## Restatement
 
 Find all functions $f:\mathbb R^+\to\mathbb R^+$ satisfying
 $$
 f(x+yf(x))+f(x^2)=xf(x+1)+f(xy)
 $$
 for all positive real numbers $x,y$.
+
+Proposed by swynca and bin_sherlo
 
 ## Solution
 

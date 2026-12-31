@@ -14,7 +14,9 @@ import Mathlib.Data.List.Nodup
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3566388p34801668) ·
 [Author's solution](https://hakan-karakus.com/problems#2025-turkiye-jbmo-tst-p8)
 
-Label $1024$ distinct points on a circle with distinct real numbers. For an unmarked
+## Restatement
+
+Mark $1024$ points on a circle and label them with distinct real numbers. For an unmarked
 point $Q$ on the circle, a marked point $P$ is $Q$-good if its label is the largest
 on at least one of the two arcs from $Q$ to $P$. The score of $Q$ is the number of
 $Q$-good points. Find the greatest $k$ such that every labeling admits a $Q$ with

@@ -46,8 +46,10 @@
   {% if appearances and appearances[0].paper_url and (problem.local or appearances[0].topic) %}
     <a class="text-link" href="{{ appearances[0].paper_url }}">View paper {{ icon('external') }}</a>
   {% endif %}
-  {% if (problem.local and appearances) or (proof and proof.restatement) %}<span>Restated by Bariz</span>
-  {% elif problem.edited %}<span>Statement edited by Bariz</span>{% endif %}
+  {% if not path.startswith('turkey/') %}
+    {% if (problem.local and appearances) or proof %}<span>Restated by Bariz</span>
+    {% elif problem.edited %}<span>Statement edited by Bariz</span>{% endif %}
+  {% endif %}
 </footer>
 <script src="{{ url_for('static', filename='problem.js') }}"></script>
 {% endblock %}

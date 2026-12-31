@@ -25,8 +25,6 @@ $$
 
 ## Solution
 
-We have restored the cyclic subscripts in the archived statement.
-
 Let $D,E,F$ be the points of tangency of the incircle with $BC,CA,AB$
 and $M_A,M_B,M_C$ the midpoints of these sides. We claim that $H_BH_C$
 is the polar of $M_A$ with respect to the incircle.

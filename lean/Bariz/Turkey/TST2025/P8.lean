@@ -15,6 +15,8 @@ import Mathlib.Tactic.Positivity
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3529905p34307590)
 
+## Restatement
+
 Let $a_1,a_2,\ldots$ be positive real numbers and $s$ a positive integer. Set
 $$
 f_n(0)=\frac{a_1+\cdots+a_n}{n},\qquad

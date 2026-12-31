@@ -12,10 +12,10 @@ import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 ## Restatement
 
-Aslı distributes $1000$ balls among $30$ boxes as she wishes.
-Starting with Aslı, she and Zehra take turns removing one ball from
-any nonempty box. Whoever removes the last ball from a box wins that box.
-How many boxes can Aslı guarantee to win?
+Aslı distributes $1000$ balls among $30$ boxes as she wishes. Then Aslı
+and Zehra take turns removing one ball from any nonempty box, with Aslı
+going first. Whoever removes the last ball from a box wins that box.
+What is the greatest number of boxes Aslı can guarantee to win?
 
 ## Solution
 

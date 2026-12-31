@@ -11,6 +11,8 @@ import Mathlib.Tactic.NormNum.Prime
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h2800667p24671009)
 
+## Restatement
+
 Find all pairs of primes $(p,q)$ satisfying $2^p=2^{q-2}+q!$.
 
 ## Solution

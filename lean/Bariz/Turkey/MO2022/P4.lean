@@ -13,6 +13,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h2983568p26754346)
 
+## Restatement
+
 For which real numbers $a$ do there exist pairwise distinct real numbers $x,y,z$
 satisfying
 $$

@@ -8,6 +8,8 @@ import Mathlib.Data.ZMod.Basic
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h2983565p26754329)
 
+## Restatement
+
 Let $m,n,a,k$ be positive integers with $k>1$ such that
 $$
 5^m+63n+49=a^k.

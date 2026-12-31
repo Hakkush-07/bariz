@@ -9,6 +9,8 @@ import Mathlib.Tactic.Linarith
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3566371p34801436)
 
+## Restatement
+
 Find all positive integers $n$ for which there exist positive integers $k,\ell$
 such that
 $$

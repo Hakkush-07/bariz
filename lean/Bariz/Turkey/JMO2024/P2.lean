@@ -10,7 +10,9 @@ import Mathlib.Geometry.Euclidean.Triangle
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3466025p33505420)
 
-Let $P,Q$ be interior points of triangle $ABC$ satisfying
+## Restatement
+
+Let $P,Q$ be distinct interior points of triangle $ABC$ satisfying
 $\angle APB = \angle AQC$ and $\angle APC = \angle AQB$.
 The circumcircle of $APQ$ meets the lines $AB$ and $AC$ again at $K$ and $L$,
 respectively. Prove that $B,C,L,K$ are concyclic.

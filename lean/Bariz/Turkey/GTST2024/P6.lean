@@ -12,10 +12,14 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3254480p29882954)
 
+## Restatement
+
 Two circles $\omega_1,\omega_2$ intersect at $X,Y$. Their common tangents
-touch them at $A,C$ and $B,D$, respectively. Reflect $Y$ in $AC$ to get $Z$.
-Let $BC$ meet $\omega_1$ again at $K$ and $AD$ meet $\omega_2$ again at $L$.
-Prove that the tangents at $K$ and $L$ meet on $XZ$.
+$AC$ and $BD$ touch $\omega_1$ at $A,B$ and $\omega_2$ at $C,D$,
+respectively. Reflect $Y$ across $AC$ to obtain $Z$. Let $BC$ meet
+$\omega_1$ again at $K$ and $AD$ meet $\omega_2$ again at $L$.
+Prove that the tangents to $\omega_1$ at $K$ and to $\omega_2$ at $L$
+meet on $XZ$.
 
 ## Solution
 

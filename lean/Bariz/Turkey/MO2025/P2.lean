@@ -13,9 +13,12 @@ import Mathlib.Data.ZMod.Basic
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3733884p36710229)
 
-An $m\times n$ board is tiled by $1\times 2$ and $2\times 1$ dominoes. Color the
-horizontal dominoes red and the vertical ones blue. Prove that the number of
-unit edges separating red and blue squares is even.
+## Restatement
+
+Let $m,n$ be positive integers. An $m\times n$ board is tiled by $1\times 2$
+and $2\times 1$ dominoes. Colour the horizontal dominoes red and the vertical
+ones blue. Prove that the number of unit edges separating red and blue squares
+is even.
 
 ## Solution
 
@@ -23,7 +26,7 @@ In fact every cut between two consecutive rows or columns contributes an even
 number. Count the red squares in the two rows bordering a horizontal cut.
 Their total is even because each horizontal domino contributes two. A pair
 of squares across the cut contributes one to this count exactly when its
-colors differ, so the number of changes is even. For a vertical cut, count
+colours differ, so the number of changes is even. For a vertical cut, count
 blue squares in the two columns instead. $\square$
 -/
 

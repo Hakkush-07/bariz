@@ -16,15 +16,18 @@ import Mathlib.Tactic.Ring
 /-!
 # Turkey JBMO Team Selection Test 2026, Problem 2
 
-Proposed by Hakan Karakuş.
-
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3822399p37946488) ·
 [Author's solution](https://hakan-karakus.com/problems#2026-turkiye-jbmo-tst-p2)
 
-The balls numbered $1$ through $2026$ are distributed into $1013$ bags of two.
-Aslı colors one ball in each bag blue and the other red. If the blue and red
-sums are $M,K$, find the least integer $N$ for which she can always achieve
-$|M-K|\le N$.
+## Restatement
+
+Balls numbered $1$ through $2026$ are distributed among $1013$ bags,
+two balls in each bag. Aslı colors one ball in each bag blue and the
+other red. Let $M$ and $K$ be the sums of the numbers on the blue and
+red balls, respectively. Find the least integer $N$ such that, however
+the balls are distributed, Aslı can color them so that $|M-K|\le N$.
+
+Proposed by Hakan Karakuş.
 
 ## Solution
 

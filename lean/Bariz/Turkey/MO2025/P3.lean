@@ -9,16 +9,18 @@ import Mathlib.Tactic.Ring
 /-!
 # Turkey Mathematical Olympiad 2025, Problem 3
 
-Proposed by Hakan Karakuş.
-
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3733876p36710183) ·
 [Author's solution](https://hakan-karakus.com/problems#2025-turkiye-national-p3)
+
+## Restatement
 
 Given $a,b\in\mathbb R$, find all functions $f:\mathbb R\to\mathbb R$ satisfying
 $$
 f(x+f^{100}(y)+a)=y+f^{2025}(x)+b
 $$
-for all real $x,y$, where the superscripts denote iteration.
+for all real $x,y$, where $f^k$ denotes the $k$-fold composition of $f$ with itself.
+
+Proposed by Hakan Karakuş.
 
 ## Solution
 

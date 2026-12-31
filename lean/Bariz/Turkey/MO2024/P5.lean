@@ -11,6 +11,8 @@ import Mathlib.Tactic.Linarith
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3463949p33476815)
 
+## Restatement
+
 Find all functions $f:\mathbb R_{>0}\to\mathbb R_{>0}$ such that for all $x,y,z>0$,
 $$
 \left\{\frac{f(x)}{f(y)}\right\}+\left\{\frac{f(y)}{f(z)}\right\}

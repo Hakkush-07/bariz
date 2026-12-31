@@ -15,11 +15,14 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3822397p37946478)
 
-Initially $n\ge 1$ points are marked on a board, no three collinear. Aslı
-joins each pair by a segment, in an order of her choice, marking the segment.
-She scores a point if the two endpoints have been joined to an even and an
-odd number of points, in either order, just before her move. Find her maximum
-score. The playable vertices are the original $n$ points throughout.
+## Restatement
+
+Initially $n\ge1$ points are marked on a board, no three collinear.
+Aslı joins every pair of these points by a line segment exactly once,
+in an order of her choice. She scores one point for a move if, just
+before it, one endpoint has been joined to an even number of points
+and the other to an odd number. Otherwise she scores nothing.
+Find her maximum possible score.
 
 ## Solution
 
@@ -32,8 +35,7 @@ n(n-2)/2 & \text{if } n \text{ is even},\\
 \end{cases}
 $$
 
-We join each pair of the original $n$ points exactly once. Call a vertex odd or even
-according to its current degree. A scoring move
+Call a vertex odd or even according to its current degree. A scoring move
 transfers odd status from one endpoint to the other. A miss creates or
 removes two odd vertices. We minimize the number of misses.
 

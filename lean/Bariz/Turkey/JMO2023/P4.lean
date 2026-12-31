@@ -15,11 +15,15 @@ import Mathlib.Tactic.NormNum
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3222140p29485863)
 
-Find the maximum value of
+## Restatement
+
+Let $x_1,\ldots,x_{31}$ be real numbers. Find the maximum value of
 $$
-\sum_{i\ne j}\lceil x_ix_j\rceil-30\sum_{i=1}^{31}\lfloor x_i^2\rfloor
+\sum_{i\ne j}\lceil x_ix_j\rceil-30\sum_{i=1}^{31}\lfloor x_i^2\rfloor,
 $$
-over all $31$-tuples of real numbers. The first sum is over ordered pairs.
+where the first sum is over ordered pairs of distinct indices.
+Here $\lceil x\rceil$ is the smallest integer greater than or equal to $x$, and
+$\lfloor x\rfloor$ is the greatest integer at most $x$.
 
 ## Solution
 

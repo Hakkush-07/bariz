@@ -24,11 +24,6 @@ $$
 
 ## Solution
 
-The archived statement says the excenter opposite $A$. In that case
-$D$ lies between $A$ and $K$, giving $KD<KA$, which is impossible
-in this identity. The angle chase in the discussion uses the internal
-bisector at $B$ and the external bisector at $A$.
-
 Take $BC=1$, $AC=b$, $AB=c$, and put $u=c-b$, so $0<u<1$.
 The barycentric coordinates of $K,D$ are respectively $(1:-b:c)$
 and $(0:-b:c)$. Hence $(1+u)K=A+uD$ in vector notation, giving

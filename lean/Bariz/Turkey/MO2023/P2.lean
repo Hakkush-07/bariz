@@ -13,12 +13,14 @@ import Mathlib.Tactic.Positivity
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3221906p29483129)
 
-Let $P$ be an interior point of triangle $ABC$. The circle $\omega_A$ is
-internally tangent to $(BPC)$ at $P$ and to $(ABC)$ at $A_1$. The circle
-$\Gamma_A$ is externally tangent to $(BPC)$ at $P$ and internally tangent
-to $(ABC)$ at $A_2$. Define $B_1,B_2,C_1,C_2$ similarly. Prove that
-$A_1A_2,B_1B_2,C_1C_2$ and $OP$ are concurrent, where $O$ is the circumcenter
-of $ABC$.
+## Restatement
+
+Let $ABC$ be a triangle with circumcenter $O$ and let $P$ be an interior
+point. The circle $\omega_A$ is internally tangent to $(BPC)$ at $P$ and
+to $(ABC)$ at $A_1$. The circle $\Gamma_A$ is externally tangent to $(BPC)$
+at $P$ and internally tangent to $(ABC)$ at $A_2$. Define $B_1,B_2,C_1,C_2$
+similarly. Prove that $A_1A_2,B_1B_2,C_1C_2$ pass through a common point
+on $OP$ if $P\ne O$, and through $O$ if $P=O$.
 
 ## Solution
 

@@ -11,8 +11,10 @@ import Mathlib.Tactic.IntervalCases
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3463947p33476797)
 
+## Restatement
+
 Let $1=d_1<d_2<\cdots<d_k=n$ be all the positive divisors of a positive integer
-$n$. Find all $n$ satisfying
+$n$ with $k\ge 7$. Find all $n$ satisfying
 $$
 2d_2+d_4+d_5=d_7,\qquad d_3d_6d_7=n,\qquad (d_6+d_7)^2=n+1.
 $$

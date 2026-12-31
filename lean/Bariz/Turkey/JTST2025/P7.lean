@@ -13,6 +13,8 @@ import Mathlib.Tactic.Ring
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3566377p34801495) ·
 [Author's solution](https://hakan-karakus.com/problems#2025-turkiye-jbmo-tst-p7)
 
+## Restatement
+
 Let $ABCDE$ be a cyclic pentagon with $\angle DAB=90^\circ$. Let $F$ be the
 intersection of $EB$ and $AC$, and let $G$ be the intersection of $EC$ and $BD$.
 Let $M$ be the midpoint of the arc $AB$ that does not contain $C$.

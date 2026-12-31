@@ -11,6 +11,8 @@ import Mathlib.Tactic.Ring
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3529924p34307795)
 
+## Restatement
+
 Color every edge of the complete graph on $2025$ vertices with one of three colors
 $r_1,r_2,r_3$. For each $i$, partition the vertices into $a_i$ groups so that the
 endpoints of each edge of color $r_i$ are in different groups.

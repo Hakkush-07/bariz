@@ -9,6 +9,8 @@ import Mathlib.Algebra.Ring.Int.Defs
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3042053p27391395)
 
+## Restatement
+
 An integer sequence $a_1,a_2,\ldots$ is called nice if there exists a
 function $f:\mathbb Z_{>0}\to\mathbb Z_{>0}$ such that
 $$

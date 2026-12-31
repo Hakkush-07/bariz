@@ -13,6 +13,8 @@ import Mathlib.Tactic.Positivity
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h3734792p36720229)
 
+## Restatement
+
 Let $1\le a_1\le a_2\le\cdots\le a_{16}\le 33$ be real numbers. Find the minimum of
 $$
 P=\frac{a_1}{a_2}+\frac{a_3}{a_4}+\cdots+\frac{a_{15}}{a_{16}}.

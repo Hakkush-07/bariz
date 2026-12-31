@@ -12,6 +12,8 @@ import Mathlib.Tactic.Linarith
 
 [Problem on AoPS](https://artofproblemsolving.com/community/c6h2802505p24693248)
 
+## Restatement
+
 Find all primes $p$ for which $3^p+4^p+5^p+9^p-98$ has at most six
 positive divisors.
 
