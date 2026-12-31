@@ -6,30 +6,31 @@
   {% endif %}
 {% endblock %}
 
-{% macro article(post, statement=false) %}
-<article class="paper post" id="{{ post.anchor }}">
-  {% if post.heading %}<h3>{{ post.heading }}</h3>{% endif %}
-  <div class="byline">
-    {% if post.author.id is not none %}
-    <a href="https://artofproblemsolving.com/community/user/{{ post.author.id }}">{{ post.author.name }}</a>
-    {% elif post.author.name %}
-    <span>{{ post.author.name }}</span>
-    {% elif statement and problem.local and appearances %}
-    <span>Restated by Bariz</span>
-    {% elif statement and appearances and appearances[0].topic and not problem.contains_all and post.post_number is none %}
-    <span>AoPS contest paper</span>
-    {% else %}
-    <span>Bariz</span>
-    {% endif %}
-    {% if post.post_number is not none %}
-    <a class="permalink" href="#{{ post.anchor }}" aria-label="Link to post {{ post.post_number }}">#{{ post.post_number }}</a>
-    {% endif %}
-    {% if statement and problem.edited %}<span>Statement edited by Bariz</span>{% endif %}
-    {% if post.date.formatted %}<span class="post-date">{{ post.date.formatted }}</span>{% endif %}
-  </div>
-  {{ blocks(post.text|post_blocks) }}
-  {% if statement %}{{ figure_links(problem.figures) }}{% endif %}
-  {% for attachment in post.attachments %}
+{% block content %}
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="{{ url_for('home') }}">Library</a>
+  {% if appearances %}
+  {{ icon('chevron') }}
+  <a href="{{ paper_url(appearances[0]) }}">{{ appearances[0].contest }}</a>
+  {% endif %}
+</nav>
+<header class="page-heading">
+  <h1>{{ title }}</h1>
+</header>
+{% if appearances|length > 1 %}
+<div class="also-listed">Also listed in
+  {% for source in appearances[1:] %}
+  {% set same_paper = source.id == appearances[0].id %}
+  <a href="{{ paper_url(source, anchor='question-' ~ source.position if same_paper else none) }}">
+    {{ source.contest }}{% if same_paper and source.section and source.section|length <= 45 %} · {{ source.section }}{% endif %}{% if source.label %} · {{ source.label }}{% endif %}
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+<article class="paper statement">
+  {{ blocks(problem.text|display_statement(appearances|first, problem.id)|post_blocks) }}
+  {{ figure_links(problem.figures) }}
+  {% for attachment in problem.attachments %}
   <a class="attachment" href="{{ attachment.url }}">
     {% if attachment.name.lower().endswith(('.png','.jpg','.jpeg','.gif')) and attachment.url not in problem.figures|selectattr('asset')|map(attribute='url') %}
     <img src="{{ attachment.url }}" alt="{{ attachment.name }}" loading="lazy">
@@ -39,61 +40,14 @@
   </a>
   {% endfor %}
 </article>
-{% endmacro %}
-
-{% block content %}
-<nav class="breadcrumbs" aria-label="Breadcrumb">
-  <a href="{{ url_for('home') }}">Library</a>
-  {% if appearances %}
-  {{ icon('chevron') }}
-  <a href="{{ url_for('aops_page', aops_id=appearances[0].id, view='contest' if appearances[0].shared_id else none) }}">{{ appearances[0].contest }}</a>
-  {% endif %}
-</nav>
-<header class="page-heading">
-  <h1>{{ title }}</h1>
-  {% set topic = appearances[0].topic if appearances else none %}
-  <div class="country-links">
-    {% if appearances and appearances[0].paper_url and (problem.local or topic) %}
-    <a class="text-link" href="{{ appearances[0].paper_url }}">View paper {{ icon('external') }}</a>
-    {% endif %}
-    {% if topic or not problem.local %}{{ aops_link(topic or aops_id) }}{% endif %}
-  </div>
-</header>
-{% if source %}
-<p class="source-line">Source · {{ source }}</p>
-{% endif %}
-{% if appearances|length > 1 %}
-<div class="also-listed">Also listed in
-  {% for source in appearances[1:] %}
-  {% set same_paper = source.id == appearances[0].id %}
-  <a href="{{ url_for('aops_page', aops_id=source.id, view='contest' if source.shared_id else none, _anchor='question-' ~ source.position if same_paper else none) }}">
-    {{ source.contest }}{% if same_paper and source.section and source.section|length <= 45 %} · {{ source.section }}{% endif %}{% if source.label %} · {{ source.label }}{% endif %}
-  </a>
-  {% endfor %}
-</div>
-{% endif %}
-{% if not practice and problem.tags %}
-<div class="tags">
-  {% for tag in problem.tags %}
-  <a href="{{ url_for('search', q='tag:' ~ (tag|query_quote)) }}">{{ tag }}</a>
-  {% endfor %}
-</div>
-{% endif %}
-{% if problem.paper_text %}
-<article class="paper post">{{ blocks(problem.paper_text|post_blocks) }}{{ figure_links(problem.figures) }}</article>
-{% else %}
-{{ article(problem.posts[0], true) }}
-{% endif %}
 {% if proof %}{% include "_solution.html" %}{% endif %}
-{% if problem.posts|length > 1 or problem.paper_text %}
-<details class="discussion" id="discussion">
-  <summary>{{ icon('reply') }} Solutions and discussion
-    <span>{{ problem.replies }} {{ 'reply' if problem.replies == 1 else 'replies' }}</span>
-    {{ icon('chevron') }}
-  </summary>
-  {% if problem.paper_text %}{{ article(problem.posts[0]) }}{% endif %}
-  {% for post in problem.posts[1:] %}{{ article(post) }}{% endfor %}
-</details>
-{% endif %}
+<footer class="problem-links">
+  {% if topic %}{{ aops_link(topic, 'Discussion on AoPS') }}{% endif %}
+  {% if appearances and appearances[0].paper_url and (problem.local or appearances[0].topic) %}
+    <a class="text-link" href="{{ appearances[0].paper_url }}">View paper {{ icon('external') }}</a>
+  {% endif %}
+  {% if (problem.local and appearances) or (proof and proof.restatement) %}<span>Restated by Bariz</span>
+  {% elif problem.edited %}<span>Statement edited by Bariz</span>{% endif %}
+</footer>
 <script src="{{ url_for('static', filename='problem.js') }}"></script>
 {% endblock %}

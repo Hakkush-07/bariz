@@ -7,6 +7,7 @@ from pathlib import Path
 
 from . import DEFAULT_DB, ROOT, SCHEMA_VERSION, problem
 from .editorial import apply_edits, read_edits
+from .paths import index_paths
 from .snapshot import SNAPSHOT, check_integrity, insert_problem, open_snapshot
 
 
@@ -32,6 +33,7 @@ def _apply_editorial(db, edits):
 
 
 def _index(db):
+    index_paths(db)
     # Search uses the final text, including all editorial changes.
     db.execute("""CREATE VIRTUAL TABLE posts_fts USING fts5(
         body, content='', tokenize='trigram case_sensitive 1', detail=none, columnsize=0

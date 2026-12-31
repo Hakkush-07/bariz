@@ -25,6 +25,11 @@
   {{ aops_link(aops_id) }}
   {% endif %}
 </header>
+{% if views %}
+<nav class="tags" aria-label="Related collections">
+  {% for address, label in views %}<a href="{{ url_for('library', path=address) }}">{{ label }}</a>{% endfor %}
+</nav>
+{% endif %}
 {% if imo and not entries %}
 <p class="paper empty">No contests archived yet.</p>
 {% else %}
@@ -54,7 +59,7 @@
     <span class="unavailable">{{ entry.title }} · Contest unavailable</span>
     {% else %}
     {% set name = entry.title.removesuffix(" Contests") if kind == 'collection' else entry.title %}
-    <a href="{{ url_for('aops_page', aops_id=entry.id, view='contest' if kind == 'folder' and entry.shared_id else none) }}"
+    <a href="{{ paper_url(entry) if kind == 'folder' else section_url(entry.id) }}"
        {% if show_map %}data-contests="{{ entry.contests }}"{% endif %}
        {% if show_map and (entry.contests or name in imo_codes) %}data-country="{{ name }}"{% endif %}>
       {% if show_map %}

@@ -27,7 +27,7 @@
 <div id="problem-search">
   <header class="page-heading">
     <h1>Problem search</h1>
-    <p>Use a query or the filters below to search <strong>{{ "{:,}".format(size) }} problems</strong>.</p>
+    <p>Search <strong>{{ "{:,}".format(size) }} problems</strong> by statement or archived AoPS discussion.</p>
     <button type="button" class="s-quiet" data-panel="search-guide" aria-expanded="false" aria-controls="search-guide">{{ icon('help') }} Query guide</button>
   </header>
   <aside id="search-guide" hidden class="s-panel s-guide tex2jax_ignore">
@@ -40,8 +40,8 @@
       <dt><code>country:Turkey year:2015-2024 replies:&gt;5</code></dt><dd>Filter by country, inclusive range and reply count.</dd>
       <dt><code>tag:geometry -tag:algebra subject:"number theory"</code></dt><dd>Tags and subjects match exact archive tags. Repeat tags to require all.</dd>
       <dt><code>source:"IMO 2019" -source:USA</code></dt><dd>Search the original source label by substring.</dd>
-      <dt><code>in:replies match:post</code></dt><dd>Search all posts, statements or replies. Require all positive terms in one post. Exclusions cover the selected scope.</dd>
-      <dt><code>practice:on</code></dt><dd>Hide tags, matches and reply previews while solving.</dd>
+      <dt><code>in:replies match:post</code></dt><dd>Require all terms in a single archived reply. Open the discussion link to read the thread on AoPS.</dd>
+      <dt><code>practice:on</code></dt><dd>Hide tags, highlights and discussion matches while solving.</dd>
       <dt><code>"\frac{a}{b+c}" mode:normalized</code></dt><dd>Ignore LaTeX spacing, fraction styles and sizing commands. Use quotes around parentheses.</dd>
       <dt><code>"\frac{a}{b+c}" mode:structural</code></dt><dd>Also allow consistent single-letter renaming and simple reversed two-letter sums in braces. This checks syntax only.</dd>
       <dt><code>regex:"\frac{\..+.}{[.xyz].}"</code></dt><dd>Original Bariz regex. Add a dot after a regex operator to enable it. Search runs on lowercase text.</dd>
@@ -58,7 +58,7 @@
         {{ multiple("tags", "Tags", "Any tag", "tags") }}
         <label class="s-field">Search in
           <select data-single="scope">
-            <option value="all">Full discussions</option>
+            <option value="all">Statements and replies</option>
             <option value="statements">Statements only</option>
             <option value="replies">Replies only</option>
           </select>
@@ -109,14 +109,14 @@
   <script id="search-data" type="application/json">{{ query|tojson }}</script>
   {% if not submitted %}
   <section class="s-start">
-    <div class="s-start-head"><h2>Try a search</h2><a href="{{ link() }}">Browse all problems {{ icon('arrow') }}</a></div>
+    <div class="s-start-head"><h2>Try a search</h2><a rel="nofollow" href="{{ link() }}">Browse all problems {{ icon('arrow') }}</a></div>
     <div class="s-examples tex2jax_ignore">
       {% for name, example in [
         ('Find a technique', '"spiral similarity" contest:IMO year:2010-2024'),
         ('Combine methods', 'tag:geometry (inversion OR homothety) -barycentric'),
         ('Explore a country', 'country:Turkey year:2015-2024 replies:>5')
       ] %}
-      <a href="{{ url_for('search', q=example) }}"><strong>{{ name }}</strong><code>{{ example }}</code>{{ icon('arrow') }}</a>
+      <a rel="nofollow" href="{{ url_for('search', q=example) }}"><strong>{{ name }}</strong><code>{{ example }}</code>{{ icon('arrow') }}</a>
       {% endfor %}
     </div>
   </section>
@@ -135,47 +135,35 @@
   {% if not results %}
   <section class="s-panel s-empty">
     <h2>No problems found</h2>
-    {% if query.scope != "all" %}<a href="{{ link(scope='all') }}">Search full discussions instead</a>
-    {% elif query.match == 'post' %}<a href="{{ link(match='discussion') }}">Allow terms in different posts</a>
+    {% if query.scope != "all" %}<a rel="nofollow" href="{{ link(scope='all') }}">Search full discussions instead</a>
+    {% elif query.match == 'post' %}<a rel="nofollow" href="{{ link(match='discussion') }}">Allow terms in different posts</a>
     {% else %}Try fewer filters or check the name of the competition. <a href="{{ url_for('search') }}">Clear search</a>{% endif %}
   </section>
   {% endif %}
   <div id="search-results">
   {% for result in results %}
-    {% set problem_url = url_for('aops_page', aops_id=result.id, paper=result.paper, position=result.position, practice=1 if query.practice else none) %}
+    {% set problem_url = result_url(result, query.practice) %}
     <article class="s-panel s-result" id="result-{{ result.id }}">
       <div class="s-result-head">
         <a class="s-title" href="{{ problem_url }}">{{ result.titles[0] if result.titles else result.source or 'Problem' }} {{ icon('arrow') }}</a>
-        {% if not query.practice %}
-          {% if result.statement_match %}<span class="s-hit">Statement match</span>{% endif %}
-          {% if not result.matches %}<span class="s-muted">{{ result.replies }} {{ 'reply' if result.replies == 1 else 'replies' }}</span>{% endif %}
-        {% endif %}
+        {% if result.statement_match %}<span class="s-hit">Statement match</span>{% endif %}
       </div>
       {% if result.source or result.titles %}
       <div class="s-meta">
         {% if query.sources and result.source %}<span>{{ result.source }}</span>{% endif %}
         {% for occurrence in result.sources %}
-          <a href="{{ link(contest=occurrence.contest, year='', country='', problem='') }}">{% if loop.first %}All {{ occurrence.contest }} problems{% else %}{{ result.titles[loop.index0] }}{% endif %}</a>
+          <a rel="nofollow" href="{{ link(contest=occurrence.contest, year='', country='', problem='') }}">{% if loop.first %}All {{ occurrence.contest }} problems{% else %}{{ result.titles[loop.index0] }}{% endif %}</a>
         {% endfor %}
       </div>
       {% endif %}
-      <div class="s-statement">{% if result.statement_match and not query.practice %}{{ highlight(result.statement_parts) }}{% else %}{{ result.text }}{% endif %}</div>
+      <div class="s-statement">{% if result.statement_parts %}{{ highlight(result.statement_parts) }}{% else %}{{ result.text }}{% endif %}</div>
       {{ figure_links(result.figures) }}
-      {% if not query.practice and (result.tags or result.matches) %}
+      {% if not query.practice and (result.tags or result.discussion_match) %}
       <div class="s-bottom">
-        {% if result.tags %}<div class="s-tags">{% for tag in result.tags %}<a href="{{ tag_link(tag) }}">{{ tag }}</a>{% endfor %}</div>{% endif %}
-        {% if result.matches %}
-        <details class="s-matches">
-          <summary>{{ icon('reply') }} {{ result.matches|length }} matching {{ 'reply' if result.matches|length == 1 else 'replies' }}</summary>
-          <div class="s-previews tex2jax_ignore">
-            {% for post in result.matches %}
-            <div class="s-preview">
-              <a href="{{ problem_url }}#{{ post.anchor }}">{{ post.author or "Bariz" }}{% if post.number is not none %} · #{{ post.number }}{% endif %} {{ icon('arrow') }}</a>
-              <p>{{ highlight(post.excerpt) }}</p>
-            </div>
-            {% endfor %}
-          </div>
-        </details>
+        {% if result.tags %}<div class="s-tags">{% for tag in result.tags %}<a rel="nofollow" href="{{ tag_link(tag) }}">{{ tag }}</a>{% endfor %}</div>{% endif %}
+        {% if result.discussion_match %}
+          {% if result.discussion_id %}{{ aops_link(result.discussion_id, 'Matched in discussion') }}
+          {% else %}<span class="s-muted">Matched in discussion</span>{% endif %}
         {% endif %}
       </div>
       {% endif %}
@@ -184,12 +172,12 @@
   </div>
   {% if pages > 1 %}
     <nav class="s-pages" aria-label="Result pages">
-      {% if page > 1 %}<a rel="prev" href="{{ link(page-1) }}" aria-label="Previous page">‹</a>{% endif %}
+      {% if page > 1 %}<a rel="prev nofollow" href="{{ link(page-1) }}" aria-label="Previous page">‹</a>{% endif %}
       {% for n in page_links %}
         {% if not loop.first and n - loop.previtem > 1 %}<span>…</span>{% endif %}
-        {% if n == page %}<strong aria-current="page">{{ n }}</strong>{% else %}<a href="{{ link(n) }}">{{ n }}</a>{% endif %}
+        {% if n == page %}<strong aria-current="page">{{ n }}</strong>{% else %}<a rel="nofollow" href="{{ link(n) }}">{{ n }}</a>{% endif %}
       {% endfor %}
-      {% if page < pages %}<a rel="next" href="{{ link(page+1) }}" aria-label="Next page">›</a>{% endif %}
+      {% if page < pages %}<a rel="next nofollow" href="{{ link(page+1) }}" aria-label="Next page">›</a>{% endif %}
     </nav>
   {% endif %}
   {% endif %}

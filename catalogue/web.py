@@ -1,4 +1,4 @@
-"""HTTP adapter for shared, bookmarkable catalogue searches."""
+"""Public problem presentation and bookmarkable catalogue searches."""
 
 from contextlib import closing
 from dataclasses import asdict, replace
@@ -10,12 +10,45 @@ from flask import current_app, jsonify, redirect, render_template, request, url_
 
 import catalogue
 from .filters import options
+from .navigation import result_url
 from .query import Query, QueryError, form_values, parse
 from .search import Matcher, search
 
 PAGE_SIZE = 20
 SORTS = {"relevance": "Relevance", "newest": "Newest first", "oldest": "Oldest first",
          "replies": "Most replies", "catalogue": "Catalogue order"}
+
+
+def discussion_id(problem, topic=None):
+    """Some restatements and individual parts share an AoPS topic."""
+    key = topic or (None if problem["local"] else problem["id"])
+    return key if key and re.fullmatch(r"c\d+h\d+p\d+", key) else None
+
+
+def display_statement(text, entry=None, problem_id=None):
+    """Keep the public wording separate from the original, searchable post."""
+    if problem_id and (corrected := current_app.config["RESTATEMENTS"].get(problem_id)):
+        return corrected
+    if entry and entry["section"] == "competition threads" and entry["text"].strip():
+        # These are round announcements with forum and contact details.
+        return entry["text"].strip().splitlines()[0].capitalize() + " announcement"
+    if entry and "[hide]" in text and entry["text"]:
+        # A few opening posts append a solution. Only omit it when the
+        # paper confirms where the question ends. Other blocks can be diagrams.
+        paper = " ".join(entry["text"].split())
+        opening = " ".join(text.split())
+        if paper and opening.startswith(paper) and re.match(
+            r"[^\[]*\bsolution\b[^\[]*\[hide\]", opening[len(paper):], re.I
+        ):
+            text = entry["text"]
+    if "@" not in text:
+        return text
+    # Only remove forum corrections. A credit such as "by @name" is part of the problem.
+    return re.sub(
+        r"(?im)^[ \t]*(?:@below\b.*(?:\n+Quote:\n[^\n]*)?|"
+        r"(?:edit: [^\n]*)?thanks(?: to)? @\w+.*)\s*\Z",
+        "", text,
+    ).rstrip()
 
 
 def sync_query():
@@ -34,7 +67,11 @@ def _options(path, modified):
 
 def filter_options():
     path = Path(current_app.config["CATALOGUE_DATABASE"])
-    return jsonify(_options(path, path.stat().st_mtime_ns))
+    response = jsonify(_options(path, path.stat().st_mtime_ns))
+    response.cache_control.public = True
+    response.cache_control.max_age = 6 * 60 * 60
+    response.add_etag()
+    return response.make_conditional(request)
 
 
 def _prepare_result(result):
@@ -47,12 +84,17 @@ def _prepare_result(result):
     sources.sort(key=priority, reverse=True)
     # One AoPS thread can represent different questions on different papers.
     # Keep the link and preview in the same context as the selected title.
-    result["paper"] = result["position"] = None
-    if any(s["paper_text"] and s["paper_text"].split() != result["text"].split() for s in sources):
-        result["paper"] = sources[0]["id"]
-        result["text"] = sources[0]["paper_text"] or result["text"]
-        if any(s["id"] == result["paper"] for s in sources[1:]):
-            result["position"] = sources[0]["position"]
+    result["paper"] = sources[0]["id"] if sources else None
+    result["position"] = None
+    if sources and any(s["id"] == result["paper"] for s in sources[1:]):
+        result["position"] = sources[0]["position"]
+    if any(s["use_paper"] and s["text"] and s["text"].split() != result["text"].split() for s in sources):
+        if sources[0]["use_paper"] and sources[0]["text"]:
+            result["text"] = sources[0]["text"]
+    # A hit in a reply belongs to the indexed thread even if this paper
+    # links to a different posting of the same problem.
+    result["discussion_id"] = discussion_id(result)
+    result["text"] = display_statement(result["text"], sources[0] if sources else None, result["id"])
     result["titles"] = []
     for item in sources:
         name = item["contest"]
@@ -95,20 +137,23 @@ def search_page(choose):
                 for result in results:
                     _prepare_result(result)
                 if random:
-                    result = results[0]
-                    return redirect(url_for("aops_page", aops_id=result["id"], paper=result["paper"],
-                                            position=result["position"], practice=1 if q.practice else None))
-                matcher.annotate(db, results)
+                    return redirect(result_url(results[0], q.practice))
+                matcher.annotate(results)
             except QueryError as exc:
                 error = str(exc)
 
     def link(number=1, **changes):
-        text = replace(q, **changes).text() if changes else raw
+        # Tag order and case don't affect matches. Give each combination one
+        # URL without rewriting what the visitor typed in the search box.
+        target = replace(q, **changes)
+        target.tags = sorted({tag.lower() for tag in target.tags})
+        target.excluded_tags = sorted({tag.lower() for tag in target.excluded_tags})
+        text = target.text() if changes or target.tags or target.excluded_tags else raw
         return url_for("search", q=text, page=number if number > 1 else None,
                        sort=order if order != "relevance" else None)
 
     def tag_link(name):
-        return link(tags=list(dict.fromkeys([*q.tags, name])),
+        return link(tags=[*q.tags, name],
                     excluded_tags=[t for t in q.excluded_tags if t.lower() != name.lower()])
 
     return render_template(

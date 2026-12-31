@@ -5,7 +5,7 @@
     <ul>
       {% for entry in entries|selectattr('group', 'equalto', group) %}
       <li data-aliases="{{ entry.aliases }}">
-        <a class="competition" href="{{ url_for('aops_page', aops_id=entry.id) }}">
+        <a class="competition" href="{{ section_url(entry.id) }}">
           <span>
             <strong>{{ entry.short }}</strong>
             {% if entry.name %}<small>{{ entry.name }}</small>{% endif %}
@@ -14,7 +14,7 @@
         </a>
         {% if entry.shortlist %}
         <a class="shortlist" aria-label="{{ entry.short }} shortlist"
-           href="{{ url_for('aops_page', aops_id=entry.shortlist, filter='Shortlist' if entry.shortlist == entry.id else none) }}">Shortlist</a>
+           href="{{ section_url(entry.shortlist, shortlist=entry.shortlist == entry.id) }}">Shortlist</a>
         {% endif %}
       </li>
       {% endfor %}

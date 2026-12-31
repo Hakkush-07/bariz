@@ -7,8 +7,10 @@ from contextlib import closing, redirect_stdout
 from io import StringIO
 from pathlib import Path
 from unittest.mock import patch
+from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree
 
+from markupsafe import escape
 from werkzeug.datastructures import MultiDict
 
 import catalogue
@@ -18,8 +20,11 @@ from catalogue.editorial import apply_edits
 from catalogue.formalizations import LEAN, load_proofs, solution_blocks
 from catalogue.import_papers import import_papers
 from catalogue.snapshot import SNAPSHOT, SNAPSHOT_VERSION, insert_problem, open_snapshot
+from catalogue.names import SECTIONS, PAPERS
+from catalogue.paths import resolve
 from catalogue.query import parse, QueryError
 from catalogue.search import Matcher, form_values, matching_ids, search
+from catalogue.web import PAGE_SIZE
 
 
 def post(number, text):
@@ -121,34 +126,34 @@ class CatalogueTests(WebTests):
         self.assertIn('name="q"', home)
         self.assertIn('id="contests"', home)
         self.assertIn("2 problems", home)
-        self.assertIn('href="/c14"', home)
-        self.assertNotIn('href="/c3222"', home)
-        self.assertNotIn('href="/c3203"', home)
-        for path in ["/", "/about", "/search", "/c14", "/c3222", "/c912139", "/p6"]:
+        self.assertIn('href="/international"', home)
+        self.assertNotIn('href="/imo"', home)
+        self.assertNotIn('href="/turkey"', home)
+        for path in ["/", "/about", "/search", "/international", "/imo", "/imo/2019", "/imo/2019/p6"]:
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 200)
                 self.assertIn('href="/search"', response.text)
-                self.assertNotIn('href="/imo', response.text)
+                self.assertNotIn('href="/imo/years/', response.text)
                 self.assertNotIn('egfd2asy', response.text)
-        for path in ["/egfd2asy", "/imo", "/imo/", "/imo/years/2019/statistics", "/imo/static/style.css"]:
+        for path in ["/egfd2asy", "/imo/years/2019/statistics", "/imo/static/style.css"]:
             with self.subTest(path=path):
                 response = self.client.get(path)
                 self.assertEqual(response.status_code, 404)
                 self.assertIn('href="/#contests"', response.text)
         self.assertIn(self.client.post("/egfd2asy").status_code, (404, 405))
-        contest = self.client.get("/c912139").text
-        self.assertIn('href="/c14"', contest)
-        self.assertIn('href="/c3222"', contest)
-        self.assertIn('href="/p6"', contest)
-        self.assertIn('href="/p6"', self.client.get("/search?q=contest:IMO").text)
+        contest = self.client.get("/imo/2019").text
+        self.assertIn('href="/international"', contest)
+        self.assertIn('href="/imo"', contest)
+        self.assertIn('href="/imo/2019/p6"', contest)
+        self.assertIn('href="/imo/2019/p6"', self.client.get("/search?q=contest:IMO").text)
 
     def test_international_directory_adapts_to_the_available_folders(self):
-        page = self.client.get("/c14").text
+        page = self.client.get("/international").text
         self.assertEqual(page.count('class="competition-group paper"'), 1)
         self.assertEqual(page.count('class="competition"'), 1)
-        self.assertIn('href="/c3222"', page)
-        self.assertIn('href="/c3223"', page)
+        self.assertIn('href="/imo"', page)
+        self.assertIn('href="/imo-shortlist"', page)
         self.assertIn("1 competition</p>", self.client.get("/").text)
 
         # A standalone shortlist and a new series must both stay discoverable.
@@ -157,14 +162,15 @@ class CatalogueTests(WebTests):
             INSERT INTO sections VALUES ('c9000','folder','New series');
             INSERT INTO links VALUES ('c14',2,'c9000','New series');
         """)
-        page = self.client.get("/c14").text
-        self.assertNotIn('href="/c3222"', page)
-        self.assertIn('href="/c3223"', page)
+        page = self.client.get("/international").text
+        self.assertNotIn('href="/imo"', page)
+        self.assertIn('href="/imo-shortlist"', page)
         self.assertIn('href="/c9000"', page)
         self.assertIn("New series", page)
         self.assertIn("2 competitions</p>", self.client.get("/").text)
-        self.assertNotIn('class="competition-group paper"', self.client.get("/c3223").text)
+        self.assertNotIn('class="competition-group paper"', self.client.get("/imo-shortlist").text)
 
+    @patch.dict(PAPERS, {"c912139": "imo/2019"})
     def test_country_map_counts_only_distinct_available_contests_and_problems(self):
         # Both series include p6. One also links to an absent paper and problem.
         self.refresh("""
@@ -175,17 +181,17 @@ class CatalogueTests(WebTests):
                 ('c3203',0,'c3222','Series A'), ('c3203',1,'c3223','Series B'),
                 ('c3203',2,'c3397','Series C'), ('c3397',0,'c912139','Repeated paper');
         """)
-        national = self.client.get("/c16").text
+        national = self.client.get("/national").text
         self.assertLess(national.index('id="world-map"'), national.index('id="directory"'))
         self.assertIn('data-country="Turkey"', national)
         self.assertIn("2 contests · 1 problem", national)
-        self.assertIn('href="/c3158"', national)
+        self.assertIn('href="/usa"', national)
         self.assertIn('data-country="USA"', national)
         self.assertIn('data-contests="0"', national)
         self.assertIn('id="contests-only"', national)
         self.assertIn("IMO profile available", national)
         self.assertNotIn("0 contests · 0 problems", national)
-        for path in ["/", "/c14", "/c3203", "/c3222"]:
+        for path in ["/", "/international", "/turkey", "/imo"]:
             page = self.client.get(path).text
             self.assertNotIn("country-map.js", page)
             self.assertNotIn("world.svg", page)
@@ -218,11 +224,16 @@ class CatalogueTests(WebTests):
         self.assertEqual(self.search(), ["p6", "extra", "bariz-local"])
         self.assertEqual(self.typed("new wording"), ["p6"])
         self.assertEqual(self.typed("incircle"), [])
-        self.assertIn("New wording", self.client.get("/c912139").text)
-        page = self.client.get("/p6").text
-        self.assertLess(page.index("Use spiral similarity"), page.index("Inversion."))
-        self.assertIn("figure.png", page)
-        self.assertIn('href="/p6#post-23"', self.client.get("/search?q=spiral+similarity").text)
+        self.assertIn("New wording", self.client.get("/imo/2019").text)
+        page = self.client.get("/imo/2019/p6").text
+        self.assertIn("New wording", page)
+        self.assertNotIn("Use spiral similarity", page)
+        self.assertNotIn("figure.png", page)
+        self.assertEqual(self.typed("spiral similarity in:replies"), ["p6"])
+        with closing(catalogue.connect(self.path)) as db:
+            row = db.execute("""SELECT p.post_number, a.name FROM posts p JOIN attachments a ON p.id=a.post_id
+                                WHERE p.problem_id='p6' AND p.position=1""").fetchone()
+            self.assertEqual(tuple(row), (23, "figure.png"))
 
         edit.unlink()
         (self.edits / "bariz-local.toml").unlink()
@@ -258,20 +269,28 @@ class CatalogueTests(WebTests):
             build(self.path, obsolete, self.edits)
         self.assertEqual(self.path.read_bytes(), previous)
 
-    def test_discussion_and_diagram_markup(self):
-        self.record["posts"][1]["text"] = (
+    def test_statement_diagrams_and_credits_without_forum_metadata(self):
+        self.record["source"] = "Archive label, proposed by SourceOnly"
+        self.record["posts"][0]["text"] = (
             "Introduction\nHint[hide]Try inversion.[asy]draw(A--B);[/asy][/hide]\n"
-            "More text <script>alert(1)</script>"
+            "More text <script>alert(1)</script>\nProposed by A. Mathematician"
         )
+        self.record["posts"][0]["attachments"] = [{"name": "board.png", "url": "/board.png"}]
         self.refresh()
-        page = self.client.get("/p6").text
-        self.assertIn('href="/c912139"', page)
-        self.assertIn('href="/c1308102"', page)
-        self.assertIn('href="/search?q=tag:Geometry"', page)
-        self.assertNotIn('class="tags"', self.client.get("/p6?practice=1").text)
-        discussion = page.index('<details class="discussion" id="discussion">')
-        self.assertLess(page.index('id="post-1"'), discussion)
-        self.assertLess(discussion, page.index('id="post-8"'))
+        page = self.client.get("/imo/2019/p6").text
+        self.assertIn('href="/imo/2019"', page)
+        self.assertIn('href="/imo-shortlist/2019"', page)
+        self.assertNotIn('class="tags"', page)
+        self.assertNotIn('/search?', page)
+        self.assertNotIn("SourceOnly", page)
+        self.assertNotIn("source-line", page)
+        self.assertEqual(page, self.client.get("/imo/2019/p6?practice=1").text)
+        self.assertEqual(self.typed("tag:Geometry source:SourceOnly"), ["p6"])
+        self.assertIn("Proposed by A. Mathematician", page)
+        self.assertIn('src="/board.png"', page)
+        for private in ('id="discussion"', 'id="post-', "community/user/", "Example", "17.07.2019",
+                        "Use spiral similarity", "Çember", "figure.png", "2 replies", "byline"):
+            self.assertNotIn(private, page)
         self.assertIn('<summary>Hint</summary>', page)
         self.assertIn('Try inversion.', page)
         self.assertIn('<pre>draw(A--B);</pre>', page)
@@ -279,18 +298,72 @@ class CatalogueTests(WebTests):
         self.assertIn('More text &lt;script&gt;', page)
         self.assertNotIn('<script>alert', page)
 
+    def test_problem_title_distinguishes_restarted_numbering(self):
+        self.refresh("""
+            INSERT INTO contest_entries(contest_id,position,section,label,number,text,problem_id)
+            VALUES ('c912139',3,'Day 3 - $\\quad$\nTime: 4 hours','6','6','Another question','extra');
+        """)
+        self.assertIn("2019 IMO · Day 2 - July 17 · Problem 6", self.client.get("/p6").text)
+        self.assertIn("2019 IMO · Day 3 · Problem 6", self.client.get("/extra").text)
+
+    def test_crawlers_can_browse_the_library_without_following_search_filters(self):
+        rules = RobotFileParser()
+        with self.client.get("/robots.txt") as response:
+            self.assertEqual(response.mimetype, "text/plain")
+            rules.parse(response.text.splitlines())
+        for path in ["/", "/about", "/international", "/imo/2019", "/imo/2019/p6", "/p6?paper=c912139"]:
+            self.assertTrue(rules.can_fetch("Googlebot", path))
+        for path in ["/search?q=tag:Geometry", "/search?random=1", "/search/options", "/search/parse"]:
+            self.assertFalse(rules.can_fetch("Googlebot", path))
+        for bot in ["GPTBot", "ClaudeBot", "CCBot", "AhrefsBot", "SemrushBot"]:
+            self.assertFalse(rules.can_fetch(bot, "/imo/2019/p6"))
+
+    def test_generated_search_links_normalize_tags_and_preserve_the_typed_query(self):
+        target = "/search?q=tag:geometry+tag:imo"
+        for text in ["tag:IMO", "tag:Geometry", "tag:IMO tag:geometry tag:imo"]:
+            page = self.client.get("/search", query_string={"q": text}).text
+            self.assertIn(f'value="{text}"', page)
+            self.assertIn(f'rel="nofollow" href="{target}"', page)
+            self.assertNotIn('tag:imo+tag:geometry', page)
+            self.assertIn('class="s-title" href="/imo/2019/p6"', page)
+        self.assertIn(f'data-url="{target}"', page)
+
+    def test_shared_assets_and_filter_options_are_cacheable_and_revalidate(self):
+        page = self.client.get("/search").text
+        self.assertRegex(page, r'/static/search\.js\?v=[0-9a-f]+')
+        for url in ["/static/main.css", "/static/search.js", "/static/world.svg", "/search/options"]:
+            with self.subTest(url=url), self.client.get(url) as response:
+                self.assertTrue(response.cache_control.public)
+                self.assertGreater(response.cache_control.max_age, 0)
+                headers = {"If-None-Match": response.headers["ETag"]}
+                with self.client.get(url, headers=headers) as cached:
+                    self.assertEqual(cached.status_code, 304)
+                    self.assertEqual(cached.data, b"")
+        self.assertIsNone(self.client.get("/search?q=triangle").cache_control.max_age)
+
     def test_directory_and_paper_can_share_an_archive_id(self):
         self.refresh("""
             INSERT INTO sections VALUES ('c912139','folder','Another folder');
             INSERT INTO links VALUES ('c912139',0,'c1308102','2019 IMO Shortlist');
         """)
         self.assertIn("Another folder", self.client.get("/c912139").text)
-        paper = "/c912139?view=contest"
-        self.assertIn(f'href="{paper}"', self.client.get("/c3222").text)
-        self.assertIn(f'href="{paper}"', self.client.get("/p6").text)
+        paper = "/imo/2019"
+        self.assertEqual(self.client.get("/c912139?view=contest").location, paper)
+        self.assertIn(f'href="{paper}"', self.client.get("/imo").text)
+        self.assertIn(f'href="{paper}"', self.client.get("/imo/2019/p6").text)
         page = self.client.get(paper).text
-        self.assertIn('href="/c3222"', page)
+        self.assertIn('href="/imo"', page)
         self.assertIn("Contest wording", page)
+
+    def test_conflicting_public_paths_do_not_replace_the_catalogue(self):
+        previous = self.path.read_bytes()
+        with self.assertRaisesRegex(ValueError, "Conflicting catalogue path /imo/2019"):
+            self.refresh("""
+                INSERT INTO contests(id,title) VALUES ('c8001','2019 IMO extra round');
+                INSERT INTO links VALUES ('c3222',2,'c8001','2019 IMO extra round');
+                INSERT INTO events VALUES ('c8001','IMO','International',2019,'2019 IMO extra round');
+            """)
+        self.assertEqual(self.path.read_bytes(), previous)
 
     def test_query_language_round_trip_and_errors(self):
         for text in [
@@ -354,19 +427,46 @@ class CatalogueTests(WebTests):
         self.assertEqual(self.typed(r'regex:"\frac{t}{u+t}"'), ["p6"])
         self.assertEqual(self.client.get("/search", query_string={"q": 'regex:"[."'}).status_code, 400)
 
-    def test_evidence_anchors_practice_and_random(self):
+    def test_discussion_matches_practice_and_random(self):
         query = '"spiral similarity" contest:IMO year:2019'
         page = self.client.get("/search", query_string={"q": query}).text
-        self.assertIn('href="/p6#post-23"', page)
-        self.assertIn('<mark>spiral similarity</mark>', page)
-        self.assertIn('id="post-23"', self.client.get("/p6").text)
+        self.assertIn('href="/imo/2019/p6"', page)
+        self.assertIn("Matched in discussion", page)
+        self.assertIn("Triangle ABC", page)
+        for snippet in ("#post-", "s-preview", "Çember", "Example", "2 replies", "<mark>", "Statement match"):
+            self.assertNotIn(snippet, page)
         hidden = self.client.get("/search", query_string={"q": query + " practice:on"}).text
-        self.assertNotIn('href="/p6#post-23"', hidden)
+        self.assertNotIn("Matched in discussion", hidden)
         self.assertNotIn('class="s-tags"', hidden)
         self.assertNotIn("Çember", hidden)
-        self.assertIn('href="/p6?practice=1"', hidden)
+        self.assertIn('href="/imo/2019/p6?practice=1"', hidden)
         random = self.client.get("/search", query_string={"q": query + " practice:on", "random": 1})
-        self.assertEqual(random.location, "/p6?practice=1")
+        self.assertEqual(random.location, "/imo/2019/p6?practice=1")
+
+    def test_statement_and_reply_match_indicators_respect_scope(self):
+        self.record["posts"][1]["text"] = "Inversion and incircle. Unpublished reply."
+        self.record["posts"][1]["author"]["name"] = "ForumHandle"
+        self.records["c6h123p456"] = self.records.pop("p6")
+        self.refresh("UPDATE contest_entries SET problem_id='c6h123p456' WHERE problem_id='p6';")
+        for query, marked, linked, complete in [
+            ("incircle", True, True, True),
+            ("incircle in:statements", True, False, True),
+            ("incircle in:replies", False, True, False),
+            ("incircle AND inversion", True, True, False),
+            ("incircle AND inversion match:post", False, True, False),
+            ("incircle practice:on", False, False, False),
+            ("replies:>1", False, False, False),
+        ]:
+            with self.subTest(query=query):
+                page = self.client.get("/search", query_string={"q": query}).text
+                suffix = "?practice=1" if "practice:on" in query else ""
+                self.assertIn(f'href="/imo/2019/p6{suffix}"', page)
+                self.assertEqual("<mark>incircle</mark>" in page, marked)
+                self.assertEqual("Statement match" in page, complete)
+                self.assertEqual("Matched in discussion" in page, linked)
+                self.assertEqual('href="https://artofproblemsolving.com/community/c6h123p456"' in page, linked)
+                self.assertNotIn("Unpublished reply", page)
+                self.assertNotIn("ForumHandle", page)
 
     def test_full_pagination_and_random_pool(self):
         for i in range(44):
@@ -380,7 +480,7 @@ class CatalogueTests(WebTests):
         self.assertEqual(page.count('class="s-panel s-result"'), 20)
         self.assertIn('href="/example-20"', page)
         self.assertNotIn('href="/example-19"', page)
-        self.assertIn('rel="next" href="/search?q=source:Exercises&amp;page=3&amp;sort=newest"', page)
+        self.assertIn('rel="next nofollow" href="/search?q=source:Exercises&amp;page=3&amp;sort=newest"', page)
         last = self.client.get("/search", query_string={**args, "page": 200}).text
         self.assertEqual(last.count('class="s-panel s-result"'), 4)
         with patch("main.choice", side_effect=lambda keys: keys[-1]) as pick:
@@ -403,21 +503,21 @@ class CatalogueTests(WebTests):
         # The archive is not needed to serve any page.
         self.source.rename(self.root / "offline")
         for url, text in [
-            ("/c14", "/c3222"), ("/c3222", "/c912139"), ("/c912139", "/p6"),
-            ("/p6", "figure.png"), ("/p6", "17.07.2019"), ("/p6", "#23"),
+            ("/international", "/imo"), ("/imo", "/imo/2019"), ("/imo/2019", "/imo/2019/p6"),
+            ("/imo/2019/p6", "Triangle ABC"), ("/imo/2019/p6", "2019 IMO · Problem 6"),
         ]:
             self.assertIn(text, self.client.get(url).text)
-        contest = self.client.get("/c912139").text
+        contest = self.client.get("/imo/2019").text
         self.assertIn("Unarchived statement", contest)
         self.assertNotIn('href="/missing"', contest)
-        self.assertNotIn('href="/c-missing"', self.client.get("/c3222").text)
+        self.assertNotIn('href="/c-missing"', self.client.get("/imo").text)
 
     def test_discussion_filters_and_form(self):
         query = {"post_text_include": " Spiral Similarity ", "source_include": "iMo 2019"}
         response = self.client.post("/search", data=query)
-        self.assertIn('href="/p6"', response.text)
-        self.assertNotIn('href="/p6"', self.client.post("/search", data={**query, "question": "on"}).text)
-        self.assertEqual(self.client.post("/search", data={**query, "random": "on"}).location, "/p6")
+        self.assertIn('href="/imo/2019/p6"', response.text)
+        self.assertNotIn('href="/imo/2019/p6"', self.client.post("/search", data={**query, "question": "on"}).text)
+        self.assertEqual(self.client.post("/search", data={**query, "random": "on"}).location, "/imo/2019/p6")
         self.assertNotIn("results are found", self.client.post("/search", data={"button": "Clear"}).text)
         self.assertEqual(self.search(
             post_text_include=["incircle", "inversion"],
@@ -462,12 +562,15 @@ text = "A synthetic solution"
         self.assertEqual(self.search(post_text_include="Newest import"), [])
         self.assertEqual(self.search(post_text_include="Corrected", tag_include="Euclidean geometry"), ["p6"])
         self.assertEqual(self.search(tag_include="geometry"), [])
-        self.assertIn("Corrected wording", self.client.get("/c912139").text)
-        page = self.client.get("/p6").text
-        self.assertLess(page.index("Featured approach"), page.index("Another approach"))
-        self.assertLess(page.index("Another approach"), page.index("Inversion."))
-        self.assertEqual(page.count("Use spiral similarity"), 1)
-        self.assertIn("figure.png", page)
+        self.assertIn("Corrected wording", self.client.get("/imo/2019").text)
+        page = self.client.get("/imo/2019/p6").text
+        self.assertIn("Statement edited by Bariz", page)
+        for snippet in ("Featured approach", "Another approach", "Inversion.", "Use spiral similarity",
+                        "A synthetic solution", "figure.png"):
+            self.assertNotIn(snippet, page)
+        with closing(catalogue.connect(self.path)) as db:
+            headings = db.execute("SELECT heading FROM posts WHERE problem_id='p6' ORDER BY position")
+            self.assertEqual([r[0] for r in headings], [None, "Featured approach", "Another approach", None, None])
         overlay.unlink()
         self.refresh()
         self.assertEqual(self.search(post_text_include="Newest import"), ["p6"])
@@ -485,6 +588,7 @@ text = "Try induction"
         self.assertEqual(self.search(post_text_include="induction", question="on"), [])
         page = self.client.get("/bariz-example").text
         self.assertIn("An original statement", page)
+        self.assertNotIn("Try induction", page)
         self.assertNotIn("artofproblemsolving.com/community/", page)
         previous = self.path.read_bytes()
         for bad in ["[[solutions]]\npost_number = 999", "typo = 'abc'", "tags = 'abc'"]:
@@ -556,13 +660,17 @@ text = "Try induction"
         self.assertEqual(self.typed('contest:"IMO Shortlist" year:2027 problem:A1'), ["c6h806p2"])
         self.assertEqual(self.typed('"Distinctive statement"'), ["c6h806p2"])
         self.assertFalse(self.typed('"A solution excerpt"'))
-        self.assertIn("spiral similarity", self.client.get("/c6h805p1?paper=c7001").text)
-        self.assertIn("2027 Shortlist · Algebra · A1", self.client.get("/c6h806p2?paper=c7002").text)
-        page = self.client.get("/c7001").text
-        self.assertIn("A solution excerpt", page)
-        self.assertIn("community/c6h806p3", page)
+        question = self.client.get("/imo/2027/p1").text
+        self.assertIn("Contest wording", question)
+        self.assertNotIn("spiral similarity", question)
+        self.assertIn("community/c6h805p1", question)
+        self.assertIn("c6h805p1", self.typed("spiral similarity in:replies"))
+        self.assertIn("2027 Shortlist · Algebra · A1", self.client.get("/imo-shortlist/2027/a1").text)
+        page = self.client.get("/imo/2027").text
+        self.assertNotIn("A solution excerpt", page)
+        self.assertNotIn("community/c6h806p3", page)
         self.assertNotIn("Click for solution", page)
-        folder = self.client.get("/c3222").text
+        folder = self.client.get("/imo").text
         self.assertLess(folder.index("2027 IMO"), folder.index("2019 IMO"))
 
     def test_import_rejects_ambiguous_solutions_and_preserves_all_files(self):
@@ -592,7 +700,7 @@ text = "Try induction"
         build(self.path, output, self.edits)
         self.assertEqual(self.typed("contest:c7001 problem:1"), ["c6h805p5"])
         self.assertEqual(self.typed("contest:c7001 problem:3"), ["c6h805p9"])
-        self.assertEqual(self.client.get("/c6h805p1").location, "/c6h805p5")
+        self.assertEqual(self.client.get("/c6h805p1").location, "/imo/2027/p1")
 
     def test_import_rejects_incomplete_papers_and_unknown_folders(self):
         paper = self.paper()
@@ -642,84 +750,169 @@ class PublishedCatalogueTests(WebTests):
     def test_snapshot_is_complete(self):
         for field in ("reference_only", "unlinked", "missing", "missing_contests"):
             self.assertEqual(self.report[field], [])
-        for field, minimum in [("problems", 35204), ("posts", 188966), ("aliases", 542), ("solutions", 597)]:
+        for field, minimum in [("problems", 35455), ("posts", 189217), ("aliases", 542), ("solutions", 598)]:
             self.assertGreaterEqual(self.report[field], minimum)
         self.assertEqual(self.report["editorial"], 0)
         self.assertEqual(self.db.execute("PRAGMA user_version").fetchone()[0], catalogue.SCHEMA_VERSION)
-        self.assertGreaterEqual(self.db.execute("SELECT count(*) FROM contests").fetchone()[0], 3653)
+        self.assertGreaterEqual(self.db.execute("SELECT count(*) FROM contests").fetchone()[0], 3685)
         self.assertGreaterEqual(self.db.execute(
             "SELECT count(*) FROM contest_entries WHERE problem_id IS NOT NULL"
-        ).fetchone()[0], 38661)
+        ).fetchone()[0], 38918)
         self.assertFalse(self.db.execute("""
             SELECT 1 FROM aliases a WHERE a.target NOT IN
             (SELECT id FROM problems UNION SELECT id FROM contests UNION SELECT id FROM sections)
         """).fetchone())
 
+    def test_public_addresses_round_trip_per_appearance(self):
+        papers = dict(self.db.execute("SELECT id, path FROM contests"))
+        self.assertNotIn(None, papers.values())
+        self.assertEqual(len(set(papers.values())), len(papers))
+        for key, path in papers.items():
+            page = resolve(self.db, path)
+            self.assertEqual((page.kind, page.key), ("contest", key), path)
+            parent = resolve(self.db, path.rpartition("/")[0])
+            self.assertEqual(parent.kind, "directory", path)
+
+        rows = self.db.execute("""
+            SELECT contest_id, position, problem_id, slug FROM contest_entries WHERE problem_id IS NOT NULL
+        """)
+        for paper, position, problem, slug in rows:
+            if slug:
+                path = f"{papers[paper]}/{slug}"
+                page = resolve(self.db, path)
+                self.assertEqual((page.key, page.paper, page.position), (problem, paper, position), path)
+            else:
+                page = resolve(self.db, problem, paper=paper, position=position)
+                self.assertEqual((page.path, page.paper, page.position), (problem, paper, position))
+        for row in self.db.execute("SELECT id, target FROM aliases"):
+            page = resolve(self.db, row["id"])
+            self.assertEqual(page.key, row["target"], row["id"])
+
+    def test_bookmark_redirects_and_directory_paths(self):
+        for old, new in [
+            ("/c6h3610486p35341177", "/imo/2025/p5"),
+            ("/c6h3733856p36709957?practice=1", "/turkey/mo/2025/p5?practice=1"),
+            ("/iran/mo-r2/2026/", "/iran/mo-r2/2026"),
+            ("/c1199460", "/ukraine/geometry"),
+            ("/c1199460?view=contest", "/ukraine/geometry-collection/olympiad"),
+            ("/ISL", "/iceland"), ("/isl/2025/a1", "/imo-shortlist/2025/a1"),
+            ("/usamo/2025/p5", "/usa/mo/2025/p5"),
+        ]:
+            with self.subTest(old=old):
+                page = self.client.get(old, follow_redirects=True)
+                self.assertEqual(page.status_code, 200)
+                self.assertEqual([(r.status_code, r.location) for r in page.history], [(301, new)])
+        for url in ["/imo/2025/p99", "/imo/2025/p5/proof.lean", "/search/unknown",
+                    "/imo/2025/day2/p5", "/ukraine/kyiv-r2/2025/p8.30", "/moldova/jbmo-tst/2009/p1",
+                    "/c6h3483661p33771983?paper=c4179035&position=3",
+                    "/c6h3483661p33771983?paper=c4179035&position=unavailable",
+                    "/c6h3483661p33771983?position=9999999999999999999999"]:
+            self.assertEqual(self.client.get(url).status_code, 404, url)
+
+    def test_graded_contests_days_shortlists_and_other_collections(self):
+        cases = {
+            "imo/2025/p5": "c6h3610486p35341177",
+            "turkey/mo/2013/p5": "c6h564744p3301778",
+            "ukraine/mo/2026/p8.5": "c6h3801192p37581370",
+            "ukraine/kyiv-r2/2025/p8.3": "c6h3488984p33854262",
+            "ukraine/kyiv-r1/2025/p7.4": "c6h3483661p33771983",
+            "ukraine/kyiv-r1/2025/p8.4": "c6h3483661p33771983",
+            "igmo-shortlist/geometry/2020.g1": "c6h2455253p20443454",
+            "igmo-shortlist/2020/g1": "c6h2455253p20443454",
+        }
+        for path, key in cases.items():
+            self.assertEqual(resolve(self.db, path).key, key)
+        for path in [*cases, "turkey/jbmo-tst/2026/p8", "turkey/egmo-tst/2026/p6", "turkey/akdeniz/2011/p2-3.1",
+                     "imo-shortlist/2011/g2", "rmm-shortlist/2019/g4.2", "pen/a/p1", "mathlinks/7/p3.2",
+                     "taiwan/tst-r1/2026/q1.a", "taiwan/national/2006/extra.1", "bulgaria/regional-subjects/2025/g1"]:
+            parent = "/" + path.rpartition("/")[0]
+            self.assertIn(f'href="/{path}"', self.client.get(parent).text)
+            self.assertIn(f'href="{parent}"', self.client.get("/" + path).text)
+        kyiv = self.client.get("/ukraine/kyiv-r2").text
+        self.assertIn('href="/ukraine/kyiv-r2/2025"', kyiv)
+        self.assertNotIn('href="/ukraine/kyiv-r1/2025"', kyiv)
+
+    def test_unresolved_entries_stay_on_the_original_post_and_paper(self):
+        for path in ("ireland/mo/2020", "mathlinks/2020", "pamo-shortlist/2017"):
+            paper = self.client.get("/" + path).text
+            rows = self.db.execute("""
+                SELECT e.problem_id, c.id, e.position FROM contest_entries e
+                JOIN contests c ON c.id=e.contest_id
+                WHERE c.path=? AND e.problem_id IS NOT NULL AND e.slug IS NULL
+            """, (path,)).fetchall()
+            self.assertTrue(rows)
+            for key, contest, position in rows:
+                self.assertIn(f'href="/{key}', paper)
+                response = self.client.get(f"/{key}?paper={contest}&position={position}")
+                self.assertEqual(response.status_code, 200)
+                self.assertIn(f'href="/{path}"', response.text)
+
     def test_international_competitions_and_shortlists_keep_their_links(self):
-        page = self.client.get("/c14").text
+        page = self.client.get("/international").text
         folders = {r[0] for r in self.db.execute("SELECT child_id FROM links WHERE parent_id='c14'")}
         self.assertEqual(page.count('class="competition"'), len(folders) - 4)
         self.assertIn(f'<b>{len(folders) - 4}</b> competitions', page)
         self.assertIn(f'{len(folders) - 4} competitions</p>', self.client.get("/").text)
         for key in folders:
-            self.assertEqual(page.count(f'href="/{key}"'), 1, key)
+            self.assertEqual(page.count(f'href="/{SECTIONS[key]}"'), 1, key)
         rows = {row["short"]: row for row in catalogue.browse(self.db, "c14")[2]}
         for name, folder in [("IMO", "c3223"), ("BMO", "c915845"), ("JBMO", "c3240"), ("PAMO", "c870447")]:
             self.assertEqual(rows[name]["shortlist"], folder)
             self.assertIn(f'aria-label="{name} shortlist"', page)
         self.assertIn("International Mathematical Olympiad", page)
         self.assertIn("Caucasus Mathematical Olympiad", page)
-        for key in ("c3238", "c3234"):
-            target = f"/{key}?filter=Shortlist"
+        for key, path, count in [("c3238", "rmm", 7), ("c3234", "cono-sur", 1)]:
+            target = f"/{path}-shortlist"
             self.assertIn(f'href="{target}"', page)
-            self.assertIn('id="filter" value="Shortlist"', self.client.get(target).text)
-            self.assertIn('id="filter" value=""', self.client.get(f"/{key}").text)
+            self.assertEqual(self.client.get(f"/{key}?filter=Shortlist").location, target)
+            self.assertEqual(self.client.get(target).text.count('href="' + target + '/'), count)
+            self.assertNotIn('href="' + target + '/', self.client.get("/" + path).text)
 
     def test_balkan_year_links_and_old_bookmarks(self):
         for year, number in [(1984, 4056), (2014, 4086)]:
-            self.assertEqual(self.client.get(f"/{number}").location, f"/c{number}")
-            self.assertIn(f'href="/c{number}"', self.client.get("/c3225").text)
-            page = self.client.get(f"/c{number}").text
+            self.assertEqual(self.client.get(f"/{number}").location, f"/bmo/{year}")
+            self.assertIn(f'href="/bmo/{year}"', self.client.get("/bmo").text)
+            page = self.client.get(f"/bmo/{year}").text
             self.assertIn(f"{year} Balkan MO", page)
             self.assertEqual(page.count('class="paper contest-problem"'), 4)
             self.assertNotIn("Middle School Math", page)
         self.assertEqual(self.typed('contest:"Balkan MO" year:1984 problem:3'), ["bariz-bmo-1984-3"])
-        restored = self.client.get("/bariz-bmo-1984-3").text
+        restored = self.client.get("/bmo/1984/p3").text
         self.assertNotIn("community/bariz-", restored)
         self.assertIn("Restated by Bariz", restored)
         self.assertNotIn("View paper", restored)
-        self.assertIn("community/c4056", self.client.get("/c4056").text)
+        self.assertIn("community/c4056", self.client.get("/bmo/1984").text)
         self.assertIn("community/c6h145340p822804", restored)
-        self.assertEqual(self.client.get("/bariz-bmo-1987").location, "/c4059")
-        self.assertEqual(self.client.get("/bariz-bmo-2005-2").location, "/c6h35935p224998?paper=c4077")
+        self.assertEqual(self.client.get("/bariz-bmo-1987").location, "/bmo/1987")
+        self.assertEqual(self.client.get("/bariz-bmo-2005-2").location, "/bmo/2005/p2")
         self.assertIn("2005 Balkan MO · Problem 2",
                       self.client.get("/bariz-bmo-2005-2", follow_redirects=True).text)
 
     def test_romanian_grades_keep_the_correct_year_and_sources(self):
-        romania = self.client.get("/c3365").text
-        self.assertEqual(romania.count('href="/c4426"'), 1)
-        self.assertIn('href="/c4425"', romania)
-        self.assertIn("4425.pdf#page=2", self.client.get("/c4425").text)
+        romania = self.client.get("/romania/mo").text
+        self.assertEqual(romania.count('href="/romania/mo/2013"'), 1)
+        self.assertIn('href="/romania/mo/2012"', romania)
+        self.assertIn("4425.pdf#page=2", self.client.get("/romania/mo/2012").text)
         fourth = self.typed('contest:"2012 Romania National Olympiad" problem:4')
         self.assertEqual(len(fourth), 6)
         self.assertIn("bariz-romania-2012-g9-4", fourth)
         self.assertEqual(len(self.typed('contest:"2012 Romania National Olympiad"')), 24)
         key = "c6h1679350p10703027"
         self.assertIn(key, self.typed('"Determine the length of segment"'))
-        captured = self.client.get("/" + key).text
+        captured = self.client.get("/" + key, follow_redirects=True).text
         self.assertIn("Grade level 7 · Problem 1", captured)
-        self.assertIn("AoPS contest paper", captured)
+        self.assertIn("Discussion on AoPS", captured)
         self.assertIn("community/" + key, captured)
         self.assertNotIn("Solutions and discussion", captured)
         record = catalogue.problem(self.db, key)
         self.assertFalse(record["contains_all"])
         self.assertIsNone(record["posts"][0]["post_number"])
         self.assertIsNone(record["posts"][0]["author"]["name"])
-        self.assertIn("4425.pdf#page=2", self.client.get("/bariz-romania-2012-g9-4").text)
-        earlier = self.client.get("/c4424").text
+        self.assertIn("4425.pdf#page=2", self.client.get("/romania/mo/2012/p9.4").text)
+        earlier = self.client.get("/romania/mo/2011").text
         self.assertIn("printable_post_collections/4424#page=1", earlier)
         self.assertNotIn("ssmr.ro", earlier)
-        paper = self.client.get("/c930777").text
+        paper = self.client.get("/romania/mo/2015").text
         self.assertNotIn("View paper", paper)
         self.assertIn("community/c930777", paper)
         self.assertEqual(len(self.typed("contest:c930777")), 24)
@@ -727,26 +920,64 @@ class PublishedCatalogueTests(WebTests):
         for grade in (7, 8):
             for n in range(1, 5):
                 key = f"bariz-romania-2015-g{grade}-{n}"
-                self.assertIn(key, paper)
-                problem = self.client.get("/" + key).text
+                self.assertIn(f"/romania/mo/2015/p{grade}.{n}", paper)
+                problem = self.client.get("/" + key, follow_redirects=True).text
                 self.assertIn("Restated by Bariz", problem)
-                self.assertNotIn("View on AoPS", problem)
+                self.assertNotIn("Discussion on AoPS", problem)
                 self.assertNotIn("View paper", problem)
 
-    def test_solutions_are_paired_by_topic_and_excerpts_are_not_search_results(self):
-        _, _, entries = catalogue.browse(self.db, "c4418")
-        cards = {e["id"]: e for e in entries if e["id"]}
-        self.assertIn("face of the cube", cards["c6h31917p198158"]["solutions"][0]["body"])
-        self.assertFalse(cards["c6h31919p198161"]["solutions"])
+    def test_paper_solutions_stay_paired_in_the_archive_and_off_the_site(self):
+        rows = self.db.execute("""SELECT e.problem_id, s.body FROM paper_solutions s
+            JOIN contest_entries e ON e.contest_id=s.contest_id AND e.position=s.question_position
+            WHERE s.contest_id='c4418'""")
+        solutions = dict(rows)
+        self.assertIn("face of the cube", solutions["c6h31917p198158"])
+        self.assertNotIn("c6h31919p198161", solutions)
+        paper = self.client.get("/romania/mo/2005").text
+        self.assertNotIn("Show solution", paper)
+        self.assertNotIn(solutions["c6h31917p198158"], paper)
         self.assertEqual(len(self.typed('contest:"2009 Romania National Olympiad"')), 15)
-        self.assertNotIn("c6h1925568p13211872", self.client.get("/c4422").text)
-        page = self.client.get("/c3954").text
-        self.assertIn("Other archived solution", page)
-        self.assertIn("community/c6h5676p18576", page)
+        self.assertNotIn("c6h1925568p13211872", self.client.get("/romania/mo/2009").text)
+        page = self.client.get("/imo-shortlist/2003").text
+        self.assertNotIn("Other archived solution", page)
+        self.assertNotIn("community/c6h5676p18576", page)
         self.assertNotIn('href="/c6h5676p18576"', page)
         self.assertEqual(self.client.get("/c6h5676p18576").status_code, 404)
         self.assertEqual(self.client.get("/c6h72423p419718?practice=1").location,
-                         "/c6h72423p419616?practice=1")
+                         "/china/mo/2006/p6?practice=1")
+
+    def test_reply_match_links_to_the_indexed_thread_and_paper_to_its_own_topic(self):
+        key = "c6h1099997p4950833"
+        paper = self.client.get("/bmo/2014/p3").text
+        self.assertIn('href="https://artofproblemsolving.com/community/c6h588118p3481500"', paper)
+        self.assertNotIn("Another more ugly solution", paper)
+        query = 'contest:c4086 "Another more ugly solution" in:replies'
+        results = self.client.get("/search", query_string={"q": query}).text.split('id="search-results"')[1]
+        self.assertIn(f'href="https://artofproblemsolving.com/community/{key}"', results)
+        self.assertIn("Matched in discussion", results)
+        self.assertNotIn("Another more ugly solution", results)
+        self.assertNotIn("community/user/", results)
+
+    def test_statement_cleanup_preserves_proposer_credits_math_and_the_original_archive(self):
+        for key, paper, term, keep in [
+            ("c6h2950144p26414209", "c3192612", "@scnwust", False),
+            ("c4h2713903p23596638", "c2589905", "p @ q", True),
+            ("c6h2499537p21087914", "c3685417", "by @pepemaths", True),
+            ("c6h149523p14739353", "c1118889", "Solution[hide]", False),
+            ("c272h303054p1640043", "c2487544", "email address", False),
+        ]:
+            with self.subTest(key=key):
+                self.assertIn(term, catalogue.problem(self.db, key)["posts"][0]["text"])
+                filters = f"contest:{paper}"
+                query = {"q": filters, "page": 1 + self.typed(filters).index(key) // PAGE_SIZE}
+                problem = self.client.get(f"/{key}?paper={paper}", follow_redirects=True)
+                contest = self.client.get("/" + paper, follow_redirects=True)
+                results = self.client.get("/search", query_string=query)
+                self.assertIn(problem.request.path, contest.text)
+                self.assertIn(key, results.text)
+                for page in (problem, contest, results):
+                    self.assertEqual(page.status_code, 200)
+                    self.assertEqual(term in page.text, keep)
 
     def test_round_order_and_recent_captures(self):
         rows = self.db.execute("""SELECT section, label FROM contest_entries
@@ -761,18 +992,27 @@ class PublishedCatalogueTests(WebTests):
         self.assertEqual(len(self.typed("contest:IMO year:2026")), 6)
         for paper in ("c5212982", "c5236437"):
             self.assertTrue(self.typed(f"contest:{paper} year:2027"))
-        self.assertGreaterEqual(self.db.execute("SELECT count(*) FROM paper_captures").fetchone()[0], 288)
+        self.assertGreaterEqual(self.db.execute("SELECT count(*) FROM paper_captures").fetchone()[0], 320)
         self.assertEqual(self.db.execute(
             "SELECT source_title FROM paper_captures WHERE contest_id='c4326439'"
         ).fetchone()[0], "2025 Czech-Polish-Slovak Junior Match.")
 
+    def test_moldova_and_chile_selection_tests(self):
+        self.assertIn('/chile/tst/2025"', self.client.get("/chile/tst").text)
+        self.assertEqual(len(self.typed('country:Chile contest:"Chile TST IMO" year:2025')), 5)
+        self.assertIn('/moldova/jbmo-tst/2009"', self.client.get("/moldova/jbmo-tst").text)
+        moldova = 'country:Moldova contest:"JBMO TST - Moldova" year:2009'
+        self.assertEqual(self.typed(moldova + " problem:1"), [])
+        self.assertEqual(self.typed(moldova + " problem:2"), ["c1068820h3069513p27703886"])
+        self.assertEqual(len(self.typed(moldova)), 7)
+
     def test_omitted_editions_and_empty_slots_leave_numbering_intact(self):
-        folder = self.client.get("/c434369").text
+        folder = self.client.get("/poland/jmo").text
         for key in ("c434388", "c434387"):
             self.assertNotIn(key, folder)
-            self.assertEqual(self.client.get("/" + key).status_code, 404)
+            self.assertEqual(self.client.get("/" + key, follow_redirects=True).status_code, 404)
             self.assertEqual(self.typed(f"contest:{key}"), [])
-        page = self.client.get("/c3322093").text
+        page = self.client.get("/russia/tst/2017").text
         self.assertNotIn("The same as P1 from Day 9", page)
         self.assertNotIn('id="question-49"', page)
         self.assertIn('id="question-50"', page)
@@ -784,10 +1024,12 @@ class PublishedCatalogueTests(WebTests):
 
     def test_extra_part_stays_on_the_correct_paper_and_search_result(self):
         key = "c6h57604p354110"
-        morocco, imo = f"/{key}?paper=c642440", f"/{key}?paper=c3827"
-        self.assertIn(morocco, self.client.get("/c642440").text)
+        morocco, imo = "/morocco/tst/2017/p4", "/imo/2000/p1"
+        self.assertEqual(self.client.get(f"/{key}?paper=c642440").location, morocco)
+        self.assertEqual(self.client.get(f"/{key}?paper=c3827").location, imo)
+        self.assertIn(morocco, self.client.get("/morocco/tst/2017").text)
         self.assertIn("(ii) Prove", self.client.get(morocco).text)
-        self.assertIn(imo, self.client.get("/c3827").text)
+        self.assertIn(imo, self.client.get("/imo/2000").text)
         self.assertNotIn("(ii) Prove", self.client.get(imo).text)
         for filters, url in [("contest:c642440 problem:4", morocco), ("contest:c3827 problem:1", imo)]:
             query = {"q": filters}
@@ -798,26 +1040,28 @@ class PublishedCatalogueTests(WebTests):
             self.assertEqual(random.location, url)
         self.assertNotIn("(ii) Prove", catalogue.problem(self.db, key)["posts"][0]["text"])
 
-    def test_russian_lists_preserve_the_original_post_and_byline(self):
+    def test_russian_lists_preserve_the_original_statement_without_a_byline(self):
         key = "c6h1876760p12752814"
-        question = self.client.get(f"/{key}?paper=c3315879").text
-        for page in (self.client.get("/c3315879").text, question, self.client.get("/search?q=contest:c3315879").text):
+        question = self.client.get(f"/{key}?paper=c3315879", follow_redirects=True).text
+        for page in (self.client.get("/russia/tst/2019").text, question, self.client.get("/search?q=contest:c3315879").text):
             self.assertIn("1. each triangle from", page)
             self.assertIn("2. no two triangles", page)
-        self.assertLess(question.index('id="post-1"'), question.index('id="discussion"'))
-        self.assertNotIn("1. each triangle", self.client.get(f"/{key}?paper=c915701").text)
+        self.assertNotIn("community/user/", question)
+        self.assertNotIn('id="discussion"', question)
+        self.assertIn("Discussion on AoPS", question)
+        self.assertNotIn("1. each triangle", self.client.get(f"/{key}?paper=c915701", follow_redirects=True).text)
         self.assertNotIn("1. each triangle", catalogue.problem(self.db, key)["posts"][0]["text"])
 
-    def test_ukraine_board_is_visible_without_expanding_the_reply(self):
+    def test_ukraine_board_is_visible_without_the_reply(self):
         key = "c6h2556200p21876250"
         url = "https://cdn.artofproblemsolving.com/attachments/f/f/f81f94c03a20ba171a8d979a6844025c4af0d9.png"
         asset = "/static/figures/ukraine-1999-grade-8-p6.png"
-        page = self.client.get("/" + key).text
-        for html in (page, self.client.get("/c2000828").text, self.client.get("/search?q=contest:c2000828").text):
+        page = self.client.get("/" + key, follow_redirects=True).text
+        for html in (page, self.client.get("/ukraine/mo/1999").text, self.client.get("/search?q=contest:c2000828").text):
             self.assertEqual(html.count(f'src="{asset}"'), 1)
             self.assertIn("Nineteen hexagonal cells", html)
-        self.assertLess(page.index(asset), page.index('id="discussion"'))
-        self.assertIn(f'href="{url}"', page.split('id="post-2"')[1])
+        self.assertNotIn('id="discussion"', page)
+        self.assertEqual(page.count(f'href="{url}"'), 1)
         self.assertNotIn(f'src="{url}"', page)
         with self.client.get(asset) as image:
             self.assertEqual(image.mimetype, "image/png")
@@ -825,24 +1069,127 @@ class PublishedCatalogueTests(WebTests):
 
     def test_shared_kyiv_questions_retain_grade_specific_wording_and_anchors(self):
         key = "c6h3483661p33771983"
-        page = self.client.get("/c4179035").text
+        page = self.client.get("/ukraine/kyiv-r1/2025").text
         self.assertNotIn("Same as 7.4", page)
-        self.assertIn(f"/{key}?paper=c4179035&amp;position=9", page)
-        question = self.client.get(f"/{key}?paper=c4179035&position=9").text
+        self.assertIn("/ukraine/kyiv-r1/2025/p8.4", page)
+        self.assertEqual(self.client.get(f"/{key}?paper=c4179035&position=9").location,
+                         "/ukraine/kyiv-r1/2025/p8.4")
+        question = self.client.get("/ukraine/kyiv-r1/2025/p8.4").text
         self.assertIn("Grade 8 · Problem 4", question)
         self.assertIn("Grade 7 · Problem 4", question)
-        self.assertIn('href="/c4179035#question-4"', question)
-        question = self.client.get("/c6h588844p3486278?paper=c691333&position=7").text
+        self.assertIn('href="/ukraine/kyiv-r1/2025#question-4"', question)
+        question = self.client.get("/c6h588844p3486278?paper=c691333&position=7", follow_redirects=True).text
         self.assertIn("Grade level 9 · Problem 1", question)
         self.assertIn("2 white and 2 black cats", question)
-        self.assertIn("Solutions and discussion", question)
+        self.assertNotIn("Solutions and discussion", question)
+        self.assertIn("Discussion on AoPS", question)
+
+    def test_about_reports_published_proofs_and_complete_seasons(self):
+        proofs = load_proofs()
+        page = self.client.get("/about").text
+        self.assertIn(f"{len(proofs)} problems", page)
+        self.assertIn("2021–2022", page)
+        self.assertIn("2022–2023", page)
+        self.assertIn("2023–2024", page)
+        self.assertIn("2024–2025", page)
+        self.assertIn("2025–2026", page)
+        self.assertIn("2023, 2024 and 2025", page)
+        self.assertIn('href="/turkey/revenge">Turkey Olympic Revenge</a>', page)
+        self.assertIn("1996, 1997, 1998, 1999 and 2011", page)
+        self.assertIn('href="/turkey/akdeniz">Akdeniz University MO</a>', page)
+        self.assertNotIn("github.com", page)
+
+        # Standalone editions are independent of the five papers in a regular season.
+        partial = proofs.copy()
+        del partial[resolve(self.db, "turkey/revenge/2024/p1").key]
+        del partial[resolve(self.db, "turkey/akdeniz/1998/p3.1").key]
+        with patch("main.proofs", partial):
+            page = self.client.get("/about").text
+        self.assertIn("2023 and 2025", page)
+        self.assertIn("1996, 1997, 1999 and 2011", page)
+        self.assertIn("2021–2022", page)
+        self.assertIn("2022–2023", page)
+        self.assertIn("2023–2024", page)
+        self.assertIn("2024–2025", page)
+        self.assertIn("2025–2026", page)
+
+        # An incomplete paper on either side of January affects only its own season.
+        for paper in ("mo/2025", "jmo/2025", "tst/2026", "jbmo-tst/2026", "egmo-tst/2026"):
+            with self.subTest(paper=paper):
+                partial = proofs.copy()
+                del partial[resolve(self.db, f"turkey/{paper}/p1").key]
+                with patch("main.proofs", partial):
+                    page = self.client.get("/about").text
+                self.assertIn(f"{len(partial)} problems", page)
+                self.assertIn("2021–2022", page)
+                self.assertIn("2022–2023", page)
+                self.assertIn("2023–2024", page)
+                self.assertIn("2024–2025", page)
+                self.assertNotIn("2025–2026", page)
+
+    def test_restatements_match_the_verified_proof_without_rewriting_aops(self):
+        proofs = load_proofs()
+        for paper, number, original, correction in (
+            ("jmo/2021", 2, "at most one square", "at most one other chosen square"),
+            ("jmo/2021", 4, "tangent to the incenter", "tangent to the incircle"),
+            ("mo/2021", 1, "performing moves in order", "alternately from $A$ and $B$"),
+            ("mo/2021", 4, "on $[BC]$ and $[AC]$", "meet $AC,AB$ at $D,E$"),
+            ("jbmo-tst/2022", 7, "excenter with respect to $A$", "excenter opposite $B$"),
+            ("egmo-tst/2022", 2, "minimum value of $n$", r"Let $n\ge29$"),
+            ("tst/2022", 4, "are concyclic.", "are concyclic or collinear."),
+            ("tst/2022", 8, "to $H_BH_B$", "perpendicular to $H_BH_C$"),
+            ("jmo/2022", 4, "on the $[AC$", "on the ray $AC$ beyond $C$"),
+            ("mo/2022", 1, "midpoint of side", r"assuming $K\ne M$"),
+            ("mo/2022", 6, "trip is organized every day", "one nonempty trip"),
+            ("egmo-tst/2023", 3, r"-\frac{4}{yz}", r"-\frac{4}{xy}"),
+            ("jbmo-tst/2024", 7, "circumscribed quadrilateral", "cyclic quadrilateral"),
+            ("egmo-tst/2024", 1, "are concurrent.", r"parallel if $\angle A=60^\circ$"),
+            ("tst/2024", 8, "$n>1$", r"$n\ge 1$"),
+            ("revenge/2023", 2, "are collinear if and only if", r"Assuming $G\ne H$"),
+            ("revenge/2023", 6, "on line $BC$", "on segment $BC$"),
+            ("revenge/2025", 1, "$B'C'$ is tangent", "lie on a common tangent"),
+            ("akdeniz/1997", "1.4", "Prove that all number are equal", "bounded below"),
+            ("akdeniz/1997", "2.1", "has any solutions", "has no solutions"),
+            ("akdeniz/1998", "1-2.2", "this point's distance", "sum of distances"),
+            ("akdeniz/1999", "3.1", "prove that", "Find all integers"),
+        ):
+            with self.subTest(paper=paper, number=number):
+                path = f"turkey/{paper}"
+                url = f"{path}/p{number}"
+                key = resolve(self.db, url).key
+                self.assertIn(original, catalogue.statement(self.db, key)["text"])
+                corrected = proofs[key].restatement
+                self.assertIn(correction, corrected)
+                rendered = escape(corrected)
+                page = self.client.get("/" + url).text
+                self.assertIn("Restated by Bariz", page)
+                self.assertIn(rendered, page.split('id="bariz-solution"')[0])
+                self.assertIn(rendered, self.client.get("/" + path).text)
+                query = f"contest:{resolve(self.db, path).key} problem:{str(number).split('.')[-1]}"
+                self.assertIn(rendered, self.client.get("/search", query_string={"q": query}).text)
+
+    def test_akdeniz_proofs_follow_the_grade_and_problem_numbers(self):
+        proofs = load_proofs()
+        for year, count in [(1996, 5), (1997, 10), (1998, 10), (1999, 10), (2011, 10)]:
+            path = f"turkey/akdeniz/{year}"
+            rows = self.db.execute("""
+                SELECT slug, problem_id FROM contest_entries
+                WHERE contest_id = ? AND problem_id IS NOT NULL
+            """, (resolve(self.db, path).key,)).fetchall()
+            self.assertEqual(len(rows), count)
+            for slug, key in rows:
+                with self.subTest(year=year, slug=slug):
+                    module = slug.upper().replace("-", "_").replace(".", "_")
+                    self.assertEqual(proofs[key].filename, f"Akdeniz{year}-{module}.lean")
+                    self.assertTrue(proofs[key].restatement)
+                    self.assertEqual(resolve(self.db, f"{path}/{slug}").key, key)
 
     def test_turkish_solutions_are_linked_to_individual_problems(self):
         proofs = load_proofs()
         self.assertEqual(len(proofs), len(list((LEAN / "Bariz/Turkey").glob("*/P*.lean"))))
         for key, proof in proofs.items():
             with self.subTest(source=proof.filename):
-                page = self.client.get("/" + key)
+                page = self.client.get("/" + key, follow_redirects=True)
                 self.assertEqual(page.status_code, 200)
                 self.assertEqual(page.text.count('id="bariz-solution"'), 1)
                 self.assertIn("Verified in Lean", page.text)
@@ -855,56 +1202,61 @@ class PublishedCatalogueTests(WebTests):
                         self.assertIn("/static/figures/" + value[1], page.text)
                         self.assertTrue((LEAN.parent / "static/figures" / value[1]).is_file())
         for key in ("c3203", "c4778451", "c6h3598617p35193254"):
-            page = self.client.get("/" + key)
+            page = self.client.get("/" + key, follow_redirects=True)
             self.assertEqual(page.status_code, 200)
             self.assertNotIn("bariz-solution", page.text)
             self.assertNotIn("solution.js", page.text)
             self.assertEqual(self.client.get(f"/{key}/proof.lean").status_code, 404)
 
-    def test_solution_is_closed_before_discussion_and_has_a_separate_download(self):
+    def test_solution_is_closed_before_aops_link_and_has_a_separate_download(self):
         key = "c6h3496650p33954202"
-        page = self.client.get("/" + key).text
-        self.assertIn('<details id="bariz-solution" class="discussion bariz-solution">', page)
-        self.assertLess(page.index('id="bariz-solution"'), page.index('id="discussion"'))
+        page = self.client.get("/" + key, follow_redirects=True).text
+        self.assertIn('<details id="bariz-solution" class="bariz-solution">', page)
+        self.assertLess(page.index('id="bariz-solution"'), page.index('Discussion on AoPS'))
+        self.assertNotIn('id="discussion"', page)
         self.assertIn('id="lean-tab"', page)
         self.assertIn('id="written-proof"', page)
-        source = self.client.get(f"/{key}/proof.lean")
+        url = "/turkey/egmo-tst/2025/p5/proof.lean"
+        self.assertIn(f'href="{url}"', page)
+        self.assertEqual(self.client.get(f"/{key}/proof.lean").location, url)
+        source = self.client.get(url)
         self.assertIn("GTST2025-P5.lean", source.headers["Content-Disposition"])
         self.assertEqual(source.data, (LEAN / "Bariz/Turkey/GTST2025/P5.lean").read_bytes())
-        highlighted = self.client.get(f"/{key}/proof.lean?view=highlight")
+        self.assertEqual(self.client.get(f"/{key}/proof.lean?view=highlight").location, url + "?view=highlight")
+        highlighted = self.client.get(url + "?view=highlight")
         tree = ElementTree.fromstring("<code>" + highlighted.text + "</code>")
         self.assertTrue(tree.findall("span"))
         self.assertEqual("".join(tree.itertext()), source.text)
 
     def test_turkey_homepage_link_uses_the_existing_national_directory(self):
         home = self.client.get("/").text
-        self.assertIn('href="/c16"', home)
-        self.assertEqual(home.count('href="/c3203"'), 1)
+        self.assertIn('href="/national"', home)
+        self.assertEqual(home.count('href="/turkey"'), 1)
         self.assertIn("Turkey Problems", home)
         self.assertIn(f"{len(IMO_CODES)} countries and regions", home)
-        self.assertNotIn('href="/c3158"', home)
-        national = self.client.get("/c16").text
-        self.assertIn('href="/c3203"', national)
-        self.assertIn('href="/c3158"', national)
-        self.assertIn("countries/USA/", self.client.get("/c3158").text)
-        turkey = self.client.get("/c3203").text
+        self.assertNotIn('href="/usa"', home)
+        national = self.client.get("/national").text
+        self.assertIn('href="/turkey"', national)
+        self.assertIn('href="/usa"', national)
+        self.assertIn("countries/USA/", self.client.get("/usa").text)
+        turkey = self.client.get("/turkey").text
         self.assertIn("https://www.imo-official.org/countries/TUR/", turkey)
         self.assertIn("https://artofproblemsolving.com/community/c3203", turkey)
-        self.assertIn('href="/c16"', turkey)
-        self.assertIn('href="/c3397"', turkey)
-        self.assertIn('href="/c3398"', turkey)
+        self.assertIn('href="/national"', turkey)
+        self.assertIn('href="/turkey/mo"', turkey)
+        self.assertIn('href="/turkey/tst"', turkey)
 
     def test_imo_profiles_have_map_targets_and_work_without_an_archive_page(self):
         svg = ElementTree.parse(catalogue.ROOT / "static/world.svg")
         shapes = {node.get("data-name") for node in svg.findall(".//{*}path[@data-name]")}
         self.assertFalse(IMO_CODES.keys() - shapes)
         self.assertEqual(len(IMO_CODES), len(set(IMO_CODES.values())))
-        national = self.client.get("/c16").text
+        national = self.client.get("/national").text
         self.assertEqual(national.count('data-country="'), len(IMO_CODES))
         for code in ("JPN", "NCY", "MAC", "UNK"):
-            self.assertIn(f'href="/{code}"', national)
-            page = self.client.get("/" + code).text
-            self.assertIn('href="/c16"', page)
+            self.assertIn(f'href="/{SECTIONS[code]}"', national)
+            page = self.client.get("/" + SECTIONS[code]).text
+            self.assertIn('href="/national"', page)
             self.assertIn(f'https://www.imo-official.org/countries/{code}/', page)
             self.assertIn("No contests archived yet.", page)
             self.assertNotIn("View on AoPS", page)
@@ -912,15 +1264,15 @@ class PublishedCatalogueTests(WebTests):
         self.assertEqual(self.client.get("/ZZZ").status_code, 404)
 
     def test_korea_split_preserves_paper_links_and_separates_search_results(self):
-        south = self.client.get("/c3198").text
-        north = self.client.get("/PRK").text
+        south = self.client.get("/south-korea").text
+        north = self.client.get("/north-korea").text
         self.assertIn("South Korea", south)
         self.assertIn("countries/KOR/", south)
-        self.assertNotIn('href="/c3386"', south)
+        self.assertNotIn('href="/north-korea/tst"', south)
         self.assertIn("countries/PRK/", north)
         self.assertIn("North Korea Contests", north)
-        self.assertIn('href="/c3386"', north)
-        self.assertIn('href="/PRK"', self.client.get("/c217256").text)
+        self.assertIn('href="/north-korea/tst"', north)
+        self.assertIn('href="/north-korea"', self.client.get("/north-korea/tst/2013").text)
         north_papers = self.typed('country:"North Korea"')
         south_papers = self.typed('country:"South Korea"')
         self.assertIn("c6h589885p3493162", north_papers)

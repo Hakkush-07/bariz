@@ -3,6 +3,7 @@
 import hashlib
 import re
 import subprocess
+from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -24,6 +25,7 @@ class Proof:
     source: str
     solution: str
     author_url: str | None
+    restatement: str | None = None
 
     def highlighted(self):
         # Pygments escapes every source token, including the module comment.
@@ -48,18 +50,59 @@ def _read(root, *, checking=False):
         header = source.partition("/-!")[2].partition("-/")[0]
         intro, _, body = header.partition("\n## Solution\n")
         solution = body.partition("\n## Formalization\n")[0].strip()
+        # Only an explicit restatement replaces the public question. Other
+        # introductions may use special coordinates or a stronger hypothesis.
+        restatement = intro.partition("\n## Restatement\n")[2].strip()
         ids = SOURCE.findall(intro)
         if len(ids) != 1 or not solution or ids[0] in proofs:
             raise ValueError(f"{path} needs a unique AoPS link and a solution")
         author = AUTHOR.search(intro)
         proofs[ids[0]] = Proof(f"{path.parent.name}-{path.name}", source, solution,
-                               author.group() if author else None)
+                               author.group() if author else None,
+                               " ".join(restatement.split()) or None)
         records.append(record)
     return proofs, records
 
 
 def load_proofs(root=LEAN):
     return _read(root)[0]
+
+
+def turkey_progress(db, proofs):
+    """Count published problems and distinguish full seasons from standalone editions."""
+    papers = defaultdict(set)
+    published = set()
+    for path, key in db.execute("""
+        SELECT c.path, e.problem_id FROM contests c
+        JOIN contest_entries e ON e.contest_id = c.id
+        WHERE c.path GLOB 'turkey/*' AND e.problem_id IS NOT NULL
+    """):
+        papers[path].add(key)
+        if key in proofs:
+            published.add(key)
+
+    # The two olympiads open the season. The three selection tests follow next year.
+    olympiads = {"turkey/mo", "turkey/jmo"}
+    selection_tests = {"turkey/tst", "turkey/jbmo-tst", "turkey/egmo-tst"}
+    complete = defaultdict(set)
+    for path, problems in papers.items():
+        series, _, year = path.rpartition("/")
+        if year.isdecimal() and problems <= published:
+            complete[int(year)].add(series)
+
+    seasons = [
+        f"{year}–{year + 1}" for year in sorted(complete)
+        if olympiads <= complete[year] and selection_tests <= complete.get(year + 1, set())
+    ]
+
+    return {
+        "count": len(published),
+        "seasons": seasons,
+        "editions": {
+            series: [year for year in sorted(complete) if f"turkey/{series}" in complete[year]]
+            for series in ("revenge", "akdeniz")
+        },
+    }
 
 
 def solution_blocks(text):

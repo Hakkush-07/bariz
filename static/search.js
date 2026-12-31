@@ -200,13 +200,20 @@
     };
   }
 
-  // Suggestions are fetched once. Limit each native list to the closest names.
+  // Share one fetch, starting only when someone uses a field with suggestions.
   const fields = form.querySelector('#visual-controls');
-  const options = fetch(form.action + '/options').then(r => r.json()).catch(() => null);
+  let options;
   function suggest(input) {
     const id = input.getAttribute('list');
     const name = {competitions:'competition', countries:'country', tags:'tag'}[id];
     if (!name) return;
+    options ??= fetch(form.action + '/options').then(response => {
+      if (!response.ok) throw new Error('Could not load suggestions');
+      return response.json();
+    }).catch(() => {
+      options = null;
+      return null;
+    });
     options.then(data => {
       if (!data || document.activeElement !== input) return;
       const term = clean(input.value).toLowerCase();
@@ -239,9 +246,7 @@
     }
   });
 
-  // Retain expanded snippets and the reader's position even after a full
-  // back-navigation reload. A shared link always opens with spoilers closed.
-  const threads = [...document.querySelectorAll('.s-matches')];
+  // Restore long statements and scroll position after back navigation.
   const statements = [...document.querySelectorAll('.s-statement')];
   const saved = history.state;
   const returning = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
@@ -281,12 +286,10 @@
   });
   window.addEventListener('resize', measureStatements);
   window.addEventListener('pagehide', () => {
-    const expanded = threads.flatMap((d, i) => d.open ? [i] : []);
-    history.replaceState({expanded, statements:[...longStatements], top:window.scrollY,
+    history.replaceState({statements:[...longStatements], top:window.scrollY,
       advanced:!document.getElementById('advanced').hidden}, '');
   });
-  if (saved?.expanded && returning) {
-    saved.expanded.forEach(i => { if (threads[i]) threads[i].open = true; });
+  if (saved?.statements && returning) {
     if (saved.advanced) document.querySelector('[data-panel="advanced"]').click();
     window.addEventListener('load', () => {
       const restore = () => window.scrollTo(0, saved.top);

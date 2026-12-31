@@ -1,6 +1,5 @@
-"""Match posts, group by problem and collect evidence for just the visible page."""
+"""Match archived posts, group by problem and highlight visible statements."""
 
-from collections import defaultdict
 import re
 
 from .filters import event_filter
@@ -42,6 +41,7 @@ class Matcher:
             self.groups.append([Term(q.regex, "regex")])
         self.excluded = [Term(t, q.mode) for t in q.excluded]
         self.full = (1 << len(self.groups)) - 1
+        self.reply_hits = set()
 
     def spans(self, body):
         body = body.lower()
@@ -78,12 +78,15 @@ class Matcher:
         # Accumulate one bit per required group. This lets distinct replies
         # satisfy separate terms without treating their concatenation as a post.
         hits = {}
+        self.reply_hits.clear()
         if self.groups:
             terms = [t for group in self.groups for t in group]
             for key, pos, body in self.posts(db, terms, allowed):
                 mask = sum(bit for bit, _ in self.spans(body))
                 if not mask or (self.query.match == "post" and mask != self.full):
                     continue
+                if pos and not self.query.practice:
+                    self.reply_hits.add(key)
                 hit = hits.setdefault(key, [0, 0, 0, 0])
                 hit[0] |= mask
                 hit[1] |= int(pos == 0 and mask == self.full)
@@ -98,58 +101,20 @@ class Matcher:
                     allowed.pop(key, None)
         return hits
 
-    def annotate(self, db, results):
-        for result in results:
-            result.update(matches=[], statement_match=False)
-        if not results or not self.groups or self.query.practice:
+    def annotate(self, results):
+        # Matching already visited the replies. Only the displayed wording can
+        # differ from the indexed statement, e.g. for a second contest paper.
+        if not self.groups or self.query.practice:
             return
-        by_key = {r["id"]: r for r in results}
-        params = ",".join("?" for _ in by_key)
-        rows = db.execute(f"""
-            SELECT p.problem_id, p.position, p.post_number, p.body, a.name
-            FROM posts p LEFT JOIN authors a ON a.id = p.author_id
-            WHERE p.problem_id IN ({params}) ORDER BY p.problem_id, p.position
-        """, list(by_key))
-        for key, pos, number, body, author in rows:
-            if (self.query.scope == "statements" and pos) or (self.query.scope == "replies" and not pos):
+        for result in results:
+            result["discussion_match"] = result["id"] in self.reply_hits
+            if self.query.scope == "replies":
                 continue
-            if pos == 0:
-                body = by_key[key]["text"]
-            spans = [span for _, span in self.spans(body)]
+            spans = [span for _, span in self.spans(result["text"])]
             if not spans or (self.query.match == "post" and len(spans) != len(self.groups)):
                 continue
-            if pos == 0:
-                by_key[key]["statement_match"] = True
-                by_key[key]["statement_parts"] = _highlight_statement(body, spans)
-            elif not self.query.practice:
-                by_key[key]["matches"].append({
-                    "anchor": post_anchor(number, pos), "number": number, "author": author,
-                    "excerpt": _excerpt(body, spans),
-                })
-
-
-def post_anchor(number, position):
-    return f"post-{number}" if number else f"solution-{position}"
-
-
-def _parts(body, spans, left, right):
-    parts = []
-    for start, end in sorted(spans):
-        if start < left or start >= right or start == end:
-            continue
-        parts.append((body[left:start], False))
-        parts.append((body[start:min(right, end)], True))
-        left = end
-    parts.append((body[left:right], False))
-    return parts
-
-
-def _excerpt(body, spans):
-    start, end = min(spans)
-    left = max(0, start - 85)
-    right = min(len(body), max(start + 145, min(end + 70, start + 270)))
-    return [("…" if left else "", False), *_parts(body, spans, left, right),
-            ("…" if right < len(body) else "", False)]
+            result["statement_match"] = len(spans) == len(self.groups)
+            result["statement_parts"] = _highlight_statement(result["text"], spans)
 
 
 def _highlight_statement(body, spans):
@@ -158,7 +123,15 @@ def _highlight_statement(body, spans):
     for formula in formulas:
         spans = [(min(a, formula.start()), max(b, formula.end()))
                  if a < formula.end() and b > formula.start() else (a, b) for a, b in spans]
-    return _parts(body, spans, 0, len(body))
+    parts = []
+    left = 0
+    for start, end in sorted(spans):
+        if start < left or start == end:
+            continue
+        parts.extend(((body[left:start], False), (body[start:end], True)))
+        left = end
+    parts.append((body[left:], False))
+    return parts
 
 
 def _metadata(db, q, order, subset=None):

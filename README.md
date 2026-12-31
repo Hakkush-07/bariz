@@ -1,6 +1,6 @@
 # Bariz
 
-A searchable archive of math olympiad problems, contest papers, and discussions.
+A catalogue of math olympiad problems and contest papers with search across statements and archived AoPS replies.
 
 ## Run locally
 

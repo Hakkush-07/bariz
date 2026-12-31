@@ -9,7 +9,7 @@ from .filters import event_filter
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DB = Path(os.environ.get("BARIZ_DB", ROOT / "instance" / "bariz.sqlite3"))
-SCHEMA_VERSION = 12
+SCHEMA_VERSION = 13
 
 
 def ensure_ready(path):
@@ -79,7 +79,10 @@ def parents(db, key, *, contest=False):
 
 def appearances(db, key):
     return db.execute(
-        """SELECT c.id, c.title AS contest, e.section, e.label, e.topic, e.position, e.text, e.formatted,
+        """SELECT c.id, c.path, c.title AS contest, e.section, e.label, e.topic, e.position, e.text, e.formatted,
+                  EXISTS (SELECT 1 FROM contest_entries other
+                          WHERE other.contest_id=e.contest_id AND other.label IS e.label
+                            AND other.problem_id IS NOT NULL AND other.section IS NOT e.section) AS label_reused,
                   s.id IS NOT NULL AS shared_id,
                   coalesce(r.url || '#page=' || g.page, r.url) AS paper_url
            FROM contest_entries e
@@ -119,7 +122,7 @@ def browse(db, key, *, prefer_contest=False):
         if key == "c14":
             return section["kind"], section["title"], international.competitions(db)
         children = db.execute(
-            """SELECT l.child_id AS id, l.title, l.position < 0 AS added,
+            """SELECT l.child_id AS id, l.title, c.path, l.position < 0 AS added,
                       ? = 'folder' AND c.id IS NULL AS missing,
                       s.id IS NOT NULL AND c.id IS NOT NULL AS shared_id
                FROM links l LEFT JOIN contests c ON c.id = l.child_id
@@ -140,11 +143,14 @@ def browse(db, key, *, prefer_contest=False):
     contest = db.execute("SELECT title FROM contests WHERE id = ?", (key,)).fetchone()
     if contest:
         entries = db.execute(
-            """SELECT p.id, e.position, e.label, e.topic, e.problem_id IS NOT NULL AND p.id IS NULL AS missing,
+            """SELECT p.id, e.position, e.section, e.label, e.topic, e.slug,
+                      e.problem_id IS NOT NULL AND p.id IS NULL AS missing,
                       EXISTS (SELECT 1 FROM contest_entries other WHERE other.problem_id=e.problem_id
                               AND other.contest_id=e.contest_id AND other.position<>e.position) AS repeated,
-                      EXISTS (SELECT 1 FROM contest_entries other WHERE other.problem_id=e.problem_id
-                              AND other.topic IS NOT NULL AND other.text<>e.text) AS has_variant,
+                      e.slug IS NULL AND EXISTS (
+                          SELECT 1 FROM contest_entries other WHERE other.problem_id=e.problem_id
+                          AND other.contest_id<>e.contest_id
+                      ) AS cross_listed,
                       CASE WHEN p.edited THEN s.body ELSE e.text END AS text
                FROM contest_entries e
                LEFT JOIN problems p ON p.id = e.problem_id
@@ -152,22 +158,11 @@ def browse(db, key, *, prefer_contest=False):
                WHERE e.contest_id = ? ORDER BY e.position""",
             (key,),
         ).fetchall()
-        entries = {row["position"]: {**row, "solutions": [], "figures": []} for row in entries}
+        entries = {row["position"]: {**row, "figures": []} for row in entries}
         for figure in db.execute("""
                 SELECT e.position, f.url, f.asset, f.alt FROM contest_entries e JOIN paper_figures f ON f.problem_id=e.problem_id
                 WHERE e.contest_id=? ORDER BY e.position, f.position""", (key,)):
             entries[figure["position"]]["figures"].append(figure)
-        for note in db.execute("""
-            SELECT s.question_position, s.body, s.aops_id, p.id
-            FROM paper_solutions s LEFT JOIN problems p ON p.id=s.problem_id
-            WHERE s.contest_id=? ORDER BY s.position
-        """, (key,)):
-            target = note["question_position"]
-            if target in entries:
-                entries[target]["solutions"].append(note)
-            else:
-                # A different forum topic cannot safely be assigned by proximity.
-                entries.setdefault(None, {"notes": True, "solutions": []})["solutions"].append(note)
         return "contest", contest["title"], list(entries.values())
     return None
 
@@ -179,6 +174,7 @@ def tags(db, key):
 
 
 def problem(db, key):
+    """Reconstruct the full archive record for offline editorial changes."""
     record = db.execute("SELECT * FROM problems WHERE id = ?", (key,)).fetchone()
     if not record:
         return None
@@ -207,13 +203,32 @@ def problem(db, key):
     return {**record, "tags": tags(db, key), "posts": posts}
 
 
+def statement(db, key):
+    """Load the statement and its illustrations. Replies stay in the search index."""
+    record = db.execute("""
+        SELECT p.id, p.local, p.edited, s.body AS text, s.id AS statement_id
+        FROM problems p JOIN posts s ON s.problem_id = p.id AND s.position = 0
+        WHERE p.id = ?
+    """, (key,)).fetchone()
+    if not record:
+        return None
+    attachments = db.execute(
+        "SELECT name, url FROM attachments WHERE post_id=? ORDER BY position",
+        (record["statement_id"],),
+    ).fetchall()
+    figures = db.execute(
+        "SELECT url, asset, alt FROM paper_figures WHERE problem_id=? ORDER BY position", (key,)
+    ).fetchall()
+    return {**record, "attachments": attachments, "figures": figures}
+
+
 def summaries(db, keys, query=None):
     """Fetch only the visible page, in the order returned by search."""
     if not keys:
         return []
     params = ",".join("?" for _ in keys)
     statements = db.execute(
-        f"""SELECT p.id, p.source, p.replies, s.body AS text FROM problems p
+        f"""SELECT p.id, p.source, p.local, s.body AS text FROM problems p
             JOIN posts s ON s.problem_id = p.id AND s.position = 0
             WHERE p.id IN ({params})""",
         keys,
@@ -233,8 +248,8 @@ def summaries(db, keys, query=None):
         results[key]["tags"].append(name)
     filters, args = event_filter(query) if query else ("", [])
     for row in db.execute(
-        f"""SELECT e.problem_id, c.id, c.title AS contest, e.section, e.label, e.number, e.position,
-                   CASE WHEN e.topic IS NOT NULL AND NOT p.edited AND NOT p.local THEN e.text END AS paper_text,
+        f"""SELECT e.problem_id, c.id, c.path, c.title AS contest, e.section, e.label, e.number, e.position, e.text, e.slug,
+                   e.topic IS NOT NULL AND NOT p.edited AND NOT p.local AS use_paper,
                    EXISTS (SELECT 1 FROM events v WHERE v.contest_id=c.id AND ({filters or '1'})) AS selected,
                    (SELECT v.competition FROM events v WHERE v.contest_id=c.id LIMIT 1) AS series
             FROM contest_entries e JOIN contests c ON c.id = e.contest_id

@@ -1,13 +1,52 @@
 {% extends "layout.html" %}
+{% macro year_list(years) -%}
+  {% if years|length > 1 %}{{ years[:-1]|join(', ') }} and {% endif %}{{ years[-1] }}
+{%- endmacro %}
 {% block content %}
 <header class="page-heading">
   <h1>About {{ wordmark() }}</h1>
-  <p>A public library of mathematical olympiad problems, contest papers and discussions.</p>
+  <p>A searchable library of mathematical olympiad problems and contest papers.</p>
 </header>
 <div class="paper prose">
-  <p>The <a href="{{ url_for('home') }}#contests">contest archive</a> draws on the
+  <p>Bariz collects olympiad problems and team selection tests from around the world. You can
+    <a href="{{ url_for('home', _anchor='contests') }}">browse past papers</a> by contest
+    and year, work through a paper in order or share a link to a single problem.</p>
+  <p>If you remember a phrase from a solution, you can use it to
+    <a href="{{ url_for('search') }}">find the problem</a>. Bariz searches both problem
+    statements and archived replies from the
     <a href="https://artofproblemsolving.com/community">Art of Problem Solving community</a>.
-    Problems link to the original discussion or paper when available.</p>
-  <p>Replies are credited to their authors. When we reword a problem, we mark it <em>Restated by Bariz</em>.</p>
+    Follow the <em>Discussion on AoPS</em> link to read the original thread.</p>
+  <p>Problems we reword are marked <em>Restated by Bariz</em>.</p>
+  {% if progress.count %}
+  <section aria-labelledby="formalization">
+    <h2 id="formalization">Formalization</h2>
+    <p>So far, we have formalized <strong>{{ progress.count }} problem{{ 's' if progress.count != 1 }}</strong>
+      from <a href="{{ section_url('c3203') }}">Turkey’s contests</a>.
+      Each comes with a written solution and a complete proof checked by Lean 4.</p>
+    {% set seasons = progress.seasons %}
+    {% if seasons %}
+    <p>We have covered every problem from the {{ year_list(seasons) }} season{{ 's' if seasons|length > 1 }}.
+      Each season includes the Turkish Mathematical Olympiad, the Junior Mathematical Olympiad
+      and the following year’s IMO & BMO, JBMO and EGMO team selection tests.</p>
+    {% endif %}
+    {% set editions = progress.editions %}
+    {% if editions.revenge or editions.akdeniz %}
+    <p>We have also covered
+      {% if editions.revenge -%}
+        <a href="{{ section_url('c3307738') }}">Turkey Olympic Revenge</a> ({{ year_list(editions.revenge) }})
+      {%- endif -%}
+      {% if editions.revenge and editions.akdeniz %} and {% endif -%}
+      {% if editions.akdeniz -%}
+        <a href="{{ section_url('c218087') }}">Akdeniz University MO</a> ({{ year_list(editions.akdeniz) }})
+      {%- endif %}.</p>
+    {% endif %}
+  </section>
+  {% endif %}
+  <section aria-labelledby="contact">
+    <h2 id="contact">Contact</h2>
+    <p>I’m Hakan Karakuş, the creator of Bariz. If you spot a mistake, have a suggestion
+      or just want to get in touch, you can reach me through
+      <a href="https://hakan-karakus.com/">hakan-karakus.com</a>.</p>
+  </section>
 </div>
 {% endblock %}

@@ -1,5 +1,6 @@
 from contextlib import closing
 from hashlib import sha1
+from pathlib import Path
 from random import choice
 import re
 
@@ -7,19 +8,42 @@ from flask import Flask, Response, abort, redirect, render_template, request, ur
 
 import catalogue
 from catalogue.countries import IMO_CODES
-from catalogue.formalizations import load_proofs, solution_blocks
-from catalogue.query import quote
-from catalogue.search import post_anchor
-from catalogue.web import filter_options, search_page, sync_query
+from catalogue.formalizations import load_proofs, solution_blocks, turkey_progress
+from catalogue.navigation import breadcrumbs, directory, paper_url, problem_url, result_url, section_url
+from catalogue.paths import resolve
+from catalogue.web import discussion_id, display_statement, filter_options, search_page, sync_query
 
 app = Flask(__name__)
-app.jinja_env.filters["query_quote"] = quote
 app.jinja_env.filters["solution_blocks"] = solution_blocks
+app.jinja_env.filters["display_statement"] = display_statement
+app.jinja_env.globals.update(section_url=section_url, paper_url=paper_url, problem_url=problem_url, result_url=result_url)
 app.config["CATALOGUE_DATABASE"] = catalogue.DEFAULT_DB
+app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 24 * 60 * 60
 proofs = load_proofs()
+app.config["RESTATEMENTS"] = {key: p.restatement for key, p in proofs.items() if p.restatement}
 
 # Prepare the bundled catalogue on first use. Deployments build it once before starting workers.
 catalogue.ensure_ready(catalogue.DEFAULT_DB)
+
+
+# Let browsers reuse shared assets across pages without waiting for a cache
+# timeout to pick up changed styles, scripts or icons after a deploy.
+static_root = Path(app.static_folder)
+asset_versions = {
+    path.relative_to(static_root).as_posix(): sha1(path.read_bytes()).hexdigest()[:12]
+    for path in static_root.rglob("*") if path.suffix in {".css", ".js", ".svg", ".ico"}
+}
+
+
+@app.url_defaults
+def version_assets(endpoint, values):
+    if endpoint == "static" and (version := asset_versions.get(values.get("filename"))):
+        values.setdefault("v", version)
+
+
+@app.get("/robots.txt")
+def robots():
+    return app.send_static_file("robots.txt")
 
 
 @app.route("/")
@@ -35,7 +59,9 @@ def home():
 
 @app.route("/about")
 def about():
-    return render_template("about.html", title="About")
+    with closing(catalogue.connect(app.config["CATALOGUE_DATABASE"])) as db:
+        progress = turkey_progress(db, proofs)
+    return render_template("about.html", title="About", progress=progress)
 
 
 @app.errorhandler(404)
@@ -52,11 +78,7 @@ app.add_url_rule("/search/parse", view_func=sync_query, methods=["POST"])
 app.add_url_rule("/search/options", view_func=filter_options)
 
 
-@app.get("/<aops_id>/proof.lean")
-def lean_proof(aops_id):
-    proof = proofs.get(aops_id)
-    if not proof:
-        abort(404)
+def lean_proof(proof):
     if request.args.get("view") == "highlight":
         return proof.highlighted()
     response = Response(proof.source, mimetype="text/plain")
@@ -64,65 +86,89 @@ def lean_proof(aops_id):
     return response
 
 
-@app.route("/<aops_id>")
-def aops_page(aops_id):
+@app.get("/<path:path>")
+def library(path):
+    name = path.rstrip("/")
+    proof = name.endswith("/proof.lean")
+    name = name.removesuffix("/proof.lean")
+    shortlist = request.args.get("filter") == "Shortlist"
+    position = request.args.get("position", type=int)
+    if "position" in request.args and (position is None or not 0 <= position < 2**63):
+        abort(404)
     with closing(catalogue.connect(app.config["CATALOGUE_DATABASE"])) as db:
-        alias = db.execute("SELECT target, paper FROM aliases WHERE id=?", (aops_id,)).fetchone()
-        if alias:
-            return redirect(url_for("aops_page", aops_id=alias["target"], paper=alias["paper"],
-                                    practice="1" if request.args.get("practice") == "1" else None))
-        page = catalogue.browse(db, aops_id, prefer_contest=request.args.get("view") == "contest")
-        if page:
-            kind, title, children = page
-            source = db.execute("SELECT * FROM paper_sources WHERE contest_id=?", (aops_id,)).fetchone()
+        page = resolve(
+            db, name, paper=request.args.get("paper") or None, position=position,
+            contest=request.args.get("view") == "contest", shortlist=shortlist,
+        )
+        if not page or (proof and (page.kind != "problem" or page.key not in proofs)):
+            abort(404)
+        target = page.path + ("/proof.lean" if proof else "")
+        if path != target:
+            # Resolve aliases and old paper/position queries in a single redirect.
+            params = {}
+            if page.kind == "directory":
+                if not (shortlist and page.path.endswith("-shortlist")):
+                    params["filter"] = request.args.get("filter")
+            elif page.kind == "problem":
+                if page.path == page.key:
+                    params.update(paper=page.paper, position=page.position)
+                if request.args.get("practice") == "1":
+                    params["practice"] = 1
+                if proof and request.args.get("view") == "highlight":
+                    params["view"] = "highlight"
+            return redirect(url_for("library", path=target, **params), code=301)
+        if proof:
+            return lean_proof(proofs[page.key])
+        if page.kind != "problem":
+            data = catalogue.browse(db, page.key, prefer_contest=page.kind == "contest")
+            if not data:
+                abort(404)
+            kind, title, children = data
+            title, children, views = directory(db, page, kind, title, children)
+            reference = db.execute("SELECT * FROM paper_sources WHERE contest_id=?", (page.key,)).fetchone()
             grades = db.execute("SELECT grade, page FROM paper_grades WHERE contest_id=? ORDER BY grade",
-                                (aops_id,)).fetchall() if source else []
+                                (page.key,)).fetchall() if reference else []
             return render_template(
                 "contest.html" if kind == "contest" else "directory.html",
-                aops_id=aops_id, title=title, kind=kind, entries=children,
-                imo_codes=IMO_CODES, reference=source, grades=grades,
-                parents=catalogue.parents(db, aops_id, contest=kind == "contest"),
+                aops_id=page.key, path=page.path, title=title, kind=kind, entries=children, views=views,
+                imo_codes=IMO_CODES, reference=reference, grades=grades, parents=breadcrumbs(db, page),
             )
-        problem = catalogue.problem(db, aops_id)
+        aops_id = page.key
+        problem = catalogue.statement(db, aops_id)
         if not problem:
             abort(404)
         appearances = catalogue.appearances(db, aops_id)
-        problem["figures"] = db.execute(
-            "SELECT url, asset, alt FROM paper_figures WHERE problem_id=? ORDER BY position", (aops_id,)
-        ).fetchall()
-        paper = request.args.get("paper")
-        if paper and any(entry["id"] == paper for entry in appearances):
-            position = request.args.get("position", type=int)
-            appearances.sort(key=lambda entry: (entry["id"] != paper, entry["position"] != position))
+        paper = page.paper
+        if paper:
+            appearances.sort(key=lambda entry: (entry["id"] != paper, entry["position"] != page.position))
         if appearances and not problem["edited"] and not problem["local"]:
             chosen = appearances[0]
-            # Formatting alone should keep the original byline and reply count.
-            opening = problem["posts"][0]
             if chosen["formatted"]:
-                opening["text"] = chosen["text"]
+                problem["text"] = chosen["text"]
             elif chosen["id"] == paper and (chosen["paper_url"] or chosen["topic"]):
-                if chosen["text"].split() != opening["text"].split():
-                    problem["paper_text"] = chosen["text"]
+                if chosen["text"].split() != problem["text"].split():
+                    problem["text"] = chosen["text"]
+                    # The original post can illustrate a different variant.
+                    problem["attachments"] = []
 
-    for position, post in enumerate(problem["posts"]):
-        post["anchor"] = post_anchor(post["post_number"], position)
-    title = problem["source"] or "Problem"
+    topic = discussion_id(problem, appearances[0]["topic"] if appearances else None)
+    title = "Problem"
     if appearances:
         first = appearances[0]
         label = first["label"] or ""
         if label.isdigit():
             label = "Problem " + label
-        section = first["section"] or ""
+        # Paper headings can include TeX spacing and a second line with the time limit.
+        section = (first["section"] or "").strip().partition("\n")[0]
+        section = re.sub(r"\$(?:\\quad|\\hspace\{[^}]*\}|\s*)\$", " ", section).strip(" -")
         repeated = any(entry["id"] == first["id"] for entry in appearances[1:])
-        detail = section if section.startswith("Grade") or ((first["topic"] or repeated) and len(section) <= 45) else ""
+        # Some papers restart numbering each day or round.
+        show_section = first["label_reused"] or first["topic"] or repeated
+        detail = section if section.startswith("Grade") or (show_section and len(section) <= 45) else ""
         title = " · ".join(part for part in (first["contest"], detail, label) if part)
-    # The source can add context (e.g. grade or round), or just reorder the title.
-    source = problem["source"] or ""
-    if sorted(re.findall(r"\w+", source.casefold())) == sorted(re.findall(r"\w+", title.casefold())):
-        source = ""
     return render_template(
-        "problem.html", aops_id=aops_id, title=title, problem=problem, proof=proofs.get(aops_id),
-        appearances=appearances, source=source, practice=request.args.get("practice") == "1",
+        "problem.html", aops_id=aops_id, path=page.path, title=title, problem=problem, topic=topic, proof=proofs.get(aops_id),
+        appearances=appearances,
     )
 
 

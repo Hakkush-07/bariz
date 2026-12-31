@@ -1,17 +1,4 @@
 {% extends "layout.html" %}
-{% macro solutions(entry) %}
-  {% for note in entry.solutions %}
-  <details class="hidden-text">
-    <summary>{% if entry.label and not entry.text %}{{ entry.label }} · {% endif %}{{ 'Other archived solution' if entry.notes else 'Show solution' }}{% if entry.solutions|length > 1 %} {{ loop.index }}{% endif %}</summary>
-    {{ blocks(note.body|post_blocks) }}
-    {% if note.aops_id %}
-    {{ aops_link(note.aops_id) }}
-    {% elif note.id and note.id != entry.id %}
-    <a class="text-link" href="{{ url_for('aops_page', aops_id=note.id) }}">Open discussion {{ icon('arrow') }}</a>
-    {% endif %}
-  </details>
-  {% endfor %}
-{% endmacro %}
 {% block content %}
 {{ breadcrumbs(parents) }}
 <header class="page-heading">
@@ -36,26 +23,22 @@
 <p class="contest-note">No official IMO was held in 1980. This historical collection is preserved under its archive title. <a href="https://www.imo-official.org/editions/">IMO editions</a></p>
 {% endif %}
 {% for entry in entries %}
-  {% if entry.notes or (entry.solutions and not entry.id and not entry.text) %}
-    {{ solutions(entry) }}
-  {% elif entry.id or entry.missing %}
+  {% if entry.id or entry.missing %}
   <article class="paper contest-problem" id="question-{{ entry.position }}">
     {% if entry.id %}
-    {% set use_paper = reference or entry.topic or entry.has_variant or entry.repeated %}
-    <a class="problem-link" href="{{ url_for('aops_page', aops_id=entry.id, paper=aops_id if use_paper else none, position=entry.position if entry.repeated else none) }}">
+    {% set use_paper = reference or entry.topic or entry.cross_listed or entry.repeated %}
+    <a class="problem-link" href="{{ problem_url(entry.id, path, entry.slug, paper=aops_id if use_paper else none, position=entry.position if entry.repeated else none) }}">
       <span>{% if entry.label and entry.label.isdigit() %}Problem {% endif %}{{ entry.label or 'Problem' }}</span>
       <span class="text-link">Open problem {{ icon('arrow') }}</span>
     </a>
     {% else %}
-    <div class="problem-link"><span>{{ entry.label or 'Problem' }}</span><span class="unavailable">Discussion unavailable</span></div>
+    <div class="problem-link"><span>{{ entry.label or 'Problem' }}</span><span class="unavailable">Problem page unavailable</span></div>
     {% endif %}
-    {{ blocks(entry.text|post_blocks) }}
+    {{ blocks(entry.text|display_statement(entry, entry.id)|post_blocks) }}
     {{ figure_links(entry.figures) }}
-    {{ solutions(entry) }}
   </article>
   {% elif not entry.label and entry.text|length > 60 %}
   <p class="contest-note">{% if entry.label %}{{ entry.label }} · {% endif %}{{ entry.text }}</p>
-  {{ solutions(entry) }}
   {% else %}
   <h2 class="contest-section">{{ entry.label or entry.text }}{% if entry.label and entry.text %} <small>{{ entry.text }}</small>{% endif %}</h2>
   {% endif %}
