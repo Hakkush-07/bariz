@@ -1087,12 +1087,17 @@ class PublishedCatalogueTests(WebTests):
     def test_about_reports_published_proofs_and_season_range(self):
         proofs = load_proofs()
         page = " ".join(self.client.get("/about").text.split())
-        self.assertIn(f"{len(proofs)} problems", page)
-        self.assertIn("review its English statement", page)
+        self.assertIn(f"All {len(proofs)} problems from", page)
+        self.assertIn("available on Bariz have been formalized in Lean 4.", page)
+        self.assertIn(
+            "Each problem comes with a reviewed English statement, a written solution "
+            "and a complete, machine-checked proof.",
+            page,
+        )
         self.assertNotIn("Restated by Bariz", page)
         self.assertNotIn("github.com", page)
         self.assertIn(
-            "from the 2011–2012 season through 2025–2026. We also cover "
+            "from the 1988–1989 season through 2025–2026. We also cover "
             "Turkey Olympic Revenge and Akdeniz University MO.",
             page,
         )
@@ -1107,10 +1112,10 @@ class PublishedCatalogueTests(WebTests):
         with patch("main.proofs", partial):
             page = self.client.get("/about").text
         self.assertIn("We also cover Turkey Olympic Revenge and Akdeniz University MO.", page)
-        self.assertIn("from the 2011–2012 season through 2025–2026", page)
+        self.assertIn("from the 1988–1989 season through 2025–2026", page)
 
         # A changed proof at either end moves the range until it is verified again.
-        for paper in ("mo/2011", "jbmo-tst/2012", "mo/2025", "jmo/2025",
+        for paper in ("tst/1989", "mo/2025", "jmo/2025",
                       "tst/2026", "jbmo-tst/2026", "egmo-tst/2026"):
             with self.subTest(paper=paper):
                 partial = proofs.copy()
@@ -1118,14 +1123,34 @@ class PublishedCatalogueTests(WebTests):
                 with patch("main.proofs", partial):
                     page = self.client.get("/about").text
                 self.assertIn(f"{len(partial)} problems", page)
-                if paper.endswith(("2011", "2012")):
-                    self.assertIn("from the 2012–2013 season through 2025–2026", page)
+                if paper == "tst/1989":
+                    self.assertIn("from the 1989–1990 season through 2025–2026", page)
                 else:
-                    self.assertIn("from the 2011–2012 season through 2024–2025", page)
+                    self.assertIn("from the 1988–1989 season through 2024–2025", page)
 
     def test_verified_proofs_for_turkish_papers(self):
         proofs = load_proofs()
         for paper, count in (
+            ("tst/1989", 6), ("tst/1990", 6), ("tst/1991", 6),
+            ("tst/1992", 6), ("tst/1993", 6),
+            ("mo/1993", 6), ("tst/1994", 6),
+            ("mo/1994", 6), ("tst/1995", 6),
+            ("mo/1995", 6), ("tst/1996", 6),
+            ("jmo/1996", 3), ("mo/1996", 6), ("tst/1997", 6),
+            ("jmo/1997", 3), ("mo/1997", 6), ("tst/1998", 6),
+            ("jmo/1998", 3), ("mo/1998", 6), ("tst/1999", 6),
+            ("jmo/1999", 3), ("mo/1999", 6), ("tst/2000", 6),
+            ("jmo/2000", 3), ("mo/2000", 6), ("tst/2001", 6),
+            ("jmo/2001", 3), ("mo/2001", 6), ("tst/2002", 6),
+            ("jmo/2002", 3), ("mo/2002", 6), ("tst/2003", 6),
+            ("jmo/2003", 3), ("mo/2003", 6), ("tst/2004", 6),
+            ("jmo/2004", 3), ("mo/2004", 6), ("tst/2005", 6),
+            ("jmo/2005", 3), ("mo/2005", 6), ("tst/2006", 6),
+            ("jmo/2006", 3), ("mo/2006", 6), ("tst/2007", 6),
+            ("jmo/2007", 3), ("mo/2007", 6), ("tst/2008", 6),
+            ("jmo/2008", 3), ("mo/2008", 6), ("tst/2009", 6),
+            ("jmo/2009", 3), ("mo/2009", 6), ("tst/2010", 6),
+            ("jmo/2010", 4), ("mo/2010", 6), ("tst/2011", 9),
             ("jmo/2011", 4), ("mo/2011", 6), ("jbmo-tst/2012", 8), ("tst/2012", 9),
             ("jmo/2012", 4), ("mo/2012", 6), ("jbmo-tst/2013", 8), ("tst/2013", 9),
             ("jmo/2013", 4), ("mo/2013", 6), ("jbmo-tst/2014", 8),
@@ -1148,6 +1173,53 @@ class PublishedCatalogueTests(WebTests):
     def test_restatements_match_the_verified_proof_without_rewriting_aops(self):
         proofs = load_proofs()
         for paper, number, original, correction in (
+            ("tst/1989", 3, "If chord", r"$P_i\ne A_i$"),
+            ("tst/1989", 6, "tangent $AB$", "externally tangent"),
+            ("tst/1990", 1, "is parallel to $d$", "same side of a line"),
+            ("tst/1991", 4, "is jumping to the previous", "independently of its earlier jumps"),
+            ("tst/1991", 5, "get on a train", "independently chooses"),
+            ("tst/1992", 5, "randomly put into", "different final distributions"),
+            ("tst/1993", 3, r"b_n \geq 0", "b_1>0"),
+            ("mo/1993", 6, "X^{a-1}", r"n_i\nmid a-1"),
+            ("mo/1994", 3, "a purple point", "away from the blue points"),
+            ("mo/1995", 1, r"2m_{1}\leq", r"m_{i+1}\ge2m_i"),
+            ("mo/1995", 2, "$AK,CK,BK$", "$AK,BK,CK$"),
+            ("mo/1995", 3, "surjective function $f", "unbounded above"),
+            ("tst/1996", 1, "a_{1}, a_{1}", "all $a_i$ are nonzero"),
+            ("tst/1997", 6, "positive real numbers", r"Let $n\ge2$"),
+            ("mo/1997", 3, "is maximum among", "strictly more than each other candidate"),
+            ("tst/1998", 5, "point on the ray", "beyond $B$ on the ray"),
+            ("jmo/1999", 2, "[asy]", "Join corresponding vertices"),
+            ("mo/1999", 4, r"for all $n\ge 1$", r"for $1\le i<2000$"),
+            ("mo/1999", 6, "$40$ processors", "eight processors"),
+            ("tst/2000", 5, "intersect each other", "have a common point"),
+            ("mo/2000", 1, "in this circle", r"$A\ne O$ is fixed inside"),
+            ("mo/2000", 4, "integer coefficients", r"coefficients in $\{0,1,\ldots,p-1\}$"),
+            ("tst/2001", 2, "touches to diameter", "tangent to line $AB$"),
+            ("tst/2001", 3, "there exists integers", r"for every $n\ge n_0$"),
+            ("tst/2002", 1, "$ab(a+b)$ divides", "$a^2+ab+b^2$ divides $ab(a+b)$"),
+            ("jmo/2002", 2, "[asy]", "an extra column of two squares"),
+            ("mo/2002", 6, "n.$ Prove that", r"1\le i<n"),
+            ("tst/2003", 3, "Is there an arithmetic sequence", "strictly increasing arithmetic progression"),
+            ("mo/2003", 3, r"a_k \geq", r"a_k\le"),
+            ("mo/2003", 6, "not less than", "either at least $a$ or at most $100-a$"),
+            ("tst/2004", 3, "a_mb_m^r=0", r"then $r\mid\sum_{i=1}^m a_i b_i^r$."),
+            ("tst/2004", 6, "friend swith", "a third who is friends with exactly one"),
+            ("mo/2004", 3, "if exist an integer", "For each $k=1,2,3$"),
+            ("mo/2005", 3, "one-way or two-way", "a return flight on the same day"),
+            ("tst/2006", 1, "on a circle", "a unit circle"),
+            ("tst/2006", 6, "2006 students", r"$2\,006\,000$ students"),
+            ("mo/2006", 2, "for each pair of a student", "there must be a student and a teacher"),
+            ("tst/2007", 2, "is the bisector", "the ray opposite to the internal bisector"),
+            ("tst/2007", 4, "points respectively on", "Extend $CB$ beyond $B$ to $A_1$"),
+            ("tst/2007", 5, "there are some odd integers", "the squares of $n$ odd integers"),
+            ("tst/2008", 6, "Prove that $ k$ is monotone", "Determine all $k$"),
+            ("jmo/2009", 2, "and to the squares having", "or has exactly one neighbour"),
+            ("mo/2009", 2, "are concurrent.", "are concurrent or all parallel"),
+            ("mo/2010", 1, "will be deleted", "one can remove $k$ roads"),
+            ("mo/2010", 4, "on the different sides", "points on a circle with diameter $CD$"),
+            ("mo/2010", 5, "if for all integers n", "for every integer $x$"),
+            ("tst/2011", 4, "{FI_1}^2", "FI_2^2"),
             ("jmo/2011", 4, "No same pair", "No two students choose the same pair"),
             ("mo/2011", 2, "different than $A$ and $B$", "an interior point of side $BC$"),
             ("mo/2011", 6, "with same airline", "using only that airline"),
